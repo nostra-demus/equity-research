@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T16:39:24Z",
+  "generated_at": "2026-11-28T16:45:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -94,6 +94,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261128-286",
+      "headline": "OCC shutters United Fidelity Bank, marking biggest US bank failure in 2 years",
+      "headline_en": null,
+      "url": "https://thehill.com/business/6246057-comptroller-united-fidelity-bank-failure/",
+      "source_name": "The Hill — Business News",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T16:39:10Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "United Fidelity Bank has been shuttered by the OCC, representing the largest US bank failure in two years.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "United Fidelity Bank has been shuttered by the OCC, representing the largest US bank failure in two years.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "United Fidelity Bank",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1864,60 +1913,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-277",
-      "headline": "Verizon Wants Fidium’s Fiber, Months After Its $20 Billion Frontier Deal",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/11/28/verizon-wants-fidiums-fiber-months-after-its-20-billion-frontier-deal/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T15:28:07Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Verizon is reportedly interested in acquiring Fidium's fiber assets, following its recent $20 billion deal for Frontier Communications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Verizon is reportedly interested in acquiring Fidium's fiber assets, following its recent $20 billion deal for Frontier Communications.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Verizon",
-          "ticker": "VZ",
-          "listing_country": "US"
-        },
-        {
-          "name": "Frontier Communications",
-          "ticker": "FYBR",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308323,9 +308318,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6329,
-    "news_picked_today": 498,
-    "news_dropped_today": 2924
+    "news_seen_today": 6356,
+    "news_picked_today": 504,
+    "news_dropped_today": 2945
   },
   "book_momentum": {
     "live_count": 8,
