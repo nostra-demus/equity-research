@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:17:04Z",
+  "generated_at": "2026-11-28T13:21:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -94,6 +94,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261128-252",
+      "headline": "13-year-old alcoholic beverage brand files Chapter 7 bankruptcy",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/13-year-old-alcoholic-beverage-brand-miami-cocktail-company-files-chapter-7-bankruptcy",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T13:17:00Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "A Chapter 7 bankruptcy filing indicates a total liquidation of the company's assets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A Chapter 7 bankruptcy filing indicates a total liquidation of the company's assets.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unknown Beverage Brand",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1910,55 +1959,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-064",
-      "headline": "Adani Group seeks government nod to invest in airlines",
-      "headline_en": null,
-      "url": "https://www.hindustantimes.com/business/adani-group-seeks-government-nod-to-invest-in-airlines-101795831530454.html",
-      "source_name": "Hindustan Times (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T02:16:01Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Adani Group is seeking government approval to expand into the airline sector, representing a potential new business vertical.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Adani Group is seeking government approval to expand into the airline sector, representing a potential new business vertical.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -307938,9 +307938,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5682,
-    "news_picked_today": 387,
-    "news_dropped_today": 2405
+    "news_seen_today": 5700,
+    "news_picked_today": 390,
+    "news_dropped_today": 2420
   },
   "book_momentum": {
     "live_count": 8,
