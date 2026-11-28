@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T17:15:59Z",
+  "generated_at": "2026-11-28T17:25:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1182,6 +1182,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-289",
+      "headline": "Dozens killed as Myanmar military strikes hit wedding venue and school",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cm752q30q5leo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — World",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T16:53:20Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "Military strikes on civilians in Myanmar represent a significant escalation of regional conflict and instability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Military strikes on civilians in Myanmar represent a significant escalation of regional conflict and instability.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-282",
       "headline": "Video shows aftermath of deadly air strike at Myanmar wedding venue",
       "headline_en": null,
@@ -1874,55 +1917,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-249",
-      "headline": "FCC approves Elon Musk’s 1-million-satellite 'Starmind' orbital data center plan",
-      "headline_en": null,
-      "url": "https://www.tomshardware.com/tech-industry/space/fcc-approves-elon-musks-1-million-satellite-starmind-orbital-data-center-plan-first-747-sized-compute-unit-due-by-2033-despite-kessler-syndrome-fears",
-      "source_name": "Tom's Hardware",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T13:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "SpaceX received FCC approval for a significant orbital data center project involving 1 million satellites.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "SpaceX received FCC approval for a significant orbital data center project involving 1 million satellites.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308402,9 +308396,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6414,
-    "news_picked_today": 520,
-    "news_dropped_today": 2987
+    "news_seen_today": 6432,
+    "news_picked_today": 521,
+    "news_dropped_today": 3004
   },
   "book_momentum": {
     "live_count": 8,
