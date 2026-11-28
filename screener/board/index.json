@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T16:11:23Z",
+  "generated_at": "2026-11-28T16:15:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1035,6 +1035,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-282",
+      "headline": "Video shows aftermath of deadly air strike at Myanmar wedding venue",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/11/28/video-shows-aftermath-of-deadly-air-strike-at-myanmar-wedding-venue?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-11-28T15:59:08Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "A deadly air strike at a wedding venue in Myanmar represents a significant escalation in a regional conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A deadly air strike at a wedding venue in Myanmar represents a significant escalation in a regional conflict.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-279",
       "headline": "Myanmar air strike on wedding venue kills 20, including children: witnesses",
       "headline_en": null,
@@ -1881,60 +1924,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-225",
-      "headline": "OpenAI Countersues Apple Over Alleged Trade Secret Theft As AI Hardware Rivalry Intensifies",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/openai-countersues-apple-over-alleged-trade-secret-theft-as-ai-hardware-rivalry-intensifies",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T10:26:01Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "OpenAI files countersuit against Apple alleging trade-secret theft in AI hardware; raises legal liability and competitive-strategy risk for Apple.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "OpenAI files countersuit against Apple alleging trade-secret theft in AI hardware; raises legal liability and competitive-strategy risk for Apple.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 74,
-      "rank_factors": {
-        "materiality": 74,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Apple",
-          "ticker": "AAPL",
-          "listing_country": "US"
-        },
-        {
-          "name": "OpenAI",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308343,9 +308332,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6238,
-    "news_picked_today": 485,
-    "news_dropped_today": 2863
+    "news_seen_today": 6252,
+    "news_picked_today": 487,
+    "news_dropped_today": 2875
   },
   "book_momentum": {
     "live_count": 8,
