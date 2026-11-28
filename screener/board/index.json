@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T14:51:58Z",
+  "generated_at": "2026-11-28T15:07:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -99,6 +99,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-274",
+      "headline": "Craftsman Automation to acquire EATA Private Ltd for ₹150 crore",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/craftsman-automation-to-acquire-eata-private-ltd-for-150-crore/article71754977.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T14:53:13Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "Craftsman Automation is acquiring EATA Private Ltd for ₹150 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Craftsman Automation is acquiring EATA Private Ltd for ₹150 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Craftsman Automation",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-255",
       "headline": "Jack Dorsey’s Block Agrees to a Nearly Half-Billion-Dollar Investor Settlement",
       "headline_en": null,
@@ -192,56 +241,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-253",
-      "headline": "Craftsman Automation to acquire 100% stake in EATA for ₹150 cr; invest ₹110 cr in German arm",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stocks/craftsman-automation-share-price-to-acquire-100-stake-in-eata-for-rs-150-cr-invest-rs-110-cr-in-german-arm-20043649.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T13:16:57Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Craftsman Automation is acquiring EATA for ₹150 cr and investing ₹110 cr in its German subsidiary.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Craftsman Automation is acquiring EATA for ₹150 cr and investing ₹110 cr in its German subsidiary.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Craftsman Automation",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308139,9 +308138,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5949,
-    "news_picked_today": 445,
-    "news_dropped_today": 2614
+    "news_seen_today": 5993,
+    "news_picked_today": 452,
+    "news_dropped_today": 2651
   },
   "book_momentum": {
     "live_count": 8,
