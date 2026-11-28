@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:01:26Z",
+  "generated_at": "2026-11-28T19:15:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1231,6 +1231,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-299",
+      "headline": "Saudi-led coalition forces carried out 86 air strikes in 24 hours, Houthis say",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-forces-carried-out-86-air-strikes-24-hours-houthis",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T18:59:35Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "The report of 86 air strikes in 24 hours indicates a significant escalation in regional military conflict, which poses risks to energy supply chains and regional stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The report of 86 air strikes in 24 hours indicates a significant escalation in regional military conflict, which poses risks to energy supply chains and regional stability.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-294",
       "headline": "Doctors Without Borders condemns Israeli drone strike that killed two staff in Gaza",
       "headline_en": null,
@@ -1861,55 +1904,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-266",
-      "headline": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/11/28/berkshire-utility-wildfire-claims.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T13:46:46Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Berkshire Hathaway's utility unit faces significant financial risk from wildfire litigation currently under review by the Oregon Supreme Court.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Berkshire Hathaway's utility unit faces significant financial risk from wildfire litigation currently under review by the Oregon Supreme Court.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
