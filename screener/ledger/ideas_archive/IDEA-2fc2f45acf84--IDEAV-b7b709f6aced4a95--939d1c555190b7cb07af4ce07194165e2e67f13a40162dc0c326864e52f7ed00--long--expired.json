@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-09T16:04:32Z",
+  "archived_at": "2026-11-28T17:06:14Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-f5730c4d2977",
-    "idea_version": "IDEAV-d4046ecb00a1432d",
-    "idea_version_started_at": "2026-11-06T18:04:31Z",
-    "ticker": "QGEN",
-    "company": "Qiagen N.V.",
-    "exchange": "NYSE",
+    "idea_id": "IDEA-2fc2f45acf84",
+    "idea_version": "IDEAV-b7b709f6aced4a95",
+    "idea_version_started_at": "2026-11-26T06:44:42Z",
+    "ticker": "AYTU",
+    "company": "AYTU Biopharma",
+    "exchange": "NASDAQ",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "long",
     "pair_with": null,
-    "reason": "The company is the subject of a public takeover offer from EQT Private Equity at €46.50 per share, creating an arbitrage opportunity between the current market price and the offer price.",
-    "why_now": "The takeover offer was officially announced on 2026-11-06.",
-    "conviction": 85,
+    "reason": "The filing of an SC 14D9 indicates the company is responding to a tender offer, which typically establishes a floor near the offer price and signals potential acquisition upside.",
+    "why_now": "The SC 14D9 was filed on 2026-11-25, making the tender offer process live and actionable.",
+    "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 60,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 14,
-      "impact": 23,
+      "evidence": 25,
+      "impact": 19,
       "specificity": 15,
       "timing": 10,
       "expression": 7,
@@ -35,7 +35,6 @@
       "live liquidity",
       "dated catalyst",
       "priced-in risk",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -52,26 +51,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-1b37a0c7257c"
+      "EVT-d9b49cfda6e8"
     ],
-    "primary_source_event_id": "EVT-1b37a0c7257c",
+    "primary_source_event_id": "EVT-d9b49cfda6e8",
     "source_headlines": [
-      "Qiagen N.V. Announces Public Takeover Offer from EQT Private Equity at €46.50 Per Share"
+      "SC 14D9 - AYTU BIOPHARMA, INC (0001385818) (Subject)"
     ],
-    "source_headline": "Qiagen N.V. Announces Public Takeover Offer from EQT Private Equity at €46.50 Per Share",
-    "source_url": "https://www.nasdaq.com/articles/qiagen-nv-announces-public-takeover-offer-eqt-private-equity-eu4650-share",
-    "source_name": "Nasdaq",
+    "source_headline": "SC 14D9 - AYTU BIOPHARMA, INC (0001385818) (Subject)",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1385818/000143774926038257/0001437749-26-038257-index.htm",
+    "source_name": "SEC EDGAR — Latest SC 14D9 (Target's Tender-Offer Response)",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-06T13:21:18Z",
+    "newest_source_at": "2026-11-25T16:44:49Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-06T18:04:31Z",
-    "updated_at": "2026-11-06T18:04:31Z",
-    "decay_at": "2026-11-08T01:21:18Z",
+    "surfaced_at": "2026-11-26T06:44:42Z",
+    "updated_at": "2026-11-26T06:44:42Z",
+    "decay_at": "2026-11-27T04:44:49Z",
     "status": "live",
     "promoted_signal_id": null
   }
