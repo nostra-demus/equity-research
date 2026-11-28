@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T16:28:33Z",
+  "generated_at": "2026-11-28T16:31:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1078,6 +1078,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-284",
+      "headline": "Myanmar Military Airstrike On School, Monastery Compound Kills At Least 30 In Magway Region",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/myanmar-military-airstrike-on-school-monastery-compound-kills-at-least-30-in-magway-region",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T15:54:39Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "A Myanmar military airstrike on a school and monastery compound killed at least 30 people, indicating an escalation of conflict with potential geopolitical and humanitarian impacts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A Myanmar military airstrike on a school and monastery compound killed at least 30 people, indicating an escalation of conflict with potential geopolitical and humanitarian impacts.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-279",
       "headline": "Myanmar air strike on wedding venue kills 20, including children: witnesses",
       "headline_en": null,
@@ -1875,55 +1918,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-251",
-      "headline": "Textron Unloads a Barely Profitable Industrial Business",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/11/28/textron-unloads-a-barely-profitable-industrial-business/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T13:08:02Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Textron is divesting a business unit to improve overall profitability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Textron is divesting a business unit to improve overall profitability.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Textron",
-          "ticker": "TXT",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -266361,76 +266355,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-bb6c79ef8ffe",
-      "idea_version": "IDEAV-2b7f7613125ccb57",
-      "idea_version_started_at": "2026-11-27T04:55:36Z",
-      "ticker": "BA",
-      "company": "Boeing",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing a major order for 20 long-range jets from Qantas provides a significant boost to the company's order backlog and long-term revenue visibility.",
-      "why_now": "The selection of Boeing for this order was reported on November 27, 2026, creating an immediate positive catalyst for the stock.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-dffde7f3c6b8"
-      ],
-      "primary_source_event_id": "EVT-dffde7f3c6b8",
-      "source_headlines": [
-        "Qantas Set to Pick Boeing for Bulk of 20 Long-Range Jet Order"
-      ],
-      "source_headline": "Qantas Set to Pick Boeing for Bulk of 20 Long-Range Jet Order",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-11-27/qantas-set-to-pick-boeing-for-bulk-of-20-long-range-jet-order",
-      "source_name": "Bloomberg",
-      "materiality_max": 91,
-      "newest_source_at": "2026-11-27T04:29:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-25T07:21:01Z",
-      "updated_at": "2026-11-27T04:55:36Z",
-      "decay_at": "2026-11-28T16:29:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-be284ed3fac6",
       "idea_version": "IDEAV-1583fac6f8fac5c4",
       "idea_version_started_at": "2026-11-28T00:15:06Z",
@@ -268937,6 +268861,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-bb6c79ef8ffe",
+      "idea_version": "IDEAV-2b7f7613125ccb57",
+      "idea_version_started_at": "2026-11-27T04:55:36Z",
+      "ticker": "BA",
+      "company": "Boeing",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a major order for 20 long-range jets from Qantas provides a significant boost to the company's order backlog and long-term revenue visibility.",
+      "why_now": "The selection of Boeing for this order was reported on November 27, 2026, creating an immediate positive catalyst for the stock.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dffde7f3c6b8"
+      ],
+      "primary_source_event_id": "EVT-dffde7f3c6b8",
+      "source_headlines": [
+        "Qantas Set to Pick Boeing for Bulk of 20 Long-Range Jet Order"
+      ],
+      "source_headline": "Qantas Set to Pick Boeing for Bulk of 20 Long-Range Jet Order",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-11-27/qantas-set-to-pick-boeing-for-bulk-of-20-long-range-jet-order",
+      "source_name": "Bloomberg",
+      "materiality_max": 91,
+      "newest_source_at": "2026-11-27T04:29:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-25T07:21:01Z",
+      "updated_at": "2026-11-27T04:55:36Z",
+      "decay_at": "2026-11-28T16:29:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-2d93368aeb39",
       "idea_version": "IDEAV-5aa762719f2d6b61",
       "idea_version_started_at": "2026-11-27T00:24:37Z",
@@ -271180,14 +271174,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 535,
+    "total_count": 536,
     "shown_count": 499,
-    "hidden_count": 36,
+    "hidden_count": 37,
     "side_counts": {
       "long": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       },
       "short": {
         "total_count": 269,
@@ -271211,6 +271205,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-bb6c79ef8ffe",
+        "idea_version": "IDEAV-2b7f7613125ccb57",
+        "idea_version_started_at": "2026-11-27T04:55:36Z",
+        "ticker": "BA",
+        "company": "Boeing",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Securing a major order for 20 long-range jets from Qantas provides a significant boost to the company's order backlog and long-term revenue visibility.",
+        "why_now": "The selection of Boeing for this order was reported on November 27, 2026, creating an immediate positive catalyst for the stock.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-dffde7f3c6b8"
+        ],
+        "primary_source_event_id": "EVT-dffde7f3c6b8",
+        "source_headlines": [
+          "Qantas Set to Pick Boeing for Bulk of 20 Long-Range Jet Order"
+        ],
+        "source_headline": "Qantas Set to Pick Boeing for Bulk of 20 Long-Range Jet Order",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-11-27/qantas-set-to-pick-boeing-for-bulk-of-20-long-range-jet-order",
+        "source_name": "Bloomberg",
+        "materiality_max": 91,
+        "newest_source_at": "2026-11-27T04:29:38Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-25T07:21:01Z",
+        "updated_at": "2026-11-27T04:55:36Z",
+        "decay_at": "2026-11-28T16:29:38Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-28T16:29:38Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4063eaebd6fd",
         "idea_version": "IDEAV-fb20f9812ace51f8",
@@ -304894,82 +304961,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-37a5e72c530e",
-        "idea_version": "IDEAV-49d4d2edc49bacec",
-        "idea_version_started_at": "2026-11-08T02:29:00Z",
-        "ticker": "BRK.B",
-        "company": "Berkshire Hathaway",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is actively deploying capital through share buybacks, signaling management's confidence in the intrinsic value of the business despite a 6% decline in Q3 operating profit.",
-        "why_now": "The news of continued buybacks under new CEO Greg Abel was reported on 2026-11-08.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b9308858ea90",
-          "EVT-b6d70e3515b9"
-        ],
-        "primary_source_event_id": "EVT-b9308858ea90",
-        "source_headlines": [
-          "Berkshire ramps up buybacks under new CEO Greg Abel as Q3 operating profit falls 6%",
-          "Berkshire surprised with record buybacks, but pace slowed as the stock rose"
-        ],
-        "source_headline": "Berkshire ramps up buybacks under new CEO Greg Abel as Q3 operating profit falls 6%",
-        "source_url": "https://www.businesstimes.com.sg/companies-markets/berkshire-ramps-buybacks-under-new-ceo-greg-abel-q3-operating-profit-falls-6",
-        "source_name": "The Business Times (Singapore)",
-        "materiality_max": 93,
-        "newest_source_at": "2026-11-08T01:55:15Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T02:29:00Z",
-        "updated_at": "2026-11-08T02:29:00Z",
-        "decay_at": "2026-11-09T13:55:15Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T03:13:09Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-c60431da8fec",
         "idea_version": "IDEAV-c0478129222e7d45",
         "idea_version_started_at": "2026-11-08T01:08:34Z",
@@ -308313,7 +308304,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2755,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -308332,9 +308323,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6270,
-    "news_picked_today": 490,
-    "news_dropped_today": 2890
+    "news_seen_today": 6295,
+    "news_picked_today": 497,
+    "news_dropped_today": 2908
   },
   "book_momentum": {
     "live_count": 8,
