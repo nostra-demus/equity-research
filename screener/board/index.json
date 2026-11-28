@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:00:50Z",
+  "generated_at": "2026-11-28T21:05:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1810,6 +1810,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-300",
+      "headline": "Hong Kong exchange to delist China Evergrande EV unit over missing earnings",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/markets/china-debt-crunch/hong-kong-exchange-to-delist-china-evergrande-ev-unit-over-missing-earnings",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T21:04:24Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "The Hong Kong Stock Exchange is delisting China Evergrande New Energy Vehicle Group due to failure to file financial reports.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "The Hong Kong Stock Exchange is delisting China Evergrande New Energy Vehicle Group due to failure to file financial reports.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Evergrande New Energy Vehicle Group",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-280",
       "headline": "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations",
       "headline_en": null,
@@ -1850,55 +1899,6 @@
       "companies": [
         {
           "name": "NLC India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-275",
-      "headline": "Capri Global Finance’s board approves proposal for making ₹200 cr investment in housing arm via rights issue",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/money-and-banking/capri-global-finances-board-approves-proposal-for-making-200-cr-investment-in-housing-arm-via-rights-issue/article71754856.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T15:06:35Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Capri Global Finance is investing 200 crore rupees into its housing finance subsidiary via a rights issue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Capri Global Finance is investing 200 crore rupees into its housing finance subsidiary via a rights issue.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Capri Global Finance",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -308319,9 +308319,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7004,
-    "news_picked_today": 577,
-    "news_dropped_today": 3356
+    "news_seen_today": 7012,
+    "news_picked_today": 579,
+    "news_dropped_today": 3362
   },
   "book_momentum": {
     "live_count": 8,
