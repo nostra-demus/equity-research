@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:50:48Z",
+  "generated_at": "2026-11-28T13:55:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1208,6 +1208,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-258",
+      "headline": "Tesla Files to Buy German Machine Maker EMAG’s Assets to Build Optimus Robots",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/11/28/tesla-files-to-buy-german-machine-maker-emags-assets-to-build-optimus-robots/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T13:53:45Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "Tesla is acquiring assets from German machine maker EMAG to support its Optimus robot production capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Tesla is acquiring assets from German machine maker EMAG to support its Optimus robot production capacity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": "TSLA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-005",
       "headline": "Citigroup’s $35 Billion Bookkeeping Snafu Sparks Shake-Up in Upper Ranks",
       "headline_en": null,
@@ -1899,60 +1948,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-193",
-      "headline": "Spain's NxN acquires hosting and services firm Occentus Networks",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/spains-nxn-acquires-hosting-and-services-firm-occentus-networks/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T08:00:29Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Spain's NxN has acquired hosting and services firm Occentus Networks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Spain's NxN has acquired hosting and services firm Occentus Networks.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NxN",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Occentus Networks",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -307932,9 +307927,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5802,
-    "news_picked_today": 413,
-    "news_dropped_today": 2499
+    "news_seen_today": 5813,
+    "news_picked_today": 417,
+    "news_dropped_today": 2506
   },
   "book_momentum": {
     "live_count": 8,
