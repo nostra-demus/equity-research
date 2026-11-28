@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T18:12:52Z",
+  "generated_at": "2026-11-28T18:22:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1231,6 +1231,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-294",
+      "headline": "Doctors Without Borders condemns Israeli drone strike that killed two staff in Gaza",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/doctors-without-borders-condemns-israeli-drone-strike-killed-two-staff",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T18:12:48Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "Escalation in the Gaza conflict involving the death of international aid workers increases geopolitical risk and potential diplomatic fallout.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Escalation in the Gaza conflict involving the death of international aid workers increases geopolitical risk and potential diplomatic fallout.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-289",
       "headline": "Dozens killed as Myanmar military strikes hit wedding venue and school",
       "headline_en": null,
@@ -1867,55 +1910,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-198",
-      "headline": "Looking for ‘hospitals near me’? Wait, medical services will come to you: Bajaj's ₹2,500-cr bet in healthcare innovation",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/looking-for-hospitals-near-me-wait-medical-services-will-come-to-you-bajajs-2-500-cr-bet-in-healthcare-innovation-11795853045677.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T08:14:11Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Bajaj announced ₹2,500 crore capital investment in healthcare operations, a material capex commitment signalling strategic diversification and capital redeployment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Bajaj announced ₹2,500 crore capital investment in healthcare operations, a material capex commitment signalling strategic diversification and capital redeployment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bajaj",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308397,9 +308391,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6540,
-    "news_picked_today": 535,
-    "news_dropped_today": 3098
+    "news_seen_today": 6553,
+    "news_picked_today": 540,
+    "news_dropped_today": 3106
   },
   "book_momentum": {
     "live_count": 8,
