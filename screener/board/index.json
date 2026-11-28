@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T13:56:24Z",
+  "generated_at": "2026-11-28T14:07:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1755,6 +1755,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-265",
+      "headline": "Bybit’s $1.4 billion hack postmortem is ready. You won’t get to see it.",
+      "headline_en": null,
+      "url": "https://www.coindesk.com/business/2026/11/28/bybit-s-usd1-4-billion-hack-postmortem-is-ready-you-won-t-get-to-see-it",
+      "source_name": "CoinDesk",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T14:00:00Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "Confirmation of a $1.4 billion hack at Bybit is a major operational and financial risk event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Confirmation of a $1.4 billion hack at Bybit is a major operational and financial risk event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bybit",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-236",
       "headline": "Nvidia Faces Yet Another Risk. Here's What It Means for Investors.",
       "headline_en": null,
@@ -1896,55 +1945,6 @@
           "name": "Tesla, Inc.",
           "ticker": "TSLA",
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-206",
-      "headline": "Adnoc channels Dh307 billion into UAE economy, targets another Dh220 billion over five years",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/energy/adnoc-channels-dh307-billion-into-uae-economy-targets-another-dh220-billion-over-five-years-1.500764022",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T08:21:35Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "Adnoc committed Dh220 billion (approximately $60 billion USD) in capital investment over five years.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Adnoc committed Dh220 billion (approximately $60 billion USD) in capital investment over five years.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adnoc",
-          "ticker": null,
-          "listing_country": "AE"
         }
       ],
       "size_bucket": "mega",
@@ -307927,9 +307927,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5813,
-    "news_picked_today": 417,
-    "news_dropped_today": 2506
+    "news_seen_today": 5848,
+    "news_picked_today": 425,
+    "news_dropped_today": 2533
   },
   "book_momentum": {
     "live_count": 8,
