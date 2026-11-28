@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T19:30:46Z",
+  "generated_at": "2026-11-28T19:41:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -267414,78 +267414,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-bacb61cda38f",
-      "idea_version": "IDEAV-e96dd7cea78d00e4",
-      "idea_version_started_at": "2026-11-27T08:52:50Z",
-      "ticker": "ENT",
-      "company": "Entain",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is settling a money laundering case for $185m, which will negatively impact cash flow and likely lead to increased regulatory scrutiny and compliance costs.",
-      "why_now": "The settlement was reported today, November 27, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0816e5d1aa53"
-      ],
-      "primary_source_event_id": "EVT-0816e5d1aa53",
-      "source_headlines": [
-        "Entain to settle AUSTRAC money laundering case for $185m"
-      ],
-      "source_headline": "Entain to settle AUSTRAC money laundering case for $185m",
-      "source_url": "https://www.afr.com/companies/games-and-wagering/entain-to-settle-austrac-money-laundering-case-for-185m-20261127-p61hzb?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-27T07:32:52Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-27T08:52:50Z",
-      "updated_at": "2026-11-27T08:52:50Z",
-      "decay_at": "2026-11-28T19:32:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a86d99f07b6a",
       "idea_version": "IDEAV-23157e143d658b76",
       "idea_version_started_at": "2026-11-28T16:10:58Z",
@@ -269267,6 +269195,78 @@
       "surfaced_at": "2026-11-27T08:52:50Z",
       "updated_at": "2026-11-27T08:52:50Z",
       "decay_at": "2026-11-28T19:26:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-bacb61cda38f",
+      "idea_version": "IDEAV-e96dd7cea78d00e4",
+      "idea_version_started_at": "2026-11-27T08:52:50Z",
+      "ticker": "ENT",
+      "company": "Entain",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is settling a money laundering case for $185m, which will negatively impact cash flow and likely lead to increased regulatory scrutiny and compliance costs.",
+      "why_now": "The settlement was reported today, November 27, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0816e5d1aa53"
+      ],
+      "primary_source_event_id": "EVT-0816e5d1aa53",
+      "source_headlines": [
+        "Entain to settle AUSTRAC money laundering case for $185m"
+      ],
+      "source_headline": "Entain to settle AUSTRAC money laundering case for $185m",
+      "source_url": "https://www.afr.com/companies/games-and-wagering/entain-to-settle-austrac-money-laundering-case-for-185m-20261127-p61hzb?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-27T07:32:52Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-27T08:52:50Z",
+      "updated_at": "2026-11-27T08:52:50Z",
+      "decay_at": "2026-11-28T19:32:52Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -271234,9 +271234,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 537,
+    "total_count": 538,
     "shown_count": 499,
-    "hidden_count": 38,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
         "total_count": 268,
@@ -271244,9 +271244,9 @@
         "hidden_count": 18
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -271265,6 +271265,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-bacb61cda38f",
+        "idea_version": "IDEAV-e96dd7cea78d00e4",
+        "idea_version_started_at": "2026-11-27T08:52:50Z",
+        "ticker": "ENT",
+        "company": "Entain",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is settling a money laundering case for $185m, which will negatively impact cash flow and likely lead to increased regulatory scrutiny and compliance costs.",
+        "why_now": "The settlement was reported today, November 27, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0816e5d1aa53"
+        ],
+        "primary_source_event_id": "EVT-0816e5d1aa53",
+        "source_headlines": [
+          "Entain to settle AUSTRAC money laundering case for $185m"
+        ],
+        "source_headline": "Entain to settle AUSTRAC money laundering case for $185m",
+        "source_url": "https://www.afr.com/companies/games-and-wagering/entain-to-settle-austrac-money-laundering-case-for-185m-20261127-p61hzb?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-27T07:32:52Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-27T08:52:50Z",
+        "updated_at": "2026-11-27T08:52:50Z",
+        "decay_at": "2026-11-28T19:32:52Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-28T19:32:52Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-73b4f77f750c",
         "idea_version": "IDEAV-18b108f3f3c4cc50",
@@ -308287,86 +308362,12 @@
         "archived_at": "2026-11-06T11:48:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-056be750d8b7",
-        "idea_version": "IDEAV-d64fff47a5008f07",
-        "idea_version_started_at": "2026-11-03T12:53:36Z",
-        "ticker": "01870",
-        "company": "Green Power GP",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The proposed rights issue (1 for 4) will cause significant equity dilution for existing shareholders.",
-        "why_now": "The filing was released today, November 3, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b516f0369323"
-        ],
-        "primary_source_event_id": "EVT-b516f0369323",
-        "source_headlines": [
-          "GREEN POWER GP (01870): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY FOUR (4) EXISTING SHARES HELD ON THE RECORD DATE"
-        ],
-        "source_headline": "GREEN POWER GP (01870): PROPOSED RIGHTS ISSUE ON THE BASIS OF ONE (1) RIGHTS SHARE FOR EVERY FOUR (4) EXISTING SHARES HELD ON THE RECORD DATE",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1103/2026110301014.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-03T08:43:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-03T12:53:36Z",
-        "updated_at": "2026-11-03T12:53:36Z",
-        "decay_at": "2026-11-04T20:43:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-06T11:48:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2757,
-    "live_count": 45,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -308385,9 +308386,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6674,
-    "news_picked_today": 556,
-    "news_dropped_today": 3211
+    "news_seen_today": 6695,
+    "news_picked_today": 559,
+    "news_dropped_today": 3215
   },
   "book_momentum": {
     "live_count": 8,
