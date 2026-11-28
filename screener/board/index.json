@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T22:50:34Z",
+  "generated_at": "2026-11-28T23:10:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -265357,77 +265357,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-26fd0025147c",
-      "idea_version": "IDEAV-79393b7c9f178a06",
-      "idea_version_started_at": "2026-11-27T17:45:35Z",
-      "ticker": "EQT",
-      "company": "EQT Corp",
-      "exchange": "NYSE",
-      "direction": "pair",
-      "pair_with": "RRC",
-      "reason": "The filing of a 425 form indicates a formal business combination process between EQT and Range Resources, creating a classic merger arbitrage opportunity where the spread between the offer price and current market price is the primary driver.",
-      "why_now": "The SEC filing on 2026-11-27 confirms the initiation of formal merger communications, making the deal active and actionable.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 75,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7ca227b11f62",
-        "EVT-e6485f0cdc41"
-      ],
-      "primary_source_event_id": "EVT-7ca227b11f62",
-      "source_headlines": [
-        "425 - EQT Corp (0000033213) (Filed by)",
-        "425 - RANGE RESOURCES CORP (0000315852) (Subject)"
-      ],
-      "source_headline": "425 - EQT Corp (0000033213) (Filed by)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/33213/000121390026124284/0001213900-26-124284-index.htm",
-      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-27T11:07:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-27T17:45:35Z",
-      "updated_at": "2026-11-27T17:45:35Z",
-      "decay_at": "2026-11-28T23:07:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0c63b840ab2f",
       "idea_version": "IDEAV-782f2217fca8a46a",
       "idea_version_started_at": "2026-11-27T19:37:04Z",
@@ -268271,6 +268200,77 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": false
+    },
+    {
+      "idea_id": "IDEA-26fd0025147c",
+      "idea_version": "IDEAV-79393b7c9f178a06",
+      "idea_version_started_at": "2026-11-27T17:45:35Z",
+      "ticker": "EQT",
+      "company": "EQT Corp",
+      "exchange": "NYSE",
+      "direction": "pair",
+      "pair_with": "RRC",
+      "reason": "The filing of a 425 form indicates a formal business combination process between EQT and Range Resources, creating a classic merger arbitrage opportunity where the spread between the offer price and current market price is the primary driver.",
+      "why_now": "The SEC filing on 2026-11-27 confirms the initiation of formal merger communications, making the deal active and actionable.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 75,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "pair_trade",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7ca227b11f62",
+        "EVT-e6485f0cdc41"
+      ],
+      "primary_source_event_id": "EVT-7ca227b11f62",
+      "source_headlines": [
+        "425 - EQT Corp (0000033213) (Filed by)",
+        "425 - RANGE RESOURCES CORP (0000315852) (Subject)"
+      ],
+      "source_headline": "425 - EQT Corp (0000033213) (Filed by)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/33213/000121390026124284/0001213900-26-124284-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-27T11:07:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-27T17:45:35Z",
+      "updated_at": "2026-11-27T17:45:35Z",
+      "decay_at": "2026-11-28T23:07:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     },
     {
       "idea_id": "IDEA-50f379c78b21",
@@ -271162,19 +271162,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 539,
-    "shown_count": 499,
-    "hidden_count": 40,
+    "total_count": 540,
+    "shown_count": 498,
+    "hidden_count": 42,
     "side_counts": {
       "long": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -271193,6 +271193,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-26fd0025147c",
+        "idea_version": "IDEAV-79393b7c9f178a06",
+        "idea_version_started_at": "2026-11-27T17:45:35Z",
+        "ticker": "EQT",
+        "company": "EQT Corp",
+        "exchange": "NYSE",
+        "direction": "pair",
+        "pair_with": "RRC",
+        "reason": "The filing of a 425 form indicates a formal business combination process between EQT and Range Resources, creating a classic merger arbitrage opportunity where the spread between the offer price and current market price is the primary driver.",
+        "why_now": "The SEC filing on 2026-11-27 confirms the initiation of formal merger communications, making the deal active and actionable.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 75,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "pair_trade",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7ca227b11f62",
+          "EVT-e6485f0cdc41"
+        ],
+        "primary_source_event_id": "EVT-7ca227b11f62",
+        "source_headlines": [
+          "425 - EQT Corp (0000033213) (Filed by)",
+          "425 - RANGE RESOURCES CORP (0000315852) (Subject)"
+        ],
+        "source_headline": "425 - EQT Corp (0000033213) (Filed by)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/33213/000121390026124284/0001213900-26-124284-index.htm",
+        "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-27T11:07:16Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-27T17:45:35Z",
+        "updated_at": "2026-11-27T17:45:35Z",
+        "decay_at": "2026-11-28T23:07:16Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-28T23:07:16Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-1820b9b947cf",
         "idea_version": "IDEAV-eec8c58793c7a0c7",
@@ -305256,79 +305330,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-0d5b2f83ac86",
-        "idea_version": "IDEAV-8d18eda4d4fef72d",
-        "idea_version_started_at": "2026-11-08T03:19:59Z",
-        "ticker": "9022.T",
-        "company": "Central Japan Railway Company",
-        "exchange": "Tokyo Stock Exchange",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Tokaido Shinkansen bullet trains have resumed normal operations after a quake, allowing for the restoration of passenger and freight services.",
-        "why_now": "The trains are back to normal operation, indicating an immediate return to business as usual.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 59,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7bfb0c1f23ae"
-        ],
-        "primary_source_event_id": "EVT-7bfb0c1f23ae",
-        "source_headlines": [
-          "BREAKING NEWS: Tokaido Shinkansen bullet trains resume normal operation after quake"
-        ],
-        "source_headline": "BREAKING NEWS: Tokaido Shinkansen bullet trains resume normal operation after quake",
-        "source_url": "https://english.kyodonews.net/articles/-/90723",
-        "source_name": "Kyodo News (Japan Wire)",
-        "materiality_max": 65,
-        "newest_source_at": "2026-11-08T02:11:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T03:19:59Z",
-        "updated_at": "2026-11-08T03:19:59Z",
-        "decay_at": "2026-11-09T14:11:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T03:59:25Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-c60431da8fec",
         "idea_version": "IDEAV-c0478129222e7d45",
         "idea_version_started_at": "2026-11-08T01:08:34Z",
@@ -308222,86 +308223,12 @@
         "archived_at": "2026-11-07T07:11:08Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-f8df37c71763",
-        "idea_version": "IDEAV-1e83532b24900bfb",
-        "idea_version_started_at": "2026-11-03T21:03:27Z",
-        "ticker": "CLX",
-        "company": "Clorox",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Rising operating costs are compressing margins, forcing the company to guide toward the low end of its previous earnings forecast.",
-        "why_now": "The guidance revision was disclosed on November 3, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4179f3920561"
-        ],
-        "primary_source_event_id": "EVT-4179f3920561",
-        "source_headlines": [
-          "Clorox Now Expects Earnings Near the Low End of Its Forecast as Costs Rise. Should Dividend Investors Be Worried?"
-        ],
-        "source_headline": "Clorox Now Expects Earnings Near the Low End of Its Forecast as Costs Rise. Should Dividend Investors Be Worried?",
-        "source_url": "https://www.nasdaq.com/articles/clorox-now-expects-earnings-near-low-end-its-forecast-costs-rise-should-dividend-investors",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-03T19:25:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-03T21:03:27Z",
-        "updated_at": "2026-11-03T21:03:27Z",
-        "decay_at": "2026-11-05T07:25:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-06T20:30:31Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2759,
-    "live_count": 42,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -308320,9 +308247,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7165,
-    "news_picked_today": 607,
-    "news_dropped_today": 3487
+    "news_seen_today": 7192,
+    "news_picked_today": 611,
+    "news_dropped_today": 3510
   },
   "book_momentum": {
     "live_count": 8,
