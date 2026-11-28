@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T15:08:22Z",
+  "generated_at": "2026-11-28T15:12:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261128-172",
@@ -1356,6 +1356,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261128-275",
+      "headline": "Capri Global Finance’s board approves proposal for making ₹200 cr investment in housing arm via rights issue",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/money-and-banking/capri-global-finances-board-approves-proposal-for-making-200-cr-investment-in-housing-arm-via-rights-issue/article71754856.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T15:06:35Z",
+      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
+      "prelim_note": "Capri Global Finance is investing 200 crore rupees into its housing finance subsidiary via a rights issue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Capri Global Finance is investing 200 crore rupees into its housing finance subsidiary via a rights issue.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capri Global Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261128-266",
       "headline": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
       "headline_en": null,
@@ -1897,56 +1946,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261128-236",
-      "headline": "Nvidia Faces Yet Another Risk. Here's What It Means for Investors.",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/11/28/nvidia-faces-yet-another-risk-here-s-what-it-means-for-investors/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T12:05:02Z",
-      "sweep_file": "screener/inbox/2026-11-28_sweep.json",
-      "prelim_note": "The headline indicates Nvidia faces a new risk, which could impact its revenue, margins, or operations, and is presented as a direct concern for investors.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "The headline indicates Nvidia faces a new risk, which could impact its revenue, margins, or operations, and is presented as a direct concern for investors.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308138,9 +308137,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5993,
-    "news_picked_today": 452,
-    "news_dropped_today": 2651
+    "news_seen_today": 6006,
+    "news_picked_today": 454,
+    "news_dropped_today": 2662
   },
   "book_momentum": {
     "live_count": 8,
