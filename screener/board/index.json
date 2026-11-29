@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T00:22:16Z",
+  "generated_at": "2026-11-29T00:36:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-002",
@@ -199,6 +199,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-009",
+      "headline": "Bank of America resets 2027 S&P 500 target after market pullback",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/stocks/bank-of-america-resets-2027-sp-500-target-after-market-pullback",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T00:33:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Bank of America updated its S&P 500 target, reflecting a shift in analyst expectations for the broader market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "Bank of America updated its S&P 500 target, reflecting a shift in analyst expectations for the broader market.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of America",
+          "ticker": "BAC",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-003",
       "headline": "Capital can flow out of economies where regulation is applied patchily: World Bank Group general counsel",
       "headline_en": null,
@@ -257,6 +306,49 @@
       "triage_score": 47,
       "triage_reason": "Military escalation in the Middle East involving missile attacks on Saudi infrastructure poses a significant risk to regional stability and energy markets.",
       "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-008",
+      "headline": "Iran war live: Tanker on fire in Hormuz as fighting in Yemen continues",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/liveblog/2026/11/29/iran-war-live-tanker-on-fire-in-hormuz-as-fighting-in-yemen-continues?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-11-29T00:00:47Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Active conflict and tanker fire in the Strait of Hormuz poses a significant threat to global energy supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Active conflict and tanker fire in the Strait of Hormuz poses a significant threat to global energy supply chains.",
+      "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 85,
       "rank_factors": {
@@ -308451,7 +308543,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5413,
+    "inbox_unconsumed": 5415,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -308460,9 +308552,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 36,
-    "news_picked_today": 7,
-    "news_dropped_today": 29
+    "news_seen_today": 52,
+    "news_picked_today": 9,
+    "news_dropped_today": 43
   },
   "book_momentum": {
     "live_count": 8,
