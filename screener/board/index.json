@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:15:42Z",
+  "generated_at": "2026-11-29T11:20:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -51,31 +51,80 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261129-197",
-      "headline": "Lodha Developers to invest over Rs 6,000 cr in FY27 on construction works",
+      "inbox_id": "INB-20261129-200",
+      "headline": "Vedanta Resources profit jumps nearly four fold to $2,139 million in April-September period",
       "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/services/property-/-cstruction/lodha-developers-to-invest-over-rs-6000-crore-in-fy27-to-boost-construction-and-strengthen-execution-capabilities/articleshow/136264427.cms",
-      "source_name": "The Economic Times",
+      "url": "https://www.cnbctv18.com/market/vedanta-resources-profit-jumps-nearly-four-fold-in-april-september-period-20043804.htm",
+      "source_name": "CNBC-TV18",
       "input_nature": "news_headline",
-      "found_at": "2026-11-29T10:24:01Z",
+      "found_at": "2026-11-29T11:11:00Z",
       "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Lodha Developers announced a capital expenditure of over Rs 6,000 crore for construction in FY27.",
+      "prelim_note": "Vedanta Resources reported a significant profit increase to $2,139 million for the April-September period.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Lodha Developers announced a capital expenditure of over Rs 6,000 crore for construction in FY27.",
+      "triage_reason": "Vedanta Resources reported a significant profit increase to $2,139 million for the April-September period.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 80,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta Resources",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-202",
+      "headline": "Lodha Developers To Invest Over Rs 6,000 Cr In FY27 On Construction Works",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/lodha-developers-to-invest-over-rs-6-000-cr-in-fy27-on-construction-works-12392319#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T10:36:02Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Lodha Developers announced a major capital expenditure of over Rs 6,000 crore for construction in FY27.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lodha Developers announced a major capital expenditure of over Rs 6,000 crore for construction in FY27.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -193,55 +242,6 @@
         },
         {
           "name": "ITC Hotels",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-168",
-      "headline": "Vedanta Resources profit jumps nearly fourfold to $2,139 million in Apr-Sep period",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/vedanta-resources-profit-jumps-nearly-fourfold-to-2139-million-in-apr-sep-period/article71757263.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T08:58:40Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Vedanta Resources reported a nearly fourfold profit increase to $2,139 million for the Apr-Sep period.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vedanta Resources reported a nearly fourfold profit increase to $2,139 million for the Apr-Sep period.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vedanta Resources",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -311331,9 +311331,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1529,
-    "news_picked_today": 293,
-    "news_dropped_today": 1052
+    "news_seen_today": 1548,
+    "news_picked_today": 300,
+    "news_dropped_today": 1064
   },
   "book_momentum": {
     "live_count": 8,
