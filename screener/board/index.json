@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T01:05:33Z",
+  "generated_at": "2026-11-29T01:15:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-002",
@@ -633,6 +633,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-020",
+      "headline": "Indore IMC Fines Five Industrial Units ₹4 Lakh For Pollution Violations, Seals Shops, Cafe And Hostel Kitchens Over Fire Safety Lapses",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/indore/indore-imc-fines-five-industrial-units-4-lakh-for-pollution-violations-seals-shops-cafe-and-hostel-kitchens-over-fire-safety-lapses",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T00:30:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Local industrial units fined for pollution and safety violations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "Local industrial units fined for pollution and safety violations.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-003",
       "headline": "Capital can flow out of economies where regulation is applied patchily: World Bank Group general counsel",
       "headline_en": null,
@@ -714,6 +757,104 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-021",
+      "headline": "₹59,999 for a cleaning robot? Haier's new machine can even wash its own mop",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/rs59999-for-a-cleaning-robot-haiers-new-machine-can-even-wash-its-own-mop-569976-2026-11-29?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T01:00:05Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Product launch announcement for a consumer appliance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Product launch announcement for a consumer appliance.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Haier",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-022",
+      "headline": "₹1.20 lakh for a Vivo phone? This 200MP camera flagship has a surprise for Indian buyers",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/rs1-20-lakh-for-a-vivo-phone-this-200mp-camera-flagship-has-a-surprise-for-indian-buyers-569990-2026-11-29?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T00:45:03Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Product launch announcement for a smartphone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Product launch announcement for a smartphone.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vivo",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308971,7 +309112,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5424,
+    "inbox_unconsumed": 5427,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -308980,9 +309121,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 102,
-    "news_picked_today": 18,
-    "news_dropped_today": 84
+    "news_seen_today": 120,
+    "news_picked_today": 22,
+    "news_dropped_today": 98
   },
   "book_momentum": {
     "live_count": 8,
