@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T23:16:21Z",
+  "generated_at": "2026-11-29T23:30:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-332",
@@ -294,6 +294,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-352",
+      "headline": "SpiceJet seeks 5,500 crore. Will investors bail out airline?",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/spicejet-seeks-5500-crore-will-investors-bail-out-airline/articleshow/136277842.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T23:11:19Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "SpiceJet is seeking 5,500 crore in funding, indicating significant financial distress and potential liquidity issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet is seeking 5,500 crore in funding, indicating significant financial distress and potential liquidity issues.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-347",
+      "headline": "Dangote Refinery Raises $2.04 Billion in Africa’s Biggest IPO",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-11-29/dangote-refinery-raises-2-04-billion-in-africa-s-biggest-ipo",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T23:00:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Dangote Refinery raised $2.04 billion in an IPO, marking a significant capital event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Dangote Refinery raised $2.04 billion in an IPO, marking a significant capital event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dangote Refinery",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1686,6 +1784,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-348",
+      "headline": "NOU: Removal from Official List",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NOU?key=2924-03168472-2A1713716",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-29T23:22:18Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "NOU is being removed from the official list, indicating a significant corporate event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "NOU is being removed from the official list, indicating a significant corporate event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NOU",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-345",
       "headline": "TTT: Pause in Trading [price-sensitive]",
       "headline_en": null,
@@ -1824,147 +1971,6 @@
         {
           "name": "HPC",
           "ticker": "HPC",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-280",
-      "headline": "Here's Where Most of Disney's 2026 Profit Growth Came From (Supporting a 33% Dividend Increase This Year)",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/heres-where-most-disneys-2026-profit-growth-came-supporting-33-dividend-increase-year",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T19:43:02Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Disney announced a 33% dividend increase, signaling strong cash flow and management confidence.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Disney announced a 33% dividend increase, signaling strong cash flow and management confidence.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Walt Disney",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-067",
-      "headline": "Rodrigo Duterte’s ICC trial to begin with former Philippine president facing crimes against humanity charges",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/world/2026/nov/29/ex-president-philippines-rodrigo-duterte-icc-trial-crimes-against-humanity-war-on-drugs",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T04:00:04Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "A former president facing crimes against humanity charges is a significant legal and political event that could impact the country's stability and international relations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "A former president facing crimes against humanity charges is a significant legal and political event that could impact the country's stability and international relations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-302",
-      "headline": "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ADA?key=2924-03168321-6A1357830",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-29T21:50:58Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Adaven completed the acquisition of Rainbow Nyco Mines, a corporate transaction that can change its asset base and outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Adaven completed the acquisition of Rainbow Nyco Mines, a corporate transaction that can change its asset base and outlook.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 12,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ADAVEN",
-          "ticker": "ADA",
           "listing_country": "AU"
         }
       ],
@@ -269458,79 +269464,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e0e4d2fdf192",
-      "idea_version": "IDEAV-a6fea02ee90159b9",
-      "idea_version_started_at": "2026-11-28T12:00:54Z",
-      "ticker": "BPCL",
-      "company": "Bharat Petroleum Corporation Ltd",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company's board approval of a ₹1.27 lakh crore investment in a new refinery and petrochemical complex significantly expands its long-term production capacity and downstream integration.",
-      "why_now": "The board approval was officially announced on 2026-11-28, signaling the commencement of a major multi-year capital expenditure cycle.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8439ce841a78",
-        "EVT-ff883aeadeac"
-      ],
-      "primary_source_event_id": "EVT-8439ce841a78",
-      "source_headlines": [
-        "BPCL board approves ₹1.27 lakh crore refinery, petrochemical complex in Andhra Pradesh",
-        "BPCL Shares In Focus As OMC Bets Rs 1.27 Lakh Crore On Andhra Pradesh Refinery"
-      ],
-      "source_headline": "BPCL board approves ₹1.27 lakh crore refinery, petrochemical complex in Andhra Pradesh",
-      "source_url": "https://www.businesstoday.in/latest/corporate/story/bpcl-board-approves-rs1-27-lakh-crore-refinery-petrochemical-complex-in-andhra-pradesh-570087-2026-11-28?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T11:19:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T08:51:06Z",
-      "updated_at": "2026-11-28T12:00:54Z",
-      "decay_at": "2026-11-29T23:19:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5cf633afaaf1",
       "idea_version": "IDEAV-0feb86b37961ee94",
       "idea_version_started_at": "2026-11-29T22:15:03Z",
@@ -272157,6 +272090,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e0e4d2fdf192",
+      "idea_version": "IDEAV-a6fea02ee90159b9",
+      "idea_version_started_at": "2026-11-28T12:00:54Z",
+      "ticker": "BPCL",
+      "company": "Bharat Petroleum Corporation Ltd",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company's board approval of a ₹1.27 lakh crore investment in a new refinery and petrochemical complex significantly expands its long-term production capacity and downstream integration.",
+      "why_now": "The board approval was officially announced on 2026-11-28, signaling the commencement of a major multi-year capital expenditure cycle.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8439ce841a78",
+        "EVT-ff883aeadeac"
+      ],
+      "primary_source_event_id": "EVT-8439ce841a78",
+      "source_headlines": [
+        "BPCL board approves ₹1.27 lakh crore refinery, petrochemical complex in Andhra Pradesh",
+        "BPCL Shares In Focus As OMC Bets Rs 1.27 Lakh Crore On Andhra Pradesh Refinery"
+      ],
+      "source_headline": "BPCL board approves ₹1.27 lakh crore refinery, petrochemical complex in Andhra Pradesh",
+      "source_url": "https://www.businesstoday.in/latest/corporate/story/bpcl-board-approves-rs1-27-lakh-crore-refinery-petrochemical-complex-in-andhra-pradesh-570087-2026-11-28?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T11:19:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T08:51:06Z",
+      "updated_at": "2026-11-28T12:00:54Z",
+      "decay_at": "2026-11-29T23:19:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-65b6b76d0ad6",
       "idea_version": "IDEAV-69920db460008c7f",
       "idea_version_started_at": "2026-11-27T22:50:45Z",
@@ -274400,14 +274406,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       },
       "short": {
         "total_count": 278,
@@ -274431,6 +274437,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e0e4d2fdf192",
+        "idea_version": "IDEAV-a6fea02ee90159b9",
+        "idea_version_started_at": "2026-11-28T12:00:54Z",
+        "ticker": "BPCL",
+        "company": "Bharat Petroleum Corporation Ltd",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company's board approval of a ₹1.27 lakh crore investment in a new refinery and petrochemical complex significantly expands its long-term production capacity and downstream integration.",
+        "why_now": "The board approval was officially announced on 2026-11-28, signaling the commencement of a major multi-year capital expenditure cycle.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8439ce841a78",
+          "EVT-ff883aeadeac"
+        ],
+        "primary_source_event_id": "EVT-8439ce841a78",
+        "source_headlines": [
+          "BPCL board approves ₹1.27 lakh crore refinery, petrochemical complex in Andhra Pradesh",
+          "BPCL Shares In Focus As OMC Bets Rs 1.27 Lakh Crore On Andhra Pradesh Refinery"
+        ],
+        "source_headline": "BPCL board approves ₹1.27 lakh crore refinery, petrochemical complex in Andhra Pradesh",
+        "source_url": "https://www.businesstoday.in/latest/corporate/story/bpcl-board-approves-rs1-27-lakh-crore-refinery-petrochemical-complex-in-andhra-pradesh-570087-2026-11-28?utm_source=rssfeed",
+        "source_name": "Business Today",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T11:19:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T08:51:06Z",
+        "updated_at": "2026-11-28T12:00:54Z",
+        "decay_at": "2026-11-29T23:19:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T23:19:30Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-efac80e28991",
         "idea_version": "IDEAV-2e3d7c534dddd9db",
@@ -309219,81 +309301,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f973c4b619c7",
-        "idea_version": "IDEAV-32b9c87a117f7800",
-        "idea_version_started_at": "2026-11-08T07:43:23Z",
-        "ticker": "3030",
-        "company": "Riyadh Cement",
-        "exchange": "Tadawul",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company delivered a 73.5% increase in Q3 net profits, signaling strong operational efficiency and pricing power in the Saudi construction market.",
-        "why_now": "The Q3-26 earnings announcement was released on November 8, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6cc48472a33f"
-        ],
-        "primary_source_event_id": "EVT-6cc48472a33f",
-        "source_headlines": [
-          "Riyadh Cement announces 73.5% leap in Q3-26 net profits"
-        ],
-        "source_headline": "Riyadh Cement announces 73.5% leap in Q3-26 net profits",
-        "source_url": "http://english.mubasher.info/news/4697944/Riyadh-Cement-announces-73-5-leap-in-Q3-26-net-profits",
-        "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T06:27:14Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T07:43:23Z",
-        "updated_at": "2026-11-08T07:43:23Z",
-        "decay_at": "2026-11-09T18:27:14Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T06:28:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-834405409b8b",
         "idea_version": "IDEAV-6722edeb07df63c0",
         "idea_version_started_at": "2026-11-08T05:48:41Z",
@@ -311454,7 +311461,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2792,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -311473,9 +311480,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10509,
-    "news_picked_today": 789,
-    "news_dropped_today": 3690
+    "news_seen_today": 10555,
+    "news_picked_today": 798,
+    "news_dropped_today": 3727
   },
   "book_momentum": {
     "live_count": 8,
