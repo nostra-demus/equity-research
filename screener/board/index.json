@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T17:18:00Z",
+  "generated_at": "2026-11-29T17:25:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -1826,6 +1826,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-252",
+      "headline": "Bajaj Finance approves $5 billion Euro Medium Term Note programme",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/bajaj-finance-5-billion-euro-medium-term-note-programme-20043897.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T17:03:38Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Bajaj Finance approved a $5 billion Euro Medium Term Note programme.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Bajaj Finance approved a $5 billion Euro Medium Term Note programme.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bajaj Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-231",
       "headline": "SP Group rejects Tata Trusts' capital reduction proposal, seeks Rs 25,000 crore via share buyback: Report",
       "headline_en": null,
@@ -1923,55 +1972,6 @@
           "name": "Tata Sons",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-198",
-      "headline": "Volkswagen faces ₹10,000-crore tax battle: What is case? Why has India rejected its Mercedes, BMW comparison?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/volkswagen-faces-10-000-crore-tax-battle-what-is-case-why-has-india-rejected-its-mercedes-bmw-comparison-11795946353580.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T10:47:41Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Volkswagen faces a tax dispute in India involving a claim of ₹10,000 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Volkswagen faces a tax dispute in India involving a claim of ₹10,000 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
         }
       ],
       "size_bucket": "large",
@@ -311559,9 +311559,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4583,
-    "news_picked_today": 485,
-    "news_dropped_today": 1891
+    "news_seen_today": 4746,
+    "news_picked_today": 498,
+    "news_dropped_today": 1935
   },
   "book_momentum": {
     "live_count": 8,
