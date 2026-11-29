@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:20:39Z",
+  "generated_at": "2026-11-29T06:26:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-118",
@@ -1803,6 +1803,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-130",
+      "headline": "‎WSM wins govt. project award to offer technical services",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1957246",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T09:13:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "WSM secured a government project award, which is a direct revenue-generating event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "WSM secured a government project award, which is a direct revenue-generating event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "WSM",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-108",
       "headline": "Gold price crash puts ₹23 trillion loan market under RBI scanner: What’s worrying the regulator",
       "headline_en": null,
@@ -1883,55 +1932,6 @@
       ],
       "issuer_linkage": "sector",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-079",
-      "headline": "Binance Widens Stock Trading in Push Into Traditional Finance",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-11-29/binance-widens-stock-trading-in-push-into-traditional-finance",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T04:10:17Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Binance is expanding its product offering into traditional finance, increasing its competitive reach.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Binance is expanding its product offering into traditional finance, increasing its competitive reach.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Binance",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -267223,75 +267223,6 @@
   "handoffs": [],
   "ideas": [
     {
-      "idea_id": "IDEA-d9881205f478",
-      "idea_version": "IDEAV-d7275faedef8649d",
-      "idea_version_started_at": "2026-11-27T19:37:04Z",
-      "ticker": "CDRO",
-      "company": "Codere Online Luxembourg, S.A.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has received a delisting notification, which typically precedes a total loss of liquidity and significant equity impairment.",
-      "why_now": "The delisting notice was filed on 2026-11-27, signaling immediate distress.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 78,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ccbf052a9c0c"
-      ],
-      "primary_source_event_id": "EVT-ccbf052a9c0c",
-      "source_headlines": [
-        "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)"
-      ],
-      "source_headline": "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1866782/000135445726001116/0001354457-26-001116-index.htm",
-      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-27T18:25:47Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-27T19:37:04Z",
-      "updated_at": "2026-11-27T19:37:04Z",
-      "decay_at": "2026-11-29T06:25:47Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-02e54803ac65",
       "idea_version": "IDEAV-08773e0c66ce4ce9",
       "idea_version_started_at": "2026-11-29T04:52:56Z",
@@ -270491,6 +270422,75 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-d9881205f478",
+      "idea_version": "IDEAV-d7275faedef8649d",
+      "idea_version_started_at": "2026-11-27T19:37:04Z",
+      "ticker": "CDRO",
+      "company": "Codere Online Luxembourg, S.A.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has received a delisting notification, which typically precedes a total loss of liquidity and significant equity impairment.",
+      "why_now": "The delisting notice was filed on 2026-11-27, signaling immediate distress.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 78,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ccbf052a9c0c"
+      ],
+      "primary_source_event_id": "EVT-ccbf052a9c0c",
+      "source_headlines": [
+        "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)"
+      ],
+      "source_headline": "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1866782/000135445726001116/0001354457-26-001116-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-27T18:25:47Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-27T19:37:04Z",
+      "updated_at": "2026-11-27T19:37:04Z",
+      "decay_at": "2026-11-29T06:25:47Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-26fd0025147c",
       "idea_version": "IDEAV-79393b7c9f178a06",
       "idea_version_started_at": "2026-11-27T17:45:35Z",
@@ -273589,9 +273589,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 543,
     "shown_count": 498,
-    "hidden_count": 44,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -273599,9 +273599,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -273620,6 +273620,78 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d9881205f478",
+        "idea_version": "IDEAV-d7275faedef8649d",
+        "idea_version_started_at": "2026-11-27T19:37:04Z",
+        "ticker": "CDRO",
+        "company": "Codere Online Luxembourg, S.A.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has received a delisting notification, which typically precedes a total loss of liquidity and significant equity impairment.",
+        "why_now": "The delisting notice was filed on 2026-11-27, signaling immediate distress.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 78,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ccbf052a9c0c"
+        ],
+        "primary_source_event_id": "EVT-ccbf052a9c0c",
+        "source_headlines": [
+          "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)"
+        ],
+        "source_headline": "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1866782/000135445726001116/0001354457-26-001116-index.htm",
+        "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-27T18:25:47Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-27T19:37:04Z",
+        "updated_at": "2026-11-27T19:37:04Z",
+        "decay_at": "2026-11-29T06:25:47Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T06:25:47Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fec1fab83fc8",
         "idea_version": "IDEAV-af95f14d1bf1664b",
@@ -310569,86 +310641,12 @@
         "archived_at": "2026-11-07T10:18:59Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-f1cc701b7807",
-        "idea_version": "IDEAV-2c6b111e90426c47",
-        "idea_version_started_at": "2026-11-04T06:42:55Z",
-        "ticker": "SUNPHARMA",
-        "company": "Sun Pharmaceutical Industries Limited",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company faces a production halt at a key facility due to quality lapses, which will directly impact revenue and margins for its eye-care product line.",
-        "why_now": "The exchange has officially sought clarification on the production halt as of 2026-11-04, confirming the regulatory risk is active.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8b351767c490"
-        ],
-        "primary_source_event_id": "EVT-8b351767c490",
-        "source_headlines": [
-          "Sun Pharmaceutical Industries Limited: The Exchange has sought clarification from Sun Pharmaceutical Industries Limited with respect to recent news item captioned India orders Sun Pharma to halt eye-care drug production at plant after quality lapses. The response from the Company is attached."
-        ],
-        "source_headline": "Sun Pharmaceutical Industries Limited: The Exchange has sought clarification from Sun Pharmaceutical Industries Limited with respect to recent news item captioned India orders Sun Pharma to halt eye-care drug production at plant after quality lapses. The response from the Company is attached.",
-        "source_url": "https://nsearchives.nseindia.com/corporate/SUNSEC_04112026100317_Reply_to_SEs_-_Rumour_Verification02112026.pdf",
-        "source_name": "BSE / NSE Exchange Filing",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-04T04:34:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-04T06:42:55Z",
-        "updated_at": "2026-11-04T06:42:55Z",
-        "decay_at": "2026-11-05T16:34:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-07T07:11:08Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2769,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -310667,9 +310665,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 675,
-    "news_picked_today": 147,
-    "news_dropped_today": 528
+    "news_seen_today": 692,
+    "news_picked_today": 149,
+    "news_dropped_today": 543
   },
   "book_momentum": {
     "live_count": 8,
