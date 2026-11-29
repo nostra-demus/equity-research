@@ -1,23 +1,23 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-05T06:02:09Z",
+  "archived_at": "2026-11-29T21:16:04Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-ae11504817ba",
-    "idea_version": "IDEAV-89565329d8e38640",
-    "idea_version_started_at": "2026-11-02T04:24:27Z",
-    "ticker": "JAL",
-    "company": "Japan Airlines",
-    "exchange": "TSE",
+    "idea_id": "IDEA-664fe983637d",
+    "idea_version": "IDEAV-d576cb9e59dcf069",
+    "idea_version_started_at": "2026-11-26T22:18:41Z",
+    "ticker": "NORSE",
+    "company": "Norse Atlantic Airways",
+    "exchange": null,
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "Japan Airlines reported a 42.2% drop in its net profit for the April-September period.",
-    "why_now": "The earnings report was released today, providing a current catalyst for the stock's performance.",
-    "conviction": 60,
+    "reason": "The company has suspended flights and issued a formal bankruptcy warning, indicating a high probability of equity wipeout.",
+    "why_now": "The distress signal was issued on 2026-11-26, making the insolvency risk immediate.",
+    "conviction": 80,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
@@ -36,7 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "price and market expectations",
+      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -49,31 +49,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "unknown",
-    "thesis_type": "company_specific",
+    "priced_in": "priced",
+    "thesis_type": "balance_sheet_survival",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-d1b6456ad044"
+      "EVT-86f72b9b2150"
     ],
-    "primary_source_event_id": "EVT-d1b6456ad044",
+    "primary_source_event_id": "EVT-86f72b9b2150",
     "source_headlines": [
-      "BREAKING NEWS: JAL's April-Sept. net profit drops 42.2% to 39.07 billion yen"
+      "Norse Atlantic suspends flights, warns of bankruptcy"
     ],
-    "source_headline": "BREAKING NEWS: JAL's April-Sept. net profit drops 42.2% to 39.07 billion yen",
-    "source_url": "https://english.kyodonews.net/articles/-/90110",
-    "source_name": "Kyodo News (Japan Wire)",
+    "source_headline": "Norse Atlantic suspends flights, warns of bankruptcy",
+    "source_url": "https://www.qatar-tribune.com/article/266681/business/norse-atlantic-suspends-flights-warns-of-bankruptcy",
+    "source_name": "Qatar Tribune — Business",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-02T03:08:01Z",
+    "newest_source_at": "2026-11-26T21:00:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-02T04:24:27Z",
-    "updated_at": "2026-11-02T04:24:27Z",
-    "decay_at": "2026-11-03T15:08:01Z",
+    "surfaced_at": "2026-11-26T19:19:48Z",
+    "updated_at": "2026-11-26T22:18:41Z",
+    "decay_at": "2026-11-28T09:00:00Z",
     "status": "live",
     "promoted_signal_id": null
   }

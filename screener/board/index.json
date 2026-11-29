@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T21:15:40Z",
+  "generated_at": "2026-11-29T21:16:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-283",
@@ -268396,6 +268396,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-fea5fd602449",
+      "idea_version": "IDEAV-6f884d123c0d9056",
+      "idea_version_started_at": "2026-11-29T21:15:58Z",
+      "ticker": "CGF",
+      "company": "Challenger Limited",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has received an updated takeover offer and has granted due diligence, signaling a high probability of a successful acquisition at a premium to the current market price.",
+      "why_now": "The exchange filing was released on 2026-11-29, making the M&A process active and immediate.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a103be230030"
+      ],
+      "primary_source_event_id": "EVT-a103be230030",
+      "source_headlines": [
+        "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]"
+      ],
+      "source_headline": "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CGF?key=2924-03168187-2A1713603",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-29T21:10:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T21:15:58Z",
+      "updated_at": "2026-11-29T21:15:58Z",
+      "decay_at": "2026-12-01T09:10:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-922fed18d3e7",
       "idea_version": "IDEAV-85dc9cd61b555d01",
       "idea_version_started_at": "2026-11-29T20:06:33Z",
@@ -272828,224 +272899,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-664fe983637d",
-      "idea_version": "IDEAV-d576cb9e59dcf069",
-      "idea_version_started_at": "2026-11-26T22:18:41Z",
-      "ticker": "NORSE",
-      "company": "Norse Atlantic Airways",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has suspended flights and issued a formal bankruptcy warning, indicating a high probability of equity wipeout.",
-      "why_now": "The distress signal was issued on 2026-11-26, making the insolvency risk immediate.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-86f72b9b2150"
-      ],
-      "primary_source_event_id": "EVT-86f72b9b2150",
-      "source_headlines": [
-        "Norse Atlantic suspends flights, warns of bankruptcy"
-      ],
-      "source_headline": "Norse Atlantic suspends flights, warns of bankruptcy",
-      "source_url": "https://www.qatar-tribune.com/article/266681/business/norse-atlantic-suspends-flights-warns-of-bankruptcy",
-      "source_name": "Qatar Tribune — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-26T21:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-26T19:19:48Z",
-      "updated_at": "2026-11-26T22:18:41Z",
-      "decay_at": "2026-11-28T09:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-1380244af27b",
-      "idea_version": "IDEAV-c36d7345b1c05491",
-      "idea_version_started_at": "2026-11-26T21:40:26Z",
-      "ticker": "ARMCO",
-      "company": "Saudi Aramco",
-      "exchange": "TADAWUL",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The strike on the Jazan refinery creates immediate operational disruption and potential supply chain constraints for Saudi Aramco's downstream refining capacity.",
-      "why_now": "The attack occurred on 2026-11-26, and the market has not yet fully digested the extent of the operational downtime.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-122821c48ed3"
-      ],
-      "primary_source_event_id": "EVT-122821c48ed3",
-      "source_headlines": [
-        "Strike on Saudi Jazan Refinery Halts Some Operations, Kills One"
-      ],
-      "source_headline": "Strike on Saudi Jazan Refinery Halts Some Operations, Kills One",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-11-26/strike-on-saudi-jazan-refinery-halts-some-operations-kills-one",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-26T21:05:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-26T21:40:26Z",
-      "updated_at": "2026-11-26T21:40:26Z",
-      "decay_at": "2026-11-28T09:05:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-e92c01041db0",
-      "idea_version": "IDEAV-078f81c713db72ee",
-      "idea_version_started_at": "2026-11-26T21:18:44Z",
-      "ticker": "2222",
-      "company": "Saudi Aramco",
-      "exchange": "Tadawul",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Operations at Saudi Aramco's Jazan refinery have been halted following an attack, which will disrupt its production and potentially impact revenue.",
-      "why_now": "The attack on the Jazan refinery and the subsequent halt in operations is a live event reported on November 26, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-55dee4dab961",
-        "EVT-23a53afabd7f"
-      ],
-      "primary_source_event_id": "EVT-55dee4dab961",
-      "source_headlines": [
-        "Saudi Arabia says operations at refinery in Jazan halted after attack",
-        "Attack on Saudi’s Jazan refinery kills one person, disrupts operations"
-      ],
-      "source_headline": "Saudi Arabia says operations at refinery in Jazan halted after attack",
-      "source_url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-arabia-says-operations-refinery-jazan-halted-after-attack",
-      "source_name": "Middle East Eye",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-26T20:34:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-26T21:18:44Z",
-      "updated_at": "2026-11-26T21:18:44Z",
-      "decay_at": "2026-11-28T08:34:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-aec8b5beea0b",
       "idea_version": "IDEAV-767971dba7c28d24",
       "idea_version_started_at": "2026-11-27T06:36:29Z",
@@ -274639,9 +274492,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 556,
     "shown_count": 498,
-    "hidden_count": 61,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
         "total_count": 280,
@@ -274649,23 +274502,23 @@
         "hidden_count": 30
       },
       "short": {
-        "total_count": 281,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 28
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2183,
-      "oldest_retained_at": "2026-11-03T15:08:01Z",
+      "evicted_count": 2186,
+      "oldest_retained_at": "2026-11-03T17:00:12Z",
       "side_counts": {
         "long": {
           "evicted_count": 1388,
           "oldest_retained_at": "2026-11-08T02:38:00Z"
         },
         "short": {
-          "evicted_count": 797,
-          "oldest_retained_at": "2026-11-03T15:08:01Z"
+          "evicted_count": 800,
+          "oldest_retained_at": "2026-11-03T17:00:12Z"
         }
       }
     },
@@ -278979,8 +278832,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-11-28T09:05:21Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-11-29T21:16:04Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -279055,8 +278908,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-11-28T09:00:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-11-29T21:16:04Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -279131,8 +278984,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-11-28T08:34:34Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-11-29T21:16:04Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -311690,8 +311543,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2786,
-    "live_count": 43,
+    "surfaced_total": 2787,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
