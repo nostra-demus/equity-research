@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T09:12:15Z",
+  "generated_at": "2026-11-29T09:15:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-168",
@@ -727,6 +727,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-174",
+      "headline": "Valplast Technologies Secures ₹5 Crore Arbitration Settlement, Gammon Engineers To Pay Within 60 Days",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/valplast-technologies-secures-5-crore-arbitration-settlement-gammon-engineers-to-pay-within-60-days",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T08:33:39Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Valplast Technologies secured a 50 million INR settlement, which is material for a small-cap entity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Valplast Technologies secured a 50 million INR settlement, which is material for a small-cap entity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Valplast Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1896,55 +1945,6 @@
       ],
       "issuer_linkage": "primary",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-037",
-      "headline": "Israel coalition talks: Netanyahu proposes power-sharing deal with Eisenkot",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/mena/israel-coalition-talks-netanyahu-proposes-power-sharing-deal-with-eisenkot-1.500764661",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T01:49:26Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "The proposal of a power-sharing deal involving Benjamin Netanyahu and Gadi Eisenkot represents a significant potential shift in Israeli political stability and governance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The proposal of a power-sharing deal involving Benjamin Netanyahu and Gadi Eisenkot represents a significant potential shift in Israeli political stability and governance.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Benjamin Netanyahu",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -311034,9 +311034,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1246,
-    "news_picked_today": 228,
-    "news_dropped_today": 844
+    "news_seen_today": 1262,
+    "news_picked_today": 231,
+    "news_dropped_today": 857
   },
   "book_momentum": {
     "live_count": 8,
