@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:06:58Z",
+  "generated_at": "2026-11-29T20:10:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -1138,6 +1138,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-280",
+      "headline": "Here's Where Most of Disney's 2026 Profit Growth Came From (Supporting a 33% Dividend Increase This Year)",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/heres-where-most-disneys-2026-profit-growth-came-supporting-33-dividend-increase-year",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T19:43:02Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Disney announced a 33% dividend increase, signaling strong cash flow and management confidence.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Disney announced a 33% dividend increase, signaling strong cash flow and management confidence.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Walt Disney",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-067",
       "headline": "Rodrigo Duterte’s ICC trial to begin with former Philippine president facing crimes against humanity charges",
       "headline_en": null,
@@ -1931,49 +1980,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-015",
-      "headline": "Iran war live: Iranian currency plunges to record low as inflation and sanctions intensify",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/abnews/iran-us-israel-war-live-latest-updates",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T00:46:47Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "The Iranian currency has hit a record low amid intensifying sanctions and conflict, signaling significant macroeconomic instability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The Iranian currency has hit a record low amid intensifying sanctions and conflict, signaling significant macroeconomic instability.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -311633,9 +311639,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 9435,
-    "news_picked_today": 586,
-    "news_dropped_today": 3183
+    "news_seen_today": 9450,
+    "news_picked_today": 590,
+    "news_dropped_today": 3194
   },
   "book_momentum": {
     "live_count": 8,
