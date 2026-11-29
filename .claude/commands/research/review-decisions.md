@@ -224,6 +224,19 @@ Judge using the forecast's `time_window`, `confirmation_trigger`, `falsification
 
 **Link every row to its ledger entry.** Each `forecast_results` element MUST also carry `forecast_index` — the 1-based position of the entry in the record's `forecast_ledger` — and SHOULD copy the `prediction` text verbatim. `decision_record.json` is immutable, so this review is the only place the forecast is ever settled: the overdue check (AS — `scripts/overdue_checks.py`, the `/research:track` dashboard and the cockpit's "needs attention" list) and `/research:calibrate` both join results back to the ledger by `forecast_index`, a `forecast #N` reference, or identical prediction text — never by array position. A row that matches none of those resolves nothing, and its forecast keeps reading "overdue". If a later review cannot re-assess a forecast an earlier review already settled, carry the earlier `confirmed` / `falsified` / `expired` status forward with its original evidence rather than downgrading it to `not assessable` — a walked-back resolution is reported as a CONTRADICTION for a human to adjudicate.
 
+**Own any verdict reversal — never silently flip a `confirmed` into a `falsified` (or back).** A forecast's directional verdict is the record of whether the engine was right. If an earlier review settled a forecast `confirmed` and new evidence now makes it `falsified` (or the reverse), you MAY record the reversal — the engine is allowed to change its mind when the facts change — but the reversing `forecast_results` row MUST own it with a `supersedes_prior_resolution` object:
+
+```json
+"supersedes_prior_resolution": {
+  "prior_status": "confirmed",
+  "prior_review_date": "2026-08-21",
+  "reason": "the FY2026 10-Q printed strict net debt/EBITDA at 1.08x vs the 1.02x the 30d review read off a vendor estimate — the earlier read used the wrong number",
+  "error_class": "bad extraction"
+}
+```
+
+`prior_status` and `prior_review_date` name the verdict you are overturning; `reason` is a specific, dated explanation of why it changed; `error_class` is the `CLAUDE.md` §20 error taxonomy label for *why the earlier read was wrong* (`bad extraction`, `stale data`, `bad math`, `timing error`, `exogenous shock`, …). Without this object the reversal is a **silent contradiction**: `decision_record.json` is immutable and `/research:calibrate` scores the LATEST review, so an unacknowledged flip quietly rewrites a recorded miss into a hit (or a hit into a miss) and changes the Brier sample with no trace — the exact self-deception §19 ("the engine must be able to learn from being wrong") exists to prevent. Check **BR** (`scripts/overdue_checks.py`, reported by `/research:eval` and `/research:track`) surfaces every unacknowledged directional reversal as a CONTRADICTION for a human to adjudicate; an acknowledged one is a documented self-correction and is not flagged. This refines the carry-forward rule above: carry a settled verdict forward unchanged when you *cannot* re-assess it, and when you *can* and it genuinely flips, reverse it openly with `supersedes_prior_resolution` — never overwrite it in silence.
+
 ## 7. Classify thesis status (`thesis_status`)
 
 One of: `on-track`, `at-risk`, `confirmed`, `broken`, `expired` (§8). Base it on the original thesis, the kill criteria (did any trigger?), the forecast results, catalyst/risk evidence, the decision-record `notes`, and `final_thesis.md` Part I. Answer the §7 review questions in `lessons`.

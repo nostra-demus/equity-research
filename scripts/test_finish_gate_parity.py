@@ -107,6 +107,12 @@ RETROSPECTIVE_ONLY = {
         "Advisory overdue check — fires when a kill-criterion's own monitor event has elapsed "
         "unchecked, at review time, not at publish; advisory by construction, so not a finish-gate "
         "detector.",
+    "eval_br_forecast_resolution_reversal":
+        "CLAUDE.md §3/§19/§20 ADVISORY review-consistency check — fires when a forecast's directional "
+        "verdict (confirmed↔falsified) reverses across outcome reviews. A reversal needs >=2 reviews, "
+        "which a freshly-finishing /research:full run never has (it has none at publish), so it cannot "
+        "run in the per-thesis finish gate; it fires at review time over the data stream, advisory by "
+        "construction (never fatal), like AS/AW. The forward fix is the review-decisions authoring rule.",
     "eval_statistic_label":
         "A PREVENTIVE check over 02's markdown prose (the min-max range printed under the word "
         "'percentile'); the thesis finish gate enforces valuation basis through the sidecar "
