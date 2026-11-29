@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-11-29T01:16:16Z",
+  "generated_at": "2026-11-29T01:21:53Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261129-024",
+      "headline": "Iran used Starlink in attacks on US forces: Reports",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/west-asia/iran-used-starlink-in-attacks-on-us-forces-reports-4235130",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T01:07:30Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Reports indicate Starlink technology was utilized in attacks on US forces, creating significant geopolitical and regulatory risk for SpaceX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reports indicate Starlink technology was utilized in attacks on US forces, creating significant geopolitical and regulatory risk for SpaceX.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261129-002",
       "headline": "Iran used Musk’s Starlink in attacks on US forces, report says",
@@ -756,6 +806,55 @@
       ],
       "issuer_linkage": "sector",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-023",
+      "headline": "Trump-backed World Liberty crypto token falls around 50% overnight: What we know so far",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/trumpbacked-world-liberty-crypto-token-falls-around-50-overnight-what-we-know-so-far-11795914486833.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T01:13:17Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "The World Liberty crypto token experienced a 50% price decline, reflecting significant volatility and negative sentiment in the crypto sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "The World Liberty crypto token experienced a 50% price decline, reflecting significant volatility and negative sentiment in the crypto sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "World Liberty Financial",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -309037,7 +309136,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5427,
+    "inbox_unconsumed": 5429,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -309046,9 +309145,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 120,
-    "news_picked_today": 22,
-    "news_dropped_today": 98
+    "news_seen_today": 130,
+    "news_picked_today": 24,
+    "news_dropped_today": 106
   },
   "book_momentum": {
     "live_count": 8,
