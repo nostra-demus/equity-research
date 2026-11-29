@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:27:38Z",
+  "generated_at": "2026-11-29T16:37:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -1676,6 +1676,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-247",
+      "headline": "QFZ, BYD sign MoU to establish regional hub, advance sustainable mobility",
+      "headline_en": null,
+      "url": "https://www.gulf-times.com/article/739222/business/qfz-byd-sign-mou-to-establish-regional-hub-advance-sustainable-mobility",
+      "source_name": "Gulf Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T16:25:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "BYD signed an MoU to establish a regional hub in Qatar, representing a significant capital investment and expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "BYD signed an MoU to establish a regional hub in Qatar, representing a significant capital investment and expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BYD",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-141",
       "headline": "European rivals jockeying for BP's North Sea empire",
       "headline_en": null,
@@ -1921,56 +1971,6 @@
           "name": "IKEA",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-156",
-      "headline": "Autos: VW und indischer Staat streiten über Milliarden-Zölle",
-      "headline_en": "Cars: VW and Indian state dispute billions in customs duties",
-      "url": "https://www.handelsblatt.com/unternehmen/industrie/autos-vw-und-indischer-staat-streiten-ueber-milliarden-zoelle/100273507.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T07:56:20Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Volkswagen is in a dispute with the Indian state over billions in customs duties, posing a significant financial and regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Volkswagen is in a dispute with the Indian state over billions in customs duties, posing a significant financial and regulatory risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 2,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen AG",
-          "ticker": "VOW3",
-          "listing_country": "DE"
         }
       ],
       "size_bucket": "large",
@@ -269904,78 +269904,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cbee0718ee83",
-      "idea_version": "IDEAV-345da0c71e1dea83",
-      "idea_version_started_at": "2026-11-28T05:04:26Z",
-      "ticker": "INDIGO",
-      "company": "InterGlobe Aviation",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Adani Enterprises entering the aviation sector threatens the market share and pricing power of the current IndiGo duopoly.",
-      "why_now": "The company is seeking government approval for this entry as of November 28, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8df06d591ee9"
-      ],
-      "primary_source_event_id": "EVT-8df06d591ee9",
-      "source_headlines": [
-        "More airlines, more choice? Adani seeks govt nod to invest in aviation, challenge Air India-IndiGo duopoly"
-      ],
-      "source_headline": "More airlines, more choice? Adani seeks govt nod to invest in aviation, challenge Air India-IndiGo duopoly",
-      "source_url": "https://www.businesstoday.in/latest/corporate/story/more-airlines-more-choice-adani-seeks-govt-nod-to-invest-in-aviation-challenge-air-india-indigo-duopoly-570051-2026-11-28?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "materiality_max": 88,
-      "newest_source_at": "2026-11-28T04:36:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T05:04:26Z",
-      "updated_at": "2026-11-28T05:04:26Z",
-      "decay_at": "2026-11-29T16:36:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1c92a18b38ae",
       "idea_version": "IDEAV-417c6453554bbb69",
       "idea_version_started_at": "2026-11-29T07:17:35Z",
@@ -273901,6 +273829,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-cbee0718ee83",
+      "idea_version": "IDEAV-345da0c71e1dea83",
+      "idea_version_started_at": "2026-11-28T05:04:26Z",
+      "ticker": "INDIGO",
+      "company": "InterGlobe Aviation",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Adani Enterprises entering the aviation sector threatens the market share and pricing power of the current IndiGo duopoly.",
+      "why_now": "The company is seeking government approval for this entry as of November 28, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8df06d591ee9"
+      ],
+      "primary_source_event_id": "EVT-8df06d591ee9",
+      "source_headlines": [
+        "More airlines, more choice? Adani seeks govt nod to invest in aviation, challenge Air India-IndiGo duopoly"
+      ],
+      "source_headline": "More airlines, more choice? Adani seeks govt nod to invest in aviation, challenge Air India-IndiGo duopoly",
+      "source_url": "https://www.businesstoday.in/latest/corporate/story/more-airlines-more-choice-adani-seeks-govt-nod-to-invest-in-aviation-challenge-air-india-indigo-duopoly-570051-2026-11-28?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 88,
+      "newest_source_at": "2026-11-28T04:36:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T05:04:26Z",
+      "updated_at": "2026-11-28T05:04:26Z",
+      "decay_at": "2026-11-29T16:36:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3060680a62c4",
       "idea_version": "IDEAV-b26b3339670e4fa1",
       "idea_version_started_at": "2026-11-28T04:30:48Z",
@@ -274489,9 +274489,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 498,
-    "hidden_count": 58,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -274499,9 +274499,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 280,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 31
       }
     },
     "retention": {
@@ -274520,6 +274520,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cbee0718ee83",
+        "idea_version": "IDEAV-345da0c71e1dea83",
+        "idea_version_started_at": "2026-11-28T05:04:26Z",
+        "ticker": "INDIGO",
+        "company": "InterGlobe Aviation",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Adani Enterprises entering the aviation sector threatens the market share and pricing power of the current IndiGo duopoly.",
+        "why_now": "The company is seeking government approval for this entry as of November 28, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8df06d591ee9"
+        ],
+        "primary_source_event_id": "EVT-8df06d591ee9",
+        "source_headlines": [
+          "More airlines, more choice? Adani seeks govt nod to invest in aviation, challenge Air India-IndiGo duopoly"
+        ],
+        "source_headline": "More airlines, more choice? Adani seeks govt nod to invest in aviation, challenge Air India-IndiGo duopoly",
+        "source_url": "https://www.businesstoday.in/latest/corporate/story/more-airlines-more-choice-adani-seeks-govt-nod-to-invest-in-aviation-challenge-air-india-indigo-duopoly-570051-2026-11-28?utm_source=rssfeed",
+        "source_name": "Business Today",
+        "materiality_max": 88,
+        "newest_source_at": "2026-11-28T04:36:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T05:04:26Z",
+        "updated_at": "2026-11-28T05:04:26Z",
+        "decay_at": "2026-11-29T16:36:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T16:36:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3060680a62c4",
         "idea_version": "IDEAV-b26b3339670e4fa1",
@@ -311458,85 +311533,12 @@
         "archived_at": "2026-11-08T16:48:58Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-9e168a4e0799",
-        "idea_version": "IDEAV-f171ecf4e8e8da71",
-        "idea_version_started_at": "2026-11-05T20:09:05Z",
-        "ticker": "MRVL",
-        "company": "Marvell Technology",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The $115 billion acquisition of Lumentum represents a massive premium and significant dilution risk for Marvell shareholders in a high-valuation environment.",
-        "why_now": "The deal was announced today, November 5, 2026, and typically triggers a sell-off in the acquirer's stock due to the size of the transaction.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 69,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 23,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7688296e55b2"
-        ],
-        "primary_source_event_id": "EVT-7688296e55b2",
-        "source_headlines": [
-          "Marvell agrees to buy Lumentum in $115B stock deal"
-        ],
-        "source_headline": "Marvell agrees to buy Lumentum in $115B stock deal",
-        "source_url": "https://www.manufacturingdive.com/news/marvell-lumentum-115b-stock-deal-ai-data-centers/873783/",
-        "source_name": "Manufacturing Dive",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-05T16:09:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-03T21:03:27Z",
-        "updated_at": "2026-11-05T20:09:05Z",
-        "decay_at": "2026-11-07T04:09:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-08T16:29:37Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2783,
-    "live_count": 44,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -311555,9 +311557,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4437,
-    "news_picked_today": 465,
-    "news_dropped_today": 1817
+    "news_seen_today": 4456,
+    "news_picked_today": 469,
+    "news_dropped_today": 1832
   },
   "book_momentum": {
     "live_count": 8,
