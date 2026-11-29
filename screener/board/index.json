@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T12:06:30Z",
+  "generated_at": "2026-11-29T12:13:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -46,6 +46,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-210",
+      "headline": "NTPC plans 4.8 GW of fresh thermal capacity; to float tenders by H1 FY28",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/ntpc-plans-48-gw-of-fresh-thermal-capacity-to-float-tenders-by-h1-fy28/article71757405.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T12:05:23Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "NTPC announced a major capacity expansion plan of 4.8 GW of new thermal power.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NTPC announced a major capacity expansion plan of 4.8 GW of new thermal power.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NTPC",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-208",
+      "headline": "Lodha Developers to invest over ₹6,000 crore in FY27 on construction works",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/real-estate/lodha-developers-to-invest-over-6000-crore-in-fy27-on-construction-works/article71757371.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T12:01:21Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Lodha Developers announced a significant capital expenditure plan of over ₹6,000 crore for FY27 construction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lodha Developers announced a significant capital expenditure plan of over ₹6,000 crore for FY27 construction.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Macrotech Developers",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -188,55 +286,6 @@
       "companies": [
         {
           "name": "Lodha Developers",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-189",
-      "headline": "NTPC plans 4.8 GW of fresh thermal capacity; to float tenders by H1 FY28",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/energy/power/ntpc-plans-4-8-gw-of-fresh-thermal-capacity-to-float-tenders-by-h1-fy28/articleshow/136264036.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:58:47Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "NTPC announced a major 4.8 GW thermal capacity expansion plan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "NTPC announced a major 4.8 GW thermal capacity expansion plan.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NTPC",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -1904,55 +1953,6 @@
       "companies": [
         {
           "name": "Hindustan Copper",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-131",
-      "headline": "RailTel Bags ₹145.75 Crore Order From Northern Railway, Communication Network To Get Major Upgrade",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/railtel-bags-14575-crore-order-from-northern-railway-communication-network-to-get-major-upgrade",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T06:13:11Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "RailTel secured a new order worth ₹145.75 crore from Northern Railway.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "RailTel secured a new order worth ₹145.75 crore from Northern Railway.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "RailTel Corporation of India",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -267882,76 +267882,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1d0bde7005f1",
-      "idea_version": "IDEAV-60891f198a1bd8e2",
-      "idea_version_started_at": "2026-11-28T00:51:27Z",
-      "ticker": "VVOS",
-      "company": "Vivos Therapeutics, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Vivos Therapeutics faces potential delisting from Nasdaq, which could severely impact its liquidity and investor confidence.",
-      "why_now": "The company received a Staff Determination for Nasdaq Delisting on November 28, 2026, and has requested a hearing, indicating an active and immediate threat.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5318a7146c45"
-      ],
-      "primary_source_event_id": "EVT-5318a7146c45",
-      "source_headlines": [
-        "Vivos Therapeutics, Inc. Received Staff Determination for Nasdaq Delisting and Requested Hearing"
-      ],
-      "source_headline": "Vivos Therapeutics, Inc. Received Staff Determination for Nasdaq Delisting and Requested Hearing",
-      "source_url": "https://www.nasdaq.com/articles/vivos-therapeutics-inc-received-staff-determination-nasdaq-delisting-and-requested-hearing",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T00:08:39Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T00:51:27Z",
-      "updated_at": "2026-11-28T00:51:27Z",
-      "decay_at": "2026-11-29T12:08:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-bcf3e551052e",
       "idea_version": "IDEAV-c331877bc6fbfcaa",
       "idea_version_started_at": "2026-11-29T05:28:08Z",
@@ -268302,76 +268232,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-be284ed3fac6",
-      "idea_version": "IDEAV-1583fac6f8fac5c4",
-      "idea_version_started_at": "2026-11-28T00:15:06Z",
-      "ticker": "TU",
-      "company": "Telus",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Divesting non-core health, agriculture, and venture capital divisions allows the company to focus on its core telecommunications business and potentially unlock value through asset sales.",
-      "why_now": "The strategic review was confirmed on 2026-11-28, signaling an active process to monetize these segments.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e8c5f419d27e"
-      ],
-      "primary_source_event_id": "EVT-e8c5f419d27e",
-      "source_headlines": [
-        "Telus picks up pace on sale of health, agriculture and VC divisions"
-      ],
-      "source_headline": "Telus picks up pace on sale of health, agriculture and VC divisions",
-      "source_url": "https://www.theglobeandmail.com/business/article-telus-divestiture-plan-health-agriculture-vc-divisions/",
-      "source_name": "The Globe and Mail",
-      "materiality_max": 88,
-      "newest_source_at": "2026-11-28T00:08:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T00:15:06Z",
-      "updated_at": "2026-11-28T00:15:06Z",
-      "decay_at": "2026-11-29T12:08:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3bae83414ecf",
       "idea_version": "IDEAV-984f3f130da0fd9a",
       "idea_version_started_at": "2026-11-28T03:35:54Z",
@@ -268436,76 +268296,6 @@
       "surfaced_at": "2026-11-28T03:35:54Z",
       "updated_at": "2026-11-28T03:35:54Z",
       "decay_at": "2026-11-29T14:40:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-dd257424763b",
-      "idea_version": "IDEAV-9159e34d996a5a19",
-      "idea_version_started_at": "2026-11-28T00:51:27Z",
-      "ticker": "SXTP",
-      "company": "60 Degrees Pharmaceuticals, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "60 Degrees Pharmaceuticals received a Nasdaq Staff Determination Letter regarding its stockholders’ equity requirement, signaling a risk of delisting.",
-      "why_now": "The company received the determination letter on November 28, 2026, creating an immediate concern about its listing status.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f87392b3ec98"
-      ],
-      "primary_source_event_id": "EVT-f87392b3ec98",
-      "source_headlines": [
-        "60 Degrees Pharmaceuticals, Inc. Received Nasdaq Staff Determination Letter Regarding Stockholders’ Equity Requirement"
-      ],
-      "source_headline": "60 Degrees Pharmaceuticals, Inc. Received Nasdaq Staff Determination Letter Regarding Stockholders’ Equity Requirement",
-      "source_url": "https://www.nasdaq.com/articles/60-degrees-pharmaceuticals-inc-received-nasdaq-staff-determination-letter-regarding",
-      "source_name": "Nasdaq",
-      "materiality_max": 84,
-      "newest_source_at": "2026-11-28T00:08:39Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T00:51:27Z",
-      "updated_at": "2026-11-28T00:51:27Z",
-      "decay_at": "2026-11-29T12:08:39Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -271380,6 +271170,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-1d0bde7005f1",
+      "idea_version": "IDEAV-60891f198a1bd8e2",
+      "idea_version_started_at": "2026-11-28T00:51:27Z",
+      "ticker": "VVOS",
+      "company": "Vivos Therapeutics, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Vivos Therapeutics faces potential delisting from Nasdaq, which could severely impact its liquidity and investor confidence.",
+      "why_now": "The company received a Staff Determination for Nasdaq Delisting on November 28, 2026, and has requested a hearing, indicating an active and immediate threat.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5318a7146c45"
+      ],
+      "primary_source_event_id": "EVT-5318a7146c45",
+      "source_headlines": [
+        "Vivos Therapeutics, Inc. Received Staff Determination for Nasdaq Delisting and Requested Hearing"
+      ],
+      "source_headline": "Vivos Therapeutics, Inc. Received Staff Determination for Nasdaq Delisting and Requested Hearing",
+      "source_url": "https://www.nasdaq.com/articles/vivos-therapeutics-inc-received-staff-determination-nasdaq-delisting-and-requested-hearing",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T00:08:39Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T00:51:27Z",
+      "updated_at": "2026-11-28T00:51:27Z",
+      "decay_at": "2026-11-29T12:08:39Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-8dd0e6cca9b7",
       "idea_version": "IDEAV-3a839ad5b37dd9f3",
       "idea_version_started_at": "2026-11-27T19:37:04Z",
@@ -271935,6 +271795,146 @@
       "surfaced_at": "2026-11-25T07:21:01Z",
       "updated_at": "2026-11-27T04:55:36Z",
       "decay_at": "2026-11-28T16:29:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-be284ed3fac6",
+      "idea_version": "IDEAV-1583fac6f8fac5c4",
+      "idea_version_started_at": "2026-11-28T00:15:06Z",
+      "ticker": "TU",
+      "company": "Telus",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Divesting non-core health, agriculture, and venture capital divisions allows the company to focus on its core telecommunications business and potentially unlock value through asset sales.",
+      "why_now": "The strategic review was confirmed on 2026-11-28, signaling an active process to monetize these segments.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e8c5f419d27e"
+      ],
+      "primary_source_event_id": "EVT-e8c5f419d27e",
+      "source_headlines": [
+        "Telus picks up pace on sale of health, agriculture and VC divisions"
+      ],
+      "source_headline": "Telus picks up pace on sale of health, agriculture and VC divisions",
+      "source_url": "https://www.theglobeandmail.com/business/article-telus-divestiture-plan-health-agriculture-vc-divisions/",
+      "source_name": "The Globe and Mail",
+      "materiality_max": 88,
+      "newest_source_at": "2026-11-28T00:08:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T00:15:06Z",
+      "updated_at": "2026-11-28T00:15:06Z",
+      "decay_at": "2026-11-29T12:08:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-dd257424763b",
+      "idea_version": "IDEAV-9159e34d996a5a19",
+      "idea_version_started_at": "2026-11-28T00:51:27Z",
+      "ticker": "SXTP",
+      "company": "60 Degrees Pharmaceuticals, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "60 Degrees Pharmaceuticals received a Nasdaq Staff Determination Letter regarding its stockholders’ equity requirement, signaling a risk of delisting.",
+      "why_now": "The company received the determination letter on November 28, 2026, creating an immediate concern about its listing status.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f87392b3ec98"
+      ],
+      "primary_source_event_id": "EVT-f87392b3ec98",
+      "source_headlines": [
+        "60 Degrees Pharmaceuticals, Inc. Received Nasdaq Staff Determination Letter Regarding Stockholders’ Equity Requirement"
+      ],
+      "source_headline": "60 Degrees Pharmaceuticals, Inc. Received Nasdaq Staff Determination Letter Regarding Stockholders’ Equity Requirement",
+      "source_url": "https://www.nasdaq.com/articles/60-degrees-pharmaceuticals-inc-received-nasdaq-staff-determination-letter-regarding",
+      "source_name": "Nasdaq",
+      "materiality_max": 84,
+      "newest_source_at": "2026-11-28T00:08:39Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T00:51:27Z",
+      "updated_at": "2026-11-28T00:51:27Z",
+      "decay_at": "2026-11-29T12:08:39Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -274472,19 +274472,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 47,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       },
       "short": {
-        "total_count": 275,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -274503,6 +274503,225 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-be284ed3fac6",
+        "idea_version": "IDEAV-1583fac6f8fac5c4",
+        "idea_version_started_at": "2026-11-28T00:15:06Z",
+        "ticker": "TU",
+        "company": "Telus",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Divesting non-core health, agriculture, and venture capital divisions allows the company to focus on its core telecommunications business and potentially unlock value through asset sales.",
+        "why_now": "The strategic review was confirmed on 2026-11-28, signaling an active process to monetize these segments.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e8c5f419d27e"
+        ],
+        "primary_source_event_id": "EVT-e8c5f419d27e",
+        "source_headlines": [
+          "Telus picks up pace on sale of health, agriculture and VC divisions"
+        ],
+        "source_headline": "Telus picks up pace on sale of health, agriculture and VC divisions",
+        "source_url": "https://www.theglobeandmail.com/business/article-telus-divestiture-plan-health-agriculture-vc-divisions/",
+        "source_name": "The Globe and Mail",
+        "materiality_max": 88,
+        "newest_source_at": "2026-11-28T00:08:49Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T00:15:06Z",
+        "updated_at": "2026-11-28T00:15:06Z",
+        "decay_at": "2026-11-29T12:08:49Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T12:08:49Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-1d0bde7005f1",
+        "idea_version": "IDEAV-60891f198a1bd8e2",
+        "idea_version_started_at": "2026-11-28T00:51:27Z",
+        "ticker": "VVOS",
+        "company": "Vivos Therapeutics, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Vivos Therapeutics faces potential delisting from Nasdaq, which could severely impact its liquidity and investor confidence.",
+        "why_now": "The company received a Staff Determination for Nasdaq Delisting on November 28, 2026, and has requested a hearing, indicating an active and immediate threat.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5318a7146c45"
+        ],
+        "primary_source_event_id": "EVT-5318a7146c45",
+        "source_headlines": [
+          "Vivos Therapeutics, Inc. Received Staff Determination for Nasdaq Delisting and Requested Hearing"
+        ],
+        "source_headline": "Vivos Therapeutics, Inc. Received Staff Determination for Nasdaq Delisting and Requested Hearing",
+        "source_url": "https://www.nasdaq.com/articles/vivos-therapeutics-inc-received-staff-determination-nasdaq-delisting-and-requested-hearing",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T00:08:39Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T00:51:27Z",
+        "updated_at": "2026-11-28T00:51:27Z",
+        "decay_at": "2026-11-29T12:08:39Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T12:08:39Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-dd257424763b",
+        "idea_version": "IDEAV-9159e34d996a5a19",
+        "idea_version_started_at": "2026-11-28T00:51:27Z",
+        "ticker": "SXTP",
+        "company": "60 Degrees Pharmaceuticals, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "60 Degrees Pharmaceuticals received a Nasdaq Staff Determination Letter regarding its stockholders’ equity requirement, signaling a risk of delisting.",
+        "why_now": "The company received the determination letter on November 28, 2026, creating an immediate concern about its listing status.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f87392b3ec98"
+        ],
+        "primary_source_event_id": "EVT-f87392b3ec98",
+        "source_headlines": [
+          "60 Degrees Pharmaceuticals, Inc. Received Nasdaq Staff Determination Letter Regarding Stockholders’ Equity Requirement"
+        ],
+        "source_headline": "60 Degrees Pharmaceuticals, Inc. Received Nasdaq Staff Determination Letter Regarding Stockholders’ Equity Requirement",
+        "source_url": "https://www.nasdaq.com/articles/60-degrees-pharmaceuticals-inc-received-nasdaq-staff-determination-letter-regarding",
+        "source_name": "Nasdaq",
+        "materiality_max": 84,
+        "newest_source_at": "2026-11-28T00:08:39Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T00:51:27Z",
+        "updated_at": "2026-11-28T00:51:27Z",
+        "decay_at": "2026-11-29T12:08:39Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T12:08:39Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5c1710a1bc45",
         "idea_version": "IDEAV-914a5f1f7cc136c6",
@@ -308776,81 +308995,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-d5505fc2494c",
-        "idea_version": "IDEAV-d936a778c3c4dcaf",
-        "idea_version_started_at": "2026-11-08T05:29:08Z",
-        "ticker": "ADES",
-        "company": "ADES Holding Company",
-        "exchange": null,
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Securing multi-year contracts for two jackup rigs with ONGC provides immediate revenue visibility and strengthens the company's market share in the Indian offshore drilling sector.",
-        "why_now": "The contract award was announced on 2026-11-08, confirming long-term backlog growth.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9232d27e64a5"
-        ],
-        "primary_source_event_id": "EVT-9232d27e64a5",
-        "source_headlines": [
-          "ADES Secures Multi-Year Contracts for Two Standard Jackup Rigs with ONGC in India, Reinforcing its Long-Term Presence in this Market"
-        ],
-        "source_headline": "ADES Secures Multi-Year Contracts for Two Standard Jackup Rigs with ONGC in India, Reinforcing its Long-Term Presence in this Market",
-        "source_url": "http://english.mubasher.info/news/4697845/ADES-Secures-Multi-Year-Contracts-for-Two-Standard-Jackup-Rigs-with-ONGC-in-India-Reinforcing-its-Long-Term-Presence-in-this-Market",
-        "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-        "materiality_max": 82,
-        "newest_source_at": "2026-11-08T05:06:37Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T05:29:08Z",
-        "updated_at": "2026-11-08T05:29:08Z",
-        "decay_at": "2026-11-09T17:06:37Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T05:20:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-6e6b4cb95539",
         "idea_version": "IDEAV-8e315f1351756ca2",
         "idea_version_started_at": "2026-11-08T05:48:41Z",
@@ -311372,160 +311516,12 @@
         "archived_at": "2026-11-08T12:49:17Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c2db97ac8f36",
-        "idea_version": "IDEAV-2f613abcdc9f307e",
-        "idea_version_started_at": "2026-11-05T13:42:59Z",
-        "ticker": "PETRONET",
-        "company": "Petronet LNG Limited",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company faces a Rs. 625 crore claim related to idle LNG ships, which will likely impact short-term cash flow and increase legal uncertainty.",
-        "why_now": "The disclosure of the claim and ongoing negotiations was filed on November 5, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ccc17ed4ac5a"
-        ],
-        "primary_source_event_id": "EVT-ccc17ed4ac5a",
-        "source_headlines": [
-          "Petronet LNG Limited: Petronet LNG Limited has informed the Exchange regarding a press release dated November 03, 2026, titled \"Petronet LNG seeks early recovery of Qatar cargoes.Petronet hit with Rs. 625 cr claim over idle Qatar LNG shipsPetronet in talk with Qatar for delivery of delayed LNG cargoes\"."
-        ],
-        "source_headline": "Petronet LNG Limited: Petronet LNG Limited has informed the Exchange regarding a press release dated November 03, 2026, titled \"Petronet LNG seeks early recovery of Qatar cargoes.Petronet hit with Rs. 625 cr claim over idle Qatar LNG shipsPetronet in talk with Qatar for delivery of delayed LNG cargoes\".",
-        "source_url": "https://nsearchives.nseindia.com/corporate/PETRONET_05112026151036_pressrelease03112026.pdf",
-        "source_name": "BSE / NSE Exchange Filing",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-05T09:41:54Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-05T13:42:59Z",
-        "updated_at": "2026-11-05T13:42:59Z",
-        "decay_at": "2026-11-06T21:41:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-08T09:48:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-be33721eeb33",
-        "idea_version": "IDEAV-0850ca6888da3a39",
-        "idea_version_started_at": "2026-11-05T13:42:59Z",
-        "ticker": "AMKBY",
-        "company": "A.P. Møller - Mærsk A/S",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Disappointing earnings and guidance suggest that the recent tailwinds in global container shipping rates are fading faster than anticipated, pressuring margins.",
-        "why_now": "The earnings release and guidance downgrade occurred on November 5, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "sector_cycle",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c11893d946ff"
-        ],
-        "primary_source_event_id": "EVT-c11893d946ff",
-        "source_headlines": [
-          "Maersk Shares Tumble After Earnings, Guidance Disappoint"
-        ],
-        "source_headline": "Maersk Shares Tumble After Earnings, Guidance Disappoint",
-        "source_url": "https://www.wsj.com/business/logistics/maersk-raises-guidance-again-on-higher-freight-rates-and-resilient-demand-12a571b0?mod=pls_whats_news_us_business_f",
-        "source_name": "The Wall Street Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-05T09:41:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-05T13:42:59Z",
-        "updated_at": "2026-11-05T13:42:59Z",
-        "decay_at": "2026-11-06T21:41:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-08T09:48:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2783,
-    "live_count": 55,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -311544,9 +311540,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1633,
-    "news_picked_today": 315,
-    "news_dropped_today": 1116
+    "news_seen_today": 1705,
+    "news_picked_today": 320,
+    "news_dropped_today": 1135
   },
   "book_momentum": {
     "live_count": 8,
