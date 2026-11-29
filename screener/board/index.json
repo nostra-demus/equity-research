@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T01:36:19Z",
+  "generated_at": "2026-11-29T01:46:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-025",
@@ -537,6 +537,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-027",
+      "headline": "Centre may have to trim capex to meet FY27 fiscal deficit target: NIPFP",
+      "headline_en": null,
+      "url": "https://www.livemint.com/economy/centre-may-have-to-trim-capex-to-meet-fy27-fiscal-deficit-target-nipfp-11795780878762.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T01:40:20Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "The NIPFP suggests the Indian government may need to reduce capital expenditure to meet fiscal deficit targets for FY27.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "The NIPFP suggests the Indian government may need to reduce capital expenditure to meet fiscal deficit targets for FY27.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-018",
       "headline": "S-Oil marks 50 years with bigger petrochemical ambitions",
       "headline_en": null,
@@ -899,6 +942,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-028",
+      "headline": "ASX aspirant Nicolab joins roadshow rush, hires E&P and Barrenjoey",
+      "headline_en": null,
+      "url": "https://www.afr.com/street-talk/asx-aspirant-nicolab-joins-roadshow-rush-hires-e-and-p-and-barrenjoey-20261129-p61huy?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T01:40:44Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Nicolab is preparing for an ASX listing and has hired investment banks for its roadshow.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Nicolab is preparing for an ASX listing and has hired investment banks for its roadshow.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nicolab",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -309158,7 +309250,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5431,
+    "inbox_unconsumed": 5433,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -309167,9 +309259,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 148,
-    "news_picked_today": 26,
-    "news_dropped_today": 122
+    "news_seen_today": 162,
+    "news_picked_today": 28,
+    "news_dropped_today": 134
   },
   "book_momentum": {
     "live_count": 8,
