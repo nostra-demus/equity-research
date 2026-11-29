@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T12:17:46Z",
+  "generated_at": "2026-11-29T12:22:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -786,6 +786,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-218",
+      "headline": "Houthis say air strikes struck multiple areas in Yemen",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-say-air-strikes-struck-multiple-areas-yemen",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T12:16:59Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Military escalation in Yemen involving air strikes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Military escalation in Yemen involving air strikes.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1815,6 +1858,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-214",
+      "headline": "Tata Sons board to discuss way ahead on listing, Chandra reappointment amid Noel concerns",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/tata-sons-board-to-discuss-way-ahead-on-listing-chandra-reappointment-amid-noel-concerns/article71757401.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T12:08:39Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Tata Sons board to discuss potential listing and leadership continuity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Tata Sons board to discuss potential listing and leadership continuity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "strategic_review",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-205",
       "headline": "Procter & Gamble Plans to Return $15 Billion to Shareholders in Fiscal 2027",
       "headline_en": null,
@@ -1859,105 +1952,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-194",
-      "headline": "Tata Sons board to discuss way ahead on listing, Chandra reappointment amid Noel concerns",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/news/company/corporate-trends/tata-sons-board-to-tackle-controversial-listing-and-chandrasekaran-reappointment-amidst-noel-tatas-dissent/articleshow/136264239.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T10:13:12Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Tata Sons board is reviewing leadership and potential IPO plans, which are significant for the conglomerate.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Tata Sons board is reviewing leadership and potential IPO plans, which are significant for the conglomerate.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-190",
-      "headline": "Hindustan Copper aims to triple production in 3 years: CMD",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/metals-mining/hindustan-copper-sets-ambitious-goal-to-triple-production-by-2026-aiming-for-self-reliance-in-copper-industry/articleshow/136263889.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:58:44Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Hindustan Copper announced a strategic goal to triple production capacity over three years.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Hindustan Copper announced a strategic goal to triple production capacity over three years.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hindustan Copper",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -268302,76 +268296,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b87206fa7c59",
-      "idea_version": "IDEAV-b374a51c45ffe2ae",
-      "idea_version_started_at": "2026-11-28T01:54:24Z",
-      "ticker": "GURE",
-      "company": "Gulf Resources, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is divesting bromine and crude salt assets, which typically allows for a capital reallocation or debt reduction that can improve the balance sheet.",
-      "why_now": "The asset purchase agreement was announced on 2026-11-28.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 61,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b8954333a07b"
-      ],
-      "primary_source_event_id": "EVT-b8954333a07b",
-      "source_headlines": [
-        "Gulf Resources, Inc. Enters Into Asset Purchase Agreement for Bromine and Crude Salt Assets"
-      ],
-      "source_headline": "Gulf Resources, Inc. Enters Into Asset Purchase Agreement for Bromine and Crude Salt Assets",
-      "source_url": "https://www.nasdaq.com/articles/gulf-resources-inc-enters-asset-purchase-agreement-bromine-and-crude-salt-assets",
-      "source_name": "Nasdaq",
-      "materiality_max": 88,
-      "newest_source_at": "2026-11-28T00:18:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T01:54:24Z",
-      "updated_at": "2026-11-28T01:54:24Z",
-      "decay_at": "2026-11-29T12:18:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-cbac02bef999",
       "idea_version": "IDEAV-63b776cd8f4c3831",
       "idea_version_started_at": "2026-11-29T05:28:08Z",
@@ -272011,6 +271935,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-b87206fa7c59",
+      "idea_version": "IDEAV-b374a51c45ffe2ae",
+      "idea_version_started_at": "2026-11-28T01:54:24Z",
+      "ticker": "GURE",
+      "company": "Gulf Resources, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is divesting bromine and crude salt assets, which typically allows for a capital reallocation or debt reduction that can improve the balance sheet.",
+      "why_now": "The asset purchase agreement was announced on 2026-11-28.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 61,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b8954333a07b"
+      ],
+      "primary_source_event_id": "EVT-b8954333a07b",
+      "source_headlines": [
+        "Gulf Resources, Inc. Enters Into Asset Purchase Agreement for Bromine and Crude Salt Assets"
+      ],
+      "source_headline": "Gulf Resources, Inc. Enters Into Asset Purchase Agreement for Bromine and Crude Salt Assets",
+      "source_url": "https://www.nasdaq.com/articles/gulf-resources-inc-enters-asset-purchase-agreement-bromine-and-crude-salt-assets",
+      "source_name": "Nasdaq",
+      "materiality_max": 88,
+      "newest_source_at": "2026-11-28T00:18:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T01:54:24Z",
+      "updated_at": "2026-11-28T01:54:24Z",
+      "decay_at": "2026-11-29T12:18:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-af6cf8030aa7",
       "idea_version": "IDEAV-eaafdb34cfa963f0",
       "idea_version_started_at": "2026-11-27T00:49:33Z",
@@ -274472,14 +274466,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 277,
@@ -274503,6 +274497,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b87206fa7c59",
+        "idea_version": "IDEAV-b374a51c45ffe2ae",
+        "idea_version_started_at": "2026-11-28T01:54:24Z",
+        "ticker": "GURE",
+        "company": "Gulf Resources, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is divesting bromine and crude salt assets, which typically allows for a capital reallocation or debt reduction that can improve the balance sheet.",
+        "why_now": "The asset purchase agreement was announced on 2026-11-28.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 61,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b8954333a07b"
+        ],
+        "primary_source_event_id": "EVT-b8954333a07b",
+        "source_headlines": [
+          "Gulf Resources, Inc. Enters Into Asset Purchase Agreement for Bromine and Crude Salt Assets"
+        ],
+        "source_headline": "Gulf Resources, Inc. Enters Into Asset Purchase Agreement for Bromine and Crude Salt Assets",
+        "source_url": "https://www.nasdaq.com/articles/gulf-resources-inc-enters-asset-purchase-agreement-bromine-and-crude-salt-assets",
+        "source_name": "Nasdaq",
+        "materiality_max": 88,
+        "newest_source_at": "2026-11-28T00:18:50Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T01:54:24Z",
+        "updated_at": "2026-11-28T01:54:24Z",
+        "decay_at": "2026-11-29T12:18:50Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T12:18:50Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-be284ed3fac6",
         "idea_version": "IDEAV-1583fac6f8fac5c4",
@@ -308920,81 +308987,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7839daa4813e",
-        "idea_version": "IDEAV-27e1250d3b0ab291",
-        "idea_version_started_at": "2026-11-08T05:48:41Z",
-        "ticker": "5108",
-        "company": "Bridgestone",
-        "exchange": "TSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Bridgestone is increasing production of large mining tires, driven by AI-influenced demand, which should boost sales and operational output.",
-        "why_now": "The company is actively revving up output now to meet this AI-driven demand.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-23b8ed13e012"
-        ],
-        "primary_source_event_id": "EVT-23b8ed13e012",
-        "source_headlines": [
-          "Bridgestone revs up output of massive mining tires on AI-driven demand"
-        ],
-        "source_headline": "Bridgestone revs up output of massive mining tires on AI-driven demand",
-        "source_url": "https://asia.nikkei.com/business/automobiles/bridgestone-revs-up-output-of-massive-mining-tires-on-ai-driven-demand",
-        "source_name": "Nikkei Asia",
-        "materiality_max": 89,
-        "newest_source_at": "2026-11-08T05:07:32Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T05:48:41Z",
-        "updated_at": "2026-11-08T05:48:41Z",
-        "decay_at": "2026-11-09T17:07:32Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T05:20:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-6e6b4cb95539",
         "idea_version": "IDEAV-8e315f1351756ca2",
         "idea_version_started_at": "2026-11-08T05:48:41Z",
@@ -311521,7 +311513,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2783,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -311540,9 +311532,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1717,
-    "news_picked_today": 322,
-    "news_dropped_today": 1145
+    "news_seen_today": 1740,
+    "news_picked_today": 331,
+    "news_dropped_today": 1159
   },
   "book_momentum": {
     "live_count": 8,
