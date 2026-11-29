@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:32:05Z",
+  "generated_at": "2026-11-29T11:42:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -43,6 +43,55 @@
           "name": "Trillion Holdings",
           "ticker": "02175",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-203",
+      "headline": "Sauter-Klaviere: Die älteste Klaviermanufaktur der Welt ist insolvent",
+      "headline_en": "Sauter Pianos: The world's oldest piano manufacturer is insolvent",
+      "url": "https://www.handelsblatt.com/unternehmen/handel-konsumgueter/sauter-klaviere-insolvent-die-aelteste-klaviermanufaktur-der-welt-ist-pleite/100273305.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T11:23:51Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "The world's oldest piano manufacturer, Sauter-Klaviere, has filed for insolvency.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The world's oldest piano manufacturer, Sauter-Klaviere, has filed for insolvency.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sauter-Klaviere",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "small",
@@ -1906,55 +1955,6 @@
           "name": "Dangote Refinery",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-185",
-      "headline": "Magic Johnson’s former insurer put $12.3 billion into businesses tied to Dodgers owner Mark Walter, who is now under federal investigation",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/11/29/magic-johnson-mark-walter-dodgers-owner-federal-investigation/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:48:00Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "A federal investigation into a major investor linked to $12.3 billion in transactions poses significant reputational and regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A federal investigation into a major investor linked to $12.3 billion in transactions poses significant reputational and regulatory risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Guggenheim Partners",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -311403,9 +311403,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1564,
-    "news_picked_today": 301,
-    "news_dropped_today": 1079
+    "news_seen_today": 1586,
+    "news_picked_today": 309,
+    "news_dropped_today": 1093
   },
   "book_momentum": {
     "live_count": 8,
