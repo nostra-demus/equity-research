@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T17:47:05Z",
+  "generated_at": "2026-11-29T18:07:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -46,6 +46,65 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-264",
+      "headline": "PAG Asia Capital to pay nearly $1b for Quadrant’s Aidacare",
+      "headline_en": null,
+      "url": "https://www.afr.com/street-talk/pag-asia-capital-to-pay-nearly-1b-for-quadrant-s-aidacare-20261130-p61ga6?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T18:00:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "PAG Asia Capital is acquiring Aidacare for nearly $1b.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "PAG Asia Capital is acquiring Aidacare for nearly $1b.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PAG Asia Capital",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Quadrant Private Equity",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Aidacare",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1338,6 +1397,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-263",
+      "headline": "This $3.1b fund is buying a business that AI could destroy",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/this-3-1b-fund-is-buying-a-business-that-ai-could-destroy-20261130-p61fq7?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T18:00:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "A $3.1b fund is acquiring a business, representing a significant capital deployment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "A $3.1b fund is acquiring a business, representing a significant capital deployment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PAG Asia Capital",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-232",
       "headline": "Iran reportedly used Starlink in war with US",
       "headline_en": null,
@@ -1871,110 +1979,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-252",
-      "headline": "Bajaj Finance approves $5 billion Euro Medium Term Note programme",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/bajaj-finance-5-billion-euro-medium-term-note-programme-20043897.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T17:03:38Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Bajaj Finance approved a $5 billion Euro Medium Term Note programme.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Bajaj Finance approved a $5 billion Euro Medium Term Note programme.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bajaj Finance",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-231",
-      "headline": "SP Group rejects Tata Trusts' capital reduction proposal, seeks Rs 25,000 crore via share buyback: Report",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/sp-group-rejects-tata-trusts-capital-reduction-proposal-seeks-rs-25000-crore-via-share-buyback-report-570159-2026-11-29?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T14:45:44Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "SP Group is seeking a Rs 25,000 crore share buyback while rejecting a capital reduction proposal, indicating a significant liquidity demand and shareholder conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "SP Group is seeking a Rs 25,000 crore share buyback while rejecting a capital reduction proposal, indicating a significant liquidity demand and shareholder conflict.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions",
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Trusts",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Shapoorji Pallonji Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -269905,78 +269909,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c0b50d229557",
-      "idea_version": "IDEAV-9faa624ae9b62373",
-      "idea_version_started_at": "2026-11-28T06:32:43Z",
-      "ticker": "DANGOTE",
-      "company": "Dangote Refinery",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Dangote Refinery is planning a blockbuster IPO, which will bring new capital to the company and potentially increase its valuation.",
-      "why_now": "The IPO is reportedly happening soon, according to CNBC.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0a78118ea295"
-      ],
-      "primary_source_event_id": "EVT-0a78118ea295",
-      "source_headlines": [
-        "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO"
-      ],
-      "source_headline": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
-      "source_url": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html",
-      "source_name": "CNBC",
-      "materiality_max": 88,
-      "newest_source_at": "2026-11-28T06:00:01Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T06:32:43Z",
-      "updated_at": "2026-11-28T06:32:43Z",
-      "decay_at": "2026-11-29T18:00:01Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1c92a18b38ae",
       "idea_version": "IDEAV-417c6453554bbb69",
       "idea_version_started_at": "2026-11-29T07:17:35Z",
@@ -273758,6 +273690,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c0b50d229557",
+      "idea_version": "IDEAV-9faa624ae9b62373",
+      "idea_version_started_at": "2026-11-28T06:32:43Z",
+      "ticker": "DANGOTE",
+      "company": "Dangote Refinery",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Dangote Refinery is planning a blockbuster IPO, which will bring new capital to the company and potentially increase its valuation.",
+      "why_now": "The IPO is reportedly happening soon, according to CNBC.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0a78118ea295"
+      ],
+      "primary_source_event_id": "EVT-0a78118ea295",
+      "source_headlines": [
+        "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO"
+      ],
+      "source_headline": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
+      "source_url": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html",
+      "source_name": "CNBC",
+      "materiality_max": 88,
+      "newest_source_at": "2026-11-28T06:00:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T06:32:43Z",
+      "updated_at": "2026-11-28T06:32:43Z",
+      "decay_at": "2026-11-29T18:00:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-cbee0718ee83",
       "idea_version": "IDEAV-345da0c71e1dea83",
       "idea_version_started_at": "2026-11-28T05:04:26Z",
@@ -274490,14 +274494,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 558,
     "shown_count": 498,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 281,
@@ -274521,6 +274525,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c0b50d229557",
+        "idea_version": "IDEAV-9faa624ae9b62373",
+        "idea_version_started_at": "2026-11-28T06:32:43Z",
+        "ticker": "DANGOTE",
+        "company": "Dangote Refinery",
+        "exchange": null,
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Dangote Refinery is planning a blockbuster IPO, which will bring new capital to the company and potentially increase its valuation.",
+        "why_now": "The IPO is reportedly happening soon, according to CNBC.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0a78118ea295"
+        ],
+        "primary_source_event_id": "EVT-0a78118ea295",
+        "source_headlines": [
+          "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO"
+        ],
+        "source_headline": "Africa’s richest man is taking his mega-refinery public in a blockbuster IPO",
+        "source_url": "https://www.cnbc.com/2026/11/28/dangote-refinery-oil-ipo-nigeria-africa-energy.html",
+        "source_name": "CNBC",
+        "materiality_max": 88,
+        "newest_source_at": "2026-11-28T06:00:01Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T06:32:43Z",
+        "updated_at": "2026-11-28T06:32:43Z",
+        "decay_at": "2026-11-29T18:00:01Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T18:00:01Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fe21bdc4da92",
         "idea_version": "IDEAV-63069181b9b0a76d",
@@ -309232,81 +309311,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-535e529d3ef7",
-        "idea_version": "IDEAV-d7cb22541a8741c6",
-        "idea_version_started_at": "2026-11-08T06:58:45Z",
-        "ticker": "TATASTEEL",
-        "company": "Tata Steel",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Q2 net profit jumped 16% to ₹3,700 crore on the back of strong domestic Indian demand and revenue surging to ₹65,436 crore.",
-        "why_now": "Earnings reported November 8, 2026, showing strong operational performance in the core India business.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c3ac83db88ce"
-        ],
-        "primary_source_event_id": "EVT-c3ac83db88ce",
-        "source_headlines": [
-          "Tata Steel Q2 Profit Jumps 16% To ₹3,700 Crore, India Business Powers Growth As Revenue Surges To ₹65,436 Crore"
-        ],
-        "source_headline": "Tata Steel Q2 Profit Jumps 16% To ₹3,700 Crore, India Business Powers Growth As Revenue Surges To ₹65,436 Crore",
-        "source_url": "https://www.freepressjournal.in/business/tata-steel-q2-profit-jumps-16-to-3700-crore-india-business-powers-growth-as-revenue-surges-to-65436-crore",
-        "source_name": "Free Press Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T06:10:20Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-07T12:20:59Z",
-        "updated_at": "2026-11-08T06:58:45Z",
-        "decay_at": "2026-11-09T18:10:20Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T06:28:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-834405409b8b",
         "idea_version": "IDEAV-6722edeb07df63c0",
         "idea_version_started_at": "2026-11-08T05:48:41Z",
@@ -311540,7 +311544,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2784,
-    "live_count": 43,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -311559,9 +311563,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4846,
-    "news_picked_today": 509,
-    "news_dropped_today": 1982
+    "news_seen_today": 4914,
+    "news_picked_today": 533,
+    "news_dropped_today": 2026
   },
   "book_momentum": {
     "live_count": 8,
