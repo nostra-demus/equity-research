@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-11-29T01:21:53Z",
+  "generated_at": "2026-11-29T01:25:32Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261129-025",
+      "headline": "Iran used Musk's Starlink system in attacks on US forces, report says",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-used-musks-starlink-system-attacks-us-forces-report-says",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T01:22:26Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Reports of Starlink technology being used in attacks on US forces present significant geopolitical and regulatory risk for SpaceX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reports of Starlink technology being used in attacks on US forces present significant geopolitical and regulatory risk for SpaceX.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261129-024",
       "headline": "Iran used Starlink in attacks on US forces: Reports",
@@ -309136,7 +309186,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5429,
+    "inbox_unconsumed": 5430,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -309145,9 +309195,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 130,
-    "news_picked_today": 24,
-    "news_dropped_today": 106
+    "news_seen_today": 135,
+    "news_picked_today": 25,
+    "news_dropped_today": 110
   },
   "book_momentum": {
     "live_count": 8,
