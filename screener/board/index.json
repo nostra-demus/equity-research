@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T23:05:19Z",
+  "generated_at": "2026-11-29T23:11:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-332",
@@ -1686,6 +1686,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-345",
+      "headline": "TTT: Pause in Trading [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TTT?key=2924-03168454-3A707811",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-29T23:03:58Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Trading halt on price-sensitive information indicates a pending material announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Trading halt on price-sensitive information indicates a pending material announcement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TTT",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-328",
       "headline": "LEG: Suspension from Quotation [price-sensitive]",
       "headline_en": null,
@@ -1916,55 +1965,6 @@
         {
           "name": "ADAVEN",
           "ticker": "ADA",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-309",
-      "headline": "SMR: Completion of Moranbah South transaction [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SMR?key=2924-03168310-2A1713623",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-29T21:43:18Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "SMR completed the Moranbah South transaction, a corporate event that can change its asset or cash position.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "SMR completed the Moranbah South transaction, a corporate event that can change its asset or cash position.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SMR",
-          "ticker": "SMR",
           "listing_country": "AU"
         }
       ],
@@ -311547,9 +311547,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10483,
-    "news_picked_today": 785,
-    "news_dropped_today": 3668
+    "news_seen_today": 10493,
+    "news_picked_today": 787,
+    "news_dropped_today": 3676
   },
   "book_momentum": {
     "live_count": 8,
