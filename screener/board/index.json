@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:20:04Z",
+  "generated_at": "2026-11-29T22:26:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-312",
@@ -245,6 +245,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-325",
+      "headline": "Microchip Technology to Spin Off, List Data Center-Focused Unit",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T22:01:23Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Microchip Technology is spinning off its data center unit, a major structural change to unlock shareholder value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Microchip Technology is spinning off its data center unit, a major structural change to unlock shareholder value.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "strategic_review",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microchip Technology",
+          "ticker": "MCHP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1916,61 +1966,6 @@
           "name": "Steadfast Group",
           "ticker": "SBZ",
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-238",
-      "headline": "Tata Steel calls December 1 board meet to review APL Apollo deal feedback; SEBI extends deadline",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/tata-steel-calls-december-1-board-meet-to-review-apl-apollo-deal-feedback-sebi-extends-deadline-570165-2026-11-29?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T16:05:15Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Tata Steel is reviewing feedback on its deal with APL Apollo, a significant M&A event with SEBI regulatory oversight.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Tata Steel is reviewing feedback on its deal with APL Apollo, a significant M&A event with SEBI regulatory oversight.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Steel",
-          "ticker": "TATASTEEL",
-          "listing_country": "IN"
-        },
-        {
-          "name": "APL Apollo Tubes",
-          "ticker": "APLAPOLLO",
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
