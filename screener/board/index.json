@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T01:56:33Z",
+  "generated_at": "2026-11-29T02:05:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-025",
@@ -1052,6 +1052,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-033",
+      "headline": "CGV to open LED and recliner versions of ScreenX",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10952769",
+      "source_name": "The Korea Herald — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T02:00:53Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "CJ CGV is expanding its premium theater offerings, though the scale of this specific rollout is not quantified.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "CJ CGV is expanding its premium theater offerings, though the scale of this specific rollout is not quantified.",
+      "region": "KR",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CJ CGV",
+          "ticker": "079160",
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-026",
       "headline": "A pivotal election for Hong Kong’s future",
       "headline_en": null,
@@ -1138,6 +1188,49 @@
           "listing_country": null
         }
       ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-032",
+      "headline": "South Korean stocks’ 116% run gives way to a bust with few parallels as AI trade unravels",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/capital-markets-currencies/south-korean-stocks-116-run-gives-way-bust-few-parallels-ai-trade-unravels",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T01:55:56Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Reports a major reversal in the AI-driven rally for South Korean equities, indicating a significant shift in investor sentiment and capital flows.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "Reports a major reversal in the AI-driven rally for South Korean equities, indicating a significant shift in investor sentiment and capital flows.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -309397,7 +309490,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5436,
+    "inbox_unconsumed": 5438,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -309406,9 +309499,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 173,
-    "news_picked_today": 31,
-    "news_dropped_today": 142
+    "news_seen_today": 191,
+    "news_picked_today": 33,
+    "news_dropped_today": 158
   },
   "book_momentum": {
     "live_count": 8,
