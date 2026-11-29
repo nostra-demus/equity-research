@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T06:53:13Z",
+  "generated_at": "2026-11-29T06:57:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-118",
@@ -769,6 +769,55 @@
           "name": "Dangote Refinery",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-136",
+      "headline": "‎Tasnee expects to fall within DMTT scope",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1957255",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T09:38:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Tasnee expects to fall under the scope of the Debt Management and Treasury Team (DMTT) regulations, which may impose new operational or financial constraints.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Tasnee expects to fall under the scope of the Debt Management and Treasury Team (DMTT) regulations, which may impose new operational or financial constraints.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tasnee",
+          "ticker": null,
+          "listing_country": "SA"
         }
       ],
       "size_bucket": "large",
@@ -1891,55 +1940,6 @@
       "companies": [
         {
           "name": "GAS",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-130",
-      "headline": "‎WSM wins govt. project award to offer technical services",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1957246",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:13:00Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "WSM secured a government project award, which is a direct revenue-generating event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "WSM secured a government project award, which is a direct revenue-generating event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "WSM",
           "ticker": null,
           "listing_country": null
         }
@@ -310819,9 +310819,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 741,
-    "news_picked_today": 159,
-    "news_dropped_today": 582
+    "news_seen_today": 772,
+    "news_picked_today": 160,
+    "news_dropped_today": 612
   },
   "book_momentum": {
     "live_count": 8,
