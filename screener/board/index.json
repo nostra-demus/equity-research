@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T11:47:51Z",
+  "generated_at": "2026-11-29T11:52:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -1766,6 +1766,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-205",
+      "headline": "Procter & Gamble Plans to Return $15 Billion to Shareholders in Fiscal 2027",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/11/29/procter-and-gamble-plans-to-return-15-billion-to-shareholders-in-fiscal-2027/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T11:43:02Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Procter & Gamble announced plans to return $15 billion to shareholders in fiscal year 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Procter & Gamble announced plans to return $15 billion to shareholders in fiscal year 2027.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Procter & Gamble",
+          "ticker": "PG",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-194",
       "headline": "Tata Sons board to discuss way ahead on listing, Chandra reappointment amid Noel concerns",
       "headline_en": null,
@@ -1909,55 +1958,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-043",
-      "headline": "Who is Aliko Dangote? Africa’s richest man taking mega refinery public in blockbuster IPO — Net worth, career, education",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/people/who-is-aliko-dangote-africa-s-richest-man-taking-mega-refinery-public-in-blockbuster-ipo-net-worth-career-education-11795919650185.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T02:40:37Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Dangote Refinery is planning a major IPO, which represents a significant capital market event for the African industrial sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Dangote Refinery is planning a major IPO, which represents a significant capital market event for the African industrial sector.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dangote Refinery",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311476,9 +311476,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1603,
-    "news_picked_today": 312,
-    "news_dropped_today": 1107
+    "news_seen_today": 1608,
+    "news_picked_today": 314,
+    "news_dropped_today": 1110
   },
   "book_momentum": {
     "live_count": 8,
