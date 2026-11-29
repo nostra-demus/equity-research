@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-05T06:02:09Z",
+  "archived_at": "2026-11-29T16:37:43Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-923a827de8a7",
-    "idea_version": "IDEAV-8fe145a2fd7d577e",
-    "idea_version_started_at": "2026-11-02T03:12:16Z",
-    "ticker": "6701",
-    "company": "NEC Corporation",
-    "exchange": "TSE",
+    "idea_id": "IDEA-671ed28cb051",
+    "idea_version": "IDEAV-6ad2742c86d7c890",
+    "idea_version_started_at": "2026-11-26T20:38:38Z",
+    "ticker": "TTM",
+    "company": "Tata Motors",
+    "exchange": "NYSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "NEC's headquarters were raided by a special counsel over improper stipends, which could lead to fines, reputational damage, and operational disruption.",
-    "why_now": "The raid occurred on November 2, 2026, making this a live and developing legal and reputational risk event.",
-    "conviction": 60,
+    "reason": "S&P downgraded Jaguar Land Rover (a core subsidiary) to 'BB+' due to weak cash flow and rising debt, which increases the cost of capital and financial risk for the parent company.",
+    "why_now": "The credit rating downgrade was announced on 2026-11-26, and the market has not yet fully adjusted for the increased debt-servicing burden.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 19,
+      "impact": 20,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -49,30 +49,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "company_specific",
+    "thesis_type": "balance_sheet_survival",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-9fe0dc02996a"
+      "EVT-5e7664357011"
     ],
-    "primary_source_event_id": "EVT-9fe0dc02996a",
+    "primary_source_event_id": "EVT-5e7664357011",
     "source_headlines": [
-      "Special counsel raids NEC headquarters over improper stipends"
+      "S&P downgrades Tata Motors-owned JLR to ‘BB+’ on weaker cash flow, flags rising debt"
     ],
-    "source_headline": "Special counsel raids NEC headquarters over improper stipends",
-    "source_url": "https://en.yna.co.kr/view/AEN20261102004600315",
-    "source_name": "Yonhap News Agency — All News (English)",
-    "materiality_max": 94,
-    "newest_source_at": "2026-11-02T02:35:52Z",
+    "source_headline": "S&P downgrades Tata Motors-owned JLR to ‘BB+’ on weaker cash flow, flags rising debt",
+    "source_url": "https://www.cnbctv18.com/market/sp-downgrades-tata-motors-owned-jlr-to-bb-on-weaker-cash-flow-flags-rising-debt-20042455.htm",
+    "source_name": "CNBC-TV18",
+    "materiality_max": 100,
+    "newest_source_at": "2026-11-26T16:01:17Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-02T03:12:16Z",
-    "updated_at": "2026-11-02T03:12:16Z",
-    "decay_at": "2026-11-03T14:35:52Z",
+    "surfaced_at": "2026-11-26T20:38:38Z",
+    "updated_at": "2026-11-26T20:38:38Z",
+    "decay_at": "2026-11-28T04:01:17Z",
     "status": "live",
     "promoted_signal_id": null
   }
