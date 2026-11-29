@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T04:37:24Z",
+  "generated_at": "2026-11-29T04:52:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-060",
@@ -286,6 +286,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-081",
+      "headline": "SK aims to grow AI alliance to 100 firms worth W100tr",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10952839",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T04:35:05Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "SK Group is targeting a W100 trillion AI alliance, representing a significant strategic investment and expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SK Group is targeting a W100 trillion AI alliance, representing a significant strategic investment and expansion.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Group",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-043",
       "headline": "Who is Aliko Dangote? Africa’s richest man taking mega refinery public in blockbuster IPO — Net worth, career, education",
       "headline_en": null,
@@ -526,6 +576,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-077",
+      "headline": "Binance secures in-principle nod to set up Asia hub in Bhutan",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/binance-secures-in-principle-nod-to-set-up-asia-hub-in-bhutan/articleshow/136259627.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T04:29:58Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Binance is expanding its operational footprint in Asia with a new hub in Bhutan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Binance is expanding its operational footprint in Asia with a new hub in Bhutan.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Binance",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1008,6 +1108,99 @@
       },
       "event_types": [
         "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-079",
+      "headline": "Binance Widens Stock Trading in Push Into Traditional Finance",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-11-29/binance-widens-stock-trading-in-push-into-traditional-finance",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T04:10:17Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Binance is expanding its product offering into traditional finance, increasing its competitive reach.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Binance is expanding its product offering into traditional finance, increasing its competitive reach.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Binance",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-078",
+      "headline": "India woos global oil companies with revised deepwater auction rules; drops revenue sharing",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/india-makes-deepwater-oil-exploration-more-attractive-to-foreign-players-scraps-revenue-share-bidding/articleshow/136259322.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T03:56:21Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "India is revising deepwater auction rules to attract global oil companies by removing revenue sharing requirements.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "India is revising deepwater auction rules to attract global oil companies by removing revenue sharing requirements.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
       ],
       "issuer_linkage": "sector",
       "companies": [],
@@ -1724,201 +1917,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-038",
-      "headline": "Bonus Issues This Week: Tech Mahindra, Indus Finance Set Record Dates",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/corporate-actions-this-week-tech-mahindra-sunshine-capital-indus-finance-and-more-12390907#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T01:23:06Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Tech Mahindra and Indus Finance announced record dates for bonus share issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Tech Mahindra and Indus Finance announced record dates for bonus share issues.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tech Mahindra",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Indus Finance",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-063",
-      "headline": "Can You Trust Your Bottled Water? Bisleri Controversy Sparks Fresh Concerns Over Quality Checks",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/lifestyle/can-you-trust-your-bottled-water-bisleri-controversy-sparks-fresh-concerns-over-quality-checks",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T03:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Public controversy regarding product quality can impact brand reputation and consumer demand for Bisleri.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Public controversy regarding product quality can impact brand reputation and consumer demand for Bisleri.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bisleri",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-071",
-      "headline": "DRT can execute recovery certificates beyond territorial limits: Supreme Court",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/drt-can-execute-recovery-certificates-beyond-territorial-limits-supreme-court-4235177",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T04:16:32Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "A Supreme Court ruling on debt recovery execution is a legal development but unlikely to be material for most investors unless specific companies are involved.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "A Supreme Court ruling on debt recovery execution is a legal development but unlikely to be material for most investors unless specific companies are involved.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-029",
-      "headline": "IPark Hyundai Development taps veteran engineer as CEO",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10952756",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T01:51:42Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "The appointment of a new CEO is a routine management change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "The appointment of a new CEO is a routine management change.",
-      "region": "KR",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Development Company",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -267981,76 +267979,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fec1fab83fc8",
-      "idea_version": "IDEAV-af95f14d1bf1664b",
-      "idea_version_started_at": "2026-11-27T19:13:17Z",
-      "ticker": "IEP",
-      "company": "Icahn Enterprises",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company explicitly warned of potential inability to refinance $1.4 billion in debt maturing in May 2027, creating a significant solvency risk.",
-      "why_now": "The warning was issued on 2026-11-27 regarding a May 2027 maturity wall.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7739b2f84e27"
-      ],
-      "primary_source_event_id": "EVT-7739b2f84e27",
-      "source_headlines": [
-        "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May"
-      ],
-      "source_headline": "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May",
-      "source_url": "https://247wallst.com/investing/2026/11/27/icahn-enterprises-warns-it-may-not-be-able-to-refinance-1-4-billion-due-in-may/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-27T16:47:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-27T19:13:17Z",
-      "updated_at": "2026-11-27T19:13:17Z",
-      "decay_at": "2026-11-29T04:47:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c26051237597",
       "idea_version": "IDEAV-9ae43f2420a208e4",
       "idea_version_started_at": "2026-11-28T14:22:27Z",
@@ -270189,6 +270117,76 @@
       "surfaced_at": "2026-11-27T17:45:35Z",
       "updated_at": "2026-11-27T17:45:35Z",
       "decay_at": "2026-11-28T23:07:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-fec1fab83fc8",
+      "idea_version": "IDEAV-af95f14d1bf1664b",
+      "idea_version_started_at": "2026-11-27T19:13:17Z",
+      "ticker": "IEP",
+      "company": "Icahn Enterprises",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company explicitly warned of potential inability to refinance $1.4 billion in debt maturing in May 2027, creating a significant solvency risk.",
+      "why_now": "The warning was issued on 2026-11-27 regarding a May 2027 maturity wall.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7739b2f84e27"
+      ],
+      "primary_source_event_id": "EVT-7739b2f84e27",
+      "source_headlines": [
+        "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May"
+      ],
+      "source_headline": "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May",
+      "source_url": "https://247wallst.com/investing/2026/11/27/icahn-enterprises-warns-it-may-not-be-able-to-refinance-1-4-billion-due-in-may/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-27T16:47:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-27T19:13:17Z",
+      "updated_at": "2026-11-27T19:13:17Z",
+      "decay_at": "2026-11-29T04:47:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -273152,9 +273150,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 43,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -273162,9 +273160,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       }
     },
     "retention": {
@@ -273183,6 +273181,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-fec1fab83fc8",
+        "idea_version": "IDEAV-af95f14d1bf1664b",
+        "idea_version_started_at": "2026-11-27T19:13:17Z",
+        "ticker": "IEP",
+        "company": "Icahn Enterprises",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company explicitly warned of potential inability to refinance $1.4 billion in debt maturing in May 2027, creating a significant solvency risk.",
+        "why_now": "The warning was issued on 2026-11-27 regarding a May 2027 maturity wall.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7739b2f84e27"
+        ],
+        "primary_source_event_id": "EVT-7739b2f84e27",
+        "source_headlines": [
+          "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May"
+        ],
+        "source_headline": "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May",
+        "source_url": "https://247wallst.com/investing/2026/11/27/icahn-enterprises-warns-it-may-not-be-able-to-refinance-1-4-billion-due-in-may/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-27T16:47:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-27T19:13:17Z",
+        "updated_at": "2026-11-27T19:13:17Z",
+        "decay_at": "2026-11-29T04:47:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T04:47:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-26a4a64ef76e",
         "idea_version": "IDEAV-9cadca008ae7b87c",
@@ -310133,88 +310204,12 @@
         "archived_at": "2026-11-07T07:11:08Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-52433aa40a10",
-        "idea_version": "IDEAV-71fa741cf310bcdc",
-        "idea_version_started_at": "2026-11-04T03:39:00Z",
-        "ticker": "U11",
-        "company": "United Overseas Bank",
-        "exchange": "SGX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The bank missed Q3 earnings expectations, suggesting potential margin compression or higher credit costs in its regional lending portfolio.",
-        "why_now": "The earnings miss was reported on 2026-11-04.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a363a3ee5ca3"
-        ],
-        "primary_source_event_id": "EVT-a363a3ee5ca3",
-        "source_headlines": [
-          "UOB shares fall over 5% after Q3 earnings miss forecast"
-        ],
-        "source_headline": "UOB shares fall over 5% after Q3 earnings miss forecast",
-        "source_url": "https://www.businesstimes.com.sg/companies-markets/uob-shares-fall-over-5-after-q3-earnings-miss-forecast",
-        "source_name": "The Business Times (Singapore)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-04T01:19:59Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-04T03:39:00Z",
-        "updated_at": "2026-11-04T03:39:00Z",
-        "decay_at": "2026-11-05T13:19:59Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-07T07:11:08Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2763,
-    "live_count": 41,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -310233,9 +310228,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 434,
-    "news_picked_today": 79,
-    "news_dropped_today": 355
+    "news_seen_today": 457,
+    "news_picked_today": 86,
+    "news_dropped_today": 371
   },
   "book_momentum": {
     "live_count": 8,
