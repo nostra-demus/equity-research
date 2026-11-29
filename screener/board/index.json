@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T09:57:04Z",
+  "generated_at": "2026-11-29T10:00:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-181",
@@ -781,6 +781,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-183",
+      "headline": "Tata Sons' November 30 board meet: IPO roadmap, Chandra's third term and funding top agenda",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/tata-sons-november-30-board-meet-ipo-roadmap-chandras-third-term-and-funding-top-agenda-570134-2026-11-29?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T09:27:01Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Tata Sons board meeting to discuss potential IPO roadmap and leadership continuity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Tata Sons board meeting to discuss potential IPO roadmap and leadership continuity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "strategic_review",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1909,55 +1959,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-099",
-      "headline": "Sarvam’s trillion-parameter model to cost $150-200 million, says co-founder Pratyush Kumar: Report",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/sarvams-trillion-parameter-model-to-cost-150-200-million-says-co-founder-pratyush-kumar-report-11795930164736.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T05:37:09Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Sarvam AI plans a significant capital expenditure of $150-200 million for a new AI model.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Sarvam AI plans a significant capital expenditure of $150-200 million for a new AI model.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sarvam AI",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311043,9 +311044,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1351,
-    "news_picked_today": 247,
-    "news_dropped_today": 930
+    "news_seen_today": 1372,
+    "news_picked_today": 250,
+    "news_dropped_today": 948
   },
   "book_momentum": {
     "live_count": 8,
