@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:38:04Z",
+  "generated_at": "2026-11-29T16:46:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -835,6 +835,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-249",
+      "headline": "SP Group rejects Noel Tata's capital reduction plan, pushes for ₹25,000 crore buyback",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/sp-group-rejects-noel-tatas-capital-reduction-plan-pushes-for-%25e2%2582%25b925000-crore-buyback-20043899.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T16:40:06Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "The SP Group is actively opposing a capital reduction plan and demanding a massive ₹25,000 crore buyback from Tata Sons.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The SP Group is actively opposing a capital reduction plan and demanding a massive ₹25,000 crore buyback from Tata Sons.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1831,6 +1881,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-250",
+      "headline": "Shapoorji Pallonji Group letter calls for Tata Sons buyback to allow stake sale",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/business/companies/shapoorji-pallonji-group-letter-calls-for-tata-sons-buyback-to-allow-stake-sale-4235728",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T16:38:53Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "The SP Group is formally pushing for a buyback to facilitate an exit from its stake in Tata Sons.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "The SP Group is formally pushing for a buyback to facilitate an exit from its stake in Tata Sons.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-198",
       "headline": "Volkswagen faces ₹10,000-crore tax battle: What is case? Why has India rejected its Mercedes, BMW comparison?",
       "headline_en": null,
@@ -1872,105 +1972,6 @@
           "name": "Volkswagen",
           "ticker": null,
           "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-180",
-      "headline": "Centre says Volkswagen's claim that rivals import car parts the same way is 'misleading'",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/centre-says-volkswagens-claim-that-rivals-import-car-parts-the-same-way-is-misleading-4235357",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:18:40Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "The Indian government has formally accused Volkswagen of misleading claims regarding its import practices, increasing regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The Indian government has formally accused Volkswagen of misleading claims regarding its import practices, increasing regulatory risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-179",
-      "headline": "IKEA aims to double production in India in next 5 years; increase furniture manufacturing",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/services/retail/ikea-aims-to-double-production-in-india-in-next-5-years-increase-furniture-manufacturing/articleshow/136263304.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:07:27Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "IKEA plans to double production in India over the next 5 years, representing a significant capital commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "IKEA plans to double production in India over the next 5 years, representing a significant capital commitment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IKEA",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -311557,9 +311558,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4456,
-    "news_picked_today": 469,
-    "news_dropped_today": 1832
+    "news_seen_today": 4482,
+    "news_picked_today": 476,
+    "news_dropped_today": 1851
   },
   "book_momentum": {
     "live_count": 8,
