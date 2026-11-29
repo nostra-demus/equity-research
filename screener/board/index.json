@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-11-29T21:38:30Z",
+  "generated_at": "2026-11-29T21:40:10Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261129-300",
+      "headline": "MP1: Aryaka Networks Acquisition [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MP1?key=2924-03168287-2A1713613",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-29T21:26:33Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Megaport announced the acquisition of Aryaka Networks, a significant expansion of its network capabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Megaport announced the acquisition of Aryaka Networks, a significant expansion of its network capabilities.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaport",
+          "ticker": "MP1",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261129-292",
       "headline": "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]",
@@ -1932,55 +1981,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-172",
-      "headline": "Korea backs Hyundai AI project in W4.3tr growth fund approvals",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10953011",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:07:35Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "South Korean government approved W4.3 trillion in growth funds, including support for a Hyundai AI project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "South Korean government approved W4.3 trillion in growth funds, including support for a Hyundai AI project.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311562,9 +311562,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 9879,
-    "news_picked_today": 654,
-    "news_dropped_today": 3351
+    "news_seen_today": 9925,
+    "news_picked_today": 667,
+    "news_dropped_today": 3384
   },
   "book_momentum": {
     "live_count": 8,
