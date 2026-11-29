@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T00:11:21Z",
+  "generated_at": "2026-11-29T00:22:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-002",
@@ -51,13 +51,63 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261129-004",
+      "inbox_id": "INB-20261129-007",
+      "headline": "Iran used Starlink in attacks on U.S. forces, report says",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/news/2026/11/29/world/iran-starlink-us-attacks/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T23:18:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Reports of Starlink technology being used in attacks on U.S. forces present significant regulatory and reputational risk for SpaceX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Reports of Starlink technology being used in attacks on U.S. forces present significant regulatory and reputational risk for SpaceX.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-005",
       "headline": "Brazil’s Police Arrest Banker With Ties to Banco Master Case",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-11-28/brazil-s-police-arrests-banker-with-ties-to-banco-master-case",
-      "source_name": "Bloomberg",
+      "url": "https://www.livemint.com/companies/brazils-police-arrest-banker-with-ties-to-banco-master-case-11795911127211.html",
+      "source_name": "Mint",
       "input_nature": "news_headline",
-      "found_at": "2026-11-28T23:40:22Z",
+      "found_at": "2026-11-29T00:12:06Z",
       "sweep_file": "screener/inbox/2026-11-29_sweep.json",
       "prelim_note": "The arrest of a banker linked to Banco Master suggests potential legal or regulatory risk for the institution.",
       "dedup_status": "new",
@@ -177,6 +227,49 @@
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-006",
+      "headline": "Coalition says Houthi missiles downed over Eastern Province, Yemen platform hit",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/coalition-says-two-houthi-missiles-downed-over-eastern-province-yemen",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T00:12:50Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Military escalation in the Middle East involving missile attacks on Saudi infrastructure poses a significant risk to regional stability and energy markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Military escalation in the Middle East involving missile attacks on Saudi infrastructure poses a significant risk to regional stability and energy markets.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
         "source_tier_id": "news",
         "event_id": null,
         "size_bucket": "unknown"
@@ -308358,7 +308451,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5411,
+    "inbox_unconsumed": 5413,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -308367,9 +308460,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 26,
-    "news_picked_today": 4,
-    "news_dropped_today": 22
+    "news_seen_today": 36,
+    "news_picked_today": 7,
+    "news_dropped_today": 29
   },
   "book_momentum": {
     "live_count": 8,
