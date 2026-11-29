@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T16:24:36Z",
+  "generated_at": "2026-11-29T16:27:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -975,6 +975,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-238",
+      "headline": "Tata Steel calls December 1 board meet to review APL Apollo deal feedback; SEBI extends deadline",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/tata-steel-calls-december-1-board-meet-to-review-apl-apollo-deal-feedback-sebi-extends-deadline-570165-2026-11-29?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T16:05:15Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Tata Steel is reviewing feedback on its deal with APL Apollo, a significant M&A event with SEBI regulatory oversight.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Tata Steel is reviewing feedback on its deal with APL Apollo, a significant M&A event with SEBI regulatory oversight.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Steel",
+          "ticker": "TATASTEEL",
+          "listing_country": "IN"
+        },
+        {
+          "name": "APL Apollo Tubes",
+          "ticker": "APLAPOLLO",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-230",
       "headline": "Tata Sons board to consider fund infusion in Air India, IPO plans",
       "headline_en": null,
@@ -1079,6 +1134,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-244",
+      "headline": "Amid Tata Sons listing row, SP Group proposes Rs 25,000 crore share buyback",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/amid-tata-sons-listing-row-shapoorji-pallonji-group-proposes-rs-25000-crore-share-buyback/articleshow/136270992.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T16:08:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "SP Group proposes a Rs 25,000 crore share buyback amid the Tata Sons listing row.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "SP Group proposes a Rs 25,000 crore share buyback amid the Tata Sons listing row.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SP Group",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-034",
       "headline": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
       "headline_en": null,
@@ -1124,6 +1233,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-232",
+      "headline": "Iran reportedly used Starlink in war with US",
+      "headline_en": null,
+      "url": "https://www.theverge.com/science/1045688/iran-starlink-war",
+      "source_name": "The Verge",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T16:07:29Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Reports of Iran using Starlink in a conflict with the US pose severe regulatory, sanctions, and national security risks for SpaceX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Reports of Iran using Starlink in a conflict with the US pose severe regulatory, sanctions, and national security risks for SpaceX.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1812,153 +1971,6 @@
           "name": "Volkswagen AG",
           "ticker": "VOW3",
           "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-149",
-      "headline": "Axis Bank told to pay ₹15,000 compensation after mistakenly linking another person's credit card to customer's account",
-      "headline_en": null,
-      "url": "https://www.livemint.com/money/personal-finance/axis-bank-told-to-pay-15-000-compensation-after-mistakenly-linking-another-persons-credit-card-to-customers-account-11795936937317.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T07:35:20Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Axis Bank was ordered to pay compensation for a customer service error, highlighting operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Axis Bank was ordered to pay compensation for a customer service error, highlighting operational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 25,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Axis Bank",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-148",
-      "headline": "Magnite's 2027 Outlook: Connected TV Platform Solidifies Leadership in Streaming Ads",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/magnites-2027-outlook-connected-tv-platform-solidifies-leadership-streaming-ads",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T07:23:37Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Magnite provided a 2027 outlook highlighting its leadership in the streaming advertising market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Magnite provided a 2027 outlook highlighting its leadership in the streaming advertising market.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Magnite",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-135",
-      "headline": "GAIL plans data centre foray, seeks 50:50 JV partner for 5 MW Haryana facility",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/gail-plans-data-centre-foray-seeks-5050-jv-partner-for-5-mw-haryana-facility/article71757025.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T06:25:40Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "GAIL plans to enter the data center market with a 5 MW facility in Haryana.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "GAIL plans to enter the data center market with a 5 MW facility in Haryana.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GAIL India",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -311543,9 +311555,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4384,
-    "news_picked_today": 447,
-    "news_dropped_today": 1782
+    "news_seen_today": 4437,
+    "news_picked_today": 465,
+    "news_dropped_today": 1817
   },
   "book_momentum": {
     "live_count": 8,
