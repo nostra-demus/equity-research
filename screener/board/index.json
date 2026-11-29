@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T04:27:29Z",
+  "generated_at": "2026-11-29T04:36:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-060",
@@ -376,6 +376,55 @@
           "name": "Banco Master",
           "ticker": null,
           "listing_country": "BR"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-074",
+      "headline": "Tata Sons listing back on the table: Board set to push IPO proposal despite Noel Tata opposition",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/tata-sons-listing-back-on-the-table-board-set-to-push-ipo-proposal-despite-noel-tata-opposition-11795924540903.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T04:29:09Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Tata Sons board is set to push for an IPO proposal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Tata Sons board is set to push for an IPO proposal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "unknown",
@@ -1637,6 +1686,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-075",
+      "headline": "SEBI Weighs Exchange Platform For Pre-IPO Shares",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/sebi-weighs-exchange-platform-for-pre-ipo-shares-12391289#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T04:18:06Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "SEBI is considering an exchange platform for pre-IPO shares, which could impact the broader market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "SEBI is considering an exchange platform for pre-IPO shares, which could impact the broader market.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-038",
       "headline": "Bonus Issues This Week: Tech Mahindra, Indus Finance Set Record Dates",
       "headline_en": null,
@@ -1827,92 +1919,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-020",
-      "headline": "Indore IMC Fines Five Industrial Units ₹4 Lakh For Pollution Violations, Seals Shops, Cafe And Hostel Kitchens Over Fire Safety Lapses",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/indore/indore-imc-fines-five-industrial-units-4-lakh-for-pollution-violations-seals-shops-cafe-and-hostel-kitchens-over-fire-safety-lapses",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T00:30:00Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Local industrial units fined for pollution and safety violations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "Local industrial units fined for pollution and safety violations.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-003",
-      "headline": "Capital can flow out of economies where regulation is applied patchily: World Bank Group general counsel",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/singapore/capital-can-flow-out-economies-where-regulation-applied-patchily-world-bank-group-general-counsel",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-28T23:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "World Bank counsel highlights that inconsistent regulation drives capital flight, a key risk factor for emerging market investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "World Bank counsel highlights that inconsistent regulation drives capital flight, a key risk factor for emerging market investment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -310227,9 +310233,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 420,
-    "news_picked_today": 77,
-    "news_dropped_today": 343
+    "news_seen_today": 434,
+    "news_picked_today": 79,
+    "news_dropped_today": 355
   },
   "book_momentum": {
     "live_count": 8,
