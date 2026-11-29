@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T14:52:07Z",
+  "generated_at": "2026-11-29T15:14:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -1567,6 +1567,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261129-231",
+      "headline": "SP Group rejects Tata Trusts' capital reduction proposal, seeks Rs 25,000 crore via share buyback: Report",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/sp-group-rejects-tata-trusts-capital-reduction-proposal-seeks-rs-25000-crore-via-share-buyback-report-570159-2026-11-29?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T14:45:44Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "SP Group is seeking a Rs 25,000 crore share buyback while rejecting a capital reduction proposal, indicating a significant liquidity demand and shareholder conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "SP Group is seeking a Rs 25,000 crore share buyback while rejecting a capital reduction proposal, indicating a significant liquidity demand and shareholder conflict.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Trusts",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Shapoorji Pallonji Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261129-198",
       "headline": "Volkswagen faces ₹10,000-crore tax battle: What is case? Why has India rejected its Mercedes, BMW comparison?",
       "headline_en": null,
@@ -1904,56 +1959,6 @@
           "name": "GAIL India",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-081",
-      "headline": "SK aims to grow AI alliance to 100 firms worth W100tr",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10952839",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T04:35:05Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "SK Group is targeting a W100 trillion AI alliance, representing a significant strategic investment and expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "SK Group is targeting a W100 trillion AI alliance, representing a significant strategic investment and expansion.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Group",
-          "ticker": null,
-          "listing_country": "KR"
         }
       ],
       "size_bucket": "large",
@@ -311538,9 +311543,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2481,
-    "news_picked_today": 413,
-    "news_dropped_today": 1505
+    "news_seen_today": 2681,
+    "news_picked_today": 420,
+    "news_dropped_today": 1538
   },
   "book_momentum": {
     "live_count": 8,
