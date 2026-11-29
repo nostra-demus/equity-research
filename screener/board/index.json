@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T02:05:44Z",
+  "generated_at": "2026-11-29T02:10:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-025",
@@ -141,6 +141,56 @@
       "companies": [
         {
           "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-034",
+      "headline": "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024",
+      "headline_en": null,
+      "url": "https://www.npr.org/2026/11/28/nx-s1-6056410/united-fidelity-bank-failure-first-citizens",
+      "source_name": "NPR — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T02:03:19Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Federal regulators closed United Fidelity, marking the biggest U.S. bank closure since 2024.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Federal regulators closed United Fidelity, marking the biggest U.S. bank closure since 2024.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "United Fidelity",
           "ticker": null,
           "listing_country": "US"
         }
@@ -309490,7 +309540,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5438,
+    "inbox_unconsumed": 5439,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -309499,9 +309549,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 191,
-    "news_picked_today": 33,
-    "news_dropped_today": 158
+    "news_seen_today": 200,
+    "news_picked_today": 34,
+    "news_dropped_today": 166
   },
   "book_momentum": {
     "live_count": 8,
