@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-11-29T21:20:51Z",
+  "generated_at": "2026-11-29T21:25:46Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261129-292",
+      "headline": "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AZY?key=2924-03168222-6A1357774",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-29T21:17:02Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Antipa Minerals' Minyari PFS delivers a quantified A$1.6B NPV and maiden 1.7 Moz ore reserve.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Antipa Minerals' Minyari PFS delivers a quantified A$1.6B NPV and maiden 1.7 Moz ore reserve.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Antipa Minerals",
+          "ticker": "AZY",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261129-283",
       "headline": "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]",
@@ -1932,56 +1982,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-175",
-      "headline": "BSE, NSE fine JSW Dulux ₹5.8 lakh over alleged non-compliance with board composition rules",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/bse-nse-fine-jsw-dulux-58-lakh-over-alleged-non-compliance-with-board-composition-rules/article71757296.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T09:18:28Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "JSW Dulux was fined ₹5.8 lakh for non-compliance with board composition rules.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "JSW Dulux was fined ₹5.8 lakh for non-compliance with board composition rules.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JSW Dulux",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311563,9 +311563,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 9715,
-    "news_picked_today": 624,
-    "news_dropped_today": 3313
+    "news_seen_today": 9747,
+    "news_picked_today": 633,
+    "news_dropped_today": 3336
   },
   "book_momentum": {
     "live_count": 8,
