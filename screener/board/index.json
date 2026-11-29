@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T13:57:18Z",
+  "generated_at": "2026-11-29T14:12:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -267454,77 +267454,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0448efa62005",
-      "idea_version": "IDEAV-1eabb760282930ef",
-      "idea_version_started_at": "2026-11-28T03:00:32Z",
-      "ticker": "AAPL",
-      "company": "Apple Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The escalation of a trade secrets dispute and allegations of anti-competitive pressure on suppliers creates significant legal and regulatory overhang for Apple.",
-      "why_now": "The news cycle regarding the OpenAI dispute has intensified as of 2026-11-28, signaling a move toward formal litigation.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-edf0728c9be9",
-        "EVT-5f1ec73202e7"
-      ],
-      "primary_source_event_id": "EVT-5f1ec73202e7",
-      "source_headlines": [
-        "OpenAI vs Apple: What is the trade secrets dispute, and why are the two tech giants heading for a legal battle?",
-        "OpenAI says Apple pressured suppliers to shun its devices"
-      ],
-      "source_headline": "OpenAI vs Apple: What is the trade secrets dispute, and why are the two tech giants heading for a legal battle?",
-      "source_url": "https://www.livemint.com/companies/news/openai-vs-apple-what-is-the-trade-secrets-dispute-and-why-are-the-two-tech-giants-heading-for-a-legal-battle-11795830326678.html",
-      "source_name": "Mint",
-      "materiality_max": 88,
-      "newest_source_at": "2026-11-28T02:09:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T03:00:32Z",
-      "updated_at": "2026-11-28T03:00:32Z",
-      "decay_at": "2026-11-29T14:09:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a95f35265fe5",
       "idea_version": "IDEAV-93ad04eea82f5f33",
       "idea_version_started_at": "2026-11-29T06:10:59Z",
@@ -270874,6 +270803,77 @@
       "surfaced_at": "2026-11-27T19:37:04Z",
       "updated_at": "2026-11-27T19:37:04Z",
       "decay_at": "2026-11-29T06:32:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-0448efa62005",
+      "idea_version": "IDEAV-1eabb760282930ef",
+      "idea_version_started_at": "2026-11-28T03:00:32Z",
+      "ticker": "AAPL",
+      "company": "Apple Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The escalation of a trade secrets dispute and allegations of anti-competitive pressure on suppliers creates significant legal and regulatory overhang for Apple.",
+      "why_now": "The news cycle regarding the OpenAI dispute has intensified as of 2026-11-28, signaling a move toward formal litigation.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-edf0728c9be9",
+        "EVT-5f1ec73202e7"
+      ],
+      "primary_source_event_id": "EVT-5f1ec73202e7",
+      "source_headlines": [
+        "OpenAI vs Apple: What is the trade secrets dispute, and why are the two tech giants heading for a legal battle?",
+        "OpenAI says Apple pressured suppliers to shun its devices"
+      ],
+      "source_headline": "OpenAI vs Apple: What is the trade secrets dispute, and why are the two tech giants heading for a legal battle?",
+      "source_url": "https://www.livemint.com/companies/news/openai-vs-apple-what-is-the-trade-secrets-dispute-and-why-are-the-two-tech-giants-heading-for-a-legal-battle-11795830326678.html",
+      "source_name": "Mint",
+      "materiality_max": 88,
+      "newest_source_at": "2026-11-28T02:09:29Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T03:00:32Z",
+      "updated_at": "2026-11-28T03:00:32Z",
+      "decay_at": "2026-11-29T14:09:29Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -274466,9 +274466,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 498,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -274476,9 +274476,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       }
     },
     "retention": {
@@ -274497,6 +274497,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-0448efa62005",
+        "idea_version": "IDEAV-1eabb760282930ef",
+        "idea_version_started_at": "2026-11-28T03:00:32Z",
+        "ticker": "AAPL",
+        "company": "Apple Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The escalation of a trade secrets dispute and allegations of anti-competitive pressure on suppliers creates significant legal and regulatory overhang for Apple.",
+        "why_now": "The news cycle regarding the OpenAI dispute has intensified as of 2026-11-28, signaling a move toward formal litigation.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 13,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-edf0728c9be9",
+          "EVT-5f1ec73202e7"
+        ],
+        "primary_source_event_id": "EVT-5f1ec73202e7",
+        "source_headlines": [
+          "OpenAI vs Apple: What is the trade secrets dispute, and why are the two tech giants heading for a legal battle?",
+          "OpenAI says Apple pressured suppliers to shun its devices"
+        ],
+        "source_headline": "OpenAI vs Apple: What is the trade secrets dispute, and why are the two tech giants heading for a legal battle?",
+        "source_url": "https://www.livemint.com/companies/news/openai-vs-apple-what-is-the-trade-secrets-dispute-and-why-are-the-two-tech-giants-heading-for-a-legal-battle-11795830326678.html",
+        "source_name": "Mint",
+        "materiality_max": 88,
+        "newest_source_at": "2026-11-28T02:09:29Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T03:00:32Z",
+        "updated_at": "2026-11-28T03:00:32Z",
+        "decay_at": "2026-11-29T14:09:29Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T14:09:29Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ec064cbaf128",
         "idea_version": "IDEAV-cce6b5dd0668f6de",
@@ -311436,85 +311510,12 @@
         "archived_at": "2026-11-08T16:29:37Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-8acee086c6b4",
-        "idea_version": "IDEAV-f220f3725e8615c1",
-        "idea_version_started_at": "2026-11-05T15:35:08Z",
-        "ticker": "PZZA",
-        "company": "Papa John's",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is cutting its financial outlook for the second time due to persistent weakness in quarterly sales, signaling structural demand issues in the pizza segment.",
-        "why_now": "The guidance cut was announced today, November 5, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0c55882ba2bb"
-        ],
-        "primary_source_event_id": "EVT-0c55882ba2bb",
-        "source_headlines": [
-          "Papa John’s Cuts Outlook Again as Quarterly Sales Sink"
-        ],
-        "source_headline": "Papa John’s Cuts Outlook Again as Quarterly Sales Sink",
-        "source_url": "https://www.wsj.com/business/retail/papa-johns-cuts-outlook-again-as-quarterly-sales-sink-789ef18c?mod=pls_whats_news_us_business_f",
-        "source_name": "The Wall Street Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-05T12:45:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-05T15:35:08Z",
-        "updated_at": "2026-11-05T15:35:08Z",
-        "decay_at": "2026-11-07T00:45:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-08T12:49:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2783,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -311533,9 +311534,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2175,
-    "news_picked_today": 387,
-    "news_dropped_today": 1386
+    "news_seen_today": 2229,
+    "news_picked_today": 393,
+    "news_dropped_today": 1434
   },
   "book_momentum": {
     "live_count": 8,
