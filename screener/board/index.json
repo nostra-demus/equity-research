@@ -1,6 +1,147 @@
 {
-  "generated_at": "2026-11-28T23:56:20Z",
+  "generated_at": "2026-11-29T00:08:09Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261129-002",
+      "headline": "Iran used Musk’s Starlink in attacks on US forces, report says",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/world/middle-east/article/3376159/iran-used-musks-starlink-attacks-us-forces-report-says",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T23:54:42Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Reports suggest Starlink technology was used in attacks on US forces, creating significant geopolitical and regulatory risk for SpaceX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reports suggest Starlink technology was used in attacks on US forces, creating significant geopolitical and regulatory risk for SpaceX.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-001",
+      "headline": "Bill Ackman's Microsoft sale hides a surprising $310 bet",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/bill-ackmans-microsoft-sale-hides-a-surprising-310-bet",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T00:03:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Bill Ackman's Pershing Square sold a portion of its Microsoft stake, a notable portfolio adjustment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Bill Ackman's Pershing Square sold a portion of its Microsoft stake, a notable portfolio adjustment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "insider_transaction",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "insider_transaction"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": "MSFT",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-003",
+      "headline": "Capital can flow out of economies where regulation is applied patchily: World Bank Group general counsel",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/singapore/capital-can-flow-out-economies-where-regulation-applied-patchily-world-bank-group-general-counsel",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-28T23:00:00Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "World Bank counsel highlights that inconsistent regulation drives capital flight, a key risk factor for emerging market investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "World Bank counsel highlights that inconsistent regulation drives capital flight, a key risk factor for emerging market investment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261128-172",
       "headline": "Application for Final Commitment for a Long-Term Loan or Financial Guarantee in Excess of $100 million: AP300089XX",
@@ -308168,7 +308309,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5407,
+    "inbox_unconsumed": 5410,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -308177,9 +308318,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7241,
-    "news_picked_today": 618,
-    "news_dropped_today": 3552
+    "news_seen_today": 24,
+    "news_picked_today": 3,
+    "news_dropped_today": 21
   },
   "book_momentum": {
     "live_count": 8,
