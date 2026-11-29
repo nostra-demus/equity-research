@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-11-29T09:09:00Z",
+  "generated_at": "2026-11-29T09:12:03Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261129-168",
+      "headline": "Vedanta Resources profit jumps nearly fourfold to $2,139 million in Apr-Sep period",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/vedanta-resources-profit-jumps-nearly-fourfold-to-2139-million-in-apr-sep-period/article71757263.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T08:58:40Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Vedanta Resources reported a nearly fourfold profit increase to $2,139 million for the Apr-Sep period.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vedanta Resources reported a nearly fourfold profit increase to $2,139 million for the Apr-Sep period.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta Resources",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261129-167",
       "headline": "Jai Raj Ispat to invest ₹3,378 crore in second phase of Kurnool steel plant",
@@ -629,6 +678,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-172",
+      "headline": "Korea backs Hyundai AI project in W4.3tr growth fund approvals",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10953011",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T09:07:35Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "South Korean government approved W4.3 trillion in growth funds, including support for a Hyundai AI project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "South Korean government approved W4.3 trillion in growth funds, including support for a Hyundai AI project.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hyundai",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1848,110 +1946,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-016",
-      "headline": "Elon Musk enraged as Iran used his Starlink satellites to wage attacks",
-      "headline_en": null,
-      "url": "https://www.afr.com/world/north-america/elon-musk-enraged-as-iran-used-his-starlink-satellites-to-wage-attacks-20261129-p61i5q?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T01:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Reports of Starlink technology being used in military attacks create significant geopolitical and regulatory risk for SpaceX.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Reports of Starlink technology being used in military attacks create significant geopolitical and regulatory risk for SpaceX.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-166",
-      "headline": "Exclusive: BAT to sell entire 6.3% stake in ITC Hotels in $246 mn deal",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/bat-to-sell-entire-stake-in-itc-hotels-246-million-block-deal-11795939382059.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T08:33:10Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "BAT divests entire 6.3% stake in ITC Hotels for $246 million, a named capital transaction affecting shareholder composition and control.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "BAT divests entire 6.3% stake in ITC Hotels for $246 million, a named capital transaction affecting shareholder composition and control.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ITC Hotels",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "British American Tobacco",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311040,9 +311034,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1213,
-    "news_picked_today": 218,
-    "news_dropped_today": 821
+    "news_seen_today": 1246,
+    "news_picked_today": 228,
+    "news_dropped_today": 844
   },
   "book_momentum": {
     "live_count": 8,
