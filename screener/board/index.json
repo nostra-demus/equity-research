@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T18:07:22Z",
+  "generated_at": "2026-11-29T18:13:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -894,6 +894,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261129-267",
+      "headline": "Bürgerkrieg: Opposition meldet mehr als 60 Tote bei Luftangriffen in Myanmar",
+      "headline_en": "Civil war: Opposition reports more than 60 dead in air strikes in Myanmar",
+      "url": "https://www.handelsblatt.com/politik/international/buergerkrieg-opposition-meldet-mehr-als-60-tote-bei-luftangriffen-in-myanmar/100273565.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T17:59:57Z",
+      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
+      "prelim_note": "Escalation of civil war in Myanmar with over 60 reported deaths in air strikes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Escalation of civil war in Myanmar with over 60 reported deaths in air strikes.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1929,56 +1972,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261129-141",
-      "headline": "European rivals jockeying for BP's North Sea empire",
-      "headline_en": null,
-      "url": "https://www.thisismoney.co.uk/money/markets/article-16328825/European-rivals-jockeying-BPs-North-Sea-empire.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-      "source_name": "This is Money (Daily Mail) — Markets",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T07:00:46Z",
-      "sweep_file": "screener/inbox/2026-11-29_sweep.json",
-      "prelim_note": "Potential divestment of North Sea assets by BP could significantly impact its capital structure and portfolio focus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Potential divestment of North Sea assets by BP could significantly impact its capital structure and portfolio focus.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BP",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -311563,9 +311556,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4914,
-    "news_picked_today": 533,
-    "news_dropped_today": 2026
+    "news_seen_today": 4924,
+    "news_picked_today": 536,
+    "news_dropped_today": 2033
   },
   "book_momentum": {
     "live_count": 8,
