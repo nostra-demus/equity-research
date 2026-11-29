@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T13:32:09Z",
+  "generated_at": "2026-11-29T13:48:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261129-184",
@@ -267805,76 +267805,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ec064cbaf128",
-      "idea_version": "IDEAV-cce6b5dd0668f6de",
-      "idea_version_started_at": "2026-11-28T03:35:54Z",
-      "ticker": "FCNCA",
-      "company": "First Citizens BancShares",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of assets from a failed bank via the FDIC typically provides immediate accretion to the balance sheet and expands the bank's regional footprint at a discount.",
-      "why_now": "The acquisition was announced on 2026-11-28.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-db0597ad3337"
-      ],
-      "primary_source_event_id": "EVT-db0597ad3337",
-      "source_headlines": [
-        "First Citizens Bank Acquires United Fidelity Bank Assets From FDIC"
-      ],
-      "source_headline": "First Citizens Bank Acquires United Fidelity Bank Assets From FDIC",
-      "source_url": "https://www.nasdaq.com/articles/first-citizens-bank-acquires-united-fidelity-bank-assets-fdic",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T01:42:39Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T00:51:27Z",
-      "updated_at": "2026-11-28T03:35:54Z",
-      "decay_at": "2026-11-29T13:42:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-bcf3e551052e",
       "idea_version": "IDEAV-c331877bc6fbfcaa",
       "idea_version_started_at": "2026-11-29T05:28:08Z",
@@ -270943,6 +270873,76 @@
       "surfaced_at": "2026-11-27T19:37:04Z",
       "updated_at": "2026-11-27T19:37:04Z",
       "decay_at": "2026-11-29T06:32:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-ec064cbaf128",
+      "idea_version": "IDEAV-cce6b5dd0668f6de",
+      "idea_version_started_at": "2026-11-28T03:35:54Z",
+      "ticker": "FCNCA",
+      "company": "First Citizens BancShares",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of assets from a failed bank via the FDIC typically provides immediate accretion to the balance sheet and expands the bank's regional footprint at a discount.",
+      "why_now": "The acquisition was announced on 2026-11-28.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-db0597ad3337"
+      ],
+      "primary_source_event_id": "EVT-db0597ad3337",
+      "source_headlines": [
+        "First Citizens Bank Acquires United Fidelity Bank Assets From FDIC"
+      ],
+      "source_headline": "First Citizens Bank Acquires United Fidelity Bank Assets From FDIC",
+      "source_url": "https://www.nasdaq.com/articles/first-citizens-bank-acquires-united-fidelity-bank-assets-fdic",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T01:42:39Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T00:51:27Z",
+      "updated_at": "2026-11-28T03:35:54Z",
+      "decay_at": "2026-11-29T13:42:39Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -274465,14 +274465,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       },
       "short": {
         "total_count": 278,
@@ -274496,6 +274496,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ec064cbaf128",
+        "idea_version": "IDEAV-cce6b5dd0668f6de",
+        "idea_version_started_at": "2026-11-28T03:35:54Z",
+        "ticker": "FCNCA",
+        "company": "First Citizens BancShares",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of assets from a failed bank via the FDIC typically provides immediate accretion to the balance sheet and expands the bank's regional footprint at a discount.",
+        "why_now": "The acquisition was announced on 2026-11-28.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-db0597ad3337"
+        ],
+        "primary_source_event_id": "EVT-db0597ad3337",
+        "source_headlines": [
+          "First Citizens Bank Acquires United Fidelity Bank Assets From FDIC"
+        ],
+        "source_headline": "First Citizens Bank Acquires United Fidelity Bank Assets From FDIC",
+        "source_url": "https://www.nasdaq.com/articles/first-citizens-bank-acquires-united-fidelity-bank-assets-fdic",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T01:42:39Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T00:51:27Z",
+        "updated_at": "2026-11-28T03:35:54Z",
+        "decay_at": "2026-11-29T13:42:39Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-29T13:42:39Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-cd610332b346",
         "idea_version": "IDEAV-c6561b2f23062542",
@@ -308987,80 +309060,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-4ff4f52db48f",
-        "idea_version": "IDEAV-b244e9d3401bf11b",
-        "idea_version_started_at": "2026-11-08T06:15:20Z",
-        "ticker": "NEOGEN",
-        "company": "Neogen Chemicals Limited",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Neogen Chemicals' operations are set to normalize as the Gujarat Pollution Control Board has revoked earlier directions and granted a CC&A Amendment, removing a significant operational overhang.",
-        "why_now": "The GPCB order for revocation and CC&A Amendment was announced today, November 8, 2026, directly impacting the company's operational status.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-67d011a74d72"
-        ],
-        "primary_source_event_id": "EVT-67d011a74d72",
-        "source_headlines": [
-          "Neogen Chemicals Limited: Neogen Chemicals Limited has informed the Exchange about Update on Fire Incident - Order for Revocation of earlier Directions issued by GPCB and granting of CC&A Amendment by GPCB."
-        ],
-        "source_headline": "Neogen Chemicals Limited: Neogen Chemicals Limited has informed the Exchange about Update on Fire Incident - Order for Revocation of earlier Directions issued by GPCB and granting of CC&A Amendment by GPCB.",
-        "source_url": "https://nsearchives.nseindia.com/corporate/NEOGEN_08112026105638_GPCBorder.pdf",
-        "source_name": "BSE / NSE Exchange Filing",
-        "materiality_max": 92,
-        "newest_source_at": "2026-11-08T05:26:46Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T05:29:08Z",
-        "updated_at": "2026-11-08T06:15:20Z",
-        "decay_at": "2026-11-09T17:26:46Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T05:45:09Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-6e6b4cb95539",
         "idea_version": "IDEAV-8e315f1351756ca2",
         "idea_version_started_at": "2026-11-08T05:48:41Z",
@@ -311514,7 +311513,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2783,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -311533,9 +311532,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1972,
-    "news_picked_today": 362,
-    "news_dropped_today": 1324
+    "news_seen_today": 2138,
+    "news_picked_today": 375,
+    "news_dropped_today": 1361
   },
   "book_momentum": {
     "live_count": 8,
