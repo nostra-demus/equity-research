@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:50:50Z",
+  "generated_at": "2026-11-30T14:55:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-403",
@@ -828,6 +828,109 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-473",
+      "headline": "SpaceX and Tesla Close In on Merger: WSJ",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-11-30/spacex-and-tesla-close-in-on-merger-wsj-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T14:34:58Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Reported potential merger between two major companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reported potential merger between two major companies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-472",
+      "headline": "Dangote Refinery IPO Raises $2 Billion Amid Strong Interest",
+      "headline_en": null,
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Refinery-IPO-Raises-2-Billion-Amid-Strong-Interest.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T14:30:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Dangote Refinery raised $2 billion in an IPO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Dangote Refinery raised $2 billion in an IPO.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dangote Refinery",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-466",
       "headline": "Tata Sons Approves Listing Proposal To RBI, Sets Aside Noel Tata's Restructuring Plan",
       "headline_en": null,
@@ -873,6 +976,114 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-481",
+      "headline": "Condé Nast Owner to Buy Cruise Company Lindblad for $2.7 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/conde-nast-owner-to-buy-cruise-company-lindblad-for-2-7-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T13:25:51Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Condé Nast owner to acquire Lindblad for $2.7 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Condé Nast owner to acquire Lindblad for $2.7 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Condé Nast",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Lindblad",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-480",
+      "headline": "Plaza Retail REIT agrees to $1.3-billion takeover by Axia",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-plaza-retail-reit-agrees-to-13-billion-takeover-by-axia/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T13:09:16Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Plaza Retail REIT agreed to a $1.3 billion takeover by Axia.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Plaza Retail REIT agreed to a $1.3 billion takeover by Axia.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Plaza Retail REIT",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Axia",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1790,212 +2001,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-268",
-      "headline": "Clariant Agrees to $4.7 Billion Acquisition of New-York Listed Ashland",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/clariant-agrees-to-4-7-billion-acquisition-of-new-york-listed-ashland-b0897809?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T06:48:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Clariant announced a $4.7 billion acquisition of Ashland.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Clariant announced a $4.7 billion acquisition of Ashland.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Clariant",
-          "ticker": null,
-          "listing_country": "CH"
-        },
-        {
-          "name": "Ashland",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-230",
-      "headline": "Puig Splashes Cash in Fresh Deal to Buy Parfums de Marly Owner",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-11-30/puig-splashes-cash-in-fresh-deal-to-buy-parfums-de-marly-owner",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Puig is acquiring the owner of Parfums de Marly, representing a significant M&A transaction in the luxury fragrance sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Puig is acquiring the owner of Parfums de Marly, representing a significant M&A transaction in the luxury fragrance sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Puig",
-          "ticker": null,
-          "listing_country": "ES"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-229",
-      "headline": "Daiichi gets closer to acquiring Challenger with revised $8.3b bid",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/financial-services/daiichi-gets-closer-to-acquiring-challenger-with-revised-8-3b-bid-20261130-p61ie6?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T04:59:04Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Daiichi has made a revised $8.3 billion acquisition bid for Challenger, representing a major M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Daiichi has made a revised $8.3 billion acquisition bid for Challenger, representing a major M&A event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Daiichi",
-          "ticker": null,
-          "listing_country": "JP"
-        },
-        {
-          "name": "Challenger",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-220",
-      "headline": "HD Hydrogen secures W400b in state-backed investment",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10953932",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T04:30:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "HD Hydrogen secured a significant W400 billion state-backed investment for capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "HD Hydrogen secured a significant W400 billion state-backed investment for capacity expansion.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HD Hydrogen",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -273124,78 +273129,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-552e75cc69f3",
-      "idea_version": "IDEAV-8aa26d1094eff619",
-      "idea_version_started_at": "2026-11-29T03:25:58Z",
-      "ticker": "MAF",
-      "company": "MA Financial Group",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "MA Financial Group has been appointed to advise Brand Influence Group on capital raising, which will generate advisory fee revenue for the firm.",
-      "why_now": "The appointment was announced on 2026-11-29.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-aafae6a98664"
-      ],
-      "primary_source_event_id": "EVT-aafae6a98664",
-      "source_headlines": [
-        "Think BIG! Brand Influence Group taps MA Moelis to find backers"
-      ],
-      "source_headline": "Think BIG! Brand Influence Group taps MA Moelis to find backers",
-      "source_url": "https://www.afr.com/street-talk/think-big-brand-influence-group-taps-ma-moelis-to-find-backers-20261129-p61i7b?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 64,
-      "newest_source_at": "2026-11-29T02:55:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T03:25:58Z",
-      "updated_at": "2026-11-29T03:25:58Z",
-      "decay_at": "2026-11-30T14:55:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d9881205f478",
       "idea_version": "IDEAV-d7275faedef8649d",
       "idea_version_started_at": "2026-11-27T19:37:04Z",
@@ -275895,6 +275828,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-552e75cc69f3",
+      "idea_version": "IDEAV-8aa26d1094eff619",
+      "idea_version_started_at": "2026-11-29T03:25:58Z",
+      "ticker": "MAF",
+      "company": "MA Financial Group",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "MA Financial Group has been appointed to advise Brand Influence Group on capital raising, which will generate advisory fee revenue for the firm.",
+      "why_now": "The appointment was announced on 2026-11-29.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 44,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-aafae6a98664"
+      ],
+      "primary_source_event_id": "EVT-aafae6a98664",
+      "source_headlines": [
+        "Think BIG! Brand Influence Group taps MA Moelis to find backers"
+      ],
+      "source_headline": "Think BIG! Brand Influence Group taps MA Moelis to find backers",
+      "source_url": "https://www.afr.com/street-talk/think-big-brand-influence-group-taps-ma-moelis-to-find-backers-20261129-p61i7b?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 64,
+      "newest_source_at": "2026-11-29T02:55:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T03:25:58Z",
+      "updated_at": "2026-11-29T03:25:58Z",
+      "decay_at": "2026-11-30T14:55:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-f8d21dcf8212",
       "idea_version": "IDEAV-53b408ff38adf99b",
       "idea_version_started_at": "2026-11-29T04:52:56Z",
@@ -276049,14 +276054,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 538,
+    "total_count": 539,
     "shown_count": 498,
-    "hidden_count": 40,
+    "hidden_count": 41,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 269,
@@ -276080,6 +276085,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-552e75cc69f3",
+        "idea_version": "IDEAV-8aa26d1094eff619",
+        "idea_version_started_at": "2026-11-29T03:25:58Z",
+        "ticker": "MAF",
+        "company": "MA Financial Group",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "MA Financial Group has been appointed to advise Brand Influence Group on capital raising, which will generate advisory fee revenue for the firm.",
+        "why_now": "The appointment was announced on 2026-11-29.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 44,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 13,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-aafae6a98664"
+        ],
+        "primary_source_event_id": "EVT-aafae6a98664",
+        "source_headlines": [
+          "Think BIG! Brand Influence Group taps MA Moelis to find backers"
+        ],
+        "source_headline": "Think BIG! Brand Influence Group taps MA Moelis to find backers",
+        "source_url": "https://www.afr.com/street-talk/think-big-brand-influence-group-taps-ma-moelis-to-find-backers-20261129-p61i7b?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 64,
+        "newest_source_at": "2026-11-29T02:55:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T03:25:58Z",
+        "updated_at": "2026-11-29T03:25:58Z",
+        "decay_at": "2026-11-30T14:55:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T14:55:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-02e54803ac65",
         "idea_version": "IDEAV-08773e0c66ce4ce9",
@@ -310113,80 +310193,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-b389eaf2374b",
-        "idea_version": "IDEAV-72aefa6e58ce6c97",
-        "idea_version_started_at": "2026-11-09T00:20:58Z",
-        "ticker": "02105",
-        "company": "Laekna",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Successful completion of a Phase I single ascending dose study for LAE103 in obesity patients provides clinical validation for its pipeline, potentially increasing the company's valuation.",
-        "why_now": "The results were released in a voluntary announcement on 2026-11-09.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-bb7f12eafd4a"
-        ],
-        "primary_source_event_id": "EVT-bb7f12eafd4a",
-        "source_headlines": [
-          "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT SUCCESSFUL COMPLETION OF PHASE I SAD STUDY OF LAE103 IN OVERWEIGHT OR OBESE PARTICIPANTS"
-        ],
-        "source_headline": "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT SUCCESSFUL COMPLETION OF PHASE I SAD STUDY OF LAE103 IN OVERWEIGHT OR OBESE PARTICIPANTS",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110900049.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 88,
-        "newest_source_at": "2026-11-09T00:10:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T00:20:58Z",
-        "updated_at": "2026-11-09T00:20:58Z",
-        "decay_at": "2026-11-10T12:10:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T05:40:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-c3fce5a7fa01",
         "idea_version": "IDEAV-1ad56b20f02a4ed6",
         "idea_version_started_at": "2026-11-08T23:44:25Z",
@@ -313101,7 +313107,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2815,
-    "live_count": 55,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -313120,9 +313126,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1791568,
-    "news_picked_today": 810,
-    "news_dropped_today": 6538
+    "news_seen_today": 1831264,
+    "news_picked_today": 826,
+    "news_dropped_today": 6546
   },
   "book_momentum": {
     "live_count": 8,
