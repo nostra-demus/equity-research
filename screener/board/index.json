@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-11-30T01:57:33Z",
+  "generated_at": "2026-11-30T02:01:06Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261130-105",
+      "headline": "WDS: Woodside Completes NWS Asset Swap Transaction",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WDS?key=2924-03168592-6A1357911",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T01:52:54Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Woodside has completed an asset swap transaction involving North West Shelf (NWS) assets, finalizing a strategic portfolio adjustment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Woodside has completed an asset swap transaction involving North West Shelf (NWS) assets, finalizing a strategic portfolio adjustment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woodside Energy Group Ltd",
+          "ticker": "WDS",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261130-056",
       "headline": "TA YANG GROUP (01991): EXCHANGE NOTICE - SUSPENSION OF TRADING",
@@ -1928,60 +1977,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-021",
-      "headline": "Debt-strapped-SP Group presses Tata Sons for a swift buyback",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/shapoorji-pallonji-tata-sons-listing-noel-tata-edited-11795963351744.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:05:54Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "The SP Group is pressuring Tata Sons for a share buyback, which could impact the latter's capital structure and liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "The SP Group is pressuring Tata Sons for a share buyback, which could impact the latter's capital structure and liquidity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "SP Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313181,9 +313176,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 495,
-    "news_picked_today": 116,
-    "news_dropped_today": 379
+    "news_seen_today": 514,
+    "news_picked_today": 118,
+    "news_dropped_today": 396
   },
   "book_momentum": {
     "live_count": 8,
