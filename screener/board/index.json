@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T07:26:15Z",
+  "generated_at": "2026-11-30T07:40:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -347,6 +347,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-278",
+      "headline": "Minerals Technologies To Buy Adsorbents Business Of Clariant For $957 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/minerals-technologies-buy-adsorbents-business-clariant-957-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T06:53:48Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Minerals Technologies is acquiring Clariant's adsorbents business for $957 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Minerals Technologies is acquiring Clariant's adsorbents business for $957 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Minerals Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Clariant",
+          "ticker": null,
+          "listing_country": "CH"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1800,6 +1854,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-279",
+      "headline": "Dilip Buildcon Emerges As Lowest Bidder, NBCC’s Srinagar Housing Package Valued At ₹578.60 Crore",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/dilip-buildcon-emerges-as-lowest-bidder-nbccs-srinagar-housing-package-valued-at-57860-crore",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T07:21:10Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Dilip Buildcon has been declared the lowest bidder for an NBCC housing project valued at ₹578.60 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Dilip Buildcon has been declared the lowest bidder for an NBCC housing project valued at ₹578.60 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dilip Buildcon",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "NBCC",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-202",
       "headline": "RBI may raise rates by 25 bps this week, another 50 bps later: Standard Chartered",
       "headline_en": null,
@@ -1868,104 +1976,6 @@
         "size": -1,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Astrobase",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-146",
-      "headline": "Nvidia's Huang to Face Congress After Latest Chip Reveal",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-11-30/nvidia-s-huang-to-face-congress-after-latest-chip-reveal-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T02:51:32Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Nvidia's CEO facing Congress after a chip reveal suggests potential regulatory scrutiny or significant product developments that could impact the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Nvidia's CEO facing Congress after a chip reveal suggests potential regulatory scrutiny or significant product developments that could impact the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-003",
-      "headline": "India’s Astrobase raises $75M to build SpaceX-style reusable rockets",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Astrobase raised $75M to fund capital-intensive reusable rocket development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Astrobase raised $75M to fund capital-intensive reusable rocket development.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -313186,9 +313196,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 235820,
-    "news_picked_today": 400,
-    "news_dropped_today": 3756
+    "news_seen_today": 275213,
+    "news_picked_today": 403,
+    "news_dropped_today": 3825
   },
   "book_momentum": {
     "live_count": 8,
