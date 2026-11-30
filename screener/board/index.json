@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:32:32Z",
+  "generated_at": "2026-11-30T11:36:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-342",
@@ -1665,6 +1665,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-350",
+      "headline": "SIICENVIRONMENT (00807): ANNOUNCEMENT PURSUANT TO RULE 3.2 OF THE SG TAKEOVERS CODE, APPENDIX 7.1 OF THE SG LISTING MANUAL, RULE 3.7 OF THE HK TAKEOVERS CODE, RULE 13.09 OF THE HK LISTING RULES, AND THE INSIDE INFORMATION PROVISIONS UNDER PART XIVA OF THE HK SFO AND RESUMPTION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001453.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T11:25:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "SIIC Environment announced a potential takeover or strategic transaction and resumed trading.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "SIIC Environment announced a potential takeover or strategic transaction and resumed trading.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SIIC Environment",
+          "ticker": "00807",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-287",
       "headline": "WNR: Half Yearly Report and Accounts [price-sensitive]",
       "headline_en": null,
@@ -1951,55 +2001,6 @@
           "name": "IKF Finance Limited",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-276",
-      "headline": "[TSE]Designation of Securities Under Supervision (Confirmation): DATA HORIZON CO.,LTD.",
-      "headline_en": null,
-      "url": "https://www.jpx.co.jp/english/news/1023/20261130-12.html",
-      "source_name": "Japan Exchange Group (JPX) — Market News",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T07:10:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Data Horizon has been placed under supervision by the TSE, indicating potential delisting or regulatory concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Data Horizon has been placed under supervision by the TSE, indicating potential delisting or regulatory concerns.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DATA HORIZON CO.,LTD.",
-          "ticker": "3628",
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "small",
@@ -312838,9 +312839,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1010070,
-    "news_picked_today": 552,
-    "news_dropped_today": 5716
+    "news_seen_today": 1017164,
+    "news_picked_today": 558,
+    "news_dropped_today": 5734
   },
   "book_momentum": {
     "live_count": 8,
