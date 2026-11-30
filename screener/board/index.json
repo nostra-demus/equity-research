@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-11-30T22:44:03Z",
+  "generated_at": "2026-11-30T22:45:49Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261130-513",
+      "headline": "TVL: Proposed delisting from ASX and off-market buy-back [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TVL?key=2924-03169259-3A707951",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:38:18Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "TVL announced a proposed delisting from the ASX and an off-market buy-back, signaling a significant change in capital structure and public status.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TVL announced a proposed delisting from the ASX and an off-market buy-back, signaling a significant change in capital structure and public status.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TVL",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261130-494",
       "headline": "25-NSE - Bowhead Specialty Holdings Inc. (0002002473) (Subject)",
@@ -1938,55 +1988,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-374",
-      "headline": "Verizon in talks over $6bn acquisition of fiber provider Fidium - report",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/verizon-in-talks-over-6bn-acquisition-of-fiber-provider-fidium-report/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T12:40:30Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Verizon is reportedly in talks to acquire fiber provider Fidium for $6 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Verizon is reportedly in talks to acquire fiber provider Fidium for $6 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Verizon",
-          "ticker": "VZ",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313318,9 +313319,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4848975,
-    "news_picked_today": 1196,
-    "news_dropped_today": 10040
+    "news_seen_today": 4878779,
+    "news_picked_today": 1199,
+    "news_dropped_today": 10061
   },
   "book_momentum": {
     "live_count": 8,
