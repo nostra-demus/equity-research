@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:28:50Z",
+  "generated_at": "2026-11-30T23:34:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-513",
@@ -1271,6 +1271,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-543",
+      "headline": "Rubrik Inc Q3 Loss Narrows, Raises FY27 Revenue Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/rubrik-inc-q3-loss-narrows-raises-fy27-revenue-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T22:42:25Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Rubrik reported a narrowing Q3 loss and raised its FY27 revenue outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rubrik reported a narrowing Q3 loss and raised its FY27 revenue outlook.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rubrik Inc",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-512",
       "headline": "Tandem Mobi recall now associated with more than 1,200 injuries",
       "headline_en": null,
@@ -1935,56 +1985,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-466",
-      "headline": "Tata Sons Approves Listing Proposal To RBI, Sets Aside Noel Tata's Restructuring Plan",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/tata-sons-approves-listing-proposal-to-rbi-sets-aside-noel-tatas-restructuring-plan-12397255#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T14:14:21Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Tata Sons approved a listing proposal to the RBI, a significant step toward a potential IPO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Tata Sons approved a listing proposal to the RBI, a significant step toward a potential IPO.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313318,9 +313318,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5264601,
-    "news_picked_today": 1295,
-    "news_dropped_today": 10349
+    "news_seen_today": 5294237,
+    "news_picked_today": 1297,
+    "news_dropped_today": 10371
   },
   "book_momentum": {
     "live_count": 8,
