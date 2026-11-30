@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T12:43:46Z",
+  "generated_at": "2026-11-30T12:47:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-370",
@@ -687,6 +687,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-374",
+      "headline": "Verizon in talks over $6bn acquisition of fiber provider Fidium - report",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/verizon-in-talks-over-6bn-acquisition-of-fiber-provider-fidium-report/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T12:40:30Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Verizon is reportedly in talks to acquire fiber provider Fidium for $6 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Verizon is reportedly in talks to acquire fiber provider Fidium for $6 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Verizon",
+          "ticker": "VZ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1969,56 +2018,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-272",
-      "headline": "Iran’s Caspian Airlines suspends all flights to Turkey amid US sanctions",
-      "headline_en": null,
-      "url": "https://www.arabtimesonline.com/news/irans-caspian-airlines-suspends-all-flights-to-turkey-amid-us-sanctions/",
-      "source_name": "Arab Times Kuwait — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T06:39:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Caspian Airlines suspended all flights to Turkey due to US sanctions, indicating operational disruption.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Caspian Airlines suspended all flights to Turkey due to US sanctions, indicating operational disruption.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Caspian Airlines",
-          "ticker": null,
-          "listing_country": "IR"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313214,9 +313213,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1179620,
-    "news_picked_today": 665,
-    "news_dropped_today": 6179
+    "news_seen_today": 1196082,
+    "news_picked_today": 669,
+    "news_dropped_today": 6199
   },
   "book_momentum": {
     "live_count": 8,
