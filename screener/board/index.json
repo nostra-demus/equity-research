@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T11:20:31Z",
+  "generated_at": "2026-11-30T11:25:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-342",
@@ -589,6 +589,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-347",
+      "headline": "KKR Announces Tender Offer To Acquire Ichibanya",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/kkr-announces-tender-offer-acquire-ichibanya",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T10:54:21Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "KKR announced a tender offer to acquire Ichibanya.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "KKR announced a tender offer to acquire Ichibanya.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KKR & Co. Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Ichibanya Co., Ltd.",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1949,60 +2003,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-275",
-      "headline": "Flipkart CEO Kalyan Krishnamurthy Steps Down, Know - What Happened At Walmart’s Bentonville Meeting?",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/flipkart-ceo-kalyan-krishnamurthy-steps-down-know-what-happened-at-walmarts-bentonville-meeting",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T06:36:51Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "The CEO of Flipkart, a major subsidiary of Walmart, is stepping down.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "The CEO of Flipkart, a major subsidiary of Walmart, is stepping down.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Flipkart",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Walmart",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -312838,9 +312838,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 975861,
-    "news_picked_today": 533,
-    "news_dropped_today": 5639
+    "news_seen_today": 996273,
+    "news_picked_today": 545,
+    "news_dropped_today": 5675
   },
   "book_momentum": {
     "live_count": 8,
