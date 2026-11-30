@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-07T07:11:08Z",
+  "archived_at": "2026-11-30T15:39:30Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-acc38c0099af",
-    "idea_version": "IDEAV-2e02b6444305370c",
-    "idea_version_started_at": "2026-11-04T10:33:04Z",
-    "ticker": "UOB",
-    "company": "United Overseas Bank",
-    "exchange": "SGX",
+    "idea_id": "IDEA-26a4a64ef76e",
+    "idea_version": "IDEAV-9cadca008ae7b87c",
+    "idea_version_started_at": "2026-11-27T19:13:17Z",
+    "ticker": "TATAMOTORS",
+    "company": "Tata Motors",
+    "exchange": "NSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The bank missed Q3 earnings forecasts, indicating potential margin compression or higher-than-expected credit costs.",
-    "why_now": "The earnings miss was reported on 2026-11-04.",
-    "conviction": 65,
+    "reason": "S&P downgraded the company's credit rating due to persistent cash burn, which increases borrowing costs and signals potential liquidity strain.",
+    "why_now": "The rating action was announced on 2026-11-27.",
+    "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 19,
+      "impact": 20,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -49,31 +48,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "priced",
-    "thesis_type": "company_specific",
+    "priced_in": "room",
+    "thesis_type": "balance_sheet_survival",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-a363a3ee5ca3"
+      "EVT-f730813481eb"
     ],
-    "primary_source_event_id": "EVT-a363a3ee5ca3",
+    "primary_source_event_id": "EVT-f730813481eb",
     "source_headlines": [
-      "UOB shares fall over 5% after Q3 earnings miss forecast"
+      "S&P cuts Tata Motors PV rating to BBB-; JLR to BB+ on cash burn"
     ],
-    "source_headline": "UOB shares fall over 5% after Q3 earnings miss forecast",
-    "source_url": "https://www.businesstimes.com.sg/companies-markets/uob-shares-fall-over-5-after-q3-earnings-miss-forecast",
-    "source_name": "The Business Times (Singapore)",
+    "source_headline": "S&P cuts Tata Motors PV rating to BBB-; JLR to BB+ on cash burn",
+    "source_url": "https://www.thehindubusinessline.com/companies/sp-cuts-tata-motors-pv-rating-to-bbb-jlr-to-bb-on-cash-burn/article71751339.ece",
+    "source_name": "The Hindu BusinessLine",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-04T01:19:59Z",
+    "newest_source_at": "2026-11-27T14:59:43Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-04T10:33:04Z",
-    "updated_at": "2026-11-04T10:33:04Z",
-    "decay_at": "2026-11-05T13:19:59Z",
+    "surfaced_at": "2026-11-27T19:13:17Z",
+    "updated_at": "2026-11-27T19:13:17Z",
+    "decay_at": "2026-11-29T02:59:43Z",
     "status": "live",
     "promoted_signal_id": null
   }
