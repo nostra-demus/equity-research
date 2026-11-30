@@ -1,0 +1,31 @@
+# Unit Economics — NXRT
+
+## 1. Natural Unit
+
+The natural economic unit for REIT — Residential is an occupied apartment unit under a resident lease. NXRT's single residential segment had 36 multifamily properties and 13,305 apartment units at September 30, 2026; the comparable same-store pool used below has 35 properties and 12,980 units. NXRT reports in U.S. dollars under U.S. GAAP. [Q3 2026 Form 10-Q, Item 2 MD&A, Overview and Net Operating Income for Q3 Same Store Properties, pp.21, 27–29; Note 2 (Summary of Significant Accounting Policies)]
+
+Secondary economic units are a property acquisition and a value-add renovation package; neither replaces the occupied-apartment unit as the recurring revenue unit.
+
+## 2. Unit Economics Table
+
+| Unit Economic | Value | Period | Direction vs Prior Year (Improving / Stable / Deteriorating / Unknown) | Evidence |
+|---|---|---|---|---|
+| Revenue per unit | $1,487 weighted-average monthly effective rent per occupied apartment unit. This is rent after tenant concessions over the lease term, not total revenue per available unit. | Sep. 30, 2026 Q3 same-store pool | Deteriorating: $1,497 at Sep. 30, 2025, a 0.7% fall; occupancy also fell 70 bps to 92.9%. | [Q3 2026 Form 10-Q, Item 2 MD&A, Q3 Same Store Results, p.29; Real Estate Investments Statistics, pp.35–39] |
+| Gross margin per unit | Not disclosed. The REIT does not report gross profit or cost of goods sold per apartment. | Not applicable | Unknown | [Q3 2026 Form 10-Q, Item 2 MD&A, Components of Our Revenues and Expenses, p.22] |
+| Contribution margin per unit (after variable costs) | Not disclosed. The closest property-level proxy is same-store NOI of $35.649m ÷ 12,980 units = $2,746 per available apartment unit in Q3; NOI is not a contribution margin because it includes costs such as real-estate taxes and management fees and excludes interest, depreciation and corporate costs. | Q3 2026 | Deteriorating: $2,991 per same-store unit in Q3 2025 ($38.819m ÷ 12,980), down 8.2%. | [Q3 2026 Form 10-Q, Item 2 MD&A, Net Operating Income for Q3 Same Store Properties, pp.27–29; Non-GAAP Measurements, p.26] |
+| Cost to acquire / build the unit | Portfolio-wide acquisition or build cost per unit is not disclosed. The company states a value-add underwriting premise of $4,000–$10,000 per unit in the first 36 months of ownership; it also budgets $575–$725 of annual repairs and maintenance plus $250–$350 of non-recurring capex/replacement reserves per unit. These are renovation and upkeep inputs, not an actual matched acquisition/build cost. For the separate October Midtown Crossing acquisition, management stated an all-in cash basis of about $152,600 per unit, including $1.9m of capex funding. | Q3 2026 / October 2026 acquisition | Unknown: no like-for-like prior portfolio acquisition or renovation-cost cohort is disclosed. | [Q3 2026 Form 10-Q, Item 2 MD&A, Capital Expenditures and Value-Add Program, p.40; Q3 2026 earnings call, prepared remarks, 2026-11-03, p.5] |
+| Payback period or unit lifetime | Not disclosed. Resident leases generally run for one year or less, but that is a contract term, not the economic life or payback of an apartment or renovation. Management's seven-year Midtown hold and 2.1x multiple are forward underwriting, not a disclosed payback calculation. | Q3 2026 / October 2026 acquisition | Unknown | [Q3 2026 Form 10-Q, Item 2 MD&A, Components of Our Revenues and Expenses, p.22; Q3 2026 earnings call, prepared remarks, 2026-11-03, p.5] |
+
+## 3. Value Creation Read
+
+**Unit economics: Unclear:** Same-store Q3 NOI fell 8.2% year on year as effective rent fell 0.7%, occupancy fell 70 bps, and same-store operating expenses rose 11.2%; this proves positive current property cash generation, not whether each acquired or renovated apartment creates value after its capital cost. [Q3 2026 Form 10-Q, Item 2 MD&A, Net Operating Income for Q3 Same Store Properties and Q3 Same Store Results, pp.27–29]
+
+The needed test — matched upgrade or acquisition cost against the resulting incremental rent, occupancy, property expense and post-upgrade NOI — is not disclosed; management's $42.54 average monthly premium and 21.1% return for Q3 value-add work do not supply its return formula, capital cost, or a matched resident/renovation cohort. [Q3 2026 earnings call, prepared remarks, 2026-11-03, p.5]
+
+Management's Midtown figures also do not prove value creation: $2.15m of year-three NOI ÷ ($152,600 all-in basis × 228 units) = about 6.2%, versus its stated north-of-7% stabilized cap rate, and the disclosed basis does not reconcile the difference. [Q3 2026 earnings call, prepared remarks, 2026-11-03, p.5]
+
+Accordingly, the 7% figure is **not proven from available data** and is excluded from this read; the single most valuable missing disclosure is a matched value-add cohort bridge showing cash spent per renovated unit and the resulting incremental rent, occupancy, property expenses and NOI through payback.
+
+## 4. Sensitivity
+
+Effective rent and occupancy are the first-order inputs: a 20% move in the September 2026 effective rent of $1,487 is $297 per occupied unit per month, or $3,569 annualized. That is a zero-mitigation bound, not a forecast; the filing does not disclose how costs, concessions, marketing or resident retention would respond. In the actual Q3 comparison, the $3.170m same-store NOI decline is rebuilt by $2.667m higher operating expenses (84%), $0.421m lower revenue (13%), and $0.082m lower miscellaneous income (3%): expenses were the larger driver in the reported period even though rent and occupancy remain the key revenue levers. [Q3 2026 Form 10-Q, Item 2 MD&A, Net Operating Income for Q3 Same Store Properties, pp.27–29] The frozen-generation manifest records `warnings: []` for `NexPoint_Residential_Trust_Inc_-_Form_10-Q(Nov-04-2026).pdf` → `NexPoint_Residential_Trust_Inc_-_Form_10-Q-Nov-04-2026.txt` and for the Q3 earnings-call extract; its literal scope is `repeated monetary separator patterns only; not semantic verification`, with LF-line/Unicode-column coordinates. The corpus has no labelled extractor warning. These empty checks are not proof of numerical accuracy, but no material amount used here is subject to an unresolved reading warning. [Generation manifest, relevant 10-Q and Q3 2026 earnings-call source entries]
