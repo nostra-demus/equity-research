@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T02:52:25Z",
+  "generated_at": "2026-11-30T03:00:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-105",
@@ -596,6 +596,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-146",
+      "headline": "Nvidia's Huang to Face Congress After Latest Chip Reveal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-11-30/nvidia-s-huang-to-face-congress-after-latest-chip-reveal-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T02:51:32Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Nvidia's CEO facing Congress after a chip reveal suggests potential regulatory scrutiny or significant product developments that could impact the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Nvidia's CEO facing Congress after a chip reveal suggests potential regulatory scrutiny or significant product developments that could impact the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1927,55 +1976,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-097",
-      "headline": "Tata Trusts sets value of Tata Sons at ₹12.1 lakh crore: Court filings",
-      "headline_en": null,
-      "url": "https://www.hindustantimes.com/business/tata-trusts-values-tata-sons-at-12-1lakh-crore-101796000902502.html",
-      "source_name": "Hindustan Times (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:18:33Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Tata Trusts has valued Tata Sons at ₹12.1 lakh crore in court filings, providing a significant valuation benchmark for the unlisted conglomerate.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Tata Trusts has valued Tata Sons at ₹12.1 lakh crore in court filings, providing a significant valuation benchmark for the unlisted conglomerate.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -271234,78 +271234,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c08f88efa817",
-      "idea_version": "IDEAV-0ba4cb70b8a631f4",
-      "idea_version_started_at": "2026-11-28T15:07:58Z",
-      "ticker": "CRAFTSMAN",
-      "company": "Craftsman Automation",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of EATA Private Ltd for ₹150 crore expands Craftsman's manufacturing capabilities and footprint in the automotive component space, likely accretive to earnings.",
-      "why_now": "The acquisition was announced on 2026-11-28, providing an immediate catalyst for market repricing.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e608d5b4e664"
-      ],
-      "primary_source_event_id": "EVT-e608d5b4e664",
-      "source_headlines": [
-        "Craftsman Automation to acquire EATA Private Ltd for ₹150 crore"
-      ],
-      "source_headline": "Craftsman Automation to acquire EATA Private Ltd for ₹150 crore",
-      "source_url": "https://www.thehindubusinessline.com/companies/craftsman-automation-to-acquire-eata-private-ltd-for-150-crore/article71754977.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T14:53:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T13:37:18Z",
-      "updated_at": "2026-11-28T15:07:58Z",
-      "decay_at": "2026-11-30T02:53:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d10f4316e67f",
       "idea_version": "IDEAV-8eafc523a2335ea1",
       "idea_version_started_at": "2026-11-29T23:30:38Z",
@@ -274363,6 +274291,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c08f88efa817",
+      "idea_version": "IDEAV-0ba4cb70b8a631f4",
+      "idea_version_started_at": "2026-11-28T15:07:58Z",
+      "ticker": "CRAFTSMAN",
+      "company": "Craftsman Automation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of EATA Private Ltd for ₹150 crore expands Craftsman's manufacturing capabilities and footprint in the automotive component space, likely accretive to earnings.",
+      "why_now": "The acquisition was announced on 2026-11-28, providing an immediate catalyst for market repricing.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e608d5b4e664"
+      ],
+      "primary_source_event_id": "EVT-e608d5b4e664",
+      "source_headlines": [
+        "Craftsman Automation to acquire EATA Private Ltd for ₹150 crore"
+      ],
+      "source_headline": "Craftsman Automation to acquire EATA Private Ltd for ₹150 crore",
+      "source_url": "https://www.thehindubusinessline.com/companies/craftsman-automation-to-acquire-eata-private-ltd-for-150-crore/article71754977.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T14:53:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T13:37:18Z",
+      "updated_at": "2026-11-28T15:07:58Z",
+      "decay_at": "2026-11-30T02:53:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e0e4d2fdf192",
       "idea_version": "IDEAV-a6fea02ee90159b9",
       "idea_version_started_at": "2026-11-28T12:00:54Z",
@@ -276103,14 +276103,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 546,
     "shown_count": 498,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       },
       "short": {
         "total_count": 275,
@@ -276134,6 +276134,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c08f88efa817",
+        "idea_version": "IDEAV-0ba4cb70b8a631f4",
+        "idea_version_started_at": "2026-11-28T15:07:58Z",
+        "ticker": "CRAFTSMAN",
+        "company": "Craftsman Automation",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of EATA Private Ltd for ₹150 crore expands Craftsman's manufacturing capabilities and footprint in the automotive component space, likely accretive to earnings.",
+        "why_now": "The acquisition was announced on 2026-11-28, providing an immediate catalyst for market repricing.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e608d5b4e664"
+        ],
+        "primary_source_event_id": "EVT-e608d5b4e664",
+        "source_headlines": [
+          "Craftsman Automation to acquire EATA Private Ltd for ₹150 crore"
+        ],
+        "source_headline": "Craftsman Automation to acquire EATA Private Ltd for ₹150 crore",
+        "source_url": "https://www.thehindubusinessline.com/companies/craftsman-automation-to-acquire-eata-private-ltd-for-150-crore/article71754977.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T14:53:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T13:37:18Z",
+        "updated_at": "2026-11-28T15:07:58Z",
+        "decay_at": "2026-11-30T02:53:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T02:53:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3bb4c249dc6a",
         "idea_version": "IDEAV-01f56bfff0f5d0fd",
@@ -311141,80 +311216,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-14770c0627c1",
-        "idea_version": "IDEAV-643d72cad2915728",
-        "idea_version_started_at": "2026-11-08T06:58:45Z",
-        "ticker": "JTLIND",
-        "company": "JTL Industries Ltd",
-        "exchange": "BSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The commencement of hot trials for the Pickling Line and cold trials for the GP Line at the Maharashtra facility signals the final stages of a capacity expansion that will drive future volume growth.",
-        "why_now": "Operational milestone confirmed via exchange filing on November 8, 2026.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ca28091cd1f0"
-        ],
-        "primary_source_event_id": "EVT-ca28091cd1f0",
-        "source_headlines": [
-          "JTL INDUSTRIES LIMITED: JTL INDUSTRIES LIMITED has informed the Exchange regarding a press release dated November 08, 2026, titled \"JTL Industries advances Maharashtra facility expansion with hot trial of Pickling Line and Cold Trial of GP Line\"."
-        ],
-        "source_headline": "JTL INDUSTRIES LIMITED: JTL INDUSTRIES LIMITED has informed the Exchange regarding a press release dated November 08, 2026, titled \"JTL Industries advances Maharashtra facility expansion with hot trial of Pickling Line and Cold Trial of GP Line\".",
-        "source_url": "https://nsearchives.nseindia.com/corporate/JTLIND_08112026122203_PressReleaseJTL08112026Signed.pdf",
-        "source_name": "BSE / NSE Exchange Filing",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-08T06:53:08Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T06:58:45Z",
-        "updated_at": "2026-11-08T06:58:45Z",
-        "decay_at": "2026-11-09T18:53:08Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T08:19:03Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-834405409b8b",
         "idea_version": "IDEAV-6722edeb07df63c0",
         "idea_version_started_at": "2026-11-08T05:48:41Z",
@@ -313156,7 +313157,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2800,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -313175,9 +313176,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 728,
-    "news_picked_today": 168,
-    "news_dropped_today": 560
+    "news_seen_today": 763,
+    "news_picked_today": 176,
+    "news_dropped_today": 587
   },
   "book_momentum": {
     "live_count": 8,
