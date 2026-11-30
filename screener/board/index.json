@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T16:50:22Z",
+  "generated_at": "2026-11-30T16:54:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-494",
@@ -975,6 +975,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-501",
+      "headline": "Tesla Shares Rise on Report SpaceX Takeover Is Drawing Near",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-11-30/tesla-shares-rise-on-report-spacex-takeover-is-drawing-near",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T16:36:30Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Tesla shares are rising on reports of a potential acquisition by SpaceX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tesla shares are rising on reports of a potential acquisition by SpaceX.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-498",
       "headline": "Lindblad Expeditions Shares Surge 24% On $3.2 Bln All-Cash Acquisition Deal",
       "headline_en": null,
@@ -1945,55 +1999,6 @@
           "name": "Minerals Technologies Inc.",
           "ticker": "MTX",
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-318",
-      "headline": "ADQ to acquire remaining Abu Dhabi Ports shares and delist company",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/markets/adq-to-acquire-remaining-abu-dhabi-ports-shares-and-delist-company-1.500765997",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T09:32:41Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "ADQ to acquire remaining shares of Abu Dhabi Ports and delist the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ADQ to acquire remaining shares of Abu Dhabi Ports and delist the company.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Abu Dhabi Ports",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -313184,9 +313189,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2394716,
-    "news_picked_today": 932,
-    "news_dropped_today": 7424
+    "news_seen_today": 2405429,
+    "news_picked_today": 936,
+    "news_dropped_today": 7444
   },
   "book_momentum": {
     "live_count": 8,
