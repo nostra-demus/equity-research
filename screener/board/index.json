@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T13:16:48Z",
+  "generated_at": "2026-11-30T14:04:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-370",
@@ -820,6 +820,55 @@
           "name": "Tata Sons",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-398",
+      "headline": "Ormat Technologies To Buy Coso Geothermal Power Complex In California For $340 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ormat-technologies-buy-coso-geothermal-power-complex-california-340-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T12:53:23Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Ormat Technologies to acquire Coso Geothermal Power Complex for $340 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ormat Technologies to acquire Coso Geothermal Power Complex for $340 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ormat Technologies",
+          "ticker": "ORA",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1946,55 +1995,6 @@
         },
         {
           "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-168",
-      "headline": "Blackstone Said to Near ShyaHsin Sale to CPE at $1 Billion Value",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-11-30/blackstone-said-to-near-shyahsin-sale-to-cpe-at-1-billion-value",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T03:10:12Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Blackstone is nearing the sale of ShyaHsin for $1 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Blackstone is nearing the sale of ShyaHsin for $1 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Blackstone",
           "ticker": null,
           "listing_country": "US"
         }
@@ -273342,78 +273342,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-f8d21dcf8212",
-      "idea_version": "IDEAV-53b408ff38adf99b",
-      "idea_version_started_at": "2026-11-29T04:52:56Z",
-      "ticker": "VOD",
-      "company": "Vodacom Group Limited",
-      "exchange": "JSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Vodacom's partnership with Absa beyond a traditional MVNO model suggests an expansion of its commercial offerings and potential for new revenue streams.",
-      "why_now": "The announcement of the Absa and Vodacom partnership was made on November 29, 2026, indicating a fresh commercial catalyst.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d8677f4fb299"
-      ],
-      "primary_source_event_id": "EVT-d8677f4fb299",
-      "source_headlines": [
-        "Absa and Vodacom partner beyond traditional MVNO model"
-      ],
-      "source_headline": "Absa and Vodacom partner beyond traditional MVNO model",
-      "source_url": "https://www.moneyweb.co.za/news/companies-and-deals/absa-and-vodacom-partner-beyond-traditional-mvno-model/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "materiality_max": 62,
-      "newest_source_at": "2026-11-29T02:00:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T04:52:56Z",
-      "updated_at": "2026-11-29T04:52:56Z",
-      "decay_at": "2026-11-30T14:00:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d9881205f478",
       "idea_version": "IDEAV-d7275faedef8649d",
       "idea_version_started_at": "2026-11-27T19:37:04Z",
@@ -276041,6 +275969,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-f8d21dcf8212",
+      "idea_version": "IDEAV-53b408ff38adf99b",
+      "idea_version_started_at": "2026-11-29T04:52:56Z",
+      "ticker": "VOD",
+      "company": "Vodacom Group Limited",
+      "exchange": "JSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Vodacom's partnership with Absa beyond a traditional MVNO model suggests an expansion of its commercial offerings and potential for new revenue streams.",
+      "why_now": "The announcement of the Absa and Vodacom partnership was made on November 29, 2026, indicating a fresh commercial catalyst.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 44,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d8677f4fb299"
+      ],
+      "primary_source_event_id": "EVT-d8677f4fb299",
+      "source_headlines": [
+        "Absa and Vodacom partner beyond traditional MVNO model"
+      ],
+      "source_headline": "Absa and Vodacom partner beyond traditional MVNO model",
+      "source_url": "https://www.moneyweb.co.za/news/companies-and-deals/absa-and-vodacom-partner-beyond-traditional-mvno-model/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "materiality_max": 62,
+      "newest_source_at": "2026-11-29T02:00:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T04:52:56Z",
+      "updated_at": "2026-11-29T04:52:56Z",
+      "decay_at": "2026-11-30T14:00:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-24495f8f7491",
       "idea_version": "IDEAV-bb2b0d3de51f3984",
       "idea_version_started_at": "2026-11-28T02:14:44Z",
@@ -276123,14 +276123,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 536,
+    "total_count": 537,
     "shown_count": 498,
-    "hidden_count": 38,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       },
       "short": {
         "total_count": 268,
@@ -276154,6 +276154,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-f8d21dcf8212",
+        "idea_version": "IDEAV-53b408ff38adf99b",
+        "idea_version_started_at": "2026-11-29T04:52:56Z",
+        "ticker": "VOD",
+        "company": "Vodacom Group Limited",
+        "exchange": "JSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Vodacom's partnership with Absa beyond a traditional MVNO model suggests an expansion of its commercial offerings and potential for new revenue streams.",
+        "why_now": "The announcement of the Absa and Vodacom partnership was made on November 29, 2026, indicating a fresh commercial catalyst.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 44,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 13,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d8677f4fb299"
+        ],
+        "primary_source_event_id": "EVT-d8677f4fb299",
+        "source_headlines": [
+          "Absa and Vodacom partner beyond traditional MVNO model"
+        ],
+        "source_headline": "Absa and Vodacom partner beyond traditional MVNO model",
+        "source_url": "https://www.moneyweb.co.za/news/companies-and-deals/absa-and-vodacom-partner-beyond-traditional-mvno-model/",
+        "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+        "materiality_max": 62,
+        "newest_source_at": "2026-11-29T02:00:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T04:52:56Z",
+        "updated_at": "2026-11-29T04:52:56Z",
+        "decay_at": "2026-11-30T14:00:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T14:00:34Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-9107e0bd5461",
         "idea_version": "IDEAV-ce2b6fc5783ea3fa",
@@ -310409,80 +310484,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-3013434ee1a7",
-        "idea_version": "IDEAV-94ee174145c0df06",
-        "idea_version_started_at": "2026-11-08T22:12:03Z",
-        "ticker": "IGO",
-        "company": "IGO Limited",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company beat its production and cost guidance for the Nova mine, indicating improved operational efficiency and margin performance.",
-        "why_now": "The production beat was confirmed in an exchange filing on 2026-11-08.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e72eedcb755b"
-        ],
-        "primary_source_event_id": "EVT-e72eedcb755b",
-        "source_headlines": [
-          "IGO: Nova Concludes Mining, Beats Production and Cost Guidance [price-sensitive]"
-        ],
-        "source_headline": "IGO: Nova Concludes Mining, Beats Production and Cost Guidance [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IGO?key=2924-03159386-6A1354100",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T22:06:26Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T22:12:03Z",
-        "updated_at": "2026-11-08T22:12:03Z",
-        "decay_at": "2026-11-10T10:06:26Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T00:06:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-8c6763c204a1",
         "idea_version": "IDEAV-40b86c89cc2011e1",
         "idea_version_started_at": "2026-11-08T22:12:03Z",
@@ -313176,7 +313177,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2815,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -313195,9 +313196,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1328820,
-    "news_picked_today": 701,
-    "news_dropped_today": 6431
+    "news_seen_today": 1540815,
+    "news_picked_today": 742,
+    "news_dropped_today": 6462
   },
   "book_momentum": {
     "live_count": 8,
