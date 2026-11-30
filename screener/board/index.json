@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T01:16:54Z",
+  "generated_at": "2026-11-30T01:21:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-056",
@@ -1524,6 +1524,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-069",
+      "headline": "Spain's People's Party Declares Election Victory",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-11-30/spain-s-people-s-party-declares-election-victory-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T01:11:07Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "The People's Party victory in Spain signals a change in government, which may impact fiscal and economic policy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "The People's Party victory in Spain signals a change in government, which may impact fiscal and economic policy.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-059",
       "headline": "Spain's conservatives win election, expected to rule with far right",
       "headline_en": null,
@@ -1855,99 +1898,44 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261130-007",
-      "headline": "NSM: 2026 AGM - Chairmans Address [price-sensitive]",
+      "inbox_id": "INB-20261130-068",
+      "headline": "OPEC+ fails to agree on 2027 oil output plan: What is behind the rift and how could it affect global supply?",
       "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NSM?key=2924-03168502-6A1357886",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T00:00:28Z",
+      "url": "https://www.livemint.com/news/world/opec-fails-to-agree-on-2027-oil-output-plan-what-is-behind-the-rift-and-how-could-it-affect-global-supply-11796000268587.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T01:15:40Z",
       "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "NSM released a price-sensitive Chairman's address at the AGM.",
+      "prelim_note": "OPEC+ failure to agree on 2027 oil output plans creates significant uncertainty for global energy supply and pricing.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "NSM released a price-sensitive Chairman's address at the AGM.",
-      "region": "OTHER",
+      "triage_score": 68,
+      "triage_reason": "OPEC+ failure to agree on 2027 oil output plans creates significant uncertainty for global energy supply and pricing.",
+      "region": "GLOBAL",
       "relevance": "material",
-      "materiality_pre_score": 45,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "small"
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "management"
+        "macro_sector"
       ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NSM",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-048",
-      "headline": "A2M: Becoming a substantial holder",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.A2M?key=2924-03168533-2A1713748",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T00:43:03Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Routine disclosure of a new substantial shareholder in A2 Milk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "Routine disclosure of a new substantial shareholder in A2 Milk.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The a2 Milk Company",
-          "ticker": "A2M",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -312929,9 +312917,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 327,
-    "news_picked_today": 72,
-    "news_dropped_today": 255
+    "news_seen_today": 348,
+    "news_picked_today": 76,
+    "news_dropped_today": 272
   },
   "book_momentum": {
     "live_count": 8,
