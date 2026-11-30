@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-11-30T10:51:32Z",
+  "generated_at": "2026-11-30T10:56:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261130-340",
+      "headline": "Bank Sepah International Plc intention to enter administration",
+      "headline_en": null,
+      "url": "https://www.fca.org.uk/news/statements/bank-sepah-international-plc-intention-enter-administration",
+      "source_name": "UK Financial Conduct Authority (FCA) — News",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-11-30T10:43:50Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Bank Sepah International Plc has announced its intention to enter administration, indicating a terminal insolvency event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bank Sepah International Plc has announced its intention to enter administration, indicating a terminal insolvency event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank Sepah International Plc",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261130-309",
       "headline": "HOPSON DEV HOLD (00754): (1) FURTHER DELAY IN PUBLICATION OF THE 2026 INTERIM RESULTS AND DESPATCH OF THE 2026 INTERIM REPORT; (2) FURTHER DELAY IN COMPLETION OF THE IC REVIEW; AND (3) CONTINUED SUSPENSION OF TRADING",
@@ -1950,55 +1999,6 @@
         {
           "name": "ARRAIL GROUP",
           "ticker": "06639",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-332",
-      "headline": "CBK HOLDINGS (08428): INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED 30 SEPTEMBER 2026 AND CONTINUED SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1130/2026113001149.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T10:30:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Company reported interim results while remaining under trading suspension, signaling ongoing operational or financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Company reported interim results while remaining under trading suspension, signaling ongoing operational or financial distress.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "accounting_restatement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CBK HOLDINGS",
-          "ticker": "08428",
           "listing_country": "CN"
         }
       ],
@@ -312838,9 +312838,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 863765,
-    "news_picked_today": 511,
-    "news_dropped_today": 5397
+    "news_seen_today": 876864,
+    "news_picked_today": 514,
+    "news_dropped_today": 5442
   },
   "book_momentum": {
     "live_count": 8,
