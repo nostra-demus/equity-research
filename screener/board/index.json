@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-11-30T12:33:31Z",
+  "generated_at": "2026-11-30T12:43:46Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261130-370",
+      "headline": "HANG YICK HLDGS (01894): CONDITIONAL VOLUNTARY CASH PARTIAL OFFER BY RAINBOW CAPITAL (HK) LIMITED FOR AND ON BEHALF OF MR. NGAI WA PING TO ACQUIRE 30,000,000 SHARES IN HANG YICK HOLDINGS COMPANY LIMITED (STOCK CODE: 1894) (OTHER THAN THOSE ALREADY OWNED BY NGAI WA PING AND PARTIES ACTING IN CONCERT WITH HIM) (1) LEVEL OF ACCEPTANCE ON THE FIRST CLOSING DATE; AND (2) EXTENSION OF OFFER PERIOD AND EXTENDED TIMETABLE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001718.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T12:29:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Partial offer for 30 million shares of Hang Yick Holdings has reached its first closing date and is being extended.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Partial offer for 30 million shares of Hang Yick Holdings has reached its first closing date and is being extended.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hang Yick Holdings",
+          "ticker": "01894",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261130-369",
       "headline": "PX CCI B2801 (05431): Settlement of Tender Offer by Pingxiang City Construction Investment Group Co., Ltd to purchase for cash of the U.S.$193,200,000 6.50 per cent. Credit Enhanced Sustainable Bonds due 2028 with the benefit of an irrevocable Standby Letter of Credit provided by Bank of Jiujiang Co., Ltd.",
@@ -1970,56 +2019,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-350",
-      "headline": "SIICENVIRONMENT (00807): ANNOUNCEMENT PURSUANT TO RULE 3.2 OF THE SG TAKEOVERS CODE, APPENDIX 7.1 OF THE SG LISTING MANUAL, RULE 3.7 OF THE HK TAKEOVERS CODE, RULE 13.09 OF THE HK LISTING RULES, AND THE INSIDE INFORMATION PROVISIONS UNDER PART XIVA OF THE HK SFO AND RESUMPTION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113001453.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T11:25:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "SIIC Environment announced a potential takeover or strategic transaction and resumed trading.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "SIIC Environment announced a potential takeover or strategic transaction and resumed trading.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SIIC Environment",
-          "ticker": "00807",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313215,9 +313214,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1146722,
-    "news_picked_today": 656,
-    "news_dropped_today": 6140
+    "news_seen_today": 1179620,
+    "news_picked_today": 665,
+    "news_dropped_today": 6179
   },
   "book_momentum": {
     "live_count": 8,
