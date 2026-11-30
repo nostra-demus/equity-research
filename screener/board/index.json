@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:42:12Z",
+  "generated_at": "2026-11-30T04:45:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -691,6 +691,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-222",
+      "headline": "JF SMARTINVEST (09636): EXCHANGE NOTICE - TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000277.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T04:42:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Trading halt indicates a significant, undisclosed material event or regulatory intervention.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Trading halt indicates a significant, undisclosed material event or regulatory intervention.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JF SMARTINVEST",
+          "ticker": "09636",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1878,69 +1927,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261130-211",
-      "headline": "Private capital giants fasten seatbelts for stake in $33b WestConnex",
+      "inbox_id": "INB-20261130-225",
+      "headline": "BPCL gets Andhra Pradesh complex approval; Citi sees target of ₹350",
       "headline_en": null,
-      "url": "https://www.afr.com/street-talk/private-capital-giants-fasten-seatbelts-for-stake-in-33b-westconnex-20261130-p61ifn?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T04:21:23Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "The headline indicates private capital giants are seeking a stake in WestConnex, a $33 billion infrastructure project, suggesting a significant transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The headline indicates private capital giants are seeking a stake in WestConnex, a $33 billion infrastructure project, suggesting a significant transaction.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "WestConnex",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-182",
-      "headline": "ITC Hotels shares worth ₹2,367 crore change hands in block window; Stock jumps 6%",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/itc-hotels-share-price-block-deal-2367-crore-buyer-bat-likely-seller-shareholding-20043958.htm",
+      "url": "https://www.cnbctv18.com/market/bpcl-share-price-board-approves-andhra-pradesh-petrochemical-complex-greenfield-refinery-over-1-lakh-crore-buy-sell-20043968.htm",
       "source_name": "CNBC-TV18",
       "input_nature": "news_headline",
-      "found_at": "2026-11-30T03:50:34Z",
+      "found_at": "2026-11-30T04:35:01Z",
       "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "ITC Hotels shares worth 2367 crore changed hands in a block deal, resulting in a 6% stock price increase.",
+      "prelim_note": "BPCL received approval for a new complex in Andhra Pradesh, a significant capital investment.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "ITC Hotels shares worth 2367 crore changed hands in a block deal, resulting in a 6% stock price increase.",
+      "triage_reason": "BPCL received approval for a new complex in Andhra Pradesh, a significant capital investment.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 65,
@@ -1956,16 +1956,16 @@
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "ownership_activist",
+        "event_id": "capex",
         "size_bucket": "large"
       },
       "event_types": [
-        "ownership_activist"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "ITC Hotels",
+          "name": "BPCL",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -313103,9 +313103,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1577,
-    "news_picked_today": 285,
-    "news_dropped_today": 1230
+    "news_seen_today": 1610,
+    "news_picked_today": 292,
+    "news_dropped_today": 1256
   },
   "book_momentum": {
     "live_count": 8,
