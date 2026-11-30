@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T16:13:59Z",
+  "generated_at": "2026-11-30T16:25:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-494",
@@ -975,6 +975,105 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-498",
+      "headline": "Lindblad Expeditions Shares Surge 24% On $3.2 Bln All-Cash Acquisition Deal",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/lindblad-expeditions-shares-surge-24-32-bln-all-cash-acquisition-deal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T15:52:24Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Lindblad Expeditions shares surged 24% on a $3.2 billion all-cash acquisition deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lindblad Expeditions shares surged 24% on a $3.2 billion all-cash acquisition deal.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lindblad Expeditions",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-497",
+      "headline": "Saudi Aramco raises local content target to 75 percent by 2030 as industrial investments reach $58 billion",
+      "headline_en": null,
+      "url": "https://economymiddleeast.com/news/saudi-aramco-raises-local-content-target-to-75-percent-by-2030-as-industrial-investments-reach-58-billion/?utm_source=rss&utm_medium=rss&utm_campaign=saudi-aramco-raises-local-content-target-to-75-percent-by-2030-as-industrial-investments-reach-58-billion",
+      "source_name": "Economy Middle East",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T15:29:27Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Saudi Aramco raised its local content target to 75% by 2030 with industrial investments reaching $58 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Saudi Aramco raised its local content target to 75% by 2030 with industrial investments reaching $58 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saudi Aramco",
+          "ticker": "ARAMCO",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-473",
       "headline": "SpaceX and Tesla Close In on Merger: WSJ",
       "headline_en": null,
@@ -1898,104 +1997,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-294",
-      "headline": "Zydus to acquire 100% stake in Sintetica for ₹2,070 crore, deal to close in early 2027",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/zydus-life-share-price-acquiring-stake-in-sintetica-2070-crore-deal-to-close-in-early-2027-20044431.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T09:09:34Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Zydus Lifesciences to acquire 100% of Sintetica for ₹2,070 crore ($227 million).",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Zydus Lifesciences to acquire 100% of Sintetica for ₹2,070 crore ($227 million).",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Zydus Lifesciences",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-298",
-      "headline": "Syrma SGS raises FY27 revenue growth target to 40-45%, sees strong export demand",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/syrma-sgs-raises-fy27-revenue-growth-guidance-jasbir-singh-gujral-alpha-article-20044127.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T08:51:44Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Syrma SGS raises FY27 revenue growth target to 40-45%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Syrma SGS raises FY27 revenue growth target to 40-45%.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Syrma SGS",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -269755,76 +269756,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-bcf3e551052e",
-      "idea_version": "IDEAV-c331877bc6fbfcaa",
-      "idea_version_started_at": "2026-11-29T05:28:08Z",
-      "ticker": "SAAB-B.ST",
-      "company": "Saab AB",
-      "exchange": "Stockholm",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a significant EUR 450 million radar order from Ukraine, which directly bolsters its order backlog and future revenue visibility.",
-      "why_now": "The contract was announced on 2026-11-29, providing an immediate catalyst for earnings growth expectations.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-39b3378a1339"
-      ],
-      "primary_source_event_id": "EVT-39b3378a1339",
-      "source_headlines": [
-        "Saab Wins EUR 450 Mln Radar Order From Ukraine"
-      ],
-      "source_headline": "Saab Wins EUR 450 Mln Radar Order From Ukraine",
-      "source_url": "https://www.nasdaq.com/articles/saab-wins-eur-450-mln-radar-order-ukraine",
-      "source_name": "Nasdaq",
-      "materiality_max": 97,
-      "newest_source_at": "2026-11-29T04:23:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T05:28:08Z",
-      "updated_at": "2026-11-29T05:28:08Z",
-      "decay_at": "2026-11-30T16:23:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-946d652f2c32",
       "idea_version": "IDEAV-99d5a32854124f90",
       "idea_version_started_at": "2026-11-29T05:28:08Z",
@@ -274106,6 +274037,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-bcf3e551052e",
+      "idea_version": "IDEAV-c331877bc6fbfcaa",
+      "idea_version_started_at": "2026-11-29T05:28:08Z",
+      "ticker": "SAAB-B.ST",
+      "company": "Saab AB",
+      "exchange": "Stockholm",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a significant EUR 450 million radar order from Ukraine, which directly bolsters its order backlog and future revenue visibility.",
+      "why_now": "The contract was announced on 2026-11-29, providing an immediate catalyst for earnings growth expectations.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-39b3378a1339"
+      ],
+      "primary_source_event_id": "EVT-39b3378a1339",
+      "source_headlines": [
+        "Saab Wins EUR 450 Mln Radar Order From Ukraine"
+      ],
+      "source_headline": "Saab Wins EUR 450 Mln Radar Order From Ukraine",
+      "source_url": "https://www.nasdaq.com/articles/saab-wins-eur-450-mln-radar-order-ukraine",
+      "source_name": "Nasdaq",
+      "materiality_max": 97,
+      "newest_source_at": "2026-11-29T04:23:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T05:28:08Z",
+      "updated_at": "2026-11-29T05:28:08Z",
+      "decay_at": "2026-11-30T16:23:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c26051237597",
       "idea_version": "IDEAV-9ae43f2420a208e4",
       "idea_version_started_at": "2026-11-28T14:22:27Z",
@@ -276117,14 +276118,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 539,
+    "total_count": 540,
     "shown_count": 498,
-    "hidden_count": 41,
+    "hidden_count": 42,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 268,
@@ -276148,6 +276149,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-bcf3e551052e",
+        "idea_version": "IDEAV-c331877bc6fbfcaa",
+        "idea_version_started_at": "2026-11-29T05:28:08Z",
+        "ticker": "SAAB-B.ST",
+        "company": "Saab AB",
+        "exchange": "Stockholm",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a significant EUR 450 million radar order from Ukraine, which directly bolsters its order backlog and future revenue visibility.",
+        "why_now": "The contract was announced on 2026-11-29, providing an immediate catalyst for earnings growth expectations.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-39b3378a1339"
+        ],
+        "primary_source_event_id": "EVT-39b3378a1339",
+        "source_headlines": [
+          "Saab Wins EUR 450 Mln Radar Order From Ukraine"
+        ],
+        "source_headline": "Saab Wins EUR 450 Mln Radar Order From Ukraine",
+        "source_url": "https://www.nasdaq.com/articles/saab-wins-eur-450-mln-radar-order-ukraine",
+        "source_name": "Nasdaq",
+        "materiality_max": 97,
+        "newest_source_at": "2026-11-29T04:23:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T05:28:08Z",
+        "updated_at": "2026-11-29T05:28:08Z",
+        "decay_at": "2026-11-30T16:23:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T16:23:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e284573686f8",
         "idea_version": "IDEAV-6c2ef0dc5e4583c9",
@@ -309956,83 +310030,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-14fa28bd0d8f",
-        "idea_version": "IDEAV-0ac93a39808bdca5",
-        "idea_version_started_at": "2026-11-09T04:15:43Z",
-        "ticker": "4185",
-        "company": "JSR Corporation",
-        "exchange": "TSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Mitsui Chemicals is acquiring JSR for 1.84 trillion yen, providing a clear arbitrage opportunity based on the announced deal terms.",
-        "why_now": "The acquisition was officially announced on 2026-11-09.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f7239ab3c238",
-          "EVT-41e1a3c939bf"
-        ],
-        "primary_source_event_id": "EVT-f7239ab3c238",
-        "source_headlines": [
-          "BREAKING NEWS: Mitsui Chemicals to buy chip material supplier JSR for 1.84 tril. yen",
-          "Mitsui Chemicals to Acquire JSR With Development Bank of Japan for $8.8 Billion"
-        ],
-        "source_headline": "BREAKING NEWS: Mitsui Chemicals to buy chip material supplier JSR for 1.84 tril. yen",
-        "source_url": "https://english.kyodonews.net/articles/-/90786",
-        "source_name": "Kyodo News (Japan Wire)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T03:32:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T04:15:43Z",
-        "updated_at": "2026-11-09T04:15:43Z",
-        "decay_at": "2026-11-10T15:32:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T05:40:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-ebfbd0cbbc7c",
         "idea_version": "IDEAV-75acc0c8f763da0c",
         "idea_version_started_at": "2026-11-09T04:15:43Z",
@@ -313168,7 +313165,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2818,
-    "live_count": 55,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -313187,9 +313184,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2210072,
-    "news_picked_today": 897,
-    "news_dropped_today": 6955
+    "news_seen_today": 2274686,
+    "news_picked_today": 912,
+    "news_dropped_today": 6988
   },
   "book_momentum": {
     "live_count": 8,
