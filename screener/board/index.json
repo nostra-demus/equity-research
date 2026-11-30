@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T06:15:22Z",
+  "generated_at": "2026-11-30T06:27:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -1294,6 +1294,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-253",
+      "headline": "Tata Sons Board Meeting Live Updates: Meeting underway; listing, SP Group's ₹25,000 crore demand in focus",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/tata-sons-board-meeting-live-updates-noel-tata-tata-trusts-n-chandrasekaran-bombay-high-court-liveblog-20044098.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T05:47:31Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Tata Sons board meeting is addressing a ₹25,000 crore demand from SP Group and potential listing plans, which are major capital and structural events.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Tata Sons board meeting is addressing a ₹25,000 crore demand from SP Group and potential listing plans, which are major capital and structural events.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-013",
       "headline": "WK GROUP (02535): CHANGES IN DIRECTORS, CHAIRMAN, CHIEF EXECUTIVE OFFICER, AUTHORISED REPRESENTATIVE AND COMPOSITION OF BOARD COMMITTEES",
       "headline_en": null,
@@ -1918,61 +1967,6 @@
           "name": "Maas Group",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-065",
-      "headline": "ASX rallies; Maas sinks as Aerotropolis deal fails; NAB to block Muse AI agent",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-on-wall-street-copper-rebounds-bhp-rallies-20261130-p61i7v?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:12:52Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Maas Group shares sink following a failed Aerotropolis deal while NAB moves to block the Muse AI agent.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Maas Group shares sink following a failed Aerotropolis deal while NAB moves to block the Muse AI agent.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "operations"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Maas Group Holdings",
-          "ticker": "MGH",
-          "listing_country": null
-        },
-        {
-          "name": "National Australia Bank",
-          "ticker": "NAB",
-          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -313176,9 +313170,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 96798,
-    "news_picked_today": 327,
-    "news_dropped_today": 2317
+    "news_seen_today": 124945,
+    "news_picked_today": 340,
+    "news_dropped_today": 2592
   },
   "book_momentum": {
     "live_count": 8,
