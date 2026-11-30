@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:27:15Z",
+  "generated_at": "2026-11-30T04:33:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -1228,6 +1228,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-213",
+      "headline": "Tata Sons Board Meeting Live Updates: Board to discuss listing, SP Group stake buyback and Chairman's tenure",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/tata-sons-board-meeting-live-updates-noel-tata-tata-trusts-n-chandrasekaran-bombay-high-court-liveblog-20044098.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T04:26:55Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Tata Sons is discussing a potential IPO and a major stake buyback, which are significant capital and strategic events.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Tata Sons is discussing a potential IPO and a major stake buyback, which are significant capital and strategic events.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "strategic_review",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-185",
       "headline": "ITC Hotels Share Price Jumps Over 7% Amid Block Deal Buzz. BAT Likely Sells Balance 6.28% Stake",
       "headline_en": null,
@@ -1921,56 +1971,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-092",
-      "headline": "BYD kicks off local assembly plans in Malaysia with Shark 6 pickup as first model",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2026/11/30/byd-kicks-off-assembly-plans-malaysia-shark-6-first/",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:40:48Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "BYD begins local assembly in Malaysia, expanding its regional manufacturing footprint.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "BYD begins local assembly in Malaysia, expanding its regional manufacturing footprint.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BYD",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313387,9 +313387,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1426,
-    "news_picked_today": 272,
-    "news_dropped_today": 1154
+    "news_seen_today": 1519,
+    "news_picked_today": 278,
+    "news_dropped_today": 1179
   },
   "book_momentum": {
     "live_count": 8,
