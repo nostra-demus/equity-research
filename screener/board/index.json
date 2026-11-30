@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T07:16:19Z",
+  "generated_at": "2026-11-30T07:18:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -1153,6 +1153,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-275",
+      "headline": "Flipkart CEO Kalyan Krishnamurthy Steps Down, Know - What Happened At Walmart’s Bentonville Meeting?",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/flipkart-ceo-kalyan-krishnamurthy-steps-down-know-what-happened-at-walmarts-bentonville-meeting",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T06:36:51Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "The CEO of Flipkart, a major subsidiary of Walmart, is stepping down.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The CEO of Flipkart, a major subsidiary of Walmart, is stepping down.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Flipkart",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Walmart",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-243",
       "headline": "ELS: Becoming a substantial holder from MUFG",
       "headline_en": null,
@@ -1300,6 +1354,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-273",
+      "headline": "Opening of Offer to Buy – Acquisition Window (Buyback) For Zee Entertainment Enterprises Limited",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261130-4/20261130-4.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T07:05:13Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Zee Entertainment Enterprises is initiating a buyback via an acquisition window.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Zee Entertainment Enterprises is initiating a buyback via an acquisition window.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zee Entertainment Enterprises Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1873,110 +1976,6 @@
           "name": "ITC Hotels",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-213",
-      "headline": "Tata Sons Board Meeting Live Updates: Board to discuss listing, SP Group stake buyback and Chairman's tenure",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/tata-sons-board-meeting-live-updates-noel-tata-tata-trusts-n-chandrasekaran-bombay-high-court-liveblog-20044098.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T04:26:55Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Tata Sons is discussing a potential IPO and a major stake buyback, which are significant capital and strategic events.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Tata Sons is discussing a potential IPO and a major stake buyback, which are significant capital and strategic events.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "strategic_review",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-185",
-      "headline": "ITC Hotels Share Price Jumps Over 7% Amid Block Deal Buzz. BAT Likely Sells Balance 6.28% Stake",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/itc-hotels-share-price-jumps-over-7-amid-block-deal-buzz-bat-likely-sells-balance-6-28-stake-12394665#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T03:51:14Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "British American Tobacco is reportedly selling its remaining 6.28% stake in ITC Hotels via a block deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "British American Tobacco is reportedly selling its remaining 6.28% stake in ITC Hotels via a block deal.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ITC Hotels",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "British American Tobacco",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -313181,9 +313180,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 213561,
-    "news_picked_today": 392,
-    "news_dropped_today": 3668
+    "news_seen_today": 219091,
+    "news_picked_today": 396,
+    "news_dropped_today": 3688
   },
   "book_momentum": {
     "live_count": 8,
