@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T09:46:27Z",
+  "generated_at": "2026-11-30T09:51:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-302",
@@ -46,6 +46,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-307",
+      "headline": "COSCO SHIP DEV (02866): MAJOR TRANSACTIONS 2026 THIRD CHINA STATE SHIPBUILDING CONTRACTS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000656.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T09:00:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Cosco Ship Dev announced major shipbuilding contracts, representing a significant capital commitment and operational expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cosco Ship Dev announced major shipbuilding contracts, representing a significant capital commitment and operational expansion.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cosco Ship Dev",
+          "ticker": "02866",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1944,55 +1994,6 @@
           "name": "Abacus Group",
           "ticker": "ABG",
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-207",
-      "headline": "AEM shares slide as much as 11.5% to 7-month low amid trade secrets lawsuit",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/aem-shares-slide-much-11-5-7-month-low-amid-trade-secrets-lawsuit",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T03:03:57Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Shares fell 11.5% following news of a trade secrets lawsuit, posing operational and legal risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Shares fell 11.5% following news of a trade secrets lawsuit, posing operational and legal risks.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AEM Holdings",
-          "ticker": "AWX",
-          "listing_country": "SG"
         }
       ],
       "size_bucket": "mid",
@@ -313052,9 +313053,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 641376,
-    "news_picked_today": 448,
-    "news_dropped_today": 4836
+    "news_seen_today": 653296,
+    "news_picked_today": 450,
+    "news_dropped_today": 4882
   },
   "book_momentum": {
     "live_count": 8,
