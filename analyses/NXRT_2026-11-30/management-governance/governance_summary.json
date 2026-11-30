@@ -1,0 +1,67 @@
+{
+  "ticker": "NXRT",
+  "as_of_date": "2026-11-30",
+  "verdict": "Misaligned or weak stewardship",
+  "gate": {
+    "status": "PASS",
+    "tripping_fact": null,
+    "coverage_qualified": true
+  },
+  "hard_disqualifier": {
+    "flagged": false,
+    "verbatim": "No disqualifier triggered."
+  },
+  "scores": {
+    "management_quality": 57,
+    "capital_allocation": 33,
+    "incentive_alignment": 28,
+    "shareholder_friendliness": 34,
+    "disclosure_candor": 59,
+    "people_network_integrity": 35,
+    "audit_assurance_quality": 50,
+    "rpt_leakage_risk_inverted": 66,
+    "contingent_liability_risk_inverted": 32,
+    "accounting_forensics_risk_inverted": 40,
+    "accounting_forensics_score_status": "conservative formula substitution; specialist returned Insufficient Data — not scaled",
+    "legal_regulatory_risk_inverted": 40,
+    "governance_risk_inverted": 55,
+    "data_quality": 45,
+    "overall_usefulness": 60,
+    "checklist_risk_inverted": 66,
+    "governance_score": 40.99,
+    "confidence_adjusted_governance_score": 24.59,
+    "confidence": 60
+  },
+  "governance_rating": "Weak",
+  "red_flag_count": 5,
+  "critical_red_flag_count": 0,
+  "checklist_coverage": {
+    "answered": 64,
+    "total": 179,
+    "percent": 35.8,
+    "green": 7,
+    "amber": 47,
+    "red": 10,
+    "not_available": 115,
+    "insufficient_data": 103,
+    "not_applicable": 12
+  },
+  "leverage_reconciliation": {
+    "strict_net_debt_m": 1575.350,
+    "ciq_sidecar_ltm_ebitda_m": 122.6,
+    "synthesis_strict_net_debt_ebitda_x": 12.85,
+    "owner_11_printed_x": 12.90,
+    "owner_11_denominator_m": 122.099,
+    "ciq_sidecar_broad_net_debt_m": 1570.8,
+    "ciq_sidecar_broad_net_debt_ebitda_x": 12.81,
+    "verdict_effect": "none; all readings exceed the module's >3x Red line"
+  },
+  "numeric_reading_control": {
+    "records": 30,
+    "literal_warnings_token": "warnings: []",
+    "warning_records": 0,
+    "scope": "repeated monetary separator patterns only; not semantic verification",
+    "coordinates": "literal LF lines and Unicode columns, 1-based; start inclusive, end exclusive",
+    "relevant_corpus_annotations": 0
+  }
+}
