@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:54:31Z",
+  "generated_at": "2026-11-30T21:04:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-494",
@@ -975,6 +975,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-512",
+      "headline": "Tandem Mobi recall now associated with more than 1,200 injuries",
+      "headline_en": null,
+      "url": "https://www.medtechdive.com/news/tandem-mobi-recall-now-associated-with-more-than-1200-injuries/875919/",
+      "source_name": "MedTech Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T20:53:53Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Tandem Diabetes Care's Mobi pump recall is now linked to over 1,200 injuries, significantly increasing product liability and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tandem Diabetes Care's Mobi pump recall is now linked to over 1,200 injuries, significantly increasing product liability and regulatory risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory",
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tandem Diabetes Care",
+          "ticker": "TNDM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-509",
       "headline": "Zydus to buy Swiss co for Rs 2,100 crore",
       "headline_en": null,
@@ -1937,56 +1987,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-367",
-      "headline": "Microchip Technology to Spin Off Data Center Solutions Business; Raises 3Q Revenue Guidance",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/retail/microchip-technology-to-spin-off-data-center-solutions-business-raises-3q-revenue-guidance-1bd46fe2?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T11:51:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Microchip Technology is spinning off a business unit and simultaneously raising its 3Q revenue guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Microchip Technology is spinning off a business unit and simultaneously raising its 3Q revenue guidance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "strategic_review",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microchip Technology Inc.",
-          "ticker": "MCHP",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313250,9 +313250,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3923986,
-    "news_picked_today": 1065,
-    "news_dropped_today": 9187
+    "news_seen_today": 4017163,
+    "news_picked_today": 1067,
+    "news_dropped_today": 9257
   },
   "book_momentum": {
     "live_count": 8,
