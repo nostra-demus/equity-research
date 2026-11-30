@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:36:58Z",
+  "generated_at": "2026-11-30T00:51:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-001",
@@ -344,6 +344,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-047",
+      "headline": "AEM, subsidiaries and CEO named in US trade secrets complaint; AEM to ‘vigorously defend’ itself",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/aem-subsidiaries-and-ceo-named-us-trade-secrets-complaint-aem-vigorously-defend-itself",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:41:52Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "AEM and its CEO are named in a US trade secrets complaint, posing legal and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "AEM and its CEO are named in a US trade secrets complaint, posing legal and reputational risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AEM Holdings",
+          "ticker": "AWX",
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-035",
       "headline": "ASX rallies; Maas considers land sale after Bull Capital talks collapse",
       "headline_en": null,
@@ -491,55 +540,51 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261130-017",
-      "headline": "ASX rises; Maas considers land sale after Bull Capital talks collapse",
+      "inbox_id": "INB-20261130-046",
+      "headline": "KNO: Rights Issue Presentation - Libero US market entry [price-sensitive]",
       "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-on-wall-street-copper-rebounds-bhp-rallies-20261130-p61i7v?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:03:59Z",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.KNO?key=2924-03168532-3A707826",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T00:42:38Z",
       "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Maas is considering a land sale following the collapse of talks with Bull Capital.",
+      "prelim_note": "Company is conducting a rights issue to fund its entry into the US market.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Maas is considering a land sale following the collapse of talks with Bull Capital.",
+      "triage_score": 88,
+      "triage_reason": "Company is conducting a rights issue to fund its entry into the US market.",
       "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
         "recency": 5,
-        "materiality_label_floor": 20,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
       },
       "event_types": [
-        "mna"
+        "capital_actions",
+        "commercial"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Maas",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Bull Capital",
-          "ticker": null,
-          "listing_country": null
+          "name": "Kronos Bio",
+          "ticker": "KNO",
+          "listing_country": "AU"
         }
       ],
-      "size_bucket": "unknown",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -836,6 +881,105 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-045",
+      "headline": "U.S. Export Controls Create a $70 Billion Opening for Nvidia’s Chinese Competitors",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/11/29/u-s-export-controls-create-a-70-billion-opening-for-nvidias-chinese-competitors/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:34:18Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "U.S. export controls are creating a $70 billion market opportunity for Chinese competitors, potentially impacting Nvidia's long-term market share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "U.S. export controls are creating a $70 billion market opportunity for Chinese competitors, potentially impacting Nvidia's long-term market share.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-043",
+      "headline": "IT giants' H-1B approvals hit 17-year low, Infosys bucks trend",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/infosys-h1b-visa-approvals-india-it-companies-11795945465171.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:30:44Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "H-1B visa approval rates for IT firms have hit a 17-year low, impacting operational costs and talent mobility for the sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "H-1B visa approval rates for IT firms have hit a 17-year low, impacting operational costs and talent mobility for the sector.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Infosys",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1318,6 +1462,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-048",
+      "headline": "A2M: Becoming a substantial holder",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.A2M?key=2924-03168533-2A1713748",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T00:43:03Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Routine disclosure of a new substantial shareholder in A2 Milk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "Routine disclosure of a new substantial shareholder in A2 Milk.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "The a2 Milk Company",
+          "ticker": "A2M",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-005",
       "headline": "SSY GROUP (02005): VOLUNTARY ANNOUNCEMENT - UPDATE ON PRODUCT DEVELOPMENT",
       "headline_en": null,
@@ -1465,6 +1658,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-044",
+      "headline": "Why the Supreme Court ruling could reshape how India regulates food",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/retail/why-the-supreme-court-ruling-could-reshape-how-india-regulates-food-11795939188069.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:30:18Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "A Supreme Court ruling on food regulation in India could significantly alter compliance requirements and operational risks for the food and beverage sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "A Supreme Court ruling on food regulation in India could significantly alter compliance requirements and operational risks for the food and beverage sector.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-027",
       "headline": "Tech Mahindra shares to trade ex-bonus from today - All you need to know",
       "headline_en": null,
@@ -1557,6 +1793,103 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-051",
+      "headline": "Bitcoin ETFs Suffer Record $5.78 Billion Outflows as BTC Falls Below $60,000",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282454",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T04:09:25Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Record $5.78 billion outflows from Bitcoin ETFs and BTC falling below $60,000 indicates a major liquidity and sentiment shift in crypto.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 54,
+      "triage_reason": "Record $5.78 billion outflows from Bitcoin ETFs and BTC falling below $60,000 indicates a major liquidity and sentiment shift in crypto.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-050",
+      "headline": "Samsung takes on Tesla over a 2-hour daily household problem",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/technology/samsung-takes-on-tesla-over-a-2-hour-daily-household-problem",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:47:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Samsung competing with Tesla in the smart home/appliance space is incremental product news.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 54,
+      "triage_reason": "Samsung competing with Tesla in the smart home/appliance space is incremental product news.",
+      "region": "GLOBAL",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 42,
+      "rank_factors": {
+        "materiality": 42,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": "005930",
+          "listing_country": "KR"
+        },
+        {
+          "name": "Tesla",
+          "ticker": "TSLA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-018",
       "headline": "Oil set for first monthly drop since June as global supply rises, nears pre-Iran war levels",
       "headline_en": null,
@@ -1594,313 +1927,6 @@
       ],
       "issuer_linkage": "sector",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-036",
-      "headline": "Spanish rightward shift sets tone for Europe’s election supercycle",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/f101d0d7-e80d-4d80-be8c-9eb175ad751a?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:14:52Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Political shifts in Spain signal potential broader policy changes across the European election cycle.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "Political shifts in Spain signal potential broader policy changes across the European election cycle.",
-      "region": "GLOBAL",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-019",
-      "headline": "Conservative and far-right parties win Spain's national election, defeating Sanchez",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261130/p2g/00m/0in/005000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:00:02Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Political shift in Spain following national election results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "Political shift in Spain following national election results.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-038",
-      "headline": "Eisenkot and Netanyahu halt unity government deal over major gaps",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/11/30/world/eisenkot-netanyahu-unity-government-halt/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:26:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Collapse of unity government deal in Israel represents a significant political and geopolitical escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Collapse of unity government deal in Israel represents a significant political and geopolitical escalation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-039",
-      "headline": "Pakistan Deploys Troops to Saudi Arabia as Houthi Attacks Mount",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-11-30/pakistan-deploys-troops-to-saudi-arabia-as-houthi-attacks-mount",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:21:23Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Pakistan deploying troops to Saudi Arabia amid Houthi attacks signals a regional military escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Pakistan deploying troops to Saudi Arabia amid Houthi attacks signals a regional military escalation.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-025",
-      "headline": "Israel approves pilot entry of foreign force in Gaza for ‘disarming Hamas’",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/11/30/israel-approves-pilot-entry-of-foreign-force-in-gaza-for-disarming-hamas?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-11-30T00:02:34Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Geopolitical escalation involving the entry of foreign forces into a conflict zone increases regional instability risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Geopolitical escalation involving the entry of foreign forces into a conflict zone increases regional instability risks.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-026",
-      "headline": "Iran war live: Tehran says no progress in US talks; Yemen’s Ras Isa hit",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/liveblog/2026/11/30/iran-war-live-tehran-says-no-progress-in-us-talks-yemens-ras-isa-hit?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-11-30T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Military conflict escalation in the Middle East, including reports of strikes in Yemen, poses a significant risk to global energy supply and regional stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Military conflict escalation in the Middle East, including reports of strikes in Yemen, poses a significant risk to global energy supply and regional stability.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-014",
-      "headline": "TradeFlow Capital launches 100% capital-protected US$100m programme with US$10m debut",
-      "headline_en": null,
-      "url": "https://www.prnewswire.com/news-releases/tradeflow-capital-launches-100-capital-protected-us100m-programme-with-us10m-debut-302951803.html",
-      "source_name": "PR Newswire — All News Releases",
-      "input_nature": "company_press_release",
-      "found_at": "2026-11-30T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "TradeFlow Capital launched a $100 million capital-protected program.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 45,
-      "triage_reason": "TradeFlow Capital launched a $100 million capital-protected program.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TradeFlow Capital",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -269594,76 +269620,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-83a5f660606d",
-      "idea_version": "IDEAV-6a3e3f0e07b13540",
-      "idea_version_started_at": "2026-11-28T12:57:53Z",
-      "ticker": "SAP",
-      "company": "SAP SE",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The potential for 10,000 job cuts indicates significant internal restructuring and operational headwinds as the company attempts to pivot its cost structure during the 2026 AI transition.",
-      "why_now": "The news of the potential layoffs surfaced on 2026-11-28, suggesting immediate pressure on operating margins.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-35fd63393704"
-      ],
-      "primary_source_event_id": "EVT-35fd63393704",
-      "source_headlines": [
-        "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle"
-      ],
-      "source_headline": "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle",
-      "source_url": "https://www.thestreet.com/employment/sap-10000-job-cuts-ai-restructuring",
-      "source_name": "TheStreet",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T12:37:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-27T03:24:55Z",
-      "updated_at": "2026-11-28T12:57:53Z",
-      "decay_at": "2026-11-30T00:37:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-21f385296fd7",
       "idea_version": "IDEAV-ed6a8be69e68e5de",
       "idea_version_started_at": "2026-11-29T20:21:52Z",
@@ -272948,6 +272904,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-83a5f660606d",
+      "idea_version": "IDEAV-6a3e3f0e07b13540",
+      "idea_version_started_at": "2026-11-28T12:57:53Z",
+      "ticker": "SAP",
+      "company": "SAP SE",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The potential for 10,000 job cuts indicates significant internal restructuring and operational headwinds as the company attempts to pivot its cost structure during the 2026 AI transition.",
+      "why_now": "The news of the potential layoffs surfaced on 2026-11-28, suggesting immediate pressure on operating margins.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-35fd63393704"
+      ],
+      "primary_source_event_id": "EVT-35fd63393704",
+      "source_headlines": [
+        "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle"
+      ],
+      "source_headline": "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle",
+      "source_url": "https://www.thestreet.com/employment/sap-10000-job-cuts-ai-restructuring",
+      "source_name": "TheStreet",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T12:37:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-27T03:24:55Z",
+      "updated_at": "2026-11-28T12:57:53Z",
+      "decay_at": "2026-11-30T00:37:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4f3a3561403d",
       "idea_version": "IDEAV-b8a4f609b8b7b29d",
       "idea_version_started_at": "2026-11-28T03:54:38Z",
@@ -275740,9 +275766,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 543,
     "shown_count": 498,
-    "hidden_count": 44,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -275750,9 +275776,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -275771,6 +275797,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-83a5f660606d",
+        "idea_version": "IDEAV-6a3e3f0e07b13540",
+        "idea_version_started_at": "2026-11-28T12:57:53Z",
+        "ticker": "SAP",
+        "company": "SAP SE",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The potential for 10,000 job cuts indicates significant internal restructuring and operational headwinds as the company attempts to pivot its cost structure during the 2026 AI transition.",
+        "why_now": "The news of the potential layoffs surfaced on 2026-11-28, suggesting immediate pressure on operating margins.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-35fd63393704"
+        ],
+        "primary_source_event_id": "EVT-35fd63393704",
+        "source_headlines": [
+          "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle"
+        ],
+        "source_headline": "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle",
+        "source_url": "https://www.thestreet.com/employment/sap-10000-job-cuts-ai-restructuring",
+        "source_name": "TheStreet",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T12:37:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-27T03:24:55Z",
+        "updated_at": "2026-11-28T12:57:53Z",
+        "decay_at": "2026-11-30T00:37:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T00:37:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e0e4d2fdf192",
         "idea_version": "IDEAV-a6fea02ee90159b9",
@@ -312717,85 +312816,12 @@
         "archived_at": "2026-11-08T22:39:22Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-b48a56510aeb",
-        "idea_version": "IDEAV-83107bdf4f4af969",
-        "idea_version_started_at": "2026-11-06T06:28:08Z",
-        "ticker": "CPS",
-        "company": "Cooper-Standard Holdings",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported Q3 2026 sales of $708.6 million and issued a downward adjustment to its guidance, signaling operational headwinds in its automotive supply business.",
-        "why_now": "The earnings and guidance revision were released on 2026-11-05.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-cab3b2ef239e"
-        ],
-        "primary_source_event_id": "EVT-cab3b2ef239e",
-        "source_headlines": [
-          "Cooper-Standard Holdings Inc. Reports Third Quarter 2026 Sales of $708.6 million and Adjusts Guidance"
-        ],
-        "source_headline": "Cooper-Standard Holdings Inc. Reports Third Quarter 2026 Sales of $708.6 million and Adjusts Guidance",
-        "source_url": "https://www.nasdaq.com/articles/cooper-standard-holdings-inc-reports-third-quarter-2026-sales-7086-million-and-adjusts",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-05T22:02:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-06T06:28:08Z",
-        "updated_at": "2026-11-06T06:28:08Z",
-        "decay_at": "2026-11-07T10:02:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-08T22:12:11Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2794,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -312814,9 +312840,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 160,
-    "news_picked_today": 41,
-    "news_dropped_today": 119
+    "news_seen_today": 223,
+    "news_picked_today": 52,
+    "news_dropped_today": 171
   },
   "book_momentum": {
     "live_count": 8,
