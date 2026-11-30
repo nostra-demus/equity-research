@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T02:36:08Z",
+  "generated_at": "2026-11-30T02:51:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-105",
@@ -1834,6 +1834,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-140",
+      "headline": "(LEAD) KRX disclosure platform infected with malicious code, leaks info of 138 people",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261130003951320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T02:30:25Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "The Korea Exchange disclosure platform suffered a data breach, impacting 138 individuals and raising operational security concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "The Korea Exchange disclosure platform suffered a data breach, impacting 138 individuals and raising operational security concerns.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Korea Exchange",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-104",
       "headline": "이에스티, 3분기 만에 작년 반도체 매출 돌파…사업 체질 개선 가속",
       "headline_en": "EST surpasses last year's semiconductor revenue in just three quarters, accelerating business restructuring",
@@ -1922,55 +1971,6 @@
       "companies": [
         {
           "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-033",
-      "headline": "Victorian Labor to pay back millions to electoral commission after election disaster: ‘A financial existential crisis’",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/australia-news/2026/nov/30/victoria-state-election-2026-labor-alp-pay-back-millions-vec-victorian-electoral-commission",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T23:52:27Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Victorian Labor party faces a financial crisis requiring repayment of millions to the electoral commission.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Victorian Labor party faces a financial crisis requiring repayment of millions to the electoral commission.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Victorian Labor Party",
           "ticker": null,
           "listing_country": null
         }
@@ -313175,9 +313175,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 664,
-    "news_picked_today": 156,
-    "news_dropped_today": 508
+    "news_seen_today": 728,
+    "news_picked_today": 168,
+    "news_dropped_today": 560
   },
   "book_momentum": {
     "live_count": 8,
