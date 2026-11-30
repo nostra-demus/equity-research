@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T03:40:11Z",
+  "generated_at": "2026-11-30T03:44:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-147",
@@ -1337,6 +1337,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-180",
+      "headline": "ITC Hotels shares worth ₹2,367 crore change hands in pre-open block deal window",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/itc-hotels-share-price-block-deal-2367-crore-buyer-bat-likely-seller-shareholding-20043958.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T03:35:27Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Large block deal of ₹2,367 crore indicates significant institutional turnover.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Large block deal of ₹2,367 crore indicates significant institutional turnover.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ITC Hotels",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-131",
       "headline": "BPCL shares in focus after Andhra Pradesh complex approval; Citi sees target of ₹350",
       "headline_en": null,
@@ -1923,56 +1972,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-064",
-      "headline": "She Picks a 4-Star Medicare Advantage Plan at 65 for Its Extra Benefits. A $100 Billion CMS Proposal Could Cut CVS Members in 4-Star Plans From 70% to Zero, and After Her First Year, Medigap Insurers Can Turn Her Down",
-      "headline_en": null,
-      "url": "https://247wallst.com/personal-finance/2026/11/29/she-picks-a-4-star-medicare-advantage-plan-at-65-for-its-extra-benefits-a-100-billion-cms-proposal-could-cut-cvs-members-in-4-star-plans-from-70-to-zero-and-leaving-for-medigap-after-her-first-year/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:03:41Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "A proposed $100 billion CMS regulatory change could cut CVS Medicare Advantage members in 4-star plans from 70% to zero.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A proposed $100 billion CMS regulatory change could cut CVS Medicare Advantage members in 4-star plans from 70% to zero.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "CVS Health Corporation",
-          "ticker": "CVS",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
