@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-11-30T14:58:20Z",
+  "generated_at": "2026-11-30T15:03:50Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261130-485",
+      "headline": "MICROPORT NEURO (02172): (1) DELAY IN PUBLICATION OF 2026 INTERIM RESULTS AND 2026 INTERIM REPORT; (2) QUARTERLY UPDATE ON RESUMPTION PROGRESS; AND (3) CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113002218.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T14:54:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "MicroPort NeuroTech announced a delay in financial reporting and continued trading suspension, indicating significant operational or accounting issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MicroPort NeuroTech announced a delay in financial reporting and continued trading suspension, indicating significant operational or accounting issues.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MICROPORT NEURO",
+          "ticker": "02172",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-490",
+      "headline": "CSPC PHARMA (01093): CONNECTED TRANSACTIONS - (1) DISPOSAL OF 100% EQUITY INTEREST IN CSPC NZP AND (2) ACQUISITION OF 100% EQUITY INTEREST IN ZHONGCHENG HEALTH INNOVATION TECHNOLOGY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113002190.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T14:50:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "CSPC Pharma is disposing of one business unit and acquiring another, representing a strategic portfolio shift.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CSPC Pharma is disposing of one business unit and acquiring another, representing a strategic portfolio shift.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CSPC Pharmaceutical Group",
+          "ticker": "01093",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261130-403",
       "headline": "AOM INT'L-NEW (00381): (1) DELAY IN DESPATCH OF CIRCULAR; AND (2) EXTENSION OF LONG STOP DATE IN RELATION TO THE MAJOR TRANSACTION ACQUISITION OF 51% EQUITY INTERESTS IN THE TARGET COMPANY INVOLVING ISSUE OF CONVERTIBLE BONDS UNDER SPECIFIC MANDATE",
@@ -1895,109 +1993,6 @@
           "name": "Zydus Lifesciences",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-278",
-      "headline": "Minerals Technologies To Buy Adsorbents Business Of Clariant For $957 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/minerals-technologies-buy-adsorbents-business-clariant-957-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T06:53:48Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Minerals Technologies is acquiring Clariant's adsorbents business for $957 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Minerals Technologies is acquiring Clariant's adsorbents business for $957 million.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Minerals Technologies",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Clariant",
-          "ticker": null,
-          "listing_country": "CH"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-265",
-      "headline": "Dangote Refinery Raises $2.04B in Africa’s Biggest IPO (Video)",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-11-30/dangote-refinery-raises-2-04b-in-africa-s-biggest-ipo-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T06:52:12Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Dangote Refinery raised $2.04 billion in an IPO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Dangote Refinery raised $2.04 billion in an IPO.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dangote Refinery",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -313126,9 +313121,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1841323,
-    "news_picked_today": 826,
-    "news_dropped_today": 6570
+    "news_seen_today": 1871522,
+    "news_picked_today": 849,
+    "news_dropped_today": 6619
   },
   "book_momentum": {
     "live_count": 8,
