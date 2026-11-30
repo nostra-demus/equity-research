@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T05:05:22Z",
+  "generated_at": "2026-11-30T05:08:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -293,6 +293,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-229",
+      "headline": "Daiichi gets closer to acquiring Challenger with revised $8.3b bid",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/financial-services/daiichi-gets-closer-to-acquiring-challenger-with-revised-8-3b-bid-20261130-p61ie6?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T04:59:04Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Daiichi has made a revised $8.3 billion acquisition bid for Challenger, representing a major M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Daiichi has made a revised $8.3 billion acquisition bid for Challenger, representing a major M&A event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Daiichi",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Challenger",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1919,55 +1973,6 @@
           "name": "Maas Group",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-010",
-      "headline": "ASCENTAGE (06855): VOLUNTARY ANNOUNCEMENT - ASCENTAGE PHARMA COMPLETES ENROLLMENT OF ALL PLANNED PATIENTS IN GLOBAL REGISTRATIONAL PHASE III STUDY OF LISAFTOCLAX FOR AML",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000047.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-29T23:00:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Ascentage Pharma completed patient enrollment for a global Phase III study.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Ascentage Pharma completed patient enrollment for a global Phase III study.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ascentage Pharma",
-          "ticker": "06855",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
@@ -313101,9 +313106,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4211,
-    "news_picked_today": 302,
-    "news_dropped_today": 1334
+    "news_seen_today": 5463,
+    "news_picked_today": 305,
+    "news_dropped_today": 1403
   },
   "book_momentum": {
     "live_count": 8,
