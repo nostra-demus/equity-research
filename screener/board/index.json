@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T17:46:10Z",
+  "generated_at": "2026-11-30T17:54:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-494",
@@ -975,6 +975,109 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-503",
+      "headline": "Targa Resources Corp. to Acquire Kinetik Holdings Inc. in Transaction Valued at Approximately $13.3 billion",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/targa-resources-corp-acquire-kinetik-holdings-inc-transaction-valued-approximately-133",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T17:38:50Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Targa Resources Corp. to acquire Kinetik Holdings Inc. in a transaction valued at approximately $13.3 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Targa Resources Corp. to acquire Kinetik Holdings Inc. in a transaction valued at approximately $13.3 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Targa Resources Corp.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Kinetik Holdings Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-504",
+      "headline": "ICZOOM Group Inc. Receives Nasdaq Staff Delisting Determination; Intends to Request Hearing",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/iczoom-group-inc-receives-nasdaq-staff-delisting-determination-intends-request-hearing",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T17:38:49Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "ICZOOM Group Inc. received a Nasdaq staff delisting determination.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ICZOOM Group Inc. received a Nasdaq staff delisting determination.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ICZOOM Group Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-502",
       "headline": "Clariant to buy US specialty chemicals maker Ashland for $4.7B",
       "headline_en": null,
@@ -1889,114 +1992,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-347",
-      "headline": "KKR Announces Tender Offer To Acquire Ichibanya",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/kkr-announces-tender-offer-acquire-ichibanya",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T10:54:21Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "KKR announced a tender offer to acquire Ichibanya.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "KKR announced a tender offer to acquire Ichibanya.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KKR & Co. Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Ichibanya Co., Ltd.",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-271",
-      "headline": "‎Saudi Azm signs binding agreement to acquire 100% of AZM Fintech for SAR 398.1M in share-swap deal",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1957512",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T10:39:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Saudi Azm signed a binding agreement to acquire AZM Fintech for SAR 398.1M.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Saudi Azm signed a binding agreement to acquire AZM Fintech for SAR 398.1M.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saudi Azm",
-          "ticker": null,
-          "listing_country": "SA"
-        },
-        {
-          "name": "AZM Fintech",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313180,9 +313175,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2733809,
-    "news_picked_today": 962,
-    "news_dropped_today": 7730
+    "news_seen_today": 2778110,
+    "news_picked_today": 974,
+    "news_dropped_today": 7886
   },
   "book_momentum": {
     "live_count": 8,
