@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T00:10:01Z",
+  "generated_at": "2026-11-30T00:15:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-001",
@@ -46,6 +46,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-023",
+      "headline": "Japan’s Daiichi Life raises bid to value Australia’s Challenger at S$4.7 billion",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/japans-daiichi-life-raises-bid-to-value-australias-challenger-at-s4-7-billion",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:13:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Daiichi Life has raised its bid to acquire Challenger for S$4.7 billion, a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Daiichi Life has raised its bid to acquire Challenger for S$4.7 billion, a significant M&A event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Daiichi Life",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Challenger",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -198,6 +252,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-022",
+      "headline": "Rate hike certain; but will it be 25 or 50 bps?",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/rate-hike-certain-but-will-it-be-25-or-50-bps/articleshow/136277978.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-29T23:46:16Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Anticipation of a central bank rate hike of 25-50 bps is a significant macro event affecting borrowing costs and market valuations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Anticipation of a central bank rate hike of 25-50 bps is a significant macro event affecting borrowing costs and market valuations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-010",
       "headline": "ASCENTAGE (06855): VOLUNTARY ANNOUNCEMENT - ASCENTAGE PHARMA COMPLETES ENROLLMENT OF ALL PLANNED PATIENTS IN GLOBAL REGISTRATIONAL PHASE III STUDY OF LISAFTOCLAX FOR AML",
       "headline_en": null,
@@ -242,6 +339,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-020",
+      "headline": "Buried in a lawsuit: Tata Trusts peg Tata Sons at ₹12.1 trillion",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/tata-sons-listing-valuation-board-meeting-agenda-tata-trusts-11795959286365.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:10:14Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "A valuation of ₹12.1 trillion for Tata Sons provides a significant benchmark for the conglomerate's equity value in the context of ongoing legal disputes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "A valuation of ₹12.1 trillion for Tata Sons provides a significant benchmark for the conglomerate's equity value in the context of ongoing legal disputes.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -444,6 +590,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-021",
+      "headline": "Debt-strapped-SP Group presses Tata Sons for a swift buyback",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/shapoorji-pallonji-tata-sons-listing-noel-tata-edited-11795963351744.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T00:05:54Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "The SP Group is pressuring Tata Sons for a share buyback, which could impact the latter's capital structure and liquidity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "The SP Group is pressuring Tata Sons for a share buyback, which could impact the latter's capital structure and liquidity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "SP Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -312341,7 +312541,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5465,
+    "inbox_unconsumed": 5469,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -312350,9 +312550,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 63,
-    "news_picked_today": 19,
-    "news_dropped_today": 44
+    "news_seen_today": 80,
+    "news_picked_today": 23,
+    "news_dropped_today": 57
   },
   "book_momentum": {
     "live_count": 8,
