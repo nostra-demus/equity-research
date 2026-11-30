@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T01:46:22Z",
+  "generated_at": "2026-11-30T01:57:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-056",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-100",
+      "headline": "Codan tips first-half profit to top full-year 2026 on drone boom",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/manufacturing/codan-sees-first-half-profit-topping-full-year-2026-on-drone-boom-20261130-p61ie5?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T01:35:05Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Codan expects first-half 2026 profit to exceed its full-year 2026 guidance due to strong drone demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Codan expects first-half 2026 profit to exceed its full-year 2026 guidance due to strong drone demand.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Codan",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -541,6 +590,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-099",
+      "headline": "ASX rallies; Maas sinks as Aerotropolis deal fails",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/asx-to-rise-on-wall-street-copper-rebounds-bhp-rallies-20261130-p61i7v?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T01:46:47Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Maas Group shares fell following the failure of the Aerotropolis deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Maas Group shares fell following the failure of the Aerotropolis deal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maas Group",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1144,55 +1242,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261130-090",
-      "headline": "Codan sees first-half profit topping full-year 2026 on drone boom",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/manufacturing/codan-sees-first-half-profit-topping-full-year-2026-on-drone-boom-20261130-p61ie5?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:35:05Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Codan expects first-half profit to exceed full-year 2026 guidance due to drone demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Codan expects first-half profit to exceed full-year 2026 guidance due to drone demand.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Codan",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261130-064",
       "headline": "She Picks a 4-Star Medicare Advantage Plan at 65 for Its Extra Benefits. A $100 Billion CMS Proposal Could Cut CVS Members in 4-Star Plans From 70% to Zero, and After Her First Year, Medigap Insurers Can Turn Her Down",
       "headline_en": null,
@@ -1491,6 +1540,104 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-104",
+      "headline": "이에스티, 3분기 만에 작년 반도체 매출 돌파…사업 체질 개선 가속",
+      "headline_en": "EST surpasses last year's semiconductor revenue in just three quarters, accelerating business restructuring",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282472",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T01:44:40Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "EST has already surpassed its total semiconductor revenue from the previous year within just three quarters.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "EST has already surpassed its total semiconductor revenue from the previous year within just three quarters.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EST",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-097",
+      "headline": "Tata Trusts sets value of Tata Sons at ₹12.1 lakh crore: Court filings",
+      "headline_en": null,
+      "url": "https://www.hindustantimes.com/business/tata-trusts-values-tata-sons-at-12-1lakh-crore-101796000902502.html",
+      "source_name": "Hindustan Times (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T01:18:33Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Tata Trusts has valued Tata Sons at ₹12.1 lakh crore in court filings, providing a significant valuation benchmark for the unlisted conglomerate.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Tata Trusts has valued Tata Sons at ₹12.1 lakh crore in court filings, providing a significant valuation benchmark for the unlisted conglomerate.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1835,136 +1982,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-016",
-      "headline": "RBI seen raising rates by 25 bps, but inflation risks keep bigger hike on table",
-      "headline_en": null,
-      "url": "https://www.livemint.com/economy/rbi-seen-raising-rates-by-25-bps-but-inflation-risks-keep-bigger-hike-on-table-11795943971852.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:00:14Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "The RBI is expected to raise rates by 25 bps, impacting the broader Indian economy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "The RBI is expected to raise rates by 25 bps, impacting the broader Indian economy.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-089",
-      "headline": "Sebi, RBI close to resolving deadlock over bank deposit ratings",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/sebi-rbi-close-to-resolving-deadlock-over-bank-deposit-ratings/articleshow/136278640.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:06:15Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "SEBI and RBI are resolving a deadlock over bank deposit ratings, reducing regulatory uncertainty for the banking sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "SEBI and RBI are resolving a deadlock over bank deposit ratings, reducing regulatory uncertainty for the banking sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-066",
-      "headline": "U.S. to tighten controls if chips reached China, Hassett says",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/11/30/tech/us-chip-controls-china-hassett/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:04:00Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "The U.S. signals tighter export controls on advanced semiconductor technology reaching China.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The U.S. signals tighter export controls on advanced semiconductor technology reaching China.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -269797,76 +269814,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c26051237597",
-      "idea_version": "IDEAV-9ae43f2420a208e4",
-      "idea_version_started_at": "2026-11-28T14:22:27Z",
-      "ticker": "TSLA",
-      "company": "Tesla",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Acquiring EMAG assets provides specialized manufacturing capabilities to accelerate the production and scaling of the Optimus robot line.",
-      "why_now": "The filing occurred on 2026-11-28, signaling a concrete step in the company's robotics roadmap.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e6848e1bc0e4"
-      ],
-      "primary_source_event_id": "EVT-e6848e1bc0e4",
-      "source_headlines": [
-        "Tesla Files to Buy German Machine Maker EMAG’s Assets to Build Optimus Robots"
-      ],
-      "source_headline": "Tesla Files to Buy German Machine Maker EMAG’s Assets to Build Optimus Robots",
-      "source_url": "https://247wallst.com/investing/2026/11/28/tesla-files-to-buy-german-machine-maker-emags-assets-to-build-optimus-robots/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 96,
-      "newest_source_at": "2026-11-28T13:53:45Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/TSLA_2026-07-25",
-        "latest_decision": "Short Candidate",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-11-28T14:22:27Z",
-      "updated_at": "2026-11-28T14:22:27Z",
-      "decay_at": "2026-11-30T01:53:45Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-946d652f2c32",
       "idea_version": "IDEAV-99d5a32854124f90",
       "idea_version_started_at": "2026-11-29T05:28:08Z",
@@ -270352,6 +270299,78 @@
       "surfaced_at": "2026-11-29T07:57:31Z",
       "updated_at": "2026-11-29T07:57:31Z",
       "decay_at": "2026-11-30T19:23:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-6abfdefc0524",
+      "idea_version": "IDEAV-023ffb1bbdb792da",
+      "idea_version_started_at": "2026-11-30T01:57:14Z",
+      "ticker": "CDA",
+      "company": "Codan Limited",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company issued a positive earnings surprise, forecasting first-half 2026 profits to exceed the entire previous full-year profit due to strong demand in its drone technology segment.",
+      "why_now": "The guidance update was released on 2026-11-30.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c73c6a927fb8"
+      ],
+      "primary_source_event_id": "EVT-c73c6a927fb8",
+      "source_headlines": [
+        "Codan tips first-half profit to top full-year 2026 on drone boom"
+      ],
+      "source_headline": "Codan tips first-half profit to top full-year 2026 on drone boom",
+      "source_url": "https://www.afr.com/companies/manufacturing/codan-sees-first-half-profit-topping-full-year-2026-on-drone-boom-20261130-p61ie5?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-30T01:35:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-30T01:57:14Z",
+      "updated_at": "2026-11-30T01:57:14Z",
+      "decay_at": "2026-12-01T13:35:05Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -272009,78 +272028,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1f05bd3420a7",
-      "idea_version": "IDEAV-37fa50c97869f085",
-      "idea_version_started_at": "2026-11-28T14:22:27Z",
-      "ticker": "BRK.B",
-      "company": "Berkshire Hathaway",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Oregon high court's review of wildfire claims creates significant legal liability and potential multi-billion dollar damages for the utility subsidiary.",
-      "why_now": "The court review is active as of 2026-11-28, creating ongoing uncertainty regarding capital outflows.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b18e0ba50c92"
-      ],
-      "primary_source_event_id": "EVT-b18e0ba50c92",
-      "source_headlines": [
-        "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims"
-      ],
-      "source_headline": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
-      "source_url": "https://www.cnbc.com/2026/11/28/berkshire-utility-wildfire-claims.html",
-      "source_name": "CNBC",
-      "materiality_max": 94,
-      "newest_source_at": "2026-11-28T13:46:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T14:22:27Z",
-      "updated_at": "2026-11-28T14:22:27Z",
-      "decay_at": "2026-11-30T01:46:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-083c9caae543",
       "idea_version": "IDEAV-9b953c75c8fdd66a",
       "idea_version_started_at": "2026-11-29T13:52:17Z",
@@ -273722,6 +273669,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c26051237597",
+      "idea_version": "IDEAV-9ae43f2420a208e4",
+      "idea_version_started_at": "2026-11-28T14:22:27Z",
+      "ticker": "TSLA",
+      "company": "Tesla",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Acquiring EMAG assets provides specialized manufacturing capabilities to accelerate the production and scaling of the Optimus robot line.",
+      "why_now": "The filing occurred on 2026-11-28, signaling a concrete step in the company's robotics roadmap.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e6848e1bc0e4"
+      ],
+      "primary_source_event_id": "EVT-e6848e1bc0e4",
+      "source_headlines": [
+        "Tesla Files to Buy German Machine Maker EMAG’s Assets to Build Optimus Robots"
+      ],
+      "source_headline": "Tesla Files to Buy German Machine Maker EMAG’s Assets to Build Optimus Robots",
+      "source_url": "https://247wallst.com/investing/2026/11/28/tesla-files-to-buy-german-machine-maker-emags-assets-to-build-optimus-robots/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 96,
+      "newest_source_at": "2026-11-28T13:53:45Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/TSLA_2026-07-25",
+        "latest_decision": "Short Candidate",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-11-28T14:22:27Z",
+      "updated_at": "2026-11-28T14:22:27Z",
+      "decay_at": "2026-11-30T01:53:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5c1710a1bc45",
       "idea_version": "IDEAV-914a5f1f7cc136c6",
       "idea_version_started_at": "2026-11-28T00:15:06Z",
@@ -275075,6 +275092,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-1f05bd3420a7",
+      "idea_version": "IDEAV-37fa50c97869f085",
+      "idea_version_started_at": "2026-11-28T14:22:27Z",
+      "ticker": "BRK.B",
+      "company": "Berkshire Hathaway",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Oregon high court's review of wildfire claims creates significant legal liability and potential multi-billion dollar damages for the utility subsidiary.",
+      "why_now": "The court review is active as of 2026-11-28, creating ongoing uncertainty regarding capital outflows.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b18e0ba50c92"
+      ],
+      "primary_source_event_id": "EVT-b18e0ba50c92",
+      "source_headlines": [
+        "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims"
+      ],
+      "source_headline": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
+      "source_url": "https://www.cnbc.com/2026/11/28/berkshire-utility-wildfire-claims.html",
+      "source_name": "CNBC",
+      "materiality_max": 94,
+      "newest_source_at": "2026-11-28T13:46:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T14:22:27Z",
+      "updated_at": "2026-11-28T14:22:27Z",
+      "decay_at": "2026-11-30T01:46:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-13769b7ed880",
       "idea_version": "IDEAV-91be51c04946ec68",
       "idea_version_started_at": "2026-11-27T04:13:47Z",
@@ -276020,19 +276109,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 544,
     "shown_count": 498,
-    "hidden_count": 44,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -276051,6 +276140,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c26051237597",
+        "idea_version": "IDEAV-9ae43f2420a208e4",
+        "idea_version_started_at": "2026-11-28T14:22:27Z",
+        "ticker": "TSLA",
+        "company": "Tesla",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Acquiring EMAG assets provides specialized manufacturing capabilities to accelerate the production and scaling of the Optimus robot line.",
+        "why_now": "The filing occurred on 2026-11-28, signaling a concrete step in the company's robotics roadmap.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e6848e1bc0e4"
+        ],
+        "primary_source_event_id": "EVT-e6848e1bc0e4",
+        "source_headlines": [
+          "Tesla Files to Buy German Machine Maker EMAG’s Assets to Build Optimus Robots"
+        ],
+        "source_headline": "Tesla Files to Buy German Machine Maker EMAG’s Assets to Build Optimus Robots",
+        "source_url": "https://247wallst.com/investing/2026/11/28/tesla-files-to-buy-german-machine-maker-emags-assets-to-build-optimus-robots/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 96,
+        "newest_source_at": "2026-11-28T13:53:45Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/TSLA_2026-07-25",
+          "latest_decision": "Short Candidate",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-11-28T14:22:27Z",
+        "updated_at": "2026-11-28T14:22:27Z",
+        "decay_at": "2026-11-30T01:53:45Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T01:53:45Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-1f05bd3420a7",
+        "idea_version": "IDEAV-37fa50c97869f085",
+        "idea_version_started_at": "2026-11-28T14:22:27Z",
+        "ticker": "BRK.B",
+        "company": "Berkshire Hathaway",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The Oregon high court's review of wildfire claims creates significant legal liability and potential multi-billion dollar damages for the utility subsidiary.",
+        "why_now": "The court review is active as of 2026-11-28, creating ongoing uncertainty regarding capital outflows.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b18e0ba50c92"
+        ],
+        "primary_source_event_id": "EVT-b18e0ba50c92",
+        "source_headlines": [
+          "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims"
+        ],
+        "source_headline": "Billions on the line for Berkshire utility as Oregon's high court reviews wildfire claims",
+        "source_url": "https://www.cnbc.com/2026/11/28/berkshire-utility-wildfire-claims.html",
+        "source_name": "CNBC",
+        "materiality_max": 94,
+        "newest_source_at": "2026-11-28T13:46:46Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T14:22:27Z",
+        "updated_at": "2026-11-28T14:22:27Z",
+        "decay_at": "2026-11-30T01:46:46Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T01:46:46Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5ab4e8986df3",
         "idea_version": "IDEAV-0c77c19ef4ac7ef2",
@@ -310911,81 +311148,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-781d6df95373",
-        "idea_version": "IDEAV-587780df73f348c0",
-        "idea_version_started_at": "2026-11-08T16:29:22Z",
-        "ticker": "3003.SR",
-        "company": "Riyadh Cement Company",
-        "exchange": "Tadawul",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Riyadh Cement announced a 73.5% increase in Q3-26 net profits, indicating strong operational performance and demand for its products.",
-        "why_now": "The company reported its Q3-26 earnings on November 8, 2026, providing a fresh catalyst for the stock.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6cc48472a33f"
-        ],
-        "primary_source_event_id": "EVT-6cc48472a33f",
-        "source_headlines": [
-          "Riyadh Cement announces 73.5% leap in Q3-26 net profits"
-        ],
-        "source_headline": "Riyadh Cement announces 73.5% leap in Q3-26 net profits",
-        "source_url": "http://english.mubasher.info/news/4697944/Riyadh-Cement-announces-73-5-leap-in-Q3-26-net-profits",
-        "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T06:27:14Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T16:29:22Z",
-        "updated_at": "2026-11-08T16:29:22Z",
-        "decay_at": "2026-11-09T18:27:14Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T06:28:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-834405409b8b",
         "idea_version": "IDEAV-6722edeb07df63c0",
         "idea_version_started_at": "2026-11-08T05:48:41Z",
@@ -312995,85 +313157,12 @@
         "archived_at": "2026-11-09T00:21:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-30b3fc77b9ff",
-        "idea_version": "IDEAV-2c77360196d3d2ed",
-        "idea_version_started_at": "2026-11-06T01:51:41Z",
-        "ticker": "DKNG",
-        "company": "DraftKings",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is lowering its financial outlook due to increased capital expenditure and operational costs associated with expanding into prediction markets.",
-        "why_now": "The guidance cut was reported on November 5, 2026, signaling immediate pressure on margins and valuation.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-46af64ddf7c3"
-        ],
-        "primary_source_event_id": "EVT-46af64ddf7c3",
-        "source_headlines": [
-          "DraftKings Cuts Outlook as It Pours More Money Into Prediction Markets"
-        ],
-        "source_headline": "DraftKings Cuts Outlook as It Pours More Money Into Prediction Markets",
-        "source_url": "https://www.wsj.com/business/earnings/draftkings-cuts-outlook-as-it-pours-more-money-into-prediction-markets-140041b3?mod=pls_whats_news_us_business_f",
-        "source_name": "The Wall Street Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-05T22:21:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-06T01:51:41Z",
-        "updated_at": "2026-11-06T01:51:41Z",
-        "decay_at": "2026-11-07T10:21:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-08T22:39:22Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2799,
-    "live_count": 52,
+    "surfaced_total": 2800,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -313092,9 +313181,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 462,
-    "news_picked_today": 106,
-    "news_dropped_today": 356
+    "news_seen_today": 495,
+    "news_picked_today": 116,
+    "news_dropped_today": 379
   },
   "book_momentum": {
     "live_count": 8,
