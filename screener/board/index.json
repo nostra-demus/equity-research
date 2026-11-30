@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T02:22:08Z",
+  "generated_at": "2026-11-30T02:26:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-105",
@@ -1834,6 +1834,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-125",
+      "headline": "Amazon gears up to sell own AI chips but must persuade companies its silicon is good enough: Report",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/amazon-gears-up-to-sell-own-ai-chips-but-must-persuade-companies-its-silicon-is-good-enough-report-11796004538820.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T02:17:45Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Amazon is expanding its proprietary AI chip business, which could impact its long-term margins and competitive position against Nvidia and others.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Amazon is expanding its proprietary AI chip business, which could impact its long-term margins and competitive position against Nvidia and others.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-045",
       "headline": "U.S. Export Controls Create a $70 Billion Opening for Nvidia’s Chinese Competitors",
       "headline_en": null,
@@ -1928,49 +1978,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-121",
-      "headline": "Spain election: Sanchez concedes defeat as right-wing bloc secures majority",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/europe/spain-election-sanchez-concedes-defeat-as-right-wing-bloc-secures-majority-1.500765569",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:52:15Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Spain's election results show a right-wing bloc securing a majority, which could impact the country's economic and regulatory landscape.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Spain's election results show a right-wing bloc securing a majority, which could impact the country's economic and regulatory landscape.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313170,9 +313177,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 598,
-    "news_picked_today": 137,
-    "news_dropped_today": 461
+    "news_seen_today": 623,
+    "news_picked_today": 143,
+    "news_dropped_today": 480
   },
   "book_momentum": {
     "live_count": 8,
