@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T10:21:51Z",
+  "generated_at": "2026-11-30T10:26:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-309",
@@ -545,6 +545,65 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-323",
+      "headline": "Clariant To Buy Ashland For $4.7 Bln; To Divest Adsorbents Unit To MTI For $957 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/clariant-buy-ashland-47-bln-divest-adsorbents-unit-mti-957-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T09:46:35Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Clariant to acquire Ashland for $4.7 billion and divest its Adsorbents unit for $957 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Clariant to acquire Ashland for $4.7 billion and divest its Adsorbents unit for $957 million.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Clariant AG",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Ashland Inc.",
+          "ticker": "ASH",
+          "listing_country": "US"
+        },
+        {
+          "name": "Minerals Technologies Inc.",
+          "ticker": "MTX",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1944,60 +2003,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-052",
-      "headline": "After a big rebound, tech stocks face ‘another moment of truth’ as Jensen Huang heads to Capitol Hill while SpaceX and Tesla reportedly near merger",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/11/29/stock-market-today-dow-futures-tech-stocks-moment-of-truth-jensen-huang-nvidia-scandal-spacex-tesla-merger/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:10:44Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Reported merger talks between Tesla and SpaceX would be a massive corporate event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Reported merger talks between Tesla and SpaceX would be a massive corporate event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -270251,77 +270256,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-9107e0bd5461",
-      "idea_version": "IDEAV-ce2b6fc5783ea3fa",
-      "idea_version_started_at": "2026-11-28T23:55:57Z",
-      "ticker": "NVO",
-      "company": "Novo Nordisk",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company raised its full-year guidance for the third time this year, signaling stronger-than-expected demand and execution for its core GLP-1 product portfolio.",
-      "why_now": "The guidance hike was confirmed on 2026-11-28, validating the company's growth trajectory despite supply constraints.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d8a47d1ca71e"
-      ],
-      "primary_source_event_id": "EVT-d8a47d1ca71e",
-      "source_headlines": [
-        "Novo Nordisk Just Raised Its Outlook for the Third Time This Year. Is the Comeback Real?"
-      ],
-      "source_headline": "Novo Nordisk Just Raised Its Outlook for the Third Time This Year. Is the Comeback Real?",
-      "source_url": "https://www.nasdaq.com/articles/novo-nordisk-just-raised-its-outlook-third-time-year-comeback-real",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T22:25:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T22:16:37Z",
-      "updated_at": "2026-11-28T23:55:57Z",
-      "decay_at": "2026-11-30T10:25:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-cc244c550645",
       "idea_version": "IDEAV-0a6b8535c1752ac6",
       "idea_version_started_at": "2026-11-29T07:57:31Z",
@@ -274311,6 +274245,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-9107e0bd5461",
+      "idea_version": "IDEAV-ce2b6fc5783ea3fa",
+      "idea_version_started_at": "2026-11-28T23:55:57Z",
+      "ticker": "NVO",
+      "company": "Novo Nordisk",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company raised its full-year guidance for the third time this year, signaling stronger-than-expected demand and execution for its core GLP-1 product portfolio.",
+      "why_now": "The guidance hike was confirmed on 2026-11-28, validating the company's growth trajectory despite supply constraints.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d8a47d1ca71e"
+      ],
+      "primary_source_event_id": "EVT-d8a47d1ca71e",
+      "source_headlines": [
+        "Novo Nordisk Just Raised Its Outlook for the Third Time This Year. Is the Comeback Real?"
+      ],
+      "source_headline": "Novo Nordisk Just Raised Its Outlook for the Third Time This Year. Is the Comeback Real?",
+      "source_url": "https://www.nasdaq.com/articles/novo-nordisk-just-raised-its-outlook-third-time-year-comeback-real",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T22:25:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T22:16:37Z",
+      "updated_at": "2026-11-28T23:55:57Z",
+      "decay_at": "2026-11-30T10:25:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5ab4e8986df3",
       "idea_version": "IDEAV-0c77c19ef4ac7ef2",
       "idea_version_started_at": "2026-11-28T13:16:43Z",
@@ -275761,14 +275766,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 538,
+    "total_count": 539,
     "shown_count": 498,
-    "hidden_count": 40,
+    "hidden_count": 41,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 269,
@@ -275792,6 +275797,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-9107e0bd5461",
+        "idea_version": "IDEAV-ce2b6fc5783ea3fa",
+        "idea_version_started_at": "2026-11-28T23:55:57Z",
+        "ticker": "NVO",
+        "company": "Novo Nordisk",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company raised its full-year guidance for the third time this year, signaling stronger-than-expected demand and execution for its core GLP-1 product portfolio.",
+        "why_now": "The guidance hike was confirmed on 2026-11-28, validating the company's growth trajectory despite supply constraints.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d8a47d1ca71e"
+        ],
+        "primary_source_event_id": "EVT-d8a47d1ca71e",
+        "source_headlines": [
+          "Novo Nordisk Just Raised Its Outlook for the Third Time This Year. Is the Comeback Real?"
+        ],
+        "source_headline": "Novo Nordisk Just Raised Its Outlook for the Third Time This Year. Is the Comeback Real?",
+        "source_url": "https://www.nasdaq.com/articles/novo-nordisk-just-raised-its-outlook-third-time-year-comeback-real",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T22:25:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T22:16:37Z",
+        "updated_at": "2026-11-28T23:55:57Z",
+        "decay_at": "2026-11-30T10:25:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T10:25:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a8a6bb520a32",
         "idea_version": "IDEAV-bd0e9013b0499981",
@@ -310124,81 +310203,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-bd2806fdea87",
-        "idea_version": "IDEAV-91276d27436707de",
-        "idea_version_started_at": "2026-11-08T20:49:19Z",
-        "ticker": "ANZ",
-        "company": "ANZ Group Holdings",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "ANZ Group Holdings announced its full-year results and dividend, which are price-sensitive events that directly impact the company's valuation.",
-        "why_now": "The company filed its full-year results and dividend announcement on November 8, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d30c11aab7a2"
-        ],
-        "primary_source_event_id": "EVT-d30c11aab7a2",
-        "source_headlines": [
-          "ANZ: ANZ Full Year Results, Dividend Announcement & Appendix 4E [price-sensitive]"
-        ],
-        "source_headline": "ANZ: ANZ Full Year Results, Dividend Announcement & Appendix 4E [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ANZ?key=2924-03159207-3A706009",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T20:30:16Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T20:49:19Z",
-        "updated_at": "2026-11-08T20:49:19Z",
-        "decay_at": "2026-11-10T08:30:16Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T00:06:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-e92c01041db0",
         "idea_version": "IDEAV-b8b4bb3386105a31",
         "idea_version_started_at": "2026-11-08T18:55:39Z",
@@ -312815,7 +312819,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2808,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -312834,9 +312838,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 750787,
-    "news_picked_today": 477,
-    "news_dropped_today": 5119
+    "news_seen_today": 769420,
+    "news_picked_today": 484,
+    "news_dropped_today": 5208
   },
   "book_momentum": {
     "live_count": 8,
