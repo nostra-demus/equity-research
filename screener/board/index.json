@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T07:18:14Z",
+  "generated_at": "2026-11-30T07:21:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -1153,6 +1153,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-276",
+      "headline": "[TSE]Designation of Securities Under Supervision (Confirmation): DATA HORIZON CO.,LTD.",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/news/1023/20261130-12.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T07:10:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Data Horizon has been placed under supervision by the TSE, indicating potential delisting or regulatory concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Data Horizon has been placed under supervision by the TSE, indicating potential delisting or regulatory concerns.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DATA HORIZON CO.,LTD.",
+          "ticker": "3628",
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-275",
       "headline": "Flipkart CEO Kalyan Krishnamurthy Steps Down, Know - What Happened At Walmart’s Bentonville Meeting?",
       "headline_en": null,
@@ -1653,6 +1702,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-277",
+      "headline": "DATA HORIZON CO.,LTD.(3628)",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/markets/equities/suspended/index.html",
+      "source_name": "Japan Exchange Group (JPX) — Trading Halts (Equities)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T07:10:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Trading in Data Horizon has been halted following its designation under supervision.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Trading in Data Horizon has been halted following its designation under supervision.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DATA HORIZON CO.,LTD.",
+          "ticker": "3628",
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-013",
       "headline": "WK GROUP (02535): CHANGES IN DIRECTORS, CHAIRMAN, CHIEF EXECUTIVE OFFICER, AUTHORISED REPRESENTATIVE AND COMPOSITION OF BOARD COMMITTEES",
       "headline_en": null,
@@ -1887,98 +1985,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-022",
-      "headline": "Rate hike certain; but will it be 25 or 50 bps?",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/rate-hike-certain-but-will-it-be-25-or-50-bps/articleshow/136277978.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-29T23:46:16Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Anticipation of a central bank rate hike of 25-50 bps is a significant macro event affecting borrowing costs and market valuations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Anticipation of a central bank rate hike of 25-50 bps is a significant macro event affecting borrowing costs and market valuations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-226",
-      "headline": "ITC Hotels shares jump 7% as BAT eyes full exit via ₹2,288-cr block deal; stock up 28% in 6 months; Buy, sell or hold?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/itc-hotels-shares-jump-7-as-bat-eyes-full-exit-via-rs-2-288-cr-block-deal-stock-up-28-in-6-months-buy-sell-or-hold-11796011495374.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T04:46:17Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "BAT is planning a block deal exit from ITC Hotels worth ₹2,288 crore, signaling a major change in ownership structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "BAT is planning a block deal exit from ITC Hotels worth ₹2,288 crore, signaling a major change in ownership structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ITC Hotels",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313180,9 +313186,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 219091,
-    "news_picked_today": 396,
-    "news_dropped_today": 3688
+    "news_seen_today": 224666,
+    "news_picked_today": 398,
+    "news_dropped_today": 3710
   },
   "book_momentum": {
     "live_count": 8,
