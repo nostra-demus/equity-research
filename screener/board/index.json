@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:07:20Z",
+  "generated_at": "2026-11-30T04:16:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-184",
@@ -890,6 +890,49 @@
           "listing_country": "CN"
         }
       ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-202",
+      "headline": "RBI may raise rates by 25 bps this week, another 50 bps later: Standard Chartered",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/standard-chartered-steven-englander-forecasts-rbi-hike-gold-outlook-global-markets-us-federal-reserve-inflation-crude-oil-prices-alpha-article-20044030.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T04:04:20Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Standard Chartered forecasts the RBI will raise interest rates by 25 bps this week and an additional 50 bps later.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Standard Chartered forecasts the RBI will raise interest rates by 25 bps this week and an additional 50 bps later.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1928,55 +1971,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-169",
-      "headline": "AEM shares slide as much as 8.9% amid trade secrets dispute",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/aem-shares-slide-much-8-9-amid-trade-secrets-dispute",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T03:03:57Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "AEM is facing a trade secrets dispute, causing an 8.9% share price decline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "AEM is facing a trade secrets dispute, causing an 8.9% share price decline.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AEM",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313393,9 +313387,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1340,
-    "news_picked_today": 250,
-    "news_dropped_today": 1090
+    "news_seen_today": 1377,
+    "news_picked_today": 259,
+    "news_dropped_today": 1118
   },
   "book_momentum": {
     "live_count": 8,
