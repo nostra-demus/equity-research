@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T04:50:08Z",
+  "generated_at": "2026-11-30T04:55:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-203",
@@ -1375,6 +1375,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-226",
+      "headline": "ITC Hotels shares jump 7% as BAT eyes full exit via ₹2,288-cr block deal; stock up 28% in 6 months; Buy, sell or hold?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/itc-hotels-shares-jump-7-as-bat-eyes-full-exit-via-rs-2-288-cr-block-deal-stock-up-28-in-6-months-buy-sell-or-hold-11796011495374.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T04:46:17Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "BAT is planning a block deal exit from ITC Hotels worth ₹2,288 crore, signaling a major change in ownership structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "BAT is planning a block deal exit from ITC Hotels worth ₹2,288 crore, signaling a major change in ownership structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ITC Hotels",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-213",
       "headline": "Tata Sons Board Meeting Live Updates: Board to discuss listing, SP Group stake buyback and Chairman's tenure",
       "headline_en": null,
@@ -1922,55 +1971,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-225",
-      "headline": "BPCL gets Andhra Pradesh complex approval; Citi sees target of ₹350",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/bpcl-share-price-board-approves-andhra-pradesh-petrochemical-complex-greenfield-refinery-over-1-lakh-crore-buy-sell-20043968.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T04:35:01Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "BPCL received approval for a new complex in Andhra Pradesh, a significant capital investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "BPCL received approval for a new complex in Andhra Pradesh, a significant capital investment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BPCL",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -271369,150 +271369,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4bd13e3000c7",
-      "idea_version": "IDEAV-244e2593cd7c0572",
-      "idea_version_started_at": "2026-11-28T17:06:05Z",
-      "ticker": "MAYURLEATH",
-      "company": "Mayur Leather Products Ltd",
-      "exchange": "BSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is subject to an active takeover offer, which typically drives the share price toward the acquisition offer price.",
-      "why_now": "The acquisition window is currently open as per the official BSE notice dated 2026-11-28.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-db5e62864456"
-      ],
-      "primary_source_event_id": "EVT-db5e62864456",
-      "source_headlines": [
-        "Offer to Buy – Acquisition Window (Takeover) for MAYUR LEATHER PRODUCTS LTD– Live Activities Schedule"
-      ],
-      "source_headline": "Offer to Buy – Acquisition Window (Takeover) for MAYUR LEATHER PRODUCTS LTD– Live Activities Schedule",
-      "source_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261128-2/20261128-2.pdf",
-      "source_name": "BSE India — Notices (RSS)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T16:53:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T17:06:05Z",
-      "updated_at": "2026-11-28T17:06:05Z",
-      "decay_at": "2026-11-30T04:53:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-9b2af0fe7b66",
-      "idea_version": "IDEAV-c64c4f8b8d37dd75",
-      "idea_version_started_at": "2026-11-28T17:06:05Z",
-      "ticker": "TUSALDAH",
-      "company": "Tusaldah Ltd",
-      "exchange": "BSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is subject to an active takeover offer, which typically drives the share price toward the acquisition offer price.",
-      "why_now": "The acquisition window is currently open as per the official BSE notice dated 2026-11-28.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e129cee558c2"
-      ],
-      "primary_source_event_id": "EVT-e129cee558c2",
-      "source_headlines": [
-        "Offer to Buy – Acquisition Window (Takeover) for TUSALDAH LTD– Live Activities Schedule"
-      ],
-      "source_headline": "Offer to Buy – Acquisition Window (Takeover) for TUSALDAH LTD– Live Activities Schedule",
-      "source_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261128-1/20261128-1.pdf",
-      "source_name": "BSE India — Notices (RSS)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-28T16:52:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T17:06:05Z",
-      "updated_at": "2026-11-28T17:06:05Z",
-      "decay_at": "2026-11-30T04:52:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d10f4316e67f",
       "idea_version": "IDEAV-8eafc523a2335ea1",
       "idea_version_started_at": "2026-11-29T23:30:38Z",
@@ -274285,6 +274141,150 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4bd13e3000c7",
+      "idea_version": "IDEAV-244e2593cd7c0572",
+      "idea_version_started_at": "2026-11-28T17:06:05Z",
+      "ticker": "MAYURLEATH",
+      "company": "Mayur Leather Products Ltd",
+      "exchange": "BSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is subject to an active takeover offer, which typically drives the share price toward the acquisition offer price.",
+      "why_now": "The acquisition window is currently open as per the official BSE notice dated 2026-11-28.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-db5e62864456"
+      ],
+      "primary_source_event_id": "EVT-db5e62864456",
+      "source_headlines": [
+        "Offer to Buy – Acquisition Window (Takeover) for MAYUR LEATHER PRODUCTS LTD– Live Activities Schedule"
+      ],
+      "source_headline": "Offer to Buy – Acquisition Window (Takeover) for MAYUR LEATHER PRODUCTS LTD– Live Activities Schedule",
+      "source_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261128-2/20261128-2.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T16:53:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T17:06:05Z",
+      "updated_at": "2026-11-28T17:06:05Z",
+      "decay_at": "2026-11-30T04:53:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-9b2af0fe7b66",
+      "idea_version": "IDEAV-c64c4f8b8d37dd75",
+      "idea_version_started_at": "2026-11-28T17:06:05Z",
+      "ticker": "TUSALDAH",
+      "company": "Tusaldah Ltd",
+      "exchange": "BSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is subject to an active takeover offer, which typically drives the share price toward the acquisition offer price.",
+      "why_now": "The acquisition window is currently open as per the official BSE notice dated 2026-11-28.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e129cee558c2"
+      ],
+      "primary_source_event_id": "EVT-e129cee558c2",
+      "source_headlines": [
+        "Offer to Buy – Acquisition Window (Takeover) for TUSALDAH LTD– Live Activities Schedule"
+      ],
+      "source_headline": "Offer to Buy – Acquisition Window (Takeover) for TUSALDAH LTD– Live Activities Schedule",
+      "source_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261128-1/20261128-1.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-28T16:52:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T17:06:05Z",
+      "updated_at": "2026-11-28T17:06:05Z",
+      "decay_at": "2026-11-30T04:52:04Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c08f88efa817",
       "idea_version": "IDEAV-0ba4cb70b8a631f4",
       "idea_version_started_at": "2026-11-28T15:07:58Z",
@@ -276028,14 +276028,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
+    "total_count": 545,
     "shown_count": 498,
-    "hidden_count": 45,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 23
       },
       "short": {
         "total_count": 274,
@@ -276059,6 +276059,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4bd13e3000c7",
+        "idea_version": "IDEAV-244e2593cd7c0572",
+        "idea_version_started_at": "2026-11-28T17:06:05Z",
+        "ticker": "MAYURLEATH",
+        "company": "Mayur Leather Products Ltd",
+        "exchange": "BSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is subject to an active takeover offer, which typically drives the share price toward the acquisition offer price.",
+        "why_now": "The acquisition window is currently open as per the official BSE notice dated 2026-11-28.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-db5e62864456"
+        ],
+        "primary_source_event_id": "EVT-db5e62864456",
+        "source_headlines": [
+          "Offer to Buy – Acquisition Window (Takeover) for MAYUR LEATHER PRODUCTS LTD– Live Activities Schedule"
+        ],
+        "source_headline": "Offer to Buy – Acquisition Window (Takeover) for MAYUR LEATHER PRODUCTS LTD– Live Activities Schedule",
+        "source_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261128-2/20261128-2.pdf",
+        "source_name": "BSE India — Notices (RSS)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T16:53:49Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T17:06:05Z",
+        "updated_at": "2026-11-28T17:06:05Z",
+        "decay_at": "2026-11-30T04:53:49Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T04:53:49Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-9b2af0fe7b66",
+        "idea_version": "IDEAV-c64c4f8b8d37dd75",
+        "idea_version_started_at": "2026-11-28T17:06:05Z",
+        "ticker": "TUSALDAH",
+        "company": "Tusaldah Ltd",
+        "exchange": "BSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is subject to an active takeover offer, which typically drives the share price toward the acquisition offer price.",
+        "why_now": "The acquisition window is currently open as per the official BSE notice dated 2026-11-28.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e129cee558c2"
+        ],
+        "primary_source_event_id": "EVT-e129cee558c2",
+        "source_headlines": [
+          "Offer to Buy – Acquisition Window (Takeover) for TUSALDAH LTD– Live Activities Schedule"
+        ],
+        "source_headline": "Offer to Buy – Acquisition Window (Takeover) for TUSALDAH LTD– Live Activities Schedule",
+        "source_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261128-1/20261128-1.pdf",
+        "source_name": "BSE India — Notices (RSS)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-28T16:52:04Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T17:06:05Z",
+        "updated_at": "2026-11-28T17:06:05Z",
+        "decay_at": "2026-11-30T04:52:04Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T04:52:04Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a442422af093",
         "idea_version": "IDEAV-dca9013ed062f69d",
@@ -310316,82 +310466,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-72dc515e1743",
-        "idea_version": "IDEAV-4fc99e8eea72910e",
-        "idea_version_started_at": "2026-11-08T18:55:39Z",
-        "ticker": "C6L",
-        "company": "Singapore Airlines",
-        "exchange": "SGX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A $1.1 billion (S$1.6bn) investment in cabin upgrades across the long-haul fleet aims to defend premium yields and capture high-margin luxury travel demand.",
-        "why_now": "The formal unveiling of the multi-year capex program on November 8, 2026, signals a major strategic shift in product positioning.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-af73baecc998"
-        ],
-        "primary_source_event_id": "EVT-af73baecc998",
-        "source_headlines": [
-          "Singapore Airlines unveils $1.6bn cabin revamp with giant double bed"
-        ],
-        "source_headline": "Singapore Airlines unveils $1.6bn cabin revamp with giant double bed",
-        "source_url": "https://asia.nikkei.com/business/transportation/singapore-airlines-unveils-1.6bn-cabin-revamp-with-giant-double-bed",
-        "source_name": "Nikkei Asia",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T16:47:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T18:55:39Z",
-        "updated_at": "2026-11-08T18:55:39Z",
-        "decay_at": "2026-11-10T04:47:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T00:06:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-e92c01041db0",
         "idea_version": "IDEAV-b8b4bb3386105a31",
         "idea_version_started_at": "2026-11-08T18:55:39Z",
@@ -310758,82 +310832,6 @@
         "surfaced_at": "2026-11-08T11:04:45Z",
         "updated_at": "2026-11-08T11:04:45Z",
         "decay_at": "2026-11-09T22:25:35Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T11:14:40Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-86d9ffa1d53a",
-        "idea_version": "IDEAV-1ea24c592d5143cc",
-        "idea_version_started_at": "2026-11-08T10:26:04Z",
-        "ticker": "2222.SR",
-        "company": "Saudi Aramco",
-        "exchange": "TADAWUL",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Limited damage to an Aramco facility after an attack attempt suggests operational resilience and minimal impact on production or revenue.",
-        "why_now": "The event occurred on November 8, 2026, providing an immediate catalyst for reassessment.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-05709bba1ee1"
-        ],
-        "primary_source_event_id": "EVT-05709bba1ee1",
-        "source_headlines": [
-          "Limited damage to Aramco facility after attack attempt, no casualties : Saudi Energy Ministry"
-        ],
-        "source_headline": "Limited damage to Aramco facility after attack attempt, no casualties : Saudi Energy Ministry",
-        "source_url": "https://www.gulf-times.com/article/737748/region/limited-damage-to-aramco-facility-after-attack-attempt-no-casualties-saudi-energy-ministry",
-        "source_name": "Gulf Times — Region",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T10:16:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T10:26:04Z",
-        "updated_at": "2026-11-08T10:26:04Z",
-        "decay_at": "2026-11-09T22:16:00Z",
         "status": "expired",
         "promoted_signal_id": null,
         "feedback": null,
@@ -313084,7 +313082,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2805,
-    "live_count": 51,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -313103,9 +313101,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1623,
-    "news_picked_today": 296,
-    "news_dropped_today": 1265
+    "news_seen_today": 1650,
+    "news_picked_today": 302,
+    "news_dropped_today": 1286
   },
   "book_momentum": {
     "live_count": 8,
