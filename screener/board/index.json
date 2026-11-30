@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T20:34:03Z",
+  "generated_at": "2026-11-30T20:36:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261130-494",
@@ -1024,6 +1024,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-510",
+      "headline": "Targa aims to dominate the Permian to fuel the AI, LNG waves with $13 billion acquisition",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/11/30/targa-dominate-permian-ai-lng-13-billion-acquisition/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T19:58:49Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Targa Resources announced a $13 billion acquisition to expand its Permian Basin infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Targa Resources announced a $13 billion acquisition to expand its Permian Basin infrastructure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Targa Resources",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-506",
       "headline": "Kinetik Holdings Inc. Entered into an Agreement and Plan of Merger with Targa Resources Corp.",
       "headline_en": null,
@@ -1938,55 +1987,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-365",
-      "headline": "UK arm of Iran’s Bank Sepah collapses after being hit by sanctions",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/2b010518-3995-462e-833e-642a52798292?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T11:39:45Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "The UK arm of Iran's Bank Sepah has collapsed following sanctions, representing a significant financial failure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The UK arm of Iran's Bank Sepah has collapsed following sanctions, representing a significant financial failure.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank Sepah",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313250,9 +313250,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3805309,
-    "news_picked_today": 1058,
-    "news_dropped_today": 9026
+    "news_seen_today": 3831621,
+    "news_picked_today": 1059,
+    "news_dropped_today": 9049
   },
   "book_momentum": {
     "live_count": 8,
