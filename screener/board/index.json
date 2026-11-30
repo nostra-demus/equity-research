@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-11-30T03:56:04Z",
+  "generated_at": "2026-11-30T04:07:20Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261130-184",
+      "headline": "UNITY GP HLDGS (01539): PROFIT WARNING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026112701603.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T04:01:00Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Unity Group Holdings issued a profit warning, indicating a material negative impact on earnings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Unity Group Holdings issued a profit warning, indicating a material negative impact on earnings.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unity Group Holdings",
+          "ticker": "01539",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261130-147",
       "headline": "[TSE]Decision on Delisting, etc.:Asumi HD Inc.",
@@ -547,20 +597,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261130-129",
+      "inbox_id": "INB-20261130-189",
       "headline": "SHUI ON LAND (00272): MAJOR TRANSACTION - SUPPLEMENTAL AGREEMENTS IN RELATION TO THE LAND RESUMPTION AGREEMENTS",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000157.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000174.htm",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T02:27:00Z",
+      "found_at": "2026-11-30T04:01:00Z",
       "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Shui On Land announced a major transaction involving supplemental agreements for land resumption.",
+      "prelim_note": "Shui On Land entered into supplemental agreements regarding land resumption, which is a major transaction.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 98,
-      "triage_reason": "Shui On Land announced a major transaction involving supplemental agreements for land resumption.",
+      "triage_reason": "Shui On Land entered into supplemental agreements regarding land resumption, which is a major transaction.",
       "region": "CN",
       "relevance": "material",
       "materiality_pre_score": 65,
@@ -1036,6 +1086,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-185",
+      "headline": "ITC Hotels Share Price Jumps Over 7% Amid Block Deal Buzz. BAT Likely Sells Balance 6.28% Stake",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/itc-hotels-share-price-jumps-over-7-amid-block-deal-buzz-bat-likely-sells-balance-6-28-stake-12394665#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T03:51:14Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "British American Tobacco is reportedly selling its remaining 6.28% stake in ITC Hotels via a block deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "British American Tobacco is reportedly selling its remaining 6.28% stake in ITC Hotels via a block deal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ITC Hotels",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "British American Tobacco",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-171",
       "headline": "Apollo Tubes calls board meeting after pushback on Tata deal",
       "headline_en": null,
@@ -1081,6 +1185,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261130-196",
+      "headline": "L&T Shares In Focus: Rs 10 Lakh Crore Pipeline, Strong Order Book Keep Motilal Oswal Bullish; Check Revised Target Price",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/larsen-and-toubro-shares-in-focus-rs-10-trillion-pipeline-strong-order-book-keep-motilal-oswal-bullish-check-revisedtarget-price-12394529#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T03:15:29Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Brokerage maintains bullish stance citing a Rs 10 lakh crore order pipeline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Brokerage maintains bullish stance citing a Rs 10 lakh crore order pipeline.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Larsen & Toubro",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1435,6 +1588,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261130-195",
+      "headline": "VA Tech Wabag Shares: Motilal Oswal Sees Up To 40% Upside Despite Saudi Project Cancellation; Check Target Price",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/va-tech-wabag-in-focus-motilal-oswal-sees-up-to-40-percent-upside-despite-saudi-project-cancellation-check-target-price-12394643#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T03:45:53Z",
+      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
+      "prelim_note": "Analyst maintains positive outlook with 40% upside potential despite a project cancellation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Analyst maintains positive outlook with 40% upside potential despite a project cancellation.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VA Tech Wabag",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261130-131",
       "headline": "BPCL shares in focus after Andhra Pradesh complex approval; Citi sees target of ₹350",
       "headline_en": null,
@@ -1775,203 +1977,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-112",
-      "headline": "차바이오텍, 514억 규모 '바이오 스케일업' 주관기관 선정",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282471",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:46:09Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Cha Biotech has been selected as the lead agency for a 51.4 billion won bio scale-up project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Cha Biotech has been selected as the lead agency for a 51.4 billion won bio scale-up project.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cha Biotech",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-150",
-      "headline": "BOJ’s Ueda Speech Reinforces December Rate Hike Bets",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-11-30/ueda-says-boj-to-mull-rate-hike-at-every-meeting-including-next",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T01:20:02Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "BOJ Governor Ueda's speech has significantly increased market expectations for a December interest rate hike in Japan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "BOJ Governor Ueda's speech has significantly increased market expectations for a December interest rate hike in Japan.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-029",
-      "headline": "Noel Tata’s proposals on SP Group and merger top Tata Sons agenda",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/noel-tata-s-proposals-on-sp-group-and-merger-top-tata-sons-agenda-11795957321261.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T00:15:35Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Tata Sons is addressing internal restructuring and potential merger discussions involving the SP Group.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Tata Sons is addressing internal restructuring and potential merger discussions involving the SP Group.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261130-148",
-      "headline": "SpaceX, Tesla merger could come as early as year-end: WSJ",
-      "headline_en": null,
-      "url": "https://cointelegraph.com/news/spacex-tesla-merger-could-come-as-early-as-year-end-wsj?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T03:00:46Z",
-      "sweep_file": "screener/inbox/2026-11-30_sweep.json",
-      "prelim_note": "Rumor of a major merger between SpaceX and Tesla by year-end, involving two high-profile entities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Rumor of a major merger between SpaceX and Tesla by year-end, involving two high-profile entities.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": -8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "unconfirmed",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna",
-        "rumor"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": "TSLA",
-          "listing_country": "US"
-        },
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -272525,79 +272530,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a442422af093",
-      "idea_version": "IDEAV-dca9013ed062f69d",
-      "idea_version_started_at": "2026-11-28T16:10:58Z",
-      "ticker": "NLCINDIA",
-      "company": "NLC India",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The ₹10.5 lakh fine for non-compliance with board composition regulations highlights governance weaknesses that may invite further regulatory scrutiny.",
-      "why_now": "The fine was imposed and reported on 2026-11-28, creating immediate negative sentiment regarding management oversight.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d6efd0b8a8a4"
-      ],
-      "primary_source_event_id": "EVT-d6efd0b8a8a4",
-      "source_headlines": [
-        "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations"
-      ],
-      "source_headline": "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations",
-      "source_url": "https://www.thehindubusinessline.com/news/105-lakh-fine-imposed-on-nlc-by-stock-exchanges-for-non-compliance-with-board-composition-regulations/article71755003.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 94,
-      "newest_source_at": "2026-11-28T16:05:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-28T16:10:58Z",
-      "updated_at": "2026-11-28T16:10:58Z",
-      "decay_at": "2026-11-30T04:05:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-54895abb3017",
       "idea_version": "IDEAV-f8a762e7ae070382",
       "idea_version_started_at": "2026-11-30T01:32:16Z",
@@ -276231,6 +276163,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-a442422af093",
+      "idea_version": "IDEAV-dca9013ed062f69d",
+      "idea_version_started_at": "2026-11-28T16:10:58Z",
+      "ticker": "NLCINDIA",
+      "company": "NLC India",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The ₹10.5 lakh fine for non-compliance with board composition regulations highlights governance weaknesses that may invite further regulatory scrutiny.",
+      "why_now": "The fine was imposed and reported on 2026-11-28, creating immediate negative sentiment regarding management oversight.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 44,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d6efd0b8a8a4"
+      ],
+      "primary_source_event_id": "EVT-d6efd0b8a8a4",
+      "source_headlines": [
+        "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations"
+      ],
+      "source_headline": "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations",
+      "source_url": "https://www.thehindubusinessline.com/news/105-lakh-fine-imposed-on-nlc-by-stock-exchanges-for-non-compliance-with-board-composition-regulations/article71755003.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 94,
+      "newest_source_at": "2026-11-28T16:05:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-28T16:10:58Z",
+      "updated_at": "2026-11-28T16:10:58Z",
+      "decay_at": "2026-11-30T04:05:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-24495f8f7491",
       "idea_version": "IDEAV-bb2b0d3de51f3984",
       "idea_version_started_at": "2026-11-28T02:14:44Z",
@@ -276313,9 +276318,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
         "total_count": 275,
@@ -276323,9 +276328,9 @@
         "hidden_count": 25
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -276344,6 +276349,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a442422af093",
+        "idea_version": "IDEAV-dca9013ed062f69d",
+        "idea_version_started_at": "2026-11-28T16:10:58Z",
+        "ticker": "NLCINDIA",
+        "company": "NLC India",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The ₹10.5 lakh fine for non-compliance with board composition regulations highlights governance weaknesses that may invite further regulatory scrutiny.",
+        "why_now": "The fine was imposed and reported on 2026-11-28, creating immediate negative sentiment regarding management oversight.",
+        "conviction": 45,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 44,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 13,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d6efd0b8a8a4"
+        ],
+        "primary_source_event_id": "EVT-d6efd0b8a8a4",
+        "source_headlines": [
+          "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations"
+        ],
+        "source_headline": "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations",
+        "source_url": "https://www.thehindubusinessline.com/news/105-lakh-fine-imposed-on-nlc-by-stock-exchanges-for-non-compliance-with-board-composition-regulations/article71755003.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 94,
+        "newest_source_at": "2026-11-28T16:05:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-28T16:10:58Z",
+        "updated_at": "2026-11-28T16:10:58Z",
+        "decay_at": "2026-11-30T04:05:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-30T04:05:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6042da49e735",
         "idea_version": "IDEAV-467c15746777b8c1",
@@ -313288,88 +313369,12 @@
         "archived_at": "2026-11-09T05:29:16Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-f9dfd049b489",
-        "idea_version": "IDEAV-9d3f4796da83623f",
-        "idea_version_started_at": "2026-11-07T07:32:32Z",
-        "ticker": "THERMAX",
-        "company": "Thermax",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company missed Q2 profit estimates by 26%, leading to a sharp sell-off and a downgrade from analysts.",
-        "why_now": "The earnings miss and subsequent 17% share price drop occurred on 2026-11-06.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 6,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4282671fa07c"
-        ],
-        "primary_source_event_id": "EVT-4282671fa07c",
-        "source_headlines": [
-          "Thermax Shares Sink 17%, Near 52-Week Low After Q2 Profit Misses Estimates 26%, JM Says 'Sell'"
-        ],
-        "source_headline": "Thermax Shares Sink 17%, Near 52-Week Low After Q2 Profit Misses Estimates 26%, JM Says 'Sell'",
-        "source_url": "https://www.ndtvprofit.com/markets/thermax-share-price-today-sink-17-percent-near-52-week-low-after-q2-earnings-profit-misses-estimates-26-jm-says-sell-sensex-today-12291128#publisher=newsstand",
-        "source_name": "NDTV Profit",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-06T05:26:01Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-05T19:37:02Z",
-        "updated_at": "2026-11-07T07:32:32Z",
-        "decay_at": "2026-11-07T17:26:01Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-09T05:29:16Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2803,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -313388,9 +313393,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1008,
-    "news_picked_today": 232,
-    "news_dropped_today": 776
+    "news_seen_today": 1340,
+    "news_picked_today": 250,
+    "news_dropped_today": 1090
   },
   "book_momentum": {
     "live_count": 8,
