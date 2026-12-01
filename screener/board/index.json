@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:25:41Z",
+  "generated_at": "2026-12-01T05:29:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -1454,6 +1454,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-130",
+      "headline": "Stablecoin probe: ED raids 4 Bengaluru premises; Aspora’s alleged ₹4,000-cr remittances, Dodo Payments under scanner -",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/stablecoin-probe-ed-raids-4-bengaluru-premises-aspora-s-alleged-rs-4-000-cr-remittances-dodo-payments-under-scanner-11796101569264.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T05:17:01Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "The Enforcement Directorate is investigating Aspora and Dodo Payments regarding alleged illegal remittances totaling ₹4,000 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "The Enforcement Directorate is investigating Aspora and Dodo Payments regarding alleged illegal remittances totaling ₹4,000 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aspora",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Dodo Payments",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-122",
       "headline": "Stocks to Watch, Dec 1: Tata Sons IPO plan, PC Jeweller QIP, Zydus acquisition",
       "headline_en": null,
@@ -1960,56 +2015,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-127",
-      "headline": "IndiGo CEO Willie Walsh Faces Probe Over Alleged Workplace Affair: Report",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-affair-report",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T04:50:35Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The CEO of IndiGo is facing a probe over an alleged workplace affair, creating potential management and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "The CEO of IndiGo is facing a probe over an alleged workplace affair, creating potential management and reputational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315195,9 +315200,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2734961,
-    "news_picked_today": 194,
-    "news_dropped_today": 2662
+    "news_seen_today": 2765095,
+    "news_picked_today": 195,
+    "news_dropped_today": 2685
   },
   "book_momentum": {
     "live_count": 8,
