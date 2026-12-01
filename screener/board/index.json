@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T09:39:37Z",
+  "generated_at": "2026-12-01T09:57:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-163",
@@ -963,6 +963,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-175",
+      "headline": "WEIHAI BANK (09677): ANNOUNCEMENT RELATING TO THE REDEMPTION OF PERPETUAL CAPITAL BONDS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102033.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T09:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Weihai Bank announced the redemption of perpetual capital bonds, affecting its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Weihai Bank announced the redemption of perpetual capital bonds, affecting its capital structure.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Weihai Bank",
+          "ticker": "09677",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-085",
       "headline": "LFG INV HLDGS (03938): TRADING HALT",
       "headline_en": null,
@@ -1208,6 +1257,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-174",
+      "headline": "Israel committed war crimes of murder and forcible transfer in Lebanon, UN investigation says",
+      "headline_en": null,
+      "url": "https://www.al-monitor.com/originals/2026/12/israel-committed-war-crimes-murder-and-forcible-transfer-lebanon-un-investigation",
+      "source_name": "Al-Monitor",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T09:46:39Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "A UN investigation report alleging war crimes in Lebanon increases geopolitical and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A UN investigation report alleging war crimes in Lebanon increases geopolitical and regulatory risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1905,104 +1997,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-068",
-      "headline": "LK TECH (00558): EXCHANGE NOTICE - SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100121.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-01T00:49:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "LK Tech has been issued a suspension of trading by the exchange.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "LK Tech has been issued a suspension of trading by the exchange.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LK Tech",
-          "ticker": "00558",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-167",
-      "headline": "UAE in advanced talks to buy $800 million BrahMos missile system from India",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/uae-in-advanced-talks-to-buy-800-millionbrahmos-missile-system-from-india/article71764534.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T09:06:24Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "UAE is in advanced talks to purchase $800 million worth of BrahMos missiles from India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "UAE is in advanced talks to purchase $800 million worth of BrahMos missiles from India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BrahMos Aerospace",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -273819,148 +273813,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5cf633afaaf1",
-      "idea_version": "IDEAV-0feb86b37961ee94",
-      "idea_version_started_at": "2026-11-29T22:15:03Z",
-      "ticker": "SMR",
-      "company": "Stanmore Resources",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The completion of the Moranbah South transaction allows the company to integrate significant metallurgical coal assets, directly increasing production capacity and reserves.",
-      "why_now": "The transaction completion was officially filed on 2026-11-29, making the operational integration immediate.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4cad657d4167"
-      ],
-      "primary_source_event_id": "EVT-4cad657d4167",
-      "source_headlines": [
-        "SMR: Completion of Moranbah South transaction [price-sensitive]"
-      ],
-      "source_headline": "SMR: Completion of Moranbah South transaction [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SMR?key=2924-03168310-2A1713623",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 97,
-      "newest_source_at": "2026-11-29T21:43:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T22:15:03Z",
-      "updated_at": "2026-11-29T22:15:03Z",
-      "decay_at": "2026-12-01T09:43:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-e32e62b2b340",
-      "idea_version": "IDEAV-26a490bb61e230a3",
-      "idea_version_started_at": "2026-11-29T22:15:03Z",
-      "ticker": "ADA",
-      "company": "Adaven Minerals",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Rainbow Nyco Mines expands the company's asset base and mineral resource portfolio, providing a clear path to increased future output.",
-      "why_now": "The acquisition was confirmed as complete in the filing dated 2026-11-29.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5b7f78e35f27"
-      ],
-      "primary_source_event_id": "EVT-5b7f78e35f27",
-      "source_headlines": [
-        "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]"
-      ],
-      "source_headline": "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ADA?key=2924-03168321-6A1357830",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 97,
-      "newest_source_at": "2026-11-29T21:50:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T22:15:03Z",
-      "updated_at": "2026-11-29T22:15:03Z",
-      "decay_at": "2026-12-01T09:50:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ad36905257ca",
       "idea_version": "IDEAV-05aa4d2a1b2425f0",
       "idea_version_started_at": "2026-12-01T05:25:04Z",
@@ -277312,6 +277164,148 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5cf633afaaf1",
+      "idea_version": "IDEAV-0feb86b37961ee94",
+      "idea_version_started_at": "2026-11-29T22:15:03Z",
+      "ticker": "SMR",
+      "company": "Stanmore Resources",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The completion of the Moranbah South transaction allows the company to integrate significant metallurgical coal assets, directly increasing production capacity and reserves.",
+      "why_now": "The transaction completion was officially filed on 2026-11-29, making the operational integration immediate.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4cad657d4167"
+      ],
+      "primary_source_event_id": "EVT-4cad657d4167",
+      "source_headlines": [
+        "SMR: Completion of Moranbah South transaction [price-sensitive]"
+      ],
+      "source_headline": "SMR: Completion of Moranbah South transaction [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SMR?key=2924-03168310-2A1713623",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 97,
+      "newest_source_at": "2026-11-29T21:43:18Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T22:15:03Z",
+      "updated_at": "2026-11-29T22:15:03Z",
+      "decay_at": "2026-12-01T09:43:18Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-e32e62b2b340",
+      "idea_version": "IDEAV-26a490bb61e230a3",
+      "idea_version_started_at": "2026-11-29T22:15:03Z",
+      "ticker": "ADA",
+      "company": "Adaven Minerals",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Rainbow Nyco Mines expands the company's asset base and mineral resource portfolio, providing a clear path to increased future output.",
+      "why_now": "The acquisition was confirmed as complete in the filing dated 2026-11-29.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5b7f78e35f27"
+      ],
+      "primary_source_event_id": "EVT-5b7f78e35f27",
+      "source_headlines": [
+        "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]"
+      ],
+      "source_headline": "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ADA?key=2924-03168321-6A1357830",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 97,
+      "newest_source_at": "2026-11-29T21:50:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T22:15:03Z",
+      "updated_at": "2026-11-29T22:15:03Z",
+      "decay_at": "2026-12-01T09:50:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-a8a6bb520a32",
       "idea_version": "IDEAV-bd0e9013b0499981",
       "idea_version_started_at": "2026-11-28T23:21:46Z",
@@ -278332,14 +278326,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 544,
     "shown_count": 498,
-    "hidden_count": 44,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
-        "total_count": 282,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 34
       },
       "short": {
         "total_count": 262,
@@ -278363,6 +278357,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e32e62b2b340",
+        "idea_version": "IDEAV-26a490bb61e230a3",
+        "idea_version_started_at": "2026-11-29T22:15:03Z",
+        "ticker": "ADA",
+        "company": "Adaven Minerals",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of Rainbow Nyco Mines expands the company's asset base and mineral resource portfolio, providing a clear path to increased future output.",
+        "why_now": "The acquisition was confirmed as complete in the filing dated 2026-11-29.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5b7f78e35f27"
+        ],
+        "primary_source_event_id": "EVT-5b7f78e35f27",
+        "source_headlines": [
+          "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]"
+        ],
+        "source_headline": "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ADA?key=2924-03168321-6A1357830",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 97,
+        "newest_source_at": "2026-11-29T21:50:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T22:15:03Z",
+        "updated_at": "2026-11-29T22:15:03Z",
+        "decay_at": "2026-12-01T09:50:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-01T09:50:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-5cf633afaaf1",
+        "idea_version": "IDEAV-0feb86b37961ee94",
+        "idea_version_started_at": "2026-11-29T22:15:03Z",
+        "ticker": "SMR",
+        "company": "Stanmore Resources",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The completion of the Moranbah South transaction allows the company to integrate significant metallurgical coal assets, directly increasing production capacity and reserves.",
+        "why_now": "The transaction completion was officially filed on 2026-11-29, making the operational integration immediate.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4cad657d4167"
+        ],
+        "primary_source_event_id": "EVT-4cad657d4167",
+        "source_headlines": [
+          "SMR: Completion of Moranbah South transaction [price-sensitive]"
+        ],
+        "source_headline": "SMR: Completion of Moranbah South transaction [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SMR?key=2924-03168310-2A1713623",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 97,
+        "newest_source_at": "2026-11-29T21:43:18Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T22:15:03Z",
+        "updated_at": "2026-11-29T22:15:03Z",
+        "decay_at": "2026-12-01T09:43:18Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-01T09:43:18Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f64bbbd95f6f",
         "idea_version": "IDEAV-4f2e7891e1bf3984",
@@ -312099,81 +312241,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ddb51395a688",
-        "idea_version": "IDEAV-9f91ece9d92c28e1",
-        "idea_version_started_at": "2026-11-09T17:33:24Z",
-        "ticker": "IVC",
-        "company": "Iveco Group N.V.",
-        "exchange": "BIT",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Tata Motors has initiated a voluntary tender offer for all common shares of Iveco Group, which typically forces the stock price toward the offer price.",
-        "why_now": "The tender offer was announced via exchange filing on November 9, 2026.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-747ea2dbfa37"
-        ],
-        "primary_source_event_id": "EVT-747ea2dbfa37",
-        "source_headlines": [
-          "Tata Motors Limited: Tata Motors Limited has informed the Exchange regarding a press release dated November 09, 2026, titled \"TML CV Holdings B.V., an Indirect Wholly Owned Subsidiary of Tata Motors Limited Voluntary Totalitarian Tender Offer for all the common shares of Iveco Group N.V.\"."
-        ],
-        "source_headline": "Tata Motors Limited: Tata Motors Limited has informed the Exchange regarding a press release dated November 09, 2026, titled \"TML CV Holdings B.V., an Indirect Wholly Owned Subsidiary of Tata Motors Limited Voluntary Totalitarian Tender Offer for all the common shares of Iveco Group N.V.\".",
-        "source_url": "https://nsearchives.nseindia.com/corporate/TMLCOMMERCIAL_09112026213031_nsebse_.pdf",
-        "source_name": "BSE / NSE Exchange Filing",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T16:00:39Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T17:33:24Z",
-        "updated_at": "2026-11-09T17:33:24Z",
-        "decay_at": "2026-11-11T04:00:39Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T16:29:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-458b3d1bfac2",
         "idea_version": "IDEAV-87f5e3d2d1e772bb",
         "idea_version_started_at": "2026-11-09T17:33:24Z",
@@ -312238,79 +312305,6 @@
         "surfaced_at": "2026-11-09T17:33:24Z",
         "updated_at": "2026-11-09T17:33:24Z",
         "decay_at": "2026-11-11T03:32:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T15:45:23Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d488a32dbbf5",
-        "idea_version": "IDEAV-28c31f4a623f8c99",
-        "idea_version_started_at": "2026-11-09T18:48:10Z",
-        "ticker": "RY",
-        "company": "Royal Bank of Canada",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Royal Bank of Canada is expanding its asset management business through the acquisition of Australia's Yarra Capital Management, which could contribute to future revenue growth.",
-        "why_now": "RBC signed the deal to acquire Yarra Capital Management today, November 9, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4b41422e3e6e"
-        ],
-        "primary_source_event_id": "EVT-4b41422e3e6e",
-        "source_headlines": [
-          "RBC signs deal to buy Australia’s Yarra Capital Management"
-        ],
-        "source_headline": "RBC signs deal to buy Australia’s Yarra Capital Management",
-        "source_url": "https://www.theglobeandmail.com/business/article-rbc-signs-deal-to-buy-australias-yarra-capital-management/",
-        "source_name": "The Globe and Mail",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T15:26:27Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T18:48:10Z",
-        "updated_at": "2026-11-09T18:48:10Z",
-        "decay_at": "2026-11-11T03:26:27Z",
         "status": "expired",
         "promoted_signal_id": null,
         "feedback": null,
@@ -315382,7 +315376,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2842,
-    "live_count": 55,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -315401,9 +315395,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5481249,
-    "news_picked_today": 309,
-    "news_dropped_today": 4491
+    "news_seen_today": 5737958,
+    "news_picked_today": 317,
+    "news_dropped_today": 4579
   },
   "book_momentum": {
     "live_count": 8,
