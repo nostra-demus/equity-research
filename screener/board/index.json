@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T19:16:36Z",
+  "generated_at": "2026-12-01T19:32:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-301",
@@ -735,6 +735,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-311",
+      "headline": "72-year-old aviation company enters bankruptcy proceedings",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/travel/72-year-old-aviation-company-britten-norman-enters-bankruptcy-proceedings",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T19:09:56Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "A 72-year-old aviation company has entered bankruptcy proceedings, indicating a total loss of capital for equity holders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A 72-year-old aviation company has entered bankruptcy proceedings, indicating a total loss of capital for equity holders.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1951,60 +1994,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-129",
-      "headline": "RHI Magnesita to acquire Vesuvius at 47% premium; shares rise 3%",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/rhi-magnesita-share-price-to-acquire-uk-based-vesuvius-20045135.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T05:06:30Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "RHI Magnesita announced an acquisition of Vesuvius at a 47% premium.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "RHI Magnesita announced an acquisition of Vesuvius at a 47% premium.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "RHI Magnesita",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Vesuvius",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315573,9 +315562,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 12313108,
-    "news_picked_today": 743,
-    "news_dropped_today": 7369
+    "news_seen_today": 12482809,
+    "news_picked_today": 756,
+    "news_dropped_today": 7716
   },
   "book_momentum": {
     "live_count": 8,
