@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T12:21:32Z",
+  "generated_at": "2026-12-01T12:26:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-194",
@@ -488,6 +488,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-226",
+      "headline": "Tata Steel scraps ₹28,000-crore APL Apollo asset sale; cuts planned stake acquisition to 16.47%",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/tata-steel-apl-apollo-share-price-deal-rs28000-crore-asset-sale-terminated-open-offer-20045627.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T12:15:34Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Tata Steel cancelled a ₹28,000-crore asset sale and reduced a planned stake acquisition, signaling a shift in capital allocation strategy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tata Steel cancelled a ₹28,000-crore asset sale and reduced a planned stake acquisition, signaling a shift in capital allocation strategy.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Steel",
+          "ticker": "TATASTEEL",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1948,56 +1998,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-135",
-      "headline": "UMS to acquire two Vietnam factories for US$7.2 million",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/ums-acquire-two-vietnam-factories-us7-2-million",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T05:40:25Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "UMS is acquiring two factories in Vietnam for US$7.2 million to expand production capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "UMS is acquiring two factories in Vietnam for US$7.2 million to expand production capacity.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UMS",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315470,9 +315470,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7074143,
-    "news_picked_today": 452,
-    "news_dropped_today": 5572
+    "news_seen_today": 7097648,
+    "news_picked_today": 456,
+    "news_dropped_today": 5616
   },
   "book_momentum": {
     "live_count": 8,
