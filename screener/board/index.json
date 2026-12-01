@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T08:30:16Z",
+  "generated_at": "2026-12-01T08:37:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-133",
@@ -292,6 +292,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-161",
+      "headline": "CCL Products raises FY27 volume growth guidance to 15-20%, sees momentum continuing",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/ccl-products-raises-fy27-volume-growth-outlook-15-20-sees-similar-growth-next-year-alpha-article-20045171.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T08:17:49Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "CCL Products raised its FY27 volume growth guidance to 15-20%.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CCL Products raised its FY27 volume growth guidance to 15-20%.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CCL Products",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1954,61 +2003,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-130",
-      "headline": "Stablecoin probe: ED raids 4 Bengaluru premises; Aspora’s alleged ₹4,000-cr remittances, Dodo Payments under scanner -",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/stablecoin-probe-ed-raids-4-bengaluru-premises-aspora-s-alleged-rs-4-000-cr-remittances-dodo-payments-under-scanner-11796101569264.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T05:17:01Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The Enforcement Directorate is investigating Aspora and Dodo Payments regarding alleged illegal remittances totaling ₹4,000 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "The Enforcement Directorate is investigating Aspora and Dodo Payments regarding alleged illegal remittances totaling ₹4,000 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aspora",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Dodo Payments",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315333,9 +315327,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4607587,
-    "news_picked_today": 275,
-    "news_dropped_today": 4093
+    "news_seen_today": 4724407,
+    "news_picked_today": 293,
+    "news_dropped_today": 4411
   },
   "book_momentum": {
     "live_count": 8,
