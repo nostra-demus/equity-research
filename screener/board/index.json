@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:40:47Z",
+  "generated_at": "2026-12-01T05:52:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-133",
@@ -754,6 +754,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-135",
+      "headline": "UMS to acquire two Vietnam factories for US$7.2 million",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/ums-acquire-two-vietnam-factories-us7-2-million",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T05:40:25Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "UMS is acquiring two factories in Vietnam for US$7.2 million to expand production capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "UMS is acquiring two factories in Vietnam for US$7.2 million to expand production capacity.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UMS",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1967,56 +2017,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-131",
-      "headline": "Nvidia's Jensen Huang to appear for questioning on Capitol Hill as probes begin",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/nvidias-jensen-huang-to-appear-for-questioning-on-capitol-hill-as-probes-begin/article71763922.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T05:26:04Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Nvidia CEO Jensen Huang to face questioning on Capitol Hill as antitrust or regulatory probes begin.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Nvidia CEO Jensen Huang to face questioning on Capitol Hill as antitrust or regulatory probes begin.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315202,9 +315202,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2825541,
-    "news_picked_today": 213,
-    "news_dropped_today": 2835
+    "news_seen_today": 2915712,
+    "news_picked_today": 218,
+    "news_dropped_today": 2926
   },
   "book_momentum": {
     "live_count": 8,
