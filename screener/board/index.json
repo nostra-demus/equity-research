@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:58:15Z",
+  "generated_at": "2026-12-01T22:05:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-321",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-332",
+      "headline": "S-4 - Marvell Technology, Inc. (0001835632) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133358/0001104659-26-133358-index.htm",
+      "source_name": "SEC EDGAR — Latest S-4 (M&A / Exchange-Offer Registration)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-01T21:17:51Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Marvell Technology filed an S-4 registration statement for a potential M&A or exchange offer transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Marvell Technology filed an S-4 registration statement for a potential M&A or exchange offer transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Marvell Technology, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1935,60 +1984,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-191",
-      "headline": "SM to acquire 74.6 pct stake in High Up Entertainment",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261201012100315",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T09:45:14Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "SM Entertainment is acquiring a 74.6% stake in High Up Entertainment, representing a significant expansion of its music portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SM Entertainment is acquiring a 74.6% stake in High Up Entertainment, representing a significant expansion of its music portfolio.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SM Entertainment",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "High Up Entertainment",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315632,9 +315627,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14408904,
-    "news_picked_today": 869,
-    "news_dropped_today": 9139
+    "news_seen_today": 14589696,
+    "news_picked_today": 881,
+    "news_dropped_today": 9199
   },
   "book_momentum": {
     "live_count": 8,
