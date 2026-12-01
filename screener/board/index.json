@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T20:16:24Z",
+  "generated_at": "2026-12-01T20:26:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-301",
@@ -735,6 +735,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-312",
+      "headline": "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/cd-r-s-cornerstone-eyes-chapter-11-to-execute-restructuring-plan",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T20:07:04Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Cornerstone Building Brands is considering a Chapter 11 bankruptcy filing to facilitate a restructuring plan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cornerstone Building Brands is considering a Chapter 11 bankruptcy filing to facilitate a restructuring plan.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cornerstone Building Brands",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1940,60 +1990,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-140",
-      "headline": "Stablecoin probe: ED raids 4 Bengaluru premises; Aspora’s alleged ₹4,000-cr remittances, Dodo Payments under scanner",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/stablecoin-probe-ed-raids-4-bengaluru-premises-aspora-s-alleged-rs-4-000-cr-remittances-dodo-payments-under-scanner-11796101569264.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T05:17:01Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The ED raided four Bengaluru premises in a stablecoin probe, with Aspora's alleged ₹4,000-crore remittances and Dodo Payments under scanner.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The ED raided four Bengaluru premises in a stablecoin probe, with Aspora's alleged ₹4,000-crore remittances and Dodo Payments under scanner.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aspora",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Dodo Payments",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315562,9 +315558,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13059484,
-    "news_picked_today": 771,
-    "news_dropped_today": 8469
+    "news_seen_today": 13232686,
+    "news_picked_today": 773,
+    "news_dropped_today": 8515
   },
   "book_momentum": {
     "live_count": 8,
