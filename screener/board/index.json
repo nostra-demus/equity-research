@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T04:40:02Z",
+  "generated_at": "2026-12-01T04:44:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-123",
+      "headline": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
+      "headline_en": null,
+      "url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
+      "source_name": "CoinDesk",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T04:24:06Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Trump Media is leveraging its bitcoin holdings to borrow $450 million to pay off existing debt, indicating liquidity pressure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trump Media is leveraging its bitcoin holdings to borrow $450 million to pay off existing debt, indicating liquidity pressure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trump Media & Technology Group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1302,6 +1351,66 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-122",
+      "headline": "Stocks to Watch, Dec 1: Tata Sons IPO plan, PC Jeweller QIP, Zydus acquisition",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/markets/buzzing-stocks-tata-sons-ipo-plan-pc-jeweller-qip-zydus-acquisition-11-other-stocks-in-focus/article71763586.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T04:27:01Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Tata Sons IPO plans and Zydus acquisition are significant corporate events affecting capital structure and growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Tata Sons IPO plans and Zydus acquisition are significant corporate events affecting capital structure and growth.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "PC Jeweller",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Zydus Lifesciences",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-084",
       "headline": "Stripe acquires ArchAstro, a Seattle AI startup led by a former exec at the payments giant",
       "headline_en": null,
@@ -1753,6 +1862,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-125",
+      "headline": "SG Finserve sees FY27 profit topping guidance, expects limited impact from Tata Steel-APL Apollo deal",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/sg-finserv-no-impact-tata-steel-apl-apollo-tubes-deal-tata-capital-pat-guidance-sail-tata-motors-nbfc-alpha-article-20045048.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T04:33:51Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "SG Finserve expects FY27 profit to exceed previous guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "SG Finserve expects FY27 profit to exceed previous guidance.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SG Finserve",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-121",
       "headline": "After Nvidia controversy, IndiGo CEO Willie Walsh faces probe over alleged workplace affair",
       "headline_en": null,
@@ -1843,153 +2001,6 @@
           "name": "IndiGo",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-114",
-      "headline": "IndiGo CEO Willie Walsh faces probe over alleged workplace relationship; purchased private island: Report",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-relationship-purchased-private-island-report-570386-2026-12-01?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T03:10:20Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The CEO of IndiGo is facing a probe regarding alleged workplace conduct, which poses a risk to management credibility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The CEO of IndiGo is facing a probe regarding alleged workplace conduct, which poses a risk to management credibility.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-119",
-      "headline": "Nvidia CEO Jensen Huang To Face US House Questioning Over China Chip Exports As Intelligence Committee Is Excluded",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/tech/nvidia-ceo-jensen-huang-to-face-us-house-questioning-over-china-chip-exports-as-intelligence-committee-is-excluded",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T02:59:57Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Nvidia CEO faces congressional questioning regarding China chip export compliance, increasing regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Nvidia CEO faces congressional questioning regarding China chip export compliance, increasing regulatory risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-028",
-      "headline": "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100087.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-01T00:25:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "XPeng reported monthly vehicle delivery results, a key operational metric for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "XPeng reported monthly vehicle delivery results, a key operational metric for the company.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "XPeng",
-          "ticker": "09868",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "large",
@@ -314964,9 +314975,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2478772,
-    "news_picked_today": 178,
-    "news_dropped_today": 2342
+    "news_seen_today": 2508900,
+    "news_picked_today": 182,
+    "news_dropped_today": 2362
   },
   "book_momentum": {
     "live_count": 8,
