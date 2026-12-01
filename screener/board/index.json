@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:10:11Z",
+  "generated_at": "2026-12-01T02:13:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -1884,21 +1884,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261201-053",
-      "headline": "KINGMAKER (01170): DISCLOSEABLE TRANSACTION DISPOSAL OF LAND USE RIGHTS AND FACTORIES IN VIETNAM",
+      "inbox_id": "INB-20261201-092",
+      "headline": "425 - DANA Inc (0000026780) (Subject)",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100011.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T22:07:00Z",
+      "url": "https://www.sec.gov/Archives/edgar/data/26780/000119312526482002/0001193125-26-482002-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-11-30T21:01:27Z",
       "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Kingmaker Footwear announced a discloseable transaction regarding the disposal of land use rights and factories in Vietnam.",
+      "prelim_note": "DANA Inc filed a 425 form regarding a business combination communication.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "Kingmaker Footwear announced a discloseable transaction regarding the disposal of land use rights and factories in Vietnam.",
-      "region": "CN",
+      "triage_score": 77,
+      "triage_reason": "DANA Inc filed a 425 form regarding a business combination communication.",
+      "region": "US",
       "relevance": "material",
       "materiality_pre_score": 50,
       "rank_factors": {
@@ -1906,48 +1906,47 @@
         "source_tier": 8,
         "scope": 5,
         "event": 9,
-        "size": -1,
-        "recency": 4,
+        "size": 2,
+        "recency": 3,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "primary_filing",
         "event_id": "mna",
-        "size_bucket": "small"
+        "size_bucket": "large"
       },
       "event_types": [
-        "mna",
-        "restructuring_layoffs"
+        "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Kingmaker Footwear Holdings Limited",
-          "ticker": "01170",
-          "listing_country": "HK"
+          "name": "DANA Inc",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "small",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261201-075",
-      "headline": "LM8: Foster-Baker Project Gold Mineral Resource Update [price-sensitive]",
+      "inbox_id": "INB-20261201-093",
+      "headline": "KMD: Change in substantial holding",
       "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.LM8?key=2924-03169058-6A1358166",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.KMD?key=2924-03169031-2A1713998",
       "source_name": "ASX (Australia Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T21:20:18Z",
+      "found_at": "2026-11-30T21:01:08Z",
       "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The company announced a mineral resource update for its Foster-Baker project, which is price-sensitive information.",
+      "prelim_note": "KMD Brands reported a change in substantial shareholding, indicating a shift in ownership structure.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "The company announced a mineral resource update for its Foster-Baker project, which is price-sensitive information.",
+      "triage_score": 77,
+      "triage_reason": "KMD Brands reported a change in substantial shareholding, indicating a shift in ownership structure.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 55,
@@ -1955,7 +1954,7 @@
         "materiality": 55,
         "source_tier": 8,
         "scope": 6,
-        "event": 2,
+        "event": 6,
         "size": -1,
         "recency": 3,
         "materiality_label_floor": 0,
@@ -1963,17 +1962,17 @@
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": "operations",
+        "event_id": "ownership_activist",
         "size_bucket": "small"
       },
       "event_types": [
-        "operations"
+        "ownership_activist"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Labyrinth Resources",
-          "ticker": "LM8",
+          "name": "KMD Brands",
+          "ticker": null,
           "listing_country": null
         }
       ],
@@ -314873,9 +314872,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1189445,
-    "news_picked_today": 111,
-    "news_dropped_today": 1113
+    "news_seen_today": 1218195,
+    "news_picked_today": 113,
+    "news_dropped_today": 1135
   },
   "book_momentum": {
     "live_count": 8,
