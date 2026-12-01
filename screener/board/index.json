@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T11:34:35Z",
+  "generated_at": "2026-12-01T11:39:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-194",
@@ -1415,6 +1415,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-217",
+      "headline": "LAJIN ENT (08172): DECISION OF THE GEM LISTING COMMITTEE ON CANCELLATION OF LISTING; AND REQUEST TO THE GEM LISTING REVIEW COMMITTEE TO REVIEW THE DECISION OF THE GEM LISTING COMMITTEE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1201/2026120103024.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T10:40:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "The GEM Listing Committee decided to cancel the company's listing, which is a critical threat to the company's status as a public entity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The GEM Listing Committee decided to cancel the company's listing, which is a critical threat to the company's status as a public entity.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lajin Entertainment Network Group",
+          "ticker": "08172",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-175",
       "headline": "WEIHAI BANK (09677): ANNOUNCEMENT RELATING TO THE REDEMPTION OF PERPETUAL CAPITAL BONDS",
       "headline_en": null,
@@ -1951,55 +2000,6 @@
           "name": "Avenzo Therapeutics, Inc.",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-058",
-      "headline": "SCHEDULE 13D - Countouriotis Athena (0001571469) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1571469/000157146926000008/0001571469-26-000008-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-01T00:43:27Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Athena Countouriotis filed a Schedule 13D, indicating a significant ownership stake in a company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Athena Countouriotis filed a Schedule 13D, indicating a significant ownership stake in a company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Athena Countouriotis",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "unknown",
@@ -315473,9 +315473,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6706350,
-    "news_picked_today": 381,
-    "news_dropped_today": 5211
+    "news_seen_today": 6751910,
+    "news_picked_today": 401,
+    "news_dropped_today": 5287
   },
   "book_momentum": {
     "live_count": 8,
