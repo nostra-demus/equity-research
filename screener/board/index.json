@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-11-30T23:54:49Z",
+  "generated_at": "2026-12-01T00:01:50Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261201-001",
+      "headline": "M2M: Calypso Drilling Commenced [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.M2M?key=2924-03169162-6A1358218",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T21:51:23Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Calypso drilling has commenced, marking an operational milestone for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "Calypso drilling has commenced, marking an operational milestone for the company.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "M2M",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-002",
+      "headline": "MA1: Update - Notification of buy-back - MA1",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MA1?key=2924-03169161-2A1714025",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T21:49:38Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "The company announced an update to its share buy-back program.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "The company announced an update to its share buy-back program.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MA1",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261130-513",
       "headline": "TVL: Proposed delisting from ASX and off-market buy-back [price-sensitive]",
@@ -268678,7 +268776,7 @@
           "kind": "kill_metric",
           "due_at": "2026-11-30"
         },
-        "stale": false,
+        "stale": true,
         "insufficient": false,
         "archived": false,
         "plain_note": "Locked at edge 70 (Starter Position Only). 11 proof points scheduled; first up: SEBI public-issues register (sebi.gov.in/filings/public-issu by 2026-11-30.",
@@ -313376,7 +313474,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5487,
+    "inbox_unconsumed": 5489,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -313385,9 +313483,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5441647,
-    "news_picked_today": 1330,
-    "news_dropped_today": 10578
+    "news_seen_today": 29198,
+    "news_picked_today": 2,
+    "news_dropped_today": 94
   },
   "book_momentum": {
     "live_count": 8,
@@ -313396,7 +313494,7 @@
     "mean_upgrade_velocity": 0.0,
     "confirmed_count": 0,
     "fading_count": 0,
-    "stale_count": 7,
+    "stale_count": 8,
     "archived_count": 0
   }
 }
