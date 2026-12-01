@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T04:09:01Z",
+  "generated_at": "2026-12-01T04:14:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -549,6 +549,60 @@
           "name": "Block, Inc.",
           "ticker": "SQ",
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-120",
+      "headline": "Aditya Birla Capital shares in focus after Grasim Industries acquires additional stake in Rs 800 crore block deal",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/aditya-birla-capital-shares-in-focus-after-grasim-industries-acquires-additional-stake-in-rs-800-crore-block-deal/articleshow/136313110.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T03:57:16Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Grasim Industries acquired an additional stake in Aditya Birla Capital via an Rs 800 crore block deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Grasim Industries acquired an additional stake in Aditya Birla Capital via an Rs 800 crore block deal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aditya Birla Capital",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Grasim Industries",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1939,55 +1993,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-109",
-      "headline": "FDA 510(k) clearance — Fujifilm Corporation: Ultrasonic Endoscope EB-710US;Balloon for Ultrasonography BS-104",
-      "headline_en": null,
-      "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K261881",
-      "source_name": "U.S. Food & Drug Administration (Press Releases)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-11-20T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Fujifilm Corporation received FDA 510(k) clearance for its Ultrasonic Endoscope EB-710US and associated balloon.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Fujifilm Corporation received FDA 510(k) clearance for its Ultrasonic Endoscope EB-710US and associated balloon.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fujifilm Corporation",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314746,9 +314751,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2272674,
-    "news_picked_today": 172,
-    "news_dropped_today": 2036
+    "news_seen_today": 2301673,
+    "news_picked_today": 175,
+    "news_dropped_today": 2081
   },
   "book_momentum": {
     "live_count": 8,
