@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T03:33:26Z",
+  "generated_at": "2026-12-01T03:37:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -1650,6 +1650,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-114",
+      "headline": "IndiGo CEO Willie Walsh faces probe over alleged workplace relationship; purchased private island: Report",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-relationship-purchased-private-island-report-570386-2026-12-01?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T03:10:20Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "The CEO of IndiGo is facing a probe regarding alleged workplace conduct, which poses a risk to management credibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "The CEO of IndiGo is facing a probe regarding alleged workplace conduct, which poses a risk to management credibility.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-028",
       "headline": "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026",
       "headline_en": null,
@@ -1937,55 +1986,6 @@
           "name": "Nordic American Tankers",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-086",
-      "headline": "SML Mahindra's ₹1,450 crore rights issue opens for subscription today - All you need to know",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/sml-mahindra-share-price-1450-crore-rights-issue-opens-today-all-you-need-to-know-20044928.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T01:43:34Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "SML Isuzu (Mahindra) is launching a significant ₹1,450 crore rights issue, which will impact capital structure and share count.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "SML Isuzu (Mahindra) is launching a significant ₹1,450 crore rights issue, which will impact capital structure and share count.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SML Isuzu Limited",
-          "ticker": "SMLISUZU",
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -314673,9 +314673,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1961756,
-    "news_picked_today": 161,
-    "news_dropped_today": 1783
+    "news_seen_today": 1990100,
+    "news_picked_today": 162,
+    "news_dropped_today": 1806
   },
   "book_momentum": {
     "live_count": 8,
