@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T01:38:58Z",
+  "generated_at": "2026-12-01T02:03:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -1400,6 +1400,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-086",
+      "headline": "SML Mahindra's ₹1,450 crore rights issue opens for subscription today - All you need to know",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/sml-mahindra-share-price-1450-crore-rights-issue-opens-today-all-you-need-to-know-20044928.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T01:43:34Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "SML Isuzu (Mahindra) is launching a significant ₹1,450 crore rights issue, which will impact capital structure and share count.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "SML Isuzu (Mahindra) is launching a significant ₹1,450 crore rights issue, which will impact capital structure and share count.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SML Isuzu Limited",
+          "ticker": "SMLISUZU",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-012",
       "headline": "Tessera Defense and Homeland Security Inc. Reports Auditor Changes and Board Resignation",
       "headline_en": null,
@@ -1929,55 +1978,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-013",
-      "headline": "Intuitive Machines, Inc. Announces Executive Resignation and Interim Appointment",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/intuitive-machines-inc-announces-executive-resignation-and-interim-appointment",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T23:48:43Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Executive resignation at Intuitive Machines.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 72,
-      "triage_reason": "Executive resignation at Intuitive Machines.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Intuitive Machines",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314873,9 +314873,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 915105,
-    "news_picked_today": 103,
-    "news_dropped_today": 833
+    "news_seen_today": 1117212,
+    "news_picked_today": 106,
+    "news_dropped_today": 998
   },
   "book_momentum": {
     "live_count": 8,
