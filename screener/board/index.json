@@ -1,6 +1,305 @@
 {
-  "generated_at": "2026-12-01T00:08:51Z",
+  "generated_at": "2026-12-01T00:17:53Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261201-009",
+      "headline": "YUNNAN ENERGY (01298): PROPOSED CHANGE OF AUDITOR AND NOTICE OF SPECIAL GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100013.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:09:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Proposed change of auditor is a significant corporate governance event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Proposed change of auditor is a significant corporate governance event.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "management",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yunnan Energy",
+          "ticker": "01298",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-014",
+      "headline": "Leonardo DRS Completes Acquisition of Raft",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/leonardo-drs-completes-acquisition-raft",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T23:40:09Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Leonardo DRS completed the acquisition of Raft.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Leonardo DRS completed the acquisition of Raft.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leonardo DRS",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Raft",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-012",
+      "headline": "Tessera Defense and Homeland Security Inc. Reports Auditor Changes and Board Resignation",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tessera-defense-and-homeland-security-inc-reports-auditor-changes-and-board-resignation",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T23:48:45Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Auditor change and board resignation are significant governance red flags.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Auditor change and board resignation are significant governance red flags.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tessera Defense and Homeland Security Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-006",
+      "headline": "ENN ENERGY ENNENERGY N2705 (02688 05235): COMPLETION OF FULL REDEMPTION OF THE NOTES AND DELISTING OF THE NOTES - US$550,000,000 4.625% GREEN SENIOR NOTES DUE 2027 (the \"Notes\") (Stock Code: 5235)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100069.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T00:09:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "ENN Energy completed the redemption of US$550 million in senior notes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 78,
+      "triage_reason": "ENN Energy completed the redemption of US$550 million in senior notes.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ENN Energy",
+          "ticker": "02688",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-008",
+      "headline": "COASTAL GL (01124): UNAUDITED INTERIM RESULTS FOR THE SIX MONTHS ENDED 30 SEPTEMBER 2026",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100039.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:31:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Coastal Greenland released unaudited interim financial results.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 72,
+      "triage_reason": "Coastal Greenland released unaudited interim financial results.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coastal Greenland",
+          "ticker": "01124",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-013",
+      "headline": "Intuitive Machines, Inc. Announces Executive Resignation and Interim Appointment",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/intuitive-machines-inc-announces-executive-resignation-and-interim-appointment",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T23:48:43Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Executive resignation at Intuitive Machines.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 72,
+      "triage_reason": "Executive resignation at Intuitive Machines.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Intuitive Machines",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261201-001",
       "headline": "M2M: Calypso Drilling Commenced [price-sensitive]",
@@ -95,6 +394,114 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-011",
+      "headline": "F2G to be acquired by Shionogi",
+      "headline_en": null,
+      "url": "https://www.globenewswire.com/news-release/2026/12/01/3412530/0/en/f2g-to-be-acquired-by-shionogi.html",
+      "source_name": "GlobeNewswire — Mergers & Acquisitions",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-01T00:08:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Shionogi to acquire F2G.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "Shionogi to acquire F2G.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shionogi",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "F2G",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-010",
+      "headline": "Sofinnova Partners Portfolio Company F2G to Be Acquired by Shionogi",
+      "headline_en": null,
+      "url": "http://www.businesswire.com/news/home/20261129011820/en/Sofinnova-Partners-Portfolio-Company-F2G-to-Be-Acquired-by-Shionogi/?feedref=JjAwJuNHiystnCoBq_hl-Rc4vIAVcHHkbDcwJimU8QtrtlakeQ9hNboBqTAWIjTge3KWq9s9jif-UkBjBsFRyYAbRTSLTc1mgvhPlnaBA55M-oupQnbXnhKsYk8RmHF_kAy2gZikaX3QWV6xOvgFlA==",
+      "source_name": "Business Wire — Merger/Acquisition News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-01T00:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Shionogi to acquire F2G; deal value not specified but represents a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "Shionogi to acquire F2G; deal value not specified but represents a significant M&A event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shionogi",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "F2G",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -242,6 +649,98 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-015",
+      "headline": "A 'kill switch' for your bank account? Four safeguards RBI is exploring to curb digital payment fraud",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/personal-finance/story/a-kill-switch-for-your-bank-account-four-safeguards-rbi-is-exploring-to-curb-digital-payment-fraud-570372-2026-12-01?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-11-30T23:30:11Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "RBI exploring new digital payment fraud safeguards which could impact banking sector operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "RBI exploring new digital payment fraud safeguards which could impact banking sector operations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-007",
+      "headline": "SAMSONITE (01910): Next Day Disclosure Return (Samsonite - Share Buyback on 30 November 2026)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100041.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Routine share buyback disclosure for Samsonite.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Routine share buyback disclosure for Samsonite.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsonite",
+          "ticker": "01910",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -313622,7 +314121,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5492,
+    "inbox_unconsumed": 5502,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -313631,9 +314130,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 101809,
-    "news_picked_today": 5,
-    "news_dropped_today": 163
+    "news_seen_today": 189247,
+    "news_picked_today": 15,
+    "news_dropped_today": 225
   },
   "book_momentum": {
     "live_count": 8,
