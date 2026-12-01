@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:07:09Z",
+  "generated_at": "2026-12-01T05:14:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-128",
+      "headline": "25-NSE - Northann Corp. (0001923780) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1923780/000114331326000064/0001143313-26-000064-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-11-30T19:00:38Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Northann Corp. is being delisted from the exchange, a significant negative event for the company's capital structure and liquidity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Northann Corp. is being delisted from the exchange, a significant negative event for the company's capital structure and liquidity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Northann Corp.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1862,6 +1911,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-127",
+      "headline": "IndiGo CEO Willie Walsh Faces Probe Over Alleged Workplace Affair: Report",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-affair-report",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T04:50:35Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "The CEO of IndiGo is facing a probe over an alleged workplace affair, creating potential management and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "The CEO of IndiGo is facing a probe over an alleged workplace affair, creating potential management and reputational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management",
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-125",
       "headline": "SG Finserve sees FY27 profit topping guidance, expects limited impact from Tata Steel-APL Apollo deal",
       "headline_en": null,
@@ -1906,104 +2005,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-121",
-      "headline": "After Nvidia controversy, IndiGo CEO Willie Walsh faces probe over alleged workplace affair",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/aviation/after-nvidia-controversy-indigo-ceo-willie-walsh-faces-probe-over-alleged-workplace-affair-1.500766950",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T04:23:18Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "IndiGo CEO faces a probe over an alleged workplace affair, creating potential management and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "IndiGo CEO faces a probe over an alleged workplace affair, creating potential management and reputational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-112",
-      "headline": "IndiGo CEO Willie Walsh faces IATA probe over alleged relationship with subordinate: What are the allegations?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/indigo-ceo-willie-walsh-faces-iata-probe-over-alleged-relationship-with-subordinate-what-are-the-allegations-11796094327318.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T03:16:46Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The CEO of IndiGo is facing an IATA probe regarding allegations of misconduct, which poses a risk to management credibility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The CEO of IndiGo is facing an IATA probe regarding allegations of misconduct, which poses a risk to management credibility.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315047,9 +315048,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2644446,
-    "news_picked_today": 187,
-    "news_dropped_today": 2525
+    "news_seen_today": 2674636,
+    "news_picked_today": 190,
+    "news_dropped_today": 2594
   },
   "book_momentum": {
     "live_count": 8,
