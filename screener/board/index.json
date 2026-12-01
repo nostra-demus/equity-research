@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T12:17:49Z",
+  "generated_at": "2026-12-01T12:21:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-194",
@@ -1219,6 +1219,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-223",
+      "headline": "GTHT (02611): DISCLOSEABLE AND CONNECTED TRANSACTIONS IRREVOCABLE UNDERTAKING AND PROPOSED DISPOSAL OF SHARES IN HAITONG UNITRUST INTERNATIONAL FINANCIAL LEASING CO., LTD. AND NOTICE OF THE 2026 SECOND EXTRAORDINARY GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103241.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T11:22:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Haitong Securities announced a discloseable transaction involving the disposal of shares in its unitrust leasing subsidiary.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Haitong Securities announced a discloseable transaction involving the disposal of shares in its unitrust leasing subsidiary.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Haitong Securities",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-224",
+      "headline": "Africa’s richest man Dangote raises $2bn for refinery in bumper Nigeria IPO",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/399ba199-23f6-4b47-91cf-365ca8e0f923?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T11:49:02Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Dangote raised $2 billion for a refinery project via an IPO, a significant capital event for the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Dangote raised $2 billion for a refinery project via an IPO, a significant capital event for the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dangote Refinery",
+          "ticker": null,
+          "listing_country": "NG"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-193",
       "headline": "ADBC B2912-R (85526): Notice of Listing on the Stock Exchange of Hong Kong Limited - CNY1,000,000,000 1.48 per cent. Biodiversity-themed Green Bonds due 2029 by Agricultural Development Bank of China",
       "headline_en": null,
@@ -1900,109 +1998,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-120",
-      "headline": "Aditya Birla Capital shares in focus after Grasim Industries acquires additional stake in Rs 800 crore block deal",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/aditya-birla-capital-shares-in-focus-after-grasim-industries-acquires-additional-stake-in-rs-800-crore-block-deal/articleshow/136313110.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T03:57:16Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Grasim Industries acquired an additional stake in Aditya Birla Capital via an Rs 800 crore block deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Grasim Industries acquired an additional stake in Aditya Birla Capital via an Rs 800 crore block deal.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aditya Birla Capital",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Grasim Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-057",
-      "headline": "SCHEDULE 13D - Avenzo Therapeutics, Inc. (0001739410) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1739410/000157146926000008/0001571469-26-000008-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-01T00:43:27Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest in Avenzo Therapeutics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest in Avenzo Therapeutics.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Avenzo Therapeutics, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315475,9 +315470,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7050702,
-    "news_picked_today": 435,
-    "news_dropped_today": 5517
+    "news_seen_today": 7074143,
+    "news_picked_today": 452,
+    "news_dropped_today": 5572
   },
   "book_momentum": {
     "live_count": 8,
