@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T19:04:18Z",
+  "generated_at": "2026-12-01T19:16:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-301",
@@ -735,6 +735,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-302",
+      "headline": "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/minerals-technologies-inc-enters-purchase-agreement-acquire-clariants-adsorbents-business",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T18:58:53Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Minerals Technologies agrees to acquire Clariant's Adsorbents business for $956.5M, a significant acquisition for the ~$3.5B market cap company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Minerals Technologies agrees to acquire Clariant's Adsorbents business for $956.5M, a significant acquisition for the ~$3.5B market cap company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Minerals Technologies Inc.",
+          "ticker": "MTX",
+          "listing_country": "US"
+        },
+        {
+          "name": "Clariant AG",
+          "ticker": "CLN",
+          "listing_country": "CH"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1951,55 +2005,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-123",
-      "headline": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
-      "headline_en": null,
-      "url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
-      "source_name": "CoinDesk",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T04:24:06Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Trump Media is leveraging its bitcoin holdings to borrow $450 million to pay off existing debt, indicating liquidity pressure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Trump Media is leveraging its bitcoin holdings to borrow $450 million to pay off existing debt, indicating liquidity pressure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Trump Media & Technology Group",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315568,9 +315573,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 12228606,
-    "news_picked_today": 741,
-    "news_dropped_today": 7347
+    "news_seen_today": 12313108,
+    "news_picked_today": 743,
+    "news_dropped_today": 7369
   },
   "book_momentum": {
     "live_count": 8,
