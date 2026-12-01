@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T00:17:53Z",
+  "generated_at": "2026-12-01T00:24:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-009",
@@ -100,6 +100,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-017",
+      "headline": "AAR: Theia Infill Assays Continue to Demonstrate High Grade Zones [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AAR?key=2924-03169150-6A1358215",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T21:42:33Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Aldoro Resources reported high-grade assay results from its Theia project, indicating potential resource expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Aldoro Resources reported high-grade assay results from its Theia project, indicating potential resource expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aldoro Resources",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-016",
+      "headline": "AVM: Broad Ag-Au Intersections Extend Gavilanes ahead of MRE [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AVM?key=2924-03169148-2A1714019",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T21:41:38Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Avino Silver & Gold Mines reported positive drill results extending the mineralized zone at its Gavilanes project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Avino Silver & Gold Mines reported positive drill results extending the mineralized zone at its Gavilanes project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Avino Silver & Gold Mines",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314121,7 +314219,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5502,
+    "inbox_unconsumed": 5504,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -314130,9 +314228,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 189247,
-    "news_picked_today": 15,
-    "news_dropped_today": 225
+    "news_seen_today": 233049,
+    "news_picked_today": 17,
+    "news_dropped_today": 271
   },
   "book_momentum": {
     "live_count": 8,
