@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-01T14:01:44Z",
+  "generated_at": "2026-12-01T14:05:01Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261201-238",
+      "headline": "AMCO UNITED (00630): (1) MAJOR TRANSACTION IN RELATION TO THE PROPOSED ACQUISITION OF 19.20% EQUITY INTEREST (AS ENLARGED) IN QUANTMODE BIOTECH CO., LIMITED INVOLVING ISSUE OF CONSIDERATION SHARES UNDER SPECIFIC MANDATE; AND (2) PLACING OF NEW SHARES UNDER SPECIFIC MANDATE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103639.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T13:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Amco United announced a major acquisition of a 19.2% stake in QuantMode Biotech and a concurrent share placement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Amco United announced a major acquisition of a 19.2% stake in QuantMode Biotech and a concurrent share placement.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AMCO UNITED",
+          "ticker": "00630",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261201-236",
       "headline": "WANGUO GOLD GP (03939): Share Transaction - Acquisition of 2.00% Interest in The Target Company Involving Issue of Consideration Shares Under General Mandate",
@@ -1950,55 +2000,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-202",
-      "headline": "ANCHORSTONE (01592): DISCLOSEABLE TRANSACTION DISPOSAL OF THE ENTIRE ISSUED SHARE CAPITAL OF PACIFIC MINING INDUSTRY LIMITED",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102920.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-01T10:19:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Anchorstone announced the disposal of its entire interest in Pacific Mining Industry Limited, a discloseable transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Anchorstone announced the disposal of its entire interest in Pacific Mining Industry Limited, a discloseable transaction.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anchorstone",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315852,9 +315853,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8047453,
-    "news_picked_today": 553,
-    "news_dropped_today": 6119
+    "news_seen_today": 8097475,
+    "news_picked_today": 559,
+    "news_dropped_today": 6185
   },
   "book_momentum": {
     "live_count": 8,
