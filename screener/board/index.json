@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-01T00:24:10Z",
+  "generated_at": "2026-12-01T00:30:50Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261201-022",
+      "headline": "ASCENTAGE (06855): VOLUNTARY ANNOUNCEMENT - ASCENTAGE PHARMA GRANTED ORPHAN DRUG DESIGNATIONS FROM U.S. FDA AND EUROPEAN COMMISSION FOR LISAFTOCLAX IN MYELODYSPLASTIC SYNDROME",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100055.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T23:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Ascentage Pharma received orphan drug designations from the US FDA and European Commission for its drug candidate Lisaftoclax.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Ascentage Pharma received orphan drug designations from the US FDA and European Commission for its drug candidate Lisaftoclax.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ascentage Pharma",
+          "ticker": "06855",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261201-009",
       "headline": "YUNNAN ENERGY (01298): PROPOSED CHANGE OF AUDITOR AND NOTICE OF SPECIAL GENERAL MEETING",
@@ -100,6 +149,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-021",
+      "headline": "Geo Energy Resources unit faces US$1.4 million fine over late acquisition notification",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/geo-energy-resources-unit-faces-us1-4-million-fine-over-late-acquisition-notification",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T00:14:25Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Geo Energy Resources unit faces a US$1.4 million fine for regulatory non-compliance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Geo Energy Resources unit faces a US$1.4 million fine for regulatory non-compliance.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Geo Energy Resources",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -703,6 +801,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-020",
+      "headline": "LVMH appoints deputy Damien Bertrand as Louis Vuitton’s CEO",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/lvmh-appoints-deputy-damien-bertrand-louis-vuittons-ceo",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T00:16:42Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "LVMH appointed a new CEO for its flagship Louis Vuitton brand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "LVMH appointed a new CEO for its flagship Louis Vuitton brand.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LVMH",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-002",
       "headline": "MA1: Update - Notification of buy-back - MA1",
       "headline_en": null,
@@ -839,6 +986,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-018",
+      "headline": "Royal Gold Acquires Royalties on the Large-Scale, Long-Life MARA and La Arena II Copper-Gold Development Projects Operated by Glencore and Zijin Mining | RGLD Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/RGLD/royal-gold-acquires-royalties-on-the-large-scale-long-life-mara-and-fn6nx8g1o0t8.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-01T00:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Royal Gold acquired royalties on copper-gold development projects, expanding its asset portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Royal Gold acquired royalties on copper-gold development projects, expanding its asset portfolio.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Royal Gold",
+          "ticker": "RGLD",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-019",
+      "headline": "Pan American Silver Announces Non-core Asset Divestments for Total Cash Consideration of up to US$300 Million | PAAS Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/PAAS/pan-american-silver-announces-non-core-asset-divestments-for-total-ngohh90abemc.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-01T00:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Pan American Silver is divesting non-core assets for up to US$300 million, improving liquidity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "Pan American Silver is divesting non-core assets for up to US$300 million, improving liquidity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pan American Silver",
+          "ticker": "PAAS",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314219,7 +314464,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5504,
+    "inbox_unconsumed": 5509,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -314228,9 +314473,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 233049,
-    "news_picked_today": 17,
-    "news_dropped_today": 271
+    "news_seen_today": 291417,
+    "news_picked_today": 22,
+    "news_dropped_today": 314
   },
   "book_momentum": {
     "live_count": 8,
