@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:36:25Z",
+  "generated_at": "2026-12-01T03:03:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -846,6 +846,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-105",
+      "headline": "PAG Agrees to Acquire Majority Stake in Australia’s Aidacare",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-01/pag-agrees-to-acquire-majority-stake-in-australia-s-aidacare",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T02:25:18Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "PAG is acquiring a majority stake in Aidacare, representing a significant private equity transaction in the Australian healthcare equipment sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "PAG is acquiring a majority stake in Aidacare, representing a significant private equity transaction in the Australian healthcare equipment sector.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PAG",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Aidacare",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1899,49 +1953,6 @@
       "launched_signal_id": null,
       "triage_score": 81,
       "triage_reason": "The US government issued a warning to American firms regarding operational and supply chain risks in China.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-065",
-      "headline": "U.S. warns on rising risks as China rules target supply chains",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/01/us-china-supply-chains/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T00:58:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "U.S. warnings regarding China's supply chain rules signal increased geopolitical and operational risk for global companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "U.S. warnings regarding China's supply chain rules signal increased geopolitical and operational risk for global companies.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 60,
@@ -314861,9 +314872,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1462160,
-    "news_picked_today": 129,
-    "news_dropped_today": 1311
+    "news_seen_today": 1705385,
+    "news_picked_today": 131,
+    "news_dropped_today": 1525
   },
   "book_momentum": {
     "live_count": 8,
