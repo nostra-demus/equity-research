@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T21:55:03Z",
+  "generated_at": "2026-12-01T21:58:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-321",
@@ -784,6 +784,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-331",
+      "headline": "Okta Shares Sink After Earnings Beat as Soft Q4 Profit Outlook Overshadows FY27 Upgrade",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/earnings/26/12/63775917/okta-shares-sink-after-earnings-beat-as-soft-q4-profit-outlook-overshadows-fy27-upgrade",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T21:46:58Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Okta shares fell due to a soft Q4 profit outlook despite an earnings beat.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Okta shares fell due to a soft Q4 profit outlook despite an earnings beat.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Okta",
+          "ticker": "OKTA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1936,55 +1986,6 @@
           "name": "High Up Entertainment",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-190",
-      "headline": "UAE in advanced talks to buy BrahMos missiles from India in $800 million defence deal: Report",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/economy/story/uae-in-advanced-talks-to-buy-brahmos-missiles-from-india-in-800-million-defence-deal-report-570513-2026-12-01?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T09:42:25Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The UAE is in advanced talks to purchase BrahMos missiles from India in a deal valued at $800 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The UAE is in advanced talks to purchase BrahMos missiles from India in a deal valued at $800 million.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BrahMos Aerospace",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mid",
@@ -315631,9 +315632,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14378720,
-    "news_picked_today": 863,
-    "news_dropped_today": 9121
+    "news_seen_today": 14408904,
+    "news_picked_today": 869,
+    "news_dropped_today": 9139
   },
   "book_momentum": {
     "live_count": 8,
