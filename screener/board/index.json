@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-01T08:37:45Z",
+  "generated_at": "2026-12-01T09:28:03Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261201-163",
+      "headline": "JIU RONG HOLD (02358): SUPPLEMENTAL ANNOUNCEMENT - LATEST STATUS OF THE GROUP'S EXISTING BORROWINGS AND THE CROSS-DEFAULT PROVISIONS; AND CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102184.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T09:09:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Jiu Rong Holdings disclosed cross-default provisions and continued trading suspension, indicating severe financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Jiu Rong Holdings disclosed cross-default provisions and continued trading suspension, indicating severe financial distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jiu Rong Holdings",
+          "ticker": "02358",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261201-133",
       "headline": "LI AUTO-W (02015): VOLUNTARY ANNOUNCEMENT NOVEMBER 2026 DELIVERY UPDATE",
@@ -289,6 +338,55 @@
           "name": "Northann Corp.",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-164",
+      "headline": "Norwegian Budget Airline Norse Atlantic Files For Bankruptcy",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/airlines/norwegian-budget-airline-norse-atlantic-files-for-bankruptcy-400335ef?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T08:54:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Norse Atlantic filed for bankruptcy, representing a total loss of equity value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Norse Atlantic filed for bankruptcy, representing a total loss of equity value.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Norse Atlantic",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "small",
@@ -1861,148 +1959,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261201-137",
-      "headline": "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years",
+      "inbox_id": "INB-20261201-167",
+      "headline": "UAE in advanced talks to buy $800 million BrahMos missile system from India",
       "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/adobe-ushers-in-a-new-era-with-anil-chakravarthy-as-ceo-shantanu-narayen-passes-the-baton-after-18-years",
-      "source_name": "Free Press Journal",
+      "url": "https://www.thehindubusinessline.com/news/uae-in-advanced-talks-to-buy-800-millionbrahmos-missile-system-from-india/article71764534.ece",
+      "source_name": "The Hindu BusinessLine",
       "input_nature": "news_headline",
-      "found_at": "2026-12-01T06:03:22Z",
+      "found_at": "2026-12-01T09:06:24Z",
       "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Adobe announced a CEO transition with Anil Chakravarthy replacing long-time CEO Shantanu Narayen.",
+      "prelim_note": "UAE is in advanced talks to purchase $800 million worth of BrahMos missiles from India.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 92,
-      "triage_reason": "Adobe announced a CEO transition with Anil Chakravarthy replacing long-time CEO Shantanu Narayen.",
-      "region": "US",
+      "triage_reason": "UAE is in advanced talks to purchase $800 million worth of BrahMos missiles from India.",
+      "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
         "materiality": 75,
         "source_tier": 0,
         "scope": 6,
-        "event": 4,
-        "size": 2,
+        "event": 0,
+        "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
-        "quantified": 0,
+        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
+        "event_id": null,
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "management"
+        "commercial"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Adobe",
+          "name": "BrahMos Aerospace",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-009",
-      "headline": "YUNNAN ENERGY (01298): PROPOSED CHANGE OF AUDITOR AND NOTICE OF SPECIAL GENERAL MEETING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100013.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T22:09:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Proposed change of auditor is a significant corporate governance event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Proposed change of auditor is a significant corporate governance event.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yunnan Energy",
-          "ticker": "01298",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-026",
-      "headline": "CIW: Leadership Changes [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CIW?key=2924-03169141-2A1714015",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T21:38:08Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Clime Investment Management announced leadership changes.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Clime Investment Management announced leadership changes.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Clime Investment Management",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -273675,219 +273675,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3d1ee3a03145",
-      "idea_version": "IDEAV-12dd3e82d9735c1e",
-      "idea_version_started_at": "2026-11-29T21:45:46Z",
-      "ticker": "AZY",
-      "company": "Antipa Minerals",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The Minyari project pre-feasibility study confirms a 1.7 Moz ore reserve and a A$1.6B net present value, significantly de-risking the asset and providing a clear path to production.",
-      "why_now": "The PFS results were released in an official ASX filing on 2026-11-29.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ac0f02469f88"
-      ],
-      "primary_source_event_id": "EVT-ac0f02469f88",
-      "source_headlines": [
-        "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]"
-      ],
-      "source_headline": "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AZY?key=2924-03168222-6A1357774",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-29T21:17:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T21:45:46Z",
-      "updated_at": "2026-11-29T21:45:46Z",
-      "decay_at": "2026-12-01T09:17:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-f64bbbd95f6f",
-      "idea_version": "IDEAV-4f2e7891e1bf3984",
-      "idea_version_started_at": "2026-11-29T21:45:46Z",
-      "ticker": "MP1",
-      "company": "Megaport",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Megaport is acquiring Aryaka Networks, a move that expands its global software-defined network footprint and adds significant enterprise-grade managed service capabilities to its existing platform.",
-      "why_now": "The acquisition was formally announced via an ASX filing on 2026-11-29.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3ac143f236bf"
-      ],
-      "primary_source_event_id": "EVT-3ac143f236bf",
-      "source_headlines": [
-        "MP1: Aryaka Networks Acquisition [price-sensitive]"
-      ],
-      "source_headline": "MP1: Aryaka Networks Acquisition [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MP1?key=2924-03168287-2A1713613",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-29T21:26:33Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T21:45:46Z",
-      "updated_at": "2026-11-29T21:45:46Z",
-      "decay_at": "2026-12-01T09:26:33Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-fea5fd602449",
-      "idea_version": "IDEAV-6f884d123c0d9056",
-      "idea_version_started_at": "2026-11-29T21:15:58Z",
-      "ticker": "CGF",
-      "company": "Challenger Limited",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has received an updated takeover offer and has granted due diligence, signaling a high probability of a successful acquisition at a premium to the current market price.",
-      "why_now": "The exchange filing was released on 2026-11-29, making the M&A process active and immediate.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a103be230030"
-      ],
-      "primary_source_event_id": "EVT-a103be230030",
-      "source_headlines": [
-        "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]"
-      ],
-      "source_headline": "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CGF?key=2924-03168187-2A1713603",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-29T21:10:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T21:15:58Z",
-      "updated_at": "2026-11-29T21:15:58Z",
-      "decay_at": "2026-12-01T09:10:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d10f4316e67f",
       "idea_version": "IDEAV-8eafc523a2335ea1",
       "idea_version_started_at": "2026-11-29T23:30:38Z",
@@ -276447,6 +276234,219 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3d1ee3a03145",
+      "idea_version": "IDEAV-12dd3e82d9735c1e",
+      "idea_version_started_at": "2026-11-29T21:45:46Z",
+      "ticker": "AZY",
+      "company": "Antipa Minerals",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The Minyari project pre-feasibility study confirms a 1.7 Moz ore reserve and a A$1.6B net present value, significantly de-risking the asset and providing a clear path to production.",
+      "why_now": "The PFS results were released in an official ASX filing on 2026-11-29.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ac0f02469f88"
+      ],
+      "primary_source_event_id": "EVT-ac0f02469f88",
+      "source_headlines": [
+        "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]"
+      ],
+      "source_headline": "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AZY?key=2924-03168222-6A1357774",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-29T21:17:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T21:45:46Z",
+      "updated_at": "2026-11-29T21:45:46Z",
+      "decay_at": "2026-12-01T09:17:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-f64bbbd95f6f",
+      "idea_version": "IDEAV-4f2e7891e1bf3984",
+      "idea_version_started_at": "2026-11-29T21:45:46Z",
+      "ticker": "MP1",
+      "company": "Megaport",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Megaport is acquiring Aryaka Networks, a move that expands its global software-defined network footprint and adds significant enterprise-grade managed service capabilities to its existing platform.",
+      "why_now": "The acquisition was formally announced via an ASX filing on 2026-11-29.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3ac143f236bf"
+      ],
+      "primary_source_event_id": "EVT-3ac143f236bf",
+      "source_headlines": [
+        "MP1: Aryaka Networks Acquisition [price-sensitive]"
+      ],
+      "source_headline": "MP1: Aryaka Networks Acquisition [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MP1?key=2924-03168287-2A1713613",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-29T21:26:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T21:45:46Z",
+      "updated_at": "2026-11-29T21:45:46Z",
+      "decay_at": "2026-12-01T09:26:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-fea5fd602449",
+      "idea_version": "IDEAV-6f884d123c0d9056",
+      "idea_version_started_at": "2026-11-29T21:15:58Z",
+      "ticker": "CGF",
+      "company": "Challenger Limited",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has received an updated takeover offer and has granted due diligence, signaling a high probability of a successful acquisition at a premium to the current market price.",
+      "why_now": "The exchange filing was released on 2026-11-29, making the M&A process active and immediate.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a103be230030"
+      ],
+      "primary_source_event_id": "EVT-a103be230030",
+      "source_headlines": [
+        "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]"
+      ],
+      "source_headline": "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CGF?key=2924-03168187-2A1713603",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-29T21:10:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-29T21:15:58Z",
+      "updated_at": "2026-11-29T21:15:58Z",
+      "decay_at": "2026-12-01T09:10:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-922fed18d3e7",
       "idea_version": "IDEAV-85dc9cd61b555d01",
       "idea_version_started_at": "2026-11-29T20:06:33Z",
@@ -278260,14 +278260,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 539,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 41,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 32
       },
       "short": {
         "total_count": 262,
@@ -278291,6 +278291,228 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-f64bbbd95f6f",
+        "idea_version": "IDEAV-4f2e7891e1bf3984",
+        "idea_version_started_at": "2026-11-29T21:45:46Z",
+        "ticker": "MP1",
+        "company": "Megaport",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Megaport is acquiring Aryaka Networks, a move that expands its global software-defined network footprint and adds significant enterprise-grade managed service capabilities to its existing platform.",
+        "why_now": "The acquisition was formally announced via an ASX filing on 2026-11-29.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3ac143f236bf"
+        ],
+        "primary_source_event_id": "EVT-3ac143f236bf",
+        "source_headlines": [
+          "MP1: Aryaka Networks Acquisition [price-sensitive]"
+        ],
+        "source_headline": "MP1: Aryaka Networks Acquisition [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MP1?key=2924-03168287-2A1713613",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-29T21:26:33Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T21:45:46Z",
+        "updated_at": "2026-11-29T21:45:46Z",
+        "decay_at": "2026-12-01T09:26:33Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-01T09:26:33Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-3d1ee3a03145",
+        "idea_version": "IDEAV-12dd3e82d9735c1e",
+        "idea_version_started_at": "2026-11-29T21:45:46Z",
+        "ticker": "AZY",
+        "company": "Antipa Minerals",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The Minyari project pre-feasibility study confirms a 1.7 Moz ore reserve and a A$1.6B net present value, significantly de-risking the asset and providing a clear path to production.",
+        "why_now": "The PFS results were released in an official ASX filing on 2026-11-29.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ac0f02469f88"
+        ],
+        "primary_source_event_id": "EVT-ac0f02469f88",
+        "source_headlines": [
+          "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]"
+        ],
+        "source_headline": "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AZY?key=2924-03168222-6A1357774",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-29T21:17:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T21:45:46Z",
+        "updated_at": "2026-11-29T21:45:46Z",
+        "decay_at": "2026-12-01T09:17:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-01T09:17:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-fea5fd602449",
+        "idea_version": "IDEAV-6f884d123c0d9056",
+        "idea_version_started_at": "2026-11-29T21:15:58Z",
+        "ticker": "CGF",
+        "company": "Challenger Limited",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has received an updated takeover offer and has granted due diligence, signaling a high probability of a successful acquisition at a premium to the current market price.",
+        "why_now": "The exchange filing was released on 2026-11-29, making the M&A process active and immediate.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a103be230030"
+        ],
+        "primary_source_event_id": "EVT-a103be230030",
+        "source_headlines": [
+          "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]"
+        ],
+        "source_headline": "CGF: Challenger receives updated offer, grants due diligence [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CGF?key=2924-03168187-2A1713603",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-29T21:10:42Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-29T21:15:58Z",
+        "updated_at": "2026-11-29T21:15:58Z",
+        "decay_at": "2026-12-01T09:10:42Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-01T09:10:42Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-21f385296fd7",
         "idea_version": "IDEAV-ed6a8be69e68e5de",
@@ -312026,226 +312248,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-52cfc7fb7402",
-        "idea_version": "IDEAV-d33178bd7b708f8a",
-        "idea_version_started_at": "2026-11-09T18:48:10Z",
-        "ticker": "NRG",
-        "company": "NRG Energy, Inc.",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "NRG Energy reported strong Q3 2026 results, announced a significant $4 billion asset sale, and initiated positive 2027 guidance, which should improve its financial outlook.",
-        "why_now": "The company released its Q3 results, asset sale announcement, and 2027 guidance today, November 9, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1f21f56fcf35"
-        ],
-        "primary_source_event_id": "EVT-1f21f56fcf35",
-        "source_headlines": [
-          "NRG Energy, Inc. Reports Third Quarter 2026 Results, Announces $4 billion Asset Sale, and Initiates 2027 Guidance"
-        ],
-        "source_headline": "NRG Energy, Inc. Reports Third Quarter 2026 Results, Announces $4 billion Asset Sale, and Initiates 2027 Guidance",
-        "source_url": "https://www.nasdaq.com/articles/nrg-energy-inc-reports-third-quarter-2026-results-announces-4-billion-asset-sale-and",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T14:32:26Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T17:16:12Z",
-        "updated_at": "2026-11-09T18:48:10Z",
-        "decay_at": "2026-11-11T02:32:26Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T15:45:23Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a93036eeaeb1",
-        "idea_version": "IDEAV-9b68358b5b3232f4",
-        "idea_version_started_at": "2026-11-09T18:48:10Z",
-        "ticker": "02885",
-        "company": "Peiport Holdings Ltd",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Peiport Holdings is subject to a possible unconditional mandatory cash offer, which typically provides a premium to the current market price for shareholders.",
-        "why_now": "The joint announcement of the sale and purchase agreement and the possible cash offer was made today, November 9, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5282eea3d3e7"
-        ],
-        "primary_source_event_id": "EVT-5282eea3d3e7",
-        "source_headlines": [
-          "PEIPORT HOLD (02885): JOINT ANNOUNCEMENT - (1) SALE AND PURCHASE AGREEMENT BETWEEN THE OFFEROR AND THE VENDOR; (2) POSSIBLE UNCONDITIONAL MANDATORY CASH OFFER BY SHENWAN HONGYUAN CAPITAL (H.K.) LIMITED FOR AND ON BEHALF OF THE OFFEROR TO ACQUIRE ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR, ITS BENEFICIAL OWNERS AND PARTIES ACTING IN CONCERT WITH ANY OF THEM); (3) APPOINTMENT OF INDEPENDENT FINANCIAL ADVISER;"
-        ],
-        "source_headline": "PEIPORT HOLD (02885): JOINT ANNOUNCEMENT - (1) SALE AND PURCHASE AGREEMENT BETWEEN THE OFFEROR AND THE VENDOR; (2) POSSIBLE UNCONDITIONAL MANDATORY CASH OFFER BY SHENWAN HONGYUAN CAPITAL (H.K.) LIMITED FOR AND ON BEHALF OF THE OFFEROR TO ACQUIRE ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR, ITS BENEFICIAL OWNERS AND PARTIES ACTING IN CONCERT WITH ANY OF THEM); (3) APPOINTMENT OF INDEPENDENT FINANCIAL ADVISER;",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110901215.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T13:59:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T18:48:10Z",
-        "updated_at": "2026-11-09T18:48:10Z",
-        "decay_at": "2026-11-11T01:59:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T14:12:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-75faeacb3b26",
-        "idea_version": "IDEAV-3425d52bca5cbb71",
-        "idea_version_started_at": "2026-11-09T17:16:12Z",
-        "ticker": "TLRY",
-        "company": "Tilray",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Tilray has raised its annual guidance, suggesting better-than-expected operational momentum in its core segments.",
-        "why_now": "The guidance revision was announced today, November 9, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f8c19103ab47"
-        ],
-        "primary_source_event_id": "EVT-f8c19103ab47",
-        "source_headlines": [
-          "Tilray Raises Its Guidance for the Year. Is the Stock Finally Headed on the Right Track?"
-        ],
-        "source_headline": "Tilray Raises Its Guidance for the Year. Is the Stock Finally Headed on the Right Track?",
-        "source_url": "https://www.nasdaq.com/articles/tilray-raises-its-guidance-year-stock-finally-headed-right-track",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T13:46:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T17:16:12Z",
-        "updated_at": "2026-11-09T17:16:12Z",
-        "decay_at": "2026-11-11T01:46:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T14:12:28Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-04a4fdcdbbec",
         "idea_version": "IDEAV-8ee21adffd205080",
         "idea_version_started_at": "2026-11-09T16:38:32Z",
@@ -315308,7 +315310,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2841,
-    "live_count": 57,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -315327,9 +315329,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4724407,
-    "news_picked_today": 293,
-    "news_dropped_today": 4411
+    "news_seen_today": 5353917,
+    "news_picked_today": 303,
+    "news_dropped_today": 4425
   },
   "book_momentum": {
     "live_count": 8,
