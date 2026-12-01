@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:14:54Z",
+  "generated_at": "2026-12-01T05:19:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -242,6 +242,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-129",
+      "headline": "RHI Magnesita to acquire Vesuvius at 47% premium; shares rise 3%",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/rhi-magnesita-share-price-to-acquire-uk-based-vesuvius-20045135.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T05:06:30Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "RHI Magnesita announced an acquisition of Vesuvius at a 47% premium.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "RHI Magnesita announced an acquisition of Vesuvius at a 47% premium.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RHI Magnesita",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Vesuvius",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1956,55 +2010,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-125",
-      "headline": "SG Finserve sees FY27 profit topping guidance, expects limited impact from Tata Steel-APL Apollo deal",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/sg-finserv-no-impact-tata-steel-apl-apollo-tubes-deal-tata-capital-pat-guidance-sail-tata-motors-nbfc-alpha-article-20045048.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T04:33:51Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "SG Finserve expects FY27 profit to exceed previous guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "SG Finserve expects FY27 profit to exceed previous guidance.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SG Finserve",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315048,9 +315053,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2674636,
-    "news_picked_today": 190,
-    "news_dropped_today": 2594
+    "news_seen_today": 2704795,
+    "news_picked_today": 191,
+    "news_dropped_today": 2641
   },
   "book_momentum": {
     "live_count": 8,
