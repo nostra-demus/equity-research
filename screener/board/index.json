@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-01T05:29:54Z",
+  "generated_at": "2026-12-01T05:40:47Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261201-133",
+      "headline": "LI AUTO-W (02015): VOLUNTARY ANNOUNCEMENT NOVEMBER 2026 DELIVERY UPDATE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100583.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T04:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Li Auto reports November 2026 delivery updates, a key performance metric for EV manufacturers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Li Auto reports November 2026 delivery updates, a key performance metric for EV manufacturers.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Li Auto",
+          "ticker": "02015",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261201-061",
       "headline": "HANG YICK HLDGS (01894): (1) DELAY IN PUBLICATION OF INTERIM RESULTS; (2) POSTPONEMENT OF BOARD MEETING; AND (3) SUSPENSION OF TRADING",
@@ -1922,99 +1972,51 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261201-047",
-      "headline": "EVEREST MED (01952): VOLUNTARY ANNOUNCEMENT BUSINESS UPDATE ON THE CLEARANCE OF IND APPLICATION BY U.S. FDA FOR IN VIVO CAR-T EVM18003 INJECTION",
+      "inbox_id": "INB-20261201-131",
+      "headline": "Nvidia's Jensen Huang to appear for questioning on Capitol Hill as probes begin",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100053.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T23:15:00Z",
+      "url": "https://www.thehindubusinessline.com/info-tech/nvidias-jensen-huang-to-appear-for-questioning-on-capitol-hill-as-probes-begin/article71763922.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T05:26:04Z",
       "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Everest Med announced that the U.S. FDA cleared its IND application for in vivo CAR-T EVM18003 injection, which is a significant product development.",
+      "prelim_note": "Nvidia CEO Jensen Huang to face questioning on Capitol Hill as antitrust or regulatory probes begin.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Everest Med announced that the U.S. FDA cleared its IND application for in vivo CAR-T EVM18003 injection, which is a significant product development.",
-      "region": "CN",
+      "triage_score": 89,
+      "triage_reason": "Nvidia CEO Jensen Huang to face questioning on Capitol Hill as antitrust or regulatory probes begin.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
+        "materiality": 65,
+        "source_tier": 0,
         "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
       },
       "event_types": [
-        "product"
+        "litigation_enforcement",
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "EVEREST MED",
-          "ticker": "01952",
-          "listing_country": "CN"
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-073",
-      "headline": "AKA: Record High-Grade Gold at Irvine [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AKA?key=2924-03169117-3A707902",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T21:24:58Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Auric Mining reported record high-grade gold results at its Irvine project, indicating potential resource expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Auric Mining reported record high-grade gold results at its Irvine project, indicating potential resource expansion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Auric Mining",
-          "ticker": "AKA",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315200,9 +315202,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2765095,
-    "news_picked_today": 195,
-    "news_dropped_today": 2685
+    "news_seen_today": 2825541,
+    "news_picked_today": 213,
+    "news_dropped_today": 2835
   },
   "book_momentum": {
     "live_count": 8,
