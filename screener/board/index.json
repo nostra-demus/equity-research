@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T03:15:31Z",
+  "generated_at": "2026-12-01T03:18:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-061",
@@ -1847,6 +1847,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-106",
+      "headline": "J&J's experimental eczema drug delivers promising trial results",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/stocks/jnj-johnson-johnson-eczema-drug-jnj-7528-significantly-reduces-disease-severity-in-mid-stage-trial",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T03:07:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Johnson & Johnson reported positive trial results for an experimental eczema drug, which could impact future revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Johnson & Johnson reported positive trial results for an experimental eczema drug, which could impact future revenue.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-099",
       "headline": "India's 7.9% Q2 GDP Surprise Sparks Brokerage Upgrade Rush, But Is A 50 Bps RBI Rate Hike The Catch?",
       "headline_en": null,
@@ -1934,49 +1983,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-101",
-      "headline": "US warns American firms in China over data, chip and supply chain risks",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/us-warns-american-firms-in-china-of-asset-seizure-travel-bans-and-other-risks-19912634.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T02:23:20Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The US government issued a warning to American firms regarding operational and supply chain risks in China.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The US government issued a warning to American firms regarding operational and supply chain risks in China.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -314661,9 +314667,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1791222,
-    "news_picked_today": 148,
-    "news_dropped_today": 1652
+    "news_seen_today": 1819682,
+    "news_picked_today": 149,
+    "news_dropped_today": 1675
   },
   "book_momentum": {
     "live_count": 8,
