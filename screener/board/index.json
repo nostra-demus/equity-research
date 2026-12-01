@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T23:35:35Z",
+  "generated_at": "2026-12-01T23:38:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-321",
@@ -833,6 +833,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-348",
+      "headline": "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/news/26/12/63777658/billionaire-warren-buffett-legendary-value-investor-and-former-berkshire-hathaway-ceo-dies-at-96",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T23:28:10Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "The death of Warren Buffett is a major event for Berkshire Hathaway, impacting management continuity and market sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The death of Warren Buffett is a major event for Berkshire Hathaway, impacting management continuity and market sentiment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 95,
+      "rank_factors": {
+        "materiality": 95,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management",
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway Inc.",
+          "ticker": "BRK.A",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1930,55 +1980,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-233",
-      "headline": "Tata Steel scraps ₹28,000-crore asset transfer to APL Apollo, scales back stake acquisition plan",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/tata-steel-scraps-rs-28000-crore-apl-apollo-asset-transfer-cuts-stake-acquisition-plan-20045598.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T12:18:39Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Tata Steel scrapped a ₹28,000-crore asset transfer and scaled back a stake acquisition plan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Tata Steel scrapped a ₹28,000-crore asset transfer and scaled back a stake acquisition plan.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Steel",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -271519,76 +271520,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-44ce2250c87d",
-      "idea_version": "IDEAV-8b5a8e86c4f35155",
-      "idea_version_started_at": "2026-11-30T18:13:29Z",
-      "ticker": "TRGP",
-      "company": "Targa Resources",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The $13.3 billion acquisition of Kinetik Holdings will likely lead to short-term share price pressure due to the high cost of the deal and integration requirements.",
-      "why_now": "The deal was announced today, November 30, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f82a77a99055"
-      ],
-      "primary_source_event_id": "EVT-f82a77a99055",
-      "source_headlines": [
-        "Targa Resources to Acquire Kinetik Holdings for $13.3 Billion"
-      ],
-      "source_headline": "Targa Resources to Acquire Kinetik Holdings for $13.3 Billion",
-      "source_url": "https://www.wsj.com/business/energy-oil/targa-resources-to-acquire-kinetik-holdings-for-13-3-billion-37734015?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T11:37:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T18:13:29Z",
-      "updated_at": "2026-11-30T18:13:29Z",
-      "decay_at": "2026-12-01T23:37:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-8df21e6ff20c",
       "idea_version": "IDEAV-84085047f5e1a572",
       "idea_version_started_at": "2026-12-01T19:35:14Z",
@@ -274436,6 +274367,76 @@
       "surfaced_at": "2026-11-30T15:39:19Z",
       "updated_at": "2026-11-30T15:39:19Z",
       "decay_at": "2026-12-01T23:12:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-44ce2250c87d",
+      "idea_version": "IDEAV-8b5a8e86c4f35155",
+      "idea_version_started_at": "2026-11-30T18:13:29Z",
+      "ticker": "TRGP",
+      "company": "Targa Resources",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The $13.3 billion acquisition of Kinetik Holdings will likely lead to short-term share price pressure due to the high cost of the deal and integration requirements.",
+      "why_now": "The deal was announced today, November 30, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f82a77a99055"
+      ],
+      "primary_source_event_id": "EVT-f82a77a99055",
+      "source_headlines": [
+        "Targa Resources to Acquire Kinetik Holdings for $13.3 Billion"
+      ],
+      "source_headline": "Targa Resources to Acquire Kinetik Holdings for $13.3 Billion",
+      "source_url": "https://www.wsj.com/business/energy-oil/targa-resources-to-acquire-kinetik-holdings-for-13-3-billion-37734015?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-30T11:37:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-30T18:13:29Z",
+      "updated_at": "2026-11-30T18:13:29Z",
+      "decay_at": "2026-12-01T23:37:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -278528,9 +278529,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 498,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
         "total_count": 291,
@@ -278538,9 +278539,9 @@
         "hidden_count": 41
       },
       "short": {
-        "total_count": 269,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 20
       }
     },
     "retention": {
@@ -278559,6 +278560,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-44ce2250c87d",
+        "idea_version": "IDEAV-8b5a8e86c4f35155",
+        "idea_version_started_at": "2026-11-30T18:13:29Z",
+        "ticker": "TRGP",
+        "company": "Targa Resources",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The $13.3 billion acquisition of Kinetik Holdings will likely lead to short-term share price pressure due to the high cost of the deal and integration requirements.",
+        "why_now": "The deal was announced today, November 30, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f82a77a99055"
+        ],
+        "primary_source_event_id": "EVT-f82a77a99055",
+        "source_headlines": [
+          "Targa Resources to Acquire Kinetik Holdings for $13.3 Billion"
+        ],
+        "source_headline": "Targa Resources to Acquire Kinetik Holdings for $13.3 Billion",
+        "source_url": "https://www.wsj.com/business/energy-oil/targa-resources-to-acquire-kinetik-holdings-for-13-3-billion-37734015?mod=pls_whats_news_us_business_f",
+        "source_name": "The Wall Street Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-30T11:37:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-30T18:13:29Z",
+        "updated_at": "2026-11-30T18:13:29Z",
+        "decay_at": "2026-12-01T23:37:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-01T23:37:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4f848380b7ff",
         "idea_version": "IDEAV-29b3da03d6ccb5ed",
@@ -315522,89 +315596,12 @@
         "archived_at": "2026-11-11T01:14:13Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5a971f1aba0f",
-        "idea_version": "IDEAV-ceba34f220360a68",
-        "idea_version_started_at": "2026-11-08T01:08:34Z",
-        "ticker": "ARB",
-        "company": "ARB Corporation",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is facing structural margin pressure and declining demand as low-cost Chinese electric vehicle imports disrupt its traditional off-road accessory market.",
-        "why_now": "The negative operational and earnings outlook was highlighted in reports dated November 8, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b15791ff0a84",
-          "EVT-e7228ada7475"
-        ],
-        "primary_source_event_id": "EVT-b15791ff0a84",
-        "source_headlines": [
-          "In the shadow of cheap Chinese EVs, ARB’s off-road empire stumbles",
-          "In the shadow of cheap Chinese EVs, ARB’s offroad empire stumbles"
-        ],
-        "source_headline": "In the shadow of cheap Chinese EVs, ARB’s off-road empire stumbles",
-        "source_url": "https://www.afr.com/companies/transport/in-the-shadow-of-cheap-chinese-evs-arb-s-off-road-empire-stumbles-20261108-p61907?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 84,
-        "newest_source_at": "2026-11-08T01:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T01:08:34Z",
-        "updated_at": "2026-11-08T01:08:34Z",
-        "decay_at": "2026-11-09T13:00:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T01:14:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2858,
-    "live_count": 42,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -315623,9 +315620,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15992642,
-    "news_picked_today": 998,
-    "news_dropped_today": 9778
+    "news_seen_today": 16053846,
+    "news_picked_today": 1011,
+    "news_dropped_today": 9813
   },
   "book_momentum": {
     "live_count": 8,
