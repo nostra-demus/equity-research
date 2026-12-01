@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:10:20Z",
+  "generated_at": "2026-12-01T22:15:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-321",
@@ -833,6 +833,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-342",
+      "headline": "Balfour Beatty raises 2026 guidance in year-end update",
+      "headline_en": null,
+      "url": "https://www.constructiondive.com/news/balfour-beatty-raises-2026-guidance-update/876078/",
+      "source_name": "Construction Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T21:53:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Balfour Beatty raised its 2026 guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Balfour Beatty raised its 2026 guidance.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Balfour Beatty",
+          "ticker": "BBY",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1931,56 +1980,6 @@
           "name": "F2G",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-196",
-      "headline": "Block To Raise $2.87 Billion Via Debt To Fund Refinance, Growth and Buyback",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/news/financing/26/12/63735646/block-to-raise-2-87-billion-via-debt-to-fund-refinance-growth-and-buyback",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T10:49:12Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Block is raising $2.87 billion in debt to fund refinancing, growth, and share buybacks, which is a significant capital structure event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Block is raising $2.87 billion in debt to fund refinancing, growth, and share buybacks, which is a significant capital structure event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Block",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -315626,9 +315625,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14680304,
-    "news_picked_today": 881,
-    "news_dropped_today": 9223
+    "news_seen_today": 14741203,
+    "news_picked_today": 892,
+    "news_dropped_today": 9236
   },
   "book_momentum": {
     "live_count": 8,
