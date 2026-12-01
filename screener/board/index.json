@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T00:44:04Z",
+  "generated_at": "2026-12-01T00:50:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-034",
@@ -46,6 +46,109 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-046",
+      "headline": "AUC: Court Approves Scheme [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AUC?key=2924-03169352-6A1358289",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T00:32:33Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "A court has approved a scheme for AUC, which is price-sensitive and likely relates to an M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "A court has approved a scheme for AUC, which is price-sensitive and likely relates to an M&A event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AUC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-049",
+      "headline": "REPUBLIC HC (08357): POTENTIAL JOINT VENTURE WITH BIOPHYTIS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1201/2026120100037.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Republic HC is exploring a potential joint venture with Biophytis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Republic HC is exploring a potential joint venture with Biophytis.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "REPUBLIC HC",
+          "ticker": "08357",
+          "listing_country": "CN"
+        },
+        {
+          "name": "BIOPHYTIS",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -448,6 +551,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-047",
+      "headline": "EVEREST MED (01952): VOLUNTARY ANNOUNCEMENT BUSINESS UPDATE ON THE CLEARANCE OF IND APPLICATION BY U.S. FDA FOR IN VIVO CAR-T EVM18003 INJECTION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100053.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T23:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Everest Med announced that the U.S. FDA cleared its IND application for in vivo CAR-T EVM18003 injection, which is a significant product development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Everest Med announced that the U.S. FDA cleared its IND application for in vivo CAR-T EVM18003 injection, which is a significant product development.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EVEREST MED",
+          "ticker": "01952",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-028",
       "headline": "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026",
       "headline_en": null,
@@ -546,6 +698,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-041",
+      "headline": "Metropolitan Bank Holding Corp. Announces $50.0 Million Share Repurchase Program",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/metropolitan-bank-holding-corp-announces-500-million-share-repurchase-program",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-01T00:08:54Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Metropolitan Bank Holding Corp. announced a $50.0 million share repurchase program.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Metropolitan Bank Holding Corp. announced a $50.0 million share repurchase program.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Metropolitan Bank Holding Corp.",
+          "ticker": "MCB",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-006",
       "headline": "ENN ENERGY ENNENERGY N2705 (02688 05235): COMPLETION OF FULL REDEMPTION OF THE NOTES AND DELISTING OF THE NOTES - US$550,000,000 4.625% GREEN SENIOR NOTES DUE 2027 (the \"Notes\") (Stock Code: 5235)",
       "headline_en": null,
@@ -590,6 +791,105 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-051",
+      "headline": "LEGENDHOLDING (03396): Connected Transaction - In Relation to Transfer of 60% Equity Interest of the Target Company",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100029.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Legend Holdings entered into a connected transaction to transfer a 60% equity interest in a target company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "Legend Holdings entered into a connected transaction to transfer a 60% equity interest in a target company.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Legend Holdings Corporation",
+          "ticker": "03396",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-053",
+      "headline": "KINGMAKER (01170): DISCLOSEABLE TRANSACTION DISPOSAL OF LAND USE RIGHTS AND FACTORIES IN VIETNAM",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100011.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:07:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Kingmaker Footwear announced a discloseable transaction regarding the disposal of land use rights and factories in Vietnam.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 75,
+      "triage_reason": "Kingmaker Footwear announced a discloseable transaction regarding the disposal of land use rights and factories in Vietnam.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingmaker Footwear Holdings Limited",
+          "ticker": "01170",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -791,6 +1091,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-045",
+      "headline": "NSC: Retirement of Independent Director",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NSC?key=2924-03169358-2A1714139",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T00:37:23Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "An independent director at NSC is retiring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 69,
+      "triage_reason": "An independent director at NSC is retiring.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "executive_exit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NSC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-004",
       "headline": "SIQ: Update - Notification of buy-back - SIQ",
       "headline_en": null,
@@ -832,6 +1181,55 @@
           "name": "Smartgroup Corporation",
           "ticker": "SIQ",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-050",
+      "headline": "MICROPORT MICROPORT B2812 (00853 40168): (1) QUARTERLY UPDATE ON RESUMPTION PROGRESS; AND (2) CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100033.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T22:16:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "MicroPort Scientific announced a quarterly update on its trading suspension progress while trading remains suspended.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "MicroPort Scientific announced a quarterly update on its trading suspension progress while trading remains suspended.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MicroPort Scientific Corporation",
+          "ticker": "00853",
+          "listing_country": "HK"
         }
       ],
       "size_bucket": "mid",
@@ -940,6 +1338,55 @@
           "name": "F2G",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-048",
+      "headline": "MAN YUE TECH (00894): (1) CHANGE OF DIRECTORS AND COMPANY SECRETARY; (2) CHANGES IN COMPOSITION OF BOARD COMMITTEES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100043.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-11-30T23:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "Man Yue Tech announced changes to its directors, company secretary, and board committee composition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "Man Yue Tech announced changes to its directors, company secretary, and board committee composition.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MAN YUE TECH",
+          "ticker": "00894",
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "unknown",
@@ -1193,6 +1640,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-042",
+      "headline": "144 - Aura Minerals Inc. (0001468642) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1468642/000212674826000012/0002126748-26-000012-index.htm",
+      "source_name": "SEC EDGAR — Latest Form 144 (Proposed Insider Sale)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-01T00:33:27Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "An insider at Aura Minerals Inc. has proposed to sell shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "An insider at Aura Minerals Inc. has proposed to sell shares.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "insider_transaction",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "insider_transaction"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aura Minerals Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-036",
       "headline": "SCHEDULE 13D - Avenzo Therapeutics, Inc. (0001739410) (Subject)",
       "headline_en": null,
@@ -1340,6 +1836,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261201-043",
+      "headline": "NHU: Forthcoming Escrow Releases",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NHU?key=2924-03169362-6A1358295",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T00:38:18Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "NHU announced forthcoming escrow releases, which could affect the supply of shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 64,
+      "triage_reason": "NHU announced forthcoming escrow releases, which could affect the supply of shares.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NHU",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261201-044",
+      "headline": "GAS: Application for quotation of securities - GAS",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GAS?key=2924-03169359-2A1714141",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T00:37:38Z",
+      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
+      "prelim_note": "GAS applied for quotation of securities, indicating a potential capital action.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 64,
+      "triage_reason": "GAS applied for quotation of securities, indicating a potential capital action.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GAS",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261201-035",
       "headline": "CDM: Management Agreement Renewal",
       "headline_en": null,
@@ -1384,441 +1978,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-027",
-      "headline": "ARG: Update - Notification of buy-back - ARG",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ARG?key=2924-03169140-2A1714016",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T21:36:58Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Argo Investments announced an update to its share buy-back program.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "Argo Investments announced an update to its share buy-back program.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Argo Investments",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-002",
-      "headline": "MA1: Update - Notification of buy-back - MA1",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MA1?key=2924-03169161-2A1714025",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T21:49:38Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "The company announced an update to its share buy-back program.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "The company announced an update to its share buy-back program.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MA1",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-015",
-      "headline": "A 'kill switch' for your bank account? Four safeguards RBI is exploring to curb digital payment fraud",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/personal-finance/story/a-kill-switch-for-your-bank-account-four-safeguards-rbi-is-exploring-to-curb-digital-payment-fraud-570372-2026-12-01?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-11-30T23:30:11Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "RBI exploring new digital payment fraud safeguards which could impact banking sector operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "RBI exploring new digital payment fraud safeguards which could impact banking sector operations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-007",
-      "headline": "SAMSONITE (01910): Next Day Disclosure Return (Samsonite - Share Buyback on 30 November 2026)",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100041.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-11-30T22:57:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Routine share buyback disclosure for Samsonite.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Routine share buyback disclosure for Samsonite.",
-      "region": "CN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsonite",
-          "ticker": "01910",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-018",
-      "headline": "Royal Gold Acquires Royalties on the Large-Scale, Long-Life MARA and La Arena II Copper-Gold Development Projects Operated by Glencore and Zijin Mining | RGLD Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/RGLD/royal-gold-acquires-royalties-on-the-large-scale-long-life-mara-and-fn6nx8g1o0t8.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-01T00:18:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Royal Gold acquired royalties on copper-gold development projects, expanding its asset portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Royal Gold acquired royalties on copper-gold development projects, expanding its asset portfolio.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Royal Gold",
-          "ticker": "RGLD",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-019",
-      "headline": "Pan American Silver Announces Non-core Asset Divestments for Total Cash Consideration of up to US$300 Million | PAAS Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/PAAS/pan-american-silver-announces-non-core-asset-divestments-for-total-ngohh90abemc.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-01T00:18:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "Pan American Silver is divesting non-core assets for up to US$300 million, improving liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 59,
-      "triage_reason": "Pan American Silver is divesting non-core assets for up to US$300 million, improving liquidity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pan American Silver",
-          "ticker": "PAAS",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-030",
-      "headline": "SJE® Acquires Piedmont Automation and Industrial Control Panels, Inc., Expanding Southeast Automation Capabilities",
-      "headline_en": null,
-      "url": "https://www.prnewswire.com/news-releases/sje-acquires-piedmont-automation-and-industrial-control-panels-inc-expanding-southeast-automation-capabilities-302953192.html",
-      "source_name": "PR Newswire — All News Releases",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-01T00:22:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "SJE acquired Piedmont Automation to expand its industrial automation capabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "SJE acquired Piedmont Automation to expand its industrial automation capabilities.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SJE",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-031",
-      "headline": "XPENG Announces Vehicle Delivery Results for November 2026",
-      "headline_en": null,
-      "url": "https://www.globenewswire.com/news-release/2026/12/01/3412532/0/en/xpeng-announces-vehicle-delivery-results-for-november-2026.html",
-      "source_name": "GlobeNewswire — News about Public Companies",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-01T00:25:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "XPeng reported monthly vehicle delivery results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 42,
-      "triage_reason": "XPeng reported monthly vehicle delivery results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "XPeng",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261201-032",
-      "headline": "XPENG Announces Vehicle Delivery Results for November 2026 | XPEV Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/XPEV/xpeng-announces-vehicle-delivery-results-for-november-xc2xjd909g3l.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-01T00:25:00Z",
-      "sweep_file": "screener/inbox/2026-12-01_sweep.json",
-      "prelim_note": "XPeng reported monthly vehicle delivery results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 42,
-      "triage_reason": "XPeng reported monthly vehicle delivery results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "XPeng",
-          "ticker": "XPEV",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -315199,7 +315358,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5524,
+    "inbox_unconsumed": 5527,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -315208,9 +315367,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 407956,
-    "news_picked_today": 37,
-    "news_dropped_today": 419
+    "news_seen_today": 466160,
+    "news_picked_today": 55,
+    "news_dropped_today": 473
   },
   "book_momentum": {
     "live_count": 8,
