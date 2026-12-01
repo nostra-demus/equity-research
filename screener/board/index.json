@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T20:54:46Z",
+  "generated_at": "2026-12-01T20:55:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261201-301",
@@ -272442,6 +272442,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-5bc732e6ed78",
+      "idea_version": "IDEAV-4c3c1f18e3217daf",
+      "idea_version_started_at": "2026-12-01T20:54:50Z",
+      "ticker": "CNR",
+      "company": "Cornerstone Building Brands",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is initiating a Chapter 11 bankruptcy restructuring process, which typically results in significant equity dilution or total loss for common shareholders.",
+      "why_now": "The company confirmed its intent to file for Chapter 11 on December 1, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-995695e27b2a"
+      ],
+      "primary_source_event_id": "EVT-995695e27b2a",
+      "source_headlines": [
+        "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan"
+      ],
+      "source_headline": "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-01/cd-r-s-cornerstone-eyes-chapter-11-to-execute-restructuring-plan",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T20:07:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-01T20:54:50Z",
+      "updated_at": "2026-12-01T20:54:50Z",
+      "decay_at": "2026-12-03T08:07:04Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8f110b50e7c8",
       "idea_version": "IDEAV-fe784d95969555d5",
       "idea_version_started_at": "2026-12-01T17:49:33Z",
@@ -315538,8 +315610,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2856,
-    "live_count": 44,
+    "surfaced_total": 2857,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
