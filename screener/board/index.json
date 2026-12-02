@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T05:51:56Z",
+  "generated_at": "2026-12-02T05:55:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-141",
@@ -1774,6 +1774,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-144",
+      "headline": "HDFC Bank shares fall 2%, trade near day’s low; CFO change, RBI policy in focus",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/markets/hdfc-bank-shares-fall-2-trade-near-days-low-cfo-change-rbi-policy-in-focus/article71767929.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T05:32:05Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "HDFC Bank shares are reacting to a CFO change and broader policy uncertainty, impacting investor sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "HDFC Bank shares are reacting to a CFO change and broader policy uncertainty, impacting investor sentiment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HDFC Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-134",
       "headline": "Marvell stock falls after earnings: 6 key things investors need to know",
       "headline_en": null,
@@ -1917,56 +1967,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-057",
-      "headline": "Quhuo Limited Announced Amendment to Acquisition Agreement and Issuance of Series A Convertible Preferred Shares",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/quhuo-limited-announced-amendment-acquisition-agreement-and-issuance-series-convertible",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T00:48:52Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Quhuo Limited amended an acquisition agreement and issued convertible preferred shares.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Quhuo Limited amended an acquisition agreement and issued convertible preferred shares.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Quhuo Limited",
-          "ticker": "QH",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317872,9 +317872,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 5655024,
-    "news_picked_today": 187,
-    "news_dropped_today": 2477
+    "news_seen_today": 5745891,
+    "news_picked_today": 192,
+    "news_dropped_today": 2496
   },
   "book_momentum": {
     "live_count": 8,
