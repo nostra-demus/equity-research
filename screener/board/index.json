@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:44:45Z",
+  "generated_at": "2026-12-02T20:48:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-335",
@@ -834,6 +834,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-347",
+      "headline": "J&J Now Expects Its Earnings to Fall This Year After the Ollin Deal",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/02/jj-now-expects-its-earnings-to-fall-this-year-after-the-ollin-deal/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T20:02:30Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Company issued a profit warning, expecting earnings to fall following an acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company issued a profit warning, expecting earnings to fall following an acquisition.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1948,60 +1997,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-262",
-      "headline": "MBGJINT@EC2706A (28214): Macquarie Bank Limited - Announcement relating to the matters arising from the proposed privatisation and the proposed withdrawal of listing of the Shares by Guotai Junan International Holdings Limited",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202041.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T11:10:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Macquarie Bank issued an announcement regarding the proposed privatization and delisting of Guotai Junan International Holdings Limited.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Macquarie Bank issued an announcement regarding the proposed privatization and delisting of Guotai Junan International Holdings Limited.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Guotai Junan International Holdings Limited",
-          "ticker": "01788",
-          "listing_country": "CN"
-        },
-        {
-          "name": "Macquarie Bank Limited",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317113,9 +317108,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10757573,
-    "news_picked_today": 754,
-    "news_dropped_today": 20990
+    "news_seen_today": 10774541,
+    "news_picked_today": 762,
+    "news_dropped_today": 21006
   },
   "book_momentum": {
     "live_count": 8,
