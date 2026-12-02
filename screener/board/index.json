@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:00:20Z",
+  "generated_at": "2026-12-02T03:03:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -91,6 +91,55 @@
         {
           "name": "Trip.com Group",
           "ticker": "09961",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-100",
+      "headline": "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T02:45:40Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Nio shares fell 10% following weak Q4 guidance and ongoing cost pressures.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nio shares fell 10% following weak Q4 guidance and ongoing cost pressures.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nio",
+          "ticker": null,
           "listing_country": "CN"
         }
       ],
@@ -1894,55 +1943,6 @@
       "launched_signal_id": null,
       "triage_score": 74,
       "triage_reason": "Electrum Strategic Resources filed an amended 13D regarding their stake in NovaGold Corp.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NovaGold Corp",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-095",
-      "headline": "SCHEDULE 13D/A - NovaGold Corp (0001173420) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1173420/000119312526483739/0001193125-26-483739-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-01T21:15:02Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "An amended 13D filing indicates a change in ownership status for NovaGold Corp.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 74,
-      "triage_reason": "An amended 13D filing indicates a change in ownership status for NovaGold Corp.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 50,
@@ -317737,9 +317737,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2839075,
-    "news_picked_today": 116,
-    "news_dropped_today": 1180
+    "news_seen_today": 2869495,
+    "news_picked_today": 118,
+    "news_dropped_today": 1202
   },
   "book_momentum": {
     "live_count": 8,
