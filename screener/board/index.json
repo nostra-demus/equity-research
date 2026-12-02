@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T13:08:49Z",
+  "generated_at": "2026-12-02T13:16:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-263",
@@ -1880,6 +1880,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-271",
+      "headline": "Enbridge raises dividend, forecasts higher 2027 core profit",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/industry-news/energy-and-resources/article-enbridge-raises-dividend-forecasts-higher-2027-core-profit/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T12:48:24Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Enbridge announced a dividend increase and raised its 2027 core profit forecast.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Enbridge announced a dividend increase and raised its 2027 core profit forecast.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Enbridge",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-240",
       "headline": "TotalEnergies To Acquire Assets Of Enerparc",
       "headline_en": null,
@@ -1926,60 +1976,6 @@
           "name": "Enerparc",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-180",
-      "headline": "Tesla and SpaceX Are Reportedly in Merger Talks. Here's Which Stock I'd Rather Own Ahead of a Deal.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/tesla-and-spacex-are-reportedly-merger-talks-heres-which-stock-id-rather-own-ahead-deal",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T07:07:02Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Reported merger talks between Tesla and SpaceX would represent a massive corporate consolidation event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Reported merger talks between Tesla and SpaceX would represent a massive corporate consolidation event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -317172,9 +317168,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8291303,
-    "news_picked_today": 483,
-    "news_dropped_today": 10821
+    "news_seen_today": 8315164,
+    "news_picked_today": 492,
+    "news_dropped_today": 11076
   },
   "book_momentum": {
     "live_count": 8,
