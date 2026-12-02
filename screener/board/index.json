@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-02T17:26:15Z",
+  "generated_at": "2026-12-02T17:42:05Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261202-335",
+      "headline": "Suspension of Trading in Debentures of Lodha Developers Limited (Scrip Code: 976262)",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261202-47/20261202-47.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T16:58:55Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Trading suspension of debentures signals debt distress, potential default, or covenant breach at Lodha Developers, materially affecting solvency and capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trading suspension of debentures signals debt distress, potential default, or covenant breach at Lodha Developers, materially affecting solvency and capital structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lodha Developers Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261202-329",
       "headline": "25-NSE - PERMIAN BASIN ROYALTY TRUST (0000319654) (Subject)",
@@ -784,6 +834,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-332",
+      "headline": "Merck KGaA, Darmstadt, Germany, Completes US$ 11.3 Billion Acquisition of Bio-Techne",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/merck-kgaa-darmstadt-germany-completes-us-113-billion-acquisition-bio-techne",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:48:55Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Merck KGaA completes $11.3 billion acquisition of Bio-Techne, a named M&A transaction affecting strategic positioning and capital structure of both issuers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Merck KGaA completes $11.3 billion acquisition of Bio-Techne, a named M&A transaction affecting strategic positioning and capital structure of both issuers.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Merck KGaA",
+          "ticker": "MKC",
+          "listing_country": "DE"
+        },
+        {
+          "name": "Bio-Techne Corporation",
+          "ticker": "TECH",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1889,104 +1993,6 @@
         {
           "name": "Transurban Group",
           "ticker": "TCL",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-303",
-      "headline": "LLOYDS BANKING GROUP COMPLETES £1 BILLION SHARE BUYBACK PROGRAMME",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/lloyds-banking-group-completes-ps1-billion-share-buyback-programme",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T13:09:24Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Lloyds Banking Group completed a significant £1 billion share buyback program.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Lloyds Banking Group completed a significant £1 billion share buyback program.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lloyds Banking Group",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-186",
-      "headline": "PLS: Becoming a substantial holder",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PLS?key=2924-03170190-6A1358654",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T08:18:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "ASX substantial-holder notification for PLS (Pilbara Minerals); filing indicates stake above disclosure threshold, affecting voting power, control dynamics, and strategic positioning, but headline omits buyer identity and stake size.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "ASX substantial-holder notification for PLS (Pilbara Minerals); filing indicates stake above disclosure threshold, affecting voting power, control dynamics, and strategic positioning, but headline omits buyer identity and stake size.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 61,
-      "rank_factors": {
-        "materiality": 61,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 9,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pilbara Minerals",
-          "ticker": "PLS",
           "listing_country": "AU"
         }
       ],
@@ -317109,9 +317115,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 9892490,
-    "news_picked_today": 675,
-    "news_dropped_today": 13797
+    "news_seen_today": 9960447,
+    "news_picked_today": 684,
+    "news_dropped_today": 14100
   },
   "book_momentum": {
     "live_count": 8,
