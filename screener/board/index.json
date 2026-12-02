@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T20:48:36Z",
+  "generated_at": "2026-12-02T20:59:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-335",
@@ -883,6 +883,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-348",
+      "headline": "Saudi PIF signs deal to acquire 25% stake in Red Sea Aluminium Industrial as production targeted for 2027",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/industries/saudi-pif-signs-deal-to-acquire-25-stake-in-red-sea-aluminium-industrial-as-production-targeted-for-2027",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T19:53:57Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Saudi PIF acquires 25% stake in Red Sea Aluminium Industrial, targeting 2027 production, indicating a strategic investment that could affect the company's capital structure and future revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Saudi PIF acquires 25% stake in Red Sea Aluminium Industrial, targeting 2027 production, indicating a strategic investment that could affect the company's capital structure and future revenue.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Red Sea Aluminium Industrial",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1943,60 +1992,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-326",
-      "headline": "Safran in Talks to Buy Night-Vision System Maker Theon at $4 Billion Valuation",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/safran-in-talks-to-buy-night-vision-system-maker-theon-c5ff8fb2?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T14:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "M&A talks between Safran and night-vision maker Theon valued at $4 billion; transaction not yet agreed or closed.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "M&A talks between Safran and night-vision maker Theon valued at $4 billion; transaction not yet agreed or closed.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Safran",
-          "ticker": "SAFR",
-          "listing_country": "FR"
-        },
-        {
-          "name": "Theon",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317108,9 +317103,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10774541,
-    "news_picked_today": 762,
-    "news_dropped_today": 21006
+    "news_seen_today": 10791466,
+    "news_picked_today": 763,
+    "news_dropped_today": 21461
   },
   "book_momentum": {
     "live_count": 8,
