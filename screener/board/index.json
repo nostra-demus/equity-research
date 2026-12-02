@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-02T14:52:12Z",
+  "generated_at": "2026-12-02T15:04:02Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261202-316",
+      "headline": "25-NSE - AES CORP (0000874761) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/874761/000087666126000979/0000876661-26-000979-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-02T14:28:42Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Form 25-NSE delisting notification for AES Corp indicates the company is being delisted from NYSE, triggering a capital-structure and trading-suspension event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Form 25-NSE delisting notification for AES Corp indicates the company is being delisted from NYSE, triggering a capital-structure and trading-suspension event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AES Corp",
+          "ticker": "AES",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261202-308",
       "headline": "Compulsory Delisting of Company",
@@ -1248,6 +1297,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-323",
+      "headline": "MICROTECH MED-B (02235): ANNOUNCEMENT ON NOTIFYING CREDITORS FOR USE OF CAPITAL RESERVE TO MAKE UP FOR LOSSES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202539.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T14:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Company announcing use of capital reserve to offset accumulated losses and notifying creditors—a balance-sheet deterioration and solvency stress signal indicating potential financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Company announcing use of capital reserve to offset accumulated losses and notifying creditors—a balance-sheet deterioration and solvency stress signal indicating potential financial distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microtech Med-B",
+          "ticker": "02235",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-232",
       "headline": "SKYFAME REALTY SKYFAME B3311 SKYFAME B3311B SKYFAME B3111B SKYFAME B3211 SKYFAME B3111 (00059 05311 05379 05567 05602 05855): (1) PROPOSED RESTRUCTURING INVOLVING (i) PROPOSED CAPITAL REORGANISATION; (ii) PROPOSED SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (iii) ACQUISITION; AND (iv) CREDITORS SCHEME; (2) APPLICATION FOR WHITEWASH WAIVER; (3) CONSENT FOR SPECIAL DEAL; AND (4) NOTICE OF SPECIAL GENERAL MEETING",
       "headline_en": null,
@@ -1886,104 +1984,6 @@
           "name": "Impression DHP",
           "ticker": "02695",
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-257",
-      "headline": "FOREST CABIN (02657): VOLUNTARY ANNOUNCEMENT ACQUISITION OF THE \"DR.SKIMO\" BRAND",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202171.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T11:44:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Forest Cabin is acquiring the Dr. Skimo brand to expand its product portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Forest Cabin is acquiring the Dr. Skimo brand to expand its product portfolio.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Forest Cabin",
-          "ticker": "02657",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-104",
-      "headline": "ELK: Elk Range Completes Acquisition of Airstrip & Buster Claims",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ELK?key=2924-03170010-6A1358562",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T03:02:09Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Elk Range completed the acquisition of mining claims, expanding its asset base.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Elk Range completed the acquisition of mining claims, expanding its asset base.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Elk Range",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "small",
@@ -317104,9 +317104,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8847927,
-    "news_picked_today": 591,
-    "news_dropped_today": 12105
+    "news_seen_today": 8870971,
+    "news_picked_today": 607,
+    "news_dropped_today": 12281
   },
   "book_momentum": {
     "live_count": 8,
