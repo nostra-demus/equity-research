@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T16:17:51Z",
+  "generated_at": "2026-12-02T16:24:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-329",
@@ -273650,76 +273650,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7d57e5e54711",
-      "idea_version": "IDEAV-47a59524db6e8a8e",
-      "idea_version_started_at": "2026-12-01T05:25:04Z",
-      "ticker": "DJT",
-      "company": "Trump Media & Technology Group",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Borrowing 450 million dollars against volatile bitcoin holdings to service debt introduces significant balance sheet risk and leverage to cryptocurrency price swings.",
-      "why_now": "The financing arrangement was disclosed on 2026-12-01, highlighting a precarious capital structure.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bfc77aef9c4d"
-      ],
-      "primary_source_event_id": "EVT-bfc77aef9c4d",
-      "source_headlines": [
-        "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC"
-      ],
-      "source_headline": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
-      "source_url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
-      "source_name": "CoinDesk",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T04:24:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T05:25:04Z",
-      "updated_at": "2026-12-01T05:25:04Z",
-      "decay_at": "2026-12-02T16:24:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-3b5b54213a4eb5a5",
       "idea_version_started_at": "2026-12-02T05:07:43Z",
@@ -276640,6 +276570,76 @@
       "surfaced_at": "2026-11-30T16:05:35Z",
       "updated_at": "2026-11-30T16:05:35Z",
       "decay_at": "2026-12-02T00:53:23Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-7d57e5e54711",
+      "idea_version": "IDEAV-47a59524db6e8a8e",
+      "idea_version_started_at": "2026-12-01T05:25:04Z",
+      "ticker": "DJT",
+      "company": "Trump Media & Technology Group",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Borrowing 450 million dollars against volatile bitcoin holdings to service debt introduces significant balance sheet risk and leverage to cryptocurrency price swings.",
+      "why_now": "The financing arrangement was disclosed on 2026-12-01, highlighting a precarious capital structure.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bfc77aef9c4d"
+      ],
+      "primary_source_event_id": "EVT-bfc77aef9c4d",
+      "source_headlines": [
+        "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC"
+      ],
+      "source_headline": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
+      "source_url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
+      "source_name": "CoinDesk",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T04:24:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-01T05:25:04Z",
+      "updated_at": "2026-12-01T05:25:04Z",
+      "decay_at": "2026-12-02T16:24:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280019,9 +280019,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 498,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
         "total_count": 287,
@@ -280029,9 +280029,9 @@
         "hidden_count": 37
       },
       "short": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -280050,6 +280050,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7d57e5e54711",
+        "idea_version": "IDEAV-47a59524db6e8a8e",
+        "idea_version_started_at": "2026-12-01T05:25:04Z",
+        "ticker": "DJT",
+        "company": "Trump Media & Technology Group",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Borrowing 450 million dollars against volatile bitcoin holdings to service debt introduces significant balance sheet risk and leverage to cryptocurrency price swings.",
+        "why_now": "The financing arrangement was disclosed on 2026-12-01, highlighting a precarious capital structure.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bfc77aef9c4d"
+        ],
+        "primary_source_event_id": "EVT-bfc77aef9c4d",
+        "source_headlines": [
+          "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC"
+        ],
+        "source_headline": "Trump Media borrows $450 million against its bitcoin to pay off debt used to buy BTC",
+        "source_url": "https://www.coindesk.com/markets/2026/12/01/trump-media-borrows-usd450-million-against-its-bitcoin-to-pay-off-debt-used-to-buy-btc",
+        "source_name": "CoinDesk",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-01T04:24:06Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-01T05:25:04Z",
+        "updated_at": "2026-12-01T05:25:04Z",
+        "decay_at": "2026-12-02T16:24:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-02T16:24:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fd58b0bc7b1b",
         "idea_version": "IDEAV-5b1af16439b5731c",
@@ -317012,87 +317085,12 @@
         "archived_at": "2026-11-11T08:19:03Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-834405409b8b",
-        "idea_version": "IDEAV-6722edeb07df63c0",
-        "idea_version_started_at": "2026-11-08T05:48:41Z",
-        "ticker": "DJS",
-        "company": "David Jones",
-        "exchange": null,
-        "direction": "short",
-        "pair_with": null,
-        "reason": "David Jones faces rising unpaid bills totaling $100 million, indicating severe financial distress and potential default risk.",
-        "why_now": "The unpaid bills have risen to $100 million, highlighting a current and critical financial situation.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0160816b42b0"
-        ],
-        "primary_source_event_id": "EVT-0160816b42b0",
-        "source_headlines": [
-          "David Jones’ unpaid bills rise to $100m as prospective owners circle"
-        ],
-        "source_headline": "David Jones’ unpaid bills rise to $100m as prospective owners circle",
-        "source_url": "https://www.afr.com/companies/retail/david-jones-unpaid-bills-rise-to-100m-as-prospective-owners-circle-20261108-p61ccx?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T05:30:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T05:48:41Z",
-        "updated_at": "2026-11-08T05:48:41Z",
-        "decay_at": "2026-11-09T17:30:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T05:45:09Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2876,
-    "live_count": 41,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317111,9 +317109,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 9574292,
-    "news_picked_today": 633,
-    "news_dropped_today": 12999
+    "news_seen_today": 9597178,
+    "news_picked_today": 639,
+    "news_dropped_today": 13041
   },
   "book_momentum": {
     "live_count": 8,
