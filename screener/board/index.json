@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T15:15:50Z",
+  "generated_at": "2026-12-02T15:31:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-316",
@@ -1594,6 +1594,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-326",
+      "headline": "Safran in Talks to Buy Night-Vision System Maker Theon at $4 Billion Valuation",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/safran-in-talks-to-buy-night-vision-system-maker-theon-c5ff8fb2?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T14:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "M&A talks between Safran and night-vision maker Theon valued at $4 billion; transaction not yet agreed or closed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "M&A talks between Safran and night-vision maker Theon valued at $4 billion; transaction not yet agreed or closed.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Safran",
+          "ticker": "SAFR",
+          "listing_country": "FR"
+        },
+        {
+          "name": "Theon",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-262",
       "headline": "MBGJINT@EC2706A (28214): Macquarie Bank Limited - Announcement relating to the matters arising from the proposed privatisation and the proposed withdrawal of listing of the Shares by Guotai Junan International Holdings Limited",
       "headline_en": null,
@@ -1938,55 +1992,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-272",
-      "headline": "IMPRESSION DHP (02695): (1) DISCLOSEABLE TRANSACTION - ASSETS ACQUISITION; AND (2) SUPPLEMENTAL ANNOUNCEMENT IN RELATION TO DISCLOSEABLE TRANSACTION - ENTERING INTO THE OPERATION COOPERATION AGREEMENT AND HISTORICAL ACQUISITION OF FIXED ASSETS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202389.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T13:07:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Impression DHP announced a discloseable transaction regarding an assets acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Impression DHP announced a discloseable transaction regarding an assets acquisition.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Impression DHP",
-          "ticker": "02695",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -275649,78 +275654,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cc31e305e62d",
-      "idea_version": "IDEAV-3a839c0fe087d707",
-      "idea_version_started_at": "2026-12-01T05:25:04Z",
-      "ticker": "RAIN",
-      "company": "Rain Industries",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Arsol Aromatics assets for 22 million euros expands the company's specialty chemicals footprint and production capacity in Europe.",
-      "why_now": "The deal was announced on 2026-12-01 and provides immediate inorganic growth for the carbon and chemicals business.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-91f14c846d9d"
-      ],
-      "primary_source_event_id": "EVT-91f14c846d9d",
-      "source_headlines": [
-        "Rain Industries' US arm Rain Carbon to acquire Arsol Aromatics assets for €22 million"
-      ],
-      "source_headline": "Rain Industries' US arm Rain Carbon to acquire Arsol Aromatics assets for €22 million",
-      "source_url": "https://www.cnbctv18.com/market/rain-industries-share-price-us-arm-rain-carbon-to-acquire-arsol-aromatics-assets-20045012.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T03:20:11Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T05:25:04Z",
-      "updated_at": "2026-12-01T05:25:04Z",
-      "decay_at": "2026-12-02T15:20:11Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7dadcfb8aba6",
       "idea_version": "IDEAV-481acb95f460049b",
       "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -277416,6 +277349,78 @@
       "surfaced_at": "2026-11-30T03:21:11Z",
       "updated_at": "2026-11-30T03:21:11Z",
       "decay_at": "2026-12-01T13:52:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-cc31e305e62d",
+      "idea_version": "IDEAV-3a839c0fe087d707",
+      "idea_version_started_at": "2026-12-01T05:25:04Z",
+      "ticker": "RAIN",
+      "company": "Rain Industries",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Arsol Aromatics assets for 22 million euros expands the company's specialty chemicals footprint and production capacity in Europe.",
+      "why_now": "The deal was announced on 2026-12-01 and provides immediate inorganic growth for the carbon and chemicals business.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-91f14c846d9d"
+      ],
+      "primary_source_event_id": "EVT-91f14c846d9d",
+      "source_headlines": [
+        "Rain Industries' US arm Rain Carbon to acquire Arsol Aromatics assets for €22 million"
+      ],
+      "source_headline": "Rain Industries' US arm Rain Carbon to acquire Arsol Aromatics assets for €22 million",
+      "source_url": "https://www.cnbctv18.com/market/rain-industries-share-price-us-arm-rain-carbon-to-acquire-arsol-aromatics-assets-20045012.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T03:20:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-01T05:25:04Z",
+      "updated_at": "2026-12-01T05:25:04Z",
+      "decay_at": "2026-12-02T15:20:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280015,14 +280020,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       },
       "short": {
         "total_count": 266,
@@ -280046,6 +280051,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cc31e305e62d",
+        "idea_version": "IDEAV-3a839c0fe087d707",
+        "idea_version_started_at": "2026-12-01T05:25:04Z",
+        "ticker": "RAIN",
+        "company": "Rain Industries",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of Arsol Aromatics assets for 22 million euros expands the company's specialty chemicals footprint and production capacity in Europe.",
+        "why_now": "The deal was announced on 2026-12-01 and provides immediate inorganic growth for the carbon and chemicals business.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-91f14c846d9d"
+        ],
+        "primary_source_event_id": "EVT-91f14c846d9d",
+        "source_headlines": [
+          "Rain Industries' US arm Rain Carbon to acquire Arsol Aromatics assets for €22 million"
+        ],
+        "source_headline": "Rain Industries' US arm Rain Carbon to acquire Arsol Aromatics assets for €22 million",
+        "source_url": "https://www.cnbctv18.com/market/rain-industries-share-price-us-arm-rain-carbon-to-acquire-arsol-aromatics-assets-20045012.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-01T03:20:11Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-01T05:25:04Z",
+        "updated_at": "2026-12-01T05:25:04Z",
+        "decay_at": "2026-12-02T15:20:11Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-02T15:20:11Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3dc9c83fc019",
         "idea_version": "IDEAV-996a81c19fea5654",
@@ -314178,80 +314258,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-38073b8fc2c5",
-        "idea_version": "IDEAV-ebd8226f88b38473",
-        "idea_version_started_at": "2026-11-10T23:42:15Z",
-        "ticker": "PMT",
-        "company": "Patriot Battery Metals Inc.",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The release of an enhanced feasibility study for the CV5 project improves the project's economics and de-risks the development path.",
-        "why_now": "The study was released on 2026-11-10.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-27e284fd5b1e"
-        ],
-        "primary_source_event_id": "EVT-27e284fd5b1e",
-        "source_headlines": [
-          "PMT: PMT Delivers Enhanced CV5 Lithium-Tantalum Feasibility Study [price-sensitive]"
-        ],
-        "source_headline": "PMT: PMT Delivers Enhanced CV5 Lithium-Tantalum Feasibility Study [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PMT?key=2924-03160378-6A1354511",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-10T22:14:16Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-10T23:42:15Z",
-        "updated_at": "2026-11-10T23:42:15Z",
-        "decay_at": "2026-11-12T10:14:16Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-13T22:25:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-93aee0a73666",
         "idea_version": "IDEAV-2fb9ca0578035525",
         "idea_version_started_at": "2026-11-10T22:24:17Z",
@@ -317085,7 +317091,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2876,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317104,9 +317110,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8984053,
-    "news_picked_today": 609,
-    "news_dropped_today": 12519
+    "news_seen_today": 9142247,
+    "news_picked_today": 619,
+    "news_dropped_today": 12629
   },
   "book_momentum": {
     "live_count": 8,
