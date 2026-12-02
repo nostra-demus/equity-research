@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:42:00Z",
+  "generated_at": "2026-12-02T00:45:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-029",
+      "headline": "VEA: Geelong Refinery - Insurance Claim Progress and October GRM [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.VEA?key=2924-03169796-3A708046",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T21:45:18Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Viva Energy provided an update on insurance claims and October Gross Refining Margin, which directly impacts earnings expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Viva Energy provided an update on insurance claims and October Gross Refining Margin, which directly impacts earnings expectations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Viva Energy Group",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -925,6 +974,55 @@
           "name": "E79 Gold Mines",
           "ticker": null,
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-030",
+      "headline": "GBL: 2026 Field Program Expands Gossan Footprint",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GBL?key=2924-03169902-2A1714396",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T22:59:43Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Global Lithium Resources announced an expansion of its exploration footprint, which is a positive operational development for a junior miner.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 69,
+      "triage_reason": "Global Lithium Resources announced an expansion of its exploration footprint, which is a positive operational development for a junior miner.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Global Lithium Resources",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "small",
@@ -317127,7 +317225,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5555,
+    "inbox_unconsumed": 5557,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -317136,9 +317234,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 704245,
-    "news_picked_today": 28,
-    "news_dropped_today": 236
+    "news_seen_today": 734903,
+    "news_picked_today": 30,
+    "news_dropped_today": 258
   },
   "book_momentum": {
     "live_count": 8,
