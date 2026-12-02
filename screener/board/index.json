@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T04:47:17Z",
+  "generated_at": "2026-12-02T04:49:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -1880,6 +1880,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-133",
+      "headline": "Vodafone Idea shares upgraded by Nomura for 41% upside; here are the key triggers",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/vodafone-idea-shares-upgraded-by-nomura-for-41-upside-here-are-the-key-triggers-20046082.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T04:28:27Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Nomura upgraded Vodafone Idea shares citing a 41% upside potential.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Nomura upgraded Vodafone Idea shares citing a 41% upside potential.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "credit_rating_upgrade",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "credit_rating_upgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vodafone Idea",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-088",
       "headline": "Nvidia’s Jensen Huang warns US chip curbs could strengthen Chinese firm Huawei",
       "headline_en": null,
@@ -1929,55 +1978,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-043",
-      "headline": "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103791.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-01T14:59:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Solartech International announced a share placement, which is dilutive to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Solartech International announced a share placement, which is dilutive to existing shareholders.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 2,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SOLARTECH INT'L",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317812,9 +317812,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4696120,
-    "news_picked_today": 164,
-    "news_dropped_today": 1948
+    "news_seen_today": 4758224,
+    "news_picked_today": 168,
+    "news_dropped_today": 1992
   },
   "book_momentum": {
     "live_count": 8,
