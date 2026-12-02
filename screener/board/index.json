@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-02T12:16:05Z",
+  "generated_at": "2026-12-02T12:25:31Z",
   "inbox": [
     {
-      "inbox_id": "INB-20261202-259",
-      "headline": "B & S INTL HLDG (01705): COMPOSITE DOCUMENT RELATING TO UNCONDITIONAL MANDATORY CASH OFFER BY SOMERLEY CAPITAL LIMITED FOR AND ON BEHALF OF THE OFFEROR TO ACQUIRE ALL THE ISSUED SHARES OF B & S INTERNATIONAL HOLDINGS LTD. (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
+      "inbox_id": "INB-20261202-263",
+      "headline": "B & S INTL HLDG (01705): JOINT ANNOUNCEMENT - DESPATCH OF COMPOSITE DOCUMENT RELATING TO UNCONDITIONAL MANDATORY CASH OFFER BY SOMERLEY CAPITAL LIMITED FOR AND ON BEHALF OF THE OFFEROR TO ACQUIRE ALL THE ISSUED SHARES OF B & S INTERNATIONAL HOLDINGS LTD. (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202203.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202265.pdf",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T11:50:00Z",
+      "found_at": "2026-12-02T12:06:00Z",
       "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "B & S International Holdings Ltd. is subject to an unconditional mandatory cash offer.",
+      "prelim_note": "B & S International Holdings is undergoing a mandatory cash offer following a change in control.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "B & S International Holdings Ltd. is subject to an unconditional mandatory cash offer.",
+      "triage_reason": "B & S International Holdings is undergoing a mandatory cash offer following a change in control.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -40,7 +40,7 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "B & S International Holdings Ltd.",
+          "name": "B & S International Holdings",
           "ticker": "01705",
           "listing_country": "CN"
         }
@@ -276433,78 +276433,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3dc9c83fc019",
-      "idea_version": "IDEAV-996a81c19fea5654",
-      "idea_version_started_at": "2026-12-01T04:08:25Z",
-      "ticker": "09868",
-      "company": "XPeng",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Monthly vehicle delivery results provide a direct read on revenue growth and market share momentum for the EV manufacturer.",
-      "why_now": "The November 2026 delivery data was released on 2026-12-01, allowing for immediate assessment of sales trajectory.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e9e9ce55d884"
-      ],
-      "primary_source_event_id": "EVT-e9e9ce55d884",
-      "source_headlines": [
-        "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026"
-      ],
-      "source_headline": "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100087.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-01T00:25:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T04:08:25Z",
-      "updated_at": "2026-12-01T04:08:25Z",
-      "decay_at": "2026-12-02T12:25:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-89681dc47bf8",
       "idea_version": "IDEAV-20d451d5090a93d5",
       "idea_version_started_at": "2026-12-02T04:07:21Z",
@@ -279999,6 +279927,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3dc9c83fc019",
+      "idea_version": "IDEAV-996a81c19fea5654",
+      "idea_version_started_at": "2026-12-01T04:08:25Z",
+      "ticker": "09868",
+      "company": "XPeng",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Monthly vehicle delivery results provide a direct read on revenue growth and market share momentum for the EV manufacturer.",
+      "why_now": "The November 2026 delivery data was released on 2026-12-01, allowing for immediate assessment of sales trajectory.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e9e9ce55d884"
+      ],
+      "primary_source_event_id": "EVT-e9e9ce55d884",
+      "source_headlines": [
+        "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026"
+      ],
+      "source_headline": "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100087.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-01T00:25:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-01T04:08:25Z",
+      "updated_at": "2026-12-01T04:08:25Z",
+      "decay_at": "2026-12-02T12:25:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-54895abb3017",
       "idea_version": "IDEAV-f8a762e7ae070382",
       "idea_version_started_at": "2026-11-30T01:32:16Z",
@@ -280083,14 +280083,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       },
       "short": {
         "total_count": 266,
@@ -280114,6 +280114,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3dc9c83fc019",
+        "idea_version": "IDEAV-996a81c19fea5654",
+        "idea_version_started_at": "2026-12-01T04:08:25Z",
+        "ticker": "09868",
+        "company": "XPeng",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Monthly vehicle delivery results provide a direct read on revenue growth and market share momentum for the EV manufacturer.",
+        "why_now": "The November 2026 delivery data was released on 2026-12-01, allowing for immediate assessment of sales trajectory.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e9e9ce55d884"
+        ],
+        "primary_source_event_id": "EVT-e9e9ce55d884",
+        "source_headlines": [
+          "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026"
+        ],
+        "source_headline": "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100087.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 86,
+        "newest_source_at": "2026-12-01T00:25:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-01T04:08:25Z",
+        "updated_at": "2026-12-01T04:08:25Z",
+        "decay_at": "2026-12-02T12:25:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-02T12:25:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-379e8afa226d",
         "idea_version": "IDEAV-9d2a6959c249c0dd",
@@ -314245,78 +314320,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-bba477b08d48",
-        "idea_version": "IDEAV-133966263598619c",
-        "idea_version_started_at": "2026-11-11T01:14:09Z",
-        "ticker": "WRN",
-        "company": "Western Copper and Gold",
-        "exchange": "NYSE MKT",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company reported a 20% increase in silver resources at its Elizabeth Hill project to 3.36 million ounces, with 77% now in the indicated category, enhancing the project's valuation.",
-        "why_now": "The resource update was filed via official exchange disclosure on 2026-11-10.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 73,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-fe5617c316d8"
-        ],
-        "primary_source_event_id": "EVT-fe5617c316d8",
-        "source_headlines": [
-          "WCE: Elizabeth Hill Up 20% to 3.36 Moz Ag, 77% Indicated Resource [price-sensitive]"
-        ],
-        "source_headline": "WCE: Elizabeth Hill Up 20% to 3.36 Moz Ag, 77% Indicated Resource [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WCE?key=2924-03160345-6A1354459",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 89,
-        "newest_source_at": "2026-11-10T22:02:56Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-11T01:14:09Z",
-        "updated_at": "2026-11-11T01:14:09Z",
-        "decay_at": "2026-11-12T10:02:56Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-13T22:25:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-93aee0a73666",
         "idea_version": "IDEAV-2fb9ca0578035525",
         "idea_version_started_at": "2026-11-10T22:24:17Z",
@@ -317150,7 +317153,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2876,
-    "live_count": 47,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317169,9 +317172,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8029069,
-    "news_picked_today": 423,
-    "news_dropped_today": 10353
+    "news_seen_today": 8052949,
+    "news_picked_today": 437,
+    "news_dropped_today": 10411
   },
   "book_momentum": {
     "live_count": 8,
