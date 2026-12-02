@@ -1,6 +1,57 @@
 {
-  "generated_at": "2026-12-02T11:39:07Z",
+  "generated_at": "2026-12-02T11:56:25Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261202-258",
+      "headline": "SKYFAME REALTY SKYFAME B3311 SKYFAME B3311B SKYFAME B3111B SKYFAME B3211 SKYFAME B3111 (00059 05311 05379 05567 05602 05855): JOINT ANNOUNCEMENT - DESPATCH OF THE CIRCULAR IN RELATION TO (1) THE PROPOSED RESTRUCTURING INVOLVING (i) PROPOSED CAPITAL REORGANISATION; (ii) PROPOSED SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (iii) ACQUISITION; AND (iv) CREDITORS SCHEME; (2) APPLICATION FOR WHITEWASH WAIVER; (3) CONSENT FOR SPECIAL DEAL; AND (4",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202169.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T11:42:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Skyfame Realty is undergoing a comprehensive restructuring involving capital reorganization, acquisition, and a creditors scheme to address financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Skyfame Realty is undergoing a comprehensive restructuring involving capital reorganization, acquisition, and a creditors scheme to address financial distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "restructuring_layoffs",
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Skyfame Realty",
+          "ticker": "00059",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261202-244",
       "headline": "UB#GJINTRP2706A UB#GJINTRC2707A UB#GJINTRC2707B (53701 59422 59425): Callable Bull/Bear Contracts relating to the existing issued HKD-traded ordinary shares (\"Shares\") of Guotai Junan International Holdings Limited (\"Company\") (Stock Codes: 59422, 59425 and 53701) (\"CBBCs\") issued by UBS AG - Matters arising from the proposed privatisation and the proposed withdrawal of listing of the Shares",
@@ -1236,6 +1287,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-257",
+      "headline": "FOREST CABIN (02657): VOLUNTARY ANNOUNCEMENT ACQUISITION OF THE \"DR.SKIMO\" BRAND",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202171.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T11:44:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Forest Cabin is acquiring the Dr. Skimo brand to expand its product portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Forest Cabin is acquiring the Dr. Skimo brand to expand its product portfolio.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Forest Cabin",
+          "ticker": "02657",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-104",
       "headline": "ELK: Elk Range Completes Acquisition of Airstrip & Buster Claims",
       "headline_en": null,
@@ -1878,105 +1978,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-101",
-      "headline": "SEC Charges Morgan Stanley Entities with Security-Based Swap Reporting Violations",
-      "headline_en": null,
-      "url": "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations",
-      "source_name": "U.S. Securities & Exchange Commission (Press Releases)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-01T21:00:52Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "The SEC has charged Morgan Stanley entities with security-based swap reporting violations, indicating regulatory risk and potential financial penalties.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "The SEC has charged Morgan Stanley entities with security-based swap reporting violations, indicating regulatory risk and potential financial penalties.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Morgan Stanley",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-208",
-      "headline": "25-NSE - Distribution Solutions Group, Inc. (0000703604) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/703604/000135445726001120/0001354457-26-001120-index.htm",
-      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-01T14:05:12Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "SEC 25-NSE delisting notification filed for Distribution Solutions Group, Inc., a primary default/distress event that removes equity-trading access and signals insolvency or regulatory action.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "SEC 25-NSE delisting notification filed for Distribution Solutions Group, Inc., a primary default/distress event that removes equity-trading access and signals insolvency or regulatory action.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 2,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Distribution Solutions Group, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317520,9 +317521,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7642511,
-    "news_picked_today": 393,
-    "news_dropped_today": 10047
+    "news_seen_today": 7812807,
+    "news_picked_today": 403,
+    "news_dropped_today": 10181
   },
   "book_momentum": {
     "live_count": 8,
