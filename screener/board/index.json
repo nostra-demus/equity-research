@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:20:45Z",
+  "generated_at": "2026-12-02T22:24:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-335",
@@ -834,6 +834,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-361",
+      "headline": "Zeta Global Holdings Corp. Enters into Agreement to Acquire Tealium Inc.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/zeta-global-holdings-corp-enters-agreement-acquire-tealium-inc",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T21:59:21Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Zeta Global has entered a definitive agreement to acquire Tealium.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Zeta Global has entered a definitive agreement to acquire Tealium.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zeta Global",
+          "ticker": "ZETA",
+          "listing_country": "US"
+        },
+        {
+          "name": "Tealium",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1943,55 +1997,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-205",
-      "headline": "25-NSE - Valaris Ltd (0000314808) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/314808/000087666126000975/0000876661-26-000975-index.htm",
-      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-01T14:38:04Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "A delisting notification (Form 25-NSE) for Valaris Ltd has been filed with the SEC; delisting affects shareholder trading rights, capital structure access, and signals either financial distress or strategic restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A delisting notification (Form 25-NSE) for Valaris Ltd has been filed with the SEC; delisting affects shareholder trading rights, capital structure access, and signals either financial distress or strategic restructuring.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Valaris Ltd",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317107,9 +317112,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11024415,
-    "news_picked_today": 869,
-    "news_dropped_today": 23155
+    "news_seen_today": 11039794,
+    "news_picked_today": 890,
+    "news_dropped_today": 23182
   },
   "book_momentum": {
     "live_count": 8,
