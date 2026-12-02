@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T09:31:31Z",
+  "generated_at": "2026-12-02T09:42:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-198",
@@ -395,6 +395,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-214",
+      "headline": "25-NSE - Personalis, Inc. (0001527753) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1527753/000135445726001119/0001354457-26-001119-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-01T14:01:38Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Form 25-NSE delisting notification filed for Personalis Inc., indicating removal from Nasdaq listing and capital structure failure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Form 25-NSE delisting notification filed for Personalis Inc., indicating removal from Nasdaq listing and capital structure failure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Personalis, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-150",
       "headline": "Warren Buffett Dies: Berkshire Hathaway CEO Greg Abel Pays Tribute To Legendary Investor, Celebrates His Extraordinary Business Legacy",
       "headline_en": null,
@@ -640,6 +689,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-215",
+      "headline": "Suspension of Debentures of Fortis Healthcare Ltd",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261202-5/20261202-5.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T08:57:16Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Suspension of debentures indicates potential liquidity or compliance issues for the issuer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Suspension of debentures indicates potential liquidity or compliance issues for the issuer.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fortis Healthcare Ltd",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1871,110 +1969,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-174",
-      "headline": "eMudhra shares jump 10% after investor day; company cuts FY27 profit outlook after TLS incident",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/emudhra-share-price-rally-tls-incident-fy27-profit-outlook-private-pki-cybersecurity-growth-strategy-20046317.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T07:36:53Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "eMudhra cuts FY27 profit outlook following a TLS security incident affecting digital-certificate operations; magnitude not stated.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "eMudhra cuts FY27 profit outlook following a TLS security incident affecting digital-certificate operations; magnitude not stated.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 2,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "eMudhra Limited",
-          "ticker": "EMUDHIRA",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-074",
-      "headline": "Personalis, Inc. completed the previously announced merger transactions with Tempus AI, Inc.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/personalis-inc-completed-previously-announced-merger-transactions-tempus-ai-inc",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T01:18:41Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Personalis completed its previously announced merger with Tempus AI.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Personalis completed its previously announced merger with Tempus AI.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Personalis, Inc.",
-          "ticker": "PSNL",
-          "listing_country": "US"
-        },
-        {
-          "name": "Tempus AI, Inc.",
-          "ticker": "TEM",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317592,9 +317586,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6864115,
-    "news_picked_today": 298,
-    "news_dropped_today": 8174
+    "news_seen_today": 6915533,
+    "news_picked_today": 312,
+    "news_dropped_today": 8376
   },
   "book_momentum": {
     "live_count": 8,
