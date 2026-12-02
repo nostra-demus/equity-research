@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T12:03:56Z",
+  "generated_at": "2026-12-02T12:16:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-259",
@@ -1140,6 +1140,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-262",
+      "headline": "MBGJINT@EC2706A (28214): Macquarie Bank Limited - Announcement relating to the matters arising from the proposed privatisation and the proposed withdrawal of listing of the Shares by Guotai Junan International Holdings Limited",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202041.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T11:10:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Macquarie Bank issued an announcement regarding the proposed privatization and delisting of Guotai Junan International Holdings Limited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Macquarie Bank issued an announcement regarding the proposed privatization and delisting of Guotai Junan International Holdings Limited.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Guotai Junan International Holdings Limited",
+          "ticker": "01788",
+          "listing_country": "CN"
+        },
+        {
+          "name": "Macquarie Bank Limited",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-246",
       "headline": "SG#GJINTRC2702A (59292): SG Issuer - Announcement relating to matters arising from the proposed privatisation and the proposed withdrawal of listing of the Shares of Guotai Junan International Holdings Limited",
       "headline_en": null,
@@ -1929,55 +1983,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-256",
-      "headline": "WISEWIN INNOTEC (01489): VOLUNTARY ANNOUNCEMENT - BUSINESS UPDATE SECURING OF TWO COMMERCIAL CONTRACTS IN RELATION TO IT BUSINESS, INCLUDING A CONTRACT VALUED AT OVER HK$15 MILLION",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201997.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T11:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Wisewin Innotec secured two commercial IT contracts valued at over HK$15 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Wisewin Innotec secured two commercial IT contracts valued at over HK$15 million.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Wisewin Innotec Holding Ltd",
-          "ticker": "01489",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317164,9 +317169,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7885417,
-    "news_picked_today": 418,
-    "news_dropped_today": 10190
+    "news_seen_today": 8029069,
+    "news_picked_today": 423,
+    "news_dropped_today": 10353
   },
   "book_momentum": {
     "live_count": 8,
