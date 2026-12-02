@@ -1,0 +1,15 @@
+table,governance_need_or_source,best_available_source,period,confidence_1_to_5,missing,replacement_source,as_of_date,age,stale,impact
+source_coverage_matrix,Board composition,Capital IQ Board Members export,Current snapshot,3,Primary filing missing,2026 DEF 14A,,,,
+source_coverage_matrix,Compensation,None,—,0,Y,2026 DEF 14A,,,,
+source_coverage_matrix,Ownership,None,—,0,Y,2026 DEF 14A plus Forms 3/4/5 and 13D/G,,,,
+source_coverage_matrix,Insider trades,None,—,0,Y,Forms 4/5 or vendor ownership export,,,,
+source_coverage_matrix,Related-party transactions,"Q3 2026 Form 10-Q, Note 9","Sep. 30, 2026",5,N,FY2025 10-K/proxy for annual comparison,,,,
+source_coverage_matrix,Auditor report,None,—,0,Y,FY2025 Form 10-K,,,,
+source_coverage_matrix,Secretarial / compliance report,N/A to US issuer,—,0,N/A,SEC filings / proxy,,,,
+source_coverage_matrix,AGM voting,None,—,0,Y,2026 DEF 14A and 8-K vote results,,,,
+source_coverage_matrix,Capital-allocation history,Capital IQ Financials workbook,FY2021–FY2025,3,Audited corroboration missing,FY2021–FY2025 Form 10-Ks,,,,
+source_coverage_matrix,Legal / regulatory cases,"Q3 2026 Form 10-Q Item 1, management disclosure only","Sep. 30, 2026",4,Independent sweep missing,"SEC, court and regulator sweep",,,,
+data_freshness,Q3 2026 Form 10-Q,,"Quarter ended Sep. 30, 2026",,,,"Filed Nov. 4, 2026",0.9 months,No,"Current RPT, contingencies and controls; not a substitute for annual audit/proxy"
+data_freshness,Q3 2026 earnings call,,Q3 2026,,,,"Nov. 3, 2026",0.9 months,No,Current candor read only
+data_freshness,Capital IQ Board / Professionals exports,,Current snapshot,,,,No inside-document as-of date,Not assessable,Yes—date cannot be confirmed,"Roster usable as vendor lead, not proxy-equivalent proof"
+data_freshness,Capital IQ Financials workbook,,"LTM Sep. 30, 2026 / annual FY2021–FY2025",,,,Nov. 2026 extraction; individual values source-bound in workbook,≤2 months for LTM,No for recency; vendor basis,"Multi-year context, with filing reconciliation required"
