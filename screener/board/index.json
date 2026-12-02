@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T02:13:04Z",
+  "generated_at": "2026-12-02T02:15:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -1287,6 +1287,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-086",
+      "headline": "425 - John Marshall Bancorp, Inc. (0001710482) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1710482/000110465926133355/0001104659-26-133355-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-01T21:15:45Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "John Marshall Bancorp filed a 425 form regarding a business combination communication.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 79,
+      "triage_reason": "John Marshall Bancorp filed a 425 form regarding a business combination communication.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "John Marshall Bancorp, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-027",
       "headline": "MINSHENG EDU (01569): INSIDE INFORMATION ANNOUNCEMENT UPDATE ON ARBITRATION",
       "headline_en": null,
@@ -1915,55 +1964,6 @@
         {
           "name": "Livium",
           "ticker": "LIT",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-060",
-      "headline": "YOW: Yowie Initiates Independent Process to Recover Legacy Loans",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.YOW?key=2924-03169968-6A1358547",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T01:21:53Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Yowie Group is initiating a process to recover legacy loans, which could improve cash position.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "Yowie Group is initiating a process to recover legacy loans, which could improve cash position.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yowie Group",
-          "ticker": "YOW",
           "listing_country": null
         }
       ],
@@ -317734,9 +317734,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2017161,
-    "news_picked_today": 94,
-    "news_dropped_today": 866
+    "news_seen_today": 2047674,
+    "news_picked_today": 95,
+    "news_dropped_today": 889
   },
   "book_momentum": {
     "live_count": 8,
