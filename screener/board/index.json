@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T06:52:06Z",
+  "generated_at": "2026-12-02T07:00:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-151",
@@ -827,6 +827,55 @@
           "name": "APL Apollo Tubes",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-156",
+      "headline": "DTZ: Change of Chief Financial Officer",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DTZ?key=2924-03170107-3A708112",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T06:02:34Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Change of Chief Financial Officer is a material management change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Change of Chief Financial Officer is a material management change.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 0,
+      "rank_factors": {
+        "materiality": 0,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 70,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adbri Ltd",
+          "ticker": "ABC",
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "mid",
@@ -1914,55 +1963,6 @@
           "name": "RML",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-073",
-      "headline": "GRE: 2Moz 4PGE Resource Defined at Munni Munni [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GRE?key=2924-03169761-6A1358481",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-01T21:23:17Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Company defined a 2Moz 4PGE resource at its Munni Munni project, indicating potential asset value increase.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Company defined a 2Moz 4PGE resource at its Munni Munni project, indicating potential asset value increase.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GRE",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "small",
@@ -317801,9 +317801,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6164569,
-    "news_picked_today": 211,
-    "news_dropped_today": 3653
+    "news_seen_today": 6193656,
+    "news_picked_today": 214,
+    "news_dropped_today": 3938
   },
   "book_momentum": {
     "live_count": 8,
