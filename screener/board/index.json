@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:30:16Z",
+  "generated_at": "2026-12-02T00:31:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-001",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-015",
+      "headline": "NICHE-TECH SEMI (08490): INSIDE INFORMATION - ADJOURNMENT OF THE BANKRUPTCY PETITIONS AGAINST THE EXECUTIVE CHAIRMAN AND EXECUTIVE DIRECTORS OF THE COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1202/2026120200031.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T00:21:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "The adjournment of bankruptcy petitions against key executives reduces immediate management and operational risk for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The adjournment of bankruptcy petitions against key executives reduces immediate management and operational risk for the company.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NICHE-TECH SEMI",
+          "ticker": "08490",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -316441,7 +316490,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5541,
+    "inbox_unconsumed": 5542,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -316450,9 +316499,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 459329,
-    "news_picked_today": 14,
-    "news_dropped_today": 154
+    "news_seen_today": 520573,
+    "news_picked_today": 15,
+    "news_dropped_today": 177
   },
   "book_momentum": {
     "live_count": 8,
