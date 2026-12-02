@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T04:07:51Z",
+  "generated_at": "2026-12-02T04:21:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -646,20 +646,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261202-091",
-      "headline": "DOJ Sent Subpoenas to Nvidia for Help in Chip Smuggling Probes",
+      "inbox_id": "INB-20261202-124",
+      "headline": "US DOJ sends subpoenas to Nvidia for help in chip smuggling probes",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/doj-sent-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes",
-      "source_name": "Bloomberg",
+      "url": "https://www.emirates247.com/business/us-doj-sends-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes/8374",
+      "source_name": "Emirates 24|7 — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-02T01:58:59Z",
+      "found_at": "2026-12-02T03:57:00Z",
       "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "The DOJ has issued subpoenas to Nvidia regarding chip smuggling probes, indicating potential regulatory and legal risk.",
+      "prelim_note": "US DOJ issued subpoenas to Nvidia regarding chip smuggling probes, indicating significant regulatory risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 94,
-      "triage_reason": "The DOJ has issued subpoenas to Nvidia regarding chip smuggling probes, indicating potential regulatory and legal risk.",
+      "triage_reason": "US DOJ issued subpoenas to Nvidia regarding chip smuggling probes, indicating significant regulatory risk.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1486,6 +1486,105 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-123",
+      "headline": "Nvidia Healthcare VP Kimberly Powell Placed On Leave Amid Alleged Affair With CEO Jensen Huang",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/nvidia-healthcare-vp-kimberly-powell-placed-on-leave-amid-alleged-affair-with-ceo-jensen-huang",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T03:26:51Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Nvidia VP placed on leave amid scandal involving the CEO, creating management uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Nvidia VP placed on leave amid scandal involving the CEO, creating management uncertainty.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-126",
+      "headline": "Vodafone Idea's Next Growth Triggers: Nomura Flags Tariff Hike, Debt Raise; Upgrades Stock To Buy, Hikes Target",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/vodafone-ideas-next-growth-triggers-nomura-flags-tariff-hike-debt-raise-upgrades-stock-to-buy-hikes-target-12404832#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T02:55:12Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Nomura upgraded Vodafone Idea to Buy citing potential tariff hikes and debt raising plans.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Nomura upgraded Vodafone Idea to Buy citing potential tariff hikes and debt raising plans.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vodafone Idea",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-057",
       "headline": "Quhuo Limited Announced Amendment to Acquisition Agreement and Issuance of Series A Convertible Preferred Shares",
       "headline_en": null,
@@ -1629,6 +1728,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-115",
+      "headline": "\"Willful blindness\": GOP chair rips Nvidia CEO Jensen Huang after 12-hour House grilling",
+      "headline_en": null,
+      "url": "https://www.axios.com/2026/12/02/jensen-huang-nvidia-gop-rebuke-china-smuggling",
+      "source_name": "Axios",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T03:32:29Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Nvidia CEO Jensen Huang faced a 12-hour grilling by Congress regarding corporate governance and operational risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Nvidia CEO Jensen Huang faced a 12-hour grilling by Congress regarding corporate governance and operational risks.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1830,153 +1978,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-093",
-      "headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006365/0001062993-26-006365-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-02T02:08:07Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Saba Capital Management filed an amended 13D, indicating a significant stake and potential activist interest.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Saba Capital Management filed an amended 13D, indicating a significant stake and potential activist interest.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saba Capital Management",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-012",
-      "headline": "Verde Clean Fuels, Inc. Declares Special Cash Dividend of $0.54 Per Share",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/verde-clean-fuels-inc-declares-special-cash-dividend-054-share",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-01T23:50:06Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Verde Clean Fuels declared a special cash dividend of $0.54 per share.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Verde Clean Fuels declared a special cash dividend of $0.54 per share.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Verde Clean Fuels, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-086",
-      "headline": "425 - John Marshall Bancorp, Inc. (0001710482) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1710482/000110465926133355/0001104659-26-133355-index.htm",
-      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-01T21:15:45Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "John Marshall Bancorp filed a 425 form regarding a business combination communication.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "John Marshall Bancorp filed a 425 form regarding a business combination communication.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "John Marshall Bancorp, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317670,9 +317671,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3989316,
-    "news_picked_today": 140,
-    "news_dropped_today": 1684
+    "news_seen_today": 4233340,
+    "news_picked_today": 156,
+    "news_dropped_today": 1740
   },
   "book_momentum": {
     "live_count": 8,
