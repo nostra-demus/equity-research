@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:50:56Z",
+  "generated_at": "2026-12-02T01:00:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -533,6 +533,55 @@
           "name": "AusQuest",
           "ticker": "AQD",
           "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-043",
+      "headline": "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103791.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T14:59:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Solartech International announced a share placement, which is dilutive to existing shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Solartech International announced a share placement, which is dilutive to existing shareholders.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SOLARTECH INT'L",
+          "ticker": null,
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "small",
@@ -1869,55 +1918,6 @@
       "headline_en": null,
       "url": "https://www.globenewswire.com/news-release/2026/12/02/3413588/0/en/pennant-announces-hospice-acquisition-in-oregon.html",
       "source_name": "GlobeNewswire — News about Public Companies",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-02T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "The Pennant Group is expanding its hospice operations through an acquisition in Oregon.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "The Pennant Group is expanding its hospice operations through an acquisition in Oregon.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The Pennant Group",
-          "ticker": "PNTG",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-003",
-      "headline": "Pennant Announces Hospice Acquisition in Oregon | PNTG Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/PNTG/pennant-announces-hospice-acquisition-in-3ja6jz0b01x3.html",
-      "source_name": "Stock Titan — Latest News",
       "input_nature": "company_press_release",
       "found_at": "2026-12-02T00:00:00Z",
       "sweep_file": "screener/inbox/2026-12-02_sweep.json",
@@ -273690,76 +273690,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3f4096d2b5e1",
-      "idea_version": "IDEAV-e16fa6487af983f8",
-      "idea_version_started_at": "2026-11-30T16:05:35Z",
-      "ticker": "ORA",
-      "company": "Ormat Technologies",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of the Coso Geothermal Power Complex for $340 million expands the company's renewable energy generation capacity and footprint in California.",
-      "why_now": "The acquisition was announced on November 30, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8e7944d75925"
-      ],
-      "primary_source_event_id": "EVT-8e7944d75925",
-      "source_headlines": [
-        "Ormat Technologies To Buy Coso Geothermal Power Complex In California For $340 Mln"
-      ],
-      "source_headline": "Ormat Technologies To Buy Coso Geothermal Power Complex In California For $340 Mln",
-      "source_url": "https://www.nasdaq.com/articles/ormat-technologies-buy-coso-geothermal-power-complex-california-340-mln",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T12:53:23Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T16:05:35Z",
-      "updated_at": "2026-11-30T16:05:35Z",
-      "decay_at": "2026-12-02T00:53:23Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-f62e8f55417c",
       "idea_version": "IDEAV-c7dc272205dfb157",
       "idea_version_started_at": "2026-12-01T18:44:58Z",
@@ -276753,6 +276683,76 @@
       "surfaced_at": "2026-11-29T04:07:29Z",
       "updated_at": "2026-11-29T04:07:29Z",
       "decay_at": "2026-11-30T15:58:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-3f4096d2b5e1",
+      "idea_version": "IDEAV-e16fa6487af983f8",
+      "idea_version_started_at": "2026-11-30T16:05:35Z",
+      "ticker": "ORA",
+      "company": "Ormat Technologies",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of the Coso Geothermal Power Complex for $340 million expands the company's renewable energy generation capacity and footprint in California.",
+      "why_now": "The acquisition was announced on November 30, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8e7944d75925"
+      ],
+      "primary_source_event_id": "EVT-8e7944d75925",
+      "source_headlines": [
+        "Ormat Technologies To Buy Coso Geothermal Power Complex In California For $340 Mln"
+      ],
+      "source_headline": "Ormat Technologies To Buy Coso Geothermal Power Complex In California For $340 Mln",
+      "source_url": "https://www.nasdaq.com/articles/ormat-technologies-buy-coso-geothermal-power-complex-california-340-mln",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-11-30T12:53:23Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-30T16:05:35Z",
+      "updated_at": "2026-11-30T16:05:35Z",
+      "decay_at": "2026-12-02T00:53:23Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280633,14 +280633,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 498,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 290,
+        "total_count": 291,
         "shown_count": 250,
-        "hidden_count": 40
+        "hidden_count": 41
       },
       "short": {
         "total_count": 270,
@@ -280664,6 +280664,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3f4096d2b5e1",
+        "idea_version": "IDEAV-e16fa6487af983f8",
+        "idea_version_started_at": "2026-11-30T16:05:35Z",
+        "ticker": "ORA",
+        "company": "Ormat Technologies",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of the Coso Geothermal Power Complex for $340 million expands the company's renewable energy generation capacity and footprint in California.",
+        "why_now": "The acquisition was announced on November 30, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8e7944d75925"
+        ],
+        "primary_source_event_id": "EVT-8e7944d75925",
+        "source_headlines": [
+          "Ormat Technologies To Buy Coso Geothermal Power Complex In California For $340 Mln"
+        ],
+        "source_headline": "Ormat Technologies To Buy Coso Geothermal Power Complex In California For $340 Mln",
+        "source_url": "https://www.nasdaq.com/articles/ormat-technologies-buy-coso-geothermal-power-complex-california-340-mln",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-30T12:53:23Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-30T16:05:35Z",
+        "updated_at": "2026-11-30T16:05:35Z",
+        "decay_at": "2026-12-02T00:53:23Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-02T00:53:23Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-44ce2250c87d",
         "idea_version": "IDEAV-8b5a8e86c4f35155",
@@ -315019,80 +315092,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-9a15ea504d7b",
-        "idea_version": "IDEAV-f3ce2396bba8217a",
-        "idea_version_started_at": "2026-11-10T09:55:29Z",
-        "ticker": "HMC",
-        "company": "Honda Motor",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company raised its full-year profit forecast as the weak yen provides a significant tailwind to export earnings, offsetting costs associated with its EV strategy shift.",
-        "why_now": "The guidance update was released on 2026-11-10.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "fx_rates",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c8fd61ebaeeb"
-        ],
-        "primary_source_event_id": "EVT-c8fd61ebaeeb",
-        "source_headlines": [
-          "Honda raises full-year profit forecast as weak yen trumps costly EV retreat"
-        ],
-        "source_headline": "Honda raises full-year profit forecast as weak yen trumps costly EV retreat",
-        "source_url": "https://asia.nikkei.com/business/automobiles/honda-raises-full-year-profit-forecast-as-weak-yen-trumps-costly-ev-retreat",
-        "source_name": "Nikkei Asia",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-10T07:35:37Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-10T09:55:29Z",
-        "updated_at": "2026-11-10T09:55:29Z",
-        "decay_at": "2026-11-11T19:35:37Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-13T10:47:58Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-f69a276b003b",
         "idea_version": "IDEAV-847c049549bca2de",
         "idea_version_started_at": "2026-11-10T03:26:43Z",
@@ -317705,7 +317704,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2861,
-    "live_count": 44,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317724,9 +317723,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 826709,
-    "news_picked_today": 40,
-    "news_dropped_today": 344
+    "news_seen_today": 979512,
+    "news_picked_today": 44,
+    "news_dropped_today": 412
   },
   "book_momentum": {
     "live_count": 8,
