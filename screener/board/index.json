@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T02:49:21Z",
+  "generated_at": "2026-12-02T02:54:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -587,6 +587,55 @@
           "name": "Adherium",
           "ticker": "ADR",
           "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-098",
+      "headline": "NT 10-K - Pineapple Financial Inc. (0001938109) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1938109/000149315226054841/0001493152-26-054841-index.htm",
+      "source_name": "SEC EDGAR — Latest NT 10-K (Late Annual Filing Notice)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-01T21:05:02Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Company filed a notice of late annual filing, which is a negative governance and operational signal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Company filed a notice of late annual filing, which is a negative governance and operational signal.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pineapple Financial Inc.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1924,55 +1973,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-082",
-      "headline": "LIT: Further A$532k R&D Tax Incentive Rebate for Envirostream [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.LIT?key=2924-03169988-6A1358554",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T01:55:43Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Lithium Australia received a A$532k R&D tax incentive rebate for its Envirostream subsidiary.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "Lithium Australia received a A$532k R&D tax incentive rebate for its Envirostream subsidiary.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lithium Australia NL",
-          "ticker": "LIT",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317737,9 +317737,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2626333,
-    "news_picked_today": 113,
-    "news_dropped_today": 1087
+    "news_seen_today": 2747913,
+    "news_picked_today": 116,
+    "news_dropped_today": 1132
   },
   "book_momentum": {
     "live_count": 8,
