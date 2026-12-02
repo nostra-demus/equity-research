@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:58:46Z",
+  "generated_at": "2026-12-02T23:06:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-389",
@@ -937,6 +937,154 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-403",
+      "headline": "Blue Bird Calls 2027 an Investment Year, Stock Drops 16%: Rapid Earnings Reaction",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/02/blue-bird-calls-2027-an-investment-year-stock-drops-16-rapid-earnings-reaction/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T22:21:26Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Blue Bird stock dropped 16% following an earnings report and guidance update.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Blue Bird stock dropped 16% following an earnings report and guidance update.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Blue Bird",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-398",
+      "headline": "Tilly's Sinks Nearly 27% After Q3 Report: Rapid Earnings Reaction",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tillys-sinks-nearly-27-after-q3-report-rapid-earnings-reaction",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T22:17:29Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Tilly's reported Q3 earnings resulting in a 27% stock price decline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tilly's reported Q3 earnings resulting in a 27% stock price decline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tilly's",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-404",
+      "headline": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/02/c3-ai-pulls-guidance-as-revenue-drops-29-stock-down-20-rapid-earnings-reaction/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T22:10:58Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "C3.ai pulled guidance and reported a 29% revenue drop, causing a 20% stock decline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "C3.ai pulled guidance and reported a 29% revenue drop, causing a 20% stock decline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "C3.ai",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-396",
       "headline": "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part",
       "headline_en": null,
@@ -1833,158 +1981,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-071",
-      "headline": "'Oracle Of Omaha': Warren Buffett, American Investor & Former Berkshire Hathaway CEO, Passes Away At 96",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/oracle-of-omaha-warren-buffett-american-investor-former-berkshire-hathaway-ceo-passes-away-at-96",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T01:22:28Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Warren Buffett, the long-time CEO of Berkshire Hathaway, has passed away at 96.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Warren Buffett, the long-time CEO of Berkshire Hathaway, has passed away at 96.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-056",
-      "headline": "Vista Gold Corp. Receives Interim Court Order for Acquisition by Artemis Gold Inc.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/vista-gold-corp-receives-interim-court-order-acquisition-artemis-gold-inc",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T00:58:27Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Vista Gold Corp. received a court order for its acquisition by Artemis Gold Inc.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vista Gold Corp. received a court order for its acquisition by Artemis Gold Inc.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vista Gold Corp.",
-          "ticker": "VGZ",
-          "listing_country": "US"
-        },
-        {
-          "name": "Artemis Gold Inc.",
-          "ticker": "ARGTF",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-044",
-      "headline": "Warren Buffett, billionaire financier and former Berkshire Hathaway CEO, dies at 96",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/us-news/warren-buffett-berkshire-hathaway-s-oracle-of-omaha-and-billionaire-philanthropist-dies-at-96-11796171920134.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T00:41:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Warren Buffett, the iconic CEO of Berkshire Hathaway, has passed away at age 96.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Warren Buffett, the iconic CEO of Berkshire Hathaway, has passed away at age 96.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317101,9 +317097,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11114857,
-    "news_picked_today": 972,
-    "news_dropped_today": 23868
+    "news_seen_today": 11129751,
+    "news_picked_today": 986,
+    "news_dropped_today": 24118
   },
   "book_momentum": {
     "live_count": 8,
