@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:37:58Z",
+  "generated_at": "2026-12-02T00:42:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-024",
@@ -296,6 +296,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-026",
+      "headline": "A1M: Further High-Grade Copper-Gold at Brumby [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.A1M?key=2924-03169798-6A1358494",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T21:48:58Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "The company reported high-grade copper-gold drill results at its Brumby project, which is price-sensitive information.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "The company reported high-grade copper-gold drill results at its Brumby project, which is price-sensitive information.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aurelia Metals",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-004",
       "headline": "Watermark Utilities Completed Acquisition of Nexus Water Group’s Nevada and Oregon Systems",
       "headline_en": null,
@@ -435,6 +484,55 @@
           "name": "Verde Clean Fuels, Inc.",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-027",
+      "headline": "MINSHENG EDU (01569): INSIDE INFORMATION ANNOUNCEMENT UPDATE ON ARBITRATION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200007.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T22:31:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "The company provided an update regarding ongoing arbitration proceedings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 78,
+      "triage_reason": "The company provided an update regarding ongoing arbitration proceedings.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Minsheng Education",
+          "ticker": null,
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "small",
@@ -1075,6 +1173,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-028",
+      "headline": "IMAGI INT'L (00585): (1) APPOINTMENT OF EXECUTIVE DIRECTOR, CHIEF EXECUTIVE OFFICER OF THE COMPANY; AND (2) APPOINTMENT OF AUTHORISED REPRESENTATIVE OF THE COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120200005.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-01T22:12:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "The company announced the appointment of a new CEO and executive director.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The company announced the appointment of a new CEO and executive director.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "management",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imagi International",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -316980,7 +317127,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5552,
+    "inbox_unconsumed": 5555,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -316989,9 +317136,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 643069,
-    "news_picked_today": 25,
-    "news_dropped_today": 215
+    "news_seen_today": 704245,
+    "news_picked_today": 28,
+    "news_dropped_today": 236
   },
   "book_momentum": {
     "live_count": 8,
