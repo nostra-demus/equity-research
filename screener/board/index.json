@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T22:54:42Z",
+  "generated_at": "2026-12-02T22:58:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-389",
@@ -883,6 +883,104 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-397",
+      "headline": "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/american-outdoor-brands-lifts-guidance-rapid-earnings-reaction",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T22:23:52Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "American Outdoor Brands raised its earnings guidance, which is a direct driver of valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "American Outdoor Brands raised its earnings guidance, which is a direct driver of valuation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "American Outdoor Brands",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261202-396",
+      "headline": "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part",
+      "headline_en": null,
+      "url": "https://www.cbc.ca/news/world/ford-recall-bronco-sport-escape-suv-exhaust-leak-deaths-9.7445531?cmp=rss",
+      "source_name": "CBC — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T22:08:51Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Ford is recalling 800,000 SUVs due to a safety defect linked to fatalities, posing significant legal and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ford is recalling 800,000 SUVs due to a safety defect linked to fatalities, posing significant legal and reputational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ford",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1887,109 +1985,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-339",
-      "headline": "ECA2026-895 - Information Regarding the Business Combination of Inflection Point Acquisition Corp. VII (IPXG/W/U) and Elroy Air, Inc.",
-      "headline_en": null,
-      "url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-895",
-      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T23:00:40Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "SPAC merger announced between Inflection Point Acquisition Corp. VII and Elroy Air, Inc., restructuring the IPXG shareholder base and capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "SPAC merger announced between Inflection Point Acquisition Corp. VII and Elroy Air, Inc., restructuring the IPXG shareholder base and capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Inflection Point Acquisition Corp. VII",
-          "ticker": "IPXG",
-          "listing_country": "US"
-        },
-        {
-          "name": "Elroy Air, Inc.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-323",
-      "headline": "MICROTECH MED-B (02235): ANNOUNCEMENT ON NOTIFYING CREDITORS FOR USE OF CAPITAL RESERVE TO MAKE UP FOR LOSSES",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120202539.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T14:29:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Company announcing use of capital reserve to offset accumulated losses and notifying creditors—a balance-sheet deterioration and solvency stress signal indicating potential financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Company announcing use of capital reserve to offset accumulated losses and notifying creditors—a balance-sheet deterioration and solvency stress signal indicating potential financial distress.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microtech Med-B",
-          "ticker": "02235",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317106,9 +317101,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 11099939,
-    "news_picked_today": 964,
-    "news_dropped_today": 23852
+    "news_seen_today": 11114857,
+    "news_picked_today": 972,
+    "news_dropped_today": 23868
   },
   "book_momentum": {
     "live_count": 8,
