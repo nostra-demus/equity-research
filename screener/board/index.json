@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T07:13:07Z",
+  "generated_at": "2026-12-02T07:13:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-157",
@@ -274404,6 +274404,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b6adbdb15344",
+      "idea_version": "IDEAV-4cffc6587cfd599a",
+      "idea_version_started_at": "2026-12-02T07:13:24Z",
+      "ticker": "KLR",
+      "company": "KLR",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The entry of a new controlling shareholder providing financial support removes immediate insolvency risk and provides a capital injection to stabilize operations.",
+      "why_now": "The filing was released on 2026-12-02, making the financial support package effective immediately.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-433def6fd673"
+      ],
+      "primary_source_event_id": "EVT-433def6fd673",
+      "source_headlines": [
+        "KLR: New Controlling Shareholder and Financial Support [price-sensitive]"
+      ],
+      "source_headline": "KLR: New Controlling Shareholder and Financial Support [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.KLR?key=2924-03170116-2A1714507",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T06:16:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T07:13:24Z",
+      "updated_at": "2026-12-02T07:13:24Z",
+      "decay_at": "2026-12-03T18:16:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-11b6e2c4e611",
       "idea_version": "IDEAV-3a76ac39adbfce6a",
       "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -280561,78 +280632,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-1c92a18b38ae",
-      "idea_version": "IDEAV-417c6453554bbb69",
-      "idea_version_started_at": "2026-11-29T07:17:35Z",
-      "ticker": "BAJAJ-AUTO",
-      "company": "Bajaj Auto",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Stalled wage negotiations and threats of escalation at the Chakan plant, which produces key models like the Pulsar and Avenger, threaten production continuity and margins.",
-      "why_now": "The labor dispute reached a critical escalation point on 2026-11-29, creating immediate operational risk.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4f1781c469c0"
-      ],
-      "primary_source_event_id": "EVT-4f1781c469c0",
-      "source_headlines": [
-        "Bajaj Auto wage talks stall; Chakan workers producing Pulsar, Avenger motorcycles warn of escalation"
-      ],
-      "source_headline": "Bajaj Auto wage talks stall; Chakan workers producing Pulsar, Avenger motorcycles warn of escalation",
-      "source_url": "https://www.thehindubusinessline.com/companies/bajaj-auto-wage-talks-stall-chakan-workers-producing-pulsar-avenger-motorcycles-warn-of-escalation/article71757096.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 87,
-      "newest_source_at": "2026-11-29T07:13:28Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T07:17:35Z",
-      "updated_at": "2026-11-29T07:17:35Z",
-      "decay_at": "2026-11-30T19:13:28Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-54895abb3017",
       "idea_version": "IDEAV-f8a762e7ae070382",
       "idea_version_started_at": "2026-11-30T01:32:16Z",
@@ -280717,9 +280716,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
         "total_count": 284,
@@ -280727,23 +280726,23 @@
         "hidden_count": 34
       },
       "short": {
-        "total_count": 269,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 18
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2269,
-      "oldest_retained_at": "2026-11-07T21:05:28Z",
+      "evicted_count": 2270,
+      "oldest_retained_at": "2026-11-07T21:51:00Z",
       "side_counts": {
         "long": {
           "evicted_count": 1436,
           "oldest_retained_at": "2026-11-10T16:32:07Z"
         },
         "short": {
-          "evicted_count": 835,
-          "oldest_retained_at": "2026-11-07T21:05:28Z"
+          "evicted_count": 836,
+          "oldest_retained_at": "2026-11-07T21:51:00Z"
         }
       }
     },
@@ -284694,8 +284693,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-11-30T19:13:28Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-02T07:13:30Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317785,8 +317784,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2873,
-    "live_count": 52,
+    "surfaced_total": 2874,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
