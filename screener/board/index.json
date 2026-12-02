@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-02T10:59:51Z",
+  "generated_at": "2026-12-02T11:09:46Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261202-244",
+      "headline": "UB#GJINTRP2706A UB#GJINTRC2707A UB#GJINTRC2707B (53701 59422 59425): Callable Bull/Bear Contracts relating to the existing issued HKD-traded ordinary shares (\"Shares\") of Guotai Junan International Holdings Limited (\"Company\") (Stock Codes: 59422, 59425 and 53701) (\"CBBCs\") issued by UBS AG - Matters arising from the proposed privatisation and the proposed withdrawal of listing of the Shares",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201894.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T10:45:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Guotai Junan announced proposed privatisation and withdrawal of listing; major capital-structure event forcing public shareholders to exit or accept buyout.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Guotai Junan announced proposed privatisation and withdrawal of listing; major capital-structure event forcing public shareholders to exit or accept buyout.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Guotai Junan International Holdings Limited",
+          "ticker": "59422",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261202-198",
       "headline": "AUC: Suspension from Quotation [price-sensitive]",
@@ -991,6 +1040,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261202-246",
+      "headline": "SG#GJINTRC2702A (59292): SG Issuer - Announcement relating to matters arising from the proposed privatisation and the proposed withdrawal of listing of the Shares of Guotai Junan International Holdings Limited",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1202/2026120201854.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-02T10:37:00Z",
+      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
+      "prelim_note": "Announcement regarding the proposed privatization and delisting of Guotai Junan International Holdings Limited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Announcement regarding the proposed privatization and delisting of Guotai Junan International Holdings Limited.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Guotai Junan International Holdings",
+          "ticker": "01788",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261202-138",
       "headline": "TCL: Westlink M7 prices A$440m issuance in the AMTN market",
       "headline_en": null,
@@ -1869,104 +1967,6 @@
       },
       "event_types": [
         "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-182",
-      "headline": "Accel sells 70 lakh Swiggy shares, cuts stake to 2.23%",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/stock-markets/accel-sells-70-lakh-swiggy-shares-cuts-stake-to-223-per-cent/article71768208.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T07:31:06Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "Accel sold 7 million shares of Swiggy, reducing its stake to 2.23%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Accel sold 7 million shares of Swiggy, reducing its stake to 2.23%.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Swiggy",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261202-124",
-      "headline": "US DOJ sends subpoenas to Nvidia for help in chip smuggling probes",
-      "headline_en": null,
-      "url": "https://www.emirates247.com/business/us-doj-sends-subpoenas-to-nvidia-for-help-in-chip-smuggling-probes/8374",
-      "source_name": "Emirates 24|7 — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T03:57:00Z",
-      "sweep_file": "screener/inbox/2026-12-02_sweep.json",
-      "prelim_note": "US DOJ issued subpoenas to Nvidia regarding chip smuggling probes, indicating significant regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "US DOJ issued subpoenas to Nvidia regarding chip smuggling probes, indicating significant regulatory risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
         "litigation_enforcement"
       ],
       "issuer_linkage": "primary",
@@ -317519,9 +317519,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7420402,
-    "news_picked_today": 366,
-    "news_dropped_today": 9594
+    "news_seen_today": 7469868,
+    "news_picked_today": 374,
+    "news_dropped_today": 9754
   },
   "book_momentum": {
     "live_count": 8,
