@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T09:50:43Z",
+  "generated_at": "2026-12-02T09:58:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261202-198",
@@ -273210,6 +273210,75 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-8266a1eb873f",
+      "idea_version": "IDEAV-a97ce079238d3183",
+      "idea_version_started_at": "2026-12-02T09:58:24Z",
+      "ticker": "HZO",
+      "company": "MarineMax Inc",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The filing of a 25-NSE delisting notification is a severe signal of potential insolvency or regulatory failure, indicating significant downside risk for equity holders.",
+      "why_now": "The delisting notification was filed on 2026-12-01.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 78,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-51b0fabd9fbb"
+      ],
+      "primary_source_event_id": "EVT-51b0fabd9fbb",
+      "source_headlines": [
+        "25-NSE - MARINEMAX INC (0001057060) (Subject)"
+      ],
+      "source_headline": "25-NSE - MARINEMAX INC (0001057060) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1057060/000087666126000972/0000876661-26-000972-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T14:36:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T09:58:24Z",
+      "updated_at": "2026-12-02T09:58:24Z",
+      "decay_at": "2026-12-03T02:36:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-1aa30151e35e",
       "idea_version": "IDEAV-483d49cc6398909b",
       "idea_version_started_at": "2026-12-01T06:39:39Z",
@@ -279127,150 +279196,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-4c66016b229f",
-      "idea_version": "IDEAV-7f3c9cdb4def03f3",
-      "idea_version_started_at": "2026-11-29T10:27:18Z",
-      "ticker": "ITC",
-      "company": "ITC Ltd",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "British American Tobacco (BAT) is selling its entire stake in ITC Hotels for ₹2,289 crore, which could remove a supportive shareholder and potentially increase supply of ITC shares.",
-      "why_now": "BAT announced its exit from ITC Hotels via a block deal on November 29, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d1462b57bd16"
-      ],
-      "primary_source_event_id": "EVT-d1462b57bd16",
-      "source_headlines": [
-        "BAT To Exit ITC Hotels, Sell Entire Stake In Rs 2,289-Crore Block Deal"
-      ],
-      "source_headline": "BAT To Exit ITC Hotels, Sell Entire Stake In Rs 2,289-Crore Block Deal",
-      "source_url": "https://www.ndtvprofit.com/markets/bat-to-exit-itc-hotels-sell-entire-stake-in-rs-2-289-crore-block-deal-12392091#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-29T09:34:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T10:27:18Z",
-      "updated_at": "2026-11-29T10:27:18Z",
-      "decay_at": "2026-11-30T21:34:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-4e9c5fb8b2bc",
-      "idea_version": "IDEAV-d754ce7cc0e86f95",
-      "idea_version_started_at": "2026-11-29T09:52:10Z",
-      "ticker": "ITC",
-      "company": "ITC Ltd",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "British American Tobacco (BAT) is divesting its entire stake in ITC Hotels via a block deal, removing a significant overhang of potential share sales from the market.",
-      "why_now": "The block deal is valued at Rs 2,289 crore and is occurring immediately, providing a clear catalyst for the stock to trade without the pressure of a major institutional seller.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d1462b57bd16"
-      ],
-      "primary_source_event_id": "EVT-d1462b57bd16",
-      "source_headlines": [
-        "BAT To Exit ITC Hotels, Sell Entire Stake In Rs 2,289-Crore Block Deal"
-      ],
-      "source_headline": "BAT To Exit ITC Hotels, Sell Entire Stake In Rs 2,289-Crore Block Deal",
-      "source_url": "https://www.ndtvprofit.com/markets/bat-to-exit-itc-hotels-sell-entire-stake-in-rs-2-289-crore-block-deal-12392091#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-29T09:34:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T09:52:10Z",
-      "updated_at": "2026-11-29T09:52:10Z",
-      "decay_at": "2026-11-30T21:34:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-d10f4316e67f",
       "idea_version": "IDEAV-8eafc523a2335ea1",
       "idea_version_started_at": "2026-11-29T23:30:38Z",
@@ -280501,33 +280426,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 551,
     "shown_count": 498,
-    "hidden_count": 55,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 35
       },
       "short": {
-        "total_count": 269,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 18
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2273,
-      "oldest_retained_at": "2026-11-07T21:51:00Z",
+      "evicted_count": 2275,
+      "oldest_retained_at": "2026-11-07T22:12:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1438,
-          "oldest_retained_at": "2026-11-10T17:02:31Z"
+          "evicted_count": 1439,
+          "oldest_retained_at": "2026-11-10T17:26:55Z"
         },
         "short": {
-          "evicted_count": 837,
-          "oldest_retained_at": "2026-11-07T21:51:00Z"
+          "evicted_count": 838,
+          "oldest_retained_at": "2026-11-07T22:12:00Z"
         }
       }
     },
@@ -284547,8 +284472,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-11-30T21:34:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-02T09:58:30Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -284622,8 +284547,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-11-30T21:34:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-02T09:58:30Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317567,8 +317492,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2874,
-    "live_count": 47,
+    "surfaced_total": 2875,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317587,9 +317512,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 6941072,
+    "news_seen_today": 7017068,
     "news_picked_today": 331,
-    "news_dropped_today": 8549
+    "news_dropped_today": 8717
   },
   "book_momentum": {
     "live_count": 8,
