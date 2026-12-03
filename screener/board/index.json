@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:18:30Z",
+  "generated_at": "2026-12-03T11:30:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-655",
@@ -275209,6 +275209,75 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-e402cc95df0c",
+      "idea_version": "IDEAV-1c78661a9a037d3a",
+      "idea_version_started_at": "2026-12-03T11:29:45Z",
+      "ticker": "BHP",
+      "company": "BHP Group",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Approval of the Vicuna Stage 1 copper project secures long-term production growth in a critical industrial metal.",
+      "why_now": "The project approval was formally announced via exchange filing on 2026-12-03.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 78,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e68bc9bbc463"
+      ],
+      "primary_source_event_id": "EVT-e68bc9bbc463",
+      "source_headlines": [
+        "BHP: BHP approves Vicuna Stage 1 copper project and investment"
+      ],
+      "source_headline": "BHP: BHP approves Vicuna Stage 1 copper project and investment",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BHP?key=2924-03170541-3A708206",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T02:27:48Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:29:45Z",
+      "updated_at": "2026-12-03T11:29:45Z",
+      "decay_at": "2026-12-04T14:27:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-028c0d923343",
       "idea_version": "IDEAV-5a78627e4b442b91",
       "idea_version_started_at": "2026-12-02T20:07:53Z",
@@ -275274,6 +275343,76 @@
       "surfaced_at": "2026-12-02T20:07:53Z",
       "updated_at": "2026-12-02T20:07:53Z",
       "decay_at": "2026-12-04T01:20:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-0ed1c0cd4edf",
+      "idea_version": "IDEAV-43f8a2f6ec868624",
+      "idea_version_started_at": "2026-12-03T11:29:45Z",
+      "ticker": "VFS",
+      "company": "VinFast",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is burning cash at an unsustainable rate, with losses of $1.05 billion and dwindling reserves, raising significant balance sheet survival concerns.",
+      "why_now": "The financial results were reported on 2026-12-03, highlighting the liquidity crunch.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-765d359006b2"
+      ],
+      "primary_source_event_id": "EVT-765d359006b2",
+      "source_headlines": [
+        "VinFast sells 82,580 cars but loses $1.05 billion as cash reserves drop to 3.9 trillion dong"
+      ],
+      "source_headline": "VinFast sells 82,580 cars but loses $1.05 billion as cash reserves drop to 3.9 trillion dong",
+      "source_url": "https://www.cnbctv18.com/business/companies/vinfast-sells-82580-cars-but-loses-1-05-billion-as-cash-reserves-drop-to-3-9-trillion-dong-20047041.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T03:36:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:29:45Z",
+      "updated_at": "2026-12-03T11:29:45Z",
+      "decay_at": "2026-12-04T15:36:50Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -275770,6 +275909,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-81aca63b0d76",
+      "idea_version": "IDEAV-ce5355831b9d5d65",
+      "idea_version_started_at": "2026-12-03T11:29:45Z",
+      "ticker": "SU",
+      "company": "Suncor Energy",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A $12 billion share repurchase plan provides significant support for earnings per share and signals management confidence in cash flow generation.",
+      "why_now": "The guidance and buyback plan were announced on 2026-12-03.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f6489f53288c"
+      ],
+      "primary_source_event_id": "EVT-f6489f53288c",
+      "source_headlines": [
+        "Suncor Energy Inc. Announces 2027 Guidance and $12 billion Share Repurchase Plan"
+      ],
+      "source_headline": "Suncor Energy Inc. Announces 2027 Guidance and $12 billion Share Repurchase Plan",
+      "source_url": "https://www.nasdaq.com/articles/suncor-energy-inc-announces-2027-guidance-and-12-billion-share-repurchase-plan",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T01:18:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:29:45Z",
+      "updated_at": "2026-12-03T11:29:45Z",
+      "decay_at": "2026-12-04T13:18:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-07f356ae2f72",
       "idea_version": "IDEAV-d69e3e9019124e74",
       "idea_version_started_at": "2026-12-03T11:07:13Z",
@@ -276121,6 +276330,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ac44c5313525",
+      "idea_version": "IDEAV-92474c7c5085a95c",
+      "idea_version_started_at": "2026-12-03T11:29:45Z",
+      "ticker": "DOW",
+      "company": "Downer EDI",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a $200 million contract with NBN Co provides immediate revenue visibility and confirms the company's competitive position in infrastructure services.",
+      "why_now": "The contract award was announced via exchange filing on 2026-12-03.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1890c82f3ed7"
+      ],
+      "primary_source_event_id": "EVT-1890c82f3ed7",
+      "source_headlines": [
+        "DOW: Downer awarded $200 million contract with NBN Co Limited"
+      ],
+      "source_headline": "DOW: Downer awarded $200 million contract with NBN Co Limited",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DOW?key=2924-03170565-2A1714707",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T03:25:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:29:45Z",
+      "updated_at": "2026-12-03T11:29:45Z",
+      "decay_at": "2026-12-04T15:25:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-d12fbea60f39",
       "idea_version": "IDEAV-ed3aea19949bbffb",
       "idea_version_started_at": "2026-12-02T11:59:30Z",
@@ -276330,78 +276610,6 @@
       "surfaced_at": "2026-12-02T05:51:23Z",
       "updated_at": "2026-12-02T05:51:23Z",
       "decay_at": "2026-12-03T16:55:24Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-3ad41fe6a7f3",
-      "idea_version": "IDEAV-93198f4ab67a2ee0",
-      "idea_version_started_at": "2026-12-02T00:05:04Z",
-      "ticker": "BRK.A",
-      "company": "Berkshire Hathaway",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The death of Warren Buffett removes the central figure of the company's capital allocation strategy, introducing significant uncertainty regarding future leadership and investment philosophy.",
-      "why_now": "The event occurred on 2026-12-01 and represents a fundamental change in the company's governance structure.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 24,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b20ddb2c0f27"
-      ],
-      "primary_source_event_id": "EVT-b20ddb2c0f27",
-      "source_headlines": [
-        "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96"
-      ],
-      "source_headline": "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96",
-      "source_url": "https://www.benzinga.com/news/26/12/63777658/billionaire-warren-buffett-legendary-value-investor-and-former-berkshire-hathaway-ceo-dies-at-96",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T23:28:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T00:05:04Z",
-      "updated_at": "2026-12-02T00:05:04Z",
-      "decay_at": "2026-12-03T11:28:10Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -276756,76 +276964,6 @@
       "surfaced_at": "2026-11-30T10:21:26Z",
       "updated_at": "2026-11-30T19:18:53Z",
       "decay_at": "2026-12-02T05:48:43Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-4d9d5475c35c",
-      "idea_version": "IDEAV-494f847a02753ba1",
-      "idea_version_started_at": "2026-11-30T15:39:19Z",
-      "ticker": "CRWD",
-      "company": "CrowdStrike",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "CrowdStrike is acquiring Zscaler for $44 billion, a massive valuation that likely requires significant share issuance or debt, pressuring the acquirer's equity in the near term.",
-      "why_now": "The acquisition was announced today, November 30, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 69,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 23,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-baf461079bc7"
-      ],
-      "primary_source_event_id": "EVT-baf461079bc7",
-      "source_headlines": [
-        "CrowdStrike Just Agreed to Buy Zscaler for $44 Billion. Is the Stock a Buy?"
-      ],
-      "source_headline": "CrowdStrike Just Agreed to Buy Zscaler for $44 Billion. Is the Stock a Buy?",
-      "source_url": "https://www.fool.com/investing/2026/11/30/crowdstrike-to-buy-zscaler-usd44-billion-is-the-stock-a-buy/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T11:12:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T15:39:19Z",
-      "updated_at": "2026-11-30T15:39:19Z",
-      "decay_at": "2026-12-01T23:12:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -277957,77 +278095,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-0d33d5cbe937",
-      "idea_version": "IDEAV-64e8c69d689174f5",
-      "idea_version_started_at": "2026-11-30T18:13:29Z",
-      "ticker": "ZS",
-      "company": "Zscaler",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $44 billion acquisition by CrowdStrike represents a significant premium for Zscaler shareholders.",
-      "why_now": "The deal was announced today, November 30, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 23,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-baf461079bc7"
-      ],
-      "primary_source_event_id": "EVT-baf461079bc7",
-      "source_headlines": [
-        "CrowdStrike Just Agreed to Buy Zscaler for $44 Billion. Is the Stock a Buy?"
-      ],
-      "source_headline": "CrowdStrike Just Agreed to Buy Zscaler for $44 Billion. Is the Stock a Buy?",
-      "source_url": "https://www.fool.com/investing/2026/11/30/crowdstrike-to-buy-zscaler-usd44-billion-is-the-stock-a-buy/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T11:12:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T18:13:29Z",
-      "updated_at": "2026-11-30T18:13:29Z",
-      "decay_at": "2026-12-01T23:12:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-af270a352e32",
       "idea_version": "IDEAV-f0df324029ece395",
       "idea_version_started_at": "2026-12-02T04:33:08Z",
@@ -278164,6 +278231,78 @@
       "surfaced_at": "2026-11-30T23:40:03Z",
       "updated_at": "2026-12-02T11:59:30Z",
       "decay_at": "2026-12-03T04:27:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-3ad41fe6a7f3",
+      "idea_version": "IDEAV-93198f4ab67a2ee0",
+      "idea_version_started_at": "2026-12-02T00:05:04Z",
+      "ticker": "BRK.A",
+      "company": "Berkshire Hathaway",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The death of Warren Buffett removes the central figure of the company's capital allocation strategy, introducing significant uncertainty regarding future leadership and investment philosophy.",
+      "why_now": "The event occurred on 2026-12-01 and represents a fundamental change in the company's governance structure.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 24,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "governance_turnaround",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b20ddb2c0f27"
+      ],
+      "primary_source_event_id": "EVT-b20ddb2c0f27",
+      "source_headlines": [
+        "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96"
+      ],
+      "source_headline": "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96",
+      "source_url": "https://www.benzinga.com/news/26/12/63777658/billionaire-warren-buffett-legendary-value-investor-and-former-berkshire-hathaway-ceo-dies-at-96",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T23:28:10Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T00:05:04Z",
+      "updated_at": "2026-12-02T00:05:04Z",
+      "decay_at": "2026-12-03T11:28:10Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -279395,78 +279534,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-4f848380b7ff",
-      "idea_version": "IDEAV-29b3da03d6ccb5ed",
-      "idea_version_started_at": "2026-11-30T18:13:29Z",
-      "ticker": "CLN",
-      "company": "Clariant",
-      "exchange": "SIX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Acquiring Ashland for $4.7 billion introduces significant execution risk and balance sheet strain, typical of large-scale chemical industry M&A.",
-      "why_now": "The deal was announced today, November 30, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6d2064fc6bfe"
-      ],
-      "primary_source_event_id": "EVT-6d2064fc6bfe",
-      "source_headlines": [
-        "Swiss Chemicals Giant Clariant Acquires Ashland In $4.7 Billion Deal"
-      ],
-      "source_headline": "Swiss Chemicals Giant Clariant Acquires Ashland In $4.7 Billion Deal",
-      "source_url": "https://www.benzinga.com/m-a/26/11/63694408/swiss-chemicals-giant-clariant-acquires-ashland-in-4-7-billion-deal",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T11:24:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T18:13:29Z",
-      "updated_at": "2026-11-30T18:13:29Z",
-      "decay_at": "2026-12-01T23:24:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-79140e320ea4",
       "idea_version": "IDEAV-0fe8ac0ab244935e",
       "idea_version_started_at": "2026-12-01T13:08:43Z",
@@ -280406,37 +280473,112 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 282,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 31
       },
       "short": {
-        "total_count": 271,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 20
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2314,
-      "oldest_retained_at": "2026-11-09T07:03:44Z",
+      "evicted_count": 2317,
+      "oldest_retained_at": "2026-11-09T13:00:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1466,
-          "oldest_retained_at": "2026-11-11T13:41:22Z"
+          "evicted_count": 1467,
+          "oldest_retained_at": "2026-11-11T19:35:37Z"
         },
         "short": {
-          "evicted_count": 850,
-          "oldest_retained_at": "2026-11-09T07:03:44Z"
+          "evicted_count": 852,
+          "oldest_retained_at": "2026-11-09T13:00:00Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3ad41fe6a7f3",
+        "idea_version": "IDEAV-93198f4ab67a2ee0",
+        "idea_version_started_at": "2026-12-02T00:05:04Z",
+        "ticker": "BRK.A",
+        "company": "Berkshire Hathaway",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The death of Warren Buffett removes the central figure of the company's capital allocation strategy, introducing significant uncertainty regarding future leadership and investment philosophy.",
+        "why_now": "The event occurred on 2026-12-01 and represents a fundamental change in the company's governance structure.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 24,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "governance_turnaround",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b20ddb2c0f27"
+        ],
+        "primary_source_event_id": "EVT-b20ddb2c0f27",
+        "source_headlines": [
+          "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96"
+        ],
+        "source_headline": "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96",
+        "source_url": "https://www.benzinga.com/news/26/12/63777658/billionaire-warren-buffett-legendary-value-investor-and-former-berkshire-hathaway-ceo-dies-at-96",
+        "source_name": "Benzinga",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-01T23:28:10Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T00:05:04Z",
+        "updated_at": "2026-12-02T00:05:04Z",
+        "decay_at": "2026-12-03T11:28:10Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T11:28:10Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b2e158570d6f",
         "idea_version": "IDEAV-c6ba885b79d31d35",
@@ -284219,8 +284361,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T23:24:49Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T11:30:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -284292,8 +284434,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T23:12:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T11:30:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -284366,8 +284508,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T23:12:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T11:30:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317387,86 +317529,12 @@
         "archived_at": "2026-11-12T00:06:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-80d8059c8c1e",
-        "idea_version": "IDEAV-d08ff9e70a7989a2",
-        "idea_version_started_at": "2026-11-08T23:24:25Z",
-        "ticker": "AVD",
-        "company": "Avd",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The sudden resignation of a CEO creates a leadership vacuum and typically signals underlying operational or strategic issues.",
-        "why_now": "The resignation was filed on 2026-11-08, creating immediate uncertainty regarding the company's future direction.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-dfd2166384aa"
-        ],
-        "primary_source_event_id": "EVT-dfd2166384aa",
-        "source_headlines": [
-          "AVD: Resignation of CEO [price-sensitive]"
-        ],
-        "source_headline": "AVD: Resignation of CEO [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AVD?key=2924-03159482-2A1709479",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T22:41:46Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T23:24:25Z",
-        "updated_at": "2026-11-08T23:24:25Z",
-        "decay_at": "2026-11-10T10:41:46Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T00:06:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2886,
-    "live_count": 20,
+    "surfaced_total": 2890,
+    "live_count": 23,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317485,7 +317553,7 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1458153,
+    "news_seen_today": 1493670,
     "news_picked_today": 1165,
     "news_dropped_today": 11987
   },
