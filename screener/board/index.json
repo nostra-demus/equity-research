@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-03T02:19:25Z",
+  "generated_at": "2026-12-03T02:31:18Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-246",
+      "headline": "Suncor Energy Inc. Announces 2027 Guidance and $12 billion Share Repurchase Plan",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/suncor-energy-inc-announces-2027-guidance-and-12-billion-share-repurchase-plan",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T01:18:33Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Suncor announces $12 billion share repurchase and forward 2027 guidance; major capital deployment and earnings expectation-setting for a large energy producer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Suncor announces $12 billion share repurchase and forward 2027 guidance; major capital deployment and earnings expectation-setting for a large energy producer.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Suncor Energy Inc.",
+          "ticker": "SU",
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-203",
       "headline": "Salesforce shares slide 11% afterhours after Q4 guidance disappoints street",
@@ -1335,6 +1385,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-243",
+      "headline": "Star Equity Holdings, Inc. Announces Termination of Merger Agreement with Harte Hanks",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/star-equity-holdings-inc-announces-termination-merger-agreement-harte-hanks",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T01:38:28Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Star Equity Holdings terminates merger agreement with Harte Hanks; deal falls through but reason and financial impact unknown.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Star Equity Holdings terminates merger agreement with Harte Hanks; deal falls through but reason and financial impact unknown.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 12,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Star Equity Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-244",
+      "headline": "Ramaco Resources, Inc. Announces 2027 Guidance with Sales Expected to Reach 4.4 – 4.7 Million Tons",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ramaco-resources-inc-announces-2027-guidance-sales-expected-reach-44-47-million-tons",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T01:28:28Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Ramaco Resources announces 2027 sales guidance of 4.4–4.7 million tons; official forward guidance establishes market expectations for a coal/commodity producer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Ramaco Resources announces 2027 sales guidance of 4.4–4.7 million tons; official forward guidance establishes market expectations for a coal/commodity producer.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ramaco Resources, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-134",
       "headline": "Japan's Yanmar buys Norwegian equipment maker in bid to grow fish farming",
       "headline_en": null,
@@ -1820,147 +1968,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-197",
-      "headline": "Oracle Fails to Get Suit Alleging It Misled Bondholders Tossed",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/oracle-fails-to-get-suit-alleging-it-misled-bondholders-tossed",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T19:32:14Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Oracle failed to dismiss a lawsuit alleging it misled bondholders, increasing legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Oracle failed to dismiss a lawsuit alleging it misled bondholders, increasing legal risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-196",
-      "headline": "Italy fines security firm €2M for watching the watchmen",
-      "headline_en": null,
-      "url": "https://www.theregister.com/security/2026/12/02/italy-fines-security-firm-2m-for-watching-the-watchmen/5314041",
-      "source_name": "The Register",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T19:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Italian regulator fined a security firm €2 million for privacy violations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Italian regulator fined a security firm €2 million for privacy violations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 3,
-        "materiality_label_floor": 20,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-237",
-      "headline": "Reborn Coffee, Inc. Receives Nasdaq Notice Regarding Late Filing of Quarterly Report",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/reborn-coffee-inc-receives-nasdaq-notice-regarding-late-filing-quarterly-report",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:58:26Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Reborn Coffee received a Nasdaq notice for a late filing, signaling potential internal control or reporting issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Reborn Coffee received a Nasdaq notice for a late filing, signaling potential internal control or reporting issues.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reborn Coffee",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319054,9 +319061,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 228599,
-    "news_picked_today": 314,
-    "news_dropped_today": 2110
+    "news_seen_today": 263894,
+    "news_picked_today": 324,
+    "news_dropped_today": 2196
   },
   "book_momentum": {
     "live_count": 8,
