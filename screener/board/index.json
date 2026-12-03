@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T08:05:39Z",
+  "generated_at": "2026-12-03T08:12:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -1293,6 +1293,112 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-532",
+      "headline": "Cintas-UniFirst $5.5 Billion Deal to Face FTC Antitrust Suit",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/cintas-unifirst-5-5-billion-deal-to-face-ftc-antitrust-suit",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T18:05:10Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "The FTC is suing to block a $5.5 billion acquisition deal between Cintas and UniFirst.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The FTC is suing to block a $5.5 billion acquisition deal between Cintas and UniFirst.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 9,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cintas",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "UniFirst",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-596",
+      "headline": "Titans of Business Mourn Warren Buffett",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-02/titans-of-business-mourn-warren-buffett-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T17:29:45Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Apparent death or major succession of founder/CEO of Berkshire Hathaway (~$950B mega-cap); material for all BRK shareholders and market structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Apparent death or major succession of founder/CEO of Berkshire Hathaway (~$950B mega-cap); material for all BRK shareholders and market structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "executive_exit",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway",
+          "ticker": "BRK.B",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-358",
       "headline": "VPNF N3012 (04402): Offering Circular and Supplemental Offering Circular - Issue of HK$1,730,000,000 4.340 per cent. Guaranteed Digitally Native Notes due 2030 under Victoria Power Networks (Finance) Pty Ltd EUR5,000,000,000 Guaranteed Euro Medium Term Note Programme",
       "headline_en": null,
@@ -1878,105 +1984,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-140",
-      "headline": "International Paper Company Enters into Separation and Tax Agreements on November 28, 2026",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/international-paper-company-enters-separation-and-tax-agreements-november-28-2026",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T23:49:17Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "International Paper enters into separation and tax agreements on November 28, 2026—a definitive restructuring event affecting capital structure, shareholder rights, and business divisions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "International Paper enters into separation and tax agreements on November 28, 2026—a definitive restructuring event affecting capital structure, shareholder rights, and business divisions.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "International Paper Company",
-          "ticker": "IP",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-362",
-      "headline": "SHIFANG HLDG (01831): REQUISITION FOR A SPECIAL GENERAL MEETING FOR REMOVAL OF DIRECTORS AND APPOINTMENT OF DIRECTORS BY TOPBIG INTERNATIONAL DEVELOPMENT LIMITED AND NOTICE OF SPECIAL GENERAL MEETING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300347.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T04:42:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Named shareholder TOPBIG INTERNATIONAL DEVELOPMENT LIMITED requisitioned a special general meeting to remove and replace directors of SHIFANG HLDG.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Named shareholder TOPBIG INTERNATIONAL DEVELOPMENT LIMITED requisitioned a special general meeting to remove and replace directors of SHIFANG HLDG.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SHIFANG HLDG",
-          "ticker": "01831",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -276467,78 +276474,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5bc732e6ed78",
-      "idea_version": "IDEAV-4c3c1f18e3217daf",
-      "idea_version_started_at": "2026-12-01T20:54:50Z",
-      "ticker": "CNR",
-      "company": "Cornerstone Building Brands",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is initiating a Chapter 11 bankruptcy restructuring process, which typically results in significant equity dilution or total loss for common shareholders.",
-      "why_now": "The company confirmed its intent to file for Chapter 11 on December 1, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-995695e27b2a"
-      ],
-      "primary_source_event_id": "EVT-995695e27b2a",
-      "source_headlines": [
-        "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan"
-      ],
-      "source_headline": "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-01/cd-r-s-cornerstone-eyes-chapter-11-to-execute-restructuring-plan",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T20:07:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T20:54:50Z",
-      "updated_at": "2026-12-01T20:54:50Z",
-      "decay_at": "2026-12-03T08:07:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7dadcfb8aba6",
       "idea_version": "IDEAV-481acb95f460049b",
       "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -278225,6 +278160,78 @@
       "surfaced_at": "2026-11-30T23:40:03Z",
       "updated_at": "2026-12-02T11:59:30Z",
       "decay_at": "2026-12-03T04:27:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-5bc732e6ed78",
+      "idea_version": "IDEAV-4c3c1f18e3217daf",
+      "idea_version_started_at": "2026-12-01T20:54:50Z",
+      "ticker": "CNR",
+      "company": "Cornerstone Building Brands",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is initiating a Chapter 11 bankruptcy restructuring process, which typically results in significant equity dilution or total loss for common shareholders.",
+      "why_now": "The company confirmed its intent to file for Chapter 11 on December 1, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-995695e27b2a"
+      ],
+      "primary_source_event_id": "EVT-995695e27b2a",
+      "source_headlines": [
+        "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan"
+      ],
+      "source_headline": "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-01/cd-r-s-cornerstone-eyes-chapter-11-to-execute-restructuring-plan",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T20:07:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-01T20:54:50Z",
+      "updated_at": "2026-12-01T20:54:50Z",
+      "decay_at": "2026-12-03T08:07:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280399,9 +280406,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -280409,9 +280416,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -280430,6 +280437,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5bc732e6ed78",
+        "idea_version": "IDEAV-4c3c1f18e3217daf",
+        "idea_version_started_at": "2026-12-01T20:54:50Z",
+        "ticker": "CNR",
+        "company": "Cornerstone Building Brands",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is initiating a Chapter 11 bankruptcy restructuring process, which typically results in significant equity dilution or total loss for common shareholders.",
+        "why_now": "The company confirmed its intent to file for Chapter 11 on December 1, 2026.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-995695e27b2a"
+        ],
+        "primary_source_event_id": "EVT-995695e27b2a",
+        "source_headlines": [
+          "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan"
+        ],
+        "source_headline": "CD&R’s Cornerstone Eyes Chapter 11 to Execute Restructuring Plan",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-01/cd-r-s-cornerstone-eyes-chapter-11-to-execute-restructuring-plan",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-01T20:07:04Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-01T20:54:50Z",
+        "updated_at": "2026-12-01T20:54:50Z",
+        "decay_at": "2026-12-03T08:07:04Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T08:07:04Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-8df21e6ff20c",
         "idea_version": "IDEAV-84085047f5e1a572",
@@ -317383,87 +317465,12 @@
         "archived_at": "2026-11-12T00:06:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-e92c01041db0",
-        "idea_version": "IDEAV-b8b4bb3386105a31",
-        "idea_version_started_at": "2026-11-08T18:55:39Z",
-        "ticker": "2222",
-        "company": "Saudi Arabian Oil Co (Aramco)",
-        "exchange": "TADAWUL",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A direct security threat to the company's Riyadh headquarters introduces significant operational risk and a potential geopolitical risk premium on the equity.",
-        "why_now": "The targeting of the headquarters by Houthi forces was reported on November 8, 2026, creating an immediate security overhang.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "macro_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e82fb271bbcb"
-        ],
-        "primary_source_event_id": "EVT-e82fb271bbcb",
-        "source_headlines": [
-          "Houthis target Aramco’s Riyadh headquarters"
-        ],
-        "source_headline": "Houthis target Aramco’s Riyadh headquarters",
-        "source_url": "https://www.afr.com/politics/federal/houthis-target-aramco-s-riyadh-headquarters-20261109-p61cft?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-08T14:20:15Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-08T04:38:46Z",
-        "updated_at": "2026-11-08T18:55:39Z",
-        "decay_at": "2026-11-10T02:20:15Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-11T15:44:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2883,
-    "live_count": 24,
+    "live_count": 23,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317482,9 +317489,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 949194,
-    "news_picked_today": 854,
-    "news_dropped_today": 9778
+    "news_seen_today": 957762,
+    "news_picked_today": 971,
+    "news_dropped_today": 10021
   },
   "book_momentum": {
     "live_count": 8,
