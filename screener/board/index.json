@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T03:12:19Z",
+  "generated_at": "2026-12-03T03:17:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-253",
@@ -786,6 +786,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-293",
+      "headline": "Olam Agri opens first biofuels manufacturing site in India with US$75 million expansion",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/olam-agri-opens-first-biofuels-manufacturing-site-india-us75-million-expansion",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T02:39:21Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Olam Agri opened its first biofuels manufacturing site in India backed by a US$75 million expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Olam Agri opened its first biofuels manufacturing site in India backed by a US$75 million expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Olam Agri",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-269",
       "headline": "Apple wins UK top court case overturning US$502 million patent fee",
       "headline_en": null,
@@ -1436,6 +1486,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-301",
+      "headline": "고려아연 905억 투자한 여행사 30억에 매각…사실상 전액 손실",
+      "headline_en": "Korea Zinc sells travel agency it invested 90.5 billion won in for 3 billion won... effectively a total loss",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282803",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T02:31:43Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Korea Zinc sold a travel agency for 3 billion won after a 90.5 billion won investment, resulting in a near-total loss and significant impairment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Korea Zinc sold a travel agency for 3 billion won after a 90.5 billion won investment, resulting in a near-total loss and significant impairment.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Korea Zinc",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-202",
       "headline": "We’re cutting our Salesforce price target after good, but not perfect guidance",
       "headline_en": null,
@@ -1875,104 +1974,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-243",
-      "headline": "Star Equity Holdings, Inc. Announces Termination of Merger Agreement with Harte Hanks",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/star-equity-holdings-inc-announces-termination-merger-agreement-harte-hanks",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T01:38:28Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Star Equity Holdings terminates merger agreement with Harte Hanks; deal falls through but reason and financial impact unknown.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Star Equity Holdings terminates merger agreement with Harte Hanks; deal falls through but reason and financial impact unknown.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 12,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Star Equity Holdings, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-244",
-      "headline": "Ramaco Resources, Inc. Announces 2027 Guidance with Sales Expected to Reach 4.4 – 4.7 Million Tons",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/ramaco-resources-inc-announces-2027-guidance-sales-expected-reach-44-47-million-tons",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T01:28:28Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Ramaco Resources announces 2027 sales guidance of 4.4–4.7 million tons; official forward guidance establishes market expectations for a coal/commodity producer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Ramaco Resources announces 2027 sales guidance of 4.4–4.7 million tons; official forward guidance establishes market expectations for a coal/commodity producer.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ramaco Resources, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319062,9 +319063,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 390873,
-    "news_picked_today": 395,
-    "news_dropped_today": 2509
+    "news_seen_today": 424796,
+    "news_picked_today": 431,
+    "news_dropped_today": 2641
   },
   "book_momentum": {
     "live_count": 8,
