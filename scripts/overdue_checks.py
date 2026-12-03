@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""Checks AS (forecast-ledger overdue) and AW (kill-criteria overdue): CLAUDE.md §19 — "a forecast
-that cannot be checked later is not a forecast" — and §8, which holds a kill criterion to the same
-discipline ("a required test the thesis must survive," not a closing caveat).
+"""Checks AS (forecast-ledger overdue), AW (kill-criteria overdue) and BR (forecast-resolution
+reversal): CLAUDE.md §19 — "a forecast that cannot be checked later is not a forecast" and "the engine
+must be able to learn from being wrong" — §8, which holds a kill criterion to the same discipline ("a
+required test the thesis must survive," not a closing caveat), and §3/§20, which forbid a later review
+silently reversing an earlier confirmed/falsified verdict (a changed verdict is an error to CLASSIFY and
+own, never to erase).
 
 Side-effect-free, importable, doctrine logic — extracted from `scripts/eval.py` so the SAME
 detection functions can run in more than one place, the same closure already done for the §10
@@ -141,42 +144,63 @@ def _review_version(name):
     m = re.search(r"_v(\d+)\.json$", str(name or ""), re.I)
     return int(m.group(1)) if m else 1
 
-def review_forecast_links(forecast_ledger, reviews):
-    """{ledger index: {"status", "review_date", "earlier_resolution": (status, date) | None}} for every
-    ledger entry some review row deliberately refers to. `reviews` is a list of parsed review dicts; an
-    optional `_basename` key orders same-day append-only corrections (`_v2`). Pure; never raises on
-    malformed input (a malformed row is simply unlinked)."""
-    if not isinstance(forecast_ledger, list) or not isinstance(reviews, list):
-        return {}
-    n = len(forecast_ledger)
+def _sentence_indexes(forecast_ledger):
+    """Shared ledger→review matching indexes (DRY): the row count plus the exact-text and unique-sentence
+    maps that `_forecast_row_target` resolves a review row against. Used by `review_forecast_links` (check
+    AS) and `eval_br_forecast_resolution_reversal` (check BR) so both join a review to a ledger entry by
+    the one conservative rule. Non-list input yields empty maps (n=0)."""
+    fl = forecast_ledger if isinstance(forecast_ledger, list) else []
+    n = len(fl)
     normalized_predictions = [
-        _review_norm(e.get("prediction")) if isinstance(e, dict) else "" for e in forecast_ledger]
+        _review_norm(e.get("prediction")) if isinstance(e, dict) else "" for e in fl]
     counts = {}
     for k in normalized_predictions:
         if k:
             counts[k] = counts.get(k, 0) + 1
     by_sentence = unique_forecast_sentence_targets(normalized_predictions)
-    by_text = {}
-    for i, k in enumerate(normalized_predictions):
-        if k and counts[k] == 1:
-            by_text[k] = i
+    by_text = {k: i for i, k in enumerate(normalized_predictions) if k and counts[k] == 1}
+    return n, by_text, by_sentence
+
+
+def _forecast_row_target(row, n, by_text, by_sentence):
+    """The 0-based ledger index a single `forecast_results` row resolves to, or None. The conservative
+    join documented above: explicit 1-based `forecast_index`, then identical unique prediction text, then
+    a deliberate `forecast #N` token, then the unique-sentence-key fallback. No positional guess."""
+    if not isinstance(row, dict):
+        return None
+    idx = row.get("forecast_index")
+    # integral float accepted for parity with the TS port (JSON `2.0` is the number 2 in JS)
+    if isinstance(idx, float) and idx.is_integer():
+        idx = int(idx)
+    if isinstance(idx, int) and not isinstance(idx, bool) and 1 <= idx <= n:
+        return idx - 1
+    k = _review_norm(row.get("prediction"))
+    if k in by_text:
+        return by_text[k]
+    m = _REF_RE.search(k)
+    if m:
+        j = int(m.group(1) or m.group(2))
+        if 1 <= j <= n:
+            return j - 1
+    return by_sentence.get(forecast_sentence_key(k))
+
+
+def review_forecast_links(forecast_ledger, reviews):
+    """{ledger index: {"status", "review_date", "earlier_resolution": (status, date) | None}} for every
+    ledger entry some review row deliberately refers to. `reviews` is a list of parsed review dicts; an
+    optional `_basename` key orders same-day append-only corrections (`_v2`). Pure; never raises on
+    malformed input (a malformed row is simply unlinked).
+
+    `earlier_resolution` carries ONLY a resolved→UNRESOLVED walk-back (a settled forecast re-opened or
+    downgraded to `not assessable`): the moment the latest status is itself resolved it is cleared, so a
+    resolved→resolved *reversal* (confirmed↔falsified) is invisible here by design — that one is check
+    BR's job (`eval_br_forecast_resolution_reversal`), which this function must not change."""
+    if not isinstance(forecast_ledger, list) or not isinstance(reviews, list):
+        return {}
+    n, by_text, by_sentence = _sentence_indexes(forecast_ledger)
 
     def _target(row):
-        idx = row.get("forecast_index")
-        # integral float accepted for parity with the TS port (JSON `2.0` is the number 2 in JS)
-        if isinstance(idx, float) and idx.is_integer():
-            idx = int(idx)
-        if isinstance(idx, int) and not isinstance(idx, bool) and 1 <= idx <= n:
-            return idx - 1
-        k = _review_norm(row.get("prediction"))
-        if k in by_text:
-            return by_text[k]
-        m = _REF_RE.search(k)
-        if m:
-            j = int(m.group(1) or m.group(2))
-            if 1 <= j <= n:
-                return j - 1
-        return by_sentence.get(forecast_sentence_key(k))
+        return _forecast_row_target(row, n, by_text, by_sentence)
 
     revs = [r for r in reviews if isinstance(r, dict)]
     revs.sort(key=lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
@@ -261,6 +285,100 @@ def eval_as_forecast_overdue(forecast_ledger, today, reviews=None):
                                                    "date": link["earlier_resolution"][1] or None}
         out.append(item)
     return out
+
+# ---- check BR: forecast resolution reversal (the learning loop's honesty test) ----------------------
+# A forecast's DIRECTIONAL verdict can reverse between outcome reviews — one review calls it `confirmed`,
+# a later review calls it `falsified` (or vice-versa). Both endpoints are "resolved", so check AS (which
+# only re-flags a forecast whose LATEST read is unresolved) never sees it, and the calibrator scores the
+# LATEST review (scripts/calibrate.py `latest_review`). The net effect: a later review can silently rewrite
+# a recorded MISS into a HIT — removing a 0 from the Brier sample and flattering the scoreboard — with no
+# trace. This is the exact failure §19 exists to prevent ("the engine must be able to learn from being
+# wrong"): a forecast the engine quietly un-fails is a forecast it never learns from. §3 forbids averaging
+# away contradictions; §20 says a changed verdict is an error to CLASSIFY, not to erase. A review is
+# ALLOWED to reverse a prior verdict — new evidence genuinely flips calls — but it must OWN the reversal:
+# the reversing forecast_results row carries `supersedes_prior_resolution` naming the earlier read and why
+# it changed (a §20 error class). Acknowledged → a documented correction (good). Unacknowledged → a silent
+# contradiction a human must adjudicate. Only confirmed↔falsified count; expired/void/withdrawn/superseded
+# are administrative closes, not an opposite factual verdict, and are out of scope (no false positives).
+_BR_DIRECTIONAL = ("confirmed", "falsified")
+
+def _br_acknowledged(row):
+    """True iff a reversing `forecast_results` row documents its reversal: a `supersedes_prior_resolution`
+    object carrying a non-empty free-text `reason` (why the earlier verdict changed). Presence + a real
+    reason only — the human (and /research:verify-evidence) judge whether the reason is sound; the machine
+    only insists the reversal is OWNED rather than silent."""
+    if not isinstance(row, dict):
+        return False
+    sup = row.get("supersedes_prior_resolution")
+    if not isinstance(sup, dict):
+        return False
+    reason = sup.get("reason")
+    return isinstance(reason, str) and any(ch.isalnum() for ch in reason)
+
+def eval_br_forecast_resolution_reversal(forecast_ledger, reviews):
+    """Check BR. Returns None (ledger/reviews absent or malformed → inapplicable) or a list of findings,
+    one per directional reversal (confirmed→falsified or falsified→confirmed) across a run's STANDING
+    outcome reviews. Pure — no clock, no I/O. Each finding:
+
+        {ledger_index, from_status, from_date, to_status, to_date, acknowledged, description}
+
+    `acknowledged` is True when the reversing review row owns the flip via `supersedes_prior_resolution`
+    (an auditable, documented self-correction — the engine openly changing its mind, which is the DESIRED
+    behaviour, not a defect). An unacknowledged reversal is a silent contradiction a human must adjudicate.
+    ADVISORY by construction, exactly like checks AS/AW (the §19 overdue family): outcome reviews are the
+    data stream (`frameworks/DECISION_LEDGER.md` §25 — committed straight to `main`, never behind the code
+    CI gate), so BR surfaces the reversal for adjudication; it never turns a code PR red for a review-data
+    defect. The forward fix is the authoring rule in /research:review-decisions.
+
+    `reviews` is a list of parsed review dicts (each optionally carrying `_basename` to order same-day
+    `_vN` corrections). Same conservative ledger join as check AS. Among same (review_date, review_window)
+    only the highest `_vN` correction stands — a `_v2` that corrects a `_v1` is the append-only correction
+    mechanism, not an unacknowledged reversal."""
+    if forecast_ledger is not None and not isinstance(forecast_ledger, list):
+        return None
+    if not isinstance(reviews, list):
+        return None
+    fl = forecast_ledger or []
+    n, by_text, by_sentence = _sentence_indexes(fl)
+    revs = [r for r in reviews if isinstance(r, dict)]
+    # Collapse same-date/same-window correction versions to the highest _vN (the standing review).
+    revs.sort(key=lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
+                             str(r.get("_basename") or "")))
+    standing = {}
+    for r in revs:
+        standing[(str(r.get("review_date") or ""), _review_norm(r.get("review_window")))] = r
+    srevs = sorted(standing.values(),
+                   key=lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
+                                  str(r.get("_basename") or "")))
+    last_dir = {}  # ledger index -> (directional status, review_date) most recently recorded
+    findings = []
+    for r in srevs:
+        date = str(r.get("review_date") or "")
+        rows = r.get("forecast_results")
+        if not isinstance(rows, list):
+            continue
+        for row in rows:
+            i = _forecast_row_target(row, n, by_text, by_sentence)
+            if i is None:
+                continue
+            st = _review_norm(row.get("status"))
+            if st not in _BR_DIRECTIONAL:
+                continue
+            prev = last_dir.get(i)
+            if prev and prev[0] != st:
+                ack = _br_acknowledged(row)
+                pred = str((fl[i].get("prediction") if isinstance(fl[i], dict) else "") or "")[:110]
+                desc = (f"forecast_ledger[{i}] resolution reversed — the {prev[1] or 'undated'} review "
+                        f"recorded '{prev[0]}', the {date or 'undated'} review recorded '{st}'")
+                desc += (" (acknowledged via supersedes_prior_resolution)" if ack
+                         else "; the later review overwrites the earlier verdict with no "
+                              "supersedes_prior_resolution — a silent contradiction, adjudicate (§3/§20)")
+                desc += f": {pred}"
+                findings.append({"ledger_index": i, "from_status": prev[0], "from_date": prev[1] or None,
+                                 "to_status": st, "to_date": date or None, "acknowledged": ack,
+                                 "description": desc})
+            last_dir[i] = (st, date)
+    return findings
 
 def _kc_monitor_text(entry):
     if isinstance(entry, dict):
