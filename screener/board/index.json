@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:04:08Z",
+  "generated_at": "2026-12-03T04:05:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -149,6 +149,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-345",
+      "headline": "US targets Pakistan’s UBL over alleged $775 million transfers linked to Iranian shadow banking",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/world/us-targets-pakistans-ubl-over-alleged-775-million-transfers-linked-to-iranian-shadow-banking/article71771729.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T03:31:32Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "US regulators are targeting United Bank Limited over $775 million in alleged illicit transfers, posing significant operational and compliance risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "US regulators are targeting United Bank Limited over $775 million in alleged illicit transfers, posing significant operational and compliance risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "United Bank Limited",
+          "ticker": null,
+          "listing_country": "PK"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-326",
       "headline": "Mitsui Unveils $37 Billion Plan to Boost Investments, Dividends",
       "headline_en": null,
@@ -243,6 +293,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-350",
+      "headline": "US Moves To Cut Dollar Access For Pakistan's UBL UAE Branches Over Alleged $775 Million To Iranian Shadow Banking Networks",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/us-moves-to-cut-dollar-access-for-pakistans-ubl-uae-branches-over-alleged-775-million-to-iranian-shadow-banking-networks",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T03:08:03Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "US action to restrict dollar access for UBL branches over $775 million in alleged illicit transfers is a major regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "US action to restrict dollar access for UBL branches over $775 million in alleged illicit transfers is a major regulatory risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "United Bank Limited",
+          "ticker": null,
+          "listing_country": "PK"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -879,6 +979,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-347",
+      "headline": "Fernandes Says AirAsia in Talks for $1 Billion Funding",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-03/fernandes-says-airasia-in-talks-for-1-billion-funding-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T03:36:30Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "AirAsia is in talks for a $1 billion funding round, a significant capital event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "AirAsia is in talks for a $1 billion funding round, a significant capital event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AirAsia",
+          "ticker": null,
+          "listing_country": "MY"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1832,154 +1981,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-217",
-      "headline": "Tata Steel to retain high-margin businesses in revised APL Apollo deal",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/tata-steel-to-retain-high-margin-businesses-in-revised-apl-apollo-deal/articleshow/136396382.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T01:13:05Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Tata Steel is restructuring its APL Apollo deal to retain high-margin businesses.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Tata Steel is restructuring its APL Apollo deal to retain high-margin businesses.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Steel",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-133",
-      "headline": "Tata Steel keeps expansion plans on track despite scaling back APL Apollo deal",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/tata-steel-apl-apollo-revised-deal-update-11796202032828.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:30:03Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Tata Steel is maintaining its capex expansion plans while confirming the termination of a specific acquisition deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Tata Steel is maintaining its capex expansion plans while confirming the termination of a specific acquisition deal.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Steel",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-247",
-      "headline": "VNT: Ventia awarded new fibre upgrade contract with NBN Co. [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.VNT?key=2924-03170542-2A1714693",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T02:28:03Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Ventia secured a new fibre upgrade contract with NBN Co, representing a material commercial win.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Ventia secured a new fibre upgrade contract with NBN Co, representing a material commercial win.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ventia",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318279,9 +318280,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 535620,
-    "news_picked_today": 496,
-    "news_dropped_today": 3080
+    "news_seen_today": 546435,
+    "news_picked_today": 505,
+    "news_dropped_today": 3095
   },
   "book_momentum": {
     "live_count": 8,
