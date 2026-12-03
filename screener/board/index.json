@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T03:05:54Z",
+  "generated_at": "2026-12-03T03:08:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-253",
@@ -1635,6 +1635,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-288",
+      "headline": "S-1MEF - Reformation Inc. (0001787117) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1787117/000162828026076886/0001628280-26-076886-index.htm",
+      "source_name": "SEC EDGAR — Latest S-1 (IPO Registration)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-03T02:35:44Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Reformation Inc. has filed an S-1 registration statement for an IPO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Reformation Inc. has filed an S-1 registration statement for an IPO.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reformation Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-212",
       "headline": "ADX: Security Class Reinstatement to Quotation - ADXOC [price-sensitive]",
       "headline_en": null,
@@ -1924,55 +1973,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-134",
-      "headline": "Japan's Yanmar buys Norwegian equipment maker in bid to grow fish farming",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/business-deals/japan-s-yanmar-buys-norwegian-equipment-maker-in-bid-to-grow-fish-farming",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:36:32Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Yanmar is acquiring a Norwegian equipment maker to expand its footprint in the aquaculture sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Yanmar is acquiring a Norwegian equipment maker to expand its footprint in the aquaculture sector.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yanmar",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319062,9 +319062,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 379430,
-    "news_picked_today": 391,
-    "news_dropped_today": 2489
+    "news_seen_today": 390873,
+    "news_picked_today": 395,
+    "news_dropped_today": 2509
   },
   "book_momentum": {
     "live_count": 8,
