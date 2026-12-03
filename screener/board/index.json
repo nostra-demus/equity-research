@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-03T10:31:40Z",
+  "generated_at": "2026-12-03T10:48:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-655",
+      "headline": "FIRST CAP GP (01269): INSIDE INFORMATION - UPDATE ON PROPOSED DEBT RESTRUCTURING - SCHEME CONVENING HEARING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301843.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-03T10:11:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "HK exchange filing confirms First Capital Group convening formal debt-restructuring scheme hearing, a solvency or going-concern event materially affecting capital structure and creditor terms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "HK exchange filing confirms First Capital Group convening formal debt-restructuring scheme hearing, a solvency or going-concern event materially affecting capital structure and creditor terms.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "First Capital Group Limited",
+          "ticker": "01269",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-654",
       "headline": "MAXNERVA TECH (01037): (1) SPA COMPLETION (2) MANDATORY CONDITIONAL CASH OFFERS FOR MAXNERVA TECHNOLOGY SERVICES LIMITED AND (3) RESIGNATION OF A NON-EXECUTIVE DIRECTOR",
@@ -1937,62 +1986,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-532",
-      "headline": "Cintas-UniFirst $5.5 Billion Deal to Face FTC Antitrust Suit",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/cintas-unifirst-5-5-billion-deal-to-face-ftc-antitrust-suit",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T18:05:10Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "The FTC is suing to block a $5.5 billion acquisition deal between Cintas and UniFirst.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "The FTC is suing to block a $5.5 billion acquisition deal between Cintas and UniFirst.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 9,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cintas",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "UniFirst",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317494,9 +317487,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1323519,
-    "news_picked_today": 1142,
-    "news_dropped_today": 11794
+    "news_seen_today": 1382424,
+    "news_picked_today": 1149,
+    "news_dropped_today": 11859
   },
   "book_momentum": {
     "live_count": 8,
