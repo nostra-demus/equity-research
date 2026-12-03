@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T06:51:36Z",
+  "generated_at": "2026-12-03T07:01:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -95,6 +95,109 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-441",
+      "headline": "Safran to Acquire Military Goggle Maker Theon for €3.7 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/safran-to-acquire-military-goggle-maker-theon-for-3-7-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T06:27:38Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Safran is acquiring Theon for 3.7 billion euros, a significant M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Safran is acquiring Theon for 3.7 billion euros, a significant M&A transaction.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Safran",
+          "ticker": null,
+          "listing_country": "FR"
+        },
+        {
+          "name": "Theon",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-416",
+      "headline": "Now Pareto in R14.3bn deal to buyout Sandton City and other Liberty properties",
+      "headline_en": null,
+      "url": "https://www.moneyweb.co.za/news/companies-and-deals/now-pareto-in-r14-3bn-deal-to-buyout-sandton-city-and-other-liberty-properties/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T06:15:49Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Pareto is acquiring Liberty properties for R14.3 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pareto is acquiring Liberty properties for R14.3 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Liberty Two Degrees",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1733,6 +1836,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-439",
+      "headline": "Nvidia’s Top Lawyer Contradicted Jensen Huang’s Testimony, Lawmakers Say—As China Probe Widens",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/siladityaray/2026/12/03/nvidias-top-lawyer-contradicted-jensen-huangs-testimony-lawmakers-say-as-china-probe-widens/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T06:28:02Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Nvidia faces increased regulatory scrutiny and potential legal risk regarding China-related operations and testimony contradictions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Nvidia faces increased regulatory scrutiny and potential legal risk regarding China-related operations and testimony contradictions.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-405",
       "headline": "Hyundai Opens $2 Billion EV Plant Into Tougher Global Market",
       "headline_en": null,
@@ -1827,154 +1980,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-269",
-      "headline": "Apple wins UK top court case overturning US$502 million patent fee",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/apple-wins-uk-top-court-case-overturning-us502-million-patent-fee",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T02:21:47Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Apple won a UK court case overturning a $502 million patent fee, directly impacting its cash flow and legal liabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Apple won a UK court case overturning a $502 million patent fee, directly impacting its cash flow and legal liabilities.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Apple",
-          "ticker": "AAPL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-351",
-      "headline": "SHIFANG HLDG (01831): CLARIFICATION ANNOUNCEMENT IN RELATION TO THE LIQUIDITY OF SHARES, THE REASONS FOR THE RESIGNATION OF THE FORMER SHARE REGISTRAR AND RELATED MATTERS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300285.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T04:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Former share registrar resignation combined with announced share-liquidity concerns indicates operational or trading-restriction issues affecting share transferability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Former share registrar resignation combined with announced share-liquidity concerns indicates operational or trading-restriction issues affecting share transferability.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shifang Holdings",
-          "ticker": "01831",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-210",
-      "headline": "CARRY WEALTH (00643): EXCHANGE NOTICE - TRADING HALT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300081.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T00:57:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "HK Exchange issued trading halt for Carry Wealth (00643); reason not disclosed in headline, triggering investigation for pending announcement, regulatory action, or solvency concern.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "HK Exchange issued trading halt for Carry Wealth (00643); reason not disclosed in headline, triggering investigation for pending announcement, regulatory action, or solvency concern.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Carry Wealth",
-          "ticker": "00643",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -275613,76 +275618,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8df21e6ff20c",
-      "idea_version": "IDEAV-84085047f5e1a572",
-      "idea_version_started_at": "2026-12-01T19:35:14Z",
-      "ticker": "MTX",
-      "company": "Minerals Technologies Inc.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Clariant's Adsorbents business for $956.5 million significantly expands the company's footprint in high-growth purification and functional additives markets, likely driving long-term margin accretion.",
-      "why_now": "The definitive purchase agreement was announced on 2026-12-01, creating an immediate catalyst for re-rating as the market digests the deal's synergy potential.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9913921e50e0"
-      ],
-      "primary_source_event_id": "EVT-9913921e50e0",
-      "source_headlines": [
-        "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000"
-      ],
-      "source_headline": "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000",
-      "source_url": "https://www.nasdaq.com/articles/minerals-technologies-inc-enters-purchase-agreement-acquire-clariants-adsorbents-business",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T18:58:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T11:56:52Z",
-      "updated_at": "2026-12-01T19:35:14Z",
-      "decay_at": "2026-12-03T06:58:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-32792deb6451",
       "idea_version": "IDEAV-1a84727899d94f7a",
       "idea_version_started_at": "2026-12-03T03:49:29Z",
@@ -277449,6 +277384,76 @@
       "surfaced_at": "2026-11-30T18:13:29Z",
       "updated_at": "2026-11-30T18:13:29Z",
       "decay_at": "2026-12-01T23:37:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-8df21e6ff20c",
+      "idea_version": "IDEAV-84085047f5e1a572",
+      "idea_version_started_at": "2026-12-01T19:35:14Z",
+      "ticker": "MTX",
+      "company": "Minerals Technologies Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Clariant's Adsorbents business for $956.5 million significantly expands the company's footprint in high-growth purification and functional additives markets, likely driving long-term margin accretion.",
+      "why_now": "The definitive purchase agreement was announced on 2026-12-01, creating an immediate catalyst for re-rating as the market digests the deal's synergy potential.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9913921e50e0"
+      ],
+      "primary_source_event_id": "EVT-9913921e50e0",
+      "source_headlines": [
+        "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000"
+      ],
+      "source_headline": "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000",
+      "source_url": "https://www.nasdaq.com/articles/minerals-technologies-inc-enters-purchase-agreement-acquire-clariants-adsorbents-business",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T18:58:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-11-30T11:56:52Z",
+      "updated_at": "2026-12-01T19:35:14Z",
+      "decay_at": "2026-12-03T06:58:53Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280397,14 +280402,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 498,
-    "hidden_count": 48,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
-        "total_count": 281,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 32
       },
       "short": {
         "total_count": 267,
@@ -280428,6 +280433,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8df21e6ff20c",
+        "idea_version": "IDEAV-84085047f5e1a572",
+        "idea_version_started_at": "2026-12-01T19:35:14Z",
+        "ticker": "MTX",
+        "company": "Minerals Technologies Inc.",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of Clariant's Adsorbents business for $956.5 million significantly expands the company's footprint in high-growth purification and functional additives markets, likely driving long-term margin accretion.",
+        "why_now": "The definitive purchase agreement was announced on 2026-12-01, creating an immediate catalyst for re-rating as the market digests the deal's synergy potential.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9913921e50e0"
+        ],
+        "primary_source_event_id": "EVT-9913921e50e0",
+        "source_headlines": [
+          "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000"
+        ],
+        "source_headline": "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000",
+        "source_url": "https://www.nasdaq.com/articles/minerals-technologies-inc-enters-purchase-agreement-acquire-clariants-adsorbents-business",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-01T18:58:53Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-30T11:56:52Z",
+        "updated_at": "2026-12-01T19:35:14Z",
+        "decay_at": "2026-12-03T06:58:53Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T06:58:53Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-70d5716d01ea",
         "idea_version": "IDEAV-aeecbdda8261ed17",
@@ -314714,80 +314792,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-763ea1ab86a4",
-        "idea_version": "IDEAV-11cd3deb37a220bf",
-        "idea_version_started_at": "2026-11-12T05:39:59Z",
-        "ticker": "CU6",
-        "company": "Clarity Pharmaceuticals",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The FDA Breakthrough Therapy designation for its PSMA PET imaging agent significantly accelerates the regulatory pathway and potential commercialization timeline for its lead oncology asset.",
-        "why_now": "The designation was officially announced in an ASX filing on 2026-11-11.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9336cf996352"
-        ],
-        "primary_source_event_id": "EVT-9336cf996352",
-        "source_headlines": [
-          "CU6: First FDA Breakthrough Therapy designation in PSMA PET [price-sensitive]"
-        ],
-        "source_headline": "CU6: First FDA Breakthrough Therapy designation in PSMA PET [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CU6?key=2924-03160944-2A1710206",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-11T23:17:01Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T05:39:59Z",
-        "updated_at": "2026-11-12T05:39:59Z",
-        "decay_at": "2026-11-13T11:17:01Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-15T00:19:34Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-ce779af9c495",
         "idea_version": "IDEAV-fc37c86125c08e57",
         "idea_version_started_at": "2026-11-11T23:47:52Z",
@@ -317462,7 +317466,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2883,
-    "live_count": 25,
+    "live_count": 24,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317481,9 +317485,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 850860,
-    "news_picked_today": 724,
-    "news_dropped_today": 7700
+    "news_seen_today": 862000,
+    "news_picked_today": 756,
+    "news_dropped_today": 7812
   },
   "book_momentum": {
     "live_count": 8,
