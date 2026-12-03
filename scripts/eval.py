@@ -20,6 +20,7 @@ from overdue_checks import (
     eval_as_forecast_overdue as _overdue_as_forecast_overdue,
     load_run_reviews as _load_run_reviews,
     eval_aw_kill_criteria_overdue as _overdue_aw_kill_criteria_overdue,
+    eval_br_forecast_resolution_reversal,
 )
 scope = (sys.argv[1] if len(sys.argv)>1 else "").strip() or "all"
 today = subprocess.check_output(["date","+%F"]).decode().strip()
@@ -3507,7 +3508,8 @@ if scope=="selftest":
         ([_asR("2026-08-05",[{"prediction":"Rev beats","status":"not assessable"}])],4,["last reviewed 2026-08-05: not assessable"],[]),
         # latest review wins: confirmed, then walked back → still owed AND flagged as contradiction
         ([_asR("2026-09-01",[{"prediction":"Rev beats","status":"not assessable"}]),_asR("2026-08-05",[{"prediction":"Rev beats","status":"confirmed"}])],4,["CONTRADICTION — the 2026-08-05 review recorded 'confirmed'"],[]),
-        # ...and a still-later resolution clears it
+        # ...and a still-later RESOLUTION clears AS (it is no longer overdue). AS deliberately does NOT
+        # flag this confirmed→…→falsified reversal — a resolved→resolved flip is check BR's job, below.
         ([_asR("2026-08-05",[{"prediction":"Rev beats","status":"confirmed"}]),_asR("2026-09-01",[{"prediction":"Rev beats","status":"still open"}]),_asR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}])],3,[],["CONTRADICTION"]),
         # same-day _v2 correction supersedes the original
         ([_asR("2026-08-05",[{"prediction":"Rev beats","status":"confirmed"}]),_asR("2026-08-05",[{"prediction":"Rev beats","status":"not assessable"}],"2026-08-05_90d_decision_review_v2.json")],4,["CONTRADICTION"],[]),
@@ -3520,6 +3522,55 @@ if scope=="selftest":
         j="\n".join(got)
         ok=len(got)==_n and all(m in j for m in _must) and not any(m in j for m in _mustnot)
         print(("  [ok] " if ok else "  [BAD] ")+f"AS+reviews -> {len(got)} owed (want {_n}) {_must!r}")
+        if not ok: bad+=1
+
+    # ---- check BR: a forecast's directional verdict (confirmed↔falsified) reverses across STANDING ----
+    # reviews. AS (above) cannot see it — both endpoints are "resolved" so it is no longer overdue — and
+    # the calibrator scores the LATEST review, so a silent reversal rewrites a recorded miss into a hit
+    # (or back) and quietly changes the Brier sample. §3 (do not average away contradictions), §19 (learn
+    # from being wrong), §20 (classify the changed verdict, do not erase it). A review MAY reverse a prior
+    # verdict but must OWN it via `supersedes_prior_resolution`; an unacknowledged reversal is surfaced
+    # (advisory, like AS/AW), an acknowledged one is a documented self-correction and is NOT a defect.
+    _brL=[{"prediction":"Rev beats"},{"prediction":"Margin holds"},{"prediction":"Dup"},{"prediction":"dup"}]
+    def _brR(date,rows,base=None,win="90d"): return {"review_date":date,"review_window":win,"forecast_results":rows,"_basename":base or f"{date}_{win}_decision_review.json"}
+    _ACK={"prior_status":"confirmed","prior_review_date":"2026-09-01","reason":"the 10-Q restated the line; the first read used a vendor figure","error_class":"bad extraction"}
+    # (reviews, want_total_findings, want_unacknowledged_count, must-contain substrings, must-NOT-contain)
+    brcases=[
+        # confirmed → falsified, unacknowledged → 1 finding, unack
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}])],1,1,["forecast_ledger[0] resolution reversed","no supersedes_prior_resolution"],[]),
+        # falsified → confirmed (the other direction) — same
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"falsified"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"confirmed"}])],1,1,["'falsified'","'confirmed'"],[]),
+        # confirmed → still open → falsified: the non-directional status does not reset the prior verdict
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-09-15",[{"prediction":"Rev beats","status":"still open"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}])],1,1,["reversed"],[]),
+        # ACKNOWLEDGED reversal → surfaced for audit (acknowledged=True), not counted as unacknowledged
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified","supersedes_prior_resolution":_ACK}])],1,0,["acknowledged via supersedes_prior_resolution"],["no supersedes_prior_resolution"]),
+        # empty / whitespace reason does NOT count as acknowledgment
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified","supersedes_prior_resolution":{"reason":"   "}}])],1,1,["no supersedes_prior_resolution"],[]),
+        # monotonic resolution open → confirmed: no prior directional verdict → nothing
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"still open"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"confirmed"}])],0,0,[],["reversed"]),
+        # administrative close confirmed → expired is not an opposite factual verdict → nothing
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"expired"}])],0,0,[],["reversed"]),
+        # same-day _v2 correction confirmed→falsified: only the standing _v2 survives → no reversal
+        ([_brR("2026-10-01",[{"prediction":"Rev beats","status":"confirmed"}],"2026-10-01_90d_decision_review.json"),_brR("2026-10-01",[{"prediction":"Rev beats","status":"falsified"}],"2026-10-01_90d_decision_review_v2.json")],0,0,[],["reversed"]),
+        # same forecast flip-flops twice → two findings
+        ([_brR("2026-09-01",[{"prediction":"Rev beats","status":"confirmed"}]),_brR("2026-09-20",[{"prediction":"Rev beats","status":"falsified"}]),_brR("2026-10-01",[{"prediction":"Rev beats","status":"confirmed"}])],2,2,["reversed"],[]),
+        # join is conservative: forecast_index and '#N' link; duplicate text never links (no false reversal)
+        ([_brR("2026-09-01",[{"prediction":"anything","forecast_index":1,"status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"forecast #1","status":"falsified"}])],1,1,["forecast_ledger[0]"],[]),
+        ([_brR("2026-09-01",[{"prediction":"Dup","status":"confirmed"}]),_brR("2026-10-01",[{"prediction":"Dup","status":"falsified"}])],0,0,[],["reversed"]),
+        # malformed reviews / rows / out-of-range + bool index → ignored, never crash, never flag
+        (["junk",_brR("2026-09-01","nope"),_brR("2026-10-01",[5,{"forecast_index":9,"status":"confirmed"},{"forecast_index":True,"status":"falsified"}])],0,0,[],[]),
+    ]
+    for _rv,_nf,_nu,_must,_mustnot in brcases:
+        got=eval_br_forecast_resolution_reversal(_brL,_rv) or []
+        j="\n".join(f["description"] for f in got)
+        nunack=sum(1 for f in got if not f.get("acknowledged"))
+        ok=len(got)==_nf and nunack==_nu and all(m in j for m in _must) and not any(m in j for m in _mustnot)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BR -> {len(got)} finding(s), {nunack} unacknowledged (want {_nf}/{_nu})")
+        if not ok: bad+=1
+    # malformed-ledger and non-list-reviews → None (inapplicable), never crash
+    for _mf in (eval_br_forecast_resolution_reversal(5,[]), eval_br_forecast_resolution_reversal([],"x")):
+        ok=_mf is None
+        print(("  [ok] " if ok else "  [BAD] ")+f"BR malformed -> {_mf!r} (want None)")
         if not ok: bad+=1
 
     # ---- check AW: a kill criterion whose own monitor event ELAPSED and was never checked (advisory) ----
@@ -5696,6 +5747,23 @@ for drp in runs:
                       "note":"the ledger owes a resolution — run /research:review-decisions for this ticker "
                              "(§19: a forecast that cannot be checked later is not a forecast); informational "
                              "only, does not affect pass/gate_eligible/suite_pass"})
+    # BR: a forecast's directional verdict (confirmed↔falsified) reversed across standing reviews. AS can
+    # never see it (both endpoints are resolved → no longer overdue) and the calibrator scores the LATEST
+    # review, so a silent reversal rewrites a recorded miss into a hit and quietly changes the Brier sample
+    # (§3 do-not-average-away, §19 learn-from-wrong, §20 classify-the-changed-verdict). ADVISORY by
+    # construction, exactly like AS/AW: outcome reviews are the data stream (§25 — committed to main, not
+    # behind the code CI gate), so BR surfaces the unacknowledged reversal for adjudication and never turns
+    # a code PR red for a review-data defect. An acknowledged reversal (supersedes_prior_resolution) is the
+    # engine openly correcting itself — not surfaced. See overdue_checks.py's check-BR block.
+    _brr=eval_br_forecast_resolution_reversal(d.get("forecast_ledger"),_load_run_reviews(run)) or []
+    _br_adv=[f for f in _brr if not f.get("acknowledged")]
+    if _br_adv:
+        retro.append({"check":"BR_forecast_resolution_reversal","status":"DUE","detail":"; ".join(f["description"] for f in _br_adv),
+                      "note":"a later review reverses an earlier confirmed/falsified verdict with no "
+                             "supersedes_prior_resolution — §3/§20: the reversing review must name the earlier "
+                             "read and why it changed (a §20 error class), or carry the prior status forward; "
+                             "run /research:review-decisions to adjudicate; informational only, does not affect "
+                             "pass/gate_eligible/suite_pass"})
     # AW: kill criteria whose own named monitor event has ELAPSED, with no outcome review on file.
     # Advisory by construction — same reason as AS: overdue-ness is the calendar, not a defect in the run.
     _awr=eval_aw_kill_criteria_overdue(ddte,d.get("kill_criteria"),TODAY)
