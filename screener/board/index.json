@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T06:18:35Z",
+  "generated_at": "2026-12-03T06:29:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -92,6 +92,109 @@
           "name": "BHP",
           "ticker": "BHP",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-408",
+      "headline": "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/chevron-projects-fy27-capex-185-bln-195-bln-below-mid-point-long-term-guidance-range",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T05:29:58Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Chevron FY27 capex guidance $18.5–19.5B, below long-term midpoint, signals lower future capacity and production growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Chevron FY27 capex guidance $18.5–19.5B, below long-term midpoint, signals lower future capacity and production growth.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chevron",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-415",
+      "headline": "Merck KGaA Completes $11.3 Bln Acquisition Of Bio-Techne",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/merck-kgaa-completes-113-bln-acquisition-bio-techne",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T05:16:06Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Merck KGaA completes $11.3 billion acquisition of Bio-Techne, a material capital deployment affecting balance sheet, cash position, and combined-entity mix.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Merck KGaA completes $11.3 billion acquisition of Bio-Techne, a material capital deployment affecting balance sheet, cash position, and combined-entity mix.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 7,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Merck KGaA",
+          "ticker": null,
+          "listing_country": "DE"
+        },
+        {
+          "name": "Bio-Techne",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1869,105 +1972,6 @@
           "name": "Carry Wealth",
           "ticker": "00643",
           "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-339",
-      "headline": "FIU imposes over ₹8-crore penalty on US crypto exchange Kraken",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/money-and-banking/cryptocurrency/fiu-imposes-over-8-crore-penalty-on-us-crypto-exchange-kraken/article71771777.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:43:52Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Kraken was fined over ₹8 crore by India's Financial Intelligence Unit for regulatory non-compliance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Kraken was fined over ₹8 crore by India's Financial Intelligence Unit for regulatory non-compliance.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kraken",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-317",
-      "headline": "Monash IVF flags material data breach, puts shares on trading halt",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/healthcare-and-fitness/monash-ivf-flags-material-data-breach-puts-shares-on-trading-halt-20261203-p61jhj?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:12:30Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Monash IVF discloses material data breach and halts trading; confirmed operational/cybersecurity risk with potential for regulatory fines, customer attrition, and revenue impact.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Monash IVF discloses material data breach and halts trading; confirmed operational/cybersecurity risk with potential for regulatory fines, customer attrition, and revenue impact.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Monash IVF",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "unknown",
@@ -318267,9 +318271,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 784866,
-    "news_picked_today": 695,
-    "news_dropped_today": 6625
+    "news_seen_today": 796186,
+    "news_picked_today": 705,
+    "news_dropped_today": 6999
   },
   "book_momentum": {
     "live_count": 8,
