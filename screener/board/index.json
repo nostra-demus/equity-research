@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:32:27Z",
+  "generated_at": "2026-12-03T14:48:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-667",
@@ -592,6 +592,55 @@
           "name": "Ford",
           "ticker": "F",
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-732",
+      "headline": "Apollo, CPPIB to Acquire Capital Power in $10 Billion Deal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/apollo-cppib-to-take-capital-power-private-in-10-billion-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T13:12:30Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Apollo and CPPIB announced a $10 billion acquisition of Capital Power Corporation, a large M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Apollo and CPPIB announced a $10 billion acquisition of Capital Power Corporation, a large M&A transaction.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capital Power Corporation",
+          "ticker": null,
+          "listing_country": "CA"
         }
       ],
       "size_bucket": "large",
@@ -1949,56 +1998,6 @@
           "name": "VinFast",
           "ticker": null,
           "listing_country": "VN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-345",
-      "headline": "US targets Pakistan’s UBL over alleged $775 million transfers linked to Iranian shadow banking",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/world/us-targets-pakistans-ubl-over-alleged-775-million-transfers-linked-to-iranian-shadow-banking/article71771729.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:31:32Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "US regulators are targeting United Bank Limited over $775 million in alleged illicit transfers, posing significant operational and compliance risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "US regulators are targeting United Bank Limited over $775 million in alleged illicit transfers, posing significant operational and compliance risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "United Bank Limited",
-          "ticker": null,
-          "listing_country": "PK"
         }
       ],
       "size_bucket": "mid",
@@ -275919,76 +275918,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6f9fa5492bbb",
-      "idea_version": "IDEAV-25b9fff34d96dc6e",
-      "idea_version_started_at": "2026-12-02T04:33:08Z",
-      "ticker": "NIO",
-      "company": "Nio Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued weak Q4 guidance and faces significant cost pressures, signaling a deterioration in margins and cash flow visibility.",
-      "why_now": "The guidance update was released on 2026-12-02, triggering a sharp market reaction.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b706b9d95390"
-      ],
-      "primary_source_event_id": "EVT-b706b9d95390",
-      "source_headlines": [
-        "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh"
-      ],
-      "source_headline": "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh",
-      "source_url": "https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
-      "source_name": "CnEVPost",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T02:45:40Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T04:33:08Z",
-      "updated_at": "2026-12-02T04:33:08Z",
-      "decay_at": "2026-12-03T14:45:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a64262a5c954",
       "idea_version": "IDEAV-a94838eb45071902",
       "idea_version_started_at": "2026-12-03T13:45:12Z",
@@ -277114,6 +277043,76 @@
       "surfaced_at": "2026-11-30T19:18:53Z",
       "updated_at": "2026-11-30T19:18:53Z",
       "decay_at": "2026-12-02T05:48:52Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-6f9fa5492bbb",
+      "idea_version": "IDEAV-25b9fff34d96dc6e",
+      "idea_version_started_at": "2026-12-02T04:33:08Z",
+      "ticker": "NIO",
+      "company": "Nio Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued weak Q4 guidance and faces significant cost pressures, signaling a deterioration in margins and cash flow visibility.",
+      "why_now": "The guidance update was released on 2026-12-02, triggering a sharp market reaction.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b706b9d95390"
+      ],
+      "primary_source_event_id": "EVT-b706b9d95390",
+      "source_headlines": [
+        "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh"
+      ],
+      "source_headline": "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh",
+      "source_url": "https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
+      "source_name": "CnEVPost",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T02:45:40Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T04:33:08Z",
+      "updated_at": "2026-12-02T04:33:08Z",
+      "decay_at": "2026-12-03T14:45:40Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280483,9 +280482,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 498,
-    "hidden_count": 52,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -280493,9 +280492,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -280514,6 +280513,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6f9fa5492bbb",
+        "idea_version": "IDEAV-25b9fff34d96dc6e",
+        "idea_version_started_at": "2026-12-02T04:33:08Z",
+        "ticker": "NIO",
+        "company": "Nio Inc.",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued weak Q4 guidance and faces significant cost pressures, signaling a deterioration in margins and cash flow visibility.",
+        "why_now": "The guidance update was released on 2026-12-02, triggering a sharp market reaction.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b706b9d95390"
+        ],
+        "primary_source_event_id": "EVT-b706b9d95390",
+        "source_headlines": [
+          "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh"
+        ],
+        "source_headline": "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh",
+        "source_url": "https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
+        "source_name": "CnEVPost",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T02:45:40Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T04:33:08Z",
+        "updated_at": "2026-12-02T04:33:08Z",
+        "decay_at": "2026-12-03T14:45:40Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T14:45:40Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-28705a309ead",
         "idea_version": "IDEAV-29c91c0eedda6725",
@@ -317466,85 +317538,12 @@
         "archived_at": "2026-11-12T05:40:07Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1ce8545fe8eb",
-        "idea_version": "IDEAV-2ad5df6ca983f9db",
-        "idea_version_started_at": "2026-11-09T01:59:29Z",
-        "ticker": "DIN",
-        "company": "Dine Brands Global",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is closing 208 restaurants, signaling a contraction in its footprint and potential underlying weakness in consumer demand for its Applebee's and IHOP brands.",
-        "why_now": "The closure announcement occurred on November 9, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-633365030280"
-        ],
-        "primary_source_event_id": "EVT-633365030280",
-        "source_headlines": [
-          "Applebee’s and IHOP parent closes 208 restaurants"
-        ],
-        "source_headline": "Applebee’s and IHOP parent closes 208 restaurants",
-        "source_url": "https://www.thestreet.com/restaurants/applebees-and-ihop-parent-closes-208-restaurants",
-        "source_name": "TheStreet",
-        "materiality_max": 91,
-        "newest_source_at": "2026-11-09T01:17:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T01:59:29Z",
-        "updated_at": "2026-11-09T01:59:29Z",
-        "decay_at": "2026-11-10T13:17:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T05:40:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2892,
-    "live_count": 22,
+    "live_count": 21,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317563,9 +317562,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1984414,
-    "news_picked_today": 1338,
-    "news_dropped_today": 14646
+    "news_seen_today": 2013068,
+    "news_picked_today": 1352,
+    "news_dropped_today": 14752
   },
   "book_momentum": {
     "live_count": 8,
