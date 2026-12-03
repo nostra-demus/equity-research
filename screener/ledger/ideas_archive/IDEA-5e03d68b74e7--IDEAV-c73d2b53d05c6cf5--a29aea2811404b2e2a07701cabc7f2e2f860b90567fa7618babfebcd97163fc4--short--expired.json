@@ -1,31 +1,31 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-09T12:08:04Z",
+  "archived_at": "2026-12-03T03:49:39Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-0d002e1a2ba4",
-    "idea_version": "IDEAV-ef69c2e633c8213e",
-    "idea_version_started_at": "2026-11-07T21:50:12Z",
-    "ticker": "01709",
-    "company": "DL HOLDINGS GP",
-    "exchange": null,
+    "idea_id": "IDEA-5e03d68b74e7",
+    "idea_version": "IDEAV-c73d2b53d05c6cf5",
+    "idea_version_started_at": "2026-11-30T03:50:05Z",
+    "ticker": "AEM",
+    "company": "AEM Holdings",
+    "exchange": "SGX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "DL HOLDINGS GP has issued a profit warning, indicating lower-than-expected earnings.",
-    "why_now": "The company filed a primary profit warning on November 6, 2026, making this a live catalyst.",
+    "reason": "A trade secrets dispute introduces significant legal uncertainty and potential operational disruption for the semiconductor testing equipment provider.",
+    "why_now": "The stock slid 8.9% on 2026-11-30 following the news, suggesting the market is reacting to the litigation risk.",
     "conviction": 60,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
-      "impact": 20,
+      "evidence": 14,
+      "impact": 15,
       "specificity": 7,
-      "timing": 6,
+      "timing": 10,
       "expression": 0,
       "corroboration": 0,
       "learning_adjustment": 0
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -52,26 +53,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-25a8d0834857"
+      "EVT-51484fb534fe"
     ],
-    "primary_source_event_id": "EVT-25a8d0834857",
+    "primary_source_event_id": "EVT-51484fb534fe",
     "source_headlines": [
-      "DL HOLDINGS GP (01709): PROFIT WARNING"
+      "AEM shares slide as much as 8.9% amid trade secrets dispute"
     ],
-    "source_headline": "DL HOLDINGS GP (01709): PROFIT WARNING",
-    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1106/2026110601316.pdf",
-    "source_name": "HKEXnews (HK Exchange Filing)",
-    "materiality_max": 100,
-    "newest_source_at": "2026-11-06T11:19:00Z",
+    "source_headline": "AEM shares slide as much as 8.9% amid trade secrets dispute",
+    "source_url": "https://www.businesstimes.com.sg/companies-markets/aem-shares-slide-much-8-9-amid-trade-secrets-dispute",
+    "source_name": "The Business Times (Singapore)",
+    "materiality_max": 88,
+    "newest_source_at": "2026-11-30T03:03:57Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-07T21:50:12Z",
-    "updated_at": "2026-11-07T21:50:12Z",
-    "decay_at": "2026-11-07T23:19:00Z",
+    "surfaced_at": "2026-11-30T03:50:05Z",
+    "updated_at": "2026-11-30T03:50:05Z",
+    "decay_at": "2026-12-01T15:03:57Z",
     "status": "live",
     "promoted_signal_id": null
   }

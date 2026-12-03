@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T03:49:24Z",
+  "generated_at": "2026-12-03T03:53:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -275613,6 +275613,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-32792deb6451",
+      "idea_version": "IDEAV-1a84727899d94f7a",
+      "idea_version_started_at": "2026-12-03T03:49:29Z",
+      "ticker": "M",
+      "company": "Macy's",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a guidance revision that failed to meet market expectations, signaling potential margin compression and weakening consumer demand.",
+      "why_now": "The stock dropped 15% on 2026-12-02 following the release of the underwhelming guidance.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1f373ff95486"
+      ],
+      "primary_source_event_id": "EVT-1f373ff95486",
+      "source_headlines": [
+        "Macy's stock drops 15% as guidance underwhelms Wall Street"
+      ],
+      "source_headline": "Macy's stock drops 15% as guidance underwhelms Wall Street",
+      "source_url": "https://www.cnbc.com/2026/12/02/macys-m-q3-2026-earnings.html",
+      "source_name": "CNBC",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T17:39:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T03:49:29Z",
+      "updated_at": "2026-12-03T03:49:29Z",
+      "decay_at": "2026-12-04T05:39:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-3b5b54213a4eb5a5",
       "idea_version_started_at": "2026-12-02T05:07:43Z",
@@ -275747,6 +275817,76 @@
       "surfaced_at": "2026-12-02T02:45:54Z",
       "updated_at": "2026-12-02T02:45:54Z",
       "decay_at": "2026-12-03T11:50:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-70d5716d01ea",
+      "idea_version": "IDEAV-aeecbdda8261ed17",
+      "idea_version_started_at": "2026-12-03T03:49:29Z",
+      "ticker": "GDRX",
+      "company": "GoodRx",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces a $32 million settlement related to health data privacy litigation, which will impact near-term cash flow and potentially increase regulatory scrutiny.",
+      "why_now": "The settlement was reported on 2026-12-01 as a near-term expected payment.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 6,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c8bf89f4c419"
+      ],
+      "primary_source_event_id": "EVT-c8bf89f4c419",
+      "source_headlines": [
+        "GoodRx could pay $32 million soon to settle health data lawsuit"
+      ],
+      "source_headline": "GoodRx could pay $32 million soon to settle health data lawsuit",
+      "source_url": "https://www.thestreet.com/health/goodrx-health-data-settlement-claims",
+      "source_name": "TheStreet",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T16:47:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T03:49:29Z",
+      "updated_at": "2026-12-03T03:49:29Z",
+      "decay_at": "2026-12-03T04:47:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -277387,76 +277527,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-8d03943c45d1",
-      "idea_version": "IDEAV-31a9d68264f714b6",
-      "idea_version_started_at": "2026-11-29T22:37:20Z",
-      "ticker": "MCHP",
-      "company": "Microchip Technology",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The planned spin-off of the data center-focused unit allows the market to assign a higher valuation multiple to the high-growth segment, unlocking value currently obscured by the broader semiconductor business.",
-      "why_now": "The strategic review and intent to list the unit were announced on 2026-11-29.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-cd0458e5643c"
-      ],
-      "primary_source_event_id": "EVT-cd0458e5643c",
-      "source_headlines": [
-        "Microchip Technology to Spin Off, List Data Center-Focused Unit"
-      ],
-      "source_headline": "Microchip Technology to Spin Off, List Data Center-Focused Unit",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-29T22:01:23Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T22:37:20Z",
-      "updated_at": "2026-11-29T22:37:20Z",
-      "decay_at": "2026-12-01T10:01:23Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-3f4096d2b5e1",
       "idea_version": "IDEAV-e16fa6487af983f8",
       "idea_version_started_at": "2026-11-30T16:05:35Z",
@@ -277948,76 +278018,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-4e4abdc55d24",
-      "idea_version": "IDEAV-bb536a7092fced3c",
-      "idea_version_started_at": "2026-11-30T01:32:16Z",
-      "ticker": "CVS",
-      "company": "CVS Health Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A proposed CMS rule change threatens to disqualify a significant portion of CVS's Medicare Advantage plans from star-rating bonuses, which are critical to their margin structure.",
-      "why_now": "The proposal is live and creates immediate regulatory uncertainty for the upcoming plan year enrollment cycle.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-070c209e5305"
-      ],
-      "primary_source_event_id": "EVT-070c209e5305",
-      "source_headlines": [
-        "She Picks a 4-Star Medicare Advantage Plan at 65 for Its Extra Benefits. A $100 Billion CMS Proposal Could Cut CVS Members in 4-Star Plans From 70% to Zero, and After Her First Year, Medigap Insurers Can Turn Her Down"
-      ],
-      "source_headline": "She Picks a 4-Star Medicare Advantage Plan at 65 for Its Extra Benefits. A $100 Billion CMS Proposal Could Cut CVS Members in 4-Star Plans From 70% to Zero, and After Her First Year, Medigap Insurers Can Turn Her Down",
-      "source_url": "https://247wallst.com/personal-finance/2026/11/29/she-picks-a-4-star-medicare-advantage-plan-at-65-for-its-extra-benefits-a-100-billion-cms-proposal-could-cut-cvs-members-in-4-star-plans-from-70-to-zero-and-leaving-for-medigap-after-her-first-year/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 87,
-      "newest_source_at": "2026-11-30T01:03:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T01:32:16Z",
-      "updated_at": "2026-11-30T01:32:16Z",
-      "decay_at": "2026-12-01T13:03:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-0d33d5cbe937",
       "idea_version": "IDEAV-64e8c69d689174f5",
       "idea_version_started_at": "2026-11-30T18:13:29Z",
@@ -278083,76 +278083,6 @@
       "surfaced_at": "2026-11-30T18:13:29Z",
       "updated_at": "2026-11-30T18:13:29Z",
       "decay_at": "2026-12-01T23:12:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-52eba9581c57",
-      "idea_version": "IDEAV-614f0b8ae2f4dffe",
-      "idea_version_started_at": "2026-11-30T03:21:11Z",
-      "ticker": "WDS",
-      "company": "Woodside Energy Group Ltd",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The completion of the North West Shelf asset swap simplifies the company's ownership structure and consolidates its interest in key LNG infrastructure, improving operational control.",
-      "why_now": "The transaction was officially confirmed as completed on 2026-11-30.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ccfb6d49cb10"
-      ],
-      "primary_source_event_id": "EVT-ccfb6d49cb10",
-      "source_headlines": [
-        "WDS: Woodside Completes NWS Asset Swap Transaction"
-      ],
-      "source_headline": "WDS: Woodside Completes NWS Asset Swap Transaction",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WDS?key=2924-03168592-6A1357911",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T01:52:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T03:21:11Z",
-      "updated_at": "2026-11-30T03:21:11Z",
-      "decay_at": "2026-12-01T13:52:54Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -279457,150 +279387,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-00ab669cee7e",
-      "idea_version": "IDEAV-5975e2f34ee6d031",
-      "idea_version_started_at": "2026-11-30T11:36:47Z",
-      "ticker": "4288",
-      "company": "Asumi HD Inc.",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is facing delisting, indicating severe financial distress and potential bankruptcy.",
-      "why_now": "The decision on delisting was announced on November 30, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d8d7fd795010"
-      ],
-      "primary_source_event_id": "EVT-d8d7fd795010",
-      "source_headlines": [
-        "[TSE]Decision on Delisting, etc.:Asumi HD Inc."
-      ],
-      "source_headline": "[TSE]Decision on Delisting, etc.:Asumi HD Inc.",
-      "source_url": "https://www.jpx.co.jp/english/news/1021/20261130_18.html",
-      "source_name": "Japan Exchange Group (JPX) — Market News",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T03:15:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T11:36:47Z",
-      "updated_at": "2026-11-30T11:36:47Z",
-      "decay_at": "2026-12-01T15:15:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-3a64bee57475",
-      "idea_version": "IDEAV-b848a1336b31a147",
-      "idea_version_started_at": "2026-11-30T11:36:47Z",
-      "ticker": "01991",
-      "company": "Ta Yang Group",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Trading suspension indicates severe financial distress and potential default.",
-      "why_now": "Trading was suspended on November 30, 2026, indicating an immediate liquidity crisis.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5c57a5828c0c"
-      ],
-      "primary_source_event_id": "EVT-5c57a5828c0c",
-      "source_headlines": [
-        "TA YANG GROUP (01991): EXCHANGE NOTICE - SUSPENSION OF TRADING"
-      ],
-      "source_headline": "TA YANG GROUP (01991): EXCHANGE NOTICE - SUSPENSION OF TRADING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1130/2026113000093.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T00:52:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T11:36:47Z",
-      "updated_at": "2026-11-30T11:36:47Z",
-      "decay_at": "2026-12-01T12:52:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-3cde1e40f774",
       "idea_version": "IDEAV-4672f68fd0c8d498",
       "idea_version_started_at": "2026-11-30T11:36:47Z",
@@ -279668,78 +279454,6 @@
       "surfaced_at": "2026-11-30T11:36:47Z",
       "updated_at": "2026-11-30T11:36:47Z",
       "decay_at": "2026-12-01T18:53:48Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-45c1a1cd504e",
-      "idea_version": "IDEAV-21e79990e02eda68",
-      "idea_version_started_at": "2026-11-30T11:36:47Z",
-      "ticker": "COD",
-      "company": "Codan",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company expects first-half profit to exceed the full-year 2026 profit, driven by strong demand in the drone market.",
-      "why_now": "The guidance update was provided on November 30, 2026, indicating current strong performance.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c73c6a927fb8"
-      ],
-      "primary_source_event_id": "EVT-c73c6a927fb8",
-      "source_headlines": [
-        "Codan tips first-half profit to top full-year 2026 on drone boom"
-      ],
-      "source_headline": "Codan tips first-half profit to top full-year 2026 on drone boom",
-      "source_url": "https://www.afr.com/companies/manufacturing/codan-sees-first-half-profit-topping-full-year-2026-on-drone-boom-20261130-p61ie5?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T01:35:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T11:36:47Z",
-      "updated_at": "2026-11-30T11:36:47Z",
-      "decay_at": "2026-12-01T13:35:05Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -279954,221 +279668,6 @@
       "surfaced_at": "2026-11-30T04:41:44Z",
       "updated_at": "2026-11-30T04:41:44Z",
       "decay_at": "2026-12-01T16:01:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-5c75bc567911",
-      "idea_version": "IDEAV-d98e4ba9453610a2",
-      "idea_version_started_at": "2026-11-30T03:21:11Z",
-      "ticker": "8750",
-      "company": "Dai-ichi Life Holdings",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Raising the bid to $5.5 billion indicates a strong commitment to inorganic growth and market consolidation in the insurance sector.",
-      "why_now": "The increased bid was reported on 2026-11-30.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-12136a999ec5"
-      ],
-      "primary_source_event_id": "EVT-12136a999ec5",
-      "source_headlines": [
-        "Daiichi Life raises bid to value challenger at $5.5 billion"
-      ],
-      "source_headline": "Daiichi Life raises bid to value challenger at $5.5 billion",
-      "source_url": "https://www.japantimes.co.jp/business/2026/11/30/companies/daiichi-life-challenger-bid-raise/",
-      "source_name": "The Japan Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T03:08:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T03:21:11Z",
-      "updated_at": "2026-11-30T03:21:11Z",
-      "decay_at": "2026-12-01T15:08:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-6abfdefc0524",
-      "idea_version": "IDEAV-023ffb1bbdb792da",
-      "idea_version_started_at": "2026-11-30T01:57:14Z",
-      "ticker": "CDA",
-      "company": "Codan Limited",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company issued a positive earnings surprise, forecasting first-half 2026 profits to exceed the entire previous full-year profit due to strong demand in its drone technology segment.",
-      "why_now": "The guidance update was released on 2026-11-30.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c73c6a927fb8"
-      ],
-      "primary_source_event_id": "EVT-c73c6a927fb8",
-      "source_headlines": [
-        "Codan tips first-half profit to top full-year 2026 on drone boom"
-      ],
-      "source_headline": "Codan tips first-half profit to top full-year 2026 on drone boom",
-      "source_url": "https://www.afr.com/companies/manufacturing/codan-sees-first-half-profit-topping-full-year-2026-on-drone-boom-20261130-p61ie5?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-30T01:35:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T01:57:14Z",
-      "updated_at": "2026-11-30T01:57:14Z",
-      "decay_at": "2026-12-01T13:35:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-3d1ee3a03145",
-      "idea_version": "IDEAV-12dd3e82d9735c1e",
-      "idea_version_started_at": "2026-11-29T21:45:46Z",
-      "ticker": "AZY",
-      "company": "Antipa Minerals",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The Minyari project pre-feasibility study confirms a 1.7 Moz ore reserve and a A$1.6B net present value, significantly de-risking the asset and providing a clear path to production.",
-      "why_now": "The PFS results were released in an official ASX filing on 2026-11-29.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ac0f02469f88"
-      ],
-      "primary_source_event_id": "EVT-ac0f02469f88",
-      "source_headlines": [
-        "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]"
-      ],
-      "source_headline": "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AZY?key=2924-03168222-6A1357774",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-11-29T21:17:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T21:45:46Z",
-      "updated_at": "2026-11-29T21:45:46Z",
-      "decay_at": "2026-12-01T09:17:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280533,77 +280032,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-5cf633afaaf1",
-      "idea_version": "IDEAV-0feb86b37961ee94",
-      "idea_version_started_at": "2026-11-29T22:15:03Z",
-      "ticker": "SMR",
-      "company": "Stanmore Resources",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The completion of the Moranbah South transaction allows the company to integrate significant metallurgical coal assets, directly increasing production capacity and reserves.",
-      "why_now": "The transaction completion was officially filed on 2026-11-29, making the operational integration immediate.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4cad657d4167"
-      ],
-      "primary_source_event_id": "EVT-4cad657d4167",
-      "source_headlines": [
-        "SMR: Completion of Moranbah South transaction [price-sensitive]"
-      ],
-      "source_headline": "SMR: Completion of Moranbah South transaction [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SMR?key=2924-03168310-2A1713623",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 97,
-      "newest_source_at": "2026-11-29T21:43:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-29T22:15:03Z",
-      "updated_at": "2026-11-29T22:15:03Z",
-      "decay_at": "2026-12-01T09:43:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e32e62b2b340",
       "idea_version": "IDEAV-26a490bb61e230a3",
       "idea_version_started_at": "2026-11-29T22:15:03Z",
@@ -280955,78 +280383,6 @@
       "surfaced_at": "2026-11-30T06:14:53Z",
       "updated_at": "2026-11-30T06:14:53Z",
       "decay_at": "2026-12-01T17:37:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-24de08dd43f9",
-      "idea_version": "IDEAV-552ecd6f41eb3c04",
-      "idea_version_started_at": "2026-11-30T00:36:36Z",
-      "ticker": "RHC",
-      "company": "Ramsay Health Care",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has issued a long-term earnings growth pledge supported by rising hospitalisation rates, providing visibility into future margin expansion.",
-      "why_now": "The guidance was issued on 2026-11-30, providing a fresh catalyst for re-rating based on the 2030 growth outlook.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3cfffb2af764"
-      ],
-      "primary_source_event_id": "EVT-3cfffb2af764",
-      "source_headlines": [
-        "Ramsay pledges earnings growth until 2030 as hospitalisations rise"
-      ],
-      "source_headline": "Ramsay pledges earnings growth until 2030 as hospitalisations rise",
-      "source_url": "https://www.afr.com/companies/healthcare-and-fitness/ramsay-pledges-earnings-growth-until-2030-as-hospitalisations-rise-20261130-p61ias?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 95,
-      "newest_source_at": "2026-11-30T00:15:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T00:36:36Z",
-      "updated_at": "2026-11-30T00:36:36Z",
-      "decay_at": "2026-12-01T12:15:07Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -281607,78 +280963,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-5e03d68b74e7",
-      "idea_version": "IDEAV-c73d2b53d05c6cf5",
-      "idea_version_started_at": "2026-11-30T03:50:05Z",
-      "ticker": "AEM",
-      "company": "AEM Holdings",
-      "exchange": "SGX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A trade secrets dispute introduces significant legal uncertainty and potential operational disruption for the semiconductor testing equipment provider.",
-      "why_now": "The stock slid 8.9% on 2026-11-30 following the news, suggesting the market is reacting to the litigation risk.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-51484fb534fe"
-      ],
-      "primary_source_event_id": "EVT-51484fb534fe",
-      "source_headlines": [
-        "AEM shares slide as much as 8.9% amid trade secrets dispute"
-      ],
-      "source_headline": "AEM shares slide as much as 8.9% amid trade secrets dispute",
-      "source_url": "https://www.businesstimes.com.sg/companies-markets/aem-shares-slide-much-8-9-amid-trade-secrets-dispute",
-      "source_name": "The Business Times (Singapore)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-11-30T03:03:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T03:50:05Z",
-      "updated_at": "2026-11-30T03:50:05Z",
-      "decay_at": "2026-12-01T15:03:57Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-df11bbed411b",
       "idea_version": "IDEAV-78d11273b8a18712",
       "idea_version_started_at": "2026-11-30T01:16:28Z",
@@ -281891,119 +281175,45 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-54895abb3017",
-      "idea_version": "IDEAV-f8a762e7ae070382",
-      "idea_version_started_at": "2026-11-30T01:32:16Z",
-      "ticker": "195940",
-      "company": "HK inno.N",
-      "exchange": "KOSDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Regulatory approval for K-CAB in Vietnam opens a new international revenue stream for the company's flagship gastrointestinal drug.",
-      "why_now": "The approval was officially announced on 2026-11-30, providing a clear catalyst for market expansion.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b6bb890fbb90",
-        "EVT-74512be9f130"
-      ],
-      "primary_source_event_id": "EVT-b6bb890fbb90",
-      "source_headlines": [
-        "HK inno.N K-CAB receives product approval in Vietnam",
-        "HK inno.N’s K-CAB Wins Vietnam Approval"
-      ],
-      "source_headline": "HK이노엔 케이캡, 베트남 품목허가 획득",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282455",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "materiality_max": 82,
-      "newest_source_at": "2026-11-30T01:12:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T01:32:16Z",
-      "updated_at": "2026-11-30T01:32:16Z",
-      "decay_at": "2026-12-01T13:12:45Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
     "schema_version": "ideas-archive/v1",
     "health": {
       "status": "ok",
-      "file_count": 499,
+      "file_count": 500,
       "suppression_count": 1,
       "corrupt_count": 0,
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 569,
+    "total_count": 556,
     "shown_count": 498,
-    "hidden_count": 71,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 296,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 46
+        "hidden_count": 37
       },
       "short": {
-        "total_count": 275,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 21
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2285,
-      "oldest_retained_at": "2026-11-07T23:19:00Z",
+      "evicted_count": 2298,
+      "oldest_retained_at": "2026-11-08T06:26:46Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1447,
-          "oldest_retained_at": "2026-11-11T01:46:02Z"
+          "evicted_count": 1456,
+          "oldest_retained_at": "2026-11-11T05:41:53Z"
         },
         "short": {
-          "evicted_count": 840,
-          "oldest_retained_at": "2026-11-07T23:19:00Z"
+          "evicted_count": 844,
+          "oldest_retained_at": "2026-11-08T06:26:46Z"
         }
       }
     },
@@ -285797,8 +285007,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T15:15:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -285872,8 +285082,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T15:08:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -285947,8 +285157,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T15:03:57Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286020,8 +285230,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T13:52:54Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286095,8 +285305,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T13:35:05Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286170,8 +285380,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T13:35:05Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286399,8 +285609,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T13:12:45Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286472,8 +285682,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T13:03:41Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286547,8 +285757,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T12:52:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286771,8 +285981,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T12:15:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -286919,8 +286129,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T10:01:23Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -287067,8 +286277,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T09:43:18Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -287215,8 +286425,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-01T09:17:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-03T03:49:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -319044,8 +318254,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2879,
-    "live_count": 24,
+    "surfaced_total": 2881,
+    "live_count": 26,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

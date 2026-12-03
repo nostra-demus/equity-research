@@ -1,0 +1,72 @@
+{
+  "idea_id": "IDEA-70d5716d01ea",
+  "idea_version": "IDEAV-aeecbdda8261ed17",
+  "idea_version_started_at": "2026-12-03T03:49:29Z",
+  "ticker": "GDRX",
+  "company": "GoodRx",
+  "exchange": "NASDAQ",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "The company faces a $32 million settlement related to health data privacy litigation, which will impact near-term cash flow and potentially increase regulatory scrutiny.",
+  "why_now": "The settlement was reported on 2026-12-01 as a near-term expected payment.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 60,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 18,
+    "specificity": 15,
+    "timing": 6,
+    "expression": 7,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-c8bf89f4c419"
+  ],
+  "primary_source_event_id": "EVT-c8bf89f4c419",
+  "source_headlines": [
+    "GoodRx could pay $32 million soon to settle health data lawsuit"
+  ],
+  "source_headline": "GoodRx could pay $32 million soon to settle health data lawsuit",
+  "source_url": "https://www.thestreet.com/health/goodrx-health-data-settlement-claims",
+  "source_name": "TheStreet",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-01T16:47:00Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-03T03:49:29Z",
+  "updated_at": "2026-12-03T03:49:29Z",
+  "decay_at": "2026-12-03T04:47:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
