@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:07:25Z",
+  "generated_at": "2026-12-03T22:19:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-800",
@@ -1185,6 +1185,153 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-1094",
+      "headline": "AI Coding Startup Cognition Valued at $78 Billion in New Round",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/ai-coding-startup-cognition-valued-at-78-billion-in-new-round",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T18:00:12Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Cognition AI has reached a significant $78 billion valuation in a new funding round.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cognition AI has reached a significant $78 billion valuation in a new funding round.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cognition AI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1149",
+      "headline": "BP Sets Aside $6.1 Billion for Deepwater Horizon",
+      "headline_en": null,
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/BP-Sets-Aside-61-Billion-for-Deepwater-Horizon.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T17:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "BP is setting aside $6.1 billion for Deepwater Horizon, representing a massive, quantified financial impact on the company's balance sheet.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BP is setting aside $6.1 billion for Deepwater Horizon, representing a massive, quantified financial impact on the company's balance sheet.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1172",
+      "headline": "Hershey Strikes $2.8 Billion Deal for Protein-Bar Maker Built",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/retail/hershey-strikes-2-8-billion-deal-for-protein-bar-maker-built-154f5705?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T17:14:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Hershey is acquiring a protein-bar maker for $2.8 billion, a significant capital deployment and strategic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hershey is acquiring a protein-bar maker for $2.8 billion, a significant capital deployment and strategic expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hershey",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-753",
       "headline": "Five Below Raises Its Forecast After a 16% Same-Store Sales Surge",
       "headline_en": null,
@@ -1230,6 +1377,258 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1192",
+      "headline": "No-fly Thursday? SpiceJet operates no scheduled flights as financial crisis deepens, sources say",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/india/no-fly-thursday-spicejet-operates-no-scheduled-flights-as-financial-crisis-deepens-sources-say-4241045",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T16:59:50Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "SpiceJet has ceased all scheduled flights due to a deepening financial crisis, indicating severe distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet has ceased all scheduled flights due to a deepening financial crisis, indicating severe distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1215",
+      "headline": "‎Chemanol shareholders to vote on SAR96.4 bn loss write-off on Dec. 24",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1958605",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T16:49:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Chemanol shareholders are voting on a SAR 96.4 billion loss write-off, which is a massive financial event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Chemanol shareholders are voting on a SAR 96.4 billion loss write-off, which is a massive financial event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 3,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chemanol",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1230",
+      "headline": "Out of cash, SpiceJet unable to operate any flight on Thursday",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/spicejets-scheduled-operations-halt-amid-cash-crunch/article71774098.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T16:36:58Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "SpiceJet is unable to operate flights due to a lack of cash, indicating a severe liquidity crisis and potential insolvency.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet is unable to operate flights due to a lack of cash, indicating a severe liquidity crisis and potential insolvency.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1247",
+      "headline": "Volvo Cars sales slide further into the red in latest 3-month period",
+      "headline_en": null,
+      "url": "https://www.wardsauto.com/news/volvo-cars-sales-slide-further-into-the-red-in-latest-3-month-period/876103/",
+      "source_name": "WardsAuto (Automotive Dive)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T16:28:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Volvo Cars reported a slide into a net loss for the quarter.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Volvo Cars reported a slide into a net loss for the quarter.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volvo Cars",
+          "ticker": null,
+          "listing_country": "SE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1260",
+      "headline": "Amazon Leo signs 120-launch deal with Blue Origin to deploy thousands of its next-gen satellites",
+      "headline_en": null,
+      "url": "https://www.geekwire.com/2026/amazon-leo-signs-120-launch-deal-with-blue-origin-to-deploy-thousands-of-its-next-gen-satellites/",
+      "source_name": "GeekWire",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T16:20:10Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Amazon has signed a major 120-launch deal with Blue Origin for satellite deployment, representing a significant commercial contract and capital commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Amazon has signed a major 120-launch deal with Blue Origin for satellite deployment, representing a significant commercial contract and capital commitment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Blue Origin",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1285,6 +1684,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-1267",
+      "headline": "Major crypto political donors lend Trump Media $450 million to help repay debt",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/03/trump-media-coinbase-blockchain-crypto-loans.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T16:13:18Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Trump Media secured a $450 million loan to repay debt, significantly altering its capital structure and liquidity position.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trump Media secured a $450 million loan to repay debt, significantly altering its capital structure and liquidity position.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trump Media & Technology Group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1309",
+      "headline": "SpiceJet operates no scheduled flights on Thursday as financial crisis deepens - Report",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/spicejet-operates-no-scheduled-flights-on-thursday-as-financial-crisis-deepens-report-11796312371221.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T15:43:18Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "SpiceJet has ceased all scheduled flights, indicating a severe financial crisis and potential insolvency.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet has ceased all scheduled flights, indicating a severe financial crisis and potential insolvency.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-742",
       "headline": "Core & Main, Inc. Enters into Agreement to Acquire Harrington Process Solutions for $2.05 Billion",
       "headline_en": null,
@@ -1335,233 +1832,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261203-738",
-      "headline": "J.C. Flowers Asset Reconstruction files insolvency petition against debt-laden McLeod Russell for ₹793-crore default",
+      "inbox_id": "INB-20261203-1333",
+      "headline": "J&J invests $850M to expand manufacturing in California, Puerto Rico",
       "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/jc-flowers-asset-reconstruction-files-insolvency-petition-against-debt-laden-mcleod-russellfor-793-crore-default/article71773920.ece",
-      "source_name": "The Hindu BusinessLine",
+      "url": "https://www.manufacturingdive.com/news/jj-invests-850m-to-expand-manufacturing-in-california-puerto-rico/876251/",
+      "source_name": "Manufacturing Dive",
       "input_nature": "news_headline",
-      "found_at": "2026-12-03T15:12:56Z",
+      "found_at": "2026-12-03T15:33:14Z",
       "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Insolvency petition filed by creditor against McLeod Russell for ₹793 crore default; going-concern threat and potential restructuring or bankruptcy.",
+      "prelim_note": "Johnson & Johnson is investing $850 million to expand manufacturing capacity in California and Puerto Rico.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Insolvency petition filed by creditor against McLeod Russell for ₹793 crore default; going-concern threat and potential restructuring or bankruptcy.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress",
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "McLeod Russell India Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-734",
-      "headline": "Capital Power Agrees to $9.8 Billion Takeover by Apollo, CPP Investments",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/capital-power-agrees-to-9-8-billion-takeover-by-apollo-cpp-investments-f8e59a02?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T14:44:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Capital Power agrees to $9.8 billion acquisition by Apollo and CPP Investments, a major capital-structure transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Capital Power agrees to $9.8 billion acquisition by Apollo and CPP Investments, a major capital-structure transaction.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Capital Power Corp",
-          "ticker": "CPX",
-          "listing_country": "CA"
-        },
-        {
-          "name": "Apollo",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Canada Pension Plan Investment Board",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-706",
-      "headline": "Core & Main to Acquire Harrington Process Solutions for $2.05 Billion",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/energy-oil/core-main-to-acquire-harrington-process-solutions-for-2-05-billion-c524f35c?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T13:24:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Core & Main to acquire Harrington Process Solutions for $2.05 billion; deal affects acquirer's leverage, EPS accretion profile, and capital structure, but headline provides no detail on synergies or integration risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Core & Main to acquire Harrington Process Solutions for $2.05 billion; deal affects acquirer's leverage, EPS accretion profile, and capital structure, but headline provides no detail on synergies or integration risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Core & Main",
-          "ticker": "CNM",
-          "listing_country": "US"
-        },
-        {
-          "name": "Harrington Process Solutions",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-721",
-      "headline": "Snowflake names new CFO while boosting forecast on 45% product revenue growth",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/12/03/snowflake-names-new-cfo-while-boosting-forecast-on-45-revenue-growth/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T13:22:14Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Snowflake raised product-revenue growth guidance to 45%, signaling material earnings acceleration with concurrent CFO appointment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Snowflake raised product-revenue growth guidance to 45%, signaling material earnings acceleration with concurrent CFO appointment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Snowflake",
-          "ticker": "SNOW",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-716",
-      "headline": "Ford recalls 800,000 SUVs after deaths linked to exhaust part leaks",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/world/video-ford-recalls-800000-suvs-after-deaths-linked-to-exhaust-part-leaks/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T13:17:04Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Ford recalls 800,000 SUVs following deaths linked to exhaust part leaks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ford recalls 800,000 SUVs following deaths linked to exhaust part leaks.",
+      "triage_reason": "Johnson & Johnson is investing $850 million to expand manufacturing capacity in California and Puerto Rico.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 80,
@@ -1571,114 +1855,14 @@
         "scope": 6,
         "event": 6,
         "size": 2,
-        "recency": 5,
+        "recency": 2,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product",
-        "litigation_enforcement",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ford",
-          "ticker": "F",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-732",
-      "headline": "Apollo, CPPIB to Acquire Capital Power in $10 Billion Deal",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/apollo-cppib-to-take-capital-power-private-in-10-billion-deal",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T13:12:30Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Apollo and CPPIB announced a $10 billion acquisition of Capital Power Corporation, a large M&A transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Apollo and CPPIB announced a $10 billion acquisition of Capital Power Corporation, a large M&A transaction.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Capital Power Corporation",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-713",
-      "headline": "Hong Kong raises CLP Power’s capital spending to HK$54 billion",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376764/hong-kong-raises-clp-powers-capital-spending-hk54-billion",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T13:07:36Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Hong Kong raised CLP Power's capital spending target to HK$54 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hong Kong raised CLP Power's capital spending target to HK$54 billion.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
         "event_id": "capex",
-        "size_bucket": "large"
+        "size_bucket": "mega"
       },
       "event_types": [
         "capex"
@@ -1686,163 +1870,8 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "CLP Power",
+          "name": "Johnson & Johnson",
           "ticker": null,
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-718",
-      "headline": "Kroger Reports Q3 Profit, Lifts Annual Earnings Outlook; Authorized To Repurchase $2 Bln Of Shares",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/kroger-reports-q3-profit-lifts-annual-earnings-outlook-authorized-repurchase-2-bln-shares",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T12:51:38Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Kroger reports Q3 profit, lifts annual earnings outlook, and authorizes a $2 billion share repurchase program.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Kroger reports Q3 profit, lifts annual earnings outlook, and authorizes a $2 billion share repurchase program.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "guidance_change",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kroger",
-          "ticker": "KR",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-698",
-      "headline": "Hershey To Acquire BUILT Brands For $2.8 Bln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/hershey-acquire-built-brands-28-bln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T12:30:51Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Hershey to acquire BUILT Brands for $2.8 billion; material capital deployment, leverage shift, and integration risk/opportunity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hershey to acquire BUILT Brands for $2.8 billion; material capital deployment, leverage shift, and integration risk/opportunity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hershey",
-          "ticker": "HSY",
-          "listing_country": "US"
-        },
-        {
-          "name": "BUILT Brands",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-692",
-      "headline": "Live: Nvidia CEO Jensen Huang to face US Senate hearing over China ties",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/3/live-nvidia-ceo-jensen-huang-faces-us-senate-hearing-over-china-ties?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-03T12:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Nvidia CEO Jensen Huang faces a US Senate hearing regarding China ties.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia CEO Jensen Huang faces a US Senate hearing regarding China ties.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NVIDIA Corporation",
-          "ticker": "NVDA",
           "listing_country": "US"
         }
       ],
@@ -1852,119 +1881,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261203-668",
-      "headline": "Hershey Agrees to Buy Built Protein Bars for $2.8 Billion: WSJ",
+      "inbox_id": "INB-20261203-1343",
+      "headline": "SpiceJet operates no scheduled flights on Thursday as financial crisis deepens, DGCA keeps close watch",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/hershey-agrees-to-buy-built-protein-bars-for-2-8-billion-wsj",
-      "source_name": "Bloomberg",
+      "url": "https://www.businesstoday.in/latest/corporate/story/spicejet-operates-no-scheduled-flights-on-thursday-as-financial-crisis-deepens-dgca-keeps-close-watch-571142-2026-12-03?utm_source=rssfeed",
+      "source_name": "Business Today",
       "input_nature": "news_headline",
-      "found_at": "2026-12-03T11:49:13Z",
+      "found_at": "2026-12-03T15:30:09Z",
       "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Hershey is acquiring Built Brands for $2.8 billion.",
+      "prelim_note": "SpiceJet has ceased all scheduled flights amid a deepening financial crisis and regulatory scrutiny.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Hershey is acquiring Built Brands for $2.8 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hershey",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-678",
-      "headline": "CIBC tops quarterly profit estimates as wealth management drives record full-year results",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-cibc-fourth-quarter-results-earnings-dividend-december-2026/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T11:22:33Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "CIBC reported quarterly profit that beat analyst estimates, driven by strong wealth management performance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CIBC reported quarterly profit that beat analyst estimates, driven by strong wealth management performance.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CIBC",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-669",
-      "headline": "Artificial Intelligence Technology Solutions Inc. Terminates $10,000,000 Equity Purchase Agreement and Receives Default Notice on $700,000 Note",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/artificial-intelligence-technology-solutions-inc-terminates-10000000-equity-purchase",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T11:10:21Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Artificial Intelligence Technology Solutions Inc. received a default notice on a $700,000 note and terminated a $10,000,000 equity agreement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Artificial Intelligence Technology Solutions Inc. received a default notice on a $700,000 note and terminated a $10,000,000 equity agreement.",
-      "region": "US",
+      "triage_reason": "SpiceJet has ceased all scheduled flights amid a deepening financial crisis and regulatory scrutiny.",
+      "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 85,
       "rank_factors": {
@@ -1973,9 +1904,59 @@
         "scope": 6,
         "event": 9,
         "size": -1,
-        "recency": 4,
+        "recency": 2,
         "materiality_label_floor": 0,
-        "quantified": 6,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-1351",
+      "headline": "SpiceJet suspends all Thursday flights as financial crisis deepens: Report",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/spicejet-suspends-all-thursday-flights-as-financial-crisis-deepens-report/articleshow/136424914.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T15:23:08Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "SpiceJet has suspended all flights due to a deepening financial crisis, indicating a severe liquidity or insolvency event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet has suspended all flights due to a deepening financial crisis, indicating a severe liquidity or insolvency event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 2,
+        "materiality_label_floor": 5,
+        "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -1988,9 +1969,9 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Artificial Intelligence Technology Solutions Inc.",
+          "name": "SpiceJet",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -316917,9 +316898,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2940890,
-    "news_picked_today": 1961,
-    "news_dropped_today": 20647
+    "news_seen_today": 2954686,
+    "news_picked_today": 2622,
+    "news_dropped_today": 21906
   },
   "book_momentum": {
     "live_count": 8,
