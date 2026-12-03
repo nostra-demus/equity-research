@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:50:33Z",
+  "generated_at": "2026-12-03T05:59:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -1630,6 +1630,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-405",
+      "headline": "Hyundai Opens $2 Billion EV Plant Into Tougher Global Market",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/hyundai-opens-2-billion-ev-plant-into-tougher-global-market",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T03:51:53Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Hyundai Motor announces opening of $2 billion EV plant, a material capital commitment affecting capex guidance, ROI expectations, and competitive positioning in a toughening EV market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Hyundai Motor announces opening of $2 billion EV plant, a material capital commitment affecting capex guidance, ROI expectations, and competitive positioning in a toughening EV market.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hyundai Motor Company",
+          "ticker": "005380",
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-293",
       "headline": "Olam Agri opens first biofuels manufacturing site in India with US$75 million expansion",
       "headline_en": null,
@@ -1922,61 +1971,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-281",
-      "headline": "Snowflake lifts annual product revenue forecast, deepens Microsoft partnership",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/snowflake-lifts-annual-product-revenue-forecast-deepens-microsoft-partnership-20046959.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T01:41:28Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Snowflake raised its annual product revenue forecast and deepened its partnership with Microsoft.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Snowflake raised its annual product revenue forecast and deepened its partnership with Microsoft.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Snowflake",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Microsoft",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318273,9 +318267,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 744165,
-    "news_picked_today": 617,
-    "news_dropped_today": 6271
+    "news_seen_today": 754123,
+    "news_picked_today": 657,
+    "news_dropped_today": 6399
   },
   "book_momentum": {
     "live_count": 8,
