@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T03:41:21Z",
+  "generated_at": "2026-12-03T03:49:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-311",
+      "headline": "EQB Inc. Profit Drops In Q4",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/eqb-inc-profit-drops-q4",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T02:52:43Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "EQB Inc. reported a profit drop in Q4, which directly impacts financial performance expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "EQB Inc. reported a profit drop in Q4, which directly impacts financial performance expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EQB Inc.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1032,6 +1081,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-317",
+      "headline": "Monash IVF flags material data breach, puts shares on trading halt",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/healthcare-and-fitness/monash-ivf-flags-material-data-breach-puts-shares-on-trading-halt-20261203-p61jhj?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T03:12:30Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Monash IVF discloses material data breach and halts trading; confirmed operational/cybersecurity risk with potential for regulatory fines, customer attrition, and revenue impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Monash IVF discloses material data breach and halts trading; confirmed operational/cybersecurity risk with potential for regulatory fines, customer attrition, and revenue impact.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Monash IVF",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-281",
       "headline": "Snowflake lifts annual product revenue forecast, deepens Microsoft partnership",
       "headline_en": null,
@@ -1384,6 +1483,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-319",
+      "headline": "Sembcorp joint venture breaks ground on US$480 million hyperscale data centre in Vietnam",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/asean/sembcorp-joint-venture-breaks-ground-us480-million-hyperscale-data-centre-vietnam",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T03:08:43Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Sembcorp joint venture approved $480 million capex for a hyperscale data centre in Vietnam, affecting capital deployment and returns in a high-growth infrastructure segment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Sembcorp joint venture approved $480 million capex for a hyperscale data centre in Vietnam, affecting capital deployment and returns in a high-growth infrastructure segment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sembcorp",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-260",
       "headline": "Jio Platforms shares in focus on $480 million JV with Accenture; Motilal Oswal sees further upside",
       "headline_en": null,
@@ -1635,6 +1783,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-320",
+      "headline": "AI Chip Loan Worth $3.1 Billion Stalls Despite Nvidia Backstop",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/ai-chip-loan-worth-3-1-billion-stalls-despite-nvidia-backstop",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T03:14:35Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "A $3.1 billion AI chip financing deal is stalling despite Nvidia's backstop; material risk to near-term demand/revenue if customer capex is curtailed, and contingent-liability exposure if guarantee is called.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "A $3.1 billion AI chip financing deal is stalling despite Nvidia's backstop; material risk to near-term demand/revenue if customer capex is curtailed, and contingent-liability exposure if guarantee is called.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-301",
       "headline": "고려아연 905억 투자한 여행사 30억에 매각…사실상 전액 손실",
       "headline_en": "Korea Zinc sells travel agency it invested 90.5 billion won in for 3 billion won... effectively a total loss",
@@ -1778,204 +1975,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-023",
-      "headline": "Ford’s Exit From German Car Making Will Cost Up to $2.2 Billion and 2,300 Jobs",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/02/fords-exit-from-german-car-making-will-cost-up-to-2-2-billion-and-2300-jobs/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T21:22:15Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Ford exits German car manufacturing; $2.2 billion pretax charge, 2,300 job cuts, reduces European production footprint at major auto manufacturer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Ford exits German car manufacturing; $2.2 billion pretax charge, 2,300 job cuts, reduces European production footprint at major auto manufacturer.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "operations",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ford Motor Company",
-          "ticker": "F",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-155",
-      "headline": "Huang Says Nvidia Chips Diverted to China, Reversing Denials",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-02/huang-says-nvidia-chips-diverted-to-china-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T20:36:12Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Nvidia chips being diverted to China, raising significant regulatory and compliance risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Nvidia chips being diverted to China, raising significant regulatory and compliance risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-288",
-      "headline": "S-1MEF - Reformation Inc. (0001787117) (Filer)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1787117/000162828026076886/0001628280-26-076886-index.htm",
-      "source_name": "SEC EDGAR — Latest S-1 (IPO Registration)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-03T02:35:44Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Reformation Inc. has filed an S-1 registration statement for an IPO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Reformation Inc. has filed an S-1 registration statement for an IPO.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reformation Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-212",
-      "headline": "ADX: Security Class Reinstatement to Quotation - ADXOC [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ADX?key=2924-03170521-6A1358782",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T01:14:18Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "A suspended warrant/option security class (ADXOC) is being restored to quotation; ASX flags it price-sensitive, but the suspension reason and security count are omitted.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A suspended warrant/option security class (ADXOC) is being restored to quotation; ASX flags it price-sensitive, but the suspension reason and security count are omitted.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ADX",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319065,9 +319064,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 502725,
-    "news_picked_today": 452,
-    "news_dropped_today": 2836
+    "news_seen_today": 513835,
+    "news_picked_today": 470,
+    "news_dropped_today": 2986
   },
   "book_momentum": {
     "live_count": 8,
