@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-03T12:14:10Z",
+  "generated_at": "2026-12-03T12:20:23Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-667",
+      "headline": "MTT GROUP (02350): COMPLETION OF DISCLOSEABLE TRANSACTION IN RELATION TO ACQUISITION OF 100% EQUITY INTEREST IN THE TARGET COMPANY INVOLVING THE ISSUE OF CONSIDERATION SHARES UNDER THE GENERAL MANDATE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302223.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-03T11:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "MTT Group completed the acquisition of a target company involving the issuance of consideration shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MTT Group completed the acquisition of a target company involving the issuance of consideration shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MTT Group",
+          "ticker": "02350",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-663",
       "headline": "425 - Marvell Technology, Inc. (0001835632) (Subject)",
@@ -1934,55 +1983,6 @@
       "companies": [
         {
           "name": "Berkshire Hathaway",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-159",
-      "headline": "Amazon plans nearly $2B expansion of its Leo satellite business with new HQ and factory in Seattle region",
-      "headline_en": null,
-      "url": "https://www.geekwire.com/2026/amazon-plans-nearly-2b-expansion-of-its-leo-satellite-business-with-new-hq-and-factory-in-seattle-region/",
-      "source_name": "GeekWire",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T20:31:01Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Amazon is committing nearly $2 billion to expand its satellite business infrastructure in Seattle.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Amazon is committing nearly $2 billion to expand its satellite business infrastructure in Seattle.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon",
           "ticker": null,
           "listing_country": "US"
         }
@@ -317548,9 +317548,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1653686,
-    "news_picked_today": 1193,
-    "news_dropped_today": 12607
+    "news_seen_today": 1662606,
+    "news_picked_today": 1218,
+    "news_dropped_today": 12654
   },
   "book_momentum": {
     "live_count": 8,
