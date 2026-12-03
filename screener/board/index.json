@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T02:00:00Z",
+  "generated_at": "2026-12-03T02:04:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-203",
@@ -693,6 +693,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-240",
+      "headline": "Monash IVF Halts Trading Over ‘Unauthorized Data Access’",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/monash-ivf-halts-trading-over-unauthorized-data-access",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T00:53:08Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Monash IVF halted trading following unauthorized data access, indicating a significant cybersecurity breach and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Monash IVF halted trading following unauthorized data access, indicating a significant cybersecurity breach and operational risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "cybersecurity",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Monash IVF Group Limited",
+          "ticker": "MVF",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-081",
       "headline": "Salesforce Falls on Outlook Below Estimates, Feeding AI Fears",
       "headline_en": null,
@@ -889,6 +939,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-217",
+      "headline": "Tata Steel to retain high-margin businesses in revised APL Apollo deal",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/tata-steel-to-retain-high-margin-businesses-in-revised-apl-apollo-deal/articleshow/136396382.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T01:13:05Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Tata Steel is restructuring its APL Apollo deal to retain high-margin businesses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Tata Steel is restructuring its APL Apollo deal to retain high-margin businesses.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Steel",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-133",
       "headline": "Tata Steel keeps expansion plans on track despite scaling back APL Apollo deal",
       "headline_en": null,
@@ -1028,6 +1127,56 @@
         {
           "name": "Salesforce",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-239",
+      "headline": "Amazon triples its bet on Leo broadband network with hundreds of satellites waiting for launch",
+      "headline_en": null,
+      "url": "https://www.geekwire.com/2026/amazon-leo-triples-bet-satellites/",
+      "source_name": "GeekWire",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T00:57:34Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Amazon is significantly increasing its investment in the Project Kuiper satellite network, a major capital expenditure and strategic initiative.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Amazon is significantly increasing its investment in the Project Kuiper satellite network, a major capital expenditure and strategic initiative.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon.com, Inc.",
+          "ticker": "AMZN",
           "listing_country": "US"
         }
       ],
@@ -1768,202 +1917,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261203-102",
-      "headline": "Stock Market Today, Dec. 2: UiPath Slides Ahead of Earnings as Analysts Cut Price Targets",
+      "inbox_id": "INB-20261203-237",
+      "headline": "Reborn Coffee, Inc. Receives Nasdaq Notice Regarding Late Filing of Quarterly Report",
       "headline_en": null,
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-uipath-slides-ahead-of-earnings-as-analysts-cut-price-targets/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "url": "https://www.nasdaq.com/articles/reborn-coffee-inc-receives-nasdaq-notice-regarding-late-filing-quarterly-report",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-02T22:44:48Z",
+      "found_at": "2026-12-03T00:58:26Z",
       "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "UiPath is facing downward pressure on price targets ahead of earnings, indicating negative analyst sentiment.",
+      "prelim_note": "Reborn Coffee received a Nasdaq notice for a late filing, signaling potential internal control or reporting issues.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 86,
-      "triage_reason": "UiPath is facing downward pressure on price targets ahead of earnings, indicating negative analyst sentiment.",
+      "triage_reason": "Reborn Coffee received a Nasdaq notice for a late filing, signaling potential internal control or reporting issues.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 65,
         "source_tier": 0,
         "scope": 6,
-        "event": 5,
-        "size": 1,
+        "event": 7,
+        "size": -1,
         "recency": 4,
-        "materiality_label_floor": 20,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
       },
       "event_types": [
-        "earnings_revenue_margin"
+        "accounting_restatement"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "UiPath",
+          "name": "Reborn Coffee",
           "ticker": null,
           "listing_country": "US"
         }
       ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-021",
-      "headline": "California sues Kalshi, accusing it of running ‘illegal sports gambling’ operation",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/us-news/2026/dec/02/california-sues-kalshi-gambling",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T21:25:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "California sued Kalshi for allegedly operating an unlicensed sports-gambling platform, a regulatory enforcement action.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "California sued Kalshi for allegedly operating an unlicensed sports-gambling platform, a regulatory enforcement action.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kalshi",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-077",
-      "headline": "Jio Platforms, Accenture to pump $480 million into venture",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/jio-platforms-accenture-to-pump-480-million-into-venture/articleshow/136391092.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T21:09:48Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Jio Platforms and Accenture are committing $480 million to a joint venture.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Jio Platforms and Accenture are committing $480 million to a joint venture.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jio Platforms",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Accenture",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-078",
-      "headline": "Costco Is Sending Shareholders $13.3 Billion on December 4, Using 62% of Its Cash Pile for a $30 Check. Here Is What 100 to 500 Shares Earn.",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/02/costco-is-sending-shareholders-13-3-billion-on-december-4-using-62-of-its-cash-pile-for-a-30-check-here-is-what-100-to-500-shares-earn/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T21:06:14Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Costco is returning $13.3 billion to shareholders via a special dividend.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Costco is returning $13.3 billion to shareholders via a special dividend.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Costco",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319057,9 +319054,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 180783,
-    "news_picked_today": 263,
-    "news_dropped_today": 1753
+    "news_seen_today": 204729,
+    "news_picked_today": 301,
+    "news_dropped_today": 1883
   },
   "book_momentum": {
     "live_count": 8,
