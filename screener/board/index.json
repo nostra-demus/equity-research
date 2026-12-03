@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T01:17:03Z",
+  "generated_at": "2026-12-03T01:25:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-132",
@@ -237,6 +237,55 @@
         {
           "name": "Amazon",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-186",
+      "headline": "J&J invests $850M to expand manufacturing in California, Puerto Rico",
+      "headline_en": null,
+      "url": "https://www.medtechdive.com/news/jj-invests-850m-to-expand-manufacturing-in-california-puerto-rico/876193/",
+      "source_name": "MedTech Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T19:49:19Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "J&J announced $850M capex to expand manufacturing capacity in California and Puerto Rico.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "J&J announced $850M capex to expand manufacturing capacity in California and Puerto Rico.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": "JNJ",
           "listing_country": "US"
         }
       ],
@@ -1284,6 +1333,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-176",
+      "headline": "ExxonMobil Unleashes Its Next Wave of Oil Production Growth",
+      "headline_en": null,
+      "url": "https://oilprice.com/Energy/Energy-General/ExxonMobil-Unleashes-Its-Next-Wave-of-Oil-Production-Growth.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T20:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "ExxonMobil is expanding production capacity, which directly impacts future revenue and output expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "ExxonMobil is expanding production capacity, which directly impacts future revenue and output expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "operations",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ExxonMobil",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-102",
       "headline": "Stock Market Today, Dec. 2: UiPath Slides Ahead of Earnings as Analysts Cut Price Targets",
       "headline_en": null,
@@ -1831,142 +1930,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261203-141",
-      "headline": "ASX jumps; DroneShield rallies on trading update",
+      "inbox_id": "INB-20261203-189",
+      "headline": "Rep. Hill Wants to Know How Advanced Nvidia AI Chips Got to China",
       "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-live-updates-asx-to-open-higher-wall-street-mixed-as-nvidia-drops-20261203-p61jd9?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
+      "url": "https://www.bloomberg.com/news/videos/2026-12-02/rep-hill-wants-to-know-how-nvidia-chips-got-to-china-video",
+      "source_name": "Bloomberg",
       "input_nature": "news_headline",
-      "found_at": "2026-12-02T23:47:40Z",
+      "found_at": "2026-12-02T19:45:37Z",
       "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "DroneShield reported a trading update that triggered a rally in its share price.",
+      "prelim_note": "Congressional representative inquires into export of advanced Nvidia AI chips to China, raising regulatory and geopolitical risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "DroneShield reported a trading update that triggered a rally in its share price.",
-      "region": "OTHER",
+      "triage_score": 85,
+      "triage_reason": "Congressional representative inquires into export of advanced Nvidia AI chips to China, raising regulatory and geopolitical risk.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 57,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 57,
         "source_tier": 0,
         "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
+        "event": 4,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 13,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
+        "event_id": "regulatory",
+        "size_bucket": "mega"
       },
       "event_types": [
-        "earnings_revenue_margin"
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "DroneShield",
-          "ticker": null,
-          "listing_country": "AU"
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-136",
-      "headline": "Japan's Rapidus to postpone mass production of high-end AI chips",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/tech/semiconductors/japan-s-rapidus-to-postpone-mass-production-of-high-end-ai-chips",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:36:32Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Rapidus is postponing the mass production of high-end AI chips, delaying its competitive entry into the advanced semiconductor market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Rapidus is postponing the mass production of high-end AI chips, delaying its competitive entry into the advanced semiconductor market.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rapidus",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-129",
-      "headline": "Airline that marketed cheap flights to Spain abruptly cancels all trips",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/travel/airline-that-marketed-cheap-flights-to-spain-fly2galicia-abruptly-cancels-all-flights",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:09:48Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "An airline cancelling all trips indicates a severe operational or financial failure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "An airline cancelling all trips indicates a severe operational or financial failure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319060,9 +319067,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 118836,
-    "news_picked_today": 184,
-    "news_dropped_today": 1112
+    "news_seen_today": 131363,
+    "news_picked_today": 204,
+    "news_dropped_today": 1188
   },
   "book_momentum": {
     "live_count": 8,
