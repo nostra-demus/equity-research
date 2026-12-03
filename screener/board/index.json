@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:05:19Z",
+  "generated_at": "2026-12-03T16:23:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-733",
@@ -490,6 +490,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-742",
+      "headline": "Core & Main, Inc. Enters into Agreement to Acquire Harrington Process Solutions for $2.05 Billion",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/core-main-inc-enters-agreement-acquire-harrington-process-solutions-205-billion",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T15:39:36Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Core & Main announces $2.05 billion acquisition of Harrington Process Solutions, material capital deployment for the mid-cap acquirer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Core & Main announces $2.05 billion acquisition of Harrington Process Solutions, material capital deployment for the mid-cap acquirer.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Core & Main, Inc.",
+          "ticker": "CNM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1941,55 +1991,6 @@
         "recency": 4,
         "materiality_label_floor": 5,
         "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BHP",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-484",
-      "headline": "BHP approves $12.9b copper mine in Argentina",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/mining/bhp-approves-12-9b-copper-mine-in-argentina-20261203-p61jl8?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T05:44:53Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "BHP approved a $12.9 billion copper mine project in Argentina, representing a major capital expenditure commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BHP approved a $12.9 billion copper mine project in Argentina, representing a major capital expenditure commitment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -317567,9 +317568,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2194336,
-    "news_picked_today": 1398,
-    "news_dropped_today": 15882
+    "news_seen_today": 2230639,
+    "news_picked_today": 1409,
+    "news_dropped_today": 15991
   },
   "book_momentum": {
     "live_count": 8,
