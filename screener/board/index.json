@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:11:38Z",
+  "generated_at": "2026-12-03T07:20:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -1294,6 +1294,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-443",
+      "headline": "RTH: Court orders convening of Scheme Meeting & Scheme Booklet",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RTH?key=2924-03170669-3A708225",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-03T06:33:49Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Court-approved scheme meeting convocation confirms a material capital-structure transaction (merger, acquisition, or restructure) is proceeding to shareholder vote; specific deal value and terms to be disclosed in scheme booklet.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Court-approved scheme meeting convocation confirms a material capital-structure transaction (merger, acquisition, or restructure) is proceeding to shareholder vote; specific deal value and terms to be disclosed in scheme booklet.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RTH",
+          "ticker": "RTH",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-360",
       "headline": "SKO: Becoming a substantial holder",
       "headline_en": null,
@@ -1932,55 +1981,6 @@
           "name": "Nvidia",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-405",
-      "headline": "Hyundai Opens $2 Billion EV Plant Into Tougher Global Market",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/hyundai-opens-2-billion-ev-plant-into-tougher-global-market",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:51:53Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Hyundai Motor announces opening of $2 billion EV plant, a material capital commitment affecting capex guidance, ROI expectations, and competitive positioning in a toughening EV market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Hyundai Motor announces opening of $2 billion EV plant, a material capital commitment affecting capex guidance, ROI expectations, and competitive positioning in a toughening EV market.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor Company",
-          "ticker": "005380",
-          "listing_country": "KR"
         }
       ],
       "size_bucket": "mega",
@@ -317489,9 +317489,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 883794,
-    "news_picked_today": 758,
-    "news_dropped_today": 8338
+    "news_seen_today": 894131,
+    "news_picked_today": 763,
+    "news_dropped_today": 8765
   },
   "book_momentum": {
     "live_count": 8,
