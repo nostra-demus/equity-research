@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-03T11:30:29Z",
+  "generated_at": "2026-12-03T11:33:10Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-661",
+      "headline": "HOPSON DEV HOLD (00754): PROFIT WARNING AND CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120301909.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-03T10:24:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Profit warning and continued trading suspension indicate significant financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Profit warning and continued trading suspension indicate significant financial distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HOPSON DEV HOLD",
+          "ticker": "00754",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-655",
       "headline": "FIRST CAP GP (01269): INSIDE INFORMATION - UPDATE ON PROPOSED DEBT RESTRUCTURING - SCHEME CONVENING HEARING",
@@ -1943,55 +1993,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-359",
-      "headline": "VR8: Response to ASX Price Query [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.VR8?key=2924-03170589-6A1358800",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T04:10:34Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "ASX price-sensitive query forces disclosure; response reveals material undisclosed information that triggered price movement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "ASX price-sensitive query forces disclosure; response reveals material undisclosed information that triggered price movement.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "VR8",
-          "ticker": "VR8",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317553,9 +317554,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1493670,
-    "news_picked_today": 1165,
-    "news_dropped_today": 11987
+    "news_seen_today": 1502596,
+    "news_picked_today": 1176,
+    "news_dropped_today": 12024
   },
   "book_momentum": {
     "live_count": 8,
