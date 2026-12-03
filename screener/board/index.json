@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:13:56Z",
+  "generated_at": "2026-12-03T13:19:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-667",
@@ -440,6 +440,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-698",
+      "headline": "Hershey To Acquire BUILT Brands For $2.8 Bln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hershey-acquire-built-brands-28-bln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T12:30:51Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Hershey to acquire BUILT Brands for $2.8 billion; material capital deployment, leverage shift, and integration risk/opportunity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hershey to acquire BUILT Brands for $2.8 billion; material capital deployment, leverage shift, and integration risk/opportunity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hershey",
+          "ticker": "HSY",
+          "listing_country": "US"
+        },
+        {
+          "name": "BUILT Brands",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1941,55 +1995,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-203",
-      "headline": "Salesforce shares slide 11% afterhours after Q4 guidance disappoints street",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/salesforce-q3-results-stock-tanks-afterhours-q4-guidance-below-estimates-ai-contribution-20046937.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:56:36Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Salesforce shares dropped 11% following disappointing Q4 guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Salesforce shares dropped 11% following disappointing Q4 guidance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Salesforce",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317551,9 +317556,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1795396,
-    "news_picked_today": 1285,
-    "news_dropped_today": 13403
+    "news_seen_today": 1814147,
+    "news_picked_today": 1294,
+    "news_dropped_today": 13466
   },
   "book_momentum": {
     "live_count": 8,
