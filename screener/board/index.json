@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:51:00Z",
+  "generated_at": "2026-12-03T10:00:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-622",
@@ -291,6 +291,301 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-638",
+      "headline": "Profits fall and debts rise for Thames Water in heatwave-hit first half",
+      "headline_en": null,
+      "url": "https://www.independent.co.uk/news/business/thames-water-ofwat-london-south-east-government-b3095941.html",
+      "source_name": "The Independent — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T07:44:46Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Thames Water reported falling profits and rising debt, highlighting severe financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Thames Water reported falling profits and rising debt, highlighting severe financial distress.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Thames Water",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-641",
+      "headline": "Thames Water’s debt pile swells as £10bn rescue hangs in balance",
+      "headline_en": null,
+      "url": "https://www.cityam.com/thames-waters-debt-pile-swells-as-10bn-rescue-hangs-in-balance/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T07:31:51Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Thames Water faces a critical liquidity crisis with a £10bn rescue package currently uncertain.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Thames Water faces a critical liquidity crisis with a £10bn rescue package currently uncertain.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Thames Water",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-644",
+      "headline": "US Targets Top Pakistani Bank’s UAE Branches Over Iran Violation",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/us-targets-top-pakistani-bank-s-uae-branches-over-iran-violation",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T07:27:46Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "US authorities are targeting a major Pakistani bank's UAE branches for alleged Iran sanctions violations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "US authorities are targeting a major Pakistani bank's UAE branches for alleged Iran sanctions violations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HBL",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-652",
+      "headline": "MSEDCL Seeks Up to $1.1 Billion in Rare All-New-Shares India IPO",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-03/msedcl-seeks-up-to-1-1-billion-in-rare-all-new-shares-india-ipo",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T07:25:30Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "MSEDCL is seeking up to $1.1 billion in a new share issuance for infrastructure expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MSEDCL is seeking up to $1.1 billion in a new share issuance for infrastructure expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MSEDCL",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-639",
+      "headline": "BYD’s Hungary car plant targets 2027 start and 300,000 annual capacity",
+      "headline_en": null,
+      "url": "https://technode.com/2026/12/03/byds-hungary-car-plant-targets-2027-start-and-300000-annual-capacity/",
+      "source_name": "TechNode",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T07:18:39Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "BYD announced a new car plant in Hungary with a 300,000 annual capacity target for 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BYD announced a new car plant in Hungary with a 300,000 annual capacity target for 2027.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BYD",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-651",
+      "headline": "Sembcorp joint venture breaks ground on US$480 million hyperscale data centre in Vietnam",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/sembcorp-joint-venture-breaks-ground-on-us480-million-hyperscale-data-centre-in-vietnam",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T07:10:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Sembcorp JV is investing US$480 million in a new hyperscale data center in Vietnam.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sembcorp JV is investing US$480 million in a new hyperscale data center in Vietnam.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sembcorp",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1698,295 +1993,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-358",
-      "headline": "VPNF N3012 (04402): Offering Circular and Supplemental Offering Circular - Issue of HK$1,730,000,000 4.340 per cent. Guaranteed Digitally Native Notes due 2030 under Victoria Power Networks (Finance) Pty Ltd EUR5,000,000,000 Guaranteed Euro Medium Term Note Programme",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120300233.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T04:01:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Victoria Power Networks (Finance) issues HK$1,730,000,000 of 4.340% guaranteed notes due 2030, moving the parent utility's debt position and capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Victoria Power Networks (Finance) issues HK$1,730,000,000 of 4.340% guaranteed notes due 2030, moving the parent utility's debt position and capital structure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 56,
-      "rank_factors": {
-        "materiality": 56,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 14,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Victoria Power Networks (Finance) Pty Ltd",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-304",
-      "headline": "TA1: Repayment of A$251m bank debt at Cross City Tunnel",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TA1?key=2924-03170567-2A1714708",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T03:26:23Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Transurban Group announced the repayment of A$251 million in bank debt related to the Cross City Tunnel, improving the balance sheet.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Transurban Group announced the repayment of A$251 million in bank debt related to the Cross City Tunnel, improving the balance sheet.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Transurban Group",
-          "ticker": "TCL",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-478",
-      "headline": "Watch: Moment drone strike hits near Kyiv Opera House",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/videos/cj752xn29g41o?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — World",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T05:11:47Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "A drone strike near a major landmark in Kyiv indicates an escalation in the ongoing conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "A drone strike near a major landmark in Kyiv indicates an escalation in the ongoing conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-186",
-      "headline": "J&J invests $850M to expand manufacturing in California, Puerto Rico",
-      "headline_en": null,
-      "url": "https://www.medtechdive.com/news/jj-invests-850m-to-expand-manufacturing-in-california-puerto-rico/876193/",
-      "source_name": "MedTech Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T19:49:19Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "J&J announced $850M capex to expand manufacturing capacity in California and Puerto Rico.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "J&J announced $850M capex to expand manufacturing capacity in California and Puerto Rico.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Johnson & Johnson",
-          "ticker": "JNJ",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-443",
-      "headline": "RTH: Court orders convening of Scheme Meeting & Scheme Booklet",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RTH?key=2924-03170669-3A708225",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T06:33:49Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Court-approved scheme meeting convocation confirms a material capital-structure transaction (merger, acquisition, or restructure) is proceeding to shareholder vote; specific deal value and terms to be disclosed in scheme booklet.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Court-approved scheme meeting convocation confirms a material capital-structure transaction (merger, acquisition, or restructure) is proceeding to shareholder vote; specific deal value and terms to be disclosed in scheme booklet.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "RTH",
-          "ticker": "RTH",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-360",
-      "headline": "SKO: Becoming a substantial holder",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SKO?key=2924-03170587-3A708212",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T04:08:59Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "New substantial holder (≥5% threshold) disclosed; material change in capital structure and potential influence / control dynamics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "New substantial holder (≥5% threshold) disclosed; material change in capital structure and potential influence / control dynamics.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SKO",
-          "ticker": "SKO",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -276264,78 +276270,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e2b6f8b71b42",
-      "idea_version": "IDEAV-83e2429442986353",
-      "idea_version_started_at": "2026-12-02T00:05:04Z",
-      "ticker": "BBY",
-      "company": "Balfour Beatty",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company increased its 2026 financial guidance, indicating better-than-expected operational performance and project execution.",
-      "why_now": "The guidance hike was announced in a year-end update on 2026-12-01.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d9aaec9ac5c3"
-      ],
-      "primary_source_event_id": "EVT-d9aaec9ac5c3",
-      "source_headlines": [
-        "Balfour Beatty raises 2026 guidance in year-end update"
-      ],
-      "source_headline": "Balfour Beatty raises 2026 guidance in year-end update",
-      "source_url": "https://www.constructiondive.com/news/balfour-beatty-raises-2026-guidance-update/876078/",
-      "source_name": "Construction Dive",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T21:53:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T00:05:04Z",
-      "updated_at": "2026-12-02T00:05:04Z",
-      "decay_at": "2026-12-03T09:53:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7dadcfb8aba6",
       "idea_version": "IDEAV-481acb95f460049b",
       "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -278021,6 +277955,78 @@
       "surfaced_at": "2026-11-30T23:40:03Z",
       "updated_at": "2026-12-02T11:59:30Z",
       "decay_at": "2026-12-03T04:27:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-e2b6f8b71b42",
+      "idea_version": "IDEAV-83e2429442986353",
+      "idea_version_started_at": "2026-12-02T00:05:04Z",
+      "ticker": "BBY",
+      "company": "Balfour Beatty",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company increased its 2026 financial guidance, indicating better-than-expected operational performance and project execution.",
+      "why_now": "The guidance hike was announced in a year-end update on 2026-12-01.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d9aaec9ac5c3"
+      ],
+      "primary_source_event_id": "EVT-d9aaec9ac5c3",
+      "source_headlines": [
+        "Balfour Beatty raises 2026 guidance in year-end update"
+      ],
+      "source_headline": "Balfour Beatty raises 2026 guidance in year-end update",
+      "source_url": "https://www.constructiondive.com/news/balfour-beatty-raises-2026-guidance-update/876078/",
+      "source_name": "Construction Dive",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-01T21:53:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T00:05:04Z",
+      "updated_at": "2026-12-02T00:05:04Z",
+      "decay_at": "2026-12-03T09:53:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280409,14 +280415,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 498,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
-        "total_count": 284,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 34
+        "hidden_count": 35
       },
       "short": {
         "total_count": 270,
@@ -280440,6 +280446,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e2b6f8b71b42",
+        "idea_version": "IDEAV-83e2429442986353",
+        "idea_version_started_at": "2026-12-02T00:05:04Z",
+        "ticker": "BBY",
+        "company": "Balfour Beatty",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company increased its 2026 financial guidance, indicating better-than-expected operational performance and project execution.",
+        "why_now": "The guidance hike was announced in a year-end update on 2026-12-01.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d9aaec9ac5c3"
+        ],
+        "primary_source_event_id": "EVT-d9aaec9ac5c3",
+        "source_headlines": [
+          "Balfour Beatty raises 2026 guidance in year-end update"
+        ],
+        "source_headline": "Balfour Beatty raises 2026 guidance in year-end update",
+        "source_url": "https://www.constructiondive.com/news/balfour-beatty-raises-2026-guidance-update/876078/",
+        "source_name": "Construction Dive",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-01T21:53:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T00:05:04Z",
+        "updated_at": "2026-12-02T00:05:04Z",
+        "decay_at": "2026-12-03T09:53:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T09:53:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-57a8f86c616e",
         "idea_version": "IDEAV-aeb31e6fbd5b5d28",
@@ -314797,79 +314878,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-255e34fda7d0",
-        "idea_version": "IDEAV-1b03d249564e5d8e",
-        "idea_version_started_at": "2026-11-12T10:13:12Z",
-        "ticker": "CVS",
-        "company": "CVS Health",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company beat earnings expectations by 27% and is proceeding with a strategic split, which should unlock value by separating disparate business units.",
-        "why_now": "The earnings beat and strategic update were reported on 2026-11-12.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c1c78d998975"
-        ],
-        "primary_source_event_id": "EVT-c1c78d998975",
-        "source_headlines": [
-          "CVS Beat Earnings by 27% and Split in Two, and Elizabeth Warren Says She Is Not Fooled"
-        ],
-        "source_headline": "CVS Beat Earnings by 27% and Split in Two, and Elizabeth Warren Says She Is Not Fooled",
-        "source_url": "https://247wallst.com/investing/2026/11/11/cvs-beat-earnings-by-27-and-split-in-two-and-elizabeth-warren-says-she-is-not-fooled/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T03:40:04Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T10:13:12Z",
-        "updated_at": "2026-11-12T10:13:12Z",
-        "decay_at": "2026-11-13T15:40:04Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-15T03:59:16Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-fca8d6c889e5",
         "idea_version": "IDEAV-bfc4d36af02f8402",
         "idea_version_started_at": "2026-11-12T09:30:10Z",
@@ -317467,7 +317475,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2883,
-    "live_count": 19,
+    "live_count": 18,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317486,9 +317494,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1173949,
-    "news_picked_today": 1098,
-    "news_dropped_today": 11334
+    "news_seen_today": 1182587,
+    "news_picked_today": 1128,
+    "news_dropped_today": 11424
   },
   "book_momentum": {
     "live_count": 8,
