@@ -222,7 +222,27 @@ For each item in the record's `forecast_ledger`, produce one `forecast_results` 
 
 Judge using the forecast's `time_window`, `confirmation_trigger`, `falsification_trigger`, and `evidence_today` against what is now known. Do not force a result if the review date is too early or evidence is missing — use `still open` (window not elapsed) or `not assessable` (no evidence), with a one-line reason. Each `forecast_results` element should carry: the prediction (or a short reference to it), the resolved `status`, the `evidence` used, and an `as_of` date.
 
+**Settle each row on the document and definition it named.** A ledger row published on/after 2026-12-10 that pins a number carries `settles_on` = `{document, basis, definition}` (`DECISION_LEDGER.md` §6, check BQ). Use it as written — do not substitute a closer-to-hand source or a neighbouring definition:
+- `as_reported` — read the figure under the named caption in the named document, on the named scope (consolidated / standalone, statutory / adjusted, standalone quarter / cumulative).
+- `derived` — recompute it from the named captions with the stated formula, and show the arithmetic in `evidence`. A figure nobody prints is not a reason for `not assessable` when the inputs are printed.
+- `vendor` — settle only from a dated export of that vendor field in the data pool. With none, the row is `not assessable`; say so in one line and do not settle it on a reported figure instead.
+
+If the named document prints the figure on a different definition from `settles_on.definition`, the row stays `not assessable`, the evidence line names both definitions, and `learning.rule_for_future` records the mismatch — that is an authoring defect the next run's forecast ledger must not repeat. Older rows carry no `settles_on`; judge them as before.
+
 **Link every row to its ledger entry.** Each `forecast_results` element MUST also carry `forecast_index` — the 1-based position of the entry in the record's `forecast_ledger` — and SHOULD copy the `prediction` text verbatim. `decision_record.json` is immutable, so this review is the only place the forecast is ever settled: the overdue check (AS — `scripts/overdue_checks.py`, the `/research:track` dashboard and the cockpit's "needs attention" list) and `/research:calibrate` both join results back to the ledger by `forecast_index`, a `forecast #N` reference, or identical prediction text — never by array position. A row that matches none of those resolves nothing, and its forecast keeps reading "overdue". If a later review cannot re-assess a forecast an earlier review already settled, carry the earlier `confirmed` / `falsified` / `expired` status forward with its original evidence rather than downgrading it to `not assessable` — a walked-back resolution is reported as a CONTRADICTION for a human to adjudicate.
+
+**Own any verdict reversal — never silently flip a `confirmed` into a `falsified` (or back).** A forecast's directional verdict is the record of whether the engine was right. If an earlier review settled a forecast `confirmed` and new evidence now makes it `falsified` (or the reverse), you MAY record the reversal — the engine is allowed to change its mind when the facts change — but the reversing `forecast_results` row MUST own it with a `supersedes_prior_resolution` object:
+
+```json
+"supersedes_prior_resolution": {
+  "prior_status": "confirmed",
+  "prior_review_date": "2026-08-21",
+  "reason": "the FY2026 10-Q printed strict net debt/EBITDA at 1.08x vs the 1.02x the 30d review read off a vendor estimate — the earlier read used the wrong number",
+  "error_class": "bad extraction"
+}
+```
+
+`prior_status` and `prior_review_date` name the verdict you are overturning; `reason` is a specific, dated explanation of why it changed; `error_class` is the `CLAUDE.md` §20 error taxonomy label for *why the earlier read was wrong* (`bad extraction`, `stale data`, `bad math`, `timing error`, `exogenous shock`, …). Without this object the reversal is a **silent contradiction**: `decision_record.json` is immutable and `/research:calibrate` scores the LATEST review, so an unacknowledged flip quietly rewrites a recorded miss into a hit (or a hit into a miss) and changes the Brier sample with no trace — the exact self-deception §19 ("the engine must be able to learn from being wrong") exists to prevent. Check **BR** (`scripts/overdue_checks.py`, reported by `/research:eval`; a `/research:track` surface is a planned follow-up, not yet wired) surfaces every unacknowledged directional reversal as a CONTRADICTION for a human to adjudicate; an acknowledged one is a documented self-correction and is not flagged. This refines the carry-forward rule above: carry a settled verdict forward unchanged when you *cannot* re-assess it, and when you *can* and it genuinely flips, reverse it openly with `supersedes_prior_resolution` — never overwrite it in silence.
 
 ## 7. Classify thesis status (`thesis_status`)
 
