@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-03T15:13:32Z",
+  "generated_at": "2026-12-03T15:28:17Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-733",
+      "headline": "OCUMENSION-B (01477): INSIDE INFORMATION ANNOUNCEMENT US AND EUROPE REGIONAL RESULTS OF THE PHASE III CLINICAL TRIAL OF OT-101 (0.01% ATROPINE SULFATE EYE DROPS)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1203/2026120302505.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-03T14:49:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Phase III clinical trial results for OT-101 (atropine eye drops) announced in US and Europe; regulatory pathway and commercial potential determined by outcome not stated in headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Phase III clinical trial results for OT-101 (atropine eye drops) announced in US and Europe; regulatory pathway and commercial potential determined by outcome not stated in headline.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ocumension Therapeutics",
+          "ticker": "01477",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-667",
       "headline": "MTT GROUP (02350): COMPLETION OF DISCLOSEABLE TRANSACTION IN RELATION TO ACQUISITION OF 100% EQUITY INTEREST IN THE TARGET COMPANY INVOLVING THE ISSUE OF CONSIDERATION SHARES UNDER THE GENERAL MANDATE",
@@ -440,6 +490,65 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-734",
+      "headline": "Capital Power Agrees to $9.8 Billion Takeover by Apollo, CPP Investments",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/capital-power-agrees-to-9-8-billion-takeover-by-apollo-cpp-investments-f8e59a02?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T14:44:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Capital Power agrees to $9.8 billion acquisition by Apollo and CPP Investments, a major capital-structure transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Capital Power agrees to $9.8 billion acquisition by Apollo and CPP Investments, a major capital-structure transaction.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capital Power Corp",
+          "ticker": "CPX",
+          "listing_country": "CA"
+        },
+        {
+          "name": "Apollo",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Canada Pension Plan Investment Board",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1898,109 +2007,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-415",
-      "headline": "Merck KGaA Completes $11.3 Bln Acquisition Of Bio-Techne",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/merck-kgaa-completes-113-bln-acquisition-bio-techne",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T05:16:06Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Merck KGaA completes $11.3 billion acquisition of Bio-Techne, a material capital deployment affecting balance sheet, cash position, and combined-entity mix.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Merck KGaA completes $11.3 billion acquisition of Bio-Techne, a material capital deployment affecting balance sheet, cash position, and combined-entity mix.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 7,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Merck KGaA",
-          "ticker": null,
-          "listing_country": "DE"
-        },
-        {
-          "name": "Bio-Techne",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-344",
-      "headline": "VinFast sells 82,580 cars but loses $1.05 billion as cash reserves drop to 3.9 trillion dong",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/vinfast-sells-82580-cars-but-loses-1-05-billion-as-cash-reserves-drop-to-3-9-trillion-dong-20047041.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:36:50Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "VinFast reported a net loss of $1.05 billion and a significant decline in cash reserves, highlighting severe financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "VinFast reported a net loss of $1.05 billion and a significant decline in cash reserves, highlighting severe financial distress.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "VinFast",
-          "ticker": null,
-          "listing_country": "VN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317562,9 +317568,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2069071,
-    "news_picked_today": 1371,
-    "news_dropped_today": 15453
+    "news_seen_today": 2114252,
+    "news_picked_today": 1378,
+    "news_dropped_today": 15470
   },
   "book_momentum": {
     "live_count": 8,
