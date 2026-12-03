@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-03T11:53:34Z",
+  "generated_at": "2026-12-03T11:56:32Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-663",
+      "headline": "425 - Marvell Technology, Inc. (0001835632) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1835632/000110465926133996/0001104659-26-133996-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-03T11:03:36Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Form 425 M&A business-combination communication for large-cap semiconductor Marvell Technology; deal counterparty and size undisclosed in headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Form 425 M&A business-combination communication for large-cap semiconductor Marvell Technology; deal counterparty and size undisclosed in headline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Marvell Technology, Inc.",
+          "ticker": "MRVL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-661",
       "headline": "HOPSON DEV HOLD (00754): PROFIT WARNING AND CONTINUED SUSPENSION OF TRADING",
@@ -1936,60 +1985,6 @@
           "name": "Amazon",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-194",
-      "headline": "The Secret Sauce: Why Amazon Is Paying $7.5B for Decart",
-      "headline_en": null,
-      "url": "https://www.eetimes.com/the-secret-sauce-why-amazon-is-paying-7-5b-for-decart/",
-      "source_name": "EE Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T19:31:29Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Amazon is acquiring Decart for $7.5 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Amazon is acquiring Decart for $7.5 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Decart",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -317553,9 +317548,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1562748,
-    "news_picked_today": 1190,
-    "news_dropped_today": 12490
+    "news_seen_today": 1579324,
+    "news_picked_today": 1193,
+    "news_dropped_today": 12511
   },
   "book_momentum": {
     "live_count": 8,
