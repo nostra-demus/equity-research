@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-13T00:55:51Z",
+  "archived_at": "2026-12-03T06:51:07Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-3e8500c230f0",
-    "idea_version": "IDEAV-36792e8d3b02964d",
-    "idea_version_started_at": "2026-11-10T01:19:46Z",
-    "ticker": "JIN",
-    "company": "Jumbo Interactive",
-    "exchange": "ASX",
+    "idea_id": "IDEA-da5721572d8c",
+    "idea_version": "IDEAV-a30af8e07714a98d",
+    "idea_version_started_at": "2026-11-30T01:16:28Z",
+    "ticker": "AWX",
+    "company": "AEM Holdings",
+    "exchange": "SGX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
-    "direction": "long",
+    "direction": "short",
     "pair_with": null,
-    "reason": "The company has initiated a share buy-back program, which typically provides price support and improves earnings per share by reducing the total share count.",
-    "why_now": "The notification was filed on 2026-11-10, making the capital return program active immediately.",
-    "conviction": 60,
+    "reason": "The company faces a US trade secrets complaint, which introduces significant legal risk and potential operational disruption.",
+    "why_now": "The news of the complaint was reported on 2026-11-30, and the company has confirmed it will defend itself.",
+    "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
-      "impact": 13,
+      "evidence": 14,
+      "impact": 18,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -52,26 +53,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-ed5e5fa776f2"
+      "EVT-699b17bf48a9"
     ],
-    "primary_source_event_id": "EVT-ed5e5fa776f2",
+    "primary_source_event_id": "EVT-699b17bf48a9",
     "source_headlines": [
-      "JIN: Update - Notification of buy-back - JIN"
+      "AEM, subsidiaries and CEO named in US trade secrets complaint; AEM to ‘vigorously defend’ itself"
     ],
-    "source_headline": "JIN: Update - Notification of buy-back - JIN",
-    "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.JIN?key=2924-03160001-2A1709744",
-    "source_name": "ASX (Australia Exchange Filing)",
+    "source_headline": "AEM, subsidiaries and CEO named in US trade secrets complaint; AEM to ‘vigorously defend’ itself",
+    "source_url": "https://www.businesstimes.com.sg/companies-markets/aem-subsidiaries-and-ceo-named-us-trade-secrets-complaint-aem-vigorously-defend-itself",
+    "source_name": "The Business Times (Singapore)",
     "materiality_max": 90,
-    "newest_source_at": "2026-11-10T00:25:52Z",
+    "newest_source_at": "2026-11-30T00:41:52Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-10T01:19:46Z",
-    "updated_at": "2026-11-10T01:19:46Z",
-    "decay_at": "2026-11-11T12:25:52Z",
+    "surfaced_at": "2026-11-30T01:16:28Z",
+    "updated_at": "2026-11-30T01:16:28Z",
+    "decay_at": "2026-12-01T12:41:52Z",
     "status": "live",
     "promoted_signal_id": null
   }
