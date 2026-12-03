@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T16:48:11Z",
+  "generated_at": "2026-12-03T16:59:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-743",
@@ -637,6 +637,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-750",
+      "headline": "H&R Block Reveals New $1.5 Bln Share Repurchase Authorization, Raises FY27 Adj. EPS Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hr-block-reveals-new-15-bln-share-repurchase-authorization-raises-fy27-adj-eps-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T16:16:06Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "H&R Block raises FY27 adjusted EPS outlook and authorizes $1.5 billion share repurchase; quantified earnings-expectation improvement and capital return.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "H&R Block raises FY27 adjusted EPS outlook and authorizes $1.5 billion share repurchase; quantified earnings-expectation improvement and capital return.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "H&R Block",
+          "ticker": "HRB",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1947,60 +1997,6 @@
           "name": "Theon",
           "ticker": null,
           "listing_country": "GR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-441",
-      "headline": "Safran to Acquire Military Goggle Maker Theon for €3.7 Billion",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/safran-to-acquire-military-goggle-maker-theon-for-3-7-billion",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T06:27:38Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Safran is acquiring Theon for 3.7 billion euros, a significant M&A transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Safran is acquiring Theon for 3.7 billion euros, a significant M&A transaction.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Safran",
-          "ticker": null,
-          "listing_country": "FR"
-        },
-        {
-          "name": "Theon",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -276415,78 +276411,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-11b6e2c4e611",
-      "idea_version": "IDEAV-3a76ac39adbfce6a",
-      "idea_version_started_at": "2026-12-02T05:51:23Z",
-      "ticker": "MAP",
-      "company": "MAP",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has entered administration and is seeking expressions of interest for asset sales, signaling a total loss of equity value for shareholders.",
-      "why_now": "The exchange filing dated 2026-12-02 confirms the formal administration process is underway.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ce0115e51339"
-      ],
-      "primary_source_event_id": "EVT-ce0115e51339",
-      "source_headlines": [
-        "MAP: Administrators Seek EOI and Administration Update"
-      ],
-      "source_headline": "MAP: Administrators Seek EOI and Administration Update",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MAP?key=2924-03170055-2A1714477",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T04:55:24Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T05:51:23Z",
-      "updated_at": "2026-12-02T05:51:23Z",
-      "decay_at": "2026-12-03T16:55:24Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7dadcfb8aba6",
       "idea_version": "IDEAV-481acb95f460049b",
       "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -278172,6 +278096,78 @@
       "surfaced_at": "2026-11-30T23:40:03Z",
       "updated_at": "2026-12-02T11:59:30Z",
       "decay_at": "2026-12-03T04:27:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-11b6e2c4e611",
+      "idea_version": "IDEAV-3a76ac39adbfce6a",
+      "idea_version_started_at": "2026-12-02T05:51:23Z",
+      "ticker": "MAP",
+      "company": "MAP",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has entered administration and is seeking expressions of interest for asset sales, signaling a total loss of equity value for shareholders.",
+      "why_now": "The exchange filing dated 2026-12-02 confirms the formal administration process is underway.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ce0115e51339"
+      ],
+      "primary_source_event_id": "EVT-ce0115e51339",
+      "source_headlines": [
+        "MAP: Administrators Seek EOI and Administration Update"
+      ],
+      "source_headline": "MAP: Administrators Seek EOI and Administration Update",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MAP?key=2924-03170055-2A1714477",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T04:55:24Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T05:51:23Z",
+      "updated_at": "2026-12-02T05:51:23Z",
+      "decay_at": "2026-12-03T16:55:24Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280485,9 +280481,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 498,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -280495,9 +280491,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       }
     },
     "retention": {
@@ -280516,6 +280512,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-11b6e2c4e611",
+        "idea_version": "IDEAV-3a76ac39adbfce6a",
+        "idea_version_started_at": "2026-12-02T05:51:23Z",
+        "ticker": "MAP",
+        "company": "MAP",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has entered administration and is seeking expressions of interest for asset sales, signaling a total loss of equity value for shareholders.",
+        "why_now": "The exchange filing dated 2026-12-02 confirms the formal administration process is underway.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ce0115e51339"
+        ],
+        "primary_source_event_id": "EVT-ce0115e51339",
+        "source_headlines": [
+          "MAP: Administrators Seek EOI and Administration Update"
+        ],
+        "source_headline": "MAP: Administrators Seek EOI and Administration Update",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MAP?key=2924-03170055-2A1714477",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T04:55:24Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T05:51:23Z",
+        "updated_at": "2026-12-02T05:51:23Z",
+        "decay_at": "2026-12-03T16:55:24Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T16:55:24Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-50f379c78b21",
         "idea_version": "IDEAV-3b5b54213a4eb5a5",
@@ -317466,85 +317537,12 @@
         "archived_at": "2026-11-12T05:40:07Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ebfbd0cbbc7c",
-        "idea_version": "IDEAV-75acc0c8f763da0c",
-        "idea_version_started_at": "2026-11-09T04:15:43Z",
-        "ticker": "MSFT",
-        "company": "Microsoft",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Large-scale layoffs of 60,000 employees and internal pushback against the current AI strategy suggest significant operational friction and potential execution delays in the company's primary growth engine.",
-        "why_now": "The restructuring announcement and internal dissent surfaced on 2026-11-09.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9e5d615032d8"
-        ],
-        "primary_source_event_id": "EVT-9e5d615032d8",
-        "source_headlines": [
-          "Microsoft employees urge rethink of AI strategy as company offers buyouts to 60,000 workers"
-        ],
-        "source_headline": "Microsoft employees urge rethink of AI strategy as company offers buyouts to 60,000 workers",
-        "source_url": "https://www.cnbctv18.com/technology/microsoft-employees-urge-rethink-of-ai-strategy-as-company-offers-buyouts-to-60000-workers-20030046.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T03:19:43Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T04:15:43Z",
-        "updated_at": "2026-11-09T04:15:43Z",
-        "decay_at": "2026-11-10T15:19:43Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T05:40:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2892,
-    "live_count": 20,
+    "live_count": 19,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317563,9 +317561,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2293480,
-    "news_picked_today": 1419,
-    "news_dropped_today": 16245
+    "news_seen_today": 2302612,
+    "news_picked_today": 1429,
+    "news_dropped_today": 16331
   },
   "book_momentum": {
     "live_count": 8,
