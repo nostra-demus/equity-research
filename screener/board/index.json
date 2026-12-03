@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-03T22:40:31Z",
+  "generated_at": "2026-12-03T22:47:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-1356",
+      "headline": "SC 13E3 - Surgery Partners, Inc. (0001638833) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1638833/000110465926134396/0001104659-26-134396-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-03T22:13:46Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "SC 13E3 (going-private notice) filed; confirms material M&A event for Surgery Partners shareholders, but offer price and transaction terms not disclosed in headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SC 13E3 (going-private notice) filed; confirms material M&A event for Surgery Partners shareholders, but offer price and transaction terms not disclosed in headline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Surgery Partners, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-800",
       "headline": "CWY: Update in relation to EQT Infrastructure proposal [price-sensitive]",
@@ -1926,55 +1975,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-1333",
-      "headline": "J&J invests $850M to expand manufacturing in California, Puerto Rico",
-      "headline_en": null,
-      "url": "https://www.manufacturingdive.com/news/jj-invests-850m-to-expand-manufacturing-in-california-puerto-rico/876251/",
-      "source_name": "Manufacturing Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T15:33:14Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Johnson & Johnson is investing $850 million to expand manufacturing capacity in California and Puerto Rico.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Johnson & Johnson is investing $850 million to expand manufacturing capacity in California and Puerto Rico.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Johnson & Johnson",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -316898,9 +316898,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2970502,
-    "news_picked_today": 2702,
-    "news_dropped_today": 22282
+    "news_seen_today": 2980219,
+    "news_picked_today": 2707,
+    "news_dropped_today": 22373
   },
   "book_momentum": {
     "live_count": 8,
