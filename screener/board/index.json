@@ -1,6 +1,523 @@
 {
-  "generated_at": "2026-12-03T00:01:47Z",
+  "generated_at": "2026-12-03T00:13:53Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-010",
+      "headline": "Snowflake pops 10% on Q3 revenue beat, strong forecast",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/02/snowflake-snow-q3-earnings-report-2027.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T21:37:38Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Q3 revenue beat and strong forward guidance move analyst expectations and valuation for a named $40B+ SaaS company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Q3 revenue beat and strong forward guidance move analyst expectations and valuation for a named $40B+ SaaS company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snowflake",
+          "ticker": "SNOW",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-009",
+      "headline": "US parents sue Google demanding removal of Gemini AI from schools",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/2/us-parents-sue-google-demanding-removal-of-gemini-ai-from-schools?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-02T21:10:24Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "A parental lawsuit demanding removal of Gemini AI from schools alleges potential regulatory and reputational risk to Google's education segment, with uncertain outcome and limited near-term revenue materiality.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "A parental lawsuit demanding removal of Gemini AI from schools alleges potential regulatory and reputational risk to Google's education segment, with uncertain outcome and limited near-term revenue materiality.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 47,
+      "rank_factors": {
+        "materiality": 47,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet Inc.",
+          "ticker": "GOOGL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-005",
+      "headline": "Stock Market Today, Dec. 2: Amazon Unveils New AWS AI and Cloud Products at re:Invent",
+      "headline_en": null,
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/02/stock-market-today-dec-2-amazon-unveils-new-aws-ai-and-cloud-products-at-reinvent/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T21:57:01Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Amazon announced new AWS AI and cloud products at annual re:Invent conference; competitive impact and revenue uptake not yet quantified.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Amazon announced new AWS AI and cloud products at annual re:Invent conference; competitive impact and revenue uptake not yet quantified.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 48,
+      "rank_factors": {
+        "materiality": 48,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon.com",
+          "ticker": "AMZN",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-001",
+      "headline": "Blue Moon Completes Sale of Blue Moon Norway to ACG Metals Limited and Sale of Nye Sulitjelma Gruver AS to VMS Explorations AS | BMM Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/BMM/blue-moon-completes-sale-of-blue-moon-norway-to-acg-metals-limited-zv6ry58i699q.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-02T11:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Blue Moon completed the sale of two subsidiaries to ACG Metals and VMS Explorations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 54,
+      "triage_reason": "Blue Moon completed the sale of two subsidiaries to ACG Metals and VMS Explorations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Blue Moon",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "ACG Metals Limited",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "VMS Explorations AS",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-002",
+      "headline": "NHI Announces $144.6 Million Investment | NHI Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/NHI/nhi-announces-144-6-million-wd3e4hxynn06.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-02T11:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "NHI announced a $144.6 million investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "NHI announced a $144.6 million investment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NHI",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-003",
+      "headline": "NHI Announces $144.6 Million Investment",
+      "headline_en": null,
+      "url": "https://www.prnewswire.com/news-releases/nhi-announces-144-6-million-investment-302954729.html",
+      "source_name": "PR Newswire — Financial Services & Investing",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-02T11:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "NHI announced a $144.6 million investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "NHI announced a $144.6 million investment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NHI",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-006",
+      "headline": "Dimensional Fund Advisors Ltd. : Form 8.3 - BODYCOTE PLC - Ordinary Shares",
+      "headline_en": null,
+      "url": "https://www.globenewswire.com/news-release/2026/12/02/3413722/0/en/dimensional-fund-advisors-ltd-form-8-3-bodycote-plc-ordinary-shares.html",
+      "source_name": "GlobeNewswire — Mergers & Acquisitions",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-02T10:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Form 8.3 dealing disclosure confirms share accumulation by Dimensional Fund Advisors in Bodycote PLC under UK Takeover Code, signaling an active potential bidder.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Form 8.3 dealing disclosure confirms share accumulation by Dimensional Fund Advisors in Bodycote PLC under UK Takeover Code, signaling an active potential bidder.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 1,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bodycote PLC",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-008",
+      "headline": "Infobric förvärvar norska Ditio och breddar sitt nordiska erbjudande",
+      "headline_en": "Infobric acquires Norwegian Ditio and expands its Nordic offering",
+      "url": "https://news.cision.com/se/infobric-group/r/infobric-forvarvar-norska-ditio-och-breddar-sitt-nordiska-erbjudande,c4431741",
+      "source_name": "Cision — Sweden Regulatory & Company News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-02T10:08:35Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Infobric acquires Norwegian company Ditio to expand Nordic business offerings; deal valuation and strategic impact are undisclosed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "Infobric acquires Norwegian company Ditio to expand Nordic business offerings; deal valuation and strategic impact are undisclosed.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Infobric",
+          "ticker": null,
+          "listing_country": "SE"
+        },
+        {
+          "name": "Ditio",
+          "ticker": null,
+          "listing_country": "NO"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-004",
+      "headline": "Hercules Capital Receives BBB- Investment Grade Corporate Rating from Standard & Poor’s Global Ratings | HTGC Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/HTGC/hercules-capital-receives-bbb-investment-grade-corporate-rating-from-b788r6pou8q0.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-02T11:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Hercules Capital received an investment grade BBB- rating from S&P.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 46,
+      "triage_reason": "Hercules Capital received an investment grade BBB- rating from S&P.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 1,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "credit_rating_upgrade",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "credit_rating_upgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hercules Capital",
+          "ticker": "HTGC",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-007",
+      "headline": "THEON confirms that Safran and Venetus and CHRE are engaged in advanced discussions on the possible sale of a controlling interest in THEON.",
+      "headline_en": null,
+      "url": "https://www.globenewswire.com/news-release/2026/12/02/3413717/0/en/theon-confirms-that-safran-and-venetus-and-chre-are-engaged-in-advanced-discussions-on-the-possible-sale-of-a-controlling-interest-in-theon.html",
+      "source_name": "GlobeNewswire — News about Public Companies",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-02T10:22:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "THEON confirms advanced discussions on possible sale of controlling interest to named parties (Safran, Venetus, CHRE); a material capital-structure event affecting control and shareholder position, though not yet a final deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 45,
+      "triage_reason": "THEON confirms advanced discussions on possible sale of controlling interest to named parties (Safran, Venetus, CHRE); a material capital-structure event affecting control and shareholder position, though not yet a final deal.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 5,
+        "size": 0,
+        "recency": 1,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "strategic_review",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "THEON",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Safran",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Venetus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261202-389",
       "headline": "425 - Marvell Technology, Inc. (0001835632) (Subject)",
@@ -317082,7 +317599,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5567,
+    "inbox_unconsumed": 5577,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -317091,9 +317608,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 0,
-    "news_picked_today": 0,
-    "news_dropped_today": 0
+    "news_seen_today": 13597,
+    "news_picked_today": 10,
+    "news_dropped_today": 110
   },
   "book_momentum": {
     "live_count": 8,
