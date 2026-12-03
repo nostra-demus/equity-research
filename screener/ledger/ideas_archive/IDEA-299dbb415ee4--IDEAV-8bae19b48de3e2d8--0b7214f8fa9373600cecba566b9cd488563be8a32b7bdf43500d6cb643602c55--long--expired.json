@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-11T01:14:13Z",
+  "archived_at": "2026-12-03T21:48:04Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-c60431da8fec",
-    "idea_version": "IDEAV-c0478129222e7d45",
-    "idea_version_started_at": "2026-11-08T01:08:34Z",
-    "ticker": "2914",
-    "company": "Japan Tobacco",
-    "exchange": "TSE",
+    "idea_id": "IDEA-299dbb415ee4",
+    "idea_version": "IDEAV-8bae19b48de3e2d8",
+    "idea_version_started_at": "2026-12-01T04:29:51Z",
+    "ticker": "GL1",
+    "company": "Global Lithium Resources",
+    "exchange": "ASX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
-    "direction": "short",
+    "direction": "long",
     "pair_with": null,
-    "reason": "The Russian government's seizure of additional assets directly impairs the company's revenue-generating capacity and asset base in a key market.",
-    "why_now": "The order was issued today, November 8, 2026, creating immediate uncertainty regarding the recoverability of these assets.",
-    "conviction": 65,
+    "reason": "The ACCC waiver removes a significant regulatory hurdle for the proposed Titan scheme, increasing the probability of deal completion.",
+    "why_now": "The waiver was granted on 2026-11-30, clearing a key path for the transaction.",
+    "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 14,
-      "impact": 16,
+      "evidence": 25,
+      "impact": 15,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -53,26 +52,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-5d7f66a0edd5"
+      "EVT-2aa5c77a872f"
     ],
-    "primary_source_event_id": "EVT-5d7f66a0edd5",
+    "primary_source_event_id": "EVT-2aa5c77a872f",
     "source_headlines": [
-      "Putin orders seizure of more Japan Tobacco assets in Russia"
+      "GL1: ACCC Notification Waiver Granted for Titan Scheme"
     ],
-    "source_headline": "Putin orders seizure of more Japan Tobacco assets in Russia",
-    "source_url": "https://mainichi.jp/english/articles/20261107/p2g/00m/0in/025000c",
-    "source_name": "The Mainichi",
-    "materiality_max": 87,
-    "newest_source_at": "2026-11-08T01:00:10Z",
+    "source_headline": "GL1: ACCC Notification Waiver Granted for Titan Scheme",
+    "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GL1?key=2924-03169125-6A1358203",
+    "source_name": "ASX (Australia Exchange Filing)",
+    "materiality_max": 94,
+    "newest_source_at": "2026-11-30T21:25:28Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-06T07:46:04Z",
-    "updated_at": "2026-11-08T01:08:34Z",
-    "decay_at": "2026-11-09T13:00:10Z",
+    "surfaced_at": "2026-12-01T04:29:51Z",
+    "updated_at": "2026-12-01T04:29:51Z",
+    "decay_at": "2026-12-02T09:25:28Z",
     "status": "live",
     "promoted_signal_id": null
   }
