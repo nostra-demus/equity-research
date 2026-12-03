@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T17:10:06Z",
+  "generated_at": "2026-12-03T17:25:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-743",
@@ -637,6 +637,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-753",
+      "headline": "Five Below Raises Its Forecast After a 16% Same-Store Sales Surge",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/03/five-below-raises-its-forecast-after-a-16-same-store-sales-surge/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T17:07:35Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Five Below reports 16% same-store sales growth and raises forecast, materially raising earnings and revenue expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Five Below reports 16% same-store sales growth and raises forecast, materially raising earnings and revenue expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Five Below",
+          "ticker": "FIVE",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1946,60 +1996,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-442",
-      "headline": "Safran Agrees to $4 Billion Deal to Buy Night-Vision Goggle Maker Theon",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/safran-agrees-to-4-billion-deal-to-buy-night-vision-goggle-maker-theon-40798522?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T06:48:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Safran is acquiring Theon for $4 billion, a significant M&A transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Safran is acquiring Theon for $4 billion, a significant M&A transaction.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Safran",
-          "ticker": null,
-          "listing_country": "FR"
-        },
-        {
-          "name": "Theon",
-          "ticker": null,
-          "listing_country": "GR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317562,9 +317558,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2329620,
-    "news_picked_today": 1435,
-    "news_dropped_today": 16349
+    "news_seen_today": 2365363,
+    "news_picked_today": 1448,
+    "news_dropped_today": 16672
   },
   "book_momentum": {
     "live_count": 8,
