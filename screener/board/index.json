@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T14:24:32Z",
+  "generated_at": "2026-12-03T14:32:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-667",
@@ -494,6 +494,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-721",
+      "headline": "Snowflake names new CFO while boosting forecast on 45% product revenue growth",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/03/snowflake-names-new-cfo-while-boosting-forecast-on-45-revenue-growth/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T13:22:14Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Snowflake raised product-revenue growth guidance to 45%, signaling material earnings acceleration with concurrent CFO appointment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Snowflake raised product-revenue growth guidance to 45%, signaling material earnings acceleration with concurrent CFO appointment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Snowflake",
+          "ticker": "SNOW",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1952,56 +2002,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-326",
-      "headline": "Mitsui Unveils $37 Billion Plan to Boost Investments, Dividends",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/mitsui-unveils-37-billion-plan-to-boost-investments-dividends",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:31:24Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Mitsui announced a $37 billion investment and dividend plan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Mitsui announced a $37 billion investment and dividend plan.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mitsui",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317563,9 +317563,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1974860,
-    "news_picked_today": 1333,
-    "news_dropped_today": 14627
+    "news_seen_today": 1984414,
+    "news_picked_today": 1338,
+    "news_dropped_today": 14646
   },
   "book_momentum": {
     "live_count": 8,
