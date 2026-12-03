@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T13:45:35Z",
+  "generated_at": "2026-12-03T14:09:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-667",
@@ -440,6 +440,211 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-706",
+      "headline": "Core & Main to Acquire Harrington Process Solutions for $2.05 Billion",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/energy-oil/core-main-to-acquire-harrington-process-solutions-for-2-05-billion-c524f35c?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T13:24:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Core & Main to acquire Harrington Process Solutions for $2.05 billion; deal affects acquirer's leverage, EPS accretion profile, and capital structure, but headline provides no detail on synergies or integration risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Core & Main to acquire Harrington Process Solutions for $2.05 billion; deal affects acquirer's leverage, EPS accretion profile, and capital structure, but headline provides no detail on synergies or integration risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Core & Main",
+          "ticker": "CNM",
+          "listing_country": "US"
+        },
+        {
+          "name": "Harrington Process Solutions",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-716",
+      "headline": "Ford recalls 800,000 SUVs after deaths linked to exhaust part leaks",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/world/video-ford-recalls-800000-suvs-after-deaths-linked-to-exhaust-part-leaks/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T13:17:04Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Ford recalls 800,000 SUVs following deaths linked to exhaust part leaks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ford recalls 800,000 SUVs following deaths linked to exhaust part leaks.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product",
+        "litigation_enforcement",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ford",
+          "ticker": "F",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-713",
+      "headline": "Hong Kong raises CLP Power’s capital spending to HK$54 billion",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3376764/hong-kong-raises-clp-powers-capital-spending-hk54-billion",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T13:07:36Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Hong Kong raised CLP Power's capital spending target to HK$54 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hong Kong raised CLP Power's capital spending target to HK$54 billion.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CLP Power",
+          "ticker": null,
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-718",
+      "headline": "Kroger Reports Q3 Profit, Lifts Annual Earnings Outlook; Authorized To Repurchase $2 Bln Of Shares",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/kroger-reports-q3-profit-lifts-annual-earnings-outlook-authorized-repurchase-2-bln-shares",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T12:51:38Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Kroger reports Q3 profit, lifts annual earnings outlook, and authorizes a $2 billion share repurchase program.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kroger reports Q3 profit, lifts annual earnings outlook, and authorizes a $2 billion share repurchase program.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kroger",
+          "ticker": "KR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1797,204 +2002,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-338",
-      "headline": "No iPhones, No MacBooks: Apple Dedicates Homepage To Warren Buffett After His Death",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/no-iphones-no-macbooks-apple-dedicates-homepage-to-warren-buffett-after-his-death-12410121#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:21:46Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "The headline reports the death of Warren Buffett, a major event for Berkshire Hathaway and the broader market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The headline reports the death of Warren Buffett, a major event for Berkshire Hathaway and the broader market.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Apple",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-350",
-      "headline": "US Moves To Cut Dollar Access For Pakistan's UBL UAE Branches Over Alleged $775 Million To Iranian Shadow Banking Networks",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/us-moves-to-cut-dollar-access-for-pakistans-ubl-uae-branches-over-alleged-775-million-to-iranian-shadow-banking-networks",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T03:08:03Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "US action to restrict dollar access for UBL branches over $775 million in alleged illicit transfers is a major regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "US action to restrict dollar access for UBL branches over $775 million in alleged illicit transfers is a major regulatory risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "United Bank Limited",
-          "ticker": null,
-          "listing_country": "PK"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-311",
-      "headline": "EQB Inc. Profit Drops In Q4",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/eqb-inc-profit-drops-q4",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T02:52:43Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "EQB Inc. reported a profit drop in Q4, which directly impacts financial performance expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "EQB Inc. reported a profit drop in Q4, which directly impacts financial performance expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EQB Inc.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-246",
-      "headline": "Suncor Energy Inc. Announces 2027 Guidance and $12 billion Share Repurchase Plan",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/suncor-energy-inc-announces-2027-guidance-and-12-billion-share-repurchase-plan",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T01:18:33Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Suncor announces $12 billion share repurchase and forward 2027 guidance; major capital deployment and earnings expectation-setting for a large energy producer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Suncor announces $12 billion share repurchase and forward 2027 guidance; major capital deployment and earnings expectation-setting for a large energy producer.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Suncor Energy Inc.",
-          "ticker": "SU",
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317556,9 +317563,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1893769,
-    "news_picked_today": 1294,
-    "news_dropped_today": 14138
+    "news_seen_today": 1956569,
+    "news_picked_today": 1321,
+    "news_dropped_today": 14399
   },
   "book_momentum": {
     "live_count": 8,
