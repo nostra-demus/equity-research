@@ -1,6 +1,49 @@
 {
-  "generated_at": "2026-12-03T01:00:03Z",
+  "generated_at": "2026-12-03T01:09:04Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261203-132",
+      "headline": "Drug Rehab Chain Eyes Muni Market for $616 Million Deal",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/drug-rehab-chain-eyes-muni-market-for-616-million-deal-11796256232293.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T00:03:51Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "A drug rehab chain is seeking to raise $616 million via the municipal bond market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A drug rehab chain is seeking to raise $616 million via the municipal bond market.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261203-031",
       "headline": "Salesforce Slides 13% on Weak Revenue Outlook as AI Disruption Fears Grow | Closing Bell",
@@ -351,6 +394,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-140",
+      "headline": "International Paper Company Enters into Separation and Tax Agreements on November 28, 2026",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/international-paper-company-enters-separation-and-tax-agreements-november-28-2026",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T23:49:17Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "International Paper enters into separation and tax agreements on November 28, 2026—a definitive restructuring event affecting capital structure, shareholder rights, and business divisions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "International Paper enters into separation and tax agreements on November 28, 2026—a definitive restructuring event affecting capital structure, shareholder rights, and business divisions.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "International Paper Company",
+          "ticker": "IP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-081",
       "headline": "Salesforce Falls on Outlook Below Estimates, Feeding AI Fears",
       "headline_en": null,
@@ -547,6 +639,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-133",
+      "headline": "Tata Steel keeps expansion plans on track despite scaling back APL Apollo deal",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/tata-steel-apl-apollo-revised-deal-update-11796202032828.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T00:30:03Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Tata Steel is maintaining its capex expansion plans while confirming the termination of a specific acquisition deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Tata Steel is maintaining its capex expansion plans while confirming the termination of a specific acquisition deal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Steel",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-104",
       "headline": "INSILICO (03696): VOLUNTARY ANNOUNCEMENT INSILICO MEDICINE NOMINATES NOVEL G-PROTEIN-BIASED APJ AGONIST WITH BROAD POTENTIAL FOR INDICATIONS INCLUDING OBESITY",
       "headline_en": null,
@@ -647,6 +789,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-134",
+      "headline": "Japan's Yanmar buys Norwegian equipment maker in bid to grow fish farming",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/business-deals/japan-s-yanmar-buys-norwegian-equipment-maker-in-bid-to-grow-fish-farming",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T00:36:32Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Yanmar is acquiring a Norwegian equipment maker to expand its footprint in the aquaculture sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Yanmar is acquiring a Norwegian equipment maker to expand its footprint in the aquaculture sector.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yanmar",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-019",
       "headline": "Salesforce Stock Sinks as Soft Outlook Overshadows Q3 Double Beat",
       "headline_en": null,
@@ -688,6 +879,105 @@
         {
           "name": "Salesforce",
           "ticker": "CRM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-148",
+      "headline": "Chevron Increases 2027 Capital Spending on Venezuela, Chemicals",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/chevron-increases-2027-capital-spending-on-venezuela-chemicals",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T23:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Chevron announced increased 2027 capital spending on Venezuela and chemicals; signals long-term strategic positioning and cash deployment, but Venezuela geopolitical risk and unquantified magnitude limit conviction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Chevron announced increased 2027 capital spending on Venezuela and chemicals; signals long-term strategic positioning and cash deployment, but Venezuela geopolitical risk and unquantified magnitude limit conviction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chevron",
+          "ticker": "CVX",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-142",
+      "headline": "Jensen Huang accused of ‘willful blindness’ by lawmaker as another says he admitted Nvidia chips were smuggled to China",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T22:46:46Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Nvidia faces accusations from a lawmaker regarding potential export control violations involving smuggled chips to China.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Nvidia faces accusations from a lawmaker regarding potential export control violations involving smuggled chips to China.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -1195,6 +1485,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261203-141",
+      "headline": "ASX jumps; DroneShield rallies on trading update",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/asx-live-updates-asx-to-open-higher-wall-street-mixed-as-nvidia-drops-20261203-p61jd9?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T23:47:40Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "DroneShield reported a trading update that triggered a rally in its share price.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "DroneShield reported a trading update that triggered a rally in its share price.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DroneShield",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-136",
+      "headline": "Japan's Rapidus to postpone mass production of high-end AI chips",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/tech/semiconductors/japan-s-rapidus-to-postpone-mass-production-of-high-end-ai-chips",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T00:36:32Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "Rapidus is postponing the mass production of high-end AI chips, delaying its competitive entry into the advanced semiconductor market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Rapidus is postponing the mass production of high-end AI chips, delaying its competitive entry into the advanced semiconductor market.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rapidus",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261203-129",
       "headline": "Airline that marketed cheap flights to Spain abruptly cancels all trips",
       "headline_en": null,
@@ -1515,127 +1903,29 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261203-106",
-      "headline": "PIM: Pinnacle Investor Presentation US Tungsten Projects in Utah",
+      "inbox_id": "INB-20261203-139",
+      "headline": "Applied DNA Sciences, Inc. Announces Leadership Transition, Strategic Investment, and Preferred Stock Conversion",
       "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PIM?key=2924-03170496-6A1358771",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T00:23:18Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Pinnacle is presenting on its US tungsten projects, indicating potential development or expansion plans.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 74,
-      "triage_reason": "Pinnacle is presenting on its US tungsten projects, indicating potential development or expansion plans.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pinnacle",
-          "ticker": "PIM",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-098",
-      "headline": "FarMart raises $35 million from Impact Fund Denmark, Orios Venture Partners",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/start-ups/farmart-raises-35-million-from-impact-fund-denmark-orios-venture-partners-11796191420806.html",
-      "source_name": "Mint",
+      "url": "https://www.nasdaq.com/articles/applied-dna-sciences-inc-announces-leadership-transition-strategic-investment-and",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:30:43Z",
+      "found_at": "2026-12-02T23:49:27Z",
       "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "FarMart raises $35 million from named investors; confirmed capital event strengthening the company's balance sheet and growth capacity.",
+      "prelim_note": "Applied DNA Sciences announces leadership transition, strategic investment, and preferred stock conversion—a capital restructure and management change typical of distressed or growth-stage biotech seeking new capital; lacks investment size or leadership-departure detail to confir",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 74,
-      "triage_reason": "FarMart raises $35 million from named investors; confirmed capital event strengthening the company's balance sheet and growth capacity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "FarMart",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-100",
-      "headline": "Cleveland-Cliffs CEO Goncalves to Be Succeeded by Son, Become Executive Chairman",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/c-suite/cleveland-cliffs-ceo-goncalves-to-be-succeeded-by-son-become-executive-chairman-d3107af6?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T23:04:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Cleveland-Cliffs CEO Goncalves becomes executive chairman while his son becomes new CEO; a family succession with founder retaining executive role raises governance-control questions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 74,
-      "triage_reason": "Cleveland-Cliffs CEO Goncalves becomes executive chairman while his son becomes new CEO; a family succession with founder retaining executive role raises governance-control questions.",
+      "triage_score": 75,
+      "triage_reason": "Applied DNA Sciences announces leadership transition, strategic investment, and preferred stock conversion—a capital restructure and management change typical of distressed or growth-stage biotech seeking new capital; lacks investment size or leadership-departure detail to confir",
       "region": "US",
       "relevance": "relevant_non_material",
-      "materiality_pre_score": 58,
+      "materiality_pre_score": 62,
       "rank_factors": {
-        "materiality": 58,
+        "materiality": 62,
         "source_tier": 0,
         "scope": 6,
         "event": 4,
-        "size": 2,
+        "size": -1,
         "recency": 4,
         "materiality_label_floor": 0,
         "quantified": 0,
@@ -1643,320 +1933,21 @@
         "scope_id": "single_name",
         "source_tier_id": "news",
         "event_id": "management",
-        "size_bucket": "large"
+        "size_bucket": "small"
       },
       "event_types": [
-        "management"
+        "management",
+        "capital_actions"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Cleveland-Cliffs",
-          "ticker": "CLF",
+          "name": "Applied DNA Sciences, Inc.",
+          "ticker": "APDN",
           "listing_country": "US"
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-095",
-      "headline": "BLS: UK Legal Proceedings Against CEO Dismissed",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BLS?key=2924-03170482-2A1714657",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-02T23:40:33Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "UK legal proceedings against CEO dismissed, eliminating a known litigation risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 72,
-      "triage_reason": "UK legal proceedings against CEO dismissed, eliminating a known litigation risk.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 48,
-      "rank_factors": {
-        "materiality": 48,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BLS",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-083",
-      "headline": "Nvidia develops GPU system for space that will launch next year with SpaceX",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/01/nvidia-kyber-galaxy-spacex-space.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T21:02:35Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Nvidia announces GPU system development for space applications launching next year with SpaceX, signaling market expansion but without named deal value or confirmed revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 72,
-      "triage_reason": "Nvidia announces GPU system development for space applications launching next year with SpaceX, signaling market expansion but without named deal value or confirmed revenue.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-099",
-      "headline": "American Eagle Shares Fall After Third-Quarter Results Miss Expectations",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/earnings/american-eagle-shares-fall-after-third-quarter-results-miss-expectations-de87ff20?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T22:51:00Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "American Eagle reported Q3 results missing consensus expectations, but the magnitude of the miss and whether it applies to revenue or earnings is not quantified.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 71,
-      "triage_reason": "American Eagle reported Q3 results missing consensus expectations, but the magnitude of the miss and whether it applies to revenue or earnings is not quantified.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "American Eagle",
-          "ticker": "AEO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-125",
-      "headline": "New Jersey Resources Corporation Enters Into a $100,000,000 Term Loan Agreement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/new-jersey-resources-corporation-enters-100000000-term-loan-agreement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T00:08:33Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "New Jersey Resources Corporation secured a $100 million term loan, impacting its capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "New Jersey Resources Corporation secured a $100 million term loan, impacting its capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "New Jersey Resources Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-127",
-      "headline": "Essential Properties Realty Trust, Inc. Enters Into Ninth Amendment to Credit Agreement Adding $500.0 Million Term Loan",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/essential-properties-realty-trust-inc-enters-ninth-amendment-credit-agreement-adding-5000",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T23:58:30Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "Essential Properties Realty Trust added $500 million in debt to its credit facility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "Essential Properties Realty Trust added $500 million in debt to its credit facility.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Essential Properties Realty Trust, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-090",
-      "headline": "BlackRock, WTW Said to Form Superfund in UK Pensions Push",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/blackrock-wtw-said-to-form-superfund-in-uk-pensions-push",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T20:58:31Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "BlackRock and WTW are forming a new investment vehicle, representing a strategic expansion in the UK pension market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "BlackRock and WTW are forming a new investment vehicle, representing a strategic expansion in the UK pension market.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BlackRock",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Willis Towers Watson",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319050,9 +319041,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93169,
-    "news_picked_today": 136,
-    "news_dropped_today": 824
+    "news_seen_today": 106103,
+    "news_picked_today": 156,
+    "news_dropped_today": 972
   },
   "book_momentum": {
     "live_count": 8,
