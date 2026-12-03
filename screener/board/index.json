@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T07:45:39Z",
+  "generated_at": "2026-12-03T07:56:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261203-305",
@@ -332,6 +332,55 @@
         "recency": 4,
         "materiality_label_floor": 5,
         "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BHP",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261203-484",
+      "headline": "BHP approves $12.9b copper mine in Argentina",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/mining/bhp-approves-12-9b-copper-mine-in-argentina-20261203-p61jl8?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T05:44:53Z",
+      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
+      "prelim_note": "BHP approved a $12.9 billion copper mine project in Argentina, representing a major capital expenditure commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BHP approved a $12.9 billion copper mine project in Argentina, representing a major capital expenditure commitment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -1925,55 +1974,6 @@
           "name": "SHIFANG HLDG",
           "ticker": "01831",
           "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261203-364",
-      "headline": "WA1: Becoming a substantial holder",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WA1?key=2924-03170597-6A1358805",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T04:32:54Z",
-      "sweep_file": "screener/inbox/2026-12-03_sweep.json",
-      "prelim_note": "An entity has become a substantial holder (~5%+ in Australia) in WA1, triggering mandatory disclosure and signaling potential shift in ownership/control dynamics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "An entity has become a substantial holder (~5%+ in Australia) in WA1, triggering mandatory disclosure and signaling potential shift in ownership/control dynamics.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "WA1",
-          "ticker": "WA1",
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "unknown",
@@ -317482,9 +317482,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 931547,
-    "news_picked_today": 811,
-    "news_dropped_today": 9509
+    "news_seen_today": 940504,
+    "news_picked_today": 838,
+    "news_dropped_today": 9698
   },
   "book_momentum": {
     "live_count": 8,
