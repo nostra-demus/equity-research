@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T02:26:13Z",
+  "generated_at": "2026-12-04T02:27:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -440,6 +440,60 @@
       "companies": [
         {
           "name": "Berkshire Hathaway",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-371",
+      "headline": "Warren Buffett Dies at 96, Nvidia’s Huang Accused of ‘Willful Blindness’",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-02/the-opening-trade-12-02-2026-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T11:17:03Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The death of Warren Buffett is a major event for Berkshire Hathaway and the broader investment community.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The death of Warren Buffett is a major event for Berkshire Hathaway and the broader investment community.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Nvidia",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1932,55 +1986,6 @@
       "companies": [
         {
           "name": "Woolworths Group",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-064",
-      "headline": "Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/04/woolworths-australian-shoppers-prices-dropped-grocery-discounts-federal-court-finding",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T23:46:37Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "A federal court found that Woolworths misled shoppers with illusory discounts, creating legal and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A federal court found that Woolworths misled shoppers with illusory discounts, creating legal and reputational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
           "ticker": null,
           "listing_country": "AU"
         }
@@ -318815,9 +318820,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 106852,
-    "news_picked_today": 482,
-    "news_dropped_today": 1510
+    "news_seen_today": 108774,
+    "news_picked_today": 489,
+    "news_dropped_today": 1527
   },
   "book_momentum": {
     "live_count": 8,
