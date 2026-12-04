@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:59:49Z",
+  "generated_at": "2026-12-04T23:02:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1323,6 +1323,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1193",
+      "headline": "TSMC breaks ground on fifth Arizona chipmaking plant",
+      "headline_en": null,
+      "url": "https://www.theverge.com/gadgets/1050784/tsmc-us-chipmaking-groundbreaking-3nm",
+      "source_name": "The Verge",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T22:57:28Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "TSMC has broken ground on a fifth chipmaking plant in Arizona, representing a major capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC has broken ground on a fifth chipmaking plant in Arizona, representing a major capital investment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1189",
       "headline": "Nvidia misses SEC filing deadline due to issues with 'internal control over financial reporting'",
       "headline_en": null,
@@ -1908,55 +1957,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1114",
-      "headline": "Samsung Is Said to Near $15 Billion Deal for Modexus Solutions",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T21:07:06Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Samsung is nearing a $15 billion acquisition, which is a major capital deployment and strategic expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung is nearing a $15 billion acquisition, which is a major capital deployment and strategic expansion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317416,9 +317416,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413596,
-    "news_picked_today": 2728,
-    "news_dropped_today": 25034
+    "news_seen_today": 413620,
+    "news_picked_today": 2732,
+    "news_dropped_today": 25054
   },
   "book_momentum": {
     "live_count": 8,
