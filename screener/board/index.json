@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T17:33:44Z",
+  "generated_at": "2026-12-04T17:34:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-827",
@@ -278085,23 +278085,23 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-af8d51769334936d",
-      "idea_version_started_at": "2026-12-04T14:09:21Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
+      "idea_id": "IDEA-52fef4928a87",
+      "idea_version": "IDEAV-1489b8fda8674958",
+      "idea_version_started_at": "2026-12-04T17:34:24Z",
+      "ticker": "SPP",
+      "company": "The Spar Group",
+      "exchange": "JSE",
       "direction": "short",
       "pair_with": null,
-      "reason": "The DGCA has cut the airline's daily flight capacity by 70%, severely impacting revenue generation and operational viability.",
-      "why_now": "The regulatory action resulted in the suspension of all scheduled flights as of December 4, 2026.",
-      "conviction": 80,
+      "reason": "Annual profits slumped nearly 60% following a R852 million credit-loss hit, indicating significant deterioration in underlying retail credit quality and margins.",
+      "why_now": "The earnings report was released on December 4, 2026.",
+      "conviction": 75,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 45,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 20,
+        "impact": 19,
         "specificity": 7,
         "timing": 10,
         "expression": 0,
@@ -278131,17 +278131,164 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-e87cc322493d"
+        "EVT-23067a6809bc"
       ],
-      "primary_source_event_id": "EVT-e87cc322493d",
+      "primary_source_event_id": "EVT-23067a6809bc",
       "source_headlines": [
-        "SpiceJet operates no scheduled flights on Thursday after DGCA cuts daily cap by 70%"
+        "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%"
       ],
-      "source_headline": "SpiceJet operates no scheduled flights on Thursday after DGCA cuts daily cap by 70%",
-      "source_url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/spicejet-operates-no-scheduled-flights-on-thursday-after-dgca-cuts-daily-cap-by-70/articleshow/136437299.cms",
-      "source_name": "The Economic Times",
+      "source_headline": "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%",
+      "source_url": "https://www.moneyweb.co.za/news/companies-and-deals/spar-takes-r852m-credit-loss-hit-as-annual-profit-slumps-44-1/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
       "materiality_max": 100,
-      "newest_source_at": "2026-12-04T01:25:07Z",
+      "newest_source_at": "2026-12-04T08:21:12Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T17:34:24Z",
+      "updated_at": "2026-12-04T17:34:24Z",
+      "decay_at": "2026-12-05T20:21:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-7ae4c59b461f",
+      "idea_version": "IDEAV-a073c5884fd017ee",
+      "idea_version_started_at": "2026-12-04T17:34:24Z",
+      "ticker": "01521",
+      "company": "Frontage Holdings",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The fulfillment of a pre-condition for the privatization scheme of arrangement confirms the path to delisting at the offer price.",
+      "why_now": "The joint announcement confirming the pre-condition fulfillment was filed on December 4, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-58ca6785eb6a"
+      ],
+      "primary_source_event_id": "EVT-58ca6785eb6a",
+      "source_headlines": [
+        "FRONTAGE (01521): JOINT ANNOUNCEMENT FULFILMENT OF A PRE-CONDITION OF THE PRE-CONDITIONAL PROPOSAL FOR THE PRIVATIZATION OF FRONTAGE HOLDINGS CORPORATION BY THE OFFEROR BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT"
+      ],
+      "source_headline": "FRONTAGE (01521): JOINT ANNOUNCEMENT FULFILMENT OF A PRE-CONDITION OF THE PRE-CONDITIONAL PROPOSAL FOR THE PRIVATIZATION OF FRONTAGE HOLDINGS CORPORATION BY THE OFFEROR BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401858.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-04T10:48:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T17:34:24Z",
+      "updated_at": "2026-12-04T17:34:24Z",
+      "decay_at": "2026-12-05T22:48:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-44728b5b55c4b516",
+      "idea_version_started_at": "2026-12-04T17:34:24Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The airline has grounded all flights due to a severe cash crunch, signaling imminent insolvency and total loss of operational revenue.",
+      "why_now": "The company has ceased all flight operations as of December 4, 2026, triggering a lower circuit halt.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-84f723b3d834",
+        "EVT-9bde5a6c8f4e"
+      ],
+      "primary_source_event_id": "EVT-84f723b3d834",
+      "source_headlines": [
+        "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
+        "SpiceJet Shares Hit 5% Lower Circuit As Airline Grounds All Flights Amid Cash Crunch"
+      ],
+      "source_headline": "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
+      "source_url": "https://www.freepressjournal.in/business/end-of-road-for-spicejet-not-a-single-flight-in-air-as-crisis-deepens-at-airline",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-04T08:49:00Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -278149,8 +278296,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-04T14:09:21Z",
-      "updated_at": "2026-12-04T14:09:21Z",
-      "decay_at": "2026-12-05T13:25:07Z",
+      "updated_at": "2026-12-04T17:34:24Z",
+      "decay_at": "2026-12-05T20:49:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -278927,76 +279074,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ff26346be501",
-      "idea_version": "IDEAV-81b6858f2371fa36",
-      "idea_version_started_at": "2026-12-01T19:03:57Z",
-      "ticker": "RIG",
-      "company": "Transocean",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The acquisition of Valaris by Transocean at a $16.5 billion valuation implies a significant premium that will likely dilute Transocean shareholders and increase leverage in a cyclical offshore drilling market.",
-      "why_now": "The deal was announced today, December 1, 2026, creating an immediate opportunity to fade the merger arbitrage spread.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ec1267a386bd"
-      ],
-      "primary_source_event_id": "EVT-ec1267a386bd",
-      "source_headlines": [
-        "Transocean Creates $16.5 Billion Offshore Drilling Giant With Valaris Acquisition"
-      ],
-      "source_headline": "Transocean Creates $16.5 Billion Offshore Drilling Giant With Valaris Acquisition",
-      "source_url": "https://www.benzinga.com/m-a/26/12/63755805/transocean-creates-16-5-billion-offshore-drilling-giant-with-valaris-acquisition",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T16:45:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T19:03:57Z",
-      "updated_at": "2026-12-01T19:03:57Z",
-      "decay_at": "2026-12-03T04:45:48Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-a64262a5c954",
       "idea_version": "IDEAV-a94838eb45071902",
       "idea_version_started_at": "2026-12-03T13:45:12Z",
@@ -279341,76 +279418,6 @@
       "surfaced_at": "2026-12-02T02:45:54Z",
       "updated_at": "2026-12-02T02:45:54Z",
       "decay_at": "2026-12-03T11:50:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-70d5716d01ea",
-      "idea_version": "IDEAV-aeecbdda8261ed17",
-      "idea_version_started_at": "2026-12-03T03:49:29Z",
-      "ticker": "GDRX",
-      "company": "GoodRx",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces a $32 million settlement related to health data privacy litigation, which will impact near-term cash flow and potentially increase regulatory scrutiny.",
-      "why_now": "The settlement was reported on 2026-12-01 as a near-term expected payment.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 6,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c8bf89f4c419"
-      ],
-      "primary_source_event_id": "EVT-c8bf89f4c419",
-      "source_headlines": [
-        "GoodRx could pay $32 million soon to settle health data lawsuit"
-      ],
-      "source_headline": "GoodRx could pay $32 million soon to settle health data lawsuit",
-      "source_url": "https://www.thestreet.com/health/goodrx-health-data-settlement-claims",
-      "source_name": "TheStreet",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T16:47:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T03:49:29Z",
-      "updated_at": "2026-12-03T03:49:29Z",
-      "decay_at": "2026-12-03T04:47:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -279765,78 +279772,6 @@
       "surfaced_at": "2026-12-03T11:29:45Z",
       "updated_at": "2026-12-03T11:29:45Z",
       "decay_at": "2026-12-04T15:25:28Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-79eaab73877b",
-      "idea_version": "IDEAV-e07b65bb6f3909c7",
-      "idea_version_started_at": "2026-12-02T11:59:30Z",
-      "ticker": "RBRK",
-      "company": "Rubrik",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The market is overreacting to a 15% drop following a 32% revenue growth print and raised guidance, creating a dislocation between fundamental performance and price.",
-      "why_now": "The sell-off occurred in after-hours trading on 2026-12-01, providing an immediate entry opportunity before market open.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9ec48c5bb876"
-      ],
-      "primary_source_event_id": "EVT-9ec48c5bb876",
-      "source_headlines": [
-        "Rubrik Stock Plunges 15% After Hours Despite 32% Revenue Growth and Higher Guidance"
-      ],
-      "source_headline": "Rubrik Stock Plunges 15% After Hours Despite 32% Revenue Growth and Higher Guidance",
-      "source_url": "https://247wallst.com/investing/2026/12/01/rubrik-stock-plunges-15-after-hours-despite-32-revenue-growth-and-higher-guidance/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T16:27:59Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-11-30T23:40:03Z",
-      "updated_at": "2026-12-02T11:59:30Z",
-      "decay_at": "2026-12-03T04:27:59Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280628,77 +280563,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-89681dc47bf8",
-      "idea_version": "IDEAV-20d451d5090a93d5",
-      "idea_version_started_at": "2026-12-02T04:07:21Z",
-      "ticker": "01166",
-      "company": "SOLARTECH INT'L",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is executing a share placement which dilutes existing equity holders.",
-      "why_now": "The announcement was made on 2026-12-01, and the market typically reacts negatively to immediate dilution events.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c3cd3c62e496"
-      ],
-      "primary_source_event_id": "EVT-c3cd3c62e496",
-      "source_headlines": [
-        "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
-      ],
-      "source_headline": "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103791.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 85,
-      "newest_source_at": "2026-12-01T14:59:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T04:07:21Z",
-      "updated_at": "2026-12-02T04:07:21Z",
-      "decay_at": "2026-12-03T02:59:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -280711,33 +280575,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 534,
+    "total_count": 530,
     "shown_count": 498,
-    "hidden_count": 36,
+    "hidden_count": 32,
     "side_counts": {
       "long": {
-        "total_count": 269,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 18
       },
       "short": {
-        "total_count": 267,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 14
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2355,
-      "oldest_retained_at": "2026-11-09T23:13:00Z",
+      "evicted_count": 2359,
+      "oldest_retained_at": "2026-11-10T02:20:15Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1493,
-          "oldest_retained_at": "2026-11-13T08:44:20Z"
+          "evicted_count": 1494,
+          "oldest_retained_at": "2026-11-13T11:17:01Z"
         },
         "short": {
-          "evicted_count": 864,
-          "oldest_retained_at": "2026-11-09T23:13:00Z"
+          "evicted_count": 867,
+          "oldest_retained_at": "2026-11-10T02:20:15Z"
         }
       }
     },
@@ -283168,8 +283032,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-03T04:47:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T17:34:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -283241,8 +283105,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-03T04:45:48Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T17:34:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -283316,8 +283180,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-03T04:27:59Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T17:34:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -283390,8 +283254,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-03T02:59:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T17:34:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317757,8 +317621,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2904,
-    "live_count": 14,
+    "surfaced_total": 2906,
+    "live_count": 16,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
