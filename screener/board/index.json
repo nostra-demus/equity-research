@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T06:36:31Z",
+  "generated_at": "2026-12-04T06:37:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-621",
@@ -335,6 +335,110 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-642",
+      "headline": "BlueFlare, Inc. Receives Nasdaq Staff Delisting Determination",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/blueflare-inc-receives-nasdaq-staff-delisting-determination",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T05:18:28Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "BlueFlare received a Nasdaq staff delisting determination.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BlueFlare received a Nasdaq staff delisting determination.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BlueFlare, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-641",
+      "headline": "F5 To Acquire Zenity For Around $700 Mln; Raises FY27 Revenue Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/f5-acquire-zenity-around-700-mln-raises-fy27-revenue-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T05:15:50Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "F5 to acquire Zenity for $700 million and raised FY27 revenue outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "F5 to acquire Zenity for $700 million and raised FY27 revenue outlook.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "F5",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Zenity",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1862,104 +1966,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-080",
-      "headline": "Warning: AI Spending Just Pushed Alphabet's Free Cash Flow Into the Red",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/warning-ai-spending-just-pushed-alphabets-free-cash-flow-red",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:26:49Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Alphabet's free cash flow turned negative due to high AI spending, signaling a significant shift in capital efficiency.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Alphabet's free cash flow turned negative due to high AI spending, signaling a significant shift in capital efficiency.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-122",
-      "headline": "Vietnam EV maker reports over $1 bn Q3 loss despite rising sales",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/us-stocks/news/vietnam-ev-maker-reports-over-1-bn-q3-loss-despite-rising-sales/articleshow/136382910.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:08:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "VinFast reported a net loss exceeding $1 billion in Q3, a significant financial negative.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "VinFast reported a net loss exceeding $1 billion in Q3, a significant financial negative.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "VinFast",
-          "ticker": null,
-          "listing_country": "VN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318788,9 +318794,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 178853,
-    "news_picked_today": 1151,
-    "news_dropped_today": 6283
+    "news_seen_today": 182091,
+    "news_picked_today": 1170,
+    "news_dropped_today": 6288
   },
   "book_momentum": {
     "live_count": 8,
