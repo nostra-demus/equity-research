@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T19:43:49Z",
+  "generated_at": "2026-12-04T19:53:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1003",
@@ -877,6 +877,67 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-1089",
+      "headline": "Deal Dispatch: Farmland Partners Launches Strategic Review, Ashland Buys Clariant for $4.7B, Westchester Medical Group Bankruptcy",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/m-a/26/12/63891032/deal-dispatch-farmland-partners-launches-strategic-review-ashland-buys-clariant-for-4-7b-westchester-medical-group-bankruptcy",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T19:26:50Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Ashland is acquiring Clariant for $4.7B, Farmland Partners is initiating a strategic review, and Westchester Medical Group has filed for bankruptcy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ashland is acquiring Clariant for $4.7B, Farmland Partners is initiating a strategic review, and Westchester Medical Group has filed for bankruptcy.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "strategic_review",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Farmland Partners",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Ashland",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Clariant",
+          "ticker": null,
+          "listing_country": "CH"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1910,55 +1971,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-805",
-      "headline": "PE Daily: Apollo, CPP Investments to Buy Capital Power for $9.8 Billion",
-      "headline_en": null,
-      "url": "https://www.wsj.com/pro/private-equity/pe-daily-apollo-cpp-investments-to-buy-capital-power-for-9-8-billion-264fce34?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T12:43:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Apollo and CPP Investments are acquiring Capital Power for $9.8 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Apollo and CPP Investments are acquiring Capital Power for $9.8 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Capital Power",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317700,9 +317712,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 408053,
-    "news_picked_today": 2471,
-    "news_dropped_today": 21543
+    "news_seen_today": 409095,
+    "news_picked_today": 2475,
+    "news_dropped_today": 21899
   },
   "book_momentum": {
     "live_count": 8,
