@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-04T12:37:35Z",
+  "generated_at": "2026-12-04T12:52:35Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-770",
+      "headline": "425 - EigenQ Inc (0002064142) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/2064142/000121390026126651/0001213900-26-126651-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-04T12:04:08Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SEC Form 425 filing indicates a business combination or merger communication involving EigenQ Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEC Form 425 filing indicates a business combination or merger communication involving EigenQ Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EigenQ Inc",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-742",
       "headline": "TESSON HOLDINGS (01201): MAJOR TRANSACTION IN RELATION TO ACQUISITION OF ASSETS",
@@ -1936,55 +1985,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-496",
-      "headline": "Warren Buffett passes away at 96. Here's where his $162 billion goes",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/trends/photo/warren-buffett-passes-away-at-96-heres-where-his-162-billion-goes-570710-2026-12-02?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T08:27:45Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Warren Buffett, founder and longtime CEO of Berkshire Hathaway (mega-cap), deceased at 96; creates succession uncertainty and potential capital-allocation changes.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Warren Buffett, founder and longtime CEO of Berkshire Hathaway (mega-cap), deceased at 96; creates succession uncertainty and potential capital-allocation changes.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 88,
-      "rank_factors": {
-        "materiality": 88,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway",
-          "ticker": "BRK.A",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317584,9 +317584,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 255473,
-    "news_picked_today": 1715,
-    "news_dropped_today": 13438
+    "news_seen_today": 259604,
+    "news_picked_today": 1737,
+    "news_dropped_today": 13704
   },
   "book_momentum": {
     "live_count": 8,
