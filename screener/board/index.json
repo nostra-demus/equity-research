@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:02:51Z",
+  "generated_at": "2026-12-04T22:13:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1138",
@@ -1274,6 +1274,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1157",
+      "headline": "Nvidia finds ‘material weakness’ in controls over financial reporting",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/5b6c122b-1b13-4d06-8f4e-b43705b68803?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T21:59:59Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia discloses 'material weakness' in internal controls over financial reporting—a SOX-defined governance red flag that qualifies as a critical disqualifier per doctrine unless resolved by audited remediation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia discloses 'material weakness' in internal controls over financial reporting—a SOX-defined governance red flag that qualifies as a critical disqualifier per doctrine unless resolved by audited remediation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1143",
       "headline": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
       "headline_en": null,
@@ -1318,6 +1367,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-1144",
+      "headline": "Sherritt Gets C$50 Million Lifeline After Trump Cuba Sanctions Hit Liquidity",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/sherritt-gets-c-50-million-lifeline-after-trump-cuba-sanctions-hit-liquidity",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T21:13:25Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Sherritt International secured a C$50 million lifeline due to liquidity pressures caused by US sanctions on Cuba.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sherritt International secured a C$50 million lifeline due to liquidity pressures caused by US sanctions on Cuba.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sherritt International",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1877,105 +1975,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1015",
-      "headline": "Hershey Stock Is 26% Off Its High. Can a $2.8 Billion Protein Bar Deal Help?",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/04/hershey-stock-is-26-off-its-high-can-a-2-8-billion-protein-bar-deal-help/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T17:22:38Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Hershey is pursuing a $2.8 billion acquisition of a protein bar business to diversify its portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hershey is pursuing a $2.8 billion acquisition of a protein bar business to diversify its portfolio.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hershey",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1013",
-      "headline": "India's SpiceJet to halt scheduled flights for six days amid cash crunch",
-      "headline_en": null,
-      "url": "https://www.arnnewscentre.ae/news/business/indias-spicejet-to-halt-scheduled-flights-for-six-days-amid-cash-crunch/",
-      "source_name": "ARN News Centre — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T17:21:48Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "SpiceJet halting all scheduled flights for 6 days due to acute cash crunch, signaling liquidity distress and going-concern risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet halting all scheduled flights for 6 days due to acute cash crunch, signaling liquidity distress and going-concern risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317507,9 +317506,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 412872,
-    "news_picked_today": 2644,
-    "news_dropped_today": 24407
+    "news_seen_today": 413049,
+    "news_picked_today": 2662,
+    "news_dropped_today": 24566
   },
   "book_momentum": {
     "live_count": 8,
