@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T02:46:55Z",
+  "generated_at": "2026-12-04T02:51:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -142,6 +142,56 @@
           "name": "GOGOX",
           "ticker": "02246",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-413",
+      "headline": "SpiceJet operates no scheduled flights on Thursday after DGCA cuts daily cap by 70%",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/spicejet-operates-no-scheduled-flights-on-thursday-after-dgca-cuts-daily-cap-by-70/articleshow/136437299.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T01:25:07Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "A 70% cut in daily flight capacity by the regulator is a severe operational and financial blow to SpiceJet.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A 70% cut in daily flight capacity by the regulator is a severe operational and financial blow to SpiceJet.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1114,6 +1164,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-394",
+      "headline": "EXL: EXL Withdraws from Proposed Vitables Acquisition [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.EXL?key=2924-03171054-3A708315",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T02:32:03Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "EXL withdraws from proposed Vitables acquisition, eliminating a stated growth option and freeing committed capital allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "EXL withdraws from proposed Vitables acquisition, eliminating a stated growth option and freeing committed capital allocation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 12,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EXL",
+          "ticker": "EXL",
+          "listing_country": "AU"
+        },
+        {
+          "name": "Vitables",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-050",
       "headline": "WOW: Federal Court decision on ACCC proceedings",
       "headline_en": null,
@@ -1606,6 +1710,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-401",
+      "headline": "RBI monetary policy December 2026 LIVE updates: Sanjay Malhotra to announce repo rate decision today",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/economy/rbi-monetary-policy-december-2026-live-updates-repo-rate-hike-decision-inflation-gdp-sanjay-malhotra-mpc-speech-interest-rates-liveblog-20047883.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T02:26:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The Reserve Bank of India is announcing a repo rate decision, which is a primary driver for the Indian economy and financial markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The Reserve Bank of India is announcing a repo rate decision, which is a primary driver for the Indian economy and financial markets.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-214",
       "headline": "Tributes pour in for famed investor Warren Buffett, the ‘Oracle of Omaha’ who dies aged 96 – business live",
       "headline_en": null,
@@ -1848,160 +1995,6 @@
           "name": "CapitaLand",
           "ticker": null,
           "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-233",
-      "headline": "Huang publicly acknowledges Nvidia chips were smuggled into China",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261204/p2g/00m/0in/023000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T00:30:01Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nvidia CEO Jensen Huang publicly acknowledges chip smuggling into China, exposing the company to US export-control enforcement, sanctions liability, and reputational damage.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Nvidia CEO Jensen Huang publicly acknowledges chip smuggling into China, exposing the company to US export-control enforcement, sanctions liability, and reputational damage.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-191",
-      "headline": "MSEDCL files draft papers for ₹10,000 crore IPO; plans to use proceeds to repay loans",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/msedcl-files-draft-papers-for-rs-10000-crore-ipo-plans-to-use-proceeds-to-repay-loans-20046762.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:06:20Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "MSEDCL filed for a ₹10,000 crore IPO to repay debt.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "MSEDCL filed for a ₹10,000 crore IPO to repay debt.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MSEDCL",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-314",
-      "headline": "Telus sells health unit to private equity fund Birch Hill for $725-million",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-telus-sells-health-unit-to-private-equity-fund-birch-hill/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T12:33:24Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Telus agreed to sell its health division to Birch Hill for $725 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Telus agreed to sell its health division to Birch Hill for $725 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TELUS Corporation",
-          "ticker": "T",
-          "listing_country": null
-        },
-        {
-          "name": "Birch Hill Equity Partners",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -318834,9 +318827,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 118270,
-    "news_picked_today": 543,
-    "news_dropped_today": 1713
+    "news_seen_today": 122582,
+    "news_picked_today": 566,
+    "news_dropped_today": 1738
   },
   "book_momentum": {
     "live_count": 8,
