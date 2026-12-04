@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:23:47Z",
+  "generated_at": "2026-12-04T00:32:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -288,6 +288,104 @@
         {
           "name": "Alphabet",
           "ticker": "GOOGL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-072",
+      "headline": "‎RSA to invest SAR 7B in Yanbu plant's first phase: Chairman",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1958304",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:32:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "RSA announced a SAR 7 billion investment in a new plant in Yanbu.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "RSA announced a SAR 7 billion investment in a new plant in Yanbu.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 0,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Red Sea Aluminium",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-080",
+      "headline": "Warning: AI Spending Just Pushed Alphabet's Free Cash Flow Into the Red",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/warning-ai-spending-just-pushed-alphabets-free-cash-flow-red",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:26:49Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Alphabet's free cash flow turned negative due to high AI spending, signaling a significant shift in capital efficiency.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Alphabet's free cash flow turned negative due to high AI spending, signaling a significant shift in capital efficiency.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet",
+          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -593,6 +691,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-077",
+      "headline": "Redwire Just Won a NASA Contract to Power a Moon Base. The Stock Trades Near $7.",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/02/redwire-just-won-a-nasa-contract-to-power-a-moon-base-the-stock-trades-near-usd7/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:27:01Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Redwire won a confirmed NASA contract to power a moon base, a major capex order and new revenue stream for the space company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Redwire won a confirmed NASA contract to power a moon base, a major capex order and new revenue stream for the space company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Redwire",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-048",
       "headline": "Inference startup Baseten raises $3B at $30B valuation",
       "headline_en": null,
@@ -637,6 +785,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-078",
+      "headline": "Nvidia Boss Admits Advanced Chips Were Diverted to China",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-02/bloomberg-surveillance-12-2-2026-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:28:18Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia CEO confirmed that advanced chips were diverted to China, highlighting potential regulatory and compliance risks regarding export controls.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Nvidia CEO confirmed that advanced chips were diverted to China, highlighting potential regulatory and compliance risks regarding export controls.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -790,6 +988,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-075",
+      "headline": "MDxHealth SA Announces Reverse Stock Split and Receipt of Nasdaq Notification Regarding Minimum Market Value of Listed Securities Requirement",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/mdxhealth-sa-announces-reverse-stock-split-and-receipt-nasdaq-notification-regarding",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:28:50Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "MDxHealth announced a reverse stock split after receiving a Nasdaq minimum market-value violation notification, signaling delisting risk and going-concern threat.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "MDxHealth announced a reverse stock split after receiving a Nasdaq minimum market-value violation notification, signaling delisting risk and going-concern threat.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MDxHealth SA",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-060",
       "headline": "UN chief condemns drone strike on humanitarian site in Sudan",
       "headline_en": null,
@@ -882,6 +1129,98 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-079",
+      "headline": "Drug Rehab Chain Wants to Tap Muni Market for $616 Million Deal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/drug-rehab-chain-wants-to-tap-muni-market-for-616-million-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:28:07Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "A drug rehab chain is seeking to raise $616 million through the municipal bond market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "A drug rehab chain is seeking to raise $616 million through the municipal bond market.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-067",
+      "headline": "대웅제약 나보타 쿠웨이트 공식 출시, 중동 7개국 거점 확보",
+      "headline_en": "Daewoong Pharmaceutical officially launches Nabota in Kuwait, securing a base in 7 Middle Eastern countries",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282877",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T23:59:31Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Daewoong Pharmaceutical launched its Nabota product in Kuwait, expanding its footprint in the Middle East.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Daewoong Pharmaceutical launched its Nabota product in Kuwait, expanding its footprint in the Middle East.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Daewoong Pharmaceutical",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-026",
       "headline": "Duffy Says More Oversight of L3Harris Needed After FAA Outage",
       "headline_en": null,
@@ -927,6 +1266,205 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-087",
+      "headline": "Orion S.A. Announces Contemplated Closure of Carbon Black Production at South African Plant",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/orion-sa-announces-contemplated-closure-carbon-black-production-south-african-plant",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:19:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Orion S.A. contemplates closure of carbon-black production facility at South African plant; unquantified capacity and cost implications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Orion S.A. contemplates closure of carbon-black production facility at South African plant; unquantified capacity and cost implications.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 62,
+      "rank_factors": {
+        "materiality": 62,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 8,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Orion S.A.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-089",
+      "headline": "Mumbai Worker Dies, Three Injured After Marble Slabs Fall During Loading At Nitco Premises In Kanjurmarg; Three Booked",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/mumbai-worker-dies-three-injured-after-marble-slabs-fall-during-loading-at-nitco-premises-in-kanjurmarg-three-booked",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:15:30Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Workplace fatality at Nitco facility creates immediate regulatory investigation, legal liability, and operational risk exposure; no quantified financial impact yet stated.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Workplace fatality at Nitco facility creates immediate regulatory investigation, legal liability, and operational risk exposure; no quantified financial impact yet stated.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 25,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations",
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nitco",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-094",
+      "headline": "Huang makes unscheduled stops at Capitol Hill and GTC as Nvidia vows to 'answer any questions' from Congress",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/future/technology/2026/12/02/jensen-huang-news-nvidia-hearing/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:12:07Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia is engaging with Congress amid heightened regulatory scrutiny, which could impact future operational or compliance risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Nvidia is engaging with Congress amid heightened regulatory scrutiny, which could impact future operational or compliance risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-099",
+      "headline": "Why Macy's Stock Crashed Today",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/why-macys-stock-crashed-today",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:11:06Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Macy's stock experienced a significant decline, indicating material negative news or market reaction to company performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Macy's stock experienced a significant decline, indicating material negative news or market reaction to company performance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 0,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Macy's",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1073,6 +1611,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-071",
+      "headline": "Airbus Faces Unprecedented Production Push to Meet 2026 Target",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/airbus-faces-unprecedented-production-push-to-meet-2026-target",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:31:02Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Airbus faces significant production pressure to meet its 2026 delivery targets, highlighting operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Airbus faces significant production pressure to meet its 2026 delivery targets, highlighting operational risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Airbus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-038",
       "headline": "'Rogue' Zomato Engineers Secretly Built An AI Platform. Now Eternal Is Selling It To Other Companies",
       "headline_en": null,
@@ -1118,6 +1705,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-098",
+      "headline": "Number Sense: Opioid liabilities inflict financial pain on grocers",
+      "headline_en": null,
+      "url": "https://www.grocerydive.com/news/number-sense-supermarkets-grocery-pharmacy-opioids/875933/",
+      "source_name": "Grocery Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:11:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Grocers face ongoing financial liabilities related to opioid litigation, impacting sector-wide margins.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 78,
+      "triage_reason": "Grocers face ongoing financial liabilities related to opioid litigation, impacting sector-wide margins.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1215,598 +1845,74 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261204-031",
-      "headline": "Redwire Just Won a NASA Contract to Power a Moon Base. The Stock Trades Near $7.",
+      "inbox_id": "INB-20261204-096",
+      "headline": "Rosebank oilfield decision looks likely to be postponed until 2027",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/redwire-just-won-nasa-contract-power-moon-base-stock-trades-near-7",
-      "source_name": "Nasdaq",
+      "url": "https://www.theguardian.com/politics/2026/dec/02/rosebank-oilfield-decision-likely-postponed-2027",
+      "source_name": "The Guardian — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:47:01Z",
+      "found_at": "2026-12-02T16:11:53Z",
       "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Redwire secured a NASA contract, which is a material commercial win for a small-cap company.",
+      "prelim_note": "The potential postponement of the Rosebank oilfield decision until 2027 delays expected production and revenue timelines.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "Redwire secured a NASA contract, which is a material commercial win for a small-cap company.",
-      "region": "US",
+      "triage_score": 76,
+      "triage_reason": "The potential postponement of the Rosebank oilfield decision until 2027 delays expected production and revenue timelines.",
+      "region": "GB",
       "relevance": "material",
       "materiality_pre_score": 65,
       "rank_factors": {
         "materiality": 65,
         "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
         "recency": 0,
         "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "single_name",
+        "scope_id": "policy",
         "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "commercial"
+        "regulatory"
       ],
       "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Redwire",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261204-041",
-      "headline": "BBOT's stock sinks on KRAS info; Boehringer, Gates Ventures lead new consortium",
-      "headline_en": null,
-      "url": "https://endpoints.news/bbots-stock-sinks-on-kras-info-boehringer-gates-ventures-lead-new-consortium/",
-      "source_name": "Endpoints News",
+      "inbox_id": "INB-20261204-100",
+      "headline": "Verteidigung: Ankaras jahrelanges Warten könnte enden: Türkei soll F-35-Kampfjets erhalten – unter einer Bedingung",
+      "headline_en": "Defense: Ankara's years-long wait could end: Turkey to receive F-35 fighter jets – on one condition",
+      "url": "https://www.handelsblatt.com/politik/international/verteidigung-tuerkei-soll-f-35-kampfjets-erhalten-unter-einer-bedingung/100274341.html",
+      "source_name": "Handelsblatt",
       "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:37:35Z",
+      "found_at": "2026-12-02T16:10:08Z",
       "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "BBOT stock declined following negative information regarding its KRAS drug candidate.",
+      "prelim_note": "Turkey may receive F-35 fighter jets, signaling a potential shift in defense procurement and geopolitical relations.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "BBOT stock declined following negative information regarding its KRAS drug candidate.",
-      "region": "US",
+      "triage_score": 76,
+      "triage_reason": "Turkey may receive F-35 fighter jets, signaling a potential shift in defense procurement and geopolitical relations.",
+      "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 60,
       "rank_factors": {
         "materiality": 60,
         "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BBOT",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-049",
-      "headline": "BMC: Becoming a substantial holder",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BMC?key=2924-03170968-6A1358932",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-04T00:06:37Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "ASX substantial-holder disclosure (>5% threshold crossed); official event but headline omits acquirer identity and stake size, so impact on investment decision is not assessable.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "ASX substantial-holder disclosure (>5% threshold crossed); official event but headline omits acquirer identity and stake size, so impact on investment decision is not assessable.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 48,
-      "rank_factors": {
-        "materiality": 48,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BMC",
-          "ticker": "BMC",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-009",
-      "headline": "Macy’s Shares Slip as Divisions Post Slower Growth",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/retail/macys-again-lifts-outlook-as-same-store-sales-rise-ahead-of-holiday-season-ebc5ee3f?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T17:05:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Macy's reported slower growth across its divisions, negatively impacting investor sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "Macy's reported slower growth across its divisions, negatively impacting investor sentiment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Macy's",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-003",
-      "headline": "Nvidia’s Jensen Huang Faces Congress as Chip Stocks Rally",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-03/the-close-12-3-2026-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T22:50:48Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nvidia CEO testifying before Congress is a high-profile regulatory event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "Nvidia CEO testifying before Congress is a high-profile regulatory event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-034",
-      "headline": "Nvidia to Secure Long-Term Memory and Substrate Supplies",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282754",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:41:52Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nvidia commits to long-term memory and substrate supplies; real supply-chain signal but headline lacks $ value, duration, or confirmation trigger.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "Nvidia commits to long-term memory and substrate supplies; real supply-chain signal but headline lacks $ value, duration, or confirmation trigger.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 52,
-      "rank_factors": {
-        "materiality": 52,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-002",
-      "headline": "Eisenkot closer to forming Israel gov't after Bennett blunder",
-      "headline_en": null,
-      "url": "https://www.newarab.com/news/eisenkot-closer-forming-israel-govt-after-bennett-blunder",
-      "source_name": "The New Arab",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T23:38:59Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Political developments in Israel regarding government formation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Political developments in Israel regarding government formation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-029",
-      "headline": "Russian Gasoline Prices Jump Most in 3 Months as Refineries Hit",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/russian-gasoline-prices-jump-most-in-3-months-as-refineries-hit",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:46:45Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Attacks on Russian refineries causing a jump in gasoline prices represent a supply shock to the energy market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Attacks on Russian refineries causing a jump in gasoline prices represent a supply shock to the energy market.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 2,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-010",
-      "headline": "Senate Democrats move to curb Iran war funds as oil slips past U.S. blockade",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/02/iran-trump-hormuz-oil-.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T17:02:44Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Legislative moves to curb Iran war funds amid geopolitical tensions in the Strait of Hormuz represent a significant escalation risk for global energy markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "Legislative moves to curb Iran war funds amid geopolitical tensions in the Strait of Hormuz represent a significant escalation risk for global energy markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-015",
-      "headline": "‎First Mills secures SAR 150M credit facility from SNB",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1958292",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:59:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "First Mills secured a SAR 150M credit facility from SNB to support its operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "First Mills secured a SAR 150M credit facility from SNB to support its operations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "First Mills",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-024",
-      "headline": "Frustrated over Huang’s evasiveness, lawmakers question Nvidia’s top lawyer",
-      "headline_en": null,
-      "url": "https://www.marketwatch.com/bulletins/redirect/go?g=121380d7-3a63-4608-869e-fac4c49316fa&mod=mw_rss_bulletins",
-      "source_name": "MarketWatch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:51:32Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Lawmakers are questioning Nvidia's legal team regarding perceived evasiveness, increasing regulatory scrutiny.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 62,
-      "triage_reason": "Lawmakers are questioning Nvidia's legal team regarding perceived evasiveness, increasing regulatory scrutiny.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-028",
-      "headline": "Live updates: Supreme Court scrutinizes AR-15 ban arguments; Duffy grilled on air traffic stop, FAA funding",
-      "headline_en": null,
-      "url": "https://thehill.com/homenews/administration/6253019-live-updates-trump-supreme-court-congress/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:48:34Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Congressional grilling of FAA leadership regarding air traffic stops highlights ongoing operational and funding risks for the agency and its contractors.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Congressional grilling of FAA leadership regarding air traffic stops highlights ongoing operational and funding risks for the agency and its contractors.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
         "scope": 2,
         "event": 4,
         "size": 0,
         "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-006",
-      "headline": "Western Australia Rejects Data Center After Local Pushback",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/western-australia-rejects-cdc-data-center-after-local-pushback",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T22:34:35Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Rejection of data center project highlights operational risk for infrastructure developers.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Rejection of data center project highlights operational risk for infrastructure developers.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -1817,122 +1923,9 @@
       "event_types": [
         "regulatory"
       ],
-      "issuer_linkage": "sector",
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-055",
-      "headline": "CORRIGIR E SUBSTITUIR: Element Logic compra Costo Intralogistics para acelerar a automação integral de armazéns na Península Ibérica",
-      "headline_en": "CORRECTION AND REPLACEMENT: Element Logic buys Costo Intralogistics to accelerate full warehouse automation in the Iberian Peninsula",
-      "url": "http://www.businesswire.com/news/home/20261201736643/pt/?feedref=JjAwJuNHiystnCoBq_hl-Rc4vIAVcHHkbDcwJimU8QtrtlakeQ9hNboBqTAWIjTge3KWq9s9jif-UkBjBsFRyYAbRTSLTc1mgvhPlnaBA55M-oupQnbXnhKsYk8RmHF_kAy2gZikaX3QWV6xOvgFlA==",
-      "source_name": "Business Wire — Merger/Acquisition News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-03T23:45:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Element Logic is acquiring Costo Intralogistics to expand its warehouse automation capabilities in the Iberian Peninsula.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Element Logic is acquiring Costo Intralogistics to expand its warehouse automation capabilities in the Iberian Peninsula.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Element Logic",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Costo Intralogistics",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-023",
-      "headline": "Joby Aviation Slides 5% as Air Taxi Stocks Retreat; EHang Drops 5%, Archer Aviation Declines 2% Despite Closing Boeing’s Wisk Deal",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/02/joby-aviation-slides-5-as-air-taxi-stocks-retreat-ehang-drops-5-archer-aviation-declines-2-despite-closing-boeings-wisk-deal/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:53:32Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Air taxi stocks are experiencing a sector-wide retreat with notable price declines for Joby and EHang.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Air taxi stocks are experiencing a sector-wide retreat with notable price declines for Joby and EHang.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 2,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Joby Aviation",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "EHang",
-          "ticker": null,
-          "listing_country": "CN"
-        },
-        {
-          "name": "Archer Aviation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318838,9 +318831,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 27087,
-    "news_picked_today": 65,
-    "news_dropped_today": 223
+    "news_seen_today": 30961,
+    "news_picked_today": 101,
+    "news_dropped_today": 331
   },
   "book_momentum": {
     "live_count": 8,
