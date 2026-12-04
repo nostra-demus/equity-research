@@ -1,0 +1,72 @@
+{
+  "idea_id": "IDEA-2e56bb035df5",
+  "idea_version": "IDEAV-1f17ad8e21451719",
+  "idea_version_started_at": "2026-12-04T13:23:43Z",
+  "ticker": "AEO",
+  "company": "American Eagle Outfitters",
+  "exchange": "NYSE",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "The company reported a 10% decline in after-hours trading following poor performance in its namesake brand, indicating weakening consumer demand.",
+  "why_now": "The earnings reaction occurred after hours on 2026-12-03, suggesting the stock will face continued downward pressure at the market open.",
+  "conviction": 70,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 65,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 19,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-999ed3cfcf08"
+  ],
+  "primary_source_event_id": "EVT-999ed3cfcf08",
+  "source_headlines": [
+    "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips"
+  ],
+  "source_headline": "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips",
+  "source_url": "https://247wallst.com/investing/2026/12/03/american-eagle-stock-sinks-10-after-hours-as-its-namesake-brand-slips/",
+  "source_name": "24/7 Wall St.",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-03T20:42:39Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-04T13:23:43Z",
+  "updated_at": "2026-12-04T13:23:43Z",
+  "decay_at": "2026-12-05T08:42:39Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
