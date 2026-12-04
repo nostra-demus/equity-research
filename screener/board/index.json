@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:44:23Z",
+  "generated_at": "2026-12-04T23:48:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1373,6 +1373,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1201",
+      "headline": "Nvidia delays quarterly filing as board probes CEO Huang and export-control practices",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/05/tech/nvidia-delays-quarterly-filing/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T23:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia is delaying its quarterly filing due to internal control weaknesses and an investigation into export-control practices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia is delaying its quarterly filing due to internal control weaknesses and an investigation into export-control practices.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1200",
       "headline": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
       "headline_en": null,
@@ -1907,55 +1957,6 @@
           "name": "Nvidia",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1174",
-      "headline": "TSMC to accelerate US expansion at $265bn site with Trump's backing",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/tech/semiconductors/tsmc-to-accelerate-us-expansion-at-265bn-site-with-trump-s-backing",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T22:15:58Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "TSMC commits to accelerating US chipmaking expansion to $265bn with Trump administration backing, reshaping semiconductor supply capacity and reducing geopolitical risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC commits to accelerating US chipmaking expansion to $265bn with Trump administration backing, reshaping semiconductor supply capacity and reducing geopolitical risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Taiwan Semiconductor Manufacturing Company",
-          "ticker": "TSM",
-          "listing_country": "TW"
         }
       ],
       "size_bucket": "mega",
@@ -317496,9 +317497,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413790,
-    "news_picked_today": 2766,
-    "news_dropped_today": 25190
+    "news_seen_today": 413806,
+    "news_picked_today": 2768,
+    "news_dropped_today": 25204
   },
   "book_momentum": {
     "live_count": 8,
