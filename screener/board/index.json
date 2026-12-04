@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T02:31:14Z",
+  "generated_at": "2026-12-04T02:35:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -944,6 +944,60 @@
           "name": "Rosneft",
           "ticker": null,
           "listing_country": "RU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-379",
+      "headline": "Jio Platforms & Accenture Commit $480 Million To AI Venture, US & Europe First In Line",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/jio-platforms-accenture-commit-480-million-to-ai-venture-us-europe-first-in-line",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T10:58:38Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Jio Platforms and Accenture are committing $480 million to an AI venture, representing a significant capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Jio Platforms and Accenture are committing $480 million to an AI venture, representing a significant capital investment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jio Platforms",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Accenture",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1897,97 +1951,47 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261204-107",
-      "headline": "DUB: Notification of cessation of securities - DUB",
+      "inbox_id": "INB-20261204-383",
+      "headline": "BPCL’s Andhra Pradesh refinery project to raise debt and weaken credit metrics: Moody’s Ratings",
       "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DUB?key=2924-03170969-3A708298",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-04T00:08:42Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Cessation of DUB securities; unknown whether planned return of capital or forced delisting—both would materially affect unitholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Cessation of DUB securities; unknown whether planned return of capital or forced delisting—both would materially affect unitholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 67,
-      "rank_factors": {
-        "materiality": 67,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DUB",
-          "ticker": "DUB",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-221",
-      "headline": "Woolies misled with discounts; Lew sounds alarm on retail slump; Huang can’t answer question that could fell him",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/woolies-misled-with-discounts-lew-sounds-alarm-on-retail-slump-huang-can-t-answer-question-that-could-fell-him-20261204-p61jut?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
+      "url": "https://www.thehindubusinessline.com/companies/bpcls-andhra-pradesh-refinery-project-will-raise-debt-and-weaken-credit-metrics-moodys-ratings/article71768631.ece",
+      "source_name": "The Hindu BusinessLine",
       "input_nature": "news_headline",
-      "found_at": "2026-12-04T01:10:08Z",
+      "found_at": "2026-12-02T10:57:03Z",
       "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Woolworths faces regulatory scrutiny for misleading discounts and retail sector outlook is weakening.",
+      "prelim_note": "Moody's warns that BPCL's refinery project will increase debt and weaken the company's credit metrics.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Woolworths faces regulatory scrutiny for misleading discounts and retail sector outlook is weakening.",
-      "region": "OTHER",
+      "triage_score": 90,
+      "triage_reason": "Moody's warns that BPCL's refinery project will increase debt and weaken the company's credit metrics.",
+      "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 75,
         "source_tier": 0,
         "scope": 6,
-        "event": 6,
+        "event": 7,
         "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
+        "recency": 0,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
+        "event_id": "credit_rating_downgrade",
         "size_bucket": "large"
       },
       "event_types": [
-        "litigation_enforcement",
-        "macro_sector"
+        "credit_rating_downgrade"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Woolworths Group",
+          "name": "BPCL",
           "ticker": null,
-          "listing_country": "AU"
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -318820,9 +318824,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 110672,
-    "news_picked_today": 498,
-    "news_dropped_today": 1566
+    "news_seen_today": 112506,
+    "news_picked_today": 513,
+    "news_dropped_today": 1623
   },
   "book_momentum": {
     "live_count": 8,
