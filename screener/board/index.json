@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:13:19Z",
+  "generated_at": "2026-12-04T23:17:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1323,6 +1323,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1199",
+      "headline": "Nvidia Delays 10-Q as Board Probes Huang Relationships",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-04/nvidia-delays-10-q-as-board-probes-huang-relationships-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T23:13:01Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "A delay in filing a 10-Q combined with a board investigation into the CEO's relationships represents a significant governance and operational risk for a mega-cap company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A delay in filing a 10-Q combined with a board investigation into the CEO's relationships represents a significant governance and operational risk for a mega-cap company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1198",
       "headline": "Nvidia finds ‘material weaknesses’ in controls over financial reporting",
       "headline_en": null,
@@ -1905,55 +1955,6 @@
         {
           "name": "Taiwan Semiconductor Manufacturing Company",
           "ticker": "TSM",
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1173",
-      "headline": "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T22:07:35Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "TSMC is increasing its investment in its Arizona factory by $100 billion to expand chip production capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC is increasing its investment in its Arizona factory by $100 billion to expand chip production capacity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
           "listing_country": "TW"
         }
       ],
@@ -317426,9 +317427,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413679,
-    "news_picked_today": 2745,
-    "news_dropped_today": 25100
+    "news_seen_today": 413692,
+    "news_picked_today": 2746,
+    "news_dropped_today": 25112
   },
   "book_momentum": {
     "live_count": 8,
