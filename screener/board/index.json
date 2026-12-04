@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:52:48Z",
+  "generated_at": "2026-12-04T01:02:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -292,6 +292,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-185",
+      "headline": "May River Capital Sells Portfolio Firm Parameter To Acuity For $675 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/may-river-capital-sells-portfolio-firm-parameter-acuity-675-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:09:04Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Acuity is acquiring Parameter for $675 million, a significant M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Acuity is acquiring Parameter for $675 million, a significant M&A transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Acuity",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Parameter",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -795,6 +849,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-191",
+      "headline": "MSEDCL files draft papers for ₹10,000 crore IPO; plans to use proceeds to repay loans",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/msedcl-files-draft-papers-for-rs-10000-crore-ipo-plans-to-use-proceeds-to-repay-loans-20046762.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:06:20Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "MSEDCL filed for a ₹10,000 crore IPO to repay debt.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "MSEDCL filed for a ₹10,000 crore IPO to repay debt.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MSEDCL",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-018",
       "headline": "CoreWeave Speeds $4.3 Billion Loan Sale as Orders Top $8 Billion",
       "headline_en": null,
@@ -1037,6 +1140,114 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-197",
+      "headline": "Jio Platforms and Accenture to invest $240 million each in new enterprise AI venture",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/business/companies/jio-platforms-and-accenture-to-invest-240-million-each-in-new-enterprise-ai-venture-4239553",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:02:58Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Jio Platforms and Accenture each committing $240 million to joint-venture AI platform; capital-deployment decision affecting both companies' capex and strategic focus.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Jio Platforms and Accenture each committing $240 million to joint-venture AI platform; capital-deployment decision affecting both companies' capex and strategic focus.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jio Platforms",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Accenture",
+          "ticker": "ACN",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-200",
+      "headline": "Vistra, Diamondback Plan $2.3 Billion Data Center in West Texas",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/vistra-diamondback-plan-2-3-billion-data-center-in-west-texas",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:00:05Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Vistra and Diamondback announce $2.3 billion data-center capex in West Texas; named companies, specific location, and quantified capex with material strategic and financial implications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Vistra and Diamondback announce $2.3 billion data-center capex in West Texas; named companies, specific location, and quantified capex with material strategic and financial implications.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vistra",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Diamondback",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1294,6 +1505,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-163",
+      "headline": "Kepler secures additional $430m for expansion of its space-to-space Internet network",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/kepler-secures-additional-430m-for-expansion-of-its-space-to-space-internet-network/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:29:12Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Kepler secured $430 million in funding to expand its space-to-space internet network.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Kepler secured $430 million in funding to expand its space-to-space internet network.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kepler",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-114",
       "headline": "StarHub to sell remaining 38.9% stake in Ensign to Temasek subsidiary for S$330 million",
       "headline_en": null,
@@ -1546,6 +1806,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-186",
+      "headline": "Amazon Is Selling Its First Convertible Bonds Since the Dot-Com Era",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/02/amazon-is-selling-its-first-convertible-bonds-since-the-dot-com-era/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:08:20Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Amazon is issuing convertible bonds for the first time since the dot-com era, impacting capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Amazon is issuing convertible bonds for the first time since the dot-com era, impacting capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-060",
       "headline": "UN chief condemns drone strike on humanitarian site in Sudan",
       "headline_en": null,
@@ -1683,295 +1992,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-156",
-      "headline": "Trump to sign major US energy permitting bill on Thursday",
-      "headline_en": null,
-      "url": "https://www.emirates247.com/world/trump-to-sign-major-us-energy-permitting-bill-on-thursday/8401",
-      "source_name": "Emirates 24|7 — Flash News (general)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:36:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "A major US energy permitting bill would significantly accelerate infrastructure projects and impact the entire energy sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "A major US energy permitting bill would significantly accelerate infrastructure projects and impact the entire energy sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector",
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-117",
-      "headline": "Monash IVF says sensitive patient health, bank details breached",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/healthcare-and-fitness/monash-ivf-says-sensitive-patient-information-breached-20261204-p61js1?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T22:46:18Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Monash IVF reported a data breach involving sensitive patient and bank details, creating significant operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Monash IVF reported a data breach involving sensitive patient and bank details, creating significant operational and reputational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Monash IVF",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-012",
-      "headline": "Supermicro Just Reported $19.9 Billion in Quarterly Sales. Its Growth Story Is Far From Over",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/02/supermicro-just-reported-19-9-billion-in-quarterly-sales-its-growth-story-is-far-from-over/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T17:03:02Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Supermicro reported $19.9 billion in quarterly sales, indicating significant growth momentum.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Supermicro reported $19.9 billion in quarterly sales, indicating significant growth momentum.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Super Micro Computer",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-079",
-      "headline": "Drug Rehab Chain Wants to Tap Muni Market for $616 Million Deal",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/drug-rehab-chain-wants-to-tap-muni-market-for-616-million-deal",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:28:07Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "A drug rehab chain is seeking to raise $616 million through the municipal bond market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A drug rehab chain is seeking to raise $616 million through the municipal bond market.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-139",
-      "headline": "Cerebras Racks Own High-Speed Inference While AMD Scales $8.55B in Data-Center Sales",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/02/cerebras-racks-own-high-speed-inference-while-amd-scales-8-55b-in-data-center-sales/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:45:50Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "The headline indicates Cerebras is achieving high-speed inference and AMD is scaling significant data-center sales, suggesting strong performance and market position for both companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "The headline indicates Cerebras is achieving high-speed inference and AMD is scaling significant data-center sales, suggesting strong performance and market position for both companies.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cerebras",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "AMD",
-          "ticker": "AMD",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-067",
-      "headline": "대웅제약 나보타 쿠웨이트 공식 출시, 중동 7개국 거점 확보",
-      "headline_en": "Daewoong Pharmaceutical officially launches Nabota in Kuwait, securing a base in 7 Middle Eastern countries",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282877",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T23:59:31Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Daewoong Pharmaceutical launched its Nabota product in Kuwait, expanding its footprint in the Middle East.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Daewoong Pharmaceutical launched its Nabota product in Kuwait, expanding its footprint in the Middle East.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Daewoong Pharmaceutical",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -277451,76 +277471,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-45095adaca6b",
-      "idea_version": "IDEAV-3c026db03bcdd4b0",
-      "idea_version_started_at": "2026-12-02T20:07:53Z",
-      "ticker": "M",
-      "company": "Macy's",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Raising full-year guidance following third-quarter results suggests better-than-expected consumer demand and margin management in a challenging retail environment.",
-      "why_now": "The earnings beat and guidance raise were announced today, December 2, 2026.",
-      "conviction": 72,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bd8349e3387a"
-      ],
-      "primary_source_event_id": "EVT-bd8349e3387a",
-      "source_headlines": [
-        "Macy's, Inc. Reports Third Quarter 2026 Results and Raises Full Year Outlook"
-      ],
-      "source_headline": "Macy's, Inc. Reports Third Quarter 2026 Results and Raises Full Year Outlook",
-      "source_url": "https://www.nasdaq.com/articles/macys-inc-reports-third-quarter-2026-results-and-raises-full-year-outlook",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T12:59:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T20:07:53Z",
-      "updated_at": "2026-12-02T20:07:53Z",
-      "decay_at": "2026-12-04T00:59:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-40819af81f1f",
       "idea_version": "IDEAV-4b5b08ef284c825d",
       "idea_version_started_at": "2026-12-03T11:07:13Z",
@@ -278215,6 +278165,76 @@
       "surfaced_at": "2026-12-02T09:58:24Z",
       "updated_at": "2026-12-02T09:58:24Z",
       "decay_at": "2026-12-03T02:36:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-45095adaca6b",
+      "idea_version": "IDEAV-3c026db03bcdd4b0",
+      "idea_version_started_at": "2026-12-02T20:07:53Z",
+      "ticker": "M",
+      "company": "Macy's",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Raising full-year guidance following third-quarter results suggests better-than-expected consumer demand and margin management in a challenging retail environment.",
+      "why_now": "The earnings beat and guidance raise were announced today, December 2, 2026.",
+      "conviction": 72,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bd8349e3387a"
+      ],
+      "primary_source_event_id": "EVT-bd8349e3387a",
+      "source_headlines": [
+        "Macy's, Inc. Reports Third Quarter 2026 Results and Raises Full Year Outlook"
+      ],
+      "source_headline": "Macy's, Inc. Reports Third Quarter 2026 Results and Raises Full Year Outlook",
+      "source_url": "https://www.nasdaq.com/articles/macys-inc-reports-third-quarter-2026-results-and-raises-full-year-outlook",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T12:59:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T20:07:53Z",
+      "updated_at": "2026-12-02T20:07:53Z",
+      "decay_at": "2026-12-04T00:59:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -281797,14 +281817,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 280,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 31
       },
       "short": {
         "total_count": 271,
@@ -281828,6 +281848,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-45095adaca6b",
+        "idea_version": "IDEAV-3c026db03bcdd4b0",
+        "idea_version_started_at": "2026-12-02T20:07:53Z",
+        "ticker": "M",
+        "company": "Macy's",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Raising full-year guidance following third-quarter results suggests better-than-expected consumer demand and margin management in a challenging retail environment.",
+        "why_now": "The earnings beat and guidance raise were announced today, December 2, 2026.",
+        "conviction": 72,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bd8349e3387a"
+        ],
+        "primary_source_event_id": "EVT-bd8349e3387a",
+        "source_headlines": [
+          "Macy's, Inc. Reports Third Quarter 2026 Results and Raises Full Year Outlook"
+        ],
+        "source_headline": "Macy's, Inc. Reports Third Quarter 2026 Results and Raises Full Year Outlook",
+        "source_url": "https://www.nasdaq.com/articles/macys-inc-reports-third-quarter-2026-results-and-raises-full-year-outlook",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T12:59:04Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T20:07:53Z",
+        "updated_at": "2026-12-02T20:07:53Z",
+        "decay_at": "2026-12-04T00:59:04Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T00:59:04Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7ed69c48e95e",
         "idea_version": "IDEAV-6cbe2724b1a1881b",
@@ -316630,79 +316723,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-28f02b2450e7",
-        "idea_version": "IDEAV-794c57c48b586e4e",
-        "idea_version_started_at": "2026-11-12T12:14:16Z",
-        "ticker": "RR.L",
-        "company": "Rolls-Royce",
-        "exchange": "London",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company confirmed its FY26 outlook and announced a significant £1.5 billion interim share buyback, signaling strong cash flow generation and capital discipline.",
-        "why_now": "The buyback announcement and order growth were confirmed in the 9-month update on 2026-11-12.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3e630df5d39f"
-        ],
-        "primary_source_event_id": "EVT-3e630df5d39f",
-        "source_headlines": [
-          "Rolls-Royce 9-Month Orders Climb; Confirms FY26 View; Plans £1.5 Bln Interim Buyback; Shares Up"
-        ],
-        "source_headline": "Rolls-Royce 9-Month Orders Climb; Confirms FY26 View; Plans £1.5 Bln Interim Buyback; Shares Up",
-        "source_url": "https://www.nasdaq.com/articles/rolls-royce-9-month-orders-climb-confirms-fy26-view-plans-ps15-bln-interim-buyback-shares",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T08:56:42Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T12:14:16Z",
-        "updated_at": "2026-11-12T12:14:16Z",
-        "decay_at": "2026-11-13T20:56:42Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-15T09:12:04Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b0cc2ad68c46",
         "idea_version": "IDEAV-3defafda0d70cd79",
         "idea_version_started_at": "2026-11-12T11:51:50Z",
@@ -318857,7 +318877,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2892,
-    "live_count": 14,
+    "live_count": 13,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -318876,9 +318896,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 51946,
-    "news_picked_today": 170,
-    "news_dropped_today": 598
+    "news_seen_today": 55299,
+    "news_picked_today": 232,
+    "news_dropped_today": 752
   },
   "book_momentum": {
     "live_count": 8,
