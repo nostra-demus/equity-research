@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T01:57:14Z",
+  "generated_at": "2026-12-04T02:03:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -400,6 +400,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-296",
+      "headline": "Macy’s Lifts Outlook Again Ahead of Holiday Season",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/retail/macys-again-lifts-outlook-as-same-store-sales-rise-ahead-of-holiday-season-ebc5ee3f?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T12:52:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Macy's raised its financial outlook ahead of the holiday season.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Macy's raised its financial outlook ahead of the holiday season.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Macy's",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-072",
       "headline": "‎RSA to invest SAR 7B in Yanbu plant's first phase: Chairman",
       "headline_en": null,
@@ -610,6 +659,55 @@
       "launched_signal_id": null,
       "triage_score": 97,
       "triage_reason": "The death of Warren Buffett would be a major event for Berkshire Hathaway and the broader financial markets.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-297",
+      "headline": "Berkshire Hathaway Shares Fall In Premarket After Warren Buffett’s Death",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/siladityaray/2026/12/02/berkshire-hathaway-shares-fall-in-premarket-after-warren-buffetts-death/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T12:50:25Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The death of Warren Buffett is a major event for Berkshire Hathaway and the broader market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The death of Warren Buffett is a major event for Berkshire Hathaway and the broader market.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 80,
@@ -897,6 +995,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-305",
+      "headline": "Coalition intercepts ballistic missile and two drones, thwarts imminent missile attack",
+      "headline_en": null,
+      "url": "https://saudigazette.com.sa/article/666692/saudi-arabia/coalition-intercepts-ballistic-missile-and-two-drones-thwarts-imminent-missile-attack",
+      "source_name": "Saudi Gazette — Saudi Arabia / general",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T12:46:51Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "A thwarted ballistic missile and drone attack indicates a significant military escalation in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "A thwarted ballistic missile and drone attack indicates a significant military escalation in the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-051",
       "headline": "SHIFANG HLDG (01831): ANNOUNCEMENT WITHDRAWAL OF CERTAIN PUBLISHED DOCUMENTS AND BOARD RESOLUTION TO REMOVE AN EXECUTIVE DIRECTOR",
       "headline_en": null,
@@ -1139,6 +1280,61 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-314",
+      "headline": "Telus sells health unit to private equity fund Birch Hill for $725-million",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-telus-sells-health-unit-to-private-equity-fund-birch-hill/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T12:33:24Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Telus agreed to sell its health division to Birch Hill for $725 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Telus agreed to sell its health division to Birch Hill for $725 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TELUS Corporation",
+          "ticker": "T",
+          "listing_country": null
+        },
+        {
+          "name": "Birch Hill Equity Partners",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1794,218 +1990,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-218",
-      "headline": "ACCC targets large penalty after win in Woolworths sham discounts case",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/retail/woolworths-misled-consumers-over-prices-dropped-discounts-20261204-p61iw2?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T23:40:22Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "The ACCC is seeking a large penalty against Woolworths following a court win regarding sham discounts.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "The ACCC is seeking a large penalty against Woolworths following a court win regarding sham discounts.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-134",
-      "headline": "Accenture, Jio to launch joint enterprise AI venture worth $480 million next year",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/accenture-and-jio-to-launch-new-company-to-offer-autonomy-to-global-enterprises-in-2027/article71768956.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:50:07Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Accenture and Jio are launching a joint enterprise AI venture worth $480 million next year.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Accenture and Jio are launching a joint enterprise AI venture worth $480 million next year.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Accenture",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Reliance Jio",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-211",
-      "headline": "Vistra, Diamondback, Helix Form Joint Venture For Texas AI Data Center Project",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/vistra-diamondback-helix-form-joint-venture-texas-ai-data-center-project",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T14:27:02Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Vistra, Diamondback, and Helix are forming a joint venture for a Texas AI data center project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Vistra, Diamondback, and Helix are forming a joint venture for a Texas AI data center project.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vistra",
-          "ticker": "VST",
-          "listing_country": "US"
-        },
-        {
-          "name": "Diamondback Energy",
-          "ticker": "FANG",
-          "listing_country": "US"
-        },
-        {
-          "name": "Helix Energy Solutions",
-          "ticker": "HLX",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-108",
-      "headline": "DoorDash says AI-powered attack exposed user contact information",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-doordash-says-ai-powered-attack-exposed-user-contact-information/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T23:43:28Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "DoorDash confirmed a cybersecurity incident involving user contact information.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "DoorDash confirmed a cybersecurity incident involving user contact information.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DoorDash",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318835,9 +318819,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93039,
-    "news_picked_today": 339,
-    "news_dropped_today": 1125
+    "news_seen_today": 95595,
+    "news_picked_today": 390,
+    "news_dropped_today": 1242
   },
   "book_momentum": {
     "live_count": 8,
