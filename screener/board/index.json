@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T01:31:17Z",
+  "generated_at": "2026-12-04T01:40:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -799,6 +799,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-235",
+      "headline": "서부발전, 오만 1조3000억 규모 가스복합발전소 착공",
+      "headline_en": "Korea Western Power Begins Construction on Oman Gas-Fired Power Plant Worth ₩1.3 Trillion",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282885",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T00:23:13Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Korea Western Power announces ₩1.3 trillion gas-fired power plant in Oman with confirmed construction start — major cross-border capex expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Korea Western Power announces ₩1.3 trillion gas-fired power plant in Oman with confirmed construction start — major cross-border capex expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Korea Western Power",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-051",
       "headline": "SHIFANG HLDG (01831): ANNOUNCEMENT WITHDRAWAL OF CERTAIN PUBLISHED DOCUMENTS AND BOARD RESOLUTION TO REMOVE AN EXECUTIVE DIRECTOR",
       "headline_en": null,
@@ -889,6 +938,105 @@
         {
           "name": "Berkshire Hathaway",
           "ticker": "BRK.A",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-222",
+      "headline": "CapitaLand offloads Sydney Central Hotel for $210.5m",
+      "headline_en": null,
+      "url": "https://www.afr.com/property/commercial/capitaland-offloads-sydney-central-hotel-for-210-5m-20261204-p61js0?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "CapitaLand divests Sydney Central Hotel for $210.5 million, impacting capital allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "CapitaLand divests Sydney Central Hotel for $210.5 million, impacting capital allocation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CapitaLand",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-233",
+      "headline": "Huang publicly acknowledges Nvidia chips were smuggled into China",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261204/p2g/00m/0in/023000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T00:30:01Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia CEO Jensen Huang publicly acknowledges chip smuggling into China, exposing the company to US export-control enforcement, sanctions liability, and reputational damage.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Nvidia CEO Jensen Huang publicly acknowledges chip smuggling into China, exposing the company to US export-control enforcement, sanctions liability, and reputational damage.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
           "listing_country": "US"
         }
       ],
@@ -1040,6 +1188,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-221",
+      "headline": "Woolies misled with discounts; Lew sounds alarm on retail slump; Huang can’t answer question that could fell him",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/woolies-misled-with-discounts-lew-sounds-alarm-on-retail-slump-huang-can-t-answer-question-that-could-fell-him-20261204-p61jut?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T01:10:08Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Woolworths faces regulatory scrutiny for misleading discounts and retail sector outlook is weakening.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Woolworths faces regulatory scrutiny for misleading discounts and retail sector outlook is weakening.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths Group",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1302,6 +1500,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-223",
+      "headline": "R.R. Donnelley to Pay $17 Million in SEC Case Over Brazil Unit",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-04/r-r-donnelley-to-pay-17-million-in-sec-case-over-brazil-unit",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T00:36:44Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "R.R. Donnelley to pay $17 million to settle SEC case regarding its Brazil unit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "R.R. Donnelley to pay $17 million to settle SEC case regarding its Brazil unit.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "R.R. Donnelley",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-048",
       "headline": "Inference startup Baseten raises $3B at $30B valuation",
       "headline_en": null,
@@ -1346,6 +1593,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-218",
+      "headline": "ACCC targets large penalty after win in Woolworths sham discounts case",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/retail/woolworths-misled-consumers-over-prices-dropped-discounts-20261204-p61iw2?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-03T23:40:22Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The ACCC is seeking a large penalty against Woolworths following a court win regarding sham discounts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "The ACCC is seeking a large penalty against Woolworths following a court win regarding sham discounts.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1662,343 +1958,42 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261204-114",
-      "headline": "StarHub to sell remaining 38.9% stake in Ensign to Temasek subsidiary for S$330 million",
+      "inbox_id": "INB-20261204-219",
+      "headline": "Trump signs law making data centers pay their own grid costs",
       "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/starhub-sell-remaining-38-9-stake-ensign-temasek-subsidiary-s330-million",
-      "source_name": "The Business Times (Singapore)",
+      "url": "https://cointelegraph.com/news/trump-signs-law-making-data-centers-pay-their-own-grid-costs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
       "input_nature": "news_headline",
-      "found_at": "2026-12-04T00:23:18Z",
+      "found_at": "2026-12-04T00:37:19Z",
       "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "StarHub divests 38.9% stake in Ensign for S$330 million, a material capital-structure event affecting leverage, cash flow, and analyst expectations.",
+      "prelim_note": "New legislation requiring data centers to cover their own grid costs represents a significant shift in operational expenses for the sector.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 86,
-      "triage_reason": "StarHub divests 38.9% stake in Ensign for S$330 million, a material capital-structure event affecting leverage, cash flow, and analyst expectations.",
-      "region": "GLOBAL",
+      "triage_reason": "New legislation requiring data centers to cover their own grid costs represents a significant shift in operational expenses for the sector.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 75,
         "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "StarHub",
-          "ticker": "STAR",
-          "listing_country": "SG"
-        },
-        {
-          "name": "Ensign",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-063",
-      "headline": "L.L.Bean exits entire market, closes all 15 stores after more than 30 years",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/retail/ll-bean-exits-japan-market-closes-all-15-stores-after-more-than-30-years",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T23:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "L.L.Bean is exiting an entire market and closing all 15 stores in that region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "L.L.Bean is exiting an entire market and closing all 15 stores in that region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
+        "scope": 2,
         "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "L.L.Bean",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-005",
-      "headline": "Smith & Wesson Ups Target on Higher Demand As Gun Debate Unfolds",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/smith-wesson-ups-target-on-higher-demand-as-gun-debate-unfolds",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T22:40:56Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Smith & Wesson raised financial targets due to increased demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Smith & Wesson raised financial targets due to increased demand.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Smith & Wesson",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-033",
-      "headline": "‘Troubling and potentially telling’: After 11 hours, Jensen Huang admits some Nvidia chips ended up in China, putting Howard Lutnick on the spot",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/12/02/government-warn-nvidia-jensen-huang-hearings-testimony-congress/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:43:59Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nvidia CEO admits company chips reached China in violation of export controls after hours of scrutiny; creates material regulatory and legal risk including potential fines, sanctions, and operational restrictions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Nvidia CEO admits company chips reached China in violation of export controls after hours of scrutiny; creates material regulatory and legal risk including potential fines, sanctions, and operational restrictions.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-075",
-      "headline": "MDxHealth SA Announces Reverse Stock Split and Receipt of Nasdaq Notification Regarding Minimum Market Value of Listed Securities Requirement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/mdxhealth-sa-announces-reverse-stock-split-and-receipt-nasdaq-notification-regarding",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:28:50Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "MDxHealth announced a reverse stock split after receiving a Nasdaq minimum market-value violation notification, signaling delisting risk and going-concern threat.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "MDxHealth announced a reverse stock split after receiving a Nasdaq minimum market-value violation notification, signaling delisting risk and going-concern threat.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MDxHealth SA",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-186",
-      "headline": "Amazon Is Selling Its First Convertible Bonds Since the Dot-Com Era",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/02/amazon-is-selling-its-first-convertible-bonds-since-the-dot-com-era/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:08:20Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Amazon is issuing convertible bonds for the first time since the dot-com era, impacting capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Amazon is issuing convertible bonds for the first time since the dot-com era, impacting capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-060",
-      "headline": "UN chief condemns drone strike on humanitarian site in Sudan",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/3/un-chief-condemns-drone-strike-on-humanitarian-site-in-sudan?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-03T23:38:42Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "A drone strike on a humanitarian site in Sudan marks a significant escalation in the regional conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "A drone strike on a humanitarian site in Sudan marks a significant escalation in the regional conflict.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "geopolitical",
+        "scope_id": "policy",
         "source_tier_id": "news",
-        "event_id": null,
+        "event_id": "regulatory",
         "size_bucket": "unknown"
       },
       "event_types": [
-        "macro_sector"
+        "regulatory"
       ],
-      "issuer_linkage": "macro",
+      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -318830,9 +318825,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 79104,
-    "news_picked_today": 256,
-    "news_dropped_today": 824
+    "news_seen_today": 82101,
+    "news_picked_today": 293,
+    "news_dropped_today": 955
   },
   "book_momentum": {
     "live_count": 8,
