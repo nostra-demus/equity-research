@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T13:43:38Z",
+  "generated_at": "2026-12-04T13:47:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-771",
@@ -92,6 +92,56 @@
           "name": "EigenQ Inc",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-806",
+      "headline": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+      "headline_en": null,
+      "url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+      "source_name": "U.S. Securities & Exchange Commission (Press Releases)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-04T11:47:02Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SEC enforcement action charges CEO Timur Turlov and Freedom Holding Corp. with fraud; named parties, official source, and allegation directly affecting management credibility and regulatory/legal risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEC enforcement action charges CEO Timur Turlov and Freedom Holding Corp. with fraud; named parties, official source, and allegation directly affecting management credibility and regulatory/legal risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Freedom Holding Corp.",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "unknown",
@@ -1926,55 +1976,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-315",
-      "headline": "TELUS To Sell Retirement And Benefits Business To Birch Hill For C$725 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/telus-sell-retirement-and-benefits-business-birch-hill-c-725-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T12:32:54Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Telus is selling its retirement and benefits business for C$725 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Telus is selling its retirement and benefits business for C$725 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TELUS",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317499,9 +317500,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 282325,
-    "news_picked_today": 1827,
-    "news_dropped_today": 14415
+    "news_seen_today": 284217,
+    "news_picked_today": 1834,
+    "news_dropped_today": 14456
   },
   "book_momentum": {
     "live_count": 8,
