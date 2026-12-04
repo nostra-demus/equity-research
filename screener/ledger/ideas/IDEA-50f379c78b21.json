@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-50f379c78b21",
-  "idea_version": "IDEAV-d4aaae6796363223",
-  "idea_version_started_at": "2026-12-04T21:24:20Z",
+  "idea_version": "IDEAV-3856f297e94534ae",
+  "idea_version_started_at": "2026-12-04T23:08:39Z",
   "ticker": "NVDA",
-  "company": "Nvidia",
+  "company": "NVIDIA Corp",
   "exchange": "NASDAQ",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,19 +11,19 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "The uncertainty surrounding a delayed 10-Q filing and potential accounting issues creates a significant overhang on the stock, threatening its valuation multiple.",
-  "why_now": "The news of the filing delay and CEO testimony broke on December 4, 2026, triggering a sharp sell-off.",
-  "conviction": 70,
+  "reason": "The company has disclosed material weaknesses in internal controls and delayed its 10-Q filing, creating significant uncertainty regarding the integrity of its financial reporting.",
+  "why_now": "The NT 10-Q filing and subsequent news reports confirming the delay and internal control issues were released on 2026-12-04.",
+  "conviction": 85,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 74,
+  "trade_score": 88,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
-    "evidence": 14,
+    "evidence": 25,
     "impact": 21,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 7,
+    "corroboration": 10,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
@@ -46,19 +46,25 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-68547f482b65",
-    "EVT-61b457c94af2"
+    "EVT-5627924ab730",
+    "EVT-47a78f6f100e",
+    "EVT-3bb1b493b6de",
+    "EVT-9a083218f588",
+    "EVT-28488397fc39",
+    "EVT-7f8e72822aff"
   ],
-  "primary_source_event_id": "EVT-68547f482b65",
+  "primary_source_event_id": "EVT-5627924ab730",
   "source_headlines": [
-    "Nvidia loses $330 billion in market value after report on delayed 10-Q filing",
-    "Nvidia Shares Slide 9% To Hit Day's Low On Huang's Testimony, Likely Delay Of 10-Q Filing"
+    "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+    "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+    "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+    "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls"
   ],
-  "source_headline": "Nvidia loses $330 billion in market value after report on delayed 10-Q filing",
-  "source_url": "https://www.cnbctv18.com/market/nvidia-loses-330-billion-in-market-value-after-report-on-delayed-10-q-filing-20048698.htm",
-  "source_name": "CNBC-TV18",
+  "source_headline": "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
+  "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-04T16:37:42Z",
+  "newest_source_at": "2026-12-04T22:32:50Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +72,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-02T05:07:43Z",
-  "updated_at": "2026-12-04T21:24:20Z",
-  "decay_at": "2026-12-06T04:37:42Z",
+  "updated_at": "2026-12-04T23:08:39Z",
+  "decay_at": "2026-12-06T10:32:50Z",
   "status": "live",
   "promoted_signal_id": null
 }

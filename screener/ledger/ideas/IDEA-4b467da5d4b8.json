@@ -1,38 +1,35 @@
 {
   "idea_id": "IDEA-4b467da5d4b8",
-  "idea_version": "IDEAV-81d3bc4a3deafe13",
-  "idea_version_started_at": "2026-12-04T22:44:25Z",
+  "idea_version": "IDEAV-b0f06fd5d8651402",
+  "idea_version_started_at": "2026-12-04T23:08:39Z",
   "ticker": "TSM",
-  "company": "TSMC",
+  "company": "Taiwan Semiconductor Manufacturing Company",
   "exchange": "NYSE",
-  "ticker_verified": false,
-  "listing_verified": false,
+  "ticker_verified": true,
+  "listing_verified": true,
   "liquidity_verified": false,
-  "listing_verification_source": null,
+  "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "The company is significantly expanding its US footprint with a $100 billion investment in Arizona, which strengthens its position in the US semiconductor supply chain and aligns with domestic manufacturing incentives.",
-  "why_now": "The announcement was made on 2026-12-04 ahead of a scheduled policy speech by the President-elect.",
+  "reason": "The company is significantly expanding its US-based manufacturing footprint with a $100 billion investment, supported by political backing to secure domestic semiconductor supply chains.",
+  "why_now": "Multiple reports on 2026-12-04 confirm the acceleration of the Arizona site expansion and the commitment of new capital.",
   "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 45,
+  "trade_score": 77,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
     "impact": 21,
-    "specificity": 7,
+    "specificity": 15,
     "timing": 10,
-    "expression": 0,
-    "corroboration": 0,
+    "expression": 7,
+    "corroboration": 10,
     "learning_adjustment": 0
   },
-  "trade_readiness": "watch_only",
+  "trade_readiness": "needs_data",
   "missing_checks": [
-    "verified listed ticker",
-    "verified listing",
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -45,21 +42,27 @@
     "evidenceIds": []
   },
   "priced_in": "room",
-  "thesis_type": "company_specific",
+  "thesis_type": "commodity_conditional",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-8c711abb8649"
+    "EVT-20a55e4d91f7",
+    "EVT-6acdfb6793a3",
+    "EVT-e3b32a455b1a",
+    "EVT-68c0db10b7ba"
   ],
-  "primary_source_event_id": "EVT-8c711abb8649",
+  "primary_source_event_id": "EVT-20a55e4d91f7",
   "source_headlines": [
-    "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech"
+    "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
+    "TSMC to accelerate US expansion at $265bn site with Trump's backing",
+    "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+    "TSMC breaks ground on fifth Arizona chipmaking plant"
   ],
-  "source_headline": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
-  "source_url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
-  "source_name": "CNBC",
+  "source_headline": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
+  "source_url": "https://www.scmp.com/news/us/article/3376941/trump-touts-us-lead-ai-race-china-tsmc-pledges-another-us100-billion",
+  "source_name": "South China Morning Post",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-04T20:17:42Z",
+  "newest_source_at": "2026-12-04T22:57:28Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +70,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-04T22:44:25Z",
-  "updated_at": "2026-12-04T22:44:25Z",
-  "decay_at": "2026-12-06T08:17:42Z",
+  "updated_at": "2026-12-04T23:08:39Z",
+  "decay_at": "2026-12-06T10:57:28Z",
   "status": "live",
   "promoted_signal_id": null
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:08:17Z",
+  "generated_at": "2026-12-04T23:09:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -277158,26 +277158,26 @@
   "ideas": [
     {
       "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-d4aaae6796363223",
-      "idea_version_started_at": "2026-12-04T21:24:20Z",
+      "idea_version": "IDEAV-3856f297e94534ae",
+      "idea_version_started_at": "2026-12-04T23:08:39Z",
       "ticker": "NVDA",
-      "company": "Nvidia",
+      "company": "NVIDIA Corp",
       "exchange": "NASDAQ",
       "direction": "short",
       "pair_with": null,
-      "reason": "The uncertainty surrounding a delayed 10-Q filing and potential accounting issues creates a significant overhang on the stock, threatening its valuation multiple.",
-      "why_now": "The news of the filing delay and CEO testimony broke on December 4, 2026, triggering a sharp sell-off.",
-      "conviction": 70,
+      "reason": "The company has disclosed material weaknesses in internal controls and delayed its 10-Q filing, creating significant uncertainty regarding the integrity of its financial reporting.",
+      "why_now": "The NT 10-Q filing and subsequent news reports confirming the delay and internal control issues were released on 2026-12-04.",
+      "conviction": 85,
       "conviction_basis": "pre_edge_proxy",
-      "trade_score": 74,
+      "trade_score": 88,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
-        "evidence": 14,
+        "evidence": 25,
         "impact": 21,
         "specificity": 15,
         "timing": 10,
         "expression": 7,
-        "corroboration": 7,
+        "corroboration": 10,
         "learning_adjustment": 0
       },
       "trade_readiness": "needs_data",
@@ -277200,19 +277200,25 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-68547f482b65",
-        "EVT-61b457c94af2"
+        "EVT-5627924ab730",
+        "EVT-47a78f6f100e",
+        "EVT-3bb1b493b6de",
+        "EVT-9a083218f588",
+        "EVT-28488397fc39",
+        "EVT-7f8e72822aff"
       ],
-      "primary_source_event_id": "EVT-68547f482b65",
+      "primary_source_event_id": "EVT-5627924ab730",
       "source_headlines": [
-        "Nvidia loses $330 billion in market value after report on delayed 10-Q filing",
-        "Nvidia Shares Slide 9% To Hit Day's Low On Huang's Testimony, Likely Delay Of 10-Q Filing"
+        "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+        "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+        "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+        "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls"
       ],
-      "source_headline": "Nvidia loses $330 billion in market value after report on delayed 10-Q filing",
-      "source_url": "https://www.cnbctv18.com/market/nvidia-loses-330-billion-in-market-value-after-report-on-delayed-10-q-filing-20048698.htm",
-      "source_name": "CNBC-TV18",
+      "source_headline": "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
+      "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
       "materiality_max": 100,
-      "newest_source_at": "2026-12-04T16:37:42Z",
+      "newest_source_at": "2026-12-04T22:32:50Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -277220,8 +277226,83 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-02T05:07:43Z",
-      "updated_at": "2026-12-04T21:24:20Z",
-      "decay_at": "2026-12-06T04:37:42Z",
+      "updated_at": "2026-12-04T23:08:39Z",
+      "decay_at": "2026-12-06T10:32:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-4b467da5d4b8",
+      "idea_version": "IDEAV-b0f06fd5d8651402",
+      "idea_version_started_at": "2026-12-04T23:08:39Z",
+      "ticker": "TSM",
+      "company": "Taiwan Semiconductor Manufacturing Company",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is significantly expanding its US-based manufacturing footprint with a $100 billion investment, supported by political backing to secure domestic semiconductor supply chains.",
+      "why_now": "Multiple reports on 2026-12-04 confirm the acceleration of the Arizona site expansion and the commitment of new capital.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 77,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-20a55e4d91f7",
+        "EVT-6acdfb6793a3",
+        "EVT-e3b32a455b1a",
+        "EVT-68c0db10b7ba"
+      ],
+      "primary_source_event_id": "EVT-20a55e4d91f7",
+      "source_headlines": [
+        "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
+        "TSMC to accelerate US expansion at $265bn site with Trump's backing",
+        "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
+        "TSMC breaks ground on fifth Arizona chipmaking plant"
+      ],
+      "source_headline": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
+      "source_url": "https://www.scmp.com/news/us/article/3376941/trump-touts-us-lead-ai-race-china-tsmc-pledges-another-us100-billion",
+      "source_name": "South China Morning Post",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-04T22:57:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T22:44:25Z",
+      "updated_at": "2026-12-04T23:08:39Z",
+      "decay_at": "2026-12-06T10:57:28Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -278207,78 +278288,6 @@
       "surfaced_at": "2026-12-03T11:07:13Z",
       "updated_at": "2026-12-04T10:58:44Z",
       "decay_at": "2026-12-05T06:38:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-4b467da5d4b8",
-      "idea_version": "IDEAV-81d3bc4a3deafe13",
-      "idea_version_started_at": "2026-12-04T22:44:25Z",
-      "ticker": "TSM",
-      "company": "TSMC",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is significantly expanding its US footprint with a $100 billion investment in Arizona, which strengthens its position in the US semiconductor supply chain and aligns with domestic manufacturing incentives.",
-      "why_now": "The announcement was made on 2026-12-04 ahead of a scheduled policy speech by the President-elect.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8c711abb8649"
-      ],
-      "primary_source_event_id": "EVT-8c711abb8649",
-      "source_headlines": [
-        "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech"
-      ],
-      "source_headline": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
-      "source_url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
-      "source_name": "CNBC",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T20:17:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T22:44:25Z",
-      "updated_at": "2026-12-04T22:44:25Z",
-      "decay_at": "2026-12-06T08:17:42Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
