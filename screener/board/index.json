@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-04T11:28:21Z",
+  "generated_at": "2026-12-04T11:33:30Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-742",
+      "headline": "TESSON HOLDINGS (01201): MAJOR TRANSACTION IN RELATION TO ACQUISITION OF ASSETS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120402066.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T11:23:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Tesson Holdings announced a major asset acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tesson Holdings announced a major asset acquisition.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesson Holdings",
+          "ticker": "01201",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-736",
       "headline": "FRONTAGE (01521): JOINT ANNOUNCEMENT FULFILMENT OF A PRE-CONDITION OF THE PRE-CONDITIONAL PROPOSAL FOR THE PRIVATIZATION OF FRONTAGE HOLDINGS CORPORATION BY THE OFFEROR BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT",
@@ -1935,55 +1984,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-578",
-      "headline": "Nyrstar seeks $100m reprieve ahead of billion-dollar smelter bailout",
-      "headline_en": null,
-      "url": "https://www.afr.com/politics/federal/nyrstar-seeks-100m-reprieve-ahead-of-billion-dollar-smelter-bailout-20261202-p61j4a?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T06:51:11Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nyrstar is seeking a $100 million reprieve ahead of a potential billion-dollar bailout.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nyrstar is seeking a $100 million reprieve ahead of a potential billion-dollar bailout.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nyrstar",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317583,9 +317583,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 241473,
-    "news_picked_today": 1621,
-    "news_dropped_today": 12512
+    "news_seen_today": 242130,
+    "news_picked_today": 1630,
+    "news_dropped_today": 12527
   },
   "book_momentum": {
     "live_count": 8,
