@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:44:55Z",
+  "generated_at": "2026-12-04T22:48:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1372,6 +1372,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1185",
+      "headline": "Fathom Holdings Inc. Discloses Debt Default, Nasdaq Delisting Notice, and Executive Departure",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/fathom-holdings-inc-discloses-debt-default-nasdaq-delisting-notice-and-executive-departure",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T22:28:53Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Fathom Holdings disclosed a debt default, a Nasdaq delisting notice, and an executive departure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Fathom Holdings disclosed a debt default, a Nasdaq delisting notice, and an executive departure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fathom Holdings Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1179",
       "headline": "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls",
       "headline_en": null,
@@ -1914,55 +1964,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1097",
-      "headline": "TSMC adds $100 billion to Arizona chipmaking buildout ahead of Trump speech",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T20:17:42Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "TSMC is increasing its Arizona investment by $100 billion, a massive capacity expansion announcement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC is increasing its Arizona investment by $100 billion, a massive capacity expansion announcement.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317422,9 +317423,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413503,
-    "news_picked_today": 2712,
-    "news_dropped_today": 24965
+    "news_seen_today": 413527,
+    "news_picked_today": 2719,
+    "news_dropped_today": 24982
   },
   "book_momentum": {
     "live_count": 8,
