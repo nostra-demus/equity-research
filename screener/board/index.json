@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T05:43:29Z",
+  "generated_at": "2026-12-04T06:17:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-621",
@@ -1591,6 +1591,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-624",
+      "headline": "MFD: Chief Executive Officer Transition [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MFD?key=2924-03171121-3A708322",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T04:41:58Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The company announced a CEO transition, which is explicitly flagged as price-sensitive.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The company announced a CEO transition, which is explicitly flagged as price-sensitive.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "executive_exit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MFD",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-620",
       "headline": "RBI MPC Meeting LIVE Updates: MPC Hikes Repo Rate By 50 Bps To 6%, Stance Retained; Raises FY27 GDP, Inflation Forecasts",
       "headline_en": null,
@@ -1911,56 +1960,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-341",
-      "headline": "Warren Buffet Dies. Who Gets His $150 Billion Fortune?",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/warren-buffet-dies-who-gets-his-150-billion-fortune",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T11:48:28Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Death of Berkshire Hathaway CEO creates immediate succession uncertainty, control questions, and governance risk; requires urgent verification.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Death of Berkshire Hathaway CEO creates immediate succession uncertainty, control questions, and governance risk; requires urgent verification.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management",
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318789,9 +318788,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 166831,
-    "news_picked_today": 1091,
-    "news_dropped_today": 4573
+    "news_seen_today": 175141,
+    "news_picked_today": 1131,
+    "news_dropped_today": 5877
   },
   "book_momentum": {
     "live_count": 8,
