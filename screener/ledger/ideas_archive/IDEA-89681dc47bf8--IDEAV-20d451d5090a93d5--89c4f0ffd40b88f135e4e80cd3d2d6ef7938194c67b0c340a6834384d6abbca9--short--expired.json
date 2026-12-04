@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-11T15:44:41Z",
+  "archived_at": "2026-12-04T17:34:37Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-c93c2c70004d",
-    "idea_version": "IDEAV-1df4b804ced3eb6b",
-    "idea_version_started_at": "2026-11-08T12:16:39Z",
-    "ticker": "2110.SR",
-    "company": "Retal",
-    "exchange": "TADAWUL",
+    "idea_id": "IDEA-89681dc47bf8",
+    "idea_version": "IDEAV-20d451d5090a93d5",
+    "idea_version_started_at": "2026-12-02T04:07:21Z",
+    "ticker": "01166",
+    "company": "SOLARTECH INT'L",
+    "exchange": "HKEX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "Retal's stock has fallen to a record low since its listing, indicating significant financial distress.",
-    "why_now": "The stock hit a record low on November 8, 2026, signaling immediate pressure.",
-    "conviction": 50,
+    "reason": "The company is executing a share placement which dilutes existing equity holders.",
+    "why_now": "The announcement was made on 2026-12-01, and the market typically reacts negatively to immediate dilution events.",
+    "conviction": 60,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 14,
-      "impact": 19,
+      "evidence": 25,
+      "impact": 15,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -53,26 +52,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-17c3b96a8efd"
+      "EVT-c3cd3c62e496"
     ],
-    "primary_source_event_id": "EVT-17c3b96a8efd",
+    "primary_source_event_id": "EVT-c3cd3c62e496",
     "source_headlines": [
-      "‎Retal hits record low since listing"
+      "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
     ],
-    "source_headline": "‎Retal hits record low since listing",
-    "source_url": "https://www.argaam.com/en/article/articledetail/id/1951422",
-    "source_name": "Argaam — Main News (English)",
-    "materiality_max": 100,
-    "newest_source_at": "2026-11-08T11:15:00Z",
+    "source_headline": "SOLARTECH INT'L (01166): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
+    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120103791.pdf",
+    "source_name": "HKEXnews (HK Exchange Filing)",
+    "materiality_max": 85,
+    "newest_source_at": "2026-12-01T14:59:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-08T12:16:39Z",
-    "updated_at": "2026-11-08T12:16:39Z",
-    "decay_at": "2026-11-09T23:15:00Z",
+    "surfaced_at": "2026-12-02T04:07:21Z",
+    "updated_at": "2026-12-02T04:07:21Z",
+    "decay_at": "2026-12-03T02:59:00Z",
     "status": "live",
     "promoted_signal_id": null
   }

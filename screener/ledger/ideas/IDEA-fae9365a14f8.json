@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-fae9365a14f8",
-  "idea_version": "IDEAV-af8d51769334936d",
-  "idea_version_started_at": "2026-12-04T14:09:21Z",
+  "idea_version": "IDEAV-44728b5b55c4b516",
+  "idea_version_started_at": "2026-12-04T17:34:24Z",
   "ticker": "SPICEJET",
   "company": "SpiceJet",
   "exchange": "BSE",
@@ -11,15 +11,15 @@
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "The DGCA has cut the airline's daily flight capacity by 70%, severely impacting revenue generation and operational viability.",
-  "why_now": "The regulatory action resulted in the suspension of all scheduled flights as of December 4, 2026.",
-  "conviction": 80,
+  "reason": "The airline has grounded all flights due to a severe cash crunch, signaling imminent insolvency and total loss of operational revenue.",
+  "why_now": "The company has ceased all flight operations as of December 4, 2026, triggering a lower circuit halt.",
+  "conviction": 85,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 21,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
@@ -32,6 +32,7 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
+    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -44,22 +45,24 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
-  "thesis_type": "company_specific",
+  "priced_in": "priced",
+  "thesis_type": "balance_sheet_survival",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-e87cc322493d"
+    "EVT-84f723b3d834",
+    "EVT-9bde5a6c8f4e"
   ],
-  "primary_source_event_id": "EVT-e87cc322493d",
+  "primary_source_event_id": "EVT-84f723b3d834",
   "source_headlines": [
-    "SpiceJet operates no scheduled flights on Thursday after DGCA cuts daily cap by 70%"
+    "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
+    "SpiceJet Shares Hit 5% Lower Circuit As Airline Grounds All Flights Amid Cash Crunch"
   ],
-  "source_headline": "SpiceJet operates no scheduled flights on Thursday after DGCA cuts daily cap by 70%",
-  "source_url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/spicejet-operates-no-scheduled-flights-on-thursday-after-dgca-cuts-daily-cap-by-70/articleshow/136437299.cms",
-  "source_name": "The Economic Times",
+  "source_headline": "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
+  "source_url": "https://www.freepressjournal.in/business/end-of-road-for-spicejet-not-a-single-flight-in-air-as-crisis-deepens-at-airline",
+  "source_name": "Free Press Journal",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-04T01:25:07Z",
+  "newest_source_at": "2026-12-04T08:49:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +70,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-04T14:09:21Z",
-  "updated_at": "2026-12-04T14:09:21Z",
-  "decay_at": "2026-12-05T13:25:07Z",
+  "updated_at": "2026-12-04T17:34:24Z",
+  "decay_at": "2026-12-05T20:49:00Z",
   "status": "live",
   "promoted_signal_id": null
 }
