@@ -1,0 +1,73 @@
+{
+  "idea_id": "IDEA-6c5a1398ac84",
+  "idea_version": "IDEAV-2cbf817aaac5169e",
+  "idea_version_started_at": "2026-12-04T19:24:03Z",
+  "ticker": "FRHC",
+  "company": "Freedom Holding Corp.",
+  "exchange": "NASDAQ",
+  "ticker_verified": false,
+  "listing_verified": false,
+  "liquidity_verified": false,
+  "listing_verification_source": null,
+  "direction": "short",
+  "pair_with": null,
+  "reason": "The SEC has formally charged the company and its CEO with fraud, creating significant legal, regulatory, and reputational risk that threatens the firm's operating license and capital structure.",
+  "why_now": "The charges were filed on 2026-12-04, creating an immediate overhang on the stock.",
+  "conviction": 85,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 45,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 25,
+    "impact": 19,
+    "specificity": 7,
+    "timing": 10,
+    "expression": 0,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "watch_only",
+  "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-4a69bece575d"
+  ],
+  "primary_source_event_id": "EVT-4a69bece575d",
+  "source_headlines": [
+    "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud"
+  ],
+  "source_headline": "SEC Charges Freedom Holding Corp. and CEO Timur Turlov with Fraud",
+  "source_url": "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud",
+  "source_name": "U.S. Securities & Exchange Commission (Press Releases)",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-04T11:47:02Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-04T19:24:03Z",
+  "updated_at": "2026-12-04T19:24:03Z",
+  "decay_at": "2026-12-05T23:47:02Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
