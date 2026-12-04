@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T03:39:19Z",
+  "generated_at": "2026-12-04T03:47:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-448",
@@ -243,6 +243,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-464",
+      "headline": "Nvidia CEO Jensen Huang's Top-Level US Security Clearance Granting Access To Nuclear Secrets Revoked Amid China Links Scrutiny",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/nvidia-ceo-jensen-huangs-top-level-us-security-clearance-granting-access-to-nuclear-secrets-revoked-amid-china-links-scrutiny",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T02:38:07Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Revocation of security clearance for a CEO of a mega-cap company due to national security concerns is a material governance and operational risk event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Revocation of security clearance for a CEO of a mega-cap company due to national security concerns is a material governance and operational risk event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -951,6 +1000,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-467",
+      "headline": "SpiceJet crisis deepens: Indian airports issue travel alerts, Dubai flights cancelled",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/aviation/spicejet-crisis-deepens-indian-airports-issue-travel-alerts-dubai-flights-cancelled-1.500768811",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T09:53:03Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SpiceJet is facing a deepening crisis with cancelled flights and travel alerts, indicating severe operational and financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "SpiceJet is facing a deepening crisis with cancelled flights and travel alerts, indicating severe operational and financial distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 0,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-072",
       "headline": "‎RSA to invest SAR 7B in Yanbu plant's first phase: Chairman",
       "headline_en": null,
@@ -1561,6 +1659,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-487",
+      "headline": "Obama and Clinton lead tributes after billionaire investor Warren Buffett dies aged 96",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cm1dvznyq7eko?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T09:37:40Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Warren Buffett, CEO of Berkshire Hathaway, has died at age 96, representing a major leadership transition for a mega-cap conglomerate.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Warren Buffett, CEO of Berkshire Hathaway, has died at age 96, representing a major leadership transition for a mega-cap conglomerate.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-104",
       "headline": "EAX: Changes to CBA Facility Agreement [price-sensitive]",
       "headline_en": null,
@@ -1856,148 +2003,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-140",
-      "headline": "Pemex Shut Down Refinery After 6.8M Earthquake",
-      "headline_en": null,
-      "url": "https://www.rigzone.com/news/pemex_shut_down_refinery_after_68m_earthquake-02-dec-2026-185221-article/?rss=true",
-      "source_name": "Rigzone",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:45:58Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Pemex shut down a refinery after a significant earthquake, indicating a major operational disruption that will impact production and revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Pemex shut down a refinery after a significant earthquake, indicating a major operational disruption that will impact production and revenue.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pemex",
-          "ticker": null,
-          "listing_country": "MX"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-235",
-      "headline": "서부발전, 오만 1조3000억 규모 가스복합발전소 착공",
-      "headline_en": "Korea Western Power Begins Construction on Oman Gas-Fired Power Plant Worth ₩1.3 Trillion",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282885",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T00:23:13Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Korea Western Power announces ₩1.3 trillion gas-fired power plant in Oman with confirmed construction start — major cross-border capex expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Korea Western Power announces ₩1.3 trillion gas-fired power plant in Oman with confirmed construction start — major cross-border capex expansion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Korea Western Power",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-305",
-      "headline": "Coalition intercepts ballistic missile and two drones, thwarts imminent missile attack",
-      "headline_en": null,
-      "url": "https://saudigazette.com.sa/article/666692/saudi-arabia/coalition-intercepts-ballistic-missile-and-two-drones-thwarts-imminent-missile-attack",
-      "source_name": "Saudi Gazette — Saudi Arabia / general",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T12:46:51Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "A thwarted ballistic missile and drone attack indicates a significant military escalation in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "A thwarted ballistic missile and drone attack indicates a significant military escalation in the region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318827,9 +318832,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 140954,
-    "news_picked_today": 704,
-    "news_dropped_today": 2416
+    "news_seen_today": 142383,
+    "news_picked_today": 746,
+    "news_dropped_today": 2518
   },
   "book_momentum": {
     "live_count": 8,
