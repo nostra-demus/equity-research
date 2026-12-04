@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-04T03:20:17Z",
+  "generated_at": "2026-12-04T03:23:17Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-448",
+      "headline": "WOW: Woolworths Group investigating cyber security incident",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WOW?key=2924-03171067-2A1715051",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T03:06:38Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Woolworths Group is investigating a cyber security incident, which poses operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Woolworths Group is investigating a cyber security incident, which poses operational and reputational risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths Group",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-044",
       "headline": "KPA-BM HLDGS (02663): JOINT ANNOUNCEMENT- DESPATCH OF THE COMPOSITE DOCUMENT RELATING TO MANDATORY UNCONDITIONAL CASH OFFER BY KINGSTON SECURITIES FOR AND ON BEHALF OF THE OFFEROR TO ACQUIRE ALL THE ISSUED SHARES OF KPA-BM HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR, ITS ULTIMATE BENEFICIAL OWNER AND PARTIES ACTING IN CONCERT WITH ANY OF THEM)",
@@ -1931,49 +1980,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-401",
-      "headline": "RBI monetary policy December 2026 LIVE updates: Sanjay Malhotra to announce repo rate decision today",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/economy/rbi-monetary-policy-december-2026-live-updates-repo-rate-hike-decision-inflation-gdp-sanjay-malhotra-mpc-speech-interest-rates-liveblog-20047883.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T02:26:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "The Reserve Bank of India is announcing a repo rate decision, which is a primary driver for the Indian economy and financial markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The Reserve Bank of India is announcing a repo rate decision, which is a primary driver for the Indian economy and financial markets.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -318816,9 +318822,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 132067,
-    "news_picked_today": 664,
-    "news_dropped_today": 2264
+    "news_seen_today": 135161,
+    "news_picked_today": 666,
+    "news_dropped_today": 2286
   },
   "book_momentum": {
     "live_count": 8,
