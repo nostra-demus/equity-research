@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T03:23:17Z",
+  "generated_at": "2026-12-04T03:29:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-448",
@@ -194,6 +194,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-449",
+      "headline": "The Cooper Companies, Inc. Reports Fourth Quarter 2026 Revenue of $1.075 billion and Full Year Revenue of $4.246 billion",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/cooper-companies-inc-reports-fourth-quarter-2026-revenue-1075-billion-and-full-year",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T02:58:31Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The Cooper Companies reported Q4 2026 revenue of $1.075 billion and full year revenue of $4.246 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The Cooper Companies reported Q4 2026 revenue of $1.075 billion and full year revenue of $4.246 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "The Cooper Companies, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1714,6 +1763,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-454",
+      "headline": "KKR-backed InCred Holdings seeks $1 billion valuation in India IPO",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/kkr-backed-incred-holdings-seeks-1-billion-valuation-in-india-ipo/articleshow/136438222.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T02:42:52Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "InCred Holdings is seeking a $1 billion valuation for an upcoming IPO in India.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "InCred Holdings is seeking a $1 billion valuation for an upcoming IPO in India.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "InCred Holdings",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-419",
       "headline": "Liberty to sell Eastgate, Midlands Mall and Melrose Arch stake",
       "headline_en": null,
@@ -1890,99 +1988,6 @@
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-051",
-      "headline": "SHIFANG HLDG (01831): ANNOUNCEMENT WITHDRAWAL OF CERTAIN PUBLISHED DOCUMENTS AND BOARD RESOLUTION TO REMOVE AN EXECUTIVE DIRECTOR",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400023.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-03T22:06:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "The company announced the removal of an executive director and the withdrawal of previously published documents, indicating potential governance or internal control issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The company announced the removal of an executive director and the withdrawal of previously published documents, indicating potential governance or internal control issues.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "management",
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SHIFANG HLDG",
-          "ticker": "01831",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-447",
-      "headline": "RBI MPC meeting LIVE updates: Repo rate, inflation, growth outlook in focus",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/economy/rbi-monetary-policy-december-2026-live-updates-repo-rate-hike-decision-inflation-gdp-sanjay-malhotra-mpc-speech-interest-rates-liveblog-20047883.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T02:49:30Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "The RBI MPC meeting determines the repo rate and growth outlook for the Indian economy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The RBI MPC meeting determines the repo rate and growth outlook for the Indian economy.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
         "source_tier_id": "news",
         "event_id": null,
         "size_bucket": "unknown"
@@ -318822,9 +318827,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 135161,
-    "news_picked_today": 666,
-    "news_dropped_today": 2286
+    "news_seen_today": 136696,
+    "news_picked_today": 690,
+    "news_dropped_today": 2358
   },
   "book_momentum": {
     "live_count": 8,
