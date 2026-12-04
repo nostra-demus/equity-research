@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-94a8b0bd0ebd",
-  "idea_version": "IDEAV-a5d4547684097929",
-  "idea_version_started_at": "2026-12-03T11:07:13Z",
+  "idea_version": "IDEAV-5a2939e6e8d50d01",
+  "idea_version_started_at": "2026-12-04T10:58:44Z",
   "ticker": "AI",
   "company": "C3.ai",
   "exchange": "NYSE",
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "The company reported a 29% revenue drop and withdrew its financial guidance, signaling severe operational deterioration.",
-  "why_now": "The earnings report and guidance withdrawal occurred on December 2, 2026.",
-  "conviction": 70,
+  "reason": "The company withdrew its full-year financial forecast, signaling significant uncertainty or deterioration in its business outlook.",
+  "why_now": "The guidance withdrawal was announced on 2026-12-03.",
+  "conviction": 85,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 66,
+  "trade_score": 60,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 21,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,6 +30,7 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -42,22 +43,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "priced",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-ead5a677192e"
+    "EVT-2539f4d9c60c"
   ],
-  "primary_source_event_id": "EVT-ead5a677192e",
+  "primary_source_event_id": "EVT-2539f4d9c60c",
   "source_headlines": [
-    "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction"
+    "C3.ai Stock Plunges 19% After Hours as It Pulls Its Full-Year Forecast"
   ],
-  "source_headline": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
-  "source_url": "https://www.fool.com/investing/2026/12/02/c3-ai-pulls-guidance-as-revenue-drops-29-stock-down-20-rapid-earnings-reaction/?source=iedfolrf0000001",
-  "source_name": "The Motley Fool",
+  "source_headline": "C3.ai Stock Plunges 19% After Hours as It Pulls Its Full-Year Forecast",
+  "source_url": "https://247wallst.com/investing/2026/12/03/c3-ai-stock-plunges-19-after-hours-as-it-pulls-its-full-year-forecast/",
+  "source_name": "24/7 Wall St.",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-02T22:10:58Z",
+  "newest_source_at": "2026-12-03T18:38:29Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +66,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-03T11:07:13Z",
-  "updated_at": "2026-12-03T11:07:13Z",
-  "decay_at": "2026-12-04T10:10:58Z",
+  "updated_at": "2026-12-04T10:58:44Z",
+  "decay_at": "2026-12-05T06:38:29Z",
   "status": "live",
   "promoted_signal_id": null
 }
