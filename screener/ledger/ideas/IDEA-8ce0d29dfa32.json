@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-8ce0d29dfa32",
-  "idea_version": "IDEAV-262d2aaa0c1aea80",
-  "idea_version_started_at": "2026-12-04T23:23:56Z",
+  "idea_version": "IDEAV-58a17352734571e7",
+  "idea_version_started_at": "2026-12-04T23:43:57Z",
   "ticker": "PATH",
-  "company": "UiPath",
+  "company": "UiPath Inc.",
   "exchange": "NYSE",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "UiPath issued Q4 revenue guidance that missed analyst expectations, signaling a deceleration in demand for its automation software.",
-  "why_now": "The guidance miss was announced on December 4, 2026, and the market is currently adjusting to the lower growth outlook.",
-  "conviction": 75,
+  "reason": "UiPath issued Q4 revenue guidance below market expectations, pointing to slowing enterprise adoption and revenue growth deceleration.",
+  "why_now": "Guidance miss disclosed after market close on December 4, 2026.",
+  "conviction": 65,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 67,
+  "trade_score": 60,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 21,
+    "impact": 19,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,6 +30,7 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -42,22 +43,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "priced",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-a0f80eaecf12"
+    "EVT-0c2b7c0e0d3d"
   ],
-  "primary_source_event_id": "EVT-a0f80eaecf12",
+  "primary_source_event_id": "EVT-0c2b7c0e0d3d",
   "source_headlines": [
     "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations"
   ],
   "source_headline": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
-  "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses-expectations/?source=iedfolrf0000001",
-  "source_name": "The Motley Fool",
+  "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses",
+  "source_name": "Nasdaq",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-04T22:50:03Z",
+  "newest_source_at": "2026-12-04T23:10:03Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +66,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-04T23:23:56Z",
-  "updated_at": "2026-12-04T23:23:56Z",
-  "decay_at": "2026-12-06T10:50:03Z",
+  "updated_at": "2026-12-04T23:43:57Z",
+  "decay_at": "2026-12-06T11:10:03Z",
   "status": "live",
   "promoted_signal_id": null
 }
