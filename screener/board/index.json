@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T20:39:54Z",
+  "generated_at": "2026-12-04T20:44:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1003",
@@ -877,6 +877,57 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-1101",
+      "headline": "India airline SpiceJet temporarily halts all flights",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/companies-markets/india-airline-spicejet-temporarily-halts-all-flights",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T20:33:52Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SpiceJet halts all flights, signaling operational collapse and going-concern risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet halts all flights, signaling operational collapse and going-concern risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations",
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1919,55 +1970,6 @@
           "name": "Guidewire",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-990",
-      "headline": "JSW Group plans ₹40,000-crore auto investment, targets profitability for MG and JSW Motors by 2028",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/jsw-group-plans-rs40000-crore-auto-investment-targets-profitability-for-mg-and-jsw-motors-by-2028-20047615.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T13:54:57Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "JSW Group announced a major ₹40,000-crore investment in the automotive sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "JSW Group announced a major ₹40,000-crore investment in the automotive sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JSW Group",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -317712,9 +317714,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 410665,
-    "news_picked_today": 2536,
-    "news_dropped_today": 22935
+    "news_seen_today": 410693,
+    "news_picked_today": 2541,
+    "news_dropped_today": 22958
   },
   "book_momentum": {
     "live_count": 8,
