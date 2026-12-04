@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:39:21Z",
+  "generated_at": "2026-12-04T22:44:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1323,6 +1323,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1184",
+      "headline": "Nvidia’s stock falls further as 10-Q filing is delayed",
+      "headline_en": null,
+      "url": "https://www.marketwatch.com/bulletins/redirect/go?g=e1aa941f-1997-46bf-a383-ed815d8e6fc0&mod=mw_rss_bulletins",
+      "source_name": "MarketWatch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T22:32:50Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia's stock is falling following a delay in its 10-Q filing, signaling potential internal control issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia's stock is falling following a delay in its 10-Q filing, signaling potential internal control issues.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1179",
       "headline": "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls",
       "headline_en": null,
@@ -1914,67 +1963,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1089",
-      "headline": "Deal Dispatch: Farmland Partners Launches Strategic Review, Ashland Buys Clariant for $4.7B, Westchester Medical Group Bankruptcy",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/m-a/26/12/63891032/deal-dispatch-farmland-partners-launches-strategic-review-ashland-buys-clariant-for-4-7b-westchester-medical-group-bankruptcy",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T19:26:50Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Ashland is acquiring Clariant for $4.7B, Farmland Partners is initiating a strategic review, and Westchester Medical Group has filed for bankruptcy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ashland is acquiring Clariant for $4.7B, Farmland Partners is initiating a strategic review, and Westchester Medical Group has filed for bankruptcy.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "strategic_review",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Farmland Partners",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Ashland",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Clariant",
-          "ticker": null,
-          "listing_country": "CH"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317506,9 +317494,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413478,
-    "news_picked_today": 2706,
-    "news_dropped_today": 24946
+    "news_seen_today": 413503,
+    "news_picked_today": 2712,
+    "news_dropped_today": 24965
   },
   "book_momentum": {
     "live_count": 8,
