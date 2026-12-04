@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-04T15:24:56Z",
+  "generated_at": "2026-12-04T15:34:54Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-827",
+      "headline": "SF REIT (02191): Circular - (1) Proposed Very Substantial Disposal and Connected Party Transaction; (2) Proposed Special Distribution and Proposed 2026 Second Interim Distribution; (3) Proposed Termination, Proposed Liquidation, Proposed Delisting and Proposed Deauthorisation of SF REIT; (4) Application of Note 7 to Rule 2 of the Takeovers Code; and (5) Extraordinary General Meeting and Closure of Register of Unitholders",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120402614.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T14:46:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SF REIT announced a very substantial disposal, special distribution, and a plan to terminate, liquidate, and delist the REIT.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SF REIT announced a very substantial disposal, special distribution, and a plan to terminate, liquidate, and delist the REIT.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SF REIT",
+          "ticker": "02191",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-807",
       "headline": "SKYFAME REALTY SKYFAME B3311 SKYFAME B3311B SKYFAME B3111B SKYFAME B3211 SKYFAME B3111 (00059 05311 05379 05567 05602 05855): UPDATES ON RESUMPTION PROGRESS; RESULTS OF SCHEME MEETING; AND CONTINUED SUSPENSION OF TRADING",
@@ -1926,56 +1976,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-413",
-      "headline": "SpiceJet operates no scheduled flights on Thursday after DGCA cuts daily cap by 70%",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/spicejet-operates-no-scheduled-flights-on-thursday-after-dgca-cuts-daily-cap-by-70/articleshow/136437299.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T01:25:07Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "A 70% cut in daily flight capacity by the regulator is a severe operational and financial blow to SpiceJet.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A 70% cut in daily flight capacity by the regulator is a severe operational and financial blow to SpiceJet.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -278301,77 +278301,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ac44c5313525",
-      "idea_version": "IDEAV-92474c7c5085a95c",
-      "idea_version_started_at": "2026-12-03T11:29:45Z",
-      "ticker": "DOW",
-      "company": "Downer EDI",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing a $200 million contract with NBN Co provides immediate revenue visibility and confirms the company's competitive position in infrastructure services.",
-      "why_now": "The contract award was announced via exchange filing on 2026-12-03.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1890c82f3ed7"
-      ],
-      "primary_source_event_id": "EVT-1890c82f3ed7",
-      "source_headlines": [
-        "DOW: Downer awarded $200 million contract with NBN Co Limited"
-      ],
-      "source_headline": "DOW: Downer awarded $200 million contract with NBN Co Limited",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DOW?key=2924-03170565-2A1714707",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-03T03:25:28Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T11:29:45Z",
-      "updated_at": "2026-12-03T11:29:45Z",
-      "decay_at": "2026-12-04T15:25:28Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e402cc95df0c",
       "idea_version": "IDEAV-1c78661a9a037d3a",
       "idea_version_started_at": "2026-12-03T11:29:45Z",
@@ -279775,6 +279704,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-ac44c5313525",
+      "idea_version": "IDEAV-92474c7c5085a95c",
+      "idea_version_started_at": "2026-12-03T11:29:45Z",
+      "ticker": "DOW",
+      "company": "Downer EDI",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a $200 million contract with NBN Co provides immediate revenue visibility and confirms the company's competitive position in infrastructure services.",
+      "why_now": "The contract award was announced via exchange filing on 2026-12-03.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1890c82f3ed7"
+      ],
+      "primary_source_event_id": "EVT-1890c82f3ed7",
+      "source_headlines": [
+        "DOW: Downer awarded $200 million contract with NBN Co Limited"
+      ],
+      "source_headline": "DOW: Downer awarded $200 million contract with NBN Co Limited",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DOW?key=2924-03170565-2A1714707",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T03:25:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:29:45Z",
+      "updated_at": "2026-12-03T11:29:45Z",
+      "decay_at": "2026-12-04T15:25:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-79eaab73877b",
       "idea_version": "IDEAV-e07b65bb6f3909c7",
       "idea_version_started_at": "2026-12-02T11:59:30Z",
@@ -280715,14 +280715,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 531,
+    "total_count": 532,
     "shown_count": 498,
-    "hidden_count": 33,
+    "hidden_count": 34,
     "side_counts": {
       "long": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       },
       "short": {
         "total_count": 265,
@@ -280746,6 +280746,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ac44c5313525",
+        "idea_version": "IDEAV-92474c7c5085a95c",
+        "idea_version_started_at": "2026-12-03T11:29:45Z",
+        "ticker": "DOW",
+        "company": "Downer EDI",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Securing a $200 million contract with NBN Co provides immediate revenue visibility and confirms the company's competitive position in infrastructure services.",
+        "why_now": "The contract award was announced via exchange filing on 2026-12-03.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-1890c82f3ed7"
+        ],
+        "primary_source_event_id": "EVT-1890c82f3ed7",
+        "source_headlines": [
+          "DOW: Downer awarded $200 million contract with NBN Co Limited"
+        ],
+        "source_headline": "DOW: Downer awarded $200 million contract with NBN Co Limited",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DOW?key=2924-03170565-2A1714707",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-03T03:25:28Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-03T11:29:45Z",
+        "updated_at": "2026-12-03T11:29:45Z",
+        "decay_at": "2026-12-04T15:25:28Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T15:25:28Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e402cc95df0c",
         "idea_version": "IDEAV-1c78661a9a037d3a",
@@ -315095,81 +315169,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-213a42c487e6",
-        "idea_version": "IDEAV-6009dfd80144dddb",
-        "idea_version_started_at": "2026-11-13T00:55:31Z",
-        "ticker": "CSCO",
-        "company": "Cisco Systems",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company raised its sales guidance, citing increased demand for networking equipment driven by AI infrastructure investments.",
-        "why_now": "The guidance increase was announced on 2026-11-12.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-92a70c81fc7c",
-          "EVT-c3cd065dea3a"
-        ],
-        "primary_source_event_id": "EVT-92a70c81fc7c",
-        "source_headlines": [
-          "Cisco Raises Forecast as AI Fuels Networking Demand",
-          "Cisco Raises Sales Guidance in Sign of AI-Fueled Momentum"
-        ],
-        "source_headline": "Cisco Raises Forecast as AI Fuels Networking Demand",
-        "source_url": "https://www.bloomberg.com/news/videos/2026-11-12/cisco-raises-forecast-as-ai-fuels-networking-demand-video",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T21:46:51Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-13T00:55:31Z",
-        "updated_at": "2026-11-13T00:55:31Z",
-        "decay_at": "2026-11-14T09:46:51Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-32e55b08bf45",
         "idea_version": "IDEAV-8b8557b5c9f1c918",
         "idea_version_started_at": "2026-11-13T00:55:31Z",
@@ -317766,7 +317765,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2904,
-    "live_count": 17,
+    "live_count": 16,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317785,9 +317784,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 334582,
-    "news_picked_today": 1893,
-    "news_dropped_today": 16749
+    "news_seen_today": 343758,
+    "news_picked_today": 1911,
+    "news_dropped_today": 16803
   },
   "book_momentum": {
     "live_count": 8,
