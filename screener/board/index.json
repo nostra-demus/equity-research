@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T17:10:14Z",
+  "generated_at": "2026-12-04T17:16:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-827",
@@ -1030,6 +1030,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-866",
+      "headline": "Trump Administration ‘Could Not Clear a Path’ for SK Hynix’s $45 Billion New York Chip Plant, Says NY Governor’s Office. The Stock Is Tumbling 8% Now",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/04/trump-administration-could-not-clear-a-path-for-sk-hynixs-45-billion-new-york-chip-plant-says-ny-governors-office-the-stock-is-tumbling-8-now/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T15:58:22Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SK Hynix's $45 billion chip plant project in New York has stalled, causing an 8% drop in shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix's $45 billion chip plant project in New York has stalled, causing an 8% drop in shares.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-884",
+      "headline": "SpiceJet Asked To Suspend Operations For A Week Amid Deepening Liquidity Crisis; Operates Only One Scheduled Flight On Friday",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/spicejet-asked-to-suspend-operations-for-a-week-amid-deepening-liquidity-crisis-operates-only-one-scheduled-flight-on-friday",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T15:50:30Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SpiceJet is facing a severe liquidity crisis and has been asked to suspend operations, indicating potential insolvency risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet is facing a severe liquidity crisis and has been asked to suspend operations, indicating potential insolvency risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-824",
       "headline": "Guidewire Cuts Annual Sales Outlook, Stock Falls",
       "headline_en": null,
@@ -1869,110 +1967,6 @@
         {
           "name": "BlueFlare, Inc.",
           "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-641",
-      "headline": "F5 To Acquire Zenity For Around $700 Mln; Raises FY27 Revenue Outlook",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/f5-acquire-zenity-around-700-mln-raises-fy27-revenue-outlook",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T05:15:50Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "F5 to acquire Zenity for $700 million and raised FY27 revenue outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "F5 to acquire Zenity for $700 million and raised FY27 revenue outlook.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "F5",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Zenity",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-508",
-      "headline": "Granite Point Mortgage Trust Inc. Receives NYSE Delisting Notice and Announces OTC Trading Transition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/granite-point-mortgage-trust-inc-receives-nyse-delisting-notice-and-announces-otc-trading",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T03:48:36Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "NYSE delisting notice received and OTC transition announced, signaling material financial or compliance distress and materially reduced liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "NYSE delisting notice received and OTC transition announced, signaling material financial or compliance distress and materially reduced liquidity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Granite Point Mortgage Trust Inc.",
-          "ticker": "GPMT",
           "listing_country": "US"
         }
       ],
@@ -317784,9 +317778,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 393203,
-    "news_picked_today": 2001,
-    "news_dropped_today": 18369
+    "news_seen_today": 394217,
+    "news_picked_today": 2032,
+    "news_dropped_today": 18458
   },
   "book_momentum": {
     "live_count": 8,
