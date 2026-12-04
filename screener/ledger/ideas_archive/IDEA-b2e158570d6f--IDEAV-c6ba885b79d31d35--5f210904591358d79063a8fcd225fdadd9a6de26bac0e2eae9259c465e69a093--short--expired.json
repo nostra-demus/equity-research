@@ -1,25 +1,25 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-15T03:59:16Z",
+  "archived_at": "2026-12-04T22:44:34Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-255e34fda7d0",
-    "idea_version": "IDEAV-1b03d249564e5d8e",
-    "idea_version_started_at": "2026-11-12T10:13:12Z",
-    "ticker": "CVS",
-    "company": "CVS Health",
+    "idea_id": "IDEA-b2e158570d6f",
+    "idea_version": "IDEAV-c6ba885b79d31d35",
+    "idea_version_started_at": "2026-12-02T00:05:04Z",
+    "ticker": "JNJ",
+    "company": "Johnson & Johnson",
     "exchange": "NYSE",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
-    "direction": "long",
+    "direction": "short",
     "pair_with": null,
-    "reason": "The company beat earnings expectations by 27% and is proceeding with a strategic split, which should unlock value by separating disparate business units.",
-    "why_now": "The earnings beat and strategic update were reported on 2026-11-12.",
+    "reason": "The downward revision of full-year guidance, driven by the costs associated with the Ollin Biosciences acquisition, creates near-term earnings dilution.",
+    "why_now": "The guidance cut was announced on 2026-12-01.",
     "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 67,
+    "trade_score": 60,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
@@ -34,6 +34,7 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
+      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -46,31 +47,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "room",
+    "priced_in": "priced",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-c1c78d998975"
+      "EVT-e896be34af2b"
     ],
-    "primary_source_event_id": "EVT-c1c78d998975",
+    "primary_source_event_id": "EVT-e896be34af2b",
     "source_headlines": [
-      "CVS Beat Earnings by 27% and Split in Two, and Elizabeth Warren Says She Is Not Fooled"
+      "Johnson & Johnson Lowers Full-Year Guidance to Account for Ollin Biosciences Acquisition"
     ],
-    "source_headline": "CVS Beat Earnings by 27% and Split in Two, and Elizabeth Warren Says She Is Not Fooled",
-    "source_url": "https://247wallst.com/investing/2026/11/11/cvs-beat-earnings-by-27-and-split-in-two-and-elizabeth-warren-says-she-is-not-fooled/",
-    "source_name": "24/7 Wall St.",
+    "source_headline": "Johnson & Johnson Lowers Full-Year Guidance to Account for Ollin Biosciences Acquisition",
+    "source_url": "https://www.wsj.com/health/pharma/johnson-johnson-lowers-full-year-guidance-to-account-for-ollin-biosciences-acquisition-0464d815?mod=pls_whats_news_us_business_f",
+    "source_name": "The Wall Street Journal",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-12T03:40:04Z",
+    "newest_source_at": "2026-12-01T22:15:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-12T10:13:12Z",
-    "updated_at": "2026-11-12T10:13:12Z",
-    "decay_at": "2026-11-13T15:40:04Z",
+    "surfaced_at": "2026-12-02T00:05:04Z",
+    "updated_at": "2026-12-02T00:05:04Z",
+    "decay_at": "2026-12-03T10:15:00Z",
     "status": "live",
     "promoted_signal_id": null
   }
