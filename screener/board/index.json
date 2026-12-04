@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:02:20Z",
+  "generated_at": "2026-12-04T18:06:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1003",
@@ -1620,6 +1620,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1049",
+      "headline": "SK Hynix drops plans for US$45 billion Nand factory plan in upstate New York: sources",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/sk-hynix-drops-plans-us45-billion-nand-factory-plan-upstate-new-york-sources",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T13:22:10Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SK Hynix has cancelled a $45 billion investment plan for a new factory in New York.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SK Hynix has cancelled a $45 billion investment plan for a new factory in New York.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-805",
       "headline": "PE Daily: Apollo, CPP Investments to Buy Capital Power for $9.8 Billion",
       "headline_en": null,
@@ -1916,60 +1965,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-741",
-      "headline": "Skydance May Cut Up To 8,000 Jobs Following $111 Billion Warner Bros Acquisition",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/tech/skydance-may-cut-up-to-8000-jobs-following-111-billion-warner-bros-acquisition",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T10:31:06Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Skydance may cut up to 8,000 jobs following its $111 billion acquisition of Warner Bros.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Skydance may cut up to 8,000 jobs following its $111 billion acquisition of Warner Bros.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Skydance",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Warner Bros",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317639,9 +317634,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 398191,
-    "news_picked_today": 2288,
-    "news_dropped_today": 19306
+    "news_seen_today": 398695,
+    "news_picked_today": 2306,
+    "news_dropped_today": 19360
   },
   "book_momentum": {
     "live_count": 8,
