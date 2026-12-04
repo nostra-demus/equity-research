@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T04:34:22Z",
+  "generated_at": "2026-12-04T04:42:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-448",
@@ -1912,6 +1912,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-594",
+      "headline": "RIP Oracle of Omaha: Even Warren Buffett incurred loss in stock market! 'Precision Castparts' lesson you must know",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/rip-oracle-of-omaha-even-warren-buffett-incurred-loss-in-stock-market-precision-castparts-lesson-you-must-know-11796188372682.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T06:11:55Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Warren Buffett, CEO and largest shareholder of Berkshire Hathaway, deceased; succession risk and capital-allocation strategy uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Warren Buffett, CEO and largest shareholder of Berkshire Hathaway, deceased; succession risk and capital-allocation strategy uncertainty.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "executive_exit",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway Inc.",
+          "ticker": "BRK.B",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-394",
       "headline": "EXL: EXL Withdraws from Proposed Vitables Acquisition [price-sensitive]",
       "headline_en": null,
@@ -1961,55 +2011,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-050",
-      "headline": "WOW: Federal Court decision on ACCC proceedings",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WOW?key=2924-03170964-2A1714958",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-04T00:02:32Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Federal Court resolved ACCC competition proceedings; outcome and financial impact not disclosed in headline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Federal Court resolved ACCC competition proceedings; outcome and financial impact not disclosed in headline.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths Group Limited",
-          "ticker": "WOW",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318839,9 +318840,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 152383,
-    "news_picked_today": 943,
-    "news_dropped_today": 3137
+    "news_seen_today": 153027,
+    "news_picked_today": 969,
+    "news_dropped_today": 3255
   },
   "book_momentum": {
     "live_count": 8,
