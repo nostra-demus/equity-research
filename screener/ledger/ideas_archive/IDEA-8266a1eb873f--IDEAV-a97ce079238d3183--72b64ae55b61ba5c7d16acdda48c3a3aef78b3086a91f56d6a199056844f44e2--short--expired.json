@@ -1,0 +1,76 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-04T14:55:02Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-8266a1eb873f",
+    "idea_version": "IDEAV-a97ce079238d3183",
+    "idea_version_started_at": "2026-12-02T09:58:24Z",
+    "ticker": "HZO",
+    "company": "MarineMax Inc",
+    "exchange": "NYSE",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "The filing of a 25-NSE delisting notification is a severe signal of potential insolvency or regulatory failure, indicating significant downside risk for equity holders.",
+    "why_now": "The delisting notification was filed on 2026-12-01.",
+    "conviction": 80,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 78,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 25,
+      "impact": 21,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "balance_sheet_survival",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-51b0fabd9fbb"
+    ],
+    "primary_source_event_id": "EVT-51b0fabd9fbb",
+    "source_headlines": [
+      "25-NSE - MARINEMAX INC (0001057060) (Subject)"
+    ],
+    "source_headline": "25-NSE - MARINEMAX INC (0001057060) (Subject)",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1057060/000087666126000972/0000876661-26-000972-index.htm",
+    "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-01T14:36:58Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-02T09:58:24Z",
+    "updated_at": "2026-12-02T09:58:24Z",
+    "decay_at": "2026-12-03T02:36:58Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
