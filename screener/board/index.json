@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:48:45Z",
+  "generated_at": "2026-12-04T00:52:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -695,6 +695,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-140",
+      "headline": "Pemex Shut Down Refinery After 6.8M Earthquake",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/pemex_shut_down_refinery_after_68m_earthquake-02-dec-2026-185221-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:45:58Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Pemex shut down a refinery after a significant earthquake, indicating a major operational disruption that will impact production and revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Pemex shut down a refinery after a significant earthquake, indicating a major operational disruption that will impact production and revenue.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pemex",
+          "ticker": null,
+          "listing_country": "MX"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-051",
       "headline": "SHIFANG HLDG (01831): ANNOUNCEMENT WITHDRAWAL OF CERTAIN PUBLISHED DOCUMENTS AND BOARD RESOLUTION TO REMOVE AN EXECUTIVE DIRECTOR",
       "headline_en": null,
@@ -1036,6 +1086,61 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-134",
+      "headline": "Accenture, Jio to launch joint enterprise AI venture worth $480 million next year",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/accenture-and-jio-to-launch-new-company-to-offer-autonomy-to-global-enterprises-in-2027/article71768956.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:50:07Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Accenture and Jio are launching a joint enterprise AI venture worth $480 million next year.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Accenture and Jio are launching a joint enterprise AI venture worth $480 million next year.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Accenture",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Reliance Jio",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1484,6 +1589,149 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-144",
+      "headline": "President Trump Held Up to $58 Million of Nvidia Stock. Now He Has Floated a Government Stake.",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/02/president-trump-held-up-to-usd58-million-of-nvidia-stock-now-he-has-floated-a-government-stake/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:42:02Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The headline indicates President Trump held a significant stake in Nvidia and has now floated a government stake, which could signal future selling pressure or influence on the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "The headline indicates President Trump held a significant stake in Nvidia and has now floated a government stake, which could signal future selling pressure or influence on the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "ownership_activist",
+        "insider_transaction"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-150",
+      "headline": "Cracker Barrel Bumps Up Outlook, Sees Strategy Paying Off After Failed Rebrand",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/retail/cracker-barrel-bumps-up-outlook-as-customer-satisfaction-improves-ee4b70c4?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:39:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Cracker Barrel raised its financial outlook, signaling a successful strategic pivot after a previous rebrand failure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Cracker Barrel raised its financial outlook, signaling a successful strategic pivot after a previous rebrand failure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cracker Barrel Old Country Store, Inc.",
+          "ticker": "CBRL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-156",
+      "headline": "Trump to sign major US energy permitting bill on Thursday",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/world/trump-to-sign-major-us-energy-permitting-bill-on-thursday/8401",
+      "source_name": "Emirates 24|7 — Flash News (general)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:36:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "A major US energy permitting bill would significantly accelerate infrastructure projects and impact the entire energy sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "A major US energy permitting bill would significantly accelerate infrastructure projects and impact the entire energy sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector",
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-117",
       "headline": "Monash IVF says sensitive patient health, bank details breached",
       "headline_en": null,
@@ -1625,6 +1873,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-139",
+      "headline": "Cerebras Racks Own High-Speed Inference While AMD Scales $8.55B in Data-Center Sales",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/02/cerebras-racks-own-high-speed-inference-while-amd-scales-8-55b-in-data-center-sales/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:45:50Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The headline indicates Cerebras is achieving high-speed inference and AMD is scaling significant data-center sales, suggesting strong performance and market position for both companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "The headline indicates Cerebras is achieving high-speed inference and AMD is scaling significant data-center sales, suggesting strong performance and market position for both companies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cerebras",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "AMD",
+          "ticker": "AMD",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-067",
       "headline": "대웅제약 나보타 쿠웨이트 공식 출시, 중동 7개국 거점 확보",
       "headline_en": "Daewoong Pharmaceutical officially launches Nabota in Kuwait, securing a base in 7 Middle Eastern countries",
@@ -1666,304 +1969,6 @@
           "name": "Daewoong Pharmaceutical",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-116",
-      "headline": "Nvidia Fallout Hastens Global Investor Exodus From TSMC Shares",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-03/nvidia-fallout-hastens-global-investor-exodus-from-tsmc-shares",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T23:30:36Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Investor exodus from TSMC shares indicates significant negative sentiment shift for the semiconductor sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Investor exodus from TSMC shares indicates significant negative sentiment shift for the semiconductor sector.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-026",
-      "headline": "Duffy Says More Oversight of L3Harris Needed After FAA Outage",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/duffy-says-more-oversight-of-l3harris-needed-after-faa-outage",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:50:41Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Congressional scrutiny regarding FAA outages and L3Harris oversight increases operational and regulatory risk for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Congressional scrutiny regarding FAA outages and L3Harris oversight increases operational and regulatory risk for the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "L3Harris Technologies",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-087",
-      "headline": "Orion S.A. Announces Contemplated Closure of Carbon Black Production at South African Plant",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/orion-sa-announces-contemplated-closure-carbon-black-production-south-african-plant",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:19:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Orion S.A. contemplates closure of carbon-black production facility at South African plant; unquantified capacity and cost implications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Orion S.A. contemplates closure of carbon-black production facility at South African plant; unquantified capacity and cost implications.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 8,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Orion S.A.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-089",
-      "headline": "Mumbai Worker Dies, Three Injured After Marble Slabs Fall During Loading At Nitco Premises In Kanjurmarg; Three Booked",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/mumbai-worker-dies-three-injured-after-marble-slabs-fall-during-loading-at-nitco-premises-in-kanjurmarg-three-booked",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:15:30Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Workplace fatality at Nitco facility creates immediate regulatory investigation, legal liability, and operational risk exposure; no quantified financial impact yet stated.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Workplace fatality at Nitco facility creates immediate regulatory investigation, legal liability, and operational risk exposure; no quantified financial impact yet stated.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 25,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nitco",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-094",
-      "headline": "Huang makes unscheduled stops at Capitol Hill and GTC as Nvidia vows to 'answer any questions' from Congress",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/future/technology/2026/12/02/jensen-huang-news-nvidia-hearing/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:12:07Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nvidia is engaging with Congress amid heightened regulatory scrutiny, which could impact future operational or compliance risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Nvidia is engaging with Congress amid heightened regulatory scrutiny, which could impact future operational or compliance risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-099",
-      "headline": "Why Macy's Stock Crashed Today",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/why-macys-stock-crashed-today",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:11:06Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Macy's stock experienced a significant decline, indicating material negative news or market reaction to company performance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Macy's stock experienced a significant decline, indicating material negative news or market reaction to company performance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Macy's",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mid",
@@ -277796,76 +277801,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7ed69c48e95e",
-      "idea_version": "IDEAV-6cbe2724b1a1881b",
-      "idea_version_started_at": "2026-12-02T20:07:53Z",
-      "ticker": "CXM",
-      "company": "Sprinklr",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Strong third-quarter fiscal 2027 results combined with an expanded stock repurchase program indicate management confidence in cash generation and capital allocation.",
-      "why_now": "The earnings report and buyback expansion were released today, December 2, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bceff0384d37"
-      ],
-      "primary_source_event_id": "EVT-bceff0384d37",
-      "source_headlines": [
-        "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program"
-      ],
-      "source_headline": "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program",
-      "source_url": "https://www.nasdaq.com/articles/sprinklr-inc-reports-third-quarter-fiscal-2027-financial-results-and-expands-stock",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T12:50:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T20:07:53Z",
-      "updated_at": "2026-12-02T20:07:53Z",
-      "decay_at": "2026-12-04T00:50:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a64262a5c954",
       "idea_version": "IDEAV-a94838eb45071902",
       "idea_version_started_at": "2026-12-03T13:45:12Z",
@@ -278350,6 +278285,76 @@
       "surfaced_at": "2026-12-01T06:39:39Z",
       "updated_at": "2026-12-01T06:39:39Z",
       "decay_at": "2026-12-02T17:48:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-7ed69c48e95e",
+      "idea_version": "IDEAV-6cbe2724b1a1881b",
+      "idea_version_started_at": "2026-12-02T20:07:53Z",
+      "ticker": "CXM",
+      "company": "Sprinklr",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Strong third-quarter fiscal 2027 results combined with an expanded stock repurchase program indicate management confidence in cash generation and capital allocation.",
+      "why_now": "The earnings report and buyback expansion were released today, December 2, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bceff0384d37"
+      ],
+      "primary_source_event_id": "EVT-bceff0384d37",
+      "source_headlines": [
+        "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program"
+      ],
+      "source_headline": "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program",
+      "source_url": "https://www.nasdaq.com/articles/sprinklr-inc-reports-third-quarter-fiscal-2027-financial-results-and-expands-stock",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T12:50:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T20:07:53Z",
+      "updated_at": "2026-12-02T20:07:53Z",
+      "decay_at": "2026-12-04T00:50:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -281792,14 +281797,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       },
       "short": {
         "total_count": 271,
@@ -281823,6 +281828,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7ed69c48e95e",
+        "idea_version": "IDEAV-6cbe2724b1a1881b",
+        "idea_version_started_at": "2026-12-02T20:07:53Z",
+        "ticker": "CXM",
+        "company": "Sprinklr",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Strong third-quarter fiscal 2027 results combined with an expanded stock repurchase program indicate management confidence in cash generation and capital allocation.",
+        "why_now": "The earnings report and buyback expansion were released today, December 2, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bceff0384d37"
+        ],
+        "primary_source_event_id": "EVT-bceff0384d37",
+        "source_headlines": [
+          "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program"
+        ],
+        "source_headline": "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program",
+        "source_url": "https://www.nasdaq.com/articles/sprinklr-inc-reports-third-quarter-fiscal-2027-financial-results-and-expands-stock",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T12:50:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T20:07:53Z",
+        "updated_at": "2026-12-02T20:07:53Z",
+        "decay_at": "2026-12-04T00:50:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T00:50:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d12fbea60f39",
         "idea_version": "IDEAV-ed3aea19949bbffb",
@@ -316625,80 +316703,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-b1db4cfd6b4d",
-        "idea_version": "IDEAV-9bedcfb4b9fb6e4c",
-        "idea_version_started_at": "2026-11-12T14:12:08Z",
-        "ticker": "RYCEY",
-        "company": "Rolls-Royce",
-        "exchange": "OTC Markets",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Strong order growth and the initiation of a £1.5 billion share buyback program signal robust cash flow generation and management confidence.",
-        "why_now": "The buyback and order update were confirmed on 2026-11-12.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3e630df5d39f"
-        ],
-        "primary_source_event_id": "EVT-3e630df5d39f",
-        "source_headlines": [
-          "Rolls-Royce 9-Month Orders Climb; Confirms FY26 View; Plans £1.5 Bln Interim Buyback; Shares Up"
-        ],
-        "source_headline": "Rolls-Royce 9-Month Orders Climb; Confirms FY26 View; Plans £1.5 Bln Interim Buyback; Shares Up",
-        "source_url": "https://www.nasdaq.com/articles/rolls-royce-9-month-orders-climb-confirms-fy26-view-plans-ps15-bln-interim-buyback-shares",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T08:56:42Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T14:12:08Z",
-        "updated_at": "2026-11-12T14:12:08Z",
-        "decay_at": "2026-11-13T20:56:42Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-15T09:12:04Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b0cc2ad68c46",
         "idea_version": "IDEAV-3defafda0d70cd79",
         "idea_version_started_at": "2026-11-12T11:51:50Z",
@@ -318853,7 +318857,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2892,
-    "live_count": 15,
+    "live_count": 14,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -318872,9 +318876,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 45168,
-    "news_picked_today": 147,
-    "news_dropped_today": 549
+    "news_seen_today": 51946,
+    "news_picked_today": 170,
+    "news_dropped_today": 598
   },
   "book_momentum": {
     "live_count": 8,
