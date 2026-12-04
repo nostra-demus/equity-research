@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-04T17:43:39Z",
+  "generated_at": "2026-12-04T17:53:20Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-1003",
+      "headline": "25-NSE - AT&T INC. (0000732717) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/732717/000087666126000995/0000876661-26-000995-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-04T17:01:42Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "NYSE filed SEC Form 25-NSE (Delisting Notification) with AT&T Inc. as subject; forced delisting of a mega-cap is a default/survival event, though the headline does not clarify whether delisting is imminent, procedural, or historical.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NYSE filed SEC Form 25-NSE (Delisting Notification) with AT&T Inc. as subject; forced delisting of a mega-cap is a default/survival event, though the headline does not clarify whether delisting is imminent, procedural, or historical.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 17,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AT&T Inc.",
+          "ticker": "T",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-827",
       "headline": "SF REIT (02191): Circular - (1) Proposed Very Substantial Disposal and Connected Party Transaction; (2) Proposed Special Distribution and Proposed 2026 Second Interim Distribution; (3) Proposed Termination, Proposed Liquidation, Proposed Delisting and Proposed Deauthorisation of SF REIT; (4) Application of Note 7 to Rule 2 of the Takeovers Code; and (5) Extraordinary General Meeting and Closure of Register of Unitholders",
@@ -1921,56 +1970,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-690",
-      "headline": "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/end-of-road-for-spicejet-not-a-single-flight-in-air-as-crisis-deepens-at-airline",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T07:29:36Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "SpiceJet airline has zero active flights in operation and crisis is deepening; going-concern risk for listed carrier.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet airline has zero active flights in operation and crisis is deepening; going-concern risk for listed carrier.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "default_distress",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317640,9 +317639,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 397063,
-    "news_picked_today": 2243,
-    "news_dropped_today": 18991
+    "news_seen_today": 397711,
+    "news_picked_today": 2249,
+    "news_dropped_today": 19153
   },
   "book_momentum": {
     "live_count": 8,
