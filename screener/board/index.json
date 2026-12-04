@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:09:10Z",
+  "generated_at": "2026-12-04T23:12:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1323,6 +1323,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1198",
+      "headline": "Nvidia finds ‘material weaknesses’ in controls over financial reporting",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/5b6c122b-1b13-4d06-8f4e-b43705b68803?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T23:08:10Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Disclosure of material weaknesses in financial reporting controls is a significant governance and accounting red flag.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Disclosure of material weaknesses in financial reporting controls is a significant governance and accounting red flag.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1194",
       "headline": "Nvidia delays filing quarterly report amid board investigation of CEO Huang",
       "headline_en": null,
@@ -1879,55 +1928,6 @@
       "launched_signal_id": null,
       "triage_score": 100,
       "triage_reason": "TSMC is increasing its investment in its Arizona factory by $100 billion to expand chip production capacity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1143",
-      "headline": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/us/article/3376941/trump-touts-us-lead-ai-race-china-tsmc-pledges-another-us100-billion",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T21:52:05Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "TSMC announced a major US$100 billion capital expenditure commitment for US operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC announced a major US$100 billion capital expenditure commitment for US operations.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -317426,9 +317426,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413650,
-    "news_picked_today": 2739,
-    "news_dropped_today": 25077
+    "news_seen_today": 413679,
+    "news_picked_today": 2745,
+    "news_dropped_today": 25100
   },
   "book_momentum": {
     "live_count": 8,
