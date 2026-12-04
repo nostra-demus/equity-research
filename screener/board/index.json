@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T17:25:18Z",
+  "generated_at": "2026-12-04T17:33:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-827",
@@ -1128,6 +1128,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-889",
+      "headline": "SpiceJet’s financial woes deepen as London court awards lessor over $100 million",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/spicejets-financial-woes-deepen-as-london-court-awards-lessor-over-100-million-11796385811726.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T14:59:53Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SpiceJet faces a $100 million court-ordered payment to a lessor, worsening financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet faces a $100 million court-ordered payment to a lessor, worsening financial distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-824",
       "headline": "Guidewire Cuts Annual Sales Outlook, Stock Falls",
       "headline_en": null,
@@ -1169,6 +1219,55 @@
           "name": "Guidewire",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-990",
+      "headline": "JSW Group plans ₹40,000-crore auto investment, targets profitability for MG and JSW Motors by 2028",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/jsw-group-plans-rs40000-crore-auto-investment-targets-profitability-for-mg-and-jsw-motors-by-2028-20047615.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T13:54:57Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "JSW Group announced a major ₹40,000-crore investment in the automotive sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JSW Group announced a major ₹40,000-crore investment in the automotive sector.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JSW Group",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1873,104 +1972,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-628",
-      "headline": "InterDigital Raises Share Buyback Authorization To $300 Mln; Declares $0.75 Dividend",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/interdigital-raises-share-buyback-authorization-300-mln-declares-075-dividend",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T05:34:04Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "InterDigital increased its share buyback authorization to $300 million and declared a $0.75 dividend.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "InterDigital increased its share buyback authorization to $300 million and declared a $0.75 dividend.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "InterDigital",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-642",
-      "headline": "BlueFlare, Inc. Receives Nasdaq Staff Delisting Determination",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/blueflare-inc-receives-nasdaq-staff-delisting-determination",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T05:18:28Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "BlueFlare received a Nasdaq staff delisting determination.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BlueFlare received a Nasdaq staff delisting determination.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BlueFlare, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -277871,76 +277872,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a64262a5c954",
-      "idea_version": "IDEAV-a94838eb45071902",
-      "idea_version_started_at": "2026-12-03T13:45:12Z",
-      "ticker": "CVX",
-      "company": "Chevron",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company lowered its FY27 capital expenditure guidance, suggesting a more conservative outlook on production growth or project viability.",
-      "why_now": "The guidance update was released on December 3, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-22a37d2d3cad"
-      ],
-      "primary_source_event_id": "EVT-22a37d2d3cad",
-      "source_headlines": [
-        "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range"
-      ],
-      "source_headline": "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range",
-      "source_url": "https://www.nasdaq.com/articles/chevron-projects-fy27-capex-185-bln-195-bln-below-mid-point-long-term-guidance-range",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-03T05:29:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T13:45:12Z",
-      "updated_at": "2026-12-03T13:45:12Z",
-      "decay_at": "2026-12-04T17:29:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-09a1a2ec2897",
       "idea_version": "IDEAV-6d491395583bd16c",
       "idea_version_started_at": "2026-12-04T14:09:21Z",
@@ -279060,6 +278991,76 @@
       "surfaced_at": "2026-12-01T19:03:57Z",
       "updated_at": "2026-12-01T19:03:57Z",
       "decay_at": "2026-12-03T04:45:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-a64262a5c954",
+      "idea_version": "IDEAV-a94838eb45071902",
+      "idea_version_started_at": "2026-12-03T13:45:12Z",
+      "ticker": "CVX",
+      "company": "Chevron",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company lowered its FY27 capital expenditure guidance, suggesting a more conservative outlook on production growth or project viability.",
+      "why_now": "The guidance update was released on December 3, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-22a37d2d3cad"
+      ],
+      "primary_source_event_id": "EVT-22a37d2d3cad",
+      "source_headlines": [
+        "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range"
+      ],
+      "source_headline": "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range",
+      "source_url": "https://www.nasdaq.com/articles/chevron-projects-fy27-capex-185-bln-195-bln-below-mid-point-long-term-guidance-range",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T05:29:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T13:45:12Z",
+      "updated_at": "2026-12-03T13:45:12Z",
+      "decay_at": "2026-12-04T17:29:58Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280710,9 +280711,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 533,
+    "total_count": 534,
     "shown_count": 498,
-    "hidden_count": 35,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
         "total_count": 269,
@@ -280720,9 +280721,9 @@
         "hidden_count": 19
       },
       "short": {
-        "total_count": 266,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 17
       }
     },
     "retention": {
@@ -280741,6 +280742,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a64262a5c954",
+        "idea_version": "IDEAV-a94838eb45071902",
+        "idea_version_started_at": "2026-12-03T13:45:12Z",
+        "ticker": "CVX",
+        "company": "Chevron",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company lowered its FY27 capital expenditure guidance, suggesting a more conservative outlook on production growth or project viability.",
+        "why_now": "The guidance update was released on December 3, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-22a37d2d3cad"
+        ],
+        "primary_source_event_id": "EVT-22a37d2d3cad",
+        "source_headlines": [
+          "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range"
+        ],
+        "source_headline": "Chevron Projects FY27 Capex Of $18.5 Bln -$19.5 Bln, Below Mid-point Of Long-term Guidance Range",
+        "source_url": "https://www.nasdaq.com/articles/chevron-projects-fy27-capex-185-bln-195-bln-below-mid-point-long-term-guidance-range",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-03T05:29:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-03T13:45:12Z",
+        "updated_at": "2026-12-03T13:45:12Z",
+        "decay_at": "2026-12-04T17:29:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T17:29:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-0ed1c0cd4edf",
         "idea_version": "IDEAV-43f8a2f6ec868624",
@@ -317679,87 +317753,12 @@
         "archived_at": "2026-11-12T15:45:23Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-04a4fdcdbbec",
-        "idea_version": "IDEAV-8ee21adffd205080",
-        "idea_version_started_at": "2026-11-09T16:38:32Z",
-        "ticker": "WHIRLPOOL",
-        "company": "Whirlpool India",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A 39% drop in net profit driven by commodity inflation and rising costs indicates margin compression that is unlikely to reverse in the near term.",
-        "why_now": "The Q2 earnings results were released on 2026-11-09, confirming the negative trend in profitability.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-21b49e8d760f"
-        ],
-        "primary_source_event_id": "EVT-21b49e8d760f",
-        "source_headlines": [
-          "Whirlpool India Q2 Results: Net profit drops 39% amid commodity inflation and higher costs"
-        ],
-        "source_headline": "Whirlpool India Q2 Results: Net profit drops 39% amid commodity inflation and higher costs",
-        "source_url": "https://www.cnbctv18.com/market/stocks/whirlpool-india-share-price-q2-results-net-profit-drops-39-margins-come-under-pressure-20030525.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T12:14:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T13:08:40Z",
-        "updated_at": "2026-11-09T16:38:32Z",
-        "decay_at": "2026-11-11T00:14:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T12:14:34Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2904,
-    "live_count": 15,
+    "live_count": 14,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317778,9 +317777,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 395111,
-    "news_picked_today": 2068,
-    "news_dropped_today": 18566
+    "news_seen_today": 396271,
+    "news_picked_today": 2206,
+    "news_dropped_today": 18884
   },
   "book_momentum": {
     "live_count": 8,
