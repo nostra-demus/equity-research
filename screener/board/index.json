@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T11:53:56Z",
+  "generated_at": "2026-12-04T12:00:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-742",
@@ -532,6 +532,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-748",
+      "headline": "F5, Inc. to Acquire Zenity, Ltd. for approximately $700 million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/f5-inc-acquire-zenity-ltd-approximately-700-million",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T11:28:45Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "F5, Inc. is acquiring Zenity, Ltd. for approximately $700 million, a significant M&A event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "F5, Inc. is acquiring Zenity, Ltd. for approximately $700 million, a significant M&A event for the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "F5, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Zenity, Ltd.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1930,55 +1984,6 @@
         },
         {
           "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-576",
-      "headline": "Warren Buffett, Legendary Investor Known as 'Oracle of Omaha,' Dies at 96",
-      "headline_en": null,
-      "url": "https://www.arabtimesonline.com/news/warren-buffett-legendary-investor-known-as-oracle-of-omaha-dies-at-96/",
-      "source_name": "Arab Times Kuwait — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T06:55:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Warren Buffett, CEO of Berkshire Hathaway, has died at age 96.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Warren Buffett, CEO of Berkshire Hathaway, has died at age 96.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway",
           "ticker": null,
           "listing_country": "US"
         }
@@ -317583,9 +317588,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 249523,
-    "news_picked_today": 1634,
-    "news_dropped_today": 12835
+    "news_seen_today": 250706,
+    "news_picked_today": 1642,
+    "news_dropped_today": 12899
   },
   "book_momentum": {
     "live_count": 8,
