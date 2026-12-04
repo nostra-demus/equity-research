@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-04T10:48:16Z",
+  "generated_at": "2026-12-04T10:58:18Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-736",
+      "headline": "FRONTAGE (01521): JOINT ANNOUNCEMENT FULFILMENT OF A PRE-CONDITION OF THE PRE-CONDITIONAL PROPOSAL FOR THE PRIVATIZATION OF FRONTAGE HOLDINGS CORPORATION BY THE OFFEROR BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401858.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T10:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Frontage Holdings confirms fulfilment of a pre-condition in its going-private scheme of arrangement, advancing a privatization that will delist the security and force equity holder exit at the offer price.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Frontage Holdings confirms fulfilment of a pre-condition in its going-private scheme of arrangement, advancing a privatization that will delist the security and force equity holder exit at the offer price.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Frontage Holdings Corporation",
+          "ticker": "01521",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-720",
       "headline": "Globacap Limited enters liquidation",
@@ -1930,56 +1979,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-602",
-      "headline": "SpiceJet cancels all scheduled flights today as DGCA curbs daily quota; sudden cancellations spark outrage",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/spicejet-cancels-all-scheduled-flights-today-as-dgca-curbs-daily-quota-sudden-cancellations-spark-outrage-11796355687919.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T04:27:09Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "SpiceJet has cancelled all scheduled flights due to regulatory curbs, indicating a severe operational and financial crisis.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "SpiceJet has cancelled all scheduled flights due to regulatory curbs, indicating a severe operational and financial crisis.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317866,9 +317865,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 239670,
-    "news_picked_today": 1556,
-    "news_dropped_today": 11944
+    "news_seen_today": 239981,
+    "news_picked_today": 1573,
+    "news_dropped_today": 12143
   },
   "book_momentum": {
     "live_count": 8,
