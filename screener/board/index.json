@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T08:42:05Z",
+  "generated_at": "2026-12-04T08:49:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-645",
@@ -1941,47 +1941,48 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261204-624",
-      "headline": "MFD: Chief Executive Officer Transition [price-sensitive]",
+      "inbox_id": "INB-20261204-658",
+      "headline": "ZHENROPPT SPCS ZHENRO PPT (04596 06158): (1) RESUMPTION GUIDANCE; AND (2) CONTINUED SUSPENSION OF TRADING",
       "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MFD?key=2924-03171121-3A708322",
-      "source_name": "ASX (Australia Exchange Filing)",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400519.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-04T04:41:58Z",
+      "found_at": "2026-12-04T08:30:00Z",
       "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "The company announced a CEO transition, which is explicitly flagged as price-sensitive.",
+      "prelim_note": "Trading suspension persists and resumption guidance incomplete; indicates unresolved operational, regulatory, or solvency crisis preventing capital allocation and changing analyst outlook.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 98,
-      "triage_reason": "The company announced a CEO transition, which is explicitly flagged as price-sensitive.",
-      "region": "OTHER",
+      "triage_reason": "Trading suspension persists and resumption guidance incomplete; indicates unresolved operational, regulatory, or solvency crisis preventing capital allocation and changing analyst outlook.",
+      "region": "CN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 70,
         "source_tier": 8,
         "scope": 6,
-        "event": 5,
+        "event": 9,
         "size": 0,
-        "recency": 4,
+        "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
+        "event_id": "default_distress",
         "size_bucket": "unknown"
       },
       "event_types": [
-        "executive_exit"
+        "operations",
+        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "MFD",
+          "name": "ZHENRO PROPERTIES & SPCS",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "HK"
         }
       ],
       "size_bucket": "unknown",
@@ -318813,9 +318814,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 221830,
-    "news_picked_today": 1347,
-    "news_dropped_today": 10324
+    "news_seen_today": 223639,
+    "news_picked_today": 1350,
+    "news_dropped_today": 10345
   },
   "book_momentum": {
     "live_count": 8,
