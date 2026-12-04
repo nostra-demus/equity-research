@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T18:47:21Z",
+  "generated_at": "2026-12-04T18:58:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1003",
@@ -877,6 +877,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-1068",
+      "headline": "Seattle’s F5 to buy AI agent security startup Zenity for $700M as it raises revenue outlook",
+      "headline_en": null,
+      "url": "https://www.geekwire.com/2026/seattles-f5-to-buy-ai-agent-security-startup-zenity-for-700m-as-it-raises-revenue-outlook/",
+      "source_name": "GeekWire",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T18:24:16Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "F5 is acquiring Zenity for $700M and simultaneously raising its revenue outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "F5 is acquiring Zenity for $700M and simultaneously raising its revenue outlook.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "F5 Inc",
+          "ticker": "FFIV",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1911,60 +1961,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-748",
-      "headline": "F5, Inc. to Acquire Zenity, Ltd. for approximately $700 million",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/f5-inc-acquire-zenity-ltd-approximately-700-million",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T11:28:45Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "F5, Inc. is acquiring Zenity, Ltd. for approximately $700 million, a significant M&A event for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "F5, Inc. is acquiring Zenity, Ltd. for approximately $700 million, a significant M&A event for the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "F5, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Zenity, Ltd.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317634,9 +317630,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 401138,
-    "news_picked_today": 2415,
-    "news_dropped_today": 19912
+    "news_seen_today": 402129,
+    "news_picked_today": 2424,
+    "news_dropped_today": 20335
   },
   "book_momentum": {
     "live_count": 8,
