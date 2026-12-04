@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:23:51Z",
+  "generated_at": "2026-12-04T22:31:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1323,6 +1323,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1175",
+      "headline": "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/04/nvidia-says-quarterly-earnings-filing-will-be-delayed.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T22:22:46Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia is delaying its 10-Q filing while investigating a former executive for potential misconduct, raising governance and accounting concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia is delaying its 10-Q filing while investigating a former executive for potential misconduct, raising governance and accounting concerns.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1174",
       "headline": "TSMC to accelerate US expansion at $265bn site with Trump's backing",
       "headline_en": null,
@@ -1920,55 +1970,6 @@
       "companies": [
         {
           "name": "Kenges Rakishev",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1075",
-      "headline": "EQS-News: Shelly Group grows on Black Friday but lowers 2026 guidance due to delayed product launches and delivery delays",
-      "headline_en": null,
-      "url": "https://markets.businessinsider.com/news/stocks/eqs-news-shelly-group-grows-on-black-friday-but-lowers-2026-guidance-due-to-delayed-product-launches-and-delivery-delays-1036826054",
-      "source_name": "Business Insider",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T18:50:53Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Shelly Group lowered its 2026 guidance due to operational delays.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Shelly Group lowered its 2026 guidance due to operational delays.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shelly Group",
           "ticker": null,
           "listing_country": null
         }
@@ -317505,9 +317506,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413227,
-    "news_picked_today": 2681,
-    "news_dropped_today": 24725
+    "news_seen_today": 413376,
+    "news_picked_today": 2694,
+    "news_dropped_today": 24856
   },
   "book_momentum": {
     "live_count": 8,
