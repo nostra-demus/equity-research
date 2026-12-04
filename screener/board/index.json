@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T10:08:19Z",
+  "generated_at": "2026-12-04T10:17:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-645",
@@ -433,6 +433,204 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-695",
+      "headline": "SpiceJet Shares Hit 5% Lower Circuit As Airline Grounds All Flights Amid Cash Crunch",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/spicejet-shares-hit-5-lower-circuit-as-airline-grounds-all-flights-amid-cash-crunch",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T08:49:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Airline grounds all flights and hits lower circuit amid cash crunch, signaling going-concern and solvency risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Airline grounds all flights and hits lower circuit amid cash crunch, signaling going-concern and solvency risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 9,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": "SPICEJET",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-718",
+      "headline": "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%",
+      "headline_en": null,
+      "url": "https://www.moneyweb.co.za/news/companies-and-deals/spar-takes-r852m-credit-loss-hit-as-annual-profit-slumps-44-1/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T08:21:12Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Spar reported a 60% profit slump and a R852m credit-loss hit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Spar reported a 60% profit slump and a R852m credit-loss hit.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Spar",
+          "ticker": null,
+          "listing_country": "ZA"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-703",
+      "headline": "Adani plans new port in Gujarat, eyes ₹2-3 lakh crore investment in Mundra",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/adani-plans-new-port-in-gujarat-eyes-2-3-lakh-crore-investment-in-mundra/article71771705.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T07:47:36Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Adani commits ₹2–3 lakh crore (~$24–36B USD) capex for new port and infrastructure in Mundra, Gujarat — transformational expansion capex with named deal size.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani commits ₹2–3 lakh crore (~$24–36B USD) capex for new port and infrastructure in Mundra, Gujarat — transformational expansion capex with named deal size.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Ports and Special Economic Zone",
+          "ticker": "ADANIPORTS",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-690",
+      "headline": "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/end-of-road-for-spicejet-not-a-single-flight-in-air-as-crisis-deepens-at-airline",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T07:29:36Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SpiceJet airline has zero active flights in operation and crisis is deepening; going-concern risk for listed carrier.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet airline has zero active flights in operation and crisis is deepening; going-concern risk for listed carrier.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1787,204 +1985,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-263",
-      "headline": "Park Hotels & Resorts Inc. Increases Outlook for Full-Year 2026",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/park-hotels-resorts-inc-increases-outlook-full-year-2026",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T13:19:16Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Park Hotels & Resorts increased its full-year 2026 outlook, directly impacting analyst expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Park Hotels & Resorts increased its full-year 2026 outlook, directly impacting analyst expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Park Hotels & Resorts",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-296",
-      "headline": "Macy’s Lifts Outlook Again Ahead of Holiday Season",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/retail/macys-again-lifts-outlook-as-same-store-sales-rise-ahead-of-holiday-season-ebc5ee3f?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T12:52:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Macy's raised its financial outlook ahead of the holiday season.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Macy's raised its financial outlook ahead of the holiday season.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Macy's",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-467",
-      "headline": "SpiceJet crisis deepens: Indian airports issue travel alerts, Dubai flights cancelled",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/aviation/spicejet-crisis-deepens-indian-airports-issue-travel-alerts-dubai-flights-cancelled-1.500768811",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T09:53:03Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "SpiceJet is facing a deepening crisis with cancelled flights and travel alerts, indicating severe operational and financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "SpiceJet is facing a deepening crisis with cancelled flights and travel alerts, indicating severe operational and financial distress.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 0,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-568",
-      "headline": "Jensen Huang admits Nvidia AI chips were diverted to China",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/international/jensen-huang-admits-nvidia-ai-chips-were-diverted-to-china/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T07:00:18Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nvidia CEO Jensen Huang admits AI chips were diverted to China, confirming export-control and sanctions violations that expose the mega-cap company to US regulatory liability, enforcement penalties, and market-access restrictions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Nvidia CEO Jensen Huang admits AI chips were diverted to China, confirming export-control and sanctions violations that expose the mega-cap company to US regulatory liability, enforcement penalties, and market-access restrictions.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -277603,146 +277603,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-40819af81f1f",
-      "idea_version": "IDEAV-4b5b08ef284c825d",
-      "idea_version_started_at": "2026-12-03T11:07:13Z",
-      "ticker": "F",
-      "company": "Ford",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A massive recall of 800,000 SUVs due to a lethal defect will likely result in significant warranty costs, legal liabilities, and brand damage.",
-      "why_now": "The recall was announced on December 2, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d708003c442e"
-      ],
-      "primary_source_event_id": "EVT-d708003c442e",
-      "source_headlines": [
-        "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part"
-      ],
-      "source_headline": "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part",
-      "source_url": "https://www.cbc.ca/news/world/ford-recall-bronco-sport-escape-suv-exhaust-leak-deaths-9.7445531?cmp=rss",
-      "source_name": "CBC — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T22:08:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T11:07:13Z",
-      "updated_at": "2026-12-03T11:07:13Z",
-      "decay_at": "2026-12-04T10:08:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-94a8b0bd0ebd",
-      "idea_version": "IDEAV-a5d4547684097929",
-      "idea_version_started_at": "2026-12-03T11:07:13Z",
-      "ticker": "AI",
-      "company": "C3.ai",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company reported a 29% revenue drop and withdrew its financial guidance, signaling severe operational deterioration.",
-      "why_now": "The earnings report and guidance withdrawal occurred on December 2, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ead5a677192e"
-      ],
-      "primary_source_event_id": "EVT-ead5a677192e",
-      "source_headlines": [
-        "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction"
-      ],
-      "source_headline": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
-      "source_url": "https://www.fool.com/investing/2026/12/02/c3-ai-pulls-guidance-as-revenue-drops-29-stock-down-20-rapid-earnings-reaction/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T22:10:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T11:07:13Z",
-      "updated_at": "2026-12-03T11:07:13Z",
-      "decay_at": "2026-12-04T10:10:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4222e585eebb",
       "idea_version": "IDEAV-d2cfb24e74dd98fc",
       "idea_version_started_at": "2026-12-04T01:30:37Z",
@@ -278368,6 +278228,146 @@
       "surfaced_at": "2026-12-02T20:07:53Z",
       "updated_at": "2026-12-02T20:07:53Z",
       "decay_at": "2026-12-04T00:59:04Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-40819af81f1f",
+      "idea_version": "IDEAV-4b5b08ef284c825d",
+      "idea_version_started_at": "2026-12-03T11:07:13Z",
+      "ticker": "F",
+      "company": "Ford",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A massive recall of 800,000 SUVs due to a lethal defect will likely result in significant warranty costs, legal liabilities, and brand damage.",
+      "why_now": "The recall was announced on December 2, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d708003c442e"
+      ],
+      "primary_source_event_id": "EVT-d708003c442e",
+      "source_headlines": [
+        "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part"
+      ],
+      "source_headline": "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part",
+      "source_url": "https://www.cbc.ca/news/world/ford-recall-bronco-sport-escape-suv-exhaust-leak-deaths-9.7445531?cmp=rss",
+      "source_name": "CBC — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T22:08:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:07:13Z",
+      "updated_at": "2026-12-03T11:07:13Z",
+      "decay_at": "2026-12-04T10:08:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-94a8b0bd0ebd",
+      "idea_version": "IDEAV-a5d4547684097929",
+      "idea_version_started_at": "2026-12-03T11:07:13Z",
+      "ticker": "AI",
+      "company": "C3.ai",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company reported a 29% revenue drop and withdrew its financial guidance, signaling severe operational deterioration.",
+      "why_now": "The earnings report and guidance withdrawal occurred on December 2, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ead5a677192e"
+      ],
+      "primary_source_event_id": "EVT-ead5a677192e",
+      "source_headlines": [
+        "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction"
+      ],
+      "source_headline": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
+      "source_url": "https://www.fool.com/investing/2026/12/02/c3-ai-pulls-guidance-as-revenue-drops-29-stock-down-20-rapid-earnings-reaction/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T22:10:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:07:13Z",
+      "updated_at": "2026-12-03T11:07:13Z",
+      "decay_at": "2026-12-04T10:10:58Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280803,9 +280803,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 535,
+    "total_count": 537,
     "shown_count": 498,
-    "hidden_count": 37,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
         "total_count": 268,
@@ -280813,9 +280813,9 @@
         "hidden_count": 18
       },
       "short": {
-        "total_count": 269,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -280834,6 +280834,152 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-94a8b0bd0ebd",
+        "idea_version": "IDEAV-a5d4547684097929",
+        "idea_version_started_at": "2026-12-03T11:07:13Z",
+        "ticker": "AI",
+        "company": "C3.ai",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company reported a 29% revenue drop and withdrew its financial guidance, signaling severe operational deterioration.",
+        "why_now": "The earnings report and guidance withdrawal occurred on December 2, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ead5a677192e"
+        ],
+        "primary_source_event_id": "EVT-ead5a677192e",
+        "source_headlines": [
+          "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction"
+        ],
+        "source_headline": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
+        "source_url": "https://www.fool.com/investing/2026/12/02/c3-ai-pulls-guidance-as-revenue-drops-29-stock-down-20-rapid-earnings-reaction/?source=iedfolrf0000001",
+        "source_name": "The Motley Fool",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T22:10:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-03T11:07:13Z",
+        "updated_at": "2026-12-03T11:07:13Z",
+        "decay_at": "2026-12-04T10:10:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T10:10:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-40819af81f1f",
+        "idea_version": "IDEAV-4b5b08ef284c825d",
+        "idea_version_started_at": "2026-12-03T11:07:13Z",
+        "ticker": "F",
+        "company": "Ford",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A massive recall of 800,000 SUVs due to a lethal defect will likely result in significant warranty costs, legal liabilities, and brand damage.",
+        "why_now": "The recall was announced on December 2, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d708003c442e"
+        ],
+        "primary_source_event_id": "EVT-d708003c442e",
+        "source_headlines": [
+          "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part"
+        ],
+        "source_headline": "Ford recalls 800,000 SUVs after deaths linked to leaking exhaust part",
+        "source_url": "https://www.cbc.ca/news/world/ford-recall-bronco-sport-escape-suv-exhaust-leak-deaths-9.7445531?cmp=rss",
+        "source_name": "CBC — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T22:08:51Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-03T11:07:13Z",
+        "updated_at": "2026-12-03T11:07:13Z",
+        "decay_at": "2026-12-04T10:08:51Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T10:08:51Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-be4b708f05e7",
         "idea_version": "IDEAV-160651edc0788a59",
@@ -317704,161 +317850,12 @@
         "archived_at": "2026-11-12T15:45:23Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-04a4fdcdbbec",
-        "idea_version": "IDEAV-8ee21adffd205080",
-        "idea_version_started_at": "2026-11-09T16:38:32Z",
-        "ticker": "WHIRLPOOL",
-        "company": "Whirlpool India",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A 39% drop in net profit driven by commodity inflation and rising costs indicates margin compression that is unlikely to reverse in the near term.",
-        "why_now": "The Q2 earnings results were released on 2026-11-09, confirming the negative trend in profitability.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-21b49e8d760f"
-        ],
-        "primary_source_event_id": "EVT-21b49e8d760f",
-        "source_headlines": [
-          "Whirlpool India Q2 Results: Net profit drops 39% amid commodity inflation and higher costs"
-        ],
-        "source_headline": "Whirlpool India Q2 Results: Net profit drops 39% amid commodity inflation and higher costs",
-        "source_url": "https://www.cnbctv18.com/market/stocks/whirlpool-india-share-price-q2-results-net-profit-drops-39-margins-come-under-pressure-20030525.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T12:14:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T13:08:40Z",
-        "updated_at": "2026-11-09T16:38:32Z",
-        "decay_at": "2026-11-11T00:14:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T12:14:34Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-aa51eccd28b2",
-        "idea_version": "IDEAV-67bfe6ddcd055744",
-        "idea_version_started_at": "2026-11-09T12:48:09Z",
-        "ticker": "01716",
-        "company": "MOST KWAI CHUNG",
-        "exchange": null,
-        "direction": "short",
-        "pair_with": null,
-        "reason": "MOST KWAI CHUNG issued a profit warning, indicating a deterioration in its financial performance.",
-        "why_now": "The profit warning was filed today, November 9, 2026, providing a fresh catalyst for a potential price decline.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0a9f3fd7856f"
-        ],
-        "primary_source_event_id": "EVT-0a9f3fd7856f",
-        "source_headlines": [
-          "MOST KWAI CHUNG (01716): PROFIT WARNING"
-        ],
-        "source_headline": "MOST KWAI CHUNG (01716): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1109/2026110900358.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T08:45:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T12:48:09Z",
-        "updated_at": "2026-11-09T12:48:09Z",
-        "decay_at": "2026-11-10T20:45:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T10:13:24Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2897,
-    "live_count": 14,
+    "live_count": 12,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317877,9 +317874,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 238390,
-    "news_picked_today": 1439,
-    "news_dropped_today": 11240
+    "news_seen_today": 238709,
+    "news_picked_today": 1481,
+    "news_dropped_today": 11390
   },
   "book_momentum": {
     "live_count": 8,
