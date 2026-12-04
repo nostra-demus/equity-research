@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T04:46:21Z",
+  "generated_at": "2026-12-04T04:51:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-448",
@@ -1147,6 +1147,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-602",
+      "headline": "SpiceJet cancels all scheduled flights today as DGCA curbs daily quota; sudden cancellations spark outrage",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/spicejet-cancels-all-scheduled-flights-today-as-dgca-curbs-daily-quota-sudden-cancellations-spark-outrage-11796355687919.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T04:27:09Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "SpiceJet has cancelled all scheduled flights due to regulatory curbs, indicating a severe operational and financial crisis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "SpiceJet has cancelled all scheduled flights due to regulatory curbs, indicating a severe operational and financial crisis.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-542",
       "headline": "Woolworths Database of 14 Million Australian Shoppers Hacked",
       "headline_en": null,
@@ -1957,60 +2007,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-394",
-      "headline": "EXL: EXL Withdraws from Proposed Vitables Acquisition [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.EXL?key=2924-03171054-3A708315",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-04T02:32:03Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "EXL withdraws from proposed Vitables acquisition, eliminating a stated growth option and freeing committed capital allocation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "EXL withdraws from proposed Vitables acquisition, eliminating a stated growth option and freeing committed capital allocation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 12,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EXL",
-          "ticker": "EXL",
-          "listing_country": "AU"
-        },
-        {
-          "name": "Vitables",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318840,9 +318836,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 153527,
-    "news_picked_today": 976,
-    "news_dropped_today": 3272
+    "news_seen_today": 153958,
+    "news_picked_today": 994,
+    "news_dropped_today": 3326
   },
   "book_momentum": {
     "live_count": 8,
