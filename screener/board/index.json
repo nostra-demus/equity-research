@@ -1,6 +1,49 @@
 {
-  "generated_at": "2026-12-04T05:05:00Z",
+  "generated_at": "2026-12-04T05:09:23Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-612",
+      "headline": "Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
+      "headline_en": null,
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "source_name": "Reserve Bank of India (RBI) — Press Releases",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-04T04:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Official release of the RBI Monetary Policy Committee resolution confirming the rate hike.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Official release of the RBI Monetary Policy Committee resolution confirming the rate hike.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-448",
       "headline": "WOW: Woolworths Group investigating cyber security incident",
@@ -1499,6 +1542,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-607",
+      "headline": "RBI raises repo rate by 50 basis points to 6% amid inflation and ‘uneven’ growth",
+      "headline_en": null,
+      "url": "https://www.hindustantimes.com/business/rbi-raises-repo-rate-by-50-basis-points-to-6-amid-inflationary-pressures-and-uneven-growth-101796358655422.html",
+      "source_name": "Hindustan Times (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T04:34:57Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The RBI raised the repo rate to 6% in response to inflation and uneven economic growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The RBI raised the repo rate to 6% in response to inflation and uneven economic growth.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-072",
       "headline": "‎RSA to invest SAR 7B in Yanbu plant's first phase: Chairman",
       "headline_en": null,
@@ -1900,110 +1986,6 @@
           "name": "Foxconn",
           "ticker": null,
           "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-575",
-      "headline": "Singapore Airlines pumps US$935.58 million into Air India to prop up carrier",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3376548/singapore-airlines-pumps-us93558-million-air-india-prop-carrier",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T06:55:21Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Singapore Airlines is investing $935.58 million into Air India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Singapore Airlines is investing $935.58 million into Air India.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Singapore Airlines",
-          "ticker": null,
-          "listing_country": "SG"
-        },
-        {
-          "name": "Air India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-594",
-      "headline": "RIP Oracle of Omaha: Even Warren Buffett incurred loss in stock market! 'Precision Castparts' lesson you must know",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/rip-oracle-of-omaha-even-warren-buffett-incurred-loss-in-stock-market-precision-castparts-lesson-you-must-know-11796188372682.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T06:11:55Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Warren Buffett, CEO and largest shareholder of Berkshire Hathaway, deceased; succession risk and capital-allocation strategy uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Warren Buffett, CEO and largest shareholder of Berkshire Hathaway, deceased; succession risk and capital-allocation strategy uncertainty.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 7,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "executive_exit",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Berkshire Hathaway Inc.",
-          "ticker": "BRK.B",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -318836,9 +318818,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 155233,
-    "news_picked_today": 1048,
-    "news_dropped_today": 3512
+    "news_seen_today": 157693,
+    "news_picked_today": 1058,
+    "news_dropped_today": 3574
   },
   "book_momentum": {
     "live_count": 8,
