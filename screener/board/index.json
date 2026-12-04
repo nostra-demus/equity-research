@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:40:48Z",
+  "generated_at": "2026-12-04T00:45:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -942,6 +942,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-128",
+      "headline": "Copa's 2027 Outlook: Fleet Expansion to 131 Jets Drives Hub-and-Spoke Efficiency",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/copas-2027-outlook-fleet-expansion-131-jets-drives-hub-and-spoke-efficiency",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T16:00:36Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Copa Airlines announced a specific fleet expansion plan to 131 jets by 2027, which directly impacts future capacity and capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Copa Airlines announced a specific fleet expansion plan to 131 jets by 2027, which directly impacts future capacity and capital expenditure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Copa Holdings",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-048",
       "headline": "Inference startup Baseten raises $3B at $30B valuation",
       "headline_en": null,
@@ -1085,6 +1135,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-133",
+      "headline": "Coherus Oncology Announces $36 Million Comprehensive Settlement with Intas Pharmaceuticals and Accord BioPharma, Resolving Milestone Payments and Other Obligations",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/coherus-oncology-announces-36-million-comprehensive-settlement-intas-pharmaceuticals-and",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T15:59:03Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Coherus Oncology reached a $36 million settlement, resolving outstanding milestone obligations and legal uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Coherus Oncology reached a $36 million settlement, resolving outstanding milestone obligations and legal uncertainty.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coherus BioSciences",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1868,98 +1967,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-004",
-      "headline": "How America’s solar industry is reacting as big new tariffs set in",
-      "headline_en": null,
-      "url": "https://www.canarymedia.com/articles/solar/america-solar-industry-new-tariffs",
-      "source_name": "Canary Media",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-03T22:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "New tariffs on solar industry impact cost structures and supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "New tariffs on solar industry impact cost structures and supply chains.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-021",
-      "headline": "UnitedHealth Says It Will Limit Coverage Changes, Speed Payments",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/unitedhealth-says-it-will-limit-coverage-changes-speed-payments",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:54:05Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "UnitedHealth announced it will limit coverage changes and accelerate payment processing, addressing operational friction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "UnitedHealth announced it will limit coverage changes and accelerate payment processing, addressing operational friction.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UnitedHealth",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318865,9 +318872,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 38197,
-    "news_picked_today": 124,
-    "news_dropped_today": 500
+    "news_seen_today": 41719,
+    "news_picked_today": 137,
+    "news_dropped_today": 535
   },
   "book_momentum": {
     "live_count": 8,
