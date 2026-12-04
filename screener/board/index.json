@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:43:28Z",
+  "generated_at": "2026-12-04T23:44:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -277451,76 +277451,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8ce0d29dfa32",
-      "idea_version": "IDEAV-262d2aaa0c1aea80",
-      "idea_version_started_at": "2026-12-04T23:23:56Z",
-      "ticker": "PATH",
-      "company": "UiPath",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "UiPath issued Q4 revenue guidance that missed analyst expectations, signaling a deceleration in demand for its automation software.",
-      "why_now": "The guidance miss was announced on December 4, 2026, and the market is currently adjusting to the lower growth outlook.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a0f80eaecf12"
-      ],
-      "primary_source_event_id": "EVT-a0f80eaecf12",
-      "source_headlines": [
-        "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations"
-      ],
-      "source_headline": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
-      "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/04/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses-expectations/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T22:50:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T23:23:56Z",
-      "updated_at": "2026-12-04T23:23:56Z",
-      "decay_at": "2026-12-06T10:50:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-73cafaeaad3a",
       "idea_version": "IDEAV-5d37c97fc61efe00",
       "idea_version_started_at": "2026-12-04T09:49:58Z",
@@ -278145,6 +278075,77 @@
       "surfaced_at": "2026-12-04T01:30:37Z",
       "updated_at": "2026-12-04T01:30:37Z",
       "decay_at": "2026-12-05T04:16:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-8ce0d29dfa32",
+      "idea_version": "IDEAV-58a17352734571e7",
+      "idea_version_started_at": "2026-12-04T23:43:57Z",
+      "ticker": "PATH",
+      "company": "UiPath Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "UiPath issued Q4 revenue guidance below market expectations, pointing to slowing enterprise adoption and revenue growth deceleration.",
+      "why_now": "Guidance miss disclosed after market close on December 4, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0c2b7c0e0d3d"
+      ],
+      "primary_source_event_id": "EVT-0c2b7c0e0d3d",
+      "source_headlines": [
+        "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations"
+      ],
+      "source_headline": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
+      "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-04T23:10:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T23:23:56Z",
+      "updated_at": "2026-12-04T23:43:57Z",
+      "decay_at": "2026-12-06T11:10:03Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280205,78 +280206,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3ad41fe6a7f3",
-      "idea_version": "IDEAV-93198f4ab67a2ee0",
-      "idea_version_started_at": "2026-12-02T00:05:04Z",
-      "ticker": "BRK.A",
-      "company": "Berkshire Hathaway",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The death of Warren Buffett removes the central figure of the company's capital allocation strategy, introducing significant uncertainty regarding future leadership and investment philosophy.",
-      "why_now": "The event occurred on 2026-12-01 and represents a fundamental change in the company's governance structure.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 24,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b20ddb2c0f27"
-      ],
-      "primary_source_event_id": "EVT-b20ddb2c0f27",
-      "source_headlines": [
-        "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96"
-      ],
-      "source_headline": "Billionaire Warren Buffett, Legendary Value Investor and former Berkshire Hathaway CEO, Dies at 96",
-      "source_url": "https://www.benzinga.com/news/26/12/63777658/billionaire-warren-buffett-legendary-value-investor-and-former-berkshire-hathaway-ceo-dies-at-96",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T23:28:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T00:05:04Z",
-      "updated_at": "2026-12-02T00:05:04Z",
-      "decay_at": "2026-12-03T11:28:10Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-7dadcfb8aba6",
       "idea_version": "IDEAV-481acb95f460049b",
       "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -280501,9 +280430,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 522,
+    "total_count": 521,
     "shown_count": 498,
-    "hidden_count": 24,
+    "hidden_count": 23,
     "side_counts": {
       "long": {
         "total_count": 264,
@@ -280511,23 +280440,23 @@
         "hidden_count": 14
       },
       "short": {
-        "total_count": 260,
+        "total_count": 259,
         "shown_count": 250,
-        "hidden_count": 10
+        "hidden_count": 9
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2367,
-      "oldest_retained_at": "2026-11-10T10:41:46Z",
+      "evicted_count": 2368,
+      "oldest_retained_at": "2026-11-10T11:37:00Z",
       "side_counts": {
         "long": {
           "evicted_count": 1498,
           "oldest_retained_at": "2026-11-13T16:03:00Z"
         },
         "short": {
-          "evicted_count": 871,
-          "oldest_retained_at": "2026-11-10T10:41:46Z"
+          "evicted_count": 872,
+          "oldest_retained_at": "2026-11-10T11:37:00Z"
         }
       }
     },
@@ -282293,8 +282222,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-03T11:28:10Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T23:44:03Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
