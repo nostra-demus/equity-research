@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:02:14Z",
+  "generated_at": "2026-12-04T23:08:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1159",
@@ -1323,6 +1323,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-1194",
+      "headline": "Nvidia delays filing quarterly report amid board investigation of CEO Huang",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/technology/2026/dec/04/nvidia-delays-filing-quarterly-report",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T22:58:14Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Nvidia is delaying its quarterly report due to a board investigation into its CEO, which creates significant uncertainty and governance risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia is delaying its quarterly report due to a board investigation into its CEO, which creates significant uncertainty and governance risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-1193",
       "headline": "TSMC breaks ground on fifth Arizona chipmaking plant",
       "headline_en": null,
@@ -1908,55 +1958,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-1144",
-      "headline": "Sherritt Gets C$50 Million Lifeline After Trump Cuba Sanctions Hit Liquidity",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-04/sherritt-gets-c-50-million-lifeline-after-trump-cuba-sanctions-hit-liquidity",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T21:13:25Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Sherritt International secured a C$50 million lifeline due to liquidity pressures caused by US sanctions on Cuba.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sherritt International secured a C$50 million lifeline due to liquidity pressures caused by US sanctions on Cuba.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sherritt International",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317416,9 +317417,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 413620,
-    "news_picked_today": 2732,
-    "news_dropped_today": 25054
+    "news_seen_today": 413650,
+    "news_picked_today": 2739,
+    "news_dropped_today": 25077
   },
   "book_momentum": {
     "live_count": 8,
