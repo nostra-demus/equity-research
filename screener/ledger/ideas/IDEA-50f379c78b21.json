@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-50f379c78b21",
-  "idea_version": "IDEAV-f278f8434528422d",
-  "idea_version_started_at": "2026-12-04T14:09:21Z",
+  "idea_version": "IDEAV-d4aaae6796363223",
+  "idea_version_started_at": "2026-12-04T21:24:20Z",
   "ticker": "NVDA",
   "company": "Nvidia",
   "exchange": "NASDAQ",
@@ -11,11 +11,11 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "The revocation of the CEO's security clearance due to China-related scrutiny introduces significant geopolitical and regulatory risk to the company's ability to operate and maintain government contracts.",
-  "why_now": "The news of the clearance revocation broke on December 4, 2026.",
+  "reason": "The uncertainty surrounding a delayed 10-Q filing and potential accounting issues creates a significant overhang on the stock, threatening its valuation multiple.",
+  "why_now": "The news of the filing delay and CEO testimony broke on December 4, 2026, triggering a sharp sell-off.",
   "conviction": 70,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 67,
+  "trade_score": 74,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
@@ -23,14 +23,13 @@
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 0,
+    "corroboration": 7,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -47,17 +46,19 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-c0e33643b6b4"
+    "EVT-68547f482b65",
+    "EVT-61b457c94af2"
   ],
-  "primary_source_event_id": "EVT-c0e33643b6b4",
+  "primary_source_event_id": "EVT-68547f482b65",
   "source_headlines": [
-    "Nvidia CEO Jensen Huang's Top-Level US Security Clearance Granting Access To Nuclear Secrets Revoked Amid China Links Scrutiny"
+    "Nvidia loses $330 billion in market value after report on delayed 10-Q filing",
+    "Nvidia Shares Slide 9% To Hit Day's Low On Huang's Testimony, Likely Delay Of 10-Q Filing"
   ],
-  "source_headline": "Nvidia CEO Jensen Huang's Top-Level US Security Clearance Granting Access To Nuclear Secrets Revoked Amid China Links Scrutiny",
-  "source_url": "https://www.freepressjournal.in/tech/nvidia-ceo-jensen-huangs-top-level-us-security-clearance-granting-access-to-nuclear-secrets-revoked-amid-china-links-scrutiny",
-  "source_name": "Free Press Journal",
+  "source_headline": "Nvidia loses $330 billion in market value after report on delayed 10-Q filing",
+  "source_url": "https://www.cnbctv18.com/market/nvidia-loses-330-billion-in-market-value-after-report-on-delayed-10-q-filing-20048698.htm",
+  "source_name": "CNBC-TV18",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-04T02:38:07Z",
+  "newest_source_at": "2026-12-04T16:37:42Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +66,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-02T05:07:43Z",
-  "updated_at": "2026-12-04T14:09:21Z",
-  "decay_at": "2026-12-05T14:38:07Z",
+  "updated_at": "2026-12-04T21:24:20Z",
+  "decay_at": "2026-12-06T04:37:42Z",
   "status": "live",
   "promoted_signal_id": null
 }
