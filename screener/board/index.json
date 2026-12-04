@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T01:40:08Z",
+  "generated_at": "2026-12-04T01:47:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -1500,6 +1500,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-243",
+      "headline": "Macy's Boosts Annual Outlook As Wealthy Shoppers Keep Spending",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/earnings/26/12/63786199/macys-boosts-annual-outlook-as-wealthy-shoppers-keep-spending",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T13:52:22Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Macy's raised its annual financial outlook due to resilient consumer spending.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Macy's raised its annual financial outlook due to resilient consumer spending.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Macy's",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-223",
       "headline": "R.R. Donnelley to Pay $17 Million in SEC Case Over Brazil Unit",
       "headline_en": null,
@@ -1952,49 +2001,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-219",
-      "headline": "Trump signs law making data centers pay their own grid costs",
-      "headline_en": null,
-      "url": "https://cointelegraph.com/news/trump-signs-law-making-data-centers-pay-their-own-grid-costs?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T00:37:19Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "New legislation requiring data centers to cover their own grid costs represents a significant shift in operational expenses for the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "New legislation requiring data centers to cover their own grid costs represents a significant shift in operational expenses for the sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -318825,9 +318831,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 82101,
-    "news_picked_today": 293,
-    "news_dropped_today": 955
+    "news_seen_today": 87735,
+    "news_picked_today": 317,
+    "news_dropped_today": 1051
   },
   "book_momentum": {
     "live_count": 8,
