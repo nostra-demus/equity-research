@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T02:39:17Z",
+  "generated_at": "2026-12-04T02:46:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -499,6 +499,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-393",
+      "headline": "Swara Baby Products to invest ₹540 crore in capacity expansion as hygiene demand grows",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/swara-baby-products-to-deploy-500-crore-for-expansion-as-800-crore-ipo-opens-alpha-article-20046229.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T10:44:13Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Swara Baby Products announced a ₹540 crore capacity expansion investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Swara Baby Products announced a ₹540 crore capacity expansion investment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Swara Baby Products",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1956,49 +2005,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-390",
-      "headline": "Israeli troops demolish six settler outposts, military says, in rare West Bank crackdown",
-      "headline_en": null,
-      "url": "https://www.al-monitor.com/originals/2026/12/israeli-troops-demolish-six-settler-outposts-military-says-rare-west-bank",
-      "source_name": "Al-Monitor",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T10:46:32Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Military crackdown on settler outposts in the West Bank represents a significant escalation in regional geopolitical risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Military crackdown on settler outposts in the West Bank represents a significant escalation in regional geopolitical risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318828,9 +318834,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 115976,
-    "news_picked_today": 521,
-    "news_dropped_today": 1639
+    "news_seen_today": 118270,
+    "news_picked_today": 543,
+    "news_dropped_today": 1713
   },
   "book_momentum": {
     "live_count": 8,
