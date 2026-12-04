@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T05:15:54Z",
+  "generated_at": "2026-12-04T05:19:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-612",
@@ -1542,6 +1542,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-620",
+      "headline": "RBI MPC Meeting LIVE Updates: MPC Hikes Repo Rate By 50 Bps To 6%, Stance Retained; Raises FY27 GDP, Inflation Forecasts",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/economy/rbi-mpc-meeting-live-updates-rbi-governor-sanjay-malhotra-rbi-policy-repo-rate-hike-monetary-policy-gdp-inflation-4-december-2026-12415056#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T04:54:16Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The RBI hiked the repo rate by 50 bps to 6% and raised GDP/inflation forecasts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The RBI hiked the repo rate by 50 bps to 6% and raised GDP/inflation forecasts.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-607",
       "headline": "RBI raises repo rate by 50 basis points to 6% amid inflation and ‘uneven’ growth",
       "headline_en": null,
@@ -1930,65 +1973,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-387",
-      "headline": "Nvidia expands US manufacturing with TSMC, Foxconn, Wistron; targets over 300,000 jobs",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/nvidia-expands-us-manufacturing-with-tsmc-foxconn-wistron-targets-over-300000-jobs/article71768411.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T10:49:35Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Nvidia is expanding US manufacturing capacity with partners, representing a major capital investment and supply chain expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Nvidia is expanding US manufacturing capacity with partners, representing a major capital investment and supply chain expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "TW"
-        },
-        {
-          "name": "Foxconn",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318818,9 +318802,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 158584,
-    "news_picked_today": 1061,
-    "news_dropped_today": 3595
+    "news_seen_today": 160318,
+    "news_picked_today": 1073,
+    "news_dropped_today": 3607
   },
   "book_momentum": {
     "live_count": 8,
