@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T10:00:17Z",
+  "generated_at": "2026-12-04T10:08:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-645",
@@ -381,6 +381,55 @@
           "name": "GOGOX",
           "ticker": "02246",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-678",
+      "headline": "Omspace Rocket & Exploration signs ₹1,634 cr MoU with Gujarat to set up space-tech giga factory",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/science/omspace-rocket-exploration-signs-1634-cr-mou-with-gujarat-to-set-up-space-tech-giga-factory/article71776492.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T09:37:35Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Omspace Rocket & Exploration signed a ₹1,634 crore MoU to establish a space-tech giga factory, representing a major capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Omspace Rocket & Exploration signed a ₹1,634 crore MoU to establish a space-tech giga factory, representing a major capital investment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Omspace Rocket & Exploration",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1936,56 +1985,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-658",
-      "headline": "ZHENROPPT SPCS ZHENRO PPT (04596 06158): (1) RESUMPTION GUIDANCE; AND (2) CONTINUED SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120400519.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-04T08:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Trading suspension persists and resumption guidance incomplete; indicates unresolved operational, regulatory, or solvency crisis preventing capital allocation and changing analyst outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Trading suspension persists and resumption guidance incomplete; indicates unresolved operational, regulatory, or solvency crisis preventing capital allocation and changing analyst outlook.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ZHENRO PROPERTIES & SPCS",
-          "ticker": null,
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317878,9 +317877,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 237927,
-    "news_picked_today": 1408,
-    "news_dropped_today": 11127
+    "news_seen_today": 238390,
+    "news_picked_today": 1439,
+    "news_dropped_today": 11240
   },
   "book_momentum": {
     "live_count": 8,
