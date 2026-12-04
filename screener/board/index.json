@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T09:08:08Z",
+  "generated_at": "2026-12-04T09:25:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-645",
@@ -277604,76 +277604,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-eca197f63cec",
-      "idea_version": "IDEAV-bf83b0590193ad38",
-      "idea_version_started_at": "2026-12-03T06:50:58Z",
-      "ticker": "CRM",
-      "company": "Salesforce",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a weak revenue forecast and reported earnings that missed expectations, signaling a potential slowdown in growth.",
-      "why_now": "The earnings miss and guidance cut were reported on 2026-12-02.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4687b97cdf52"
-      ],
-      "primary_source_event_id": "EVT-4687b97cdf52",
-      "source_headlines": [
-        "Salesforce stock sinks 10% on weak earnings and revenue forecast"
-      ],
-      "source_headline": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
-      "source_url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html",
-      "source_name": "CNBC",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T21:12:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T06:50:58Z",
-      "updated_at": "2026-12-03T06:50:58Z",
-      "decay_at": "2026-12-04T09:12:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4222e585eebb",
       "idea_version": "IDEAV-d2cfb24e74dd98fc",
       "idea_version_started_at": "2026-12-04T01:30:37Z",
@@ -278369,6 +278299,76 @@
       "surfaced_at": "2026-12-01T06:39:39Z",
       "updated_at": "2026-12-01T06:39:39Z",
       "decay_at": "2026-12-02T17:48:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-eca197f63cec",
+      "idea_version": "IDEAV-bf83b0590193ad38",
+      "idea_version_started_at": "2026-12-03T06:50:58Z",
+      "ticker": "CRM",
+      "company": "Salesforce",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a weak revenue forecast and reported earnings that missed expectations, signaling a potential slowdown in growth.",
+      "why_now": "The earnings miss and guidance cut were reported on 2026-12-02.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4687b97cdf52"
+      ],
+      "primary_source_event_id": "EVT-4687b97cdf52",
+      "source_headlines": [
+        "Salesforce stock sinks 10% on weak earnings and revenue forecast"
+      ],
+      "source_headline": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
+      "source_url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html",
+      "source_name": "CNBC",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T21:12:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T06:50:58Z",
+      "updated_at": "2026-12-03T06:50:58Z",
+      "decay_at": "2026-12-04T09:12:07Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -281737,9 +281737,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -281747,9 +281747,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       }
     },
     "retention": {
@@ -281768,6 +281768,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-eca197f63cec",
+        "idea_version": "IDEAV-bf83b0590193ad38",
+        "idea_version_started_at": "2026-12-03T06:50:58Z",
+        "ticker": "CRM",
+        "company": "Salesforce",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a weak revenue forecast and reported earnings that missed expectations, signaling a potential slowdown in growth.",
+        "why_now": "The earnings miss and guidance cut were reported on 2026-12-02.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4687b97cdf52"
+        ],
+        "primary_source_event_id": "EVT-4687b97cdf52",
+        "source_headlines": [
+          "Salesforce stock sinks 10% on weak earnings and revenue forecast"
+        ],
+        "source_headline": "Salesforce stock sinks 10% on weak earnings and revenue forecast",
+        "source_url": "https://www.cnbc.com/2026/12/02/salesforce-crm-q3-earnings-report-2027.html",
+        "source_name": "CNBC",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T21:12:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-03T06:50:58Z",
+        "updated_at": "2026-12-03T06:50:58Z",
+        "decay_at": "2026-12-04T09:12:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T09:12:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-32792deb6451",
         "idea_version": "IDEAV-1a84727899d94f7a",
@@ -318715,87 +318788,12 @@
         "archived_at": "2026-11-12T10:13:24Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-727dc9220763",
-        "idea_version": "IDEAV-d200ac5ab3f11d2f",
-        "idea_version_started_at": "2026-11-09T12:07:50Z",
-        "ticker": "SIPCHEM",
-        "company": "Sipchem",
-        "exchange": "TADAWUL",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Net losses deepened by 173% in 9M-26, indicating severe margin compression or demand issues in their chemical segments.",
-        "why_now": "The 9M-26 financial results were published on November 9, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e307b54b864b"
-        ],
-        "primary_source_event_id": "EVT-e307b54b864b",
-        "source_headlines": [
-          "Sipchem’s net losses deepen 173% in 9M-26 results"
-        ],
-        "source_headline": "Sipchem’s net losses deepen 173% in 9M-26 results",
-        "source_url": "http://english.mubasher.info/news/4698715/Sipchem-s-net-losses-deepen-173-in-9M-26-results",
-        "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T07:10:10Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T12:07:50Z",
-        "updated_at": "2026-11-09T12:07:50Z",
-        "decay_at": "2026-11-10T19:10:10Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T10:13:24Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2894,
-    "live_count": 13,
+    "live_count": 12,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -318814,9 +318812,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 226067,
-    "news_picked_today": 1365,
-    "news_dropped_today": 10594
+    "news_seen_today": 230392,
+    "news_picked_today": 1366,
+    "news_dropped_today": 10713
   },
   "book_momentum": {
     "live_count": 8,
