@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-04T10:22:18Z",
+  "generated_at": "2026-12-04T10:33:16Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-720",
+      "headline": "Globacap Limited enters liquidation",
+      "headline_en": null,
+      "url": "https://www.fca.org.uk/news/news-stories/globacap-limited-enters-liquidation",
+      "source_name": "UK Financial Conduct Authority (FCA) — News",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-04T10:25:21Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Globacap Limited entering liquidation is a terminal survival event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Globacap Limited entering liquidation is a terminal survival event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Globacap Limited",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-645",
       "headline": "Opening of Offer to Buy – Acquisition Window (Takeover) for KENRIK INDUSTRIES LIMITED",
@@ -1836,6 +1886,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-723",
+      "headline": "CHINA POWER (02380): Acquisition of the Target Interest in a Subsidiary",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401534.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T09:58:00Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "China Power acquired a target interest in a subsidiary.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "China Power acquired a target interest in a subsidiary.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Power International Development Limited",
+          "ticker": "02380",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-602",
       "headline": "SpiceJet cancels all scheduled flights today as DGCA curbs daily quota; sudden cancellations spark outrage",
       "headline_en": null,
@@ -1881,110 +1980,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-542",
-      "headline": "Woolworths Database of 14 Million Australian Shoppers Hacked",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-04/woolworths-database-of-14-million-australian-customers-hacked",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T03:23:36Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Woolworths database breach exposing 14 million Australian shoppers; material operational failure with regulatory (privacy fines), reputational, and customer-trust consequences.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Woolworths database breach exposing 14 million Australian shoppers; material operational failure with regulatory (privacy fines), reputational, and customer-trust consequences.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths Group Limited",
-          "ticker": "WOW",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-185",
-      "headline": "May River Capital Sells Portfolio Firm Parameter To Acuity For $675 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/may-river-capital-sells-portfolio-firm-parameter-acuity-675-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:09:04Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Acuity is acquiring Parameter for $675 million, a significant M&A transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Acuity is acquiring Parameter for $675 million, a significant M&A transaction.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 0,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Acuity",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Parameter",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -277393,76 +277388,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1deb2af69e73",
-      "idea_version": "IDEAV-f978921864150430",
-      "idea_version_started_at": "2026-12-03T13:45:12Z",
-      "ticker": "AOUT",
-      "company": "American Outdoor Brands",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company raised its financial guidance, signaling better-than-expected operational performance.",
-      "why_now": "The guidance increase was announced on December 2, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a12ae4f99cb1"
-      ],
-      "primary_source_event_id": "EVT-a12ae4f99cb1",
-      "source_headlines": [
-        "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction"
-      ],
-      "source_headline": "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction",
-      "source_url": "https://www.nasdaq.com/articles/american-outdoor-brands-lifts-guidance-rapid-earnings-reaction",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T22:23:52Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T13:45:12Z",
-      "updated_at": "2026-12-03T13:45:12Z",
-      "decay_at": "2026-12-04T10:23:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0ed1c0cd4edf",
       "idea_version": "IDEAV-43f8a2f6ec868624",
       "idea_version_started_at": "2026-12-03T11:29:45Z",
@@ -277883,76 +277808,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-07f356ae2f72",
-      "idea_version": "IDEAV-d69e3e9019124e74",
-      "idea_version_started_at": "2026-12-03T11:07:13Z",
-      "ticker": "MRVL",
-      "company": "Marvell Technology",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company reported record revenue and raised its forward guidance, indicating strong demand for its semiconductor products.",
-      "why_now": "The earnings and guidance update was released on December 2, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9d65741bfaad"
-      ],
-      "primary_source_event_id": "EVT-9d65741bfaad",
-      "source_headlines": [
-        "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook"
-      ],
-      "source_headline": "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook",
-      "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-2-marvell-rises-record-revenue-and-raised-outlook",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T22:30:04Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T11:07:13Z",
-      "updated_at": "2026-12-03T11:07:13Z",
-      "decay_at": "2026-12-04T10:30:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ac44c5313525",
       "idea_version": "IDEAV-92474c7c5085a95c",
       "idea_version_started_at": "2026-12-03T11:29:45Z",
@@ -278158,6 +278013,76 @@
       "surfaced_at": "2026-12-02T20:07:53Z",
       "updated_at": "2026-12-02T20:07:53Z",
       "decay_at": "2026-12-04T01:20:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-1deb2af69e73",
+      "idea_version": "IDEAV-f978921864150430",
+      "idea_version_started_at": "2026-12-03T13:45:12Z",
+      "ticker": "AOUT",
+      "company": "American Outdoor Brands",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company raised its financial guidance, signaling better-than-expected operational performance.",
+      "why_now": "The guidance increase was announced on December 2, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a12ae4f99cb1"
+      ],
+      "primary_source_event_id": "EVT-a12ae4f99cb1",
+      "source_headlines": [
+        "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction"
+      ],
+      "source_headline": "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction",
+      "source_url": "https://www.nasdaq.com/articles/american-outdoor-brands-lifts-guidance-rapid-earnings-reaction",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T22:23:52Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T13:45:12Z",
+      "updated_at": "2026-12-03T13:45:12Z",
+      "decay_at": "2026-12-04T10:23:52Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -278788,6 +278713,76 @@
       "surfaced_at": "2026-12-01T19:03:57Z",
       "updated_at": "2026-12-01T19:03:57Z",
       "decay_at": "2026-12-03T04:45:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-07f356ae2f72",
+      "idea_version": "IDEAV-d69e3e9019124e74",
+      "idea_version_started_at": "2026-12-03T11:07:13Z",
+      "ticker": "MRVL",
+      "company": "Marvell Technology",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company reported record revenue and raised its forward guidance, indicating strong demand for its semiconductor products.",
+      "why_now": "The earnings and guidance update was released on December 2, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9d65741bfaad"
+      ],
+      "primary_source_event_id": "EVT-9d65741bfaad",
+      "source_headlines": [
+        "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook"
+      ],
+      "source_headline": "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook",
+      "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-2-marvell-rises-record-revenue-and-raised-outlook",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-02T22:30:04Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:07:13Z",
+      "updated_at": "2026-12-03T11:07:13Z",
+      "decay_at": "2026-12-04T10:30:04Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280803,14 +280798,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 537,
+    "total_count": 539,
     "shown_count": 498,
-    "hidden_count": 39,
+    "hidden_count": 41,
     "side_counts": {
       "long": {
-        "total_count": 268,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 20
       },
       "short": {
         "total_count": 271,
@@ -280834,6 +280829,152 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-07f356ae2f72",
+        "idea_version": "IDEAV-d69e3e9019124e74",
+        "idea_version_started_at": "2026-12-03T11:07:13Z",
+        "ticker": "MRVL",
+        "company": "Marvell Technology",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company reported record revenue and raised its forward guidance, indicating strong demand for its semiconductor products.",
+        "why_now": "The earnings and guidance update was released on December 2, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9d65741bfaad"
+        ],
+        "primary_source_event_id": "EVT-9d65741bfaad",
+        "source_headlines": [
+          "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook"
+        ],
+        "source_headline": "Stock Market Today, Dec. 2: Marvell Rises on Record Revenue and Raised Outlook",
+        "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-2-marvell-rises-record-revenue-and-raised-outlook",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T22:30:04Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-03T11:07:13Z",
+        "updated_at": "2026-12-03T11:07:13Z",
+        "decay_at": "2026-12-04T10:30:04Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T10:30:04Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-1deb2af69e73",
+        "idea_version": "IDEAV-f978921864150430",
+        "idea_version_started_at": "2026-12-03T13:45:12Z",
+        "ticker": "AOUT",
+        "company": "American Outdoor Brands",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company raised its financial guidance, signaling better-than-expected operational performance.",
+        "why_now": "The guidance increase was announced on December 2, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a12ae4f99cb1"
+        ],
+        "primary_source_event_id": "EVT-a12ae4f99cb1",
+        "source_headlines": [
+          "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction"
+        ],
+        "source_headline": "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction",
+        "source_url": "https://www.nasdaq.com/articles/american-outdoor-brands-lifts-guidance-rapid-earnings-reaction",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-02T22:23:52Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-03T13:45:12Z",
+        "updated_at": "2026-12-03T13:45:12Z",
+        "decay_at": "2026-12-04T10:23:52Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T10:23:52Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-94a8b0bd0ebd",
         "idea_version": "IDEAV-a5d4547684097929",
@@ -315627,155 +315768,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-926b7a55febc",
-        "idea_version": "IDEAV-352024216b9adee9",
-        "idea_version_started_at": "2026-11-12T19:23:01Z",
-        "ticker": "02221",
-        "company": "New Concepts Holdings",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company issued a positive profit alert indicating a turnaround from loss to profit, suggesting a material improvement in operational margins.",
-        "why_now": "The official profit alert filing was released on November 12, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6545fe1e19d6"
-        ],
-        "primary_source_event_id": "EVT-6545fe1e19d6",
-        "source_headlines": [
-          "NEW CONCEPTS (02221): INSIDE INFORMATION POSITIVE PROFIT ALERT TURNAROUND FROM LOSS TO PROFIT"
-        ],
-        "source_headline": "NEW CONCEPTS (02221): INSIDE INFORMATION POSITIVE PROFIT ALERT TURNAROUND FROM LOSS TO PROFIT",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201398.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T12:45:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T19:23:01Z",
-        "updated_at": "2026-11-12T19:23:01Z",
-        "decay_at": "2026-11-14T00:45:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-15T12:58:44Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-94611d081530",
-        "idea_version": "IDEAV-7b286663da02f73d",
-        "idea_version_started_at": "2026-11-12T18:46:45Z",
-        "ticker": "09618",
-        "company": "JD.com",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The completion of the voluntary public takeover offer for Ceconomy AG marks a strategic expansion into European retail markets, potentially diversifying revenue streams.",
-        "why_now": "The completion was officially announced on 2026-11-12.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-64b7b7bc16ba"
-        ],
-        "primary_source_event_id": "EVT-64b7b7bc16ba",
-        "source_headlines": [
-          "JD-SW JD-SWR (09618 89618): INSIDE INFORMATION - COMPLETION OF VOLUNTARY PUBLIC TAKEOVER OFFER FOR CECONOMY AG"
-        ],
-        "source_headline": "JD-SW JD-SWR (09618 89618): INSIDE INFORMATION - COMPLETION OF VOLUNTARY PUBLIC TAKEOVER OFFER FOR CECONOMY AG",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1112/2026111201308.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T12:01:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T18:46:45Z",
-        "updated_at": "2026-11-12T18:46:45Z",
-        "decay_at": "2026-11-14T00:01:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-15T12:58:44Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-e1d40a598d73",
         "idea_version": "IDEAV-896aa4599f6ab45d",
         "idea_version_started_at": "2026-11-12T13:36:01Z",
@@ -317855,7 +317847,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2897,
-    "live_count": 12,
+    "live_count": 10,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -317874,9 +317866,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 238836,
-    "news_picked_today": 1500,
-    "news_dropped_today": 11498
+    "news_seen_today": 239338,
+    "news_picked_today": 1525,
+    "news_dropped_today": 11737
   },
   "book_momentum": {
     "live_count": 8,
