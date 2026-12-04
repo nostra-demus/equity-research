@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-04T06:41:33Z",
+  "generated_at": "2026-12-04T06:55:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261204-644",
+      "headline": "TZL: Appointment of Administrators",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TZL?key=2924-03171182-2A1715282",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-04T05:56:24Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Appointment of administrators signals formal insolvency proceedings and poses extreme risk to shareholder capital.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Appointment of administrators signals formal insolvency proceedings and poses extreme risk to shareholder capital.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TZL",
+          "ticker": "TZL",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261204-621",
       "headline": "CTO: Takeover offer - Replacement Bidder's Statement [price-sensitive]",
@@ -1917,55 +1966,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-072",
-      "headline": "‎RSA to invest SAR 7B in Yanbu plant's first phase: Chairman",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1958304",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:32:00Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "RSA announced a SAR 7 billion investment in a new plant in Yanbu.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "RSA announced a SAR 7 billion investment in a new plant in Yanbu.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Red Sea Aluminium",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318794,9 +318794,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 185233,
-    "news_picked_today": 1173,
-    "news_dropped_today": 6357
+    "news_seen_today": 192764,
+    "news_picked_today": 1175,
+    "news_dropped_today": 6955
   },
   "book_momentum": {
     "live_count": 8,
