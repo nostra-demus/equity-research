@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T10:58:18Z",
+  "generated_at": "2026-12-04T10:59:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-736",
@@ -277807,6 +277807,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-94a8b0bd0ebd",
+      "idea_version": "IDEAV-5a2939e6e8d50d01",
+      "idea_version_started_at": "2026-12-04T10:58:44Z",
+      "ticker": "AI",
+      "company": "C3.ai",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company withdrew its full-year financial forecast, signaling significant uncertainty or deterioration in its business outlook.",
+      "why_now": "The guidance withdrawal was announced on 2026-12-03.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2539f4d9c60c"
+      ],
+      "primary_source_event_id": "EVT-2539f4d9c60c",
+      "source_headlines": [
+        "C3.ai Stock Plunges 19% After Hours as It Pulls Its Full-Year Forecast"
+      ],
+      "source_headline": "C3.ai Stock Plunges 19% After Hours as It Pulls Its Full-Year Forecast",
+      "source_url": "https://247wallst.com/investing/2026/12/03/c3-ai-stock-plunges-19-after-hours-as-it-pulls-its-full-year-forecast/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T18:38:29Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-03T11:07:13Z",
+      "updated_at": "2026-12-04T10:58:44Z",
+      "decay_at": "2026-12-05T06:38:29Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-ac44c5313525",
       "idea_version": "IDEAV-92474c7c5085a95c",
       "idea_version_started_at": "2026-12-03T11:29:45Z",
@@ -278222,76 +278293,6 @@
       "surfaced_at": "2026-12-03T11:07:13Z",
       "updated_at": "2026-12-03T11:07:13Z",
       "decay_at": "2026-12-04T10:08:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-94a8b0bd0ebd",
-      "idea_version": "IDEAV-a5d4547684097929",
-      "idea_version_started_at": "2026-12-03T11:07:13Z",
-      "ticker": "AI",
-      "company": "C3.ai",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company reported a 29% revenue drop and withdrew its financial guidance, signaling severe operational deterioration.",
-      "why_now": "The earnings report and guidance withdrawal occurred on December 2, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ead5a677192e"
-      ],
-      "primary_source_event_id": "EVT-ead5a677192e",
-      "source_headlines": [
-        "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction"
-      ],
-      "source_headline": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
-      "source_url": "https://www.fool.com/investing/2026/12/02/c3-ai-pulls-guidance-as-revenue-drops-29-stock-down-20-rapid-earnings-reaction/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T22:10:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T11:07:13Z",
-      "updated_at": "2026-12-03T11:07:13Z",
-      "decay_at": "2026-12-04T10:10:58Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -279999,223 +280000,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-cdd363f4030a",
-      "idea_version": "IDEAV-d8210cbfe0b4c875",
-      "idea_version_started_at": "2026-12-01T12:48:12Z",
-      "ticker": "SQ",
-      "company": "Block",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Block is raising $2.87 billion via debt to fund refinancing, growth, and buybacks, indicating a strategic use of capital to enhance shareholder value.",
-      "why_now": "The financing plan was reported on December 1, 2026, suggesting an active capital management strategy.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-59dc1a4229fd"
-      ],
-      "primary_source_event_id": "EVT-59dc1a4229fd",
-      "source_headlines": [
-        "Block To Raise $2.87 Billion Via Debt To Fund Refinance, Growth and Buyback"
-      ],
-      "source_headline": "Block To Raise $2.87 Billion Via Debt To Fund Refinance, Growth and Buyback",
-      "source_url": "https://www.benzinga.com/news/financing/26/12/63735646/block-to-raise-2-87-billion-via-debt-to-fund-refinance-growth-and-buyback",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T10:49:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T12:48:12Z",
-      "updated_at": "2026-12-01T12:48:12Z",
-      "decay_at": "2026-12-02T22:49:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-cfc93b7a7fd0",
-      "idea_version": "IDEAV-7efa412ef7a45239",
-      "idea_version_started_at": "2026-12-01T12:48:12Z",
-      "ticker": "01632",
-      "company": "MSCTECH",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company announced a delay in publishing its interim results and a possible delay in its interim report, indicating potential accounting issues.",
-      "why_now": "The announcement was made on December 1, 2026, and trading remains suspended.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-93fe87b82e3e"
-      ],
-      "primary_source_event_id": "EVT-93fe87b82e3e",
-      "source_headlines": [
-        "MSCTECH (01632): INSIDE INFORMATION (1) DELAY IN PUBLICATION OF INTERIM RESULTS AND POSSIBLE DELAY IN DESPATCH OF INTERIM REPORT FOR THE SIX MONTHS ENDED 30 SEPTEMBER 2026; AND (2) CONTINUED SUSPENSION OF TRADING"
-      ],
-      "source_headline": "MSCTECH (01632): INSIDE INFORMATION (1) DELAY IN PUBLICATION OF INTERIM RESULTS AND POSSIBLE DELAY IN DESPATCH OF INTERIM REPORT FOR THE SIX MONTHS ENDED 30 SEPTEMBER 2026; AND (2) CONTINUED SUSPENSION OF TRADING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102700.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T09:54:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T12:48:12Z",
-      "updated_at": "2026-12-01T12:48:12Z",
-      "decay_at": "2026-12-02T21:54:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d2a6d01493e9",
-      "idea_version": "IDEAV-908c1d286046f8fb",
-      "idea_version_started_at": "2026-12-01T12:48:12Z",
-      "ticker": "02473",
-      "company": "XXF",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company completed a discloseable transaction involving the acquisition of 100% of a target company through the issuance of consideration shares.",
-      "why_now": "The completion was announced on December 1, 2026, indicating a new asset for the company.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e6f0602d5d2b"
-      ],
-      "primary_source_event_id": "EVT-e6f0602d5d2b",
-      "source_headlines": [
-        "XXF (02473): COMPLETION OF DISCLOSEABLE TRANSACTION IN RELATION TO THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL IN THE TARGET COMPANY INVOLVING ISSUE OF CONSIDERATION SHARES UNDER SPECIFIC MANDATE"
-      ],
-      "source_headline": "XXF (02473): COMPLETION OF DISCLOSEABLE TRANSACTION IN RELATION TO THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL IN THE TARGET COMPANY INVOLVING ISSUE OF CONSIDERATION SHARES UNDER SPECIFIC MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102858.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-01T10:09:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T12:48:12Z",
-      "updated_at": "2026-12-01T12:48:12Z",
-      "decay_at": "2026-12-02T22:09:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-7dadcfb8aba6",
       "idea_version": "IDEAV-481acb95f460049b",
       "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -280352,79 +280136,6 @@
       "surfaced_at": "2026-12-01T13:08:43Z",
       "updated_at": "2026-12-01T13:08:43Z",
       "decay_at": "2026-12-03T00:25:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-abc7aafb9e6f",
-      "idea_version": "IDEAV-963c6a73664d248f",
-      "idea_version_started_at": "2026-12-01T12:48:12Z",
-      "ticker": "DANGR",
-      "company": "Dangote Refinery",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company plans to pay a special dividend of $1.5 billion, signaling strong cash flow and a return of capital to shareholders.",
-      "why_now": "The news was reported on December 1, 2026, with the dividend payment likely imminent.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-348eef6d2a40"
-      ],
-      "primary_source_event_id": "EVT-348eef6d2a40",
-      "source_headlines": [
-        "Dangote Refinery to Pay $1.5 Billion in Special Dividends on IPO"
-      ],
-      "source_headline": "Dangote Refinery to Pay $1.5 Billion in Special Dividends on IPO",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-01/dangote-refinery-to-pay-1-5-billion-in-special-dividends-on-ipo",
-      "source_name": "Bloomberg",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-01T09:57:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-01T12:48:12Z",
-      "updated_at": "2026-12-01T12:48:12Z",
-      "decay_at": "2026-12-02T21:57:48Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280797,33 +280508,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 539,
+    "total_count": 534,
     "shown_count": 498,
-    "hidden_count": 41,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
-        "total_count": 270,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 17
       },
       "short": {
-        "total_count": 271,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 19
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2347,
-      "oldest_retained_at": "2026-11-09T20:01:03Z",
+      "evicted_count": 2351,
+      "oldest_retained_at": "2026-11-09T21:39:23Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1489,
-          "oldest_retained_at": "2026-11-12T22:10:00Z"
+          "evicted_count": 1492,
+          "oldest_retained_at": "2026-11-13T06:58:28Z"
         },
         "short": {
-          "evicted_count": 860,
-          "oldest_retained_at": "2026-11-09T20:01:03Z"
+          "evicted_count": 861,
+          "oldest_retained_at": "2026-11-09T21:39:23Z"
         }
       }
     },
@@ -280971,79 +280682,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-04T10:23:52Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-94a8b0bd0ebd",
-        "idea_version": "IDEAV-a5d4547684097929",
-        "idea_version_started_at": "2026-12-03T11:07:13Z",
-        "ticker": "AI",
-        "company": "C3.ai",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a 29% revenue drop and withdrew its financial guidance, signaling severe operational deterioration.",
-        "why_now": "The earnings report and guidance withdrawal occurred on December 2, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ead5a677192e"
-        ],
-        "primary_source_event_id": "EVT-ead5a677192e",
-        "source_headlines": [
-          "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction"
-        ],
-        "source_headline": "C3.ai Pulls Guidance as Revenue Drops 29%, Stock Down 20%: Rapid Earnings Reaction",
-        "source_url": "https://www.fool.com/investing/2026/12/02/c3-ai-pulls-guidance-as-revenue-drops-29-stock-down-20-rapid-earnings-reaction/?source=iedfolrf0000001",
-        "source_name": "The Motley Fool",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T22:10:58Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-03T11:07:13Z",
-        "updated_at": "2026-12-03T11:07:13Z",
-        "decay_at": "2026-12-04T10:10:58Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T10:10:58Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -283630,8 +283268,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-02T22:49:12Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T10:58:52Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -283705,8 +283343,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-02T22:09:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T10:58:52Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -283781,8 +283419,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-02T21:57:48Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T10:58:52Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -283856,8 +283494,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-02T21:54:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-04T10:58:52Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317841,12 +317479,87 @@
         "archived_at": "2026-11-12T15:45:23Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-04a4fdcdbbec",
+        "idea_version": "IDEAV-8ee21adffd205080",
+        "idea_version_started_at": "2026-11-09T16:38:32Z",
+        "ticker": "WHIRLPOOL",
+        "company": "Whirlpool India",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A 39% drop in net profit driven by commodity inflation and rising costs indicates margin compression that is unlikely to reverse in the near term.",
+        "why_now": "The Q2 earnings results were released on 2026-11-09, confirming the negative trend in profitability.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-21b49e8d760f"
+        ],
+        "primary_source_event_id": "EVT-21b49e8d760f",
+        "source_headlines": [
+          "Whirlpool India Q2 Results: Net profit drops 39% amid commodity inflation and higher costs"
+        ],
+        "source_headline": "Whirlpool India Q2 Results: Net profit drops 39% amid commodity inflation and higher costs",
+        "source_url": "https://www.cnbctv18.com/market/stocks/whirlpool-india-share-price-q2-results-net-profit-drops-39-margins-come-under-pressure-20030525.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-09T12:14:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-09T13:08:40Z",
+        "updated_at": "2026-11-09T16:38:32Z",
+        "decay_at": "2026-11-11T00:14:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-12T12:14:34Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2897,
-    "live_count": 10,
+    "live_count": 11,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
