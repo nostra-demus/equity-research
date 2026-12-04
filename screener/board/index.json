@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T20:53:39Z",
+  "generated_at": "2026-12-04T20:59:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-1003",
@@ -877,6 +877,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-1106",
+      "headline": "Carl Icahn's firm hits record low after report bondholders hire advisers amid debt selloff",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/us-stocks/wall-street-guide/carl-icahns-firm-hits-record-low-after-report-bondholders-hire-advisers-amid-debt-selloff/articleshow/136465313.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T20:40:36Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Icahn Enterprises bondholders have hired advisers amid a debt selloff, signaling potential distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Icahn Enterprises bondholders have hired advisers amid a debt selloff, signaling potential distress.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Icahn Enterprises",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1924,55 +1973,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-824",
-      "headline": "Guidewire Cuts Annual Sales Outlook, Stock Falls",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/markets/earnings/26/12/63868381/guidewire-cuts-annual-sales-outlook-stock-falls",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T14:26:45Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Guidewire cut its annual sales outlook, triggering a stock decline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Guidewire cut its annual sales outlook, triggering a stock decline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Guidewire",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -317714,9 +317714,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 410784,
-    "news_picked_today": 2546,
-    "news_dropped_today": 23044
+    "news_seen_today": 410837,
+    "news_picked_today": 2555,
+    "news_dropped_today": 23088
   },
   "book_momentum": {
     "live_count": 8,
