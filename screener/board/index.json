@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T02:18:13Z",
+  "generated_at": "2026-12-04T02:26:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261204-044",
@@ -749,6 +749,155 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-332",
+      "headline": "VinFast’s Third-Quarter Loss Widens Amid Overseas Cost Pressures",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-02/vinfast-s-third-quarter-loss-widens-amid-overseas-cost-pressures",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T11:55:46Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "VinFast reported a widening net loss in Q3 due to rising overseas operational costs.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "VinFast reported a widening net loss in Q3 due to rising overseas operational costs.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VinFast",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-341",
+      "headline": "Warren Buffet Dies. Who Gets His $150 Billion Fortune?",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/warren-buffet-dies-who-gets-his-150-billion-fortune",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T11:48:28Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Death of Berkshire Hathaway CEO creates immediate succession uncertainty, control questions, and governance risk; requires urgent verification.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Death of Berkshire Hathaway CEO creates immediate succession uncertainty, control questions, and governance risk; requires urgent verification.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management",
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-359",
+      "headline": "Rosneft Profit Surges as Vostok Oil Project Starts Production",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/rosneft_profit_surges_as_vostok_oil_project_starts_production-02-dec-2026-185216-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T11:32:40Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Rosneft reported surging profits driven by the commencement of production at the Vostok Oil project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Rosneft reported surging profits driven by the commencement of production at the Vostok Oil project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rosneft",
+          "ticker": null,
+          "listing_country": "RU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-050",
       "headline": "WOW: Federal Court decision on ACCC proceedings",
       "headline_en": null,
@@ -1339,6 +1488,109 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261204-358",
+      "headline": "Jio, Accenture join hands for ₹4,460 crore global AI venture",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/jio-accenture-ai-venture-rs4460-crore-investment-autonomous-enterprise-operations-artificial-intelligence-us-europe-company-share-price-20046596.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T11:32:45Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "Jio and Accenture are partnering on a 4,460 crore global AI venture, representing a significant capital and strategic commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Jio and Accenture are partnering on a 4,460 crore global AI venture, representing a significant capital and strategic commitment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reliance Jio",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Accenture",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261204-370",
+      "headline": "Investing world mourns the loss of Warren Buffett",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/02/investing-world-mourns-warren-buffett-loss.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-02T11:22:25Z",
+      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
+      "prelim_note": "The death of Warren Buffett is a major event for Berkshire Hathaway and the broader investment community.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The death of Warren Buffett is a major event for Berkshire Hathaway and the broader investment community.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 0,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Berkshire Hathaway",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261204-222",
       "headline": "CapitaLand offloads Sydney Central Hotel for $210.5m",
       "headline_en": null,
@@ -1734,263 +1986,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-077",
-      "headline": "Redwire Just Won a NASA Contract to Power a Moon Base. The Stock Trades Near $7.",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/02/redwire-just-won-a-nasa-contract-to-power-a-moon-base-the-stock-trades-near-usd7/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:27:01Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Redwire won a confirmed NASA contract to power a moon base, a major capex order and new revenue stream for the space company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Redwire won a confirmed NASA contract to power a moon base, a major capex order and new revenue stream for the space company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Redwire",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-128",
-      "headline": "Copa's 2027 Outlook: Fleet Expansion to 131 Jets Drives Hub-and-Spoke Efficiency",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/copas-2027-outlook-fleet-expansion-131-jets-drives-hub-and-spoke-efficiency",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T16:00:36Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Copa Airlines announced a specific fleet expansion plan to 131 jets by 2027, which directly impacts future capacity and capital expenditure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Copa Airlines announced a specific fleet expansion plan to 131 jets by 2027, which directly impacts future capacity and capital expenditure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Copa Holdings",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-197",
-      "headline": "Jio Platforms and Accenture to invest $240 million each in new enterprise AI venture",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/companies/jio-platforms-and-accenture-to-invest-240-million-each-in-new-enterprise-ai-venture-4239553",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:02:58Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Jio Platforms and Accenture each committing $240 million to joint-venture AI platform; capital-deployment decision affecting both companies' capex and strategic focus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Jio Platforms and Accenture each committing $240 million to joint-venture AI platform; capital-deployment decision affecting both companies' capex and strategic focus.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jio Platforms",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Accenture",
-          "ticker": "ACN",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-200",
-      "headline": "Vistra, Diamondback Plan $2.3 Billion Data Center in West Texas",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-02/vistra-diamondback-plan-2-3-billion-data-center-in-west-texas",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T15:00:05Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Vistra and Diamondback announce $2.3 billion data-center capex in West Texas; named companies, specific location, and quantified capex with material strategic and financial implications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Vistra and Diamondback announce $2.3 billion data-center capex in West Texas; named companies, specific location, and quantified capex with material strategic and financial implications.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vistra",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Diamondback",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261204-243",
-      "headline": "Macy's Boosts Annual Outlook As Wealthy Shoppers Keep Spending",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/markets/earnings/26/12/63786199/macys-boosts-annual-outlook-as-wealthy-shoppers-keep-spending",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-02T13:52:22Z",
-      "sweep_file": "screener/inbox/2026-12-04_sweep.json",
-      "prelim_note": "Macy's raised its annual financial outlook due to resilient consumer spending.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Macy's raised its annual financial outlook due to resilient consumer spending.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 0,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Macy's",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318820,9 +318815,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 104731,
-    "news_picked_today": 438,
-    "news_dropped_today": 1386
+    "news_seen_today": 106852,
+    "news_picked_today": 482,
+    "news_dropped_today": 1510
   },
   "book_momentum": {
     "live_count": 8,
