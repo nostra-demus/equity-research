@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T03:37:30Z",
+  "generated_at": "2026-12-05T03:42:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-117",
@@ -1286,6 +1286,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-118",
+      "headline": "ADT Inc. Announces Early Termination of Antitrust Waiting Period for Proposed Merger",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/adt-inc-announces-early-termination-antitrust-waiting-period-proposed-merger",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T02:48:37Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "The early termination of the antitrust waiting period removes a key regulatory hurdle for the proposed merger.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "The early termination of the antitrust waiting period removes a key regulatory hurdle for the proposed merger.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ADT Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-112",
       "headline": "Nvidia filing delay raises new questions for chip group",
       "headline_en": null,
@@ -1917,55 +1966,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-029",
-      "headline": "Apollo Founders Settle Lawsuit Over Firm’s $570 Million Payout",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-05/apollo-founders-settle-lawsuit-over-firm-s-570-million-payout",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:03:02Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Apollo Global Management founders settled a lawsuit regarding a $570 million payout, resolving a significant legal overhang.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Apollo Global Management founders settled a lawsuit regarding a $570 million payout, resolving a significant legal overhang.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Apollo Global Management",
-          "ticker": "APO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320280,9 +320280,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 703,
-    "news_picked_today": 175,
-    "news_dropped_today": 528
+    "news_seen_today": 722,
+    "news_picked_today": 183,
+    "news_dropped_today": 539
   },
   "book_momentum": {
     "live_count": 8,
