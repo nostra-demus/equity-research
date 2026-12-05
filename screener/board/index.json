@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T16:37:11Z",
+  "generated_at": "2026-12-05T16:42:03Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-210",
+      "headline": "F5’s $900 Million Zenity Deal Is a Bet That AI Agents Need Bodyguards",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/05/f5s-900-million-zenity-deal-is-a-bet-that-ai-agents-need-bodyguards/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T16:27:29Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "F5 announced the acquisition of Zenity for $900 million to enhance AI security capabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "F5 announced the acquisition of Zenity for $900 million to enhance AI security capabilities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "F5 Inc",
+          "ticker": "FFIV",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-209",
       "headline": "Pakistan: BLF Releases Video Of Australian, South African Hostages; Rescue Operation Underway At Reko Diq Mine",
@@ -1919,55 +1968,6 @@
         {
           "name": "Endava plc",
           "ticker": "DAVA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-066",
-      "headline": "Trump Media Reportedly Hit With Margin Call On $200 Million Loan As Bitcoin Price Plummets",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/04/trump-media-reportedly-hit-with-margin-call-on-200-million-loan-as-bitcoin-price-plummets/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:53:01Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Reported margin call on a $200 million loan poses a significant liquidity risk to the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reported margin call on a $200 million loan poses a significant liquidity risk to the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Trump Media & Technology Group",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -320722,9 +320722,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3177,
-    "news_picked_today": 610,
-    "news_dropped_today": 2567
+    "news_seen_today": 3183,
+    "news_picked_today": 611,
+    "news_dropped_today": 2572
   },
   "book_momentum": {
     "live_count": 8,
