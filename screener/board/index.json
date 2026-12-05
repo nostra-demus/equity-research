@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T02:08:33Z",
+  "generated_at": "2026-12-05T02:12:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-086",
@@ -1862,6 +1862,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-092",
+      "headline": "Morningstar, Inc. Increases Quarterly Dividend to 55 Cents Per Share and Authorizes New $1 Billion Share Repurchase Program",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/morningstar-inc-increases-quarterly-dividend-55-cents-share-and-authorizes-new-1-billion",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T01:18:43Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Morningstar announced a dividend increase and a new $1 billion share repurchase program.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Morningstar announced a dividend increase and a new $1 billion share repurchase program.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Morningstar, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-047",
       "headline": "Razorpay heads to IPO with a profitable core and costly new bets to fund",
       "headline_en": null,
@@ -1906,49 +1955,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-071",
-      "headline": "‘RBI will enforce listing of upper-layer NBFCs’",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/rbi-will-enforce-listing-of-upper-layer-nbfcs/articleshow/136468533.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:12:56Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "The RBI is mandating the listing of upper-layer NBFCs, which will increase regulatory compliance costs and disclosure requirements for the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The RBI is mandating the listing of upper-layer NBFCs, which will increase regulatory compliance costs and disclosure requirements for the sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319915,9 +319921,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 480,
-    "news_picked_today": 118,
-    "news_dropped_today": 362
+    "news_seen_today": 489,
+    "news_picked_today": 119,
+    "news_dropped_today": 370
   },
   "book_momentum": {
     "live_count": 8,
