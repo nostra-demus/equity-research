@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:23:58Z",
+  "generated_at": "2026-12-05T00:28:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-020",
@@ -970,6 +970,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-032",
+      "headline": "Houthi Missile Debris Injures 4 in Riyadh, Eisenkot Faces Sunday Deadline",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-05/houthi-missile-debris-injures-4-in-riyadh-eisenkot-faces-sunday-deadline",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:21:58Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Confirmed missile strikes in Riyadh and political instability in Israel represent a major geopolitical escalation affecting regional security and market sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Confirmed missile strikes in Riyadh and political instability in Israel represent a major geopolitical escalation affecting regional security and market sentiment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-028",
       "headline": "US pilot rescued after F-16 fighter jet downed near Iran",
       "headline_en": null,
@@ -1070,6 +1113,49 @@
       "launched_signal_id": null,
       "triage_score": 47,
       "triage_reason": "The downing of a US military aircraft near the Strait of Hormuz represents a significant geopolitical escalation in a critical energy transit region.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-031",
+      "headline": "Iran war live: Yemen’s Houthis target Riyadh for third consecutive night",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/5/iran-war-live-yemens-houthis-target-riyadh-for-third-consecutive-night?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-05T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "The escalation of military conflict in the Middle East involving missile strikes on Riyadh poses a significant risk to regional stability and global energy markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "The escalation of military conflict in the Middle East involving missile strikes on Riyadh poses a significant risk to regional stability and global energy markets.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -318822,7 +318908,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5677,
+    "inbox_unconsumed": 5679,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -318831,9 +318917,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 119,
-    "news_picked_today": 30,
-    "news_dropped_today": 89
+    "news_seen_today": 124,
+    "news_picked_today": 32,
+    "news_dropped_today": 92
   },
   "book_momentum": {
     "live_count": 8,
