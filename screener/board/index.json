@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T07:52:49Z",
+  "generated_at": "2026-12-05T07:57:05Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-162",
+      "headline": "Trump Media transfers $25M to cover margin call on Bitcoin-backed loan: Report",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/trump-media-transfers-25m-to-cover-margin-call-on-bitcoin-backed-loan-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T07:46:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Trump Media transferred $25 million to cover a margin call on a Bitcoin-backed loan, indicating liquidity pressure and potential risk to the company's capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trump Media transferred $25 million to cover a margin call on a Bitcoin-backed loan, indicating liquidity pressure and potential risk to the company's capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trump Media & Technology Group",
+          "ticker": "DJT",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-146",
       "headline": "Nvidia to delay SEC report in wake of Jensen Huang scandal",
@@ -1907,49 +1956,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-091",
-      "headline": "RBI goes for steep rate hike as inflation bites",
-      "headline_en": null,
-      "url": "https://www.hindustantimes.com/business/rbi-goes-for-steep-rate-hike-as-inflation-bites-101796434330420.html",
-      "source_name": "Hindustan Times (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:50:30Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "A steep interest rate hike by the RBI significantly impacts borrowing costs and economic growth in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "A steep interest rate hike by the RBI significantly impacts borrowing costs and economic growth in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320190,9 +320196,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1469,
-    "news_picked_today": 314,
-    "news_dropped_today": 1155
+    "news_seen_today": 1473,
+    "news_picked_today": 315,
+    "news_dropped_today": 1158
   },
   "book_momentum": {
     "live_count": 8,
