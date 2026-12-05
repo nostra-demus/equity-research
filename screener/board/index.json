@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T14:12:52Z",
+  "generated_at": "2026-12-05T14:18:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-195",
+      "headline": "Militants attack Barrick’s Pakistan copper-gold mine, take foreigners hostage",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/world/article-militants-attack-barricks-pakistan-copper-gold-mine-take-foreigners/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T14:07:50Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Militant attack and hostage situation at a major mining operation poses significant operational and security risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Militant attack and hostage situation at a major mining operation poses significant operational and security risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-193",
       "headline": "Indian Oil clears ₹16,649 crore investment in four projects, including green ammonia plant",
@@ -1912,49 +1961,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-073",
-      "headline": "Strait of Hormuz’s new danger zone: Why Oman’s Musandam has become a flashpoint in Iran’s war on shipping",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/mena/strait-of-hormuzs-new-danger-zone-why-omans-musandam-has-become-a-flashpoint-in-irans-war-on-shipping-1.500771863",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:07:00Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Increased tensions in the Strait of Hormuz represent a major supply shock risk for global energy markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Increased tensions in the Strait of Hormuz represent a major supply shock risk for global energy markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -320577,9 +320583,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2741,
-    "news_picked_today": 522,
-    "news_dropped_today": 2219
+    "news_seen_today": 2765,
+    "news_picked_today": 525,
+    "news_dropped_today": 2240
   },
   "book_momentum": {
     "live_count": 8,
