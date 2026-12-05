@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T19:17:55Z",
+  "generated_at": "2026-12-05T19:32:23Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-213",
+      "headline": "How Elon Musk is pushing through a $24B data center in Texas",
+      "headline_en": null,
+      "url": "https://www.politico.com/news/2026/12/05/data-centers-stretch-pollution-rules-in-pursuit-of-speed-01192555",
+      "source_name": "POLITICO — Energy & Environment",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T18:55:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Tesla is planning a $24 billion data center investment in Texas.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tesla is planning a $24 billion data center investment in Texas.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-212",
       "headline": "Pakistan: 3 Foreigners Among 8 Killed In Attack On Reko Diq Gold Mine; All 7 Militants Neutralised",
@@ -1919,55 +1968,6 @@
         {
           "name": "Nvidia",
           "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-082",
-      "headline": "Nvidia delays quarterly report, says PwC audit no longer reliable",
-      "headline_en": null,
-      "url": "https://www.afr.com/world/north-america/nvidia-delays-quarterly-report-says-pwc-audit-no-longer-reliable-20261205-p61k21?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:26:22Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Nvidia is delaying its quarterly report due to issues with its auditor PwC, raising significant concerns regarding financial reporting reliability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia is delaying its quarterly report due to issues with its auditor PwC, raising significant concerns regarding financial reporting reliability.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -320652,9 +320652,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3524,
-    "news_picked_today": 671,
-    "news_dropped_today": 2853
+    "news_seen_today": 3546,
+    "news_picked_today": 674,
+    "news_dropped_today": 2872
   },
   "book_momentum": {
     "live_count": 8,
