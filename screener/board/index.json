@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T02:53:47Z",
+  "generated_at": "2026-12-05T02:54:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-100",
@@ -279345,6 +279345,75 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-c06eab7f53a2",
+      "idea_version": "IDEAV-c53f0a839fa6b35e",
+      "idea_version_started_at": "2026-12-05T02:54:16Z",
+      "ticker": "CLBT",
+      "company": "Cellebrite DI Ltd.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A new Schedule 13D filing indicates a significant stake acquisition or activist intent by a major shareholder, which often precedes demands for capital returns or strategic changes.",
+      "why_now": "The 13D filing was made public on December 5, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 72,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9c60b2e648c0"
+      ],
+      "primary_source_event_id": "EVT-9c60b2e648c0",
+      "source_headlines": [
+        "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)"
+      ],
+      "source_headline": "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1854587/000091957426008372/0000919574-26-008372-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-05T01:31:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T02:54:16Z",
+      "updated_at": "2026-12-05T02:54:16Z",
+      "decay_at": "2026-12-06T13:31:17Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-2a1a6c5017ca",
       "idea_version": "IDEAV-2c2b937342cda5cc",
       "idea_version_started_at": "2026-12-05T00:43:46Z",
@@ -279694,6 +279763,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-a48ac49c07e7",
+      "idea_version": "IDEAV-2ee895dd4a105745",
+      "idea_version_started_at": "2026-12-05T02:54:16Z",
+      "ticker": "DAVA",
+      "company": "Endava plc",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Endava is delaying the approval of its annual accounts due to an internal accounting investigation, which typically precedes significant restatements or internal control disclosures.",
+      "why_now": "The delay was announced alongside the 2026 AGM scheduling on December 5, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ac9064fb057c"
+      ],
+      "primary_source_event_id": "EVT-ac9064fb057c",
+      "source_headlines": [
+        "Endava plc Schedules 2026 AGM but Delays Annual Accounts Approval Due to Accounting Investigation"
+      ],
+      "source_headline": "Endava plc Schedules 2026 AGM but Delays Annual Accounts Approval Due to Accounting Investigation",
+      "source_url": "https://www.nasdaq.com/articles/endava-plc-schedules-2026-agm-delays-annual-accounts-approval-due-accounting-investigation",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-05T01:10:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T02:54:16Z",
+      "updated_at": "2026-12-05T02:54:16Z",
+      "decay_at": "2026-12-06T13:10:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b6929ecf22f6",
       "idea_version": "IDEAV-5b283e0f5330681a",
       "idea_version_started_at": "2026-12-04T14:54:51Z",
@@ -279828,6 +279967,76 @@
       "surfaced_at": "2026-12-04T09:49:58Z",
       "updated_at": "2026-12-04T09:49:58Z",
       "decay_at": "2026-12-05T09:19:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-9ac2da82d75e",
+      "idea_version": "IDEAV-d7be1fcc731326c3",
+      "idea_version_started_at": "2026-12-05T02:54:16Z",
+      "ticker": "NMTC",
+      "company": "NeuroOne Medical Technologies Corporation",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has received a formal notice of delisting from Nasdaq, which typically triggers forced selling by institutional holders and severely limits future capital raising.",
+      "why_now": "The notice was received and reported on December 5, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0c4541db409b"
+      ],
+      "primary_source_event_id": "EVT-0c4541db409b",
+      "source_headlines": [
+        "NeuroOne Medical Technologies Corporation Received Notice of Delisting from Nasdaq"
+      ],
+      "source_headline": "NeuroOne Medical Technologies Corporation Received Notice of Delisting from Nasdaq",
+      "source_url": "https://www.nasdaq.com/articles/neuroone-medical-technologies-corporation-received-notice-delisting-nasdaq",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-05T01:38:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T02:54:16Z",
+      "updated_at": "2026-12-05T02:54:16Z",
+      "decay_at": "2026-12-06T13:38:33Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -280829,6 +281038,77 @@
       "surfaced_at": "2026-12-03T11:07:13Z",
       "updated_at": "2026-12-04T10:58:44Z",
       "decay_at": "2026-12-05T06:38:29Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-5e9553127804",
+      "idea_version": "IDEAV-d40ee64aa42e60d1",
+      "idea_version_started_at": "2026-12-05T02:54:16Z",
+      "ticker": "KBR",
+      "company": "KBR, Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The closing of a $500 million debt offering specifically to fund the spin-off of Trinzic, Inc. moves the company closer to a sum-of-the-parts valuation unlock.",
+      "why_now": "The notes offering closed on December 5, 2026, providing the necessary liquidity for the strategic separation.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f1b908287c53"
+      ],
+      "primary_source_event_id": "EVT-f1b908287c53",
+      "source_headlines": [
+        "KBR, Inc. Subsidiary Closes $500.0 million Senior Notes Offering to Support Planned Spin-Off of Trinzic, Inc."
+      ],
+      "source_headline": "KBR, Inc. Subsidiary Closes $500.0 million Senior Notes Offering to Support Planned Spin-Off of Trinzic, Inc.",
+      "source_url": "https://www.nasdaq.com/articles/kbr-inc-subsidiary-closes-5000-million-senior-notes-offering-support-planned-spin-trinzic",
+      "source_name": "Nasdaq",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-05T01:10:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T02:54:16Z",
+      "updated_at": "2026-12-05T02:54:16Z",
+      "decay_at": "2026-12-06T13:10:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -282141,76 +282421,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-6f9fa5492bbb",
-      "idea_version": "IDEAV-25b9fff34d96dc6e",
-      "idea_version_started_at": "2026-12-02T04:33:08Z",
-      "ticker": "NIO",
-      "company": "Nio Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued weak Q4 guidance and faces significant cost pressures, signaling a deterioration in margins and cash flow visibility.",
-      "why_now": "The guidance update was released on 2026-12-02, triggering a sharp market reaction.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b706b9d95390"
-      ],
-      "primary_source_event_id": "EVT-b706b9d95390",
-      "source_headlines": [
-        "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh"
-      ],
-      "source_headline": "Nio plunges 10% in Hong Kong as weak Q4 guidance and cost pressures weigh",
-      "source_url": "https://cnevpost.com/2026/12/02/nio-plunges-hk-weak-q4-guidance-cost-pressures/",
-      "source_name": "CnEVPost",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T02:45:40Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T04:33:08Z",
-      "updated_at": "2026-12-02T04:33:08Z",
-      "decay_at": "2026-12-03T14:45:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-a64262a5c954",
       "idea_version": "IDEAV-a94838eb45071902",
       "idea_version_started_at": "2026-12-03T13:45:12Z",
@@ -282930,9 +283140,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 518,
+    "total_count": 517,
     "shown_count": 498,
-    "hidden_count": 20,
+    "hidden_count": 19,
     "side_counts": {
       "long": {
         "total_count": 262,
@@ -282940,23 +283150,23 @@
         "hidden_count": 12
       },
       "short": {
-        "total_count": 258,
+        "total_count": 257,
         "shown_count": 250,
-        "hidden_count": 8
+        "hidden_count": 7
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2371,
-      "oldest_retained_at": "2026-11-10T13:17:00Z",
+      "evicted_count": 2372,
+      "oldest_retained_at": "2026-11-10T14:04:32Z",
       "side_counts": {
         "long": {
           "evicted_count": 1500,
           "oldest_retained_at": "2026-11-13T20:07:13Z"
         },
         "short": {
-          "evicted_count": 873,
-          "oldest_retained_at": "2026-11-10T13:17:00Z"
+          "evicted_count": 874,
+          "oldest_retained_at": "2026-11-10T14:04:32Z"
         }
       }
     },
@@ -284426,8 +284636,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-03T14:45:40Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-05T02:54:36Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -319976,8 +320186,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2923,
-    "live_count": 33,
+    "surfaced_total": 2927,
+    "live_count": 37,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
