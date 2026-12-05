@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-05T00:07:30Z",
+  "generated_at": "2026-12-05T00:12:17Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-020",
+      "headline": "Nvidia misses an SEC deadline for a quarterly report as it investigates Jensen Huangs affairs",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs-11796429115578.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:05:15Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Nvidia missed a regulatory filing deadline while investigating executive affairs, raising governance and compliance concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia missed a regulatory filing deadline while investigating executive affairs, raising governance and compliance concerns.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-002",
       "headline": "Nvidia’s Board To Probe Jensen Huang, Delays 10-Q Filing",
@@ -644,6 +694,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-021",
+      "headline": "Bitcoin plunges 20pc in 10 hours as encryption fears sweep market",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/currencies/bitcoin-plunges-20pc-in-10-hours-as-encryption-fears-sweep-market-20261205-p61k1l?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:06:11Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A 20% plunge in Bitcoin within 10 hours indicates a significant market-wide volatility event in the cryptocurrency sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "A 20% plunge in Bitcoin within 10 hours indicates a significant market-wide volatility event in the cryptocurrency sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-005",
       "headline": "SUI Group Appoints Chairman of the Board Marius Barnett as Chief Executive Officer | SUIG Stock News",
       "headline_en": null,
@@ -779,6 +872,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-023",
+      "headline": "Saudi Arabia says it destroyed ballistic missile launched by Yemen's Houthis towards Riyadh region",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/west-asia/saudi-arabia-says-it-destroyed-ballistic-missile-launched-by-yemens-houthis-towards-riyadh-region-4242846",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T23:55:18Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A ballistic missile attack on Riyadh by Houthi forces is a significant military escalation in the Middle East.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "A ballistic missile attack on Riyadh by Houthi forces is a significant military escalation in the Middle East.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-008",
       "headline": "Trump Says US Pilot OK After F-16 Crashes Near Strait of Hormuz",
       "headline_en": null,
@@ -804,6 +940,49 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-022",
+      "headline": "China fired satellite weapon at missile in unprecedented space test",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/news/2026/12/05/asia-pacific/china-satellite-weapon-missile/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-04T23:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "An unprecedented space weapon test by China represents a significant geopolitical escalation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "An unprecedented space weapon test by China represents a significant geopolitical escalation.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -318330,7 +318509,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5666,
+    "inbox_unconsumed": 5670,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -318339,9 +318518,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 83,
-    "news_picked_today": 19,
-    "news_dropped_today": 64
+    "news_seen_today": 97,
+    "news_picked_today": 23,
+    "news_dropped_today": 74
   },
   "book_momentum": {
     "live_count": 8,
