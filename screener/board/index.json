@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T03:57:13Z",
+  "generated_at": "2026-12-05T04:07:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-119",
@@ -1579,6 +1579,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-120",
+      "headline": "Nvidia CEO accused of ‘willful blindness’ after transcript released",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/5/nvidia-ceo-accused-of-willful-blindness-after-transcript-released?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-05T03:48:59Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Allegations of willful blindness against the CEO of a mega-cap company create potential legal and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Allegations of willful blindness against the CEO of a mega-cap company create potential legal and reputational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-096",
       "headline": "Full House Resorts, Inc. Receives Nasdaq Listing Deficiency Notices",
       "headline_en": null,
@@ -1912,55 +1961,6 @@
       "companies": [
         {
           "name": "Faraday Future Intelligent Electric Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-040",
-      "headline": "Shuttle Pharmaceuticals Holdings, Inc. Announces Receipt of Nasdaq Noncompliance Letter",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/shuttle-pharmaceuticals-holdings-inc-announces-receipt-nasdaq-noncompliance-letter",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:09:04Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Receipt of a Nasdaq noncompliance letter indicates potential delisting risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Receipt of a Nasdaq noncompliance letter indicates potential delisting risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shuttle Pharmaceuticals Holdings, Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -320350,9 +320350,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 738,
-    "news_picked_today": 190,
-    "news_dropped_today": 548
+    "news_seen_today": 748,
+    "news_picked_today": 192,
+    "news_dropped_today": 556
   },
   "book_momentum": {
     "live_count": 8,
