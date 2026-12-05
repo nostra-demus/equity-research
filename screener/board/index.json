@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T19:47:25Z",
+  "generated_at": "2026-12-05T19:53:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-214",
@@ -280699,6 +280699,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-03014f76e3f0",
+      "idea_version": "IDEAV-67e398d58bfba4a8",
+      "idea_version_started_at": "2026-12-05T19:52:57Z",
+      "ticker": "SHT.TO",
+      "company": "Sherritt International",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Sherritt International is receiving a C$50 million lifeline, indicating severe financial distress and a high risk of default due to sanctions.",
+      "why_now": "The company is actively seeking and receiving a lifeline to survive, highlighting an immediate crisis.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-79513cd46e48"
+      ],
+      "primary_source_event_id": "EVT-79513cd46e48",
+      "source_headlines": [
+        "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions"
+      ],
+      "source_headline": "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions",
+      "source_url": "https://www.livemint.com/companies/sherritt-gets-c-50-million-lifeline-to-survive-cuba-sanctions-11796499381573.html",
+      "source_name": "Mint",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-05T19:36:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T19:52:57Z",
+      "updated_at": "2026-12-05T19:52:57Z",
+      "decay_at": "2026-12-07T07:36:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b6929ecf22f6",
       "idea_version": "IDEAV-bfbc5d1bc245092f",
       "idea_version_started_at": "2026-12-05T16:42:24Z",
@@ -320702,8 +320775,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2943,
-    "live_count": 41,
+    "surfaced_total": 2944,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -320722,9 +320795,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3580,
+    "news_seen_today": 3592,
     "news_picked_today": 681,
-    "news_dropped_today": 2899
+    "news_dropped_today": 2911
   },
   "book_momentum": {
     "live_count": 8,
