@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T13:38:32Z",
+  "generated_at": "2026-12-05T13:43:38Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-191",
+      "headline": "IOC approves four projects worth ₹16,659 crore",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/ioc-approves-four-projects-worth-16659-crore/article71780810.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T13:35:34Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Indian Oil Corporation approved four projects worth ₹16,659 crore, representing a significant capital expenditure commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Indian Oil Corporation approved four projects worth ₹16,659 crore, representing a significant capital expenditure commitment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indian Oil Corporation",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-190",
       "headline": "Trump Said $365 Billion. TSMC Says Its Arizona Investment Is Still $265 Billion",
@@ -1918,49 +1967,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-127",
-      "headline": "At least two Australians among miners taken hostage in Pakistan – reports",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/australia-news/2026/dec/05/at-least-two-australians-among-miners-taken-hostage-in-pakistan-reports-ntwnfb",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T04:28:23Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "The hostage situation involving miners in Pakistan represents a severe operational and geopolitical risk for the involved entities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The hostage situation involving miners in Pakistan represents a severe operational and geopolitical risk for the involved entities.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -320422,9 +320428,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2617,
-    "news_picked_today": 498,
-    "news_dropped_today": 2119
+    "news_seen_today": 2625,
+    "news_picked_today": 500,
+    "news_dropped_today": 2125
   },
   "book_momentum": {
     "live_count": 8,
