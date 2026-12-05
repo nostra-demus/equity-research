@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:28:12Z",
+  "generated_at": "2026-12-05T14:28:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-195",
@@ -280128,6 +280128,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-1599e03dbe83",
+      "idea_version": "IDEAV-d22a9287002dbebb",
+      "idea_version_started_at": "2026-12-05T14:28:37Z",
+      "ticker": "ACHR",
+      "company": "Archer Aviation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Laying off 20% of its workforce immediately after closing a deal with Boeing signals severe underlying cost distress and execution hurdles for the eVTOL developer.",
+      "why_now": "Workforce reduction reported on December 5, 2026, just days after the Boeing transaction closed.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f30c02575cc1"
+      ],
+      "primary_source_event_id": "EVT-f30c02575cc1",
+      "source_headlines": [
+        "Archer Aviation Is Laying Off 20% of Its Workforce Days After Closing Its Boeing Deal"
+      ],
+      "source_headline": "Archer Aviation Is Laying Off 20% of Its Workforce Days After Closing Its Boeing Deal",
+      "source_url": "https://247wallst.com/investing/2026/12/05/archer-aviation-is-laying-off-20-of-its-workforce-days-after-closing-its-boeing-deal/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-05T14:13:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T14:28:37Z",
+      "updated_at": "2026-12-05T14:28:37Z",
+      "decay_at": "2026-12-07T02:13:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-15f90cb30136",
       "idea_version": "IDEAV-7fb66cdf2ff077f4",
       "idea_version_started_at": "2026-12-05T03:47:52Z",
@@ -320569,8 +320639,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2940,
-    "live_count": 40,
+    "surfaced_total": 2941,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
