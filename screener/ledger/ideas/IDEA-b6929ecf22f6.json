@@ -1,33 +1,35 @@
 {
   "idea_id": "IDEA-b6929ecf22f6",
-  "idea_version": "IDEAV-5b283e0f5330681a",
-  "idea_version_started_at": "2026-12-04T14:54:51Z",
+  "idea_version": "IDEAV-bfbc5d1bc245092f",
+  "idea_version_started_at": "2026-12-05T16:42:24Z",
   "ticker": "FFIV",
-  "company": "F5",
+  "company": "F5 Inc",
   "exchange": "NASDAQ",
-  "ticker_verified": true,
-  "listing_verified": true,
+  "ticker_verified": false,
+  "listing_verified": false,
   "liquidity_verified": false,
-  "listing_verification_source": "yahoo_symbol_directory",
+  "listing_verification_source": null,
   "direction": "long",
   "pair_with": null,
-  "reason": "The acquisition of Zenity for $700 million expands F5's security capabilities, and the concurrent raise in FY27 revenue guidance suggests management sees immediate accretive value.",
-  "why_now": "The guidance raise and acquisition announcement occurred on 2026-12-04.",
-  "conviction": 70,
+  "reason": "F5 Inc is acquiring Zenity for $900 million, which is expected to enhance its security offerings for AI agents.",
+  "why_now": "The deal was announced on December 5, 2026.",
+  "conviction": 60,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 66,
+  "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
-    "specificity": 15,
+    "impact": 19,
+    "specificity": 7,
     "timing": 10,
-    "expression": 7,
+    "expression": 0,
     "corroboration": 0,
     "learning_adjustment": 0
   },
-  "trade_readiness": "needs_data",
+  "trade_readiness": "watch_only",
   "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
     "live liquidity",
     "dated catalyst",
     "independent confirmation",
@@ -47,17 +49,17 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-fdeae0c6e6c1"
+    "EVT-e7cb82f0a66f"
   ],
-  "primary_source_event_id": "EVT-fdeae0c6e6c1",
+  "primary_source_event_id": "EVT-e7cb82f0a66f",
   "source_headlines": [
-    "F5 To Acquire Zenity For Around $700 Mln; Raises FY27 Revenue Outlook"
+    "F5’s $900 Million Zenity Deal Is a Bet That AI Agents Need Bodyguards"
   ],
-  "source_headline": "F5 To Acquire Zenity For Around $700 Mln; Raises FY27 Revenue Outlook",
-  "source_url": "https://www.nasdaq.com/articles/f5-acquire-zenity-around-700-mln-raises-fy27-revenue-outlook",
-  "source_name": "Nasdaq",
+  "source_headline": "F5’s $900 Million Zenity Deal Is a Bet That AI Agents Need Bodyguards",
+  "source_url": "https://247wallst.com/investing/2026/12/05/f5s-900-million-zenity-deal-is-a-bet-that-ai-agents-need-bodyguards/",
+  "source_name": "24/7 Wall St.",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-04T05:15:50Z",
+  "newest_source_at": "2026-12-05T16:27:29Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +67,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-04T14:54:51Z",
-  "updated_at": "2026-12-04T14:54:51Z",
-  "decay_at": "2026-12-05T17:15:50Z",
+  "updated_at": "2026-12-05T16:42:24Z",
+  "decay_at": "2026-12-07T04:27:29Z",
   "status": "live",
   "promoted_signal_id": null
 }
