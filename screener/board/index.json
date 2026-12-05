@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T09:54:16Z",
+  "generated_at": "2026-12-05T09:57:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-173",
@@ -1347,6 +1347,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-174",
+      "headline": "Indian-flagged MT DESH VIRAAT carrying 33 Indians targeted in UAE attack, crew reported safe",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/world/indian-flagged-mt-desh-viraat-carrying-33-indians-targeted-in-uae-attack-crew-reported-safe/article71780416.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T09:52:27Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "An Indian-flagged vessel was targeted in a hostile attack in the UAE, representing a significant geopolitical and operational risk to maritime shipping.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "An Indian-flagged vessel was targeted in a hostile attack in the UAE, representing a significant geopolitical and operational risk to maritime shipping.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shipping Corporation of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-133",
       "headline": "Two people killed and at least 11 wounded in Russian missile attack on Kyiv",
       "headline_en": null,
@@ -1912,61 +1961,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-074",
-      "headline": "KBR, Inc. Subsidiary Closes $500.0 million Senior Notes Offering to Support Planned Spin-Off of Trinzic, Inc.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/kbr-inc-subsidiary-closes-5000-million-senior-notes-offering-support-planned-spin-trinzic",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:10:06Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "KBR completed a $500 million debt offering to facilitate the spin-off of Trinzic, Inc.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "KBR completed a $500 million debt offering to facilitate the spin-off of Trinzic, Inc.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KBR, Inc.",
-          "ticker": "KBR",
-          "listing_country": "US"
-        },
-        {
-          "name": "Trinzic, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320422,9 +320416,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1812,
-    "news_picked_today": 376,
-    "news_dropped_today": 1436
+    "news_seen_today": 1829,
+    "news_picked_today": 377,
+    "news_dropped_today": 1452
   },
   "book_momentum": {
     "live_count": 8,
