@@ -1,6 +1,105 @@
 {
-  "generated_at": "2026-12-05T12:07:58Z",
+  "generated_at": "2026-12-05T12:12:20Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-183",
+      "headline": "Coal India board approves bringing in ₹6,254 crore equity for coal gasification project",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/coal-india-board-approves-bringing-in-6254-crore-equity-for-coal-gasification-project/article71780583.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T12:02:13Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Coal India approved a major capital expenditure of ₹6,254 crore for a coal gasification project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Coal India approved a major capital expenditure of ₹6,254 crore for a coal gasification project.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coal India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-182",
+      "headline": "Reko Diq attack: Can Pakistan protect its biggest mining bet?",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news-analysis/2026/12/5/reko-diq-attack-can-pakistan-protect-its-biggest-mining-bet?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-05T11:55:42Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A militant attack on the Reko Diq mining project threatens the security and viability of a major multi-billion dollar investment in Pakistan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A militant attack on the Reko Diq mining project threatens the security and viability of a major multi-billion dollar investment in Pakistan.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-181",
       "headline": "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
@@ -1860,104 +1959,6 @@
           "name": "Baseten",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-159",
-      "headline": "Airworthiness Directives; Airbus SAS Airplanes",
-      "headline_en": null,
-      "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24753/airworthiness-directives-airbus-sas-airplanes",
-      "source_name": "Federal Register — Latest Documents",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-07T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Airworthiness directives mandate inspections or repairs that can impact operational costs and fleet availability for Airbus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Airworthiness directives mandate inspections or repairs that can impact operational costs and fleet availability for Airbus.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Airbus",
-          "ticker": null,
-          "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-052",
-      "headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006410/0001062993-26-006410-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-05T00:38:33Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Saba Capital Management filed a Schedule 13D/A, indicating a change in their significant stake in a subject company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Saba Capital Management filed a Schedule 13D/A, indicating a change in their significant stake in a subject company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saba Capital Management, L.P.",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "unknown",
@@ -320561,9 +320562,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2281,
-    "news_picked_today": 448,
-    "news_dropped_today": 1833
+    "news_seen_today": 2300,
+    "news_picked_today": 454,
+    "news_dropped_today": 1846
   },
   "book_momentum": {
     "live_count": 8,
