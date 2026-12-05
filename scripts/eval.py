@@ -21,6 +21,7 @@ from overdue_checks import (
     load_run_reviews as _load_run_reviews,
     eval_aw_kill_criteria_overdue as _overdue_aw_kill_criteria_overdue,
     eval_br_forecast_resolution_reversal,
+    eval_bs_thesis_status_adjudication,
 )
 scope = (sys.argv[1] if len(sys.argv)>1 else "").strip() or "all"
 today = subprocess.check_output(["date","+%F"]).decode().strip()
@@ -3573,6 +3574,41 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BR malformed -> {_mf!r} (want None)")
         if not ok: bad+=1
 
+    # ---- check BS: an on-track/confirmed thesis_status must adjudicate its own falsified forecasts (§3) ----
+    def _bsR(date,status,rows,base=None,win="90d"): return {"review_date":date,"review_window":win,"thesis_status":status,"forecast_results":rows,"_basename":base or f"{date}_{win}_decision_review.json"}
+    _F={"prediction":"EPS beats","status":"falsified"}; _C={"prediction":"Rev beats","status":"confirmed"}
+    _FA=dict(_F,thesis_status_adjudication={"reason":"peripheral quarterly miss; the 12m net-cash thesis is untouched"})
+    # (reviews, want_total, want_unacknowledged, must-contain, must-NOT-contain)
+    bscases=[
+        ([_bsR("2026-10-01","on-track",[_C,_F])],1,1,["'on-track'","EPS beats","no thesis_status_adjudication"],[]),
+        ([_bsR("2026-10-01","Confirmed",[_F,dict(_F,prediction="Margin holds")])],2,2,["'confirmed'","Margin holds"],[]),
+        ([_bsR("2026-10-01","on-track",[_C,_FA])],1,0,["adjudicated via thesis_status_adjudication"],["no thesis_status_adjudication"]),
+        ([_bsR("2026-10-01","on-track",[dict(_F,thesis_status_adjudication={"reason":"  "})])],1,1,["no thesis_status_adjudication"],[]),
+        ([_bsR("2026-10-01","at-risk",[_F])],0,0,[],["falsified"]),
+        ([_bsR("2026-10-01","broken",[_F])],0,0,[],["falsified"]),
+        ([_bsR("2026-10-01","on-track",[_C,{"prediction":"x","status":"still open"}])],0,0,[],["falsified"]),
+        # only the LATEST standing review is checked: an older on-track miss later downgraded is history
+        ([_bsR("2026-09-01","on-track",[_F]),_bsR("2026-10-01","at-risk",[_F])],0,0,[],["falsified"]),
+        ([_bsR("2026-09-01","at-risk",[_F]),_bsR("2026-10-01","on-track",[_F])],1,1,["2026-10-01_90d"],[]),
+        # same-day _v2 correction stands over _v1
+        ([_bsR("2026-10-01","on-track",[_F],"2026-10-01_90d_decision_review.json"),_bsR("2026-10-01","at-risk",[_F],"2026-10-01_90d_decision_review_v2.json")],0,0,[],["falsified"]),
+        ([_bsR("2026-10-01","at-risk",[_F],"2026-10-01_90d_decision_review.json"),_bsR("2026-10-01","on-track",[_F],"2026-10-01_90d_decision_review_v2.json")],1,1,["_v2.json"],[]),
+        # malformed rows / reviews → ignored, never crash
+        (["junk",_bsR("2026-10-01","on-track",[5,None,{"status":"falsified"}])],1,1,["<unnamed forecast>"],[]),
+        ([_bsR("2026-10-01","on-track","nope")],0,0,[],[]),
+        ([],0,0,[],[]),
+    ]
+    for _rv,_nf,_nu,_must,_mustnot in bscases:
+        got=eval_bs_thesis_status_adjudication(_rv) or []
+        j="\n".join(f["description"] for f in got)
+        nunack=sum(1 for f in got if not f.get("acknowledged"))
+        ok=len(got)==_nf and nunack==_nu and all(m in j for m in _must) and not any(m in j for m in _mustnot)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BS -> {len(got)} finding(s), {nunack} unadjudicated (want {_nf}/{_nu})")
+        if not ok: bad+=1
+    ok=eval_bs_thesis_status_adjudication("x") is None
+    print(("  [ok] " if ok else "  [BAD] ")+"BS malformed -> None")
+    if not ok: bad+=1
+
     # ---- check AW: a kill criterion whose own monitor event ELAPSED and was never checked (advisory) ----
     _aw_open      = {"criterion":"c1","monitor":"FY2026 results release (~March 2027)"}
     _aw_iso       = {"criterion":"c2","monitor":"resolves 2026-07-22"}
@@ -5764,6 +5800,18 @@ for drp in runs:
                              "read and why it changed (a §20 error class), or carry the prior status forward; "
                              "run /research:review-decisions to adjudicate; informational only, does not affect "
                              "pass/gate_eligible/suite_pass"})
+    # BS: the LATEST review calls the thesis on-track/confirmed while its own forecast_results marks a
+    # forecast falsified, with no thesis_status_adjudication naming why the miss does not overturn it
+    # (§3 adjudicate the number that disagrees, by name; `confirmed` is a claim about evidence strength).
+    # thesis_status is what /research:calibrate, the pre-mortem audit and research memory consume. ADVISORY
+    # by construction like AS/AW/BR: reviews are the data stream (§25). See overdue_checks.py check-BS block.
+    _bsr=[f for f in (eval_bs_thesis_status_adjudication(_load_run_reviews(run)) or []) if not f.get("acknowledged")]
+    if _bsr:
+        retro.append({"check":"BS_thesis_status_adjudication","status":"DUE","detail":"; ".join(f["description"] for f in _bsr),
+                      "note":"the latest outcome review's thesis_status ignores a forecast it marks falsified — "
+                             "the next /research:review-decisions must either change the status or add "
+                             "thesis_status_adjudication.reason on that row (§3); informational only, does not "
+                             "affect pass/gate_eligible/suite_pass"})
     # AW: kill criteria whose own named monitor event has ELAPSED, with no outcome review on file.
     # Advisory by construction — same reason as AS: overdue-ness is the calendar, not a defect in the run.
     _awr=eval_aw_kill_criteria_overdue(ddte,d.get("kill_criteria"),TODAY)
@@ -5911,6 +5959,9 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bq_forecast_s
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/review-decisions.md", []).append("settles_on")
+# Check BS — the review-time rule that an on-track/confirmed thesis_status adjudicates its own falsified rows.
+FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["thesis_status_adjudication", "Check **BS**"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["thesis_status_adjudication", "Check BS"]
 jchecks=[]
 for jf,subs in FRAMEWORK_CONTRACTS.items():
     try: jtxt=open(jf).read()

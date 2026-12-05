@@ -4,7 +4,9 @@ reversal): CLAUDE.md §19 — "a forecast that cannot be checked later is not a 
 must be able to learn from being wrong" — §8, which holds a kill criterion to the same discipline ("a
 required test the thesis must survive," not a closing caveat), and §3/§20, which forbid a later review
 silently reversing an earlier confirmed/falsified verdict (a changed verdict is an error to CLASSIFY and
-own, never to erase).
+own, never to erase). Check BS holds the review's one-word `thesis_status` to the same §3 rule: an
+`on-track`/`confirmed` status must name, on the row, why each forecast the review itself marks `falsified`
+does not overturn it.
 
 Side-effect-free, importable, doctrine logic — extracted from `scripts/eval.py` so the SAME
 detection functions can run in more than one place, the same closure already done for the §10
@@ -340,16 +342,8 @@ def eval_br_forecast_resolution_reversal(forecast_ledger, reviews):
         return None
     fl = forecast_ledger or []
     n, by_text, by_sentence = _sentence_indexes(fl)
-    revs = [r for r in reviews if isinstance(r, dict)]
     # Collapse same-date/same-window correction versions to the highest _vN (the standing review).
-    revs.sort(key=lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
-                             str(r.get("_basename") or "")))
-    standing = {}
-    for r in revs:
-        standing[(str(r.get("review_date") or ""), _review_norm(r.get("review_window")))] = r
-    srevs = sorted(standing.values(),
-                   key=lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
-                                  str(r.get("_basename") or "")))
+    srevs = _standing_reviews(reviews)
     last_dir = {}  # ledger index -> (directional status, review_date) most recently recorded
     findings = []
     for r in srevs:
@@ -378,6 +372,72 @@ def eval_br_forecast_resolution_reversal(forecast_ledger, reviews):
                                  "to_status": st, "to_date": date or None, "acknowledged": ack,
                                  "description": desc})
             last_dir[i] = (st, date)
+    return findings
+
+def _standing_reviews(reviews):
+    """The STANDING reviews, oldest first: among same (review_date, review_window) only the highest
+    `_vN` correction survives (the append-only correction mechanism). Shared by checks BR and BS."""
+    revs = [r for r in reviews if isinstance(r, dict)]
+    key = lambda r: (str(r.get("review_date") or ""), _review_version(r.get("_basename")),
+                     str(r.get("_basename") or ""))
+    standing = {}
+    for r in sorted(revs, key=key):
+        standing[(str(r.get("review_date") or ""), _review_norm(r.get("review_window")))] = r
+    return sorted(standing.values(), key=key)
+
+# ── Check BS — the thesis status adjudicates its own falsified forecasts (§3) ─────────────────────────
+# `thesis_status` is the one-word verdict every downstream reader consumes: /research:calibrate reads the
+# LATEST review's status, the pre-mortem audit-of-the-auditor grades `confirmed` as vindication, and the
+# research memory stores it as the episode outcome. Nothing tied that word to the review's OWN forecast
+# results, so a review could record a forecast `falsified` and still call the thesis `on-track` or even
+# `confirmed` without a word on why (committed: EMAAR_2026-07-10's 30d review — `confirmed` at 30 days
+# with its one earnings forecast falsified and four of six still open; NHY_2026-07-19's 90d review —
+# `on-track` with two of four resolved forecasts falsified). CLAUDE.md §3: "adjudicate the number that
+# disagrees, by name", and `confirmed` is a claim about evidence strength. A falsified forecast does not
+# have to change the status — a peripheral miss can leave the core thesis intact — but the review must
+# SAY so on the row: `thesis_status_adjudication: {reason}`. Only the latest standing review is checked:
+# it is the one the calibrator, the memory and the next reviewer read, and the only one a new review can fix
+# (earlier reviews are append-only history). Advisory by construction, exactly like AS/AW/BR.
+_BS_FAVOURABLE = ("on-track", "confirmed")
+
+def _bs_adjudicated(row):
+    adj = row.get("thesis_status_adjudication") if isinstance(row, dict) else None
+    reason = adj.get("reason") if isinstance(adj, dict) else None
+    return isinstance(reason, str) and any(ch.isalnum() for ch in reason)
+
+def eval_bs_thesis_status_adjudication(reviews):
+    """Check BS. Returns None (reviews absent/malformed → inapplicable) or a list of findings for the
+    LATEST standing review: one per `forecast_results` row the review itself marks `falsified` while its
+    `thesis_status` is `on-track` or `confirmed`. Pure — no clock, no I/O. Each finding:
+
+        {review, review_date, thesis_status, prediction, acknowledged, description}
+
+    `acknowledged` is True when the row carries `thesis_status_adjudication` with a non-empty `reason`
+    (the review named the disagreeing forecast and said why it does not overturn the status — §3). Only
+    unacknowledged findings are defects; a human judges whether a given reason is sound."""
+    if not isinstance(reviews, list):
+        return None
+    srevs = _standing_reviews(reviews)
+    if not srevs:
+        return []
+    r = srevs[-1]
+    status = _review_norm(r.get("thesis_status"))
+    rows = r.get("forecast_results")
+    if status not in _BS_FAVOURABLE or not isinstance(rows, list):
+        return []
+    name = str(r.get("_basename") or r.get("review_date") or "latest review")
+    findings = []
+    for row in rows:
+        if not isinstance(row, dict) or _review_norm(row.get("status")) != "falsified":
+            continue
+        ack = _bs_adjudicated(row)
+        pred = str(row.get("prediction") or row.get("forecast") or "<unnamed forecast>")[:110]
+        desc = f"{name}: thesis_status '{status}' while its own forecast_results marks '{pred}' falsified"
+        desc += (" (adjudicated via thesis_status_adjudication)" if ack
+                 else " with no thesis_status_adjudication — name why this miss does not overturn the "
+                      "status, or change the status (§3 adjudicate the number that disagrees)")
+        findings.append({"review": name, "review_date": r.get("review_date"), "thesis_status": status,
+                         "prediction": pred, "acknowledged": ack, "description": desc})
     return findings
 
 def _kc_monitor_text(entry):
