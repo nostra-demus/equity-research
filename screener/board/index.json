@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T14:02:34Z",
+  "generated_at": "2026-12-05T14:07:35Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-193",
+      "headline": "Indian Oil clears ₹16,649 crore investment in four projects, including green ammonia plant",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/indian-oil-clears-rs-16649-crore-investment-in-four-projects-green-ammonia-plant-20048942.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T13:57:19Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Indian Oil Corporation announced a major capital expenditure of ₹16,649 crore for four projects.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Indian Oil Corporation announced a major capital expenditure of ₹16,649 crore for four projects.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indian Oil Corporation",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-191",
       "headline": "IOC approves four projects worth ₹16,659 crore",
@@ -1918,55 +1967,6 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-168",
-      "headline": "Baloch separatists take hostages from Reko Diq copper mine in Pakistan",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/5-12-sv-baloch-separatists-take-miners-hostage-pakistan-riqo-diq?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-05T08:27:25Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "A security incident involving hostage-taking at the Reko Diq copper mine poses a significant operational and geopolitical risk to the project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "A security incident involving hostage-taking at the Reko Diq copper mine poses a significant operational and geopolitical risk to the project.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reko Diq",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -320357,9 +320357,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2706,
-    "news_picked_today": 516,
-    "news_dropped_today": 2190
+    "news_seen_today": 2727,
+    "news_picked_today": 520,
+    "news_dropped_today": 2207
   },
   "book_momentum": {
     "live_count": 8,
