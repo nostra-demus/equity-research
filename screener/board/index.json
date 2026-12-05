@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T11:47:16Z",
+  "generated_at": "2026-12-05T11:53:41Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-181",
+      "headline": "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
+      "headline_en": null,
+      "url": "https://www.al-monitor.com/originals/2026/12/militants-kill-5-barricks-pakistan-gold-mine-foreign-hostages-held-950-rescued",
+      "source_name": "Al-Monitor",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T11:46:26Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Militant attack at Barrick Gold's mine resulting in 5 deaths and hostage situation is a major operational and security risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Militant attack at Barrick Gold's mine resulting in 5 deaths and hostage situation is a major operational and security risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-176",
       "headline": "The $14-billion Capital Power deal shows how much global investors covet infrastructure",
@@ -1912,55 +1961,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-012",
-      "headline": "Occidental Petroleum Corporation Announces Early Tender Results and Upsize in Cash Tender Offers and Consent Solicitations for Certain of its Senior Notes and Debentures",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/occidental-petroleum-corporation-announces-early-tender-results-and-upsize-cash-tender",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T23:48:56Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Occidental Petroleum is upsizing its cash tender offer for senior notes and debentures, impacting its capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Occidental Petroleum is upsizing its cash tender offer for senior notes and debentures, impacting its capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Occidental Petroleum Corporation",
-          "ticker": "OXY",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320561,9 +320561,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2205,
-    "news_picked_today": 430,
-    "news_dropped_today": 1775
+    "news_seen_today": 2223,
+    "news_picked_today": 434,
+    "news_dropped_today": 1789
   },
   "book_momentum": {
     "live_count": 8,
