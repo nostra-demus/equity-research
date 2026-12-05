@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T09:48:30Z",
+  "generated_at": "2026-12-05T09:53:25Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-173",
+      "headline": "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/barrick-mining-confirms-attack-pakistans-reko-diq-project",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T09:23:53Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Barrick Gold confirmed an attack at its Reko Diq project in Pakistan, representing a significant operational and security risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Barrick Gold confirmed an attack at its Reko Diq project in Pakistan, representing a significant operational and security risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-172",
       "headline": "Militants Attack Reko Diq Mine In Pakistan, Take Hostages; 5 Reported Dead",
@@ -1918,55 +1967,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-161",
-      "headline": "Change in Rates and Classifications of General Applicability for Competitive Products",
-      "headline_en": null,
-      "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24730/change-in-rates-and-classifications-of-general-applicability-for-competitive-products",
-      "source_name": "Federal Register — Latest Documents",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-07T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Changes in rates and classifications for competitive products directly impact the revenue model for the USPS.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Changes in rates and classifications for competitive products directly impact the revenue model for the USPS.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "United States Postal Service",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -279277,77 +279277,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5f21e96f4405",
-      "idea_version": "IDEAV-edee2a19d09c3ad6",
-      "idea_version_started_at": "2026-12-04T13:23:43Z",
-      "ticker": "VEEV",
-      "company": "Veeva Systems",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a weak Q4 forecast projecting flat sales, signaling a significant deceleration in growth momentum.",
-      "why_now": "The guidance was released after hours on 2026-12-03, and the market is currently reacting to this negative outlook.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 73,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-53d682699334",
-        "EVT-706594df1056"
-      ],
-      "primary_source_event_id": "EVT-53d682699334",
-      "source_headlines": [
-        "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction",
-        "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction"
-      ],
-      "source_headline": "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction",
-      "source_url": "https://www.fool.com/investing/2026/12/03/veeva-stock-falls-7-after-hours-q4-forecast-calls-for-flat-sales-rapid-earnings-reaction/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-03T21:49:49Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T13:23:43Z",
-      "updated_at": "2026-12-04T13:23:43Z",
-      "decay_at": "2026-12-05T09:49:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c06eab7f53a2",
       "idea_version": "IDEAV-c53f0a839fa6b35e",
       "idea_version_started_at": "2026-12-05T02:54:16Z",
@@ -281943,6 +281872,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5f21e96f4405",
+      "idea_version": "IDEAV-edee2a19d09c3ad6",
+      "idea_version_started_at": "2026-12-04T13:23:43Z",
+      "ticker": "VEEV",
+      "company": "Veeva Systems",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a weak Q4 forecast projecting flat sales, signaling a significant deceleration in growth momentum.",
+      "why_now": "The guidance was released after hours on 2026-12-03, and the market is currently reacting to this negative outlook.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 73,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-53d682699334",
+        "EVT-706594df1056"
+      ],
+      "primary_source_event_id": "EVT-53d682699334",
+      "source_headlines": [
+        "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction",
+        "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction"
+      ],
+      "source_headline": "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction",
+      "source_url": "https://www.fool.com/investing/2026/12/03/veeva-stock-falls-7-after-hours-q4-forecast-calls-for-flat-sales-rapid-earnings-reaction/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T21:49:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T13:23:43Z",
+      "updated_at": "2026-12-04T13:23:43Z",
+      "decay_at": "2026-12-05T09:49:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-73cafaeaad3a",
       "idea_version": "IDEAV-5d37c97fc61efe00",
       "idea_version_started_at": "2026-12-04T09:49:58Z",
@@ -283357,9 +283357,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 520,
+    "total_count": 521,
     "shown_count": 498,
-    "hidden_count": 22,
+    "hidden_count": 23,
     "side_counts": {
       "long": {
         "total_count": 265,
@@ -283367,9 +283367,9 @@
         "hidden_count": 15
       },
       "short": {
-        "total_count": 257,
+        "total_count": 258,
         "shown_count": 250,
-        "hidden_count": 7
+        "hidden_count": 8
       }
     },
     "retention": {
@@ -283388,6 +283388,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5f21e96f4405",
+        "idea_version": "IDEAV-edee2a19d09c3ad6",
+        "idea_version_started_at": "2026-12-04T13:23:43Z",
+        "ticker": "VEEV",
+        "company": "Veeva Systems",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a weak Q4 forecast projecting flat sales, signaling a significant deceleration in growth momentum.",
+        "why_now": "The guidance was released after hours on 2026-12-03, and the market is currently reacting to this negative outlook.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 73,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-53d682699334",
+          "EVT-706594df1056"
+        ],
+        "primary_source_event_id": "EVT-53d682699334",
+        "source_headlines": [
+          "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction",
+          "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction"
+        ],
+        "source_headline": "Veeva Stock Falls 7% After Hours; Q4 Forecast Calls for Flat Sales: Rapid Earnings Reaction",
+        "source_url": "https://www.fool.com/investing/2026/12/03/veeva-stock-falls-7-after-hours-q4-forecast-calls-for-flat-sales-rapid-earnings-reaction/?source=iedfolrf0000001",
+        "source_name": "The Motley Fool",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-03T21:49:49Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-04T13:23:43Z",
+        "updated_at": "2026-12-04T13:23:43Z",
+        "decay_at": "2026-12-05T09:49:49Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-05T09:49:49Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-73cafaeaad3a",
         "idea_version": "IDEAV-5d37c97fc61efe00",
@@ -320324,85 +320398,12 @@
         "archived_at": "2026-11-12T22:05:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1b7dc9255e43",
-        "idea_version": "IDEAV-32fb883f91b20407",
-        "idea_version_started_at": "2026-11-09T20:03:10Z",
-        "ticker": "SHFS",
-        "company": "SHF Holdings, Inc.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported Q3 losses alongside a proposed transaction and Series B share dilution, which will significantly increase the outstanding share count and pressure existing equity holders.",
-        "why_now": "The dilution and transaction details were disclosed in the Q3 2026 earnings filing on November 9, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d9fa772f1d9f"
-        ],
-        "primary_source_event_id": "EVT-d9fa772f1d9f",
-        "source_headlines": [
-          "SHF Holdings, Inc. Reports Q3 2026 Results, Details Proposed Opifex Transaction and Series B Dilution"
-        ],
-        "source_headline": "SHF Holdings, Inc. Reports Q3 2026 Results, Details Proposed Opifex Transaction and Series B Dilution",
-        "source_url": "https://www.nasdaq.com/articles/shf-holdings-inc-reports-q3-2026-results-details-proposed-opifex-transaction-and-series-b",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T19:18:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T20:03:10Z",
-        "updated_at": "2026-11-09T20:03:10Z",
-        "decay_at": "2026-11-11T07:18:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T19:23:17Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2935,
-    "live_count": 37,
+    "live_count": 36,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -320421,9 +320422,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1794,
-    "news_picked_today": 374,
-    "news_dropped_today": 1420
+    "news_seen_today": 1812,
+    "news_picked_today": 376,
+    "news_dropped_today": 1436
   },
   "book_momentum": {
     "live_count": 8,
