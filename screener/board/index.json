@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T10:07:06Z",
+  "generated_at": "2026-12-05T10:12:35Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-176",
+      "headline": "The $14-billion Capital Power deal shows how much global investors covet infrastructure",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-14-billion-capital-power-deal-shows-global-investors-covet/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T10:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Capital Power is involved in a $14 billion infrastructure deal, signaling significant capital deployment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Capital Power is involved in a $14 billion infrastructure deal, signaling significant capital deployment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capital Power",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-173",
       "headline": "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
@@ -1907,55 +1956,6 @@
       "companies": [
         {
           "name": "Destiny Tech100 Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-045",
-      "headline": "SCHEDULE 13D/A - BlackRock TCP Capital Corp. (0001370755) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1370755/000106299326006409/0001062993-26-006409-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-05T00:33:35Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "BlackRock TCP Capital Corp. is the subject of an amended 13D filing by an activist investor.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "BlackRock TCP Capital Corp. is the subject of an amended 13D filing by an activist investor.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BlackRock TCP Capital Corp.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -320416,9 +320416,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1849,
-    "news_picked_today": 381,
-    "news_dropped_today": 1468
+    "news_seen_today": 1874,
+    "news_picked_today": 386,
+    "news_dropped_today": 1488
   },
   "book_momentum": {
     "live_count": 8,
