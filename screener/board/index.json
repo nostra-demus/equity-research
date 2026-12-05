@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T05:38:27Z",
+  "generated_at": "2026-12-05T05:43:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-119",
@@ -847,6 +847,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-133",
+      "headline": "Two people killed and at least 11 wounded in Russian missile attack on Kyiv",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/5/two-killed-and-at-least-11-wounded-in-russian-missile-attack-on-kyiv?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-05T05:28:55Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A Russian missile attack on Kyiv represents a significant escalation in the ongoing geopolitical conflict, impacting regional risk sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A Russian missile attack on Kyiv represents a significant escalation in the ongoing geopolitical conflict, impacting regional risk sentiment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1896,55 +1939,6 @@
         {
           "name": "Full House Resorts, Inc.",
           "ticker": "FLL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-097",
-      "headline": "Nyxoah SA Receives NASDAQ Notification of Minimum Bid Price Deficiency Under Rule 5450(a)(1)",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/nyxoah-sa-receives-nasdaq-notification-minimum-bid-price-deficiency-under-rule-5450a1",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:48:37Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Receipt of a minimum bid price deficiency notice from Nasdaq is a material risk to listing status.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Receipt of a minimum bid price deficiency notice from Nasdaq is a material risk to listing status.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nyxoah SA",
-          "ticker": "NYXH",
           "listing_country": "US"
         }
       ],
@@ -320259,9 +320253,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 971,
-    "news_picked_today": 241,
-    "news_dropped_today": 730
+    "news_seen_today": 982,
+    "news_picked_today": 244,
+    "news_dropped_today": 738
   },
   "book_momentum": {
     "live_count": 8,
