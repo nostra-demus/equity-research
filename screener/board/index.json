@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:08:45Z",
+  "generated_at": "2026-12-05T01:12:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-066",
@@ -46,6 +46,61 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-069",
+      "headline": "Nvidia is probing its ex-sales chief for his relationship with a Super Micro exec, and delays 10-Q filing due to weaknesses in internal controls",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/04/nvidia-investigation-jay-puri-cenly-chen-jensen-alice-super-micro-computer/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:45:15Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Super Micro Computer is delaying its 10-Q filing due to internal control weaknesses and is under investigation regarding executive relationships.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Super Micro Computer is delaying its 10-Q filing due to internal control weaknesses and is under investigation regarding executive relationships.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Super Micro Computer",
+          "ticker": "SMCI",
+          "listing_country": "US"
+        },
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1909,55 +1964,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-041",
-      "headline": "BullFrog AI Holdings, Inc. Announces Effective Date of Reverse Split",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bullfrog-ai-holdings-inc-announces-effective-date-reverse-split",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:09:03Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Reverse stock split is a structural change often used to maintain listing compliance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Reverse stock split is a structural change often used to maintain listing compliance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BullFrog AI Holdings, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319388,9 +319394,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 286,
-    "news_picked_today": 73,
-    "news_dropped_today": 213
+    "news_seen_today": 290,
+    "news_picked_today": 75,
+    "news_dropped_today": 215
   },
   "book_momentum": {
     "live_count": 8,
