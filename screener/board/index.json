@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T12:33:28Z",
+  "generated_at": "2026-12-05T12:38:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-184",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-185",
+      "headline": "Welspun to add 10 cr towel-capacity in Gujarat; set to become world’s largest terry towel manuacturer",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/welspun-eyes-global-no-1-spot-in-home-textiles-next-year-adds-10-crore-towel-capacity-in-gujarat/article71780381.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T12:12:40Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Welspun is expanding capacity by 10 crore units, aiming to become the world's largest manufacturer in its segment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Welspun is expanding capacity by 10 crore units, aiming to become the world's largest manufacturer in its segment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Welspun",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1910,55 +1959,6 @@
           "name": "BEML",
           "ticker": "BEML",
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-084",
-      "headline": "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1854587/000091957426008372/0000919574-26-008372-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-05T01:31:17Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "A Schedule 13D filing indicates a significant new stake or activist position in Cellebrite DI Ltd.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A Schedule 13D filing indicates a significant new stake or activist position in Cellebrite DI Ltd.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cellebrite DI Ltd.",
-          "ticker": "CLBT",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mid",
@@ -320562,9 +320562,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2360,
-    "news_picked_today": 465,
-    "news_dropped_today": 1895
+    "news_seen_today": 2379,
+    "news_picked_today": 467,
+    "news_dropped_today": 1912
   },
   "book_momentum": {
     "live_count": 8,
