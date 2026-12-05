@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T08:12:54Z",
+  "generated_at": "2026-12-05T08:18:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-162",
@@ -1232,6 +1232,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-163",
+      "headline": "BEML's Mysuru division secures Rs 767.54-crore SPMB order",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/india/karnataka/mysuru/bemls-mysuru-division-secures-rs-76754-crore-spmb-order-4243117",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T07:59:35Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "BEML secured a significant new order worth Rs 767.54 crore, which directly impacts its revenue backlog.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "BEML secured a significant new order worth Rs 767.54 crore, which directly impacts its revenue backlog.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BEML",
+          "ticker": "BEML",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-084",
       "headline": "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)",
       "headline_en": null,
@@ -1907,55 +1956,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-098",
-      "headline": "Jensen Huang spy scandal: Energy Secretary Chris Wright says Nvidia CEO lost security clearance, unlikely to get it back",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/jensen-huang-spy-scandal-energy-secretary-chris-wright-says-nvidia-ceo-lost-security-clearance-unlikely-to-get-it-back-11796437127966.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T02:29:43Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "The US Energy Secretary reportedly stated that Nvidia CEO Jensen Huang has lost his security clearance, which could impact the company's government-related operations and management credibility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The US Energy Secretary reportedly stated that Nvidia CEO Jensen Huang has lost his security clearance, which could impact the company's government-related operations and management credibility.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320196,9 +320196,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1565,
-    "news_picked_today": 317,
-    "news_dropped_today": 1248
+    "news_seen_today": 1574,
+    "news_picked_today": 318,
+    "news_dropped_today": 1256
   },
   "book_momentum": {
     "live_count": 8,
