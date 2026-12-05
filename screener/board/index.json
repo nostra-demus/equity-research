@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-05T07:17:42Z",
+  "generated_at": "2026-12-05T07:23:26Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-146",
+      "headline": "Nvidia to delay SEC report in wake of Jensen Huang scandal",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/nvidia-to-delay-sec-report-in-wake-of-jensen-huang-scandal/article71780021.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T07:17:58Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Nvidia is delaying an SEC filing due to a scandal involving its CEO, creating significant governance and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia is delaying an SEC filing due to a scandal involving its CEO, creating significant governance and regulatory risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-139",
       "headline": "Samsung nears $15 billion deal for Modexus Solutions",
@@ -1889,55 +1939,6 @@
       "companies": [
         {
           "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-103",
-      "headline": "Amazon.com, Inc. Completes Offering of $13,000,000,000 of 0.75% Convertible Senior Notes due 2030",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/amazoncom-inc-completes-offering-13000000000-075-convertible-senior-notes-due-2030",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T02:38:35Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Amazon completed a $13 billion convertible note offering.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Amazon completed a $13 billion convertible note offering.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon.com, Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -320183,9 +320184,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1267,
-    "news_picked_today": 282,
-    "news_dropped_today": 985
+    "news_seen_today": 1275,
+    "news_picked_today": 285,
+    "news_dropped_today": 990
   },
   "book_momentum": {
     "live_count": 8,
