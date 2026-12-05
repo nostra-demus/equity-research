@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-05T08:37:11Z",
+  "generated_at": "2026-12-05T08:47:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-167",
+      "headline": "ITC in advanced talks to acquire Vahdam for ₹1,200 crore: Here’s all you need to know about the premium tea brand",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/itc-in-advanced-talks-to-acquire-vahdam-for-rs-1-200-crore-here-s-all-you-need-to-know-about-the-premium-tea-brand-11796459873008.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T08:44:15Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "ITC is in advanced talks to acquire Vahdam for ₹1,200 crore, representing a significant inorganic growth move.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ITC is in advanced talks to acquire Vahdam for ₹1,200 crore, representing a significant inorganic growth move.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ITC",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Vahdam",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-164",
       "headline": "Hon Hai Reports 49% Increase in Revenue on Sustained AI Demand",
@@ -1281,6 +1335,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-168",
+      "headline": "Baloch separatists take hostages from Reko Diq copper mine in Pakistan",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/5/5-12-sv-baloch-separatists-take-miners-hostage-pakistan-riqo-diq?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-05T08:27:25Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A security incident involving hostage-taking at the Reko Diq copper mine poses a significant operational and geopolitical risk to the project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "A security incident involving hostage-taking at the Reko Diq copper mine poses a significant operational and geopolitical risk to the project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reko Diq",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-127",
       "headline": "At least two Australians among miners taken hostage in Pakistan – reports",
       "headline_en": null,
@@ -1863,98 +1966,6 @@
           "listing_country": "RU"
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-027",
-      "headline": "OpenAI’s annualized revenue reportedly hovers at $50B",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:14:47Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Reported annualized revenue of $50 billion for a private company is a major data point for valuation and sector growth expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Reported annualized revenue of $50 billion for a private company is a major data point for valuation and sector growth expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OpenAI",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-141",
-      "headline": "Trump Takes Credit For Ending 2025 India-Pak Military Conflict Again, Says ‘300% Tariff’ Threat Did The Trick | Watch",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/trump-takes-credit-for-ending-2025-india-pak-military-conflict-again-says-300-tariff-threat-did-the-trick-watch",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T06:40:28Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Geopolitical conflict between India and Pakistan represents a major systemic risk to regional stability and market sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Geopolitical conflict between India and Pakistan represents a major systemic risk to regional stability and market sentiment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -280244,76 +280255,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-2e56bb035df5",
-      "idea_version": "IDEAV-1f17ad8e21451719",
-      "idea_version_started_at": "2026-12-04T13:23:43Z",
-      "ticker": "AEO",
-      "company": "American Eagle Outfitters",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company reported a 10% decline in after-hours trading following poor performance in its namesake brand, indicating weakening consumer demand.",
-      "why_now": "The earnings reaction occurred after hours on 2026-12-03, suggesting the stock will face continued downward pressure at the market open.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-999ed3cfcf08"
-      ],
-      "primary_source_event_id": "EVT-999ed3cfcf08",
-      "source_headlines": [
-        "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips"
-      ],
-      "source_headline": "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips",
-      "source_url": "https://247wallst.com/investing/2026/12/03/american-eagle-stock-sinks-10-after-hours-as-its-namesake-brand-slips/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-03T20:42:39Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T13:23:43Z",
-      "updated_at": "2026-12-04T13:23:43Z",
-      "decay_at": "2026-12-05T08:42:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-15f90cb30136",
       "idea_version": "IDEAV-7fb66cdf2ff077f4",
       "idea_version_started_at": "2026-12-05T03:47:52Z",
@@ -282631,6 +282572,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-2e56bb035df5",
+      "idea_version": "IDEAV-1f17ad8e21451719",
+      "idea_version_started_at": "2026-12-04T13:23:43Z",
+      "ticker": "AEO",
+      "company": "American Eagle Outfitters",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company reported a 10% decline in after-hours trading following poor performance in its namesake brand, indicating weakening consumer demand.",
+      "why_now": "The earnings reaction occurred after hours on 2026-12-03, suggesting the stock will face continued downward pressure at the market open.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-999ed3cfcf08"
+      ],
+      "primary_source_event_id": "EVT-999ed3cfcf08",
+      "source_headlines": [
+        "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips"
+      ],
+      "source_headline": "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips",
+      "source_url": "https://247wallst.com/investing/2026/12/03/american-eagle-stock-sinks-10-after-hours-as-its-namesake-brand-slips/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T20:42:39Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T13:23:43Z",
+      "updated_at": "2026-12-04T13:23:43Z",
+      "decay_at": "2026-12-05T08:42:39Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4222e585eebb",
       "idea_version": "IDEAV-d2cfb24e74dd98fc",
       "idea_version_started_at": "2026-12-04T01:30:37Z",
@@ -283275,9 +283286,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 516,
+    "total_count": 517,
     "shown_count": 498,
-    "hidden_count": 18,
+    "hidden_count": 19,
     "side_counts": {
       "long": {
         "total_count": 261,
@@ -283285,9 +283296,9 @@
         "hidden_count": 11
       },
       "short": {
-        "total_count": 257,
+        "total_count": 258,
         "shown_count": 250,
-        "hidden_count": 7
+        "hidden_count": 8
       }
     },
     "retention": {
@@ -283306,6 +283317,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-2e56bb035df5",
+        "idea_version": "IDEAV-1f17ad8e21451719",
+        "idea_version_started_at": "2026-12-04T13:23:43Z",
+        "ticker": "AEO",
+        "company": "American Eagle Outfitters",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company reported a 10% decline in after-hours trading following poor performance in its namesake brand, indicating weakening consumer demand.",
+        "why_now": "The earnings reaction occurred after hours on 2026-12-03, suggesting the stock will face continued downward pressure at the market open.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-999ed3cfcf08"
+        ],
+        "primary_source_event_id": "EVT-999ed3cfcf08",
+        "source_headlines": [
+          "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips"
+        ],
+        "source_headline": "American Eagle Stock Sinks 10% After Hours as Its Namesake Brand Slips",
+        "source_url": "https://247wallst.com/investing/2026/12/03/american-eagle-stock-sinks-10-after-hours-as-its-namesake-brand-slips/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-03T20:42:39Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-04T13:23:43Z",
+        "updated_at": "2026-12-04T13:23:43Z",
+        "decay_at": "2026-12-05T08:42:39Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-05T08:42:39Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-94a8b0bd0ebd",
         "idea_version": "IDEAV-5a2939e6e8d50d01",
@@ -320243,85 +320327,12 @@
         "archived_at": "2026-11-12T19:23:17Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-6f55bf31e25a",
-        "idea_version": "IDEAV-dc31a60e5536b457",
-        "idea_version_started_at": "2026-11-09T18:48:10Z",
-        "ticker": "BA",
-        "company": "Boeing Co",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Boeing is cutting 5% of its commercial workforce due to factory ramp delays, indicating ongoing operational challenges that could impact production and profitability.",
-        "why_now": "The workforce reduction announcement was made today, November 9, 2026, highlighting immediate operational headwinds.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d67b66300465"
-        ],
-        "primary_source_event_id": "EVT-d67b66300465",
-        "source_headlines": [
-          "Boeing Cuts 5% of Commercial Workforce Amid Factory Ramp Delays"
-        ],
-        "source_headline": "Boeing Cuts 5% of Commercial Workforce Amid Factory Ramp Delays",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-09/boeing-cuts-5-of-commercial-workforce-amid-factory-ramp-delays",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-09T17:53:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T18:48:10Z",
-        "updated_at": "2026-11-09T18:48:10Z",
-        "decay_at": "2026-11-11T05:53:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T18:46:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2933,
-    "live_count": 40,
+    "live_count": 39,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -320340,9 +320351,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1624,
-    "news_picked_today": 330,
-    "news_dropped_today": 1294
+    "news_seen_today": 1637,
+    "news_picked_today": 332,
+    "news_dropped_today": 1305
   },
   "book_momentum": {
     "live_count": 8,
