@@ -248,6 +248,16 @@ If the named document prints the figure on a different definition from `settles_
 
 One of: `on-track`, `at-risk`, `confirmed`, `broken`, `expired` (§8). Base it on the original thesis, the kill criteria (did any trigger?), the forecast results, catalyst/risk evidence, the decision-record `notes`, and `final_thesis.md` Part I. Answer the §7 review questions in `lessons`.
 
+**The status must adjudicate its own falsified forecasts, by name (`CLAUDE.md` §3).** `thesis_status` is the one word `/research:calibrate`, the §7A pre-mortem audit (`confirmed` can count as vindication) and research memory read from this review. If this review marks any `forecast_results` row `falsified` and you still set `thesis_status` to `on-track` or `confirmed`, that row MUST carry:
+
+```json
+"thesis_status_adjudication": {
+  "reason": "the Q3 EPS beat came from a one-off FX gain (Note 9); the Avoid thesis rests on credit cost, which rose 40bps YoY — the miss does not overturn it"
+}
+```
+
+`reason` says specifically why this miss does not overturn the status, with its evidence. A falsified forecast does not have to change the status — a peripheral miss can leave the core thesis intact — but the review must say so on the row; if you cannot write a specific reason, the status is wrong: use `at-risk` (or `broken`). `confirmed` is a claim about how strong the evidence is (§3): do not use it while the review's own forecast results disagree unless every falsified row is adjudicated. Check **BS** (`scripts/overdue_checks.py`, reported by `/research:eval`) surfaces the latest review's unadjudicated rows as an advisory for the next review to fix (committed examples it caught: NHY_2026-07-19's 90d review — `on-track` with two of four resolved forecasts falsified; NU_2026-09-01's 2026-11-14 review).
+
 - `catalyst_results`: for each catalyst in the thesis's catalyst calendar, mark materialized / not / pending with evidence.
 - `risk_results`: for each Critical/High risk or red flag, mark materialized / not / pending with evidence.
 
