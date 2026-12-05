@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T13:08:10Z",
+  "generated_at": "2026-12-05T13:12:17Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-190",
+      "headline": "Trump Said $365 Billion. TSMC Says Its Arizona Investment Is Still $265 Billion",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/05/trump-said-365-billion-tsmc-says-its-arizona-investment-is-still-265-billion/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T12:57:03Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "TSMC maintains its Arizona investment plan at $265 billion, differing from a $365 billion figure cited by Trump.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC maintains its Arizona investment plan at $265 billion, differing from a $365 billion figure cited by Trump.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-184",
       "headline": "Nvidia Delays Its 10-Q and Says Past Internal-Control Sign-Offs “Should No Longer Be Relied Upon”",
@@ -1913,55 +1962,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-163",
-      "headline": "BEML's Mysuru division secures Rs 767.54-crore SPMB order",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/india/karnataka/mysuru/bemls-mysuru-division-secures-rs-76754-crore-spmb-order-4243117",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T07:59:35Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "BEML secured a significant new order worth Rs 767.54 crore, which directly impacts its revenue backlog.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "BEML secured a significant new order worth Rs 767.54 crore, which directly impacts its revenue backlog.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BEML",
-          "ticker": "BEML",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320562,9 +320562,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2494,
-    "news_picked_today": 485,
-    "news_dropped_today": 2009
+    "news_seen_today": 2515,
+    "news_picked_today": 491,
+    "news_dropped_today": 2024
   },
   "book_momentum": {
     "live_count": 8,
