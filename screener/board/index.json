@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-05T03:53:27Z",
+  "generated_at": "2026-12-05T03:57:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-119",
+      "headline": "Nvidia delays quarterly report amid probe into CEO's affairs",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10960039",
+      "source_name": "The Korea Herald — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T03:51:39Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Nvidia is delaying its quarterly report due to an investigation into the CEO, which creates significant governance and operational uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia is delaying its quarterly report due to an investigation into the CEO, which creates significant governance and operational uncertainty.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-117",
       "headline": "SpiceJet suspends operations for 5 days: Aviation expert raises doubt over airline’s survival",
@@ -247,56 +297,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-100",
-      "headline": "Nvidia misses SEC deadline for quarterly report as it probes Jensen Huang's affairs",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/nvidia-misses-sec-deadline-for-quarterly-report-as-it-probes-jensen-huang-affairs-20048743.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T02:48:13Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Nvidia missed a regulatory filing deadline while investigating internal affairs, raising significant governance concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia missed a regulatory filing deadline while investigating internal affairs, raising significant governance concerns.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320350,9 +320350,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 731,
-    "news_picked_today": 187,
-    "news_dropped_today": 544
+    "news_seen_today": 738,
+    "news_picked_today": 190,
+    "news_dropped_today": 548
   },
   "book_momentum": {
     "live_count": 8,
