@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T09:32:08Z",
+  "generated_at": "2026-12-05T09:32:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-172",
@@ -279206,6 +279206,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b014adfcf2af",
+      "idea_version": "IDEAV-e1f340d13c264d67",
+      "idea_version_started_at": "2026-12-05T09:32:33Z",
+      "ticker": "FCX",
+      "company": "Freeport-McMoRan Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A militant attack disrupting copper production at the massive Reko Diq mine in Pakistan removes supply from the global market, supporting international copper prices and benefiting competing copper producers.",
+      "why_now": "The attack occurred and was reported on December 5, 2026, causing immediate operational shutdown and casualties at the site.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6e29a1deaa98",
+        "EVT-75667b87b1aa"
+      ],
+      "primary_source_event_id": "EVT-75667b87b1aa",
+      "source_headlines": [
+        "Militants Attack Reko Diq Mine In Pakistan, Take Hostages; 5 Reported Dead",
+        "Baloch separatists take hostages from Reko Diq copper mine in Pakistan"
+      ],
+      "source_headline": "Militants Attack Reko Diq Mine In Pakistan, Take Hostages; 5 Reported Dead",
+      "source_url": "https://www.ndtvprofit.com/world/militants-attack-reko-diq-mine-in-pakistan-take-hostages-5-reported-dead-12421346#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-05T09:15:49Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T09:32:33Z",
+      "updated_at": "2026-12-05T09:32:33Z",
+      "decay_at": "2026-12-06T21:15:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5f21e96f4405",
       "idea_version": "IDEAV-edee2a19d09c3ad6",
       "idea_version_started_at": "2026-12-04T13:23:43Z",
@@ -279619,76 +279690,6 @@
       "surfaced_at": "2026-12-04T23:23:56Z",
       "updated_at": "2026-12-04T23:23:56Z",
       "decay_at": "2026-12-06T10:28:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-73cafaeaad3a",
-      "idea_version": "IDEAV-5d37c97fc61efe00",
-      "idea_version_started_at": "2026-12-04T09:49:58Z",
-      "ticker": "DOCU",
-      "company": "Docusign",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Docusign beat analyst expectations on both top and bottom lines for Q3 and provided a strong outlook, suggesting improved demand for its digital agreement platform.",
-      "why_now": "The Q3 earnings report was released on 2026-12-03.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-22985ee94c50"
-      ],
-      "primary_source_event_id": "EVT-22985ee94c50",
-      "source_headlines": [
-        "Docusign Stock Climbs on Q3 Double Beat, Strong Outlook"
-      ],
-      "source_headline": "Docusign Stock Climbs on Q3 Double Beat, Strong Outlook",
-      "source_url": "https://www.benzinga.com/markets/earnings/26/12/63857383/docusign-stock-climbs-on-q3-double-beat-strong-outlook",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-03T21:32:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T09:49:58Z",
-      "updated_at": "2026-12-04T09:49:58Z",
-      "decay_at": "2026-12-05T09:32:54Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -281942,6 +281943,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-73cafaeaad3a",
+      "idea_version": "IDEAV-5d37c97fc61efe00",
+      "idea_version_started_at": "2026-12-04T09:49:58Z",
+      "ticker": "DOCU",
+      "company": "Docusign",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Docusign beat analyst expectations on both top and bottom lines for Q3 and provided a strong outlook, suggesting improved demand for its digital agreement platform.",
+      "why_now": "The Q3 earnings report was released on 2026-12-03.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-22985ee94c50"
+      ],
+      "primary_source_event_id": "EVT-22985ee94c50",
+      "source_headlines": [
+        "Docusign Stock Climbs on Q3 Double Beat, Strong Outlook"
+      ],
+      "source_headline": "Docusign Stock Climbs on Q3 Double Beat, Strong Outlook",
+      "source_url": "https://www.benzinga.com/markets/earnings/26/12/63857383/docusign-stock-climbs-on-q3-double-beat-strong-outlook",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T21:32:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T09:49:58Z",
+      "updated_at": "2026-12-04T09:49:58Z",
+      "decay_at": "2026-12-05T09:32:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-8643c5d8a674",
       "idea_version": "IDEAV-3ff7ca6ffc079fe9",
       "idea_version_started_at": "2026-12-04T09:49:58Z",
@@ -283274,78 +283345,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-d12fbea60f39",
-      "idea_version": "IDEAV-ed3aea19949bbffb",
-      "idea_version_started_at": "2026-12-02T11:59:30Z",
-      "ticker": "BKG",
-      "company": "Berkeley Group",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A profit warning from a major UK housebuilder signals deteriorating margins and demand in the housing sector, which typically precedes broader industry downgrades.",
-      "why_now": "The warning was issued on 2026-12-02, and the market is currently adjusting to the revised profit outlook.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "sector_cycle",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4a65fe434e0c"
-      ],
-      "primary_source_event_id": "EVT-4a65fe434e0c",
-      "source_headlines": [
-        "Berkeley sends housebuilder shares tumbling as it warns over profits"
-      ],
-      "source_headline": "Berkeley sends housebuilder shares tumbling as it warns over profits",
-      "source_url": "https://www.standard.co.uk/business/business-news/berkeley-group-london-shares-property-south-east-b1307317.html",
-      "source_name": "The Standard (Evening Standard) — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T09:18:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T11:59:30Z",
-      "updated_at": "2026-12-02T11:59:30Z",
-      "decay_at": "2026-12-03T21:18:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -283363,32 +283362,105 @@
     "hidden_count": 22,
     "side_counts": {
       "long": {
-        "total_count": 264,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 15
       },
       "short": {
-        "total_count": 258,
+        "total_count": 257,
         "shown_count": 250,
-        "hidden_count": 8
+        "hidden_count": 7
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2376,
-      "oldest_retained_at": "2026-11-10T15:19:43Z",
+      "evicted_count": 2377,
+      "oldest_retained_at": "2026-11-10T17:23:48Z",
       "side_counts": {
         "long": {
           "evicted_count": 1503,
           "oldest_retained_at": "2026-11-13T20:56:42Z"
         },
         "short": {
-          "evicted_count": 875,
-          "oldest_retained_at": "2026-11-10T15:19:43Z"
+          "evicted_count": 876,
+          "oldest_retained_at": "2026-11-10T17:23:48Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-73cafaeaad3a",
+        "idea_version": "IDEAV-5d37c97fc61efe00",
+        "idea_version_started_at": "2026-12-04T09:49:58Z",
+        "ticker": "DOCU",
+        "company": "Docusign",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Docusign beat analyst expectations on both top and bottom lines for Q3 and provided a strong outlook, suggesting improved demand for its digital agreement platform.",
+        "why_now": "The Q3 earnings report was released on 2026-12-03.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-22985ee94c50"
+        ],
+        "primary_source_event_id": "EVT-22985ee94c50",
+        "source_headlines": [
+          "Docusign Stock Climbs on Q3 Double Beat, Strong Outlook"
+        ],
+        "source_headline": "Docusign Stock Climbs on Q3 Double Beat, Strong Outlook",
+        "source_url": "https://www.benzinga.com/markets/earnings/26/12/63857383/docusign-stock-climbs-on-q3-double-beat-strong-outlook",
+        "source_name": "Benzinga",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-03T21:32:54Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-04T09:49:58Z",
+        "updated_at": "2026-12-04T09:49:58Z",
+        "decay_at": "2026-12-05T09:32:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-05T09:32:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b20aa2c1500f",
         "idea_version": "IDEAV-78f8c412945b836e",
@@ -284997,8 +285069,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-03T21:18:41Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-05T09:32:38Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317731,81 +317803,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c09be92dcb5d",
-        "idea_version": "IDEAV-008d7dca75199f27",
-        "idea_version_started_at": "2026-11-13T12:59:49Z",
-        "ticker": "GRASIM",
-        "company": "Grasim Industries",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Net profit nearly tripled to Rs 2,306 crore in Q2, demonstrating strong underlying earnings power despite a one-time charge.",
-        "why_now": "The earnings results were released on November 13, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8f7dcb96b2cd"
-        ],
-        "primary_source_event_id": "EVT-8f7dcb96b2cd",
-        "source_headlines": [
-          "Grasim Industries Q2 Results: Net Profit Nearly Triples To Rs 2,306 Crore; One-Time Loss Of Rs 825 Crore"
-        ],
-        "source_headline": "Grasim Industries Q2 Results: Net Profit Nearly Triples To Rs 2,306 Crore; One-Time Loss Of Rs 825 Crore",
-        "source_url": "https://www.ndtvprofit.com/markets/grasim-industries-q2-results-net-profit-nearly-triples-to-rs-2-306-crore-one-time-loss-of-rs-825-crore-q2-earnings-bse-sensex-12321579#publisher=newsstand",
-        "source_name": "NDTV Profit",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-13T09:01:34Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-13T12:59:49Z",
-        "updated_at": "2026-11-13T12:59:49Z",
-        "decay_at": "2026-11-14T21:01:34Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-4d583fe4840f",
         "idea_version": "IDEAV-37226047744a7383",
         "idea_version_started_at": "2026-11-13T12:59:49Z",
@@ -320404,7 +320401,7 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2934,
+    "surfaced_total": 2935,
     "live_count": 37,
     "promoted_total": 0,
     "machine_confirmed": 0,
