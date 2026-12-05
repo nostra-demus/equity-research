@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T14:23:46Z",
+  "generated_at": "2026-12-05T14:28:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-195",
@@ -1887,6 +1887,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-196",
+      "headline": "Archer Aviation Is Laying Off 20% of Its Workforce Days After Closing Its Boeing Deal",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/05/archer-aviation-is-laying-off-20-of-its-workforce-days-after-closing-its-boeing-deal/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T14:13:02Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Archer Aviation is laying off 20% of its workforce, indicating significant operational restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Archer Aviation is laying off 20% of its workforce, indicating significant operational restructuring.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Archer Aviation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-174",
       "headline": "Indian-flagged MT DESH VIRAAT carrying 33 Indians targeted in UAE attack, crew reported safe",
       "headline_en": null,
@@ -1931,49 +1980,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-133",
-      "headline": "Two people killed and at least 11 wounded in Russian missile attack on Kyiv",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/5/two-killed-and-at-least-11-wounded-in-russian-missile-attack-on-kyiv?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-05T05:28:55Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "A Russian missile attack on Kyiv represents a significant escalation in the ongoing geopolitical conflict, impacting regional risk sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A Russian missile attack on Kyiv represents a significant escalation in the ongoing geopolitical conflict, impacting regional risk sentiment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320583,9 +320589,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2774,
-    "news_picked_today": 529,
-    "news_dropped_today": 2245
+    "news_seen_today": 2785,
+    "news_picked_today": 532,
+    "news_dropped_today": 2253
   },
   "book_momentum": {
     "live_count": 8,
