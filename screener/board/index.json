@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:38:29Z",
+  "generated_at": "2026-12-05T00:43:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-020",
@@ -102,6 +102,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-052",
+      "headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006410/0001062993-26-006410-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-05T00:38:33Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Saba Capital Management filed a Schedule 13D/A, indicating a change in their significant stake in a subject company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Saba Capital Management filed a Schedule 13D/A, indicating a change in their significant stake in a subject company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saba Capital Management, L.P.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-012",
       "headline": "Occidental Petroleum Corporation Announces Early Tender Results and Upsize in Cash Tender Offers and Consent Solicitations for Certain of its Senior Notes and Debentures",
       "headline_en": null,
@@ -151,31 +200,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261205-044",
-      "headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
+      "inbox_id": "INB-20261205-051",
+      "headline": "SCHEDULE 13D/A - Destiny Tech100 Inc. (0001843974) (Subject)",
       "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006409/0001062993-26-006409-index.htm",
+      "url": "https://www.sec.gov/Archives/edgar/data/1843974/000106299326006410/0001062993-26-006410-index.htm",
       "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
       "input_nature": "regulatory_filing",
-      "found_at": "2026-12-05T00:33:35Z",
+      "found_at": "2026-12-05T00:38:33Z",
       "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Saba Capital Management filed an amended 13D/A, indicating ongoing activist interest in BlackRock TCP Capital Corp.",
+      "prelim_note": "A Schedule 13D/A filing indicates a significant change in ownership or intent by a major shareholder in Destiny Tech100 Inc.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 94,
-      "triage_reason": "Saba Capital Management filed an amended 13D/A, indicating ongoing activist interest in BlackRock TCP Capital Corp.",
+      "triage_reason": "A Schedule 13D/A filing indicates a significant change in ownership or intent by a major shareholder in Destiny Tech100 Inc.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 55,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 55,
         "source_tier": 8,
         "scope": 6,
         "event": 6,
         "size": -1,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -189,7 +238,7 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "BlackRock TCP Capital Corp.",
+          "name": "Destiny Tech100 Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1565,6 +1614,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-053",
+      "headline": "중앙첨단소재, ‘100만불 수출의 탑’ 수상…북미·아시아 시장 공략 강화",
+      "headline_en": "Jungang Advanced Materials wins '$1 Million Export Tower' award... strengthens targeting of North American and Asian markets",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282968",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Jungang Advanced Materials received a $1 million export award and is expanding its presence in North American and Asian markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 55,
+      "triage_reason": "Jungang Advanced Materials received a $1 million export award and is expanding its presence in North American and Asian markets.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jungang Advanced Materials",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-026",
       "headline": "World’s biggest mining companies lose $617 billion in three months as copper joins the rout",
       "headline_en": null,
@@ -1823,92 +1921,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-028",
-      "headline": "US pilot rescued after F-16 fighter jet downed near Iran",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
-      "source_name": "Financial Times — Middle East",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:15:11Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Confirmation of a US military aircraft being downed near Iran is a major geopolitical escalation event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Confirmation of a US military aircraft being downed near Iran is a major geopolitical escalation event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-030",
-      "headline": "US F-16 fighter jet crashes near strait of Hormuz, US official says",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/us-news/2026/dec/04/us-f-16-fighter-jet-crash-strait-of-hormuz",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:11:40Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "A US military aircraft crash in the Strait of Hormuz represents a significant geopolitical risk event in a sensitive maritime chokepoint.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "A US military aircraft crash in the Strait of Hormuz represents a significant geopolitical risk event in a sensitive maritime chokepoint.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -319352,9 +319364,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 170,
-    "news_picked_today": 50,
-    "news_dropped_today": 120
+    "news_seen_today": 177,
+    "news_picked_today": 53,
+    "news_dropped_today": 124
   },
   "book_momentum": {
     "live_count": 8,
