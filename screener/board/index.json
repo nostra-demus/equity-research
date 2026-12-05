@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T16:12:12Z",
+  "generated_at": "2026-12-05T16:17:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-209",
+      "headline": "Pakistan: BLF Releases Video Of Australian, South African Hostages; Rescue Operation Underway At Reko Diq Mine",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/pakistan-blf-releases-video-of-australian-south-african-hostages-rescue-operation-underway-at-reko-diq-mine",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T15:41:47Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Hostage situation at the Reko Diq mine site in Pakistan represents a significant operational and geopolitical risk to the project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hostage situation at the Reko Diq mine site in Pakistan represents a significant operational and geopolitical risk to the project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-206",
       "headline": "SpaceX Signs a GPU Lease for Up to $51.3 Billion in AI Chips",
@@ -1923,61 +1972,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-069",
-      "headline": "Nvidia is probing its ex-sales chief for his relationship with a Super Micro exec, and delays 10-Q filing due to weaknesses in internal controls",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/12/04/nvidia-investigation-jay-puri-cenly-chen-jensen-alice-super-micro-computer/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:45:15Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Super Micro Computer is delaying its 10-Q filing due to internal control weaknesses and is under investigation regarding executive relationships.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Super Micro Computer is delaying its 10-Q filing due to internal control weaknesses and is under investigation regarding executive relationships.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Super Micro Computer",
-          "ticker": "SMCI",
-          "listing_country": "US"
-        },
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320728,9 +320722,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3088,
-    "news_picked_today": 601,
-    "news_dropped_today": 2487
+    "news_seen_today": 3120,
+    "news_picked_today": 604,
+    "news_dropped_today": 2516
   },
   "book_momentum": {
     "live_count": 8,
