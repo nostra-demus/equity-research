@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-4b467da5d4b8",
-  "idea_version": "IDEAV-b0f06fd5d8651402",
-  "idea_version_started_at": "2026-12-04T23:08:39Z",
+  "idea_version": "IDEAV-e5fd6ab0f8d2618f",
+  "idea_version_started_at": "2026-12-05T03:32:31Z",
   "ticker": "TSM",
   "company": "Taiwan Semiconductor Manufacturing Company",
   "exchange": "NYSE",
@@ -11,11 +11,11 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "The company is significantly expanding its US-based manufacturing footprint with a $100 billion investment, supported by political backing to secure domestic semiconductor supply chains.",
-  "why_now": "Multiple reports on 2026-12-04 confirm the acceleration of the Arizona site expansion and the commitment of new capital.",
-  "conviction": 75,
+  "reason": "The company is signaling an AI chip supply crunch while simultaneously committing $100 billion in new US capital expenditure, reinforcing its dominant pricing power in the semiconductor supply chain.",
+  "why_now": "The CEO's comments regarding supply constraints were reported on December 5, 2026.",
+  "conviction": 70,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 77,
+  "trade_score": 67,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
@@ -23,13 +23,14 @@
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 10,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -42,27 +43,21 @@
     "evidenceIds": []
   },
   "priced_in": "room",
-  "thesis_type": "commodity_conditional",
+  "thesis_type": "sector_cycle",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-20a55e4d91f7",
-    "EVT-6acdfb6793a3",
-    "EVT-e3b32a455b1a",
-    "EVT-68c0db10b7ba"
+    "EVT-ce6dd6e0503d"
   ],
-  "primary_source_event_id": "EVT-20a55e4d91f7",
+  "primary_source_event_id": "EVT-ce6dd6e0503d",
   "source_headlines": [
-    "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
-    "TSMC to accelerate US expansion at $265bn site with Trump's backing",
-    "TSMC adds $100B to Arizona factory because everyone is thirsty for chips",
-    "TSMC breaks ground on fifth Arizona chipmaking plant"
+    "‘No more wafers’: TSMC CEO's joking remark flags AI chip supply crunch as company adds $100 billion to US investments"
   ],
-  "source_headline": "Trump touts US lead in AI race with China as TSMC pledges another US$100 billion",
-  "source_url": "https://www.scmp.com/news/us/article/3376941/trump-touts-us-lead-ai-race-china-tsmc-pledges-another-us100-billion",
-  "source_name": "South China Morning Post",
+  "source_headline": "‘No more wafers’: TSMC CEO's joking remark flags AI chip supply crunch as company adds $100 billion to US investments",
+  "source_url": "https://www.livemint.com/companies/news/no-more-wafers-tsmc-ceos-joking-remark-flags-ai-chip-supply-crunch-as-company-adds-100-billion-to-us-investments-11796439158126.html",
+  "source_name": "Mint",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-04T22:57:28Z",
+  "newest_source_at": "2026-12-05T03:21:35Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -70,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-04T22:44:25Z",
-  "updated_at": "2026-12-04T23:08:39Z",
-  "decay_at": "2026-12-06T10:57:28Z",
+  "updated_at": "2026-12-05T03:32:31Z",
+  "decay_at": "2026-12-06T15:21:35Z",
   "status": "live",
   "promoted_signal_id": null
 }
