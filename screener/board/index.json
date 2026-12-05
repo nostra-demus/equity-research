@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T04:08:00Z",
+  "generated_at": "2026-12-05T04:12:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-119",
@@ -43,6 +43,56 @@
         {
           "name": "Nvidia",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-121",
+      "headline": "Nvidia Delays Quarterly Filing As Probe Into Jensen Huang's Conduct Exposes Major Internal Control Lapses",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/nvidia-delays-quarterly-filing-as-probe-into-jensen-huangs-conduct-exposes-major-internal-control-lapses",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T03:43:36Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Nvidia is delaying its quarterly filing due to internal control lapses and a probe into the CEO's conduct, which poses significant governance and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia is delaying its quarterly filing due to internal control lapses and a probe into the CEO's conduct, which poses significant governance and regulatory risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
           "listing_country": "US"
         }
       ],
@@ -1912,55 +1962,6 @@
       "companies": [
         {
           "name": "Wetouch Technology Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-035",
-      "headline": "Faraday Future Intelligent Electric Inc. Receives Nasdaq Delisting Determination and Plans to Request Hearing",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/faraday-future-intelligent-electric-inc-receives-nasdaq-delisting-determination-and-plans",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:09:05Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Formal Nasdaq delisting determination is a critical threat to the company's listing status.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Formal Nasdaq delisting determination is a critical threat to the company's listing status.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Faraday Future Intelligent Electric Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -320350,9 +320351,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 748,
-    "news_picked_today": 192,
-    "news_dropped_today": 556
+    "news_seen_today": 761,
+    "news_picked_today": 196,
+    "news_dropped_today": 565
   },
   "book_momentum": {
     "live_count": 8,
