@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T03:07:07Z",
+  "generated_at": "2026-12-05T03:12:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-111",
@@ -1085,6 +1085,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-112",
+      "headline": "Nvidia filing delay raises new questions for chip group",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/a29e107f-268c-42ce-a8bb-24c6dea1d0cf?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T02:50:21Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A delay in regulatory filings for a major company raises concerns regarding internal controls and financial reporting transparency.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "A delay in regulatory filings for a major company raises concerns regarding internal controls and financial reporting transparency.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-103",
       "headline": "Amazon.com, Inc. Completes Offering of $13,000,000,000 of 0.75% Convertible Senior Notes due 2030",
       "headline_en": null,
@@ -1912,55 +1961,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-108",
-      "headline": "Viant Technology Inc. Announces Workforce Reduction Plan",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/viant-technology-inc-announces-workforce-reduction-plan",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T02:28:40Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "The company announced a workforce reduction plan, which typically signals cost-cutting measures.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "The company announced a workforce reduction plan, which typically signals cost-cutting measures.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Viant Technology Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320207,9 +320207,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 656,
-    "news_picked_today": 159,
-    "news_dropped_today": 497
+    "news_seen_today": 663,
+    "news_picked_today": 160,
+    "news_dropped_today": 503
   },
   "book_momentum": {
     "live_count": 8,
