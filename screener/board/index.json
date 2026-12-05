@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T03:02:22Z",
+  "generated_at": "2026-12-05T03:07:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-111",
+      "headline": "BLA Militants Storm Barrick Mining's Reko Diq Project In Pakistan's Balochistan, Take Foreign Nationals Hostage | Watch",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/bla-militants-storm-barrick-minings-reko-diq-project-in-pakistans-balochistan-take-foreign-nationals-hostage-watch",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T02:50:55Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Militants have stormed a major mining project, taking foreign nationals hostage, which poses a severe operational and security risk to the project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Militants have stormed a major mining project, taking foreign nationals hostage, which poses a severe operational and security risk to the project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold Corporation",
+          "ticker": "GOLD",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-100",
       "headline": "Nvidia misses SEC deadline for quarterly report as it probes Jensen Huang's affairs",
@@ -1909,55 +1958,6 @@
           "name": "Viant Technology Inc.",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-049",
-      "headline": "Pristyn Care’s workforce shrinks as it pulls back from smaller cities to focus on own hospitals",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/pristyn-care-workforce-shrinks-pulls-back-from-smaller-cities-focus-on-own-hospitals-11796369336425.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:30:18Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Pristyn Care is undergoing workforce reductions and operational consolidation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Pristyn Care is undergoing workforce reductions and operational consolidation.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pristyn Care",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -320207,9 +320207,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 638,
-    "news_picked_today": 155,
-    "news_dropped_today": 483
+    "news_seen_today": 656,
+    "news_picked_today": 159,
+    "news_dropped_today": 497
   },
   "book_momentum": {
     "live_count": 8,
