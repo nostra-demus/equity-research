@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T07:12:49Z",
+  "generated_at": "2026-12-05T07:17:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-139",
@@ -51,6 +51,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-144",
+      "headline": "Militants take hostages at Barrick mining project in Pakistan",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/world/pakistan/militants-take-hostages-at-barrick-mining-project-in-pakistan-4243085",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T06:56:05Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Hostage situation at a Barrick Gold mining project in Pakistan poses a severe operational and security risk to the company's assets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hostage situation at a Barrick Gold mining project in Pakistan poses a severe operational and security risk to the company's assets.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1482,6 +1531,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-141",
+      "headline": "Trump Takes Credit For Ending 2025 India-Pak Military Conflict Again, Says ‘300% Tariff’ Threat Did The Trick | Watch",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/trump-takes-credit-for-ending-2025-india-pak-military-conflict-again-says-300-tariff-threat-did-the-trick-watch",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T06:40:28Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Geopolitical conflict between India and Pakistan represents a major systemic risk to regional stability and market sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Geopolitical conflict between India and Pakistan represents a major systemic risk to regional stability and market sentiment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-129",
       "headline": "Trump pushes for approval of US$1.5 trillion defence budget to counter China, other nations",
       "headline_en": null,
@@ -1851,98 +1943,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-089",
-      "headline": "Nvidia misses quarterly filing deadline for first time in 20 years amid Jensen Huang controversy | What we know so far",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/nvidia-misses-quarterly-filing-deadline-for-first-time-in-20-years-amid-jensen-huang-controversy-what-we-know-so-far-11796433618680.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:42:43Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Nvidia missed a quarterly filing deadline, which is a significant governance and compliance red flag.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Nvidia missed a quarterly filing deadline, which is a significant governance and compliance red flag.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-058",
-      "headline": "30-year-old RV giant shuts 3 plants, lays off 353 workers",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/automotive/keystone-thor-industries-30-year-old-rv-giant-shuts-3-plants-lays-off-353-workers",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "An RV manufacturer is closing 3 plants and laying off 353 workers.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "An RV manufacturer is closing 3 plants and laying off 353 workers.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320183,9 +320183,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1250,
-    "news_picked_today": 276,
-    "news_dropped_today": 974
+    "news_seen_today": 1267,
+    "news_picked_today": 282,
+    "news_dropped_today": 985
   },
   "book_momentum": {
     "live_count": 8,
