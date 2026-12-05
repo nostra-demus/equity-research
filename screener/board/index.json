@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T14:47:49Z",
+  "generated_at": "2026-12-05T14:53:27Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-202",
+      "headline": "Indian Oil’s Rs 16,649-Crore Bet: Green Ammonia In Tamil Nadu, Detergent Raw Material In Odisha",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/indian-oils-rs-16-649-crore-bet-green-ammonia-in-tamil-nadu-detergent-raw-material-in-odisha-12422508#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T14:45:32Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Indian Oil Corporation announced a Rs 16,649-crore capital expenditure plan for green ammonia and detergent raw material facilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Indian Oil Corporation announced a Rs 16,649-crore capital expenditure plan for green ammonia and detergent raw material facilities.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indian Oil Corporation",
+          "ticker": "IOC",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-198",
       "headline": "Arini Hedge Fund Losses Deepen to 35% After November Declines",
@@ -1931,55 +1980,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-196",
-      "headline": "Archer Aviation Is Laying Off 20% of Its Workforce Days After Closing Its Boeing Deal",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/05/archer-aviation-is-laying-off-20-of-its-workforce-days-after-closing-its-boeing-deal/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T14:13:02Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Archer Aviation is laying off 20% of its workforce, indicating significant operational restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Archer Aviation is laying off 20% of its workforce, indicating significant operational restructuring.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Archer Aviation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320659,9 +320659,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2839,
-    "news_picked_today": 547,
-    "news_dropped_today": 2292
+    "news_seen_today": 2856,
+    "news_picked_today": 551,
+    "news_dropped_today": 2305
   },
   "book_momentum": {
     "live_count": 8,
