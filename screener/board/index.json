@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T20:19:05Z",
+  "generated_at": "2026-12-05T20:23:29Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-215",
+      "headline": "Freedom Holding Stock Just Crashed 25% After an SEC Lawsuit. Here's What Shareholders Need to Know",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/05/freedom-holding-stock-just-crashed-25-after-an-sec-lawsuit-here-s-what-shareholders-need-to-know/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T20:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Freedom Holding faces an SEC lawsuit which has already triggered a 25% decline in share price.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Freedom Holding faces an SEC lawsuit which has already triggered a 25% decline in share price.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Freedom Holding Corp",
+          "ticker": "FRHC",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-214",
       "headline": "Sherritt Gets C$50 Million Lifeline to Survive Cuba Sanctions",
@@ -1922,55 +1971,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-094",
-      "headline": "NeuroOne Medical Technologies Corporation Received Notice of Delisting from Nasdaq",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/neuroone-medical-technologies-corporation-received-notice-delisting-nasdaq",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:38:33Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Receipt of a delisting notice is a material event indicating potential distress or failure to meet exchange requirements.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Receipt of a delisting notice is a material event indicating potential distress or failure to meet exchange requirements.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NeuroOne Medical Technologies Corporation",
-          "ticker": "NMTC",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -281498,78 +281498,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-52fef4928a87",
-      "idea_version": "IDEAV-1489b8fda8674958",
-      "idea_version_started_at": "2026-12-04T17:34:24Z",
-      "ticker": "SPP",
-      "company": "The Spar Group",
-      "exchange": "JSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Annual profits slumped nearly 60% following a R852 million credit-loss hit, indicating significant deterioration in underlying retail credit quality and margins.",
-      "why_now": "The earnings report was released on December 4, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-23067a6809bc"
-      ],
-      "primary_source_event_id": "EVT-23067a6809bc",
-      "source_headlines": [
-        "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%"
-      ],
-      "source_headline": "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%",
-      "source_url": "https://www.moneyweb.co.za/news/companies-and-deals/spar-takes-r852m-credit-loss-hit-as-annual-profit-slumps-44-1/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T08:21:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T17:34:24Z",
-      "updated_at": "2026-12-04T17:34:24Z",
-      "decay_at": "2026-12-05T20:21:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ae4c59b461f",
       "idea_version": "IDEAV-a073c5884fd017ee",
       "idea_version_started_at": "2026-12-04T17:34:24Z",
@@ -283650,6 +283578,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-52fef4928a87",
+      "idea_version": "IDEAV-1489b8fda8674958",
+      "idea_version_started_at": "2026-12-04T17:34:24Z",
+      "ticker": "SPP",
+      "company": "The Spar Group",
+      "exchange": "JSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Annual profits slumped nearly 60% following a R852 million credit-loss hit, indicating significant deterioration in underlying retail credit quality and margins.",
+      "why_now": "The earnings report was released on December 4, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-23067a6809bc"
+      ],
+      "primary_source_event_id": "EVT-23067a6809bc",
+      "source_headlines": [
+        "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%"
+      ],
+      "source_headline": "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%",
+      "source_url": "https://www.moneyweb.co.za/news/companies-and-deals/spar-takes-r852m-credit-loss-hit-as-annual-profit-slumps-44-1/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-04T08:21:12Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T17:34:24Z",
+      "updated_at": "2026-12-04T17:34:24Z",
+      "decay_at": "2026-12-05T20:21:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-ac44c5313525",
       "idea_version": "IDEAV-92474c7c5085a95c",
       "idea_version_started_at": "2026-12-03T11:29:45Z",
@@ -283731,9 +283731,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 520,
+    "total_count": 521,
     "shown_count": 498,
-    "hidden_count": 22,
+    "hidden_count": 23,
     "side_counts": {
       "long": {
         "total_count": 265,
@@ -283741,9 +283741,9 @@
         "hidden_count": 15
       },
       "short": {
-        "total_count": 257,
+        "total_count": 258,
         "shown_count": 250,
-        "hidden_count": 7
+        "hidden_count": 8
       }
     },
     "retention": {
@@ -283762,6 +283762,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-52fef4928a87",
+        "idea_version": "IDEAV-1489b8fda8674958",
+        "idea_version_started_at": "2026-12-04T17:34:24Z",
+        "ticker": "SPP",
+        "company": "The Spar Group",
+        "exchange": "JSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Annual profits slumped nearly 60% following a R852 million credit-loss hit, indicating significant deterioration in underlying retail credit quality and margins.",
+        "why_now": "The earnings report was released on December 4, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-23067a6809bc"
+        ],
+        "primary_source_event_id": "EVT-23067a6809bc",
+        "source_headlines": [
+          "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%"
+        ],
+        "source_headline": "Spar takes R852m credit-loss hit as annual profit slumps nearly 60%",
+        "source_url": "https://www.moneyweb.co.za/news/companies-and-deals/spar-takes-r852m-credit-loss-hit-as-annual-profit-slumps-44-1/",
+        "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-04T08:21:12Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-04T17:34:24Z",
+        "updated_at": "2026-12-04T17:34:24Z",
+        "decay_at": "2026-12-05T20:21:12Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-05T20:21:12Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-898406435685",
         "idea_version": "IDEAV-3ab0e276f557e48f",
@@ -320697,86 +320772,12 @@
         "archived_at": "2026-11-13T00:55:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-b2f2923b654d",
-        "idea_version": "IDEAV-10da123e0d675503",
-        "idea_version_started_at": "2026-11-10T00:22:09Z",
-        "ticker": "AVR",
-        "company": "AVR",
-        "exchange": null,
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The filing of amendments to historical 10-K and 10-Q forms indicates potential accounting irregularities or material misstatements, which typically lead to increased regulatory scrutiny and a loss of investor confidence.",
-        "why_now": "The filing was released on 2026-11-09, signaling immediate risk of restatement-related volatility.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0ddbbd3f3a19"
-        ],
-        "primary_source_event_id": "EVT-0ddbbd3f3a19",
-        "source_headlines": [
-          "AVR: Filing of Amendments to Form 10-K and Forms 10-Q"
-        ],
-        "source_headline": "AVR: Filing of Amendments to Form 10-K and Forms 10-Q",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AVR?key=2924-03159883-6A1354290",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 85,
-        "newest_source_at": "2026-11-09T22:03:12Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-10T00:22:09Z",
-        "updated_at": "2026-11-10T00:22:09Z",
-        "decay_at": "2026-11-11T10:03:12Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-12T22:05:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2944,
-    "live_count": 42,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -320795,9 +320796,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3646,
-    "news_picked_today": 690,
-    "news_dropped_today": 2956
+    "news_seen_today": 3658,
+    "news_picked_today": 692,
+    "news_dropped_today": 2966
   },
   "book_momentum": {
     "live_count": 8,
