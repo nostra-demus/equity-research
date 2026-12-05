@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T09:27:05Z",
+  "generated_at": "2026-12-05T09:32:08Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-172",
+      "headline": "Militants Attack Reko Diq Mine In Pakistan, Take Hostages; 5 Reported Dead",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/world/militants-attack-reko-diq-mine-in-pakistan-take-hostages-5-reported-dead-12421346#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T09:15:49Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Militant attack and hostage situation at the Reko Diq mine constitutes a major operational and security shock for the project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Militant attack and hostage situation at the Reko Diq mine constitutes a major operational and security shock for the project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reko Diq Mine",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-167",
       "headline": "ITC in advanced talks to acquire Vahdam for ₹1,200 crore: Here’s all you need to know about the premium tea brand",
@@ -1915,55 +1964,6 @@
           "name": "United States Postal Service",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-155",
-      "headline": "Nordwind Airlines, Leningradskaya Str., Building 25, Office 27.28, Khimki City, 141402, Russia; Order Renewing Temporary Denial of Export Privileges",
-      "headline_en": null,
-      "url": "https://www.federalregister.gov/documents/2026/12/07/2026-24774/nordwind-airlines-leningradskaya-str-building-25-office-2728-khimki-city-141402-russia-order",
-      "source_name": "Federal Register — Latest Documents",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-07T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "The U.S. government has renewed the denial of export privileges for Nordwind Airlines.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "The U.S. government has renewed the denial of export privileges for Nordwind Airlines.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nordwind Airlines",
-          "ticker": null,
-          "listing_country": "RU"
         }
       ],
       "size_bucket": "unknown",
@@ -280910,78 +280910,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b20aa2c1500f",
-      "idea_version": "IDEAV-78f8c412945b836e",
-      "idea_version_started_at": "2026-12-05T06:07:45Z",
-      "ticker": "CWY",
-      "company": "Cleanaway Waste Management",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Cleanaway received a price-sensitive acquisition proposal update from EQT Infrastructure, supporting target valuation through takeover optionality or elevated buy-out multiples.",
-      "why_now": "Price-sensitive regulatory update regarding EQT Infrastructure proposal filed on ASX on December 3, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 6,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d448939c7209"
-      ],
-      "primary_source_event_id": "EVT-d448939c7209",
-      "source_headlines": [
-        "CWY: Update in relation to EQT Infrastructure proposal [price-sensitive]"
-      ],
-      "source_headline": "CWY: Update in relation to EQT Infrastructure proposal [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CWY?key=2924-03170792-3A708247",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-03T21:27:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-05T06:07:45Z",
-      "updated_at": "2026-12-05T06:07:45Z",
-      "decay_at": "2026-12-05T09:27:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-53904da24f0c",
       "idea_version": "IDEAV-eeffb39111aaefe9",
       "idea_version_started_at": "2026-12-05T04:38:51Z",
@@ -283205,6 +283133,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-b20aa2c1500f",
+      "idea_version": "IDEAV-78f8c412945b836e",
+      "idea_version_started_at": "2026-12-05T06:07:45Z",
+      "ticker": "CWY",
+      "company": "Cleanaway Waste Management",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Cleanaway received a price-sensitive acquisition proposal update from EQT Infrastructure, supporting target valuation through takeover optionality or elevated buy-out multiples.",
+      "why_now": "Price-sensitive regulatory update regarding EQT Infrastructure proposal filed on ASX on December 3, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 6,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d448939c7209"
+      ],
+      "primary_source_event_id": "EVT-d448939c7209",
+      "source_headlines": [
+        "CWY: Update in relation to EQT Infrastructure proposal [price-sensitive]"
+      ],
+      "source_headline": "CWY: Update in relation to EQT Infrastructure proposal [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CWY?key=2924-03170792-3A708247",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-03T21:27:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T06:07:45Z",
+      "updated_at": "2026-12-05T06:07:45Z",
+      "decay_at": "2026-12-05T09:27:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-ac44c5313525",
       "idea_version": "IDEAV-92474c7c5085a95c",
       "idea_version_started_at": "2026-12-03T11:29:45Z",
@@ -283358,14 +283358,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 519,
+    "total_count": 520,
     "shown_count": 498,
-    "hidden_count": 21,
+    "hidden_count": 22,
     "side_counts": {
       "long": {
-        "total_count": 263,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 13
+        "hidden_count": 14
       },
       "short": {
         "total_count": 258,
@@ -283389,6 +283389,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b20aa2c1500f",
+        "idea_version": "IDEAV-78f8c412945b836e",
+        "idea_version_started_at": "2026-12-05T06:07:45Z",
+        "ticker": "CWY",
+        "company": "Cleanaway Waste Management",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Cleanaway received a price-sensitive acquisition proposal update from EQT Infrastructure, supporting target valuation through takeover optionality or elevated buy-out multiples.",
+        "why_now": "Price-sensitive regulatory update regarding EQT Infrastructure proposal filed on ASX on December 3, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 6,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d448939c7209"
+        ],
+        "primary_source_event_id": "EVT-d448939c7209",
+        "source_headlines": [
+          "CWY: Update in relation to EQT Infrastructure proposal [price-sensitive]"
+        ],
+        "source_headline": "CWY: Update in relation to EQT Infrastructure proposal [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CWY?key=2924-03170792-3A708247",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-03T21:27:42Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-05T06:07:45Z",
+        "updated_at": "2026-12-05T06:07:45Z",
+        "decay_at": "2026-12-05T09:27:42Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-05T09:27:42Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-8643c5d8a674",
         "idea_version": "IDEAV-3ff7ca6ffc079fe9",
@@ -317805,79 +317880,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ace62271ab9b",
-        "idea_version": "IDEAV-5db8facbc731730a",
-        "idea_version_started_at": "2026-11-13T12:59:49Z",
-        "ticker": "MOD",
-        "company": "Modine Manufacturing Company",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Samsung is in talks to acquire the company, which would likely command a significant premium over its current market valuation.",
-        "why_now": "Reports of acquisition talks emerged on November 13, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5d524319d147"
-        ],
-        "primary_source_event_id": "EVT-5d524319d147",
-        "source_headlines": [
-          "Samsung in talks to acquire data centre cooling firm Modine"
-        ],
-        "source_headline": "Samsung in talks to acquire data centre cooling firm Modine",
-        "source_url": "https://www.thehindubusinessline.com/info-tech/samsung-in-talks-to-acquire-data-centre-cooling-firm-modine/article71696735.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-13T06:24:28Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-13T02:10:51Z",
-        "updated_at": "2026-11-13T12:59:49Z",
-        "decay_at": "2026-11-14T18:24:28Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-c296fa8a7a76",
         "idea_version": "IDEAV-6b7fa0b208a65cb3",
         "idea_version_started_at": "2026-11-13T12:06:09Z",
@@ -320403,7 +320405,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2934,
-    "live_count": 38,
+    "live_count": 37,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -320422,9 +320424,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1722,
-    "news_picked_today": 362,
-    "news_dropped_today": 1360
+    "news_seen_today": 1740,
+    "news_picked_today": 367,
+    "news_dropped_today": 1373
   },
   "book_momentum": {
     "live_count": 8,
