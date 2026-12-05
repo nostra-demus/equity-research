@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:44:23Z",
+  "generated_at": "2026-12-05T00:48:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-020",
@@ -1375,6 +1375,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-056",
+      "headline": "Indian Motorcycle 2027 PowerPlus unveiled: 131hp engine, 12.3-inch screen, features and India launch",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/indian-motorcycle-2027-powerplus-unveiled-131hp-engine-12-3-inch-screen-features-and-india-launch-571348-2026-12-05?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:30:08Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Indian Motorcycle announced the launch of a new engine and model for 2027, impacting product competitiveness.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "Indian Motorcycle announced the launch of a new engine and model for 2027, impacting product competitiveness.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indian Motorcycle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-009",
       "headline": "Bloomberg Businessweek Daily Podcast: OpenAI Tells Staff to Target Revenue",
       "headline_en": null,
@@ -1566,6 +1615,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-054",
+      "headline": "Elon Musk Names the Date. AI Data Centers in Space set to Launch in 2027.",
+      "headline_en": null,
+      "url": "https://www.globenewswire.com/news-release/2026/12/05/3415917/0/en/elon-musk-names-the-date-ai-data-centers-in-space-set-to-launch-in-2027.html",
+      "source_name": "GlobeNewswire — Press Releases (general)",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-05T00:42:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Elon Musk announced a major capital-intensive project for AI data centers in space with a 2027 launch date.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "Elon Musk announced a major capital-intensive project for AI data centers in space with a 2027 launch date.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1840,98 +1938,6 @@
         "macro_sector"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-005",
-      "headline": "SUI Group Appoints Chairman of the Board Marius Barnett as Chief Executive Officer | SUIG Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/SUIG/sui-group-appoints-chairman-of-the-board-marius-barnett-as-chief-exzk859ck9m6.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-04T23:55:00Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "SUI Group has appointed a new CEO, which is a significant management change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 48,
-      "triage_reason": "SUI Group has appointed a new CEO, which is a significant management change.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "management",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SUI Group",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-032",
-      "headline": "Houthi Missile Debris Injures 4 in Riyadh, Eisenkot Faces Sunday Deadline",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-05/houthi-missile-debris-injures-4-in-riyadh-eisenkot-faces-sunday-deadline",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:21:58Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Confirmed missile strikes in Riyadh and political instability in Israel represent a major geopolitical escalation affecting regional security and market sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Confirmed missile strikes in Riyadh and political instability in Israel represent a major geopolitical escalation affecting regional security and market sentiment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -319435,9 +319441,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 177,
-    "news_picked_today": 53,
-    "news_dropped_today": 124
+    "news_seen_today": 192,
+    "news_picked_today": 56,
+    "news_dropped_today": 136
   },
   "book_momentum": {
     "live_count": 8,
