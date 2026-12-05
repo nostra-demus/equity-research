@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:38:28Z",
+  "generated_at": "2026-12-05T18:39:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-212",
@@ -283151,76 +283151,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-32792deb6451",
-      "idea_version": "IDEAV-1a84727899d94f7a",
-      "idea_version_started_at": "2026-12-03T03:49:29Z",
-      "ticker": "M",
-      "company": "Macy's",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a guidance revision that failed to meet market expectations, signaling potential margin compression and weakening consumer demand.",
-      "why_now": "The stock dropped 15% on 2026-12-02 following the release of the underwhelming guidance.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1f373ff95486"
-      ],
-      "primary_source_event_id": "EVT-1f373ff95486",
-      "source_headlines": [
-        "Macy's stock drops 15% as guidance underwhelms Wall Street"
-      ],
-      "source_headline": "Macy's stock drops 15% as guidance underwhelms Wall Street",
-      "source_url": "https://www.cnbc.com/2026/12/02/macys-m-q3-2026-earnings.html",
-      "source_name": "CNBC",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-02T17:39:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-03T03:49:29Z",
-      "updated_at": "2026-12-03T03:49:29Z",
-      "decay_at": "2026-12-04T05:39:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-09a1a2ec2897",
       "idea_version": "IDEAV-6d491395583bd16c",
       "idea_version_started_at": "2026-12-04T14:09:21Z",
@@ -283658,9 +283588,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 521,
+    "total_count": 520,
     "shown_count": 498,
-    "hidden_count": 23,
+    "hidden_count": 22,
     "side_counts": {
       "long": {
         "total_count": 265,
@@ -283668,23 +283598,23 @@
         "hidden_count": 15
       },
       "short": {
-        "total_count": 258,
+        "total_count": 257,
         "shown_count": 250,
-        "hidden_count": 8
+        "hidden_count": 7
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2380,
-      "oldest_retained_at": "2026-11-10T17:23:48Z",
+      "evicted_count": 2381,
+      "oldest_retained_at": "2026-11-10T17:30:35Z",
       "side_counts": {
         "long": {
           "evicted_count": 1506,
           "oldest_retained_at": "2026-11-13T23:08:00Z"
         },
         "short": {
-          "evicted_count": 876,
-          "oldest_retained_at": "2026-11-10T17:23:48Z"
+          "evicted_count": 877,
+          "oldest_retained_at": "2026-11-10T17:30:35Z"
         }
       }
     },
@@ -285371,8 +285301,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-04T05:39:37Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-05T18:38:50Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
