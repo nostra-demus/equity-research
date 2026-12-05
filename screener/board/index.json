@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T05:02:16Z",
+  "generated_at": "2026-12-05T05:07:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-119",
@@ -1520,6 +1520,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-131",
+      "headline": "How the UK government’s favourite housebuilder was pushed to the brink",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/bf2fa932-a292-4104-991a-f292009eeab6?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T05:01:06Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Report on a major UK housebuilder facing severe financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Report on a major UK housebuilder facing severe financial distress.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-112",
       "headline": "Nvidia filing delay raises new questions for chip group",
       "headline_en": null,
@@ -1906,55 +1949,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-079",
-      "headline": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:29:08Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Nvidia disclosed in an SEC filing that it is investigating its own management regarding a probe into CEO Jensen Huang.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Nvidia disclosed in an SEC filing that it is investigating its own management regarding a probe into CEO Jensen Huang.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320337,9 +320331,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 870,
-    "news_picked_today": 225,
-    "news_dropped_today": 645
+    "news_seen_today": 898,
+    "news_picked_today": 228,
+    "news_dropped_today": 670
   },
   "book_momentum": {
     "live_count": 8,
