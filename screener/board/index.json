@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-05T07:07:04Z",
+  "generated_at": "2026-12-05T07:12:10Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-139",
+      "headline": "Samsung nears $15 billion deal for Modexus Solutions",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/samsung-nears-15-billion-deal-for-modexus-solutions/article71780018.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T07:04:22Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Samsung is reportedly nearing a $15 billion acquisition of Modexus Solutions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung is reportedly nearing a $15 billion acquisition of Modexus Solutions.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Modexus Solutions",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-137",
       "headline": "Nvidia Delays Quarterly SEC Filing, Flags Material Control Weaknesses",
@@ -1889,60 +1943,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-014",
-      "headline": "Curaleaf Holdings, Inc. Announces Extension of its Offer to Purchase the Shares of Aurora Cannabis",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/curaleaf-holdings-inc-announces-extension-its-offer-purchase-shares-aurora-cannabis",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T23:48:58Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Curaleaf is extending its offer to acquire shares of Aurora Cannabis, signaling ongoing M&A activity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Curaleaf is extending its offer to acquire shares of Aurora Cannabis, signaling ongoing M&A activity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Curaleaf Holdings, Inc.",
-          "ticker": "CURLF",
-          "listing_country": "US"
-        },
-        {
-          "name": "Aurora Cannabis",
-          "ticker": "ACB",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320183,9 +320183,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1236,
-    "news_picked_today": 273,
-    "news_dropped_today": 963
+    "news_seen_today": 1250,
+    "news_picked_today": 276,
+    "news_dropped_today": 974
   },
   "book_momentum": {
     "live_count": 8,
