@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T15:33:40Z",
+  "generated_at": "2026-12-05T15:38:30Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-206",
+      "headline": "SpaceX Signs a GPU Lease for Up to $51.3 Billion in AI Chips",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/05/spacex-signs-a-gpu-lease-for-up-to-51-3-billion-in-ai-chips/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T15:28:27Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "SpaceX is committing to a massive $51.3 billion GPU lease for AI infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpaceX is committing to a massive $51.3 billion GPU lease for AI infrastructure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-203",
       "headline": "Burger chain franchisee shut 26 units, files Chapter 7 bankruptcy",
@@ -1929,56 +1978,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-020",
-      "headline": "Nvidia misses an SEC deadline for a quarterly report as it investigates Jensen Huangs affairs",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs-11796429115578.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:05:15Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Nvidia missed a regulatory filing deadline while investigating executive affairs, raising governance and compliance concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia missed a regulatory filing deadline while investigating executive affairs, raising governance and compliance concerns.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320658,9 +320657,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2961,
-    "news_picked_today": 570,
-    "news_dropped_today": 2391
+    "news_seen_today": 2974,
+    "news_picked_today": 574,
+    "news_dropped_today": 2400
   },
   "book_momentum": {
     "live_count": 8,
