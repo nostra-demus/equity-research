@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T18:33:29Z",
+  "generated_at": "2026-12-05T18:38:28Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-212",
+      "headline": "Pakistan: 3 Foreigners Among 8 Killed In Attack On Reko Diq Gold Mine; All 7 Militants Neutralised",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/pakistan-3-foreigners-among-8-killed-in-attack-on-reko-diq-gold-mine-all-7-militants-neutralised",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T18:12:51Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A violent attack on the Reko Diq gold mine, a major mining project, represents a significant operational and security risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A violent attack on the Reko Diq gold mine, a major mining project, represents a significant operational and security risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-210",
       "headline": "F5’s $900 Million Zenity Deal Is a Bet That AI Agents Need Bodyguards",
@@ -1923,55 +1972,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-075",
-      "headline": "Endava plc Schedules 2026 AGM but Delays Annual Accounts Approval Due to Accounting Investigation",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/endava-plc-schedules-2026-agm-delays-annual-accounts-approval-due-accounting-investigation",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T01:10:05Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Endava delayed its annual accounts approval due to an ongoing accounting investigation, signaling potential financial reporting issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Endava delayed its annual accounts approval due to an ongoing accounting investigation, signaling potential financial reporting issues.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Endava plc",
-          "ticker": "DAVA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320722,9 +320722,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3440,
-    "news_picked_today": 656,
-    "news_dropped_today": 2784
+    "news_seen_today": 3452,
+    "news_picked_today": 659,
+    "news_dropped_today": 2793
   },
   "book_momentum": {
     "live_count": 8,
