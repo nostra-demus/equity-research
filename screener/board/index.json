@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T01:42:50Z",
+  "generated_at": "2026-12-05T01:47:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-086",
@@ -796,6 +796,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-089",
+      "headline": "Nvidia misses quarterly filing deadline for first time in 20 years amid Jensen Huang controversy | What we know so far",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/nvidia-misses-quarterly-filing-deadline-for-first-time-in-20-years-amid-jensen-huang-controversy-what-we-know-so-far-11796433618680.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T01:42:43Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Nvidia missed a quarterly filing deadline, which is a significant governance and compliance red flag.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Nvidia missed a quarterly filing deadline, which is a significant governance and compliance red flag.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-058",
       "headline": "30-year-old RV giant shuts 3 plants, lays off 353 workers",
       "headline_en": null,
@@ -1432,6 +1481,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-090",
+      "headline": "Accepted all security norms of India, awaiting nod: Starlink",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/accepted-all-security-norms-of-india-awaiting-nod-starlink/articleshow/136468630.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T01:32:53Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Starlink is awaiting regulatory approval to operate in India after claiming compliance with security norms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Starlink is awaiting regulatory approval to operate in India after claiming compliance with security norms.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Starlink",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-078",
       "headline": "Teads Holding Co. Commences Cost Reduction Program with 17% Workforce Reduction",
       "headline_en": null,
@@ -1857,104 +1955,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-016",
-      "headline": "FibroBiologics, Inc. Enters into a Securities Purchase Agreement and Closes Private Placement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/fibrobiologics-inc-enters-securities-purchase-agreement-and-closes-private-placement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T23:30:26Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Private placements involve equity dilution and are a material capital-raising event for small-cap companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Private placements involve equity dilution and are a material capital-raising event for small-cap companies.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "FibroBiologics, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-036",
-      "headline": "SCHEDULE 13D/A - Rocket Companies, Inc. (0001805284) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1805284/000095014226003210/0000950142-26-003210-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-05T00:27:39Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Schedule 13D/A filing indicates a change in significant ownership or intent for Rocket Companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "Schedule 13D/A filing indicates a change in significant ownership or intent for Rocket Companies.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rocket Companies, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -319525,9 +319525,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 406,
-    "news_picked_today": 100,
-    "news_dropped_today": 306
+    "news_seen_today": 427,
+    "news_picked_today": 107,
+    "news_dropped_today": 320
   },
   "book_momentum": {
     "live_count": 8,
