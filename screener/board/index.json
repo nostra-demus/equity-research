@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T15:12:40Z",
+  "generated_at": "2026-12-05T15:23:27Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-203",
+      "headline": "Burger chain franchisee shut 26 units, files Chapter 7 bankruptcy",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/restaurants/burger-king-franchisee-eym-king-files-chapter-7-bankruptcy",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T15:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A franchisee of a burger chain has filed for Chapter 7 bankruptcy and closed 26 units.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A franchisee of a burger chain has filed for Chapter 7 bankruptcy and closed 26 units.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Burger chain franchisee",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-202",
       "headline": "Indian Oil’s Rs 16,649-Crore Bet: Green Ammonia In Tamil Nadu, Detergent Raw Material In Odisha",
@@ -1910,56 +1959,6 @@
         "size": 2,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-002",
-      "headline": "Nvidia’s Board To Probe Jensen Huang, Delays 10-Q Filing",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-04/balance-of-power-late-edition-12-4-2026-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-04T23:38:20Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Nvidia is delaying its 10-Q filing due to an internal board probe into the CEO, raising significant governance and reporting concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia is delaying its 10-Q filing due to an internal board probe into the CEO, raising significant governance and reporting concerns.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -320659,9 +320658,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2926,
-    "news_picked_today": 562,
-    "news_dropped_today": 2364
+    "news_seen_today": 2944,
+    "news_picked_today": 564,
+    "news_dropped_today": 2380
   },
   "book_momentum": {
     "live_count": 8,
