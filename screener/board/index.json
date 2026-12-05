@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-05T14:37:09Z",
+  "generated_at": "2026-12-05T14:42:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261205-198",
+      "headline": "Arini Hedge Fund Losses Deepen to 35% After November Declines",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-05/arini-hedge-fund-losses-deepen-to-35-after-november-declines",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T14:14:24Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Arini hedge fund reported a 35% loss, indicating significant distress and potential capital impairment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Arini hedge fund reported a 35% loss, indicating significant distress and potential capital impairment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Arini",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-195",
       "headline": "Militants attack Barrick’s Pakistan copper-gold mine, take foreigners hostage",
@@ -1931,55 +1980,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-174",
-      "headline": "Indian-flagged MT DESH VIRAAT carrying 33 Indians targeted in UAE attack, crew reported safe",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/world/indian-flagged-mt-desh-viraat-carrying-33-indians-targeted-in-uae-attack-crew-reported-safe/article71780416.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T09:52:27Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "An Indian-flagged vessel was targeted in a hostile attack in the UAE, representing a significant geopolitical and operational risk to maritime shipping.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "An Indian-flagged vessel was targeted in a hostile attack in the UAE, representing a significant geopolitical and operational risk to maritime shipping.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shipping Corporation of India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320659,9 +320659,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2818,
-    "news_picked_today": 540,
-    "news_dropped_today": 2278
+    "news_seen_today": 2823,
+    "news_picked_today": 542,
+    "news_dropped_today": 2281
   },
   "book_momentum": {
     "live_count": 8,
