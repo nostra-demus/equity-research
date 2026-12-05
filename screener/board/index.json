@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T02:34:13Z",
+  "generated_at": "2026-12-05T02:38:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-094",
@@ -840,6 +840,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-098",
+      "headline": "Jensen Huang spy scandal: Energy Secretary Chris Wright says Nvidia CEO lost security clearance, unlikely to get it back",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/jensen-huang-spy-scandal-energy-secretary-chris-wright-says-nvidia-ceo-lost-security-clearance-unlikely-to-get-it-back-11796437127966.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T02:29:43Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "The US Energy Secretary reportedly stated that Nvidia CEO Jensen Huang has lost his security clearance, which could impact the company's government-related operations and management credibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The US Energy Secretary reportedly stated that Nvidia CEO Jensen Huang has lost his security clearance, which could impact the company's government-related operations and management credibility.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1908,55 +1957,6 @@
         {
           "name": "Argo Blockchain plc",
           "ticker": "ARBK",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-060",
-      "headline": "BioCardia, Inc. Received Notice of Deficient Minimum Bid Price from Nasdaq",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/biocardia-inc-received-notice-deficient-minimum-bid-price-nasdaq",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:39:04Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "BioCardia received a Nasdaq deficiency notice regarding its minimum bid price, signaling potential delisting risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "BioCardia received a Nasdaq deficiency notice regarding its minimum bid price, signaling potential delisting risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BioCardia, Inc.",
-          "ticker": "BCDA",
           "listing_country": "US"
         }
       ],
