@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:12:17Z",
+  "generated_at": "2026-12-05T00:17:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-020",
@@ -151,6 +151,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-027",
+      "headline": "OpenAI’s annualized revenue reportedly hovers at $50B",
+      "headline_en": null,
+      "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "source_name": "TechCrunch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:14:47Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Reported annualized revenue of $50 billion for a private company is a major data point for valuation and sector growth expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Reported annualized revenue of $50 billion for a private company is a major data point for valuation and sector growth expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-014",
       "headline": "Curaleaf Holdings, Inc. Announces Extension of its Offer to Purchase the Shares of Aurora Cannabis",
       "headline_en": null,
@@ -249,6 +298,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-025",
+      "headline": "64-year-old hardware chain closes locations, 18 stores remain",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/busy-beaver-hardware-chain-closes-location-18-stores-remain",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A hardware chain closing locations indicates operational distress and contraction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "A hardware chain closing locations indicates operational distress and contraction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -645,6 +737,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-026",
+      "headline": "World’s biggest mining companies lose $617 billion in three months as copper joins the rout",
+      "headline_en": null,
+      "url": "https://www.mining.com/worlds-biggest-mining-companies-lose-617-billion-in-three-months-as-copper-joins-the-rout/",
+      "source_name": "Mining.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:08:14Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A $617 billion loss in market capitalization across the mining sector reflects a significant shift in commodity demand and investor sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "A $617 billion loss in market capitalization across the mining sector reflects a significant shift in commodity demand and investor sentiment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-001",
       "headline": "Cemex, S.A.B. de C.V. Announces Third Installment Date and Details for Cash Dividend",
       "headline_en": null,
@@ -781,6 +916,92 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-028",
+      "headline": "US pilot rescued after F-16 fighter jet downed near Iran",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/c03044cf-133c-4e95-a887-a314462cd148?syn-25a6b1a6=1",
+      "source_name": "Financial Times — Middle East",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:15:11Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "Confirmation of a US military aircraft being downed near Iran is a major geopolitical escalation event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Confirmation of a US military aircraft being downed near Iran is a major geopolitical escalation event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261205-024",
+      "headline": "U.S. F-16 downed near Hormuz, pilot rescued by drone boat",
+      "headline_en": null,
+      "url": "https://www.axios.com/2026/12/05/f-16-downed-iran-hormuz-usv",
+      "source_name": "Axios",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T00:00:42Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "The downing of a US military aircraft near the Strait of Hormuz represents a significant geopolitical escalation in a critical energy transit region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "The downing of a US military aircraft near the Strait of Hormuz represents a significant geopolitical escalation in a critical energy transit region.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -318509,7 +318730,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5670,
+    "inbox_unconsumed": 5675,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -318518,9 +318739,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 97,
-    "news_picked_today": 23,
-    "news_dropped_today": 74
+    "news_seen_today": 110,
+    "news_picked_today": 28,
+    "news_dropped_today": 82
   },
   "book_momentum": {
     "live_count": 8,
