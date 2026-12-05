@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T04:39:13Z",
+  "generated_at": "2026-12-05T04:43:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261205-119",
@@ -1287,6 +1287,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261205-129",
+      "headline": "Trump pushes for approval of US$1.5 trillion defence budget to counter China, other nations",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/us/politics/article/3376957/trump-pushes-approval-us15-trillion-defence-budget-counter-china-other-nations",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T04:37:37Z",
+      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
+      "prelim_note": "A proposed US$1.5 trillion defense budget represents a massive fiscal shift with significant implications for the defense sector and global geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "A proposed US$1.5 trillion defense budget represents a massive fiscal shift with significant implications for the defense sector and global geopolitical risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261205-105",
       "headline": "Kustom Entertainment, Inc. Enters into Settlement Agreement with Aegis Capital Corp. to Pay $2,500,000",
       "headline_en": null,
@@ -1912,55 +1955,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261205-034",
-      "headline": "FTC Solar, Inc. Received Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard from Nasdaq",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/ftc-solar-inc-received-notice-delisting-or-failure-satisfy-continued-listing-rule-or",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-05T00:20:14Z",
-      "sweep_file": "screener/inbox/2026-12-05_sweep.json",
-      "prelim_note": "Receipt of a Nasdaq delisting notice poses a significant threat to the company's capital structure and liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Receipt of a Nasdaq delisting notice poses a significant threat to the company's capital structure and liquidity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "FTC Solar, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -320415,9 +320409,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 813,
-    "news_picked_today": 214,
-    "news_dropped_today": 599
+    "news_seen_today": 825,
+    "news_picked_today": 217,
+    "news_dropped_today": 608
   },
   "book_momentum": {
     "live_count": 8,
