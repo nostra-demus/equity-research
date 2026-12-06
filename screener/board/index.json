@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T04:32:04Z",
+  "generated_at": "2026-12-06T04:37:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-079",
@@ -1681,6 +1681,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-082",
+      "headline": "Albanian prosecutors probe former defence minister for corruption",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/6/albanian-prosecutors-probe-former-defence-minister-for-corruption?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-06T04:11:53Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "A former government official is under investigation for corruption, which may impact political stability or regulatory risk in Albania.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "A former government official is under investigation for corruption, which may impact political stability or regulatory risk in Albania.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-080",
       "headline": "‘Tata sons feud shouldn’t play out in public’: Nirmala Sitharaman seeks Parsi community, corporate leaders’ intervention",
       "headline_en": null,
@@ -1848,49 +1891,6 @@
       "triage_score": 61,
       "triage_reason": "The KMT party's policy shifts regarding cross-strait relations are a significant factor in regional geopolitical risk.",
       "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-052",
-      "headline": "15M-yen income to be required for foreign biz managers in Japan",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/12/06/japan/politics/15-m-income-foreign-biz-managers/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T01:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Japan is implementing a new 15 million yen income requirement for foreign business managers, which impacts labor and operational costs for international firms operating in the country.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Japan is implementing a new 15 million yen income requirement for foreign business managers, which impacts labor and operational costs for international firms operating in the country.",
-      "region": "JP",
       "relevance": "material",
       "materiality_pre_score": 50,
       "rank_factors": {
@@ -322869,9 +322869,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 636,
-    "news_picked_today": 94,
-    "news_dropped_today": 542
+    "news_seen_today": 640,
+    "news_picked_today": 95,
+    "news_dropped_today": 545
   },
   "book_momentum": {
     "live_count": 8,
