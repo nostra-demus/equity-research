@@ -751,6 +751,8 @@ from scenario_integrity_checks import (
     BP_DATE,
     eval_bq_forecast_settlement_basis,
     BQ_DATE,
+    eval_bt_settlement_window_covers_deadline,
+    BT_DATE,
     eval_am_bear_case_sanity,
     eval_ar_short_bull_case_sanity,
     AM_DATE,
@@ -3920,6 +3922,46 @@ if scope=="selftest":
             ok = got is not None and len(got)==len(_want) and all(any(w in g for g in got) for w in _want)
         print(("  [ok] " if ok else "  [BAD] ")+f"BQ({_dd!r},fl={_fl!r}) -> {got!r} (want {_want!r})")
         if not ok: bad+=1
+    # ---- check BT: a document-settled forecast's window stays open through the filing deadline (§19/§27) --
+    # Fixtures are the shapes on file: ORCL_2026-08-14 (a one-day window on the expected 2026-09-04 date;
+    # reported 2026-09-10, inside the 10-Q deadline) and SMPL_2026-08-06 ("By 2026-10-23"; reported 10-27).
+    def _bt(fd="2027-05-10",we="2027-05-10T23:59:59-04:00",tw="Q1 FY2027 10-Q, filed by 2027-05-10",basis="as_reported",fid="F1",so=True):
+        r={"forecast_id":fid,"confirmation_trigger":"Gross margin is at or above 18.0%","falsification_trigger":"Gross margin is below 18.0%","time_window":tw}
+        if we is not None: r["window_end"]=we
+        if so:
+            r["settles_on"]={"document":"Q1 FY2027 Form 10-Q","basis":basis,"definition":"Gross margin as the income statement prints it"}
+            if fd is not None: r["settles_on"]["filing_deadline"]=fd
+        return r
+    _bt_event={"forecast_id":"F9","confirmation_trigger":"The FY2026 10-K is filed with a clean opinion.","falsification_trigger":"No such filing."}
+    btcases=[
+        (BT_DATE,[_bt()],[]),
+        (BT_DATE,[_bt(we="2027-06-30")],[]),                                                       # window beyond the deadline is fine
+        (BT_DATE,[_bt(we=None,tw="Q1 FY2027 results, by 2027-05-31")],[]),                         # time_window's latest date is read when window_end is absent
+        (BT_DATE,[_bt(we="2027-05-04T23:59:59-04:00",tw="2027-05-04 to 2027-05-04")],["window closes 2027-05-04, before its settling document's filing deadline 2027-05-10"]),  # the ORCL one-day-window shape
+        (BT_DATE,[_bt(we=None,tw="By 2027-05-04")],["window closes 2027-05-04"]),                  # the SMPL "By <expected date>" shape
+        (BT_DATE,[_bt(fd=None)],["settles_on.filing_deadline is None"]),
+        (BT_DATE,[_bt(fd="by early November")],["settles_on.filing_deadline is 'by early November'"]),
+        (BT_DATE,[_bt(fd="2027-04-31")],["settles_on.filing_deadline is '2027-04-31'"]),           # not a calendar date
+        (BT_DATE,[_bt(fd="2026-12-01")],["settles_on.filing_deadline 2026-12-01 is before the decision date"]),
+        (BT_DATE,[_bt(we=None,tw="next quarterly print")],["has no machine-readable window end"]),
+        (BT_DATE,[_bt(basis="derived",we="2027-05-01")],["window closes 2027-05-01"]),             # derived rows are judged too
+        (BT_DATE,[_bt(basis="vendor",fd=None)],None),                                              # a vendor reading has no filing deadline → N/A
+        (BT_DATE,[_bt(so=False)],None),                                                            # no settles_on is BQ's failure, not double-reported
+        (BT_DATE,[_bt_event,_bt(fid="F2",we="2027-05-01")],["forecast_ledger[1] (F2) window closes 2027-05-01"]),  # event row skipped, index tracks the row
+        (BT_DATE,[_bt_event],None),
+        ("2026-12-13",[_bt(fd=None)],None),                                                        # predates BT_DATE → N/A
+        (BT_DATE,[],None),
+        (BT_DATE,None,None),
+        ("not-a-date",[_bt(fd=None)],None),
+    ]
+    for _dd,_fl,_want in btcases:
+        got=eval_bt_settlement_window_covers_deadline(_dd,_fl)
+        if _want is None:
+            ok = got is None
+        else:
+            ok = got is not None and len(got)==len(_want) and all(any(w in g for g in got) for w in _want)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BT({_dd!r},fl={_fl!r}) -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
 
     # ---- check BB: §16 Sector Cycle Reality Test compounding cap -----------------------------------
     _bb_elev02 = "## 5. Sector Cycle Reality Test\nSector re-rated ~32%.\nRF-VAL-001: own-history band cycle-elevated — sector index re-rated 32% over the window, cited 2026-08-01\n"
@@ -5074,6 +5116,17 @@ for drp in runs:
         add("BQ_forecast_settlement_basis", False, "; ".join(_bqr))
     else:
         add("BQ_forecast_settlement_basis", True, "every numeric forecast_ledger row names its settling document, basis and definition")
+    # BT — a company-document-settled numeric forecast keeps its window open through that document's filing
+    # deadline (forward-looking; landing BT_DATE). See the BT_DATE block in scripts/scenario_integrity_checks.py.
+    # No retrospective advisory: committed runs predate settles_on.filing_deadline.
+    _btr = eval_bt_settlement_window_covers_deadline(ddte, d.get("forecast_ledger"))
+    if _btr is None:
+        add("BT_settlement_window_covers_deadline", True,
+            f"N/A (decision_date {ddte!r} predates BT_DATE {BT_DATE!r}, or no company-document-settled numeric forecast_ledger row)", na=True)
+    elif _btr:
+        add("BT_settlement_window_covers_deadline", False, "; ".join(_btr))
+    else:
+        add("BT_settlement_window_covers_deadline", True, "every company-document-settled numeric forecast stays open through its filing deadline")
     # The valuation specialist/synthesis text readers are defined ONCE here, unconditionally, at loop-body
     # scope, so every date-gated cap that consumes them (BB below, then AD/AE/AF/AQ) can call them no
     # matter which gate fires first. They were previously defined inside the AD/AE blocks, which sit
@@ -5937,6 +5990,8 @@ FRAMEWORK_CONTRACTS["scripts/eval.py"] += [
     "BP_forecast_outcome_partition", "eval_bp_forecast_outcome_partition", "bpcases",
     # BQ — a numeric forecast names its settling document + the definition of its bar; detector + live wiring + authoring contract.
     "BQ_forecast_settlement_basis", "eval_bq_forecast_settlement_basis", "bqcases",
+    # BT — a document-settled forecast's window stays open through its filing deadline; detector + live wiring + authoring contract.
+    "BT_settlement_window_covers_deadline", "eval_bt_settlement_window_covers_deadline", "btcases",
 ]
 # Check BM's live wiring (the F30 stamp) and its doctrine source (verify-evidence.md §5) — deleting either
 # would leave the eval row green while the pre-publish gate silently went back to trusting the verdict string.
@@ -5948,6 +6003,7 @@ FRAMEWORK_CONTRACTS["scripts/scenario_integrity_checks.py"] = [
     "BK_DATE", "eval_bk_forecast_trigger_test", "_BK_FORM_NAMES", "_BK_QTR_YEAR", "_BK_NL_DATE", "_BK_NUM_DATE", "_BK_REFERENCE", "_BK_COMPACT_PERIOD", "_BK_THRESHOLD_NUMBER", "_bk_pins_a_threshold", "eval_ba_kill_criteria_trigger_test",
     "BP_DATE", "eval_bp_forecast_outcome_partition", "_bp_bars", "_bp_single_bar_by_measure", "_BP_NEGATED",
     "BQ_DATE", "eval_bq_forecast_settlement_basis", "BQ_BASES", "_BQ_VENDOR", "_BQ_FORMULA",
+    "BT_DATE", "eval_bt_settlement_window_covers_deadline",
 ]
 FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bk_forecast_trigger_test"]
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["fired_last_two_periods", "check BK"]
@@ -5962,6 +6018,9 @@ FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/review-decisions.md", 
 # Check BS — the review-time rule that an on-track/confirmed thesis_status adjudicates its own falsified rows.
 FRAMEWORK_CONTRACTS[".claude/commands/research/review-decisions.md"] += ["thesis_status_adjudication", "Check **BS**"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["thesis_status_adjudication", "Check BS"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bt_settlement_window_covers_deadline(_live_date"]
+FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BT", "filing_deadline"]
+FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BT", "filing_deadline"]
 jchecks=[]
 for jf,subs in FRAMEWORK_CONTRACTS.items():
     try: jtxt=open(jf).read()

@@ -1101,6 +1101,12 @@ viol.extend(sic.eval_bp_forecast_outcome_partition(_live_date, d.get("forecast_l
 # Eleven of the 23 "not assessable" forecast reads on file are this defect. Uses `_live_date` for the same
 # reason BA/BK/BP do.
 viol.extend(sic.eval_bq_forecast_settlement_basis(_live_date, d.get("forecast_ledger")) or [])
+# check BT — a forecast settled by a company document keeps its window open through that document's filing
+# deadline (live pre-publish; mirrors eval.py check BT via the same module). ORCL_2026-08-14 gave three
+# numeric forecasts a one-day window on the expected 2026-09-04 print; Oracle reported on 2026-09-10, on
+# time under the 10-Q rule, and both reviews recorded the rows "not assessable". Uses `_live_date` for the
+# same reason BA/BK/BP/BQ do.
+viol.extend(sic.eval_bt_settlement_window_covers_deadline(_live_date, d.get("forecast_ledger")) or [])
 # checks AM/AR — §8 bear-case / bull-case sanity (live pre-publish; mirrors eval.py checks AM/AR
 # via scripts/scenario_integrity_checks.py, the same shared module as AT/AU/AV/BC/BA above).
 # CLAUDE.md §8 requires every thesis to state "the strongest bear case" (and, by the same
