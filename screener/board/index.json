@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-06T22:32:07Z",
+  "generated_at": "2026-12-06T22:37:01Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-227",
+      "headline": "GL1: Completion of Nova Operation Acquisition [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GL1?key=2924-03171510-6A1359172",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-06T22:31:15Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Global Lithium Resources completed the acquisition of the Nova operation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Global Lithium Resources completed the acquisition of the Nova operation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Global Lithium Resources",
+          "ticker": "GL1",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261206-225",
       "headline": "EAU: Pilot Plant Acquisition Agreed. A$1.0M Strategic Commitment [price-sensitive]",
@@ -1921,55 +1970,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-113",
-      "headline": "SpiceJet's Q4 loss widens to ₹705 crore amid fleet maintenance delays, airspace restrictions",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/earnings/spicejet-q4-loss-widens-to-rs-705-crore-auditor-flags-negative-net-worth-cash-flow-concerns-20049006.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T06:00:51Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "SpiceJet reported a Q4 net loss of ₹705 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet reported a Q4 net loss of ₹705 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323631,9 +323631,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3942,
-    "news_picked_today": 770,
-    "news_dropped_today": 3162
+    "news_seen_today": 3958,
+    "news_picked_today": 778,
+    "news_dropped_today": 3170
   },
   "book_momentum": {
     "live_count": 8,
