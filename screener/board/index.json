@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:18:32Z",
+  "generated_at": "2026-12-06T07:23:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-108",
@@ -938,6 +938,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-139",
+      "headline": "BOJ set for 3rd rate hike this year, to 1.5%: sources",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261206/p2g/00m/0bu/024000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T07:17:10Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The Bank of Japan is reportedly planning a third rate hike to 1.5%, which would significantly tighten monetary policy and impact global capital flows.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The Bank of Japan is reportedly planning a third rate hike to 1.5%, which would significantly tighten monetary policy and impact global capital flows.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-114",
       "headline": "SpiceJet Faces Fund Utilisation Delays, CARE Ratings Flags ₹101.56 Crore In Unused Proceeds",
       "headline_en": null,
@@ -1473,6 +1516,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-140",
+      "headline": "‎Talco signs preliminary MoU to establish, operate plant in Syria",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1958955",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T10:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Talco signed a preliminary MoU to establish and operate a new plant in Syria, indicating a potential capacity expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Talco signed a preliminary MoU to establish and operate a new plant in Syria, indicating a potential capacity expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Talco",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-138",
       "headline": "‎Saudi Cable seeks to nullify debts claimed by Rawafid Al Mustaqbal, Tathmeer",
       "headline_en": null,
@@ -1870,105 +1962,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-035",
-      "headline": "Standard Chartered Singapore’s online, mobile banking services remain unavailable on Dec 6",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/standard-chartered-singapores-online-mobile-banking-services-remain-unavailable-dec-6",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T01:40:09Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Standard Chartered is experiencing a significant operational outage affecting digital banking services in Singapore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Standard Chartered is experiencing a significant operational outage affecting digital banking services in Singapore.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Standard Chartered",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-129",
-      "headline": "‎Alwasail Industrial chairman, committee head resign",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1958947",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T09:39:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "The resignation of the chairman and a committee head at Alwasail Industrial represents a significant change in leadership governance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "The resignation of the chairman and a committee head at Alwasail Industrial represents a significant change in leadership governance.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alwasail Industrial",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323144,9 +323137,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1039,
-    "news_picked_today": 178,
-    "news_dropped_today": 851
+    "news_seen_today": 1047,
+    "news_picked_today": 181,
+    "news_dropped_today": 856
   },
   "book_momentum": {
     "live_count": 8,
