@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:02:44Z",
+  "generated_at": "2026-12-06T00:07:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -51,6 +51,92 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-005",
+      "headline": "Labor flags $6b in cuts, opens door to softer capital gains tax changes",
+      "headline_en": null,
+      "url": "https://www.afr.com/politics/federal/labor-flags-6b-in-cuts-opens-door-to-softer-capital-gains-tax-changes-20261206-p61k54?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:02:37Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The Australian government is flagging $6 billion in spending cuts and potential tax policy changes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "The Australian government is flagging $6 billion in spending cuts and potential tax policy changes.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-004",
+      "headline": "‘I’ll contest the 2028 election’: PM rebuffs calls to step aside",
+      "headline_en": null,
+      "url": "https://www.afr.com/politics/federal/australian-news-live-december-6-2026-20261206-p61k3p?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:04:48Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Political update regarding the Australian Prime Minister's intent to run for re-election.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Political update regarding the Australian Prime Minister's intent to run for re-election.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-002",
       "headline": "Russia Nears a Second Gas Route to China as Europe Closes Its Market",
       "headline_en": null,
@@ -87,6 +173,49 @@
         "macro_sector"
       ],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-006",
+      "headline": "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-five-tankers-using-unauthorised-route-catch-fire-hormuz",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:01:16Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Reports of five tankers catching fire in the Strait of Hormuz represent a significant geopolitical and supply chain risk to global oil markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Reports of five tankers catching fire in the Strait of Hormuz represent a significant geopolitical and supply chain risk to global oil markets.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -280691,77 +280820,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d73c8f4b589d",
-      "idea_version": "IDEAV-a5c8a6fa5ba0da50",
-      "idea_version_started_at": "2026-12-04T19:24:03Z",
-      "ticker": "PD",
-      "company": "PagerDuty",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company raised its profit forecast, signaling better-than-expected margin expansion and operational efficiency in the current quarter.",
-      "why_now": "The guidance update was released on 2026-12-04, causing an immediate 12% jump in after-hours trading.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f1ef548a5395"
-      ],
-      "primary_source_event_id": "EVT-f1ef548a5395",
-      "source_headlines": [
-        "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast"
-      ],
-      "source_headline": "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast",
-      "source_url": "https://247wallst.com/investing/2026/12/04/pagerduty-stock-jumps-12-after-hours-on-a-raised-profit-forecast/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T12:02:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T19:24:03Z",
-      "updated_at": "2026-12-04T19:24:03Z",
-      "decay_at": "2026-12-06T00:02:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5e9553127804",
       "idea_version": "IDEAV-d40ee64aa42e60d1",
       "idea_version_started_at": "2026-12-05T02:54:16Z",
@@ -282858,6 +282916,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d73c8f4b589d",
+      "idea_version": "IDEAV-a5c8a6fa5ba0da50",
+      "idea_version_started_at": "2026-12-04T19:24:03Z",
+      "ticker": "PD",
+      "company": "PagerDuty",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company raised its profit forecast, signaling better-than-expected margin expansion and operational efficiency in the current quarter.",
+      "why_now": "The guidance update was released on 2026-12-04, causing an immediate 12% jump in after-hours trading.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f1ef548a5395"
+      ],
+      "primary_source_event_id": "EVT-f1ef548a5395",
+      "source_headlines": [
+        "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast"
+      ],
+      "source_headline": "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast",
+      "source_url": "https://247wallst.com/investing/2026/12/04/pagerduty-stock-jumps-12-after-hours-on-a-raised-profit-forecast/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-04T12:02:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T19:24:03Z",
+      "updated_at": "2026-12-04T19:24:03Z",
+      "decay_at": "2026-12-06T00:02:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-09a1a2ec2897",
       "idea_version": "IDEAV-6d491395583bd16c",
       "idea_version_started_at": "2026-12-04T14:09:21Z",
@@ -283585,14 +283714,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 520,
+    "total_count": 521,
     "shown_count": 498,
-    "hidden_count": 22,
+    "hidden_count": 23,
     "side_counts": {
       "long": {
-        "total_count": 263,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 13
+        "hidden_count": 14
       },
       "short": {
         "total_count": 259,
@@ -283616,6 +283745,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d73c8f4b589d",
+        "idea_version": "IDEAV-a5c8a6fa5ba0da50",
+        "idea_version_started_at": "2026-12-04T19:24:03Z",
+        "ticker": "PD",
+        "company": "PagerDuty",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company raised its profit forecast, signaling better-than-expected margin expansion and operational efficiency in the current quarter.",
+        "why_now": "The guidance update was released on 2026-12-04, causing an immediate 12% jump in after-hours trading.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f1ef548a5395"
+        ],
+        "primary_source_event_id": "EVT-f1ef548a5395",
+        "source_headlines": [
+          "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast"
+        ],
+        "source_headline": "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast",
+        "source_url": "https://247wallst.com/investing/2026/12/04/pagerduty-stock-jumps-12-after-hours-on-a-raised-profit-forecast/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-04T12:02:46Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-04T19:24:03Z",
+        "updated_at": "2026-12-04T19:24:03Z",
+        "decay_at": "2026-12-06T00:02:46Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-06T00:02:46Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6c5a1398ac84",
         "idea_version": "IDEAV-2cbf817aaac5169e",
@@ -317141,81 +317344,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-096248e6a8a2",
-        "idea_version": "IDEAV-6c1afa14df3de769",
-        "idea_version_started_at": "2026-11-14T22:39:34Z",
-        "ticker": "RWE",
-        "company": "RWE",
-        "exchange": null,
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Germany is reportedly considering a €4 billion buyout of RWE's stake in Urenco, which could provide a significant cash infusion or valuation uplift.",
-        "why_now": "News broke on November 13, 2026, that Germany is actively eyeing the buyout, creating a near-term M&A catalyst.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 6,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c2052eaec173"
-        ],
-        "primary_source_event_id": "EVT-c2052eaec173",
-        "source_headlines": [
-          "Germany Eyes €4 Billion Buyout of RWE and E.ON’s Urenco Stake"
-        ],
-        "source_headline": "Germany Eyes €4 Billion Buyout of RWE and E.ON’s Urenco Stake",
-        "source_url": "https://oilprice.com/Latest-Energy-News/World-News/Germany-Eyes-4-Billion-Buyout-of-RWE-and-EONs-Urenco-Stake.html",
-        "source_name": "OilPrice.com",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-13T18:30:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-14T22:39:34Z",
-        "updated_at": "2026-11-14T22:39:34Z",
-        "decay_at": "2026-11-15T06:30:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0a9dc564d53d",
         "idea_version": "IDEAV-7454750a932f998f",
         "idea_version_started_at": "2026-11-13T22:25:38Z",
@@ -320635,7 +320763,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2944,
-    "live_count": 38,
+    "live_count": 37,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -320645,7 +320773,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5690,
+    "inbox_unconsumed": 5693,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -320654,9 +320782,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14,
-    "news_picked_today": 3,
-    "news_dropped_today": 11
+    "news_seen_today": 25,
+    "news_picked_today": 6,
+    "news_dropped_today": 19
   },
   "book_momentum": {
     "live_count": 8,
