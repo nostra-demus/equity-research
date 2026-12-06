@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T03:07:46Z",
+  "generated_at": "2026-12-06T03:12:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-038",
@@ -242,6 +242,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-056",
+      "headline": "Honda to promote 49-year-old Mahito Shikama to president",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/06/companies/honda-shikama-president/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T02:42:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Honda is appointing a new president, Mahito Shikama, marking a significant leadership transition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Honda is appointing a new president, Mahito Shikama, marking a significant leadership transition.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Honda Motor Co.",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1146,6 +1195,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-058",
+      "headline": "Japan to set ¥15 million income requirement for ‘Highly Skilled Professional’ visa",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/news/2026/12/06/japan/politics/15-million-income-foreign-biz-managers/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Japan is setting a specific income requirement of 15 million yen for highly skilled professional visas, impacting labor market policy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Japan is setting a specific income requirement of 15 million yen for highly skilled professional visas, impacting labor market policy.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-036",
       "headline": "AIM weekly movers: RentGuarantor growth rate declines",
       "headline_en": null,
@@ -1238,6 +1330,49 @@
           "listing_country": "KR"
         }
       ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-059",
+      "headline": "5 held by police following deadly tunnel fire in east China",
+      "headline_en": null,
+      "url": "https://news.cgtn.com/news/2026-12-06/5-held-by-police-following-deadly-tunnel-fire-in-east-China-1SE6SUqtSG4/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=China",
+      "source_name": "CGTN China",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:36:29Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Police have detained 5 individuals following a deadly tunnel fire, indicating potential regulatory or safety investigations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "Police have detained 5 individuals following a deadly tunnel fire, indicating potential regulatory or safety investigations.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1747,141 +1882,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-020",
-      "headline": "Tesla's European Comeback Is in Full Swing, but There's a Catch",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/teslas-european-comeback-full-swing-theres-catch",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T00:05:02Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Routine market commentary on Tesla's regional performance without new material data.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 48,
-      "triage_reason": "Routine market commentary on Tesla's regional performance without new material data.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 35,
-      "rank_factors": {
-        "materiality": 35,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-050",
-      "headline": "Yemeni forces claim eight Taiz airstrikes, Houthis accused of targeting ambulances",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/yemeni-forces-claim-eight-taiz-airstrikes-houthis-accused-targeting",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T02:39:14Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Escalation of military conflict in Yemen involving airstrikes and targeting of humanitarian assets represents a geopolitical risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Escalation of military conflict in Yemen involving airstrikes and targeting of humanitarian assets represents a geopolitical risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-053",
-      "headline": "Middle East War: Houthis target Riyadh as US-Iran talks face deadlock",
-      "headline_en": null,
-      "url": "https://gulfnews.com/uae/middle-east-war-houthis-target-riyadh-as-us-iran-talks-face-deadlock-1.500772797",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T02:34:32Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Escalation of conflict in the Middle East with Houthi targeting of Riyadh and stalled US-Iran talks poses a significant risk to regional stability and energy supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Escalation of conflict in the Middle East with Houthi targeting of Riyadh and stalled US-Iran talks poses a significant risk to regional stability and energy supply chains.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322774,9 +322774,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 424,
-    "news_picked_today": 56,
-    "news_dropped_today": 368
+    "news_seen_today": 438,
+    "news_picked_today": 61,
+    "news_dropped_today": 377
   },
   "book_momentum": {
     "live_count": 8,
