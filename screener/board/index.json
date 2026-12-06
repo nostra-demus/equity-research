@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-06T04:53:27Z",
+  "generated_at": "2026-12-06T04:58:48Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-088",
+      "headline": "SpiceJet posts ₹1,843 crore FY26 loss; auditor flags doubts over airline's survival",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/spicejet-posts-1-843-crore-fy26-loss-auditor-flags-doubts-over-airlines-survival-11796530628534.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T04:48:21Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "SpiceJet reported a loss of ₹1,843 crore and the auditor raised going-concern doubts regarding the company's survival.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet reported a loss of ₹1,843 crore and the auditor raised going-concern doubts regarding the company's survival.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261206-079",
       "headline": "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment",
@@ -1166,6 +1216,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-090",
+      "headline": "Quadrant PE weighs $600m-plus raising for new strategic equity fund",
+      "headline_en": null,
+      "url": "https://www.afr.com/street-talk/quadrant-weighs-600m-plus-raising-for-new-strategic-equity-fund-20261206-p61k64?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T04:54:25Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Quadrant Private Equity is planning a $600 million-plus capital raise for a new strategic equity fund.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Quadrant Private Equity is planning a $600 million-plus capital raise for a new strategic equity fund.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Quadrant Private Equity",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-039",
       "headline": "US Federal Reserve expected to raise rates as inflation bites",
       "headline_en": null,
@@ -1828,98 +1927,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-082",
-      "headline": "Albanian prosecutors probe former defence minister for corruption",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/6/albanian-prosecutors-probe-former-defence-minister-for-corruption?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-06T04:11:53Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "A former government official is under investigation for corruption, which may impact political stability or regulatory risk in Albania.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "A former government official is under investigation for corruption, which may impact political stability or regulatory risk in Albania.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-080",
-      "headline": "‘Tata sons feud shouldn’t play out in public’: Nirmala Sitharaman seeks Parsi community, corporate leaders’ intervention",
-      "headline_en": null,
-      "url": "https://www.hindustantimes.com/business/settle-it-indoors-nirmala-sitharaman-urges-parsi-elders-to-help-resolve-tata-sons-noel-tata-chandrasekaran-row-101796526311204.html",
-      "source_name": "Hindustan Times (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T03:33:42Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "The Indian Finance Minister is commenting on the ongoing governance and public dispute involving Tata Sons.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 62,
-      "triage_reason": "The Indian Finance Minister is commenting on the ongoing governance and public dispute involving Tata Sons.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322875,9 +322882,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 674,
-    "news_picked_today": 101,
-    "news_dropped_today": 573
+    "news_seen_today": 682,
+    "news_picked_today": 104,
+    "news_dropped_today": 578
   },
   "book_momentum": {
     "live_count": 8,
