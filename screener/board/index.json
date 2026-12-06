@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T09:12:26Z",
+  "generated_at": "2026-12-06T09:18:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-108",
@@ -98,6 +98,55 @@
           "name": "Osool & Bakheet",
           "ticker": null,
           "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-165",
+      "headline": "Auditors of India’s Spicejet raise doubts over airline’s survival",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/asia/south-asia/article/3377018/auditors-indias-spicejet-raise-doubts-over-airlines-survival",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T09:10:51Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Auditors have raised going-concern doubts regarding SpiceJet's survival, indicating severe financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Auditors have raised going-concern doubts regarding SpiceJet's survival, indicating severe financial distress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1179,55 +1228,6 @@
       },
       "event_types": [
         "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-163",
-      "headline": "India's SpiceJet auditors flag 'significant doubt' over airline's survival",
-      "headline_en": null,
-      "url": "https://www.arnnewscentre.ae/news/business/indias-spicejet-auditors-flag-significant-doubt-over-airlines-survival/",
-      "source_name": "ARN News Centre — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T08:58:34Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Auditors have formally flagged significant doubt regarding the airline's ability to continue as a going concern.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Auditors have formally flagged significant doubt regarding the airline's ability to continue as a going concern.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -323347,9 +323347,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1322,
-    "news_picked_today": 237,
-    "news_dropped_today": 1075
+    "news_seen_today": 1342,
+    "news_picked_today": 240,
+    "news_dropped_today": 1092
   },
   "book_momentum": {
     "live_count": 8,
