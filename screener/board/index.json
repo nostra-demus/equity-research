@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T01:23:53Z",
+  "generated_at": "2026-12-06T01:32:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -1069,6 +1069,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-031",
+      "headline": "‘All negotiations with the US have ended up with war’: Iran warns of fresh conflict",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/mena/all-negotiations-with-the-us-have-ended-up-with-war-iran-warns-of-fresh-conflict-1.500772748",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:19:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Iran's warning of fresh conflict with the US signals a significant escalation in geopolitical risk in the Middle East.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Iran's warning of fresh conflict with the US signals a significant escalation in geopolitical risk in the Middle East.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322033,7 +322076,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5717,
+    "inbox_unconsumed": 5718,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -322042,9 +322085,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 209,
-    "news_picked_today": 30,
-    "news_dropped_today": 179
+    "news_seen_today": 228,
+    "news_picked_today": 31,
+    "news_dropped_today": 197
   },
   "book_momentum": {
     "live_count": 8,
