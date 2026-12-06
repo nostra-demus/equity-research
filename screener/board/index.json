@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T10:32:07Z",
+  "generated_at": "2026-12-06T10:37:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-169",
@@ -43,6 +43,55 @@
           "name": "Imagi International",
           "ticker": "00585",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-172",
+      "headline": "India's SpiceJet auditors flag 'significant doubt' over airline's survival",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/aviation/india-spicejet-auditors-flag-significant-doubt-survival",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T10:26:44Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Auditors have flagged significant doubt regarding the airline's ability to continue as a going concern.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Auditors have flagged significant doubt regarding the airline's ability to continue as a going concern.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -250,55 +299,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-165",
-      "headline": "Auditors of India’s Spicejet raise doubts over airline’s survival",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/asia/south-asia/article/3377018/auditors-indias-spicejet-raise-doubts-over-airlines-survival",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T09:10:51Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Auditors have raised going-concern doubts regarding SpiceJet's survival, indicating severe financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Auditors have raised going-concern doubts regarding SpiceJet's survival, indicating severe financial distress.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1484,6 +1484,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-171",
+      "headline": "SoFi Just Forecast $0.90 in Earnings Per Share in 2027. Here's What That Says About the Stock's Valuation.",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/06/sofi-just-forecast-usd0-90-in-earnings-per-share-in-2027-here-s-what-that-says-about-the-stock-s-valuation/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T10:30:02Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "SoFi provided a long-term earnings per share forecast of $0.90 for 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "SoFi provided a long-term earnings per share forecast of $0.90 for 2027.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SoFi Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-158",
       "headline": "Adani Ports adds 17th domestic port, to acquire Karanja Terminal for Rs 682 crore",
       "headline_en": null,
@@ -1729,6 +1778,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-177",
+      "headline": "LG Energy Solution shuts down global IT systems after cyberattack",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10960562",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T10:30:47Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "LG Energy Solution shut down global IT systems following a cyberattack, indicating potential operational disruption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "LG Energy Solution shut down global IT systems following a cyberattack, indicating potential operational disruption.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LG Energy Solution",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-152",
       "headline": "Mercedes reaches labour deal, taking German site closures off the table",
       "headline_en": null,
@@ -1865,98 +1963,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-073",
-      "headline": "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/personal-finance/car-loan-personal-loan-emis-to-rise-how-the-rbi-s-50-bps-repo-rate-hike-affects-borrowers-12416442#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T03:30:54Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "The Reserve Bank of India raised the repo rate by 50 basis points, which will increase borrowing costs across the economy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The Reserve Bank of India raised the repo rate by 50 basis points, which will increase borrowing costs across the economy.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-161",
-      "headline": "‎Al Rajhi REIT plunges to all-time low",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1958973",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T11:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Al Rajhi REIT stock price has reached an all-time low, indicating significant market concern.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Al Rajhi REIT stock price has reached an all-time low, indicating significant market concern.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Al Rajhi REIT",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -281092,83 +281098,6 @@
   "handoffs": [],
   "ideas": [
     {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-3856f297e94534ae",
-      "idea_version_started_at": "2026-12-04T23:08:39Z",
-      "ticker": "NVDA",
-      "company": "NVIDIA Corp",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has disclosed material weaknesses in internal controls and delayed its 10-Q filing, creating significant uncertainty regarding the integrity of its financial reporting.",
-      "why_now": "The NT 10-Q filing and subsequent news reports confirming the delay and internal control issues were released on 2026-12-04.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 88,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5627924ab730",
-        "EVT-47a78f6f100e",
-        "EVT-3bb1b493b6de",
-        "EVT-9a083218f588",
-        "EVT-28488397fc39",
-        "EVT-7f8e72822aff"
-      ],
-      "primary_source_event_id": "EVT-5627924ab730",
-      "source_headlines": [
-        "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
-        "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
-        "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
-        "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls"
-      ],
-      "source_headline": "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
-      "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T22:32:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T05:07:43Z",
-      "updated_at": "2026-12-04T23:08:39Z",
-      "decay_at": "2026-12-06T10:32:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b014adfcf2af",
       "idea_version": "IDEAV-e1f340d13c264d67",
       "idea_version_started_at": "2026-12-05T09:32:33Z",
@@ -284931,6 +284860,83 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-3856f297e94534ae",
+      "idea_version_started_at": "2026-12-04T23:08:39Z",
+      "ticker": "NVDA",
+      "company": "NVIDIA Corp",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has disclosed material weaknesses in internal controls and delayed its 10-Q filing, creating significant uncertainty regarding the integrity of its financial reporting.",
+      "why_now": "The NT 10-Q filing and subsequent news reports confirming the delay and internal control issues were released on 2026-12-04.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 88,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5627924ab730",
+        "EVT-47a78f6f100e",
+        "EVT-3bb1b493b6de",
+        "EVT-9a083218f588",
+        "EVT-28488397fc39",
+        "EVT-7f8e72822aff"
+      ],
+      "primary_source_event_id": "EVT-5627924ab730",
+      "source_headlines": [
+        "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+        "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+        "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+        "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls"
+      ],
+      "source_headline": "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
+      "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-04T22:32:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T05:07:43Z",
+      "updated_at": "2026-12-04T23:08:39Z",
+      "decay_at": "2026-12-06T10:32:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5f21e96f4405",
       "idea_version": "IDEAV-edee2a19d09c3ad6",
       "idea_version_started_at": "2026-12-04T13:23:43Z",
@@ -286357,9 +286363,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 518,
+    "total_count": 519,
     "shown_count": 498,
-    "hidden_count": 20,
+    "hidden_count": 21,
     "side_counts": {
       "long": {
         "total_count": 262,
@@ -286367,9 +286373,9 @@
         "hidden_count": 12
       },
       "short": {
-        "total_count": 258,
+        "total_count": 259,
         "shown_count": 250,
-        "hidden_count": 8
+        "hidden_count": 9
       }
     },
     "retention": {
@@ -286388,6 +286394,86 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-50f379c78b21",
+        "idea_version": "IDEAV-3856f297e94534ae",
+        "idea_version_started_at": "2026-12-04T23:08:39Z",
+        "ticker": "NVDA",
+        "company": "NVIDIA Corp",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has disclosed material weaknesses in internal controls and delayed its 10-Q filing, creating significant uncertainty regarding the integrity of its financial reporting.",
+        "why_now": "The NT 10-Q filing and subsequent news reports confirming the delay and internal control issues were released on 2026-12-04.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 88,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 10,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5627924ab730",
+          "EVT-47a78f6f100e",
+          "EVT-3bb1b493b6de",
+          "EVT-9a083218f588",
+          "EVT-28488397fc39",
+          "EVT-7f8e72822aff"
+        ],
+        "primary_source_event_id": "EVT-5627924ab730",
+        "source_headlines": [
+          "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+          "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
+          "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
+          "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls"
+        ],
+        "source_headline": "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
+        "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-04T22:32:50Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T05:07:43Z",
+        "updated_at": "2026-12-04T23:08:39Z",
+        "decay_at": "2026-12-06T10:32:50Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-06T10:32:50Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-633a10107fb3",
         "idea_version": "IDEAV-978fb2b982351070",
@@ -323325,86 +323411,12 @@
         "archived_at": "2026-11-13T10:47:58Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d7a7b8a87382",
-        "idea_version": "IDEAV-8989f0239944f65f",
-        "idea_version_started_at": "2026-11-10T10:55:57Z",
-        "ticker": "00277",
-        "company": "Tern Properties",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, signaling negative earnings momentum.",
-        "why_now": "The warning was filed on November 10, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ec13cdbcea02"
-        ],
-        "primary_source_event_id": "EVT-ec13cdbcea02",
-        "source_headlines": [
-          "TERN PROPERTIES (00277): INSIDE INFORMATION PROFIT WARNING"
-        ],
-        "source_headline": "TERN PROPERTIES (00277): INSIDE INFORMATION PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1110/2026111000260.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-10T08:31:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-10T10:55:57Z",
-        "updated_at": "2026-11-10T10:55:57Z",
-        "decay_at": "2026-11-11T20:31:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-13T10:47:58Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2962,
-    "live_count": 53,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -323423,9 +323435,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1533,
-    "news_picked_today": 282,
-    "news_dropped_today": 1241
+    "news_seen_today": 1565,
+    "news_picked_today": 295,
+    "news_dropped_today": 1260
   },
   "book_momentum": {
     "live_count": 8,
