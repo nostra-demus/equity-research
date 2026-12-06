@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T18:17:14Z",
+  "generated_at": "2026-12-06T18:23:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-183",
@@ -194,6 +194,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-216",
+      "headline": "Textil-Industrie: Reebok-Eigentümerin plant milliardenschweren Börsengang",
+      "headline_en": "Textile Industry: Reebok owner plans multi-billion IPO",
+      "url": "https://www.handelsblatt.com/unternehmen/handel-konsumgueter/textil-industrie-reebok-eigentuemerin-plant-milliardenschweren-boersengang/100275464.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T18:17:21Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Authentic Brands Group, owner of Reebok, is planning a multi-billion dollar IPO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Authentic Brands Group, owner of Reebok, is planning a multi-billion dollar IPO.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Authentic Brands Group",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1925,55 +1974,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-072",
-      "headline": "SpiceJet Results: Embattled Airline Slips Into Over Rs 1,800-Crore Loss In FY26",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/spicejet-results-embattled-airline-slips-into-over-rs-1-800-crore-loss-in-fy26-12423871#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T03:32:22Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "SpiceJet reported a significant net loss of over Rs 1,800 crore for FY26, indicating severe financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet reported a significant net loss of over Rs 1,800 crore for FY26, indicating severe financial distress.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323985,9 +323985,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2998,
-    "news_picked_today": 540,
-    "news_dropped_today": 2448
+    "news_seen_today": 3023,
+    "news_picked_today": 545,
+    "news_dropped_today": 2468
   },
   "book_momentum": {
     "live_count": 8,
