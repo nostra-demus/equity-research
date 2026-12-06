@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T04:02:06Z",
+  "generated_at": "2026-12-06T04:02:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-072",
@@ -282665,6 +282665,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-1ac48d4d8291eaf6",
+      "idea_version_started_at": "2026-12-06T04:02:28Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company reported a massive loss of over Rs 1,800 crore for FY26, indicating severe operational distress and potential liquidity issues.",
+      "why_now": "The financial results were released on 2026-12-06, confirming the deterioration of the balance sheet.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6e236178429a"
+      ],
+      "primary_source_event_id": "EVT-6e236178429a",
+      "source_headlines": [
+        "SpiceJet Results: Embattled Airline Slips Into Over Rs 1,800-Crore Loss In FY26"
+      ],
+      "source_headline": "SpiceJet Results: Embattled Airline Slips Into Over Rs 1,800-Crore Loss In FY26",
+      "source_url": "https://www.ndtvprofit.com/markets/spicejet-results-embattled-airline-slips-into-over-rs-1-800-crore-loss-in-fy26-12423871#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T03:32:22Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T14:09:21Z",
+      "updated_at": "2026-12-06T04:02:28Z",
+      "decay_at": "2026-12-07T15:32:22Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-03014f76e3f0",
       "idea_version": "IDEAV-67e398d58bfba4a8",
       "idea_version_started_at": "2026-12-05T19:52:57Z",
@@ -283604,6 +283677,78 @@
       "surfaced_at": "2026-12-05T00:43:46Z",
       "updated_at": "2026-12-05T00:43:46Z",
       "decay_at": "2026-12-06T12:38:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-279942e1dba3",
+      "idea_version": "IDEAV-40376d9a2d0f1b14",
+      "idea_version_started_at": "2026-12-06T04:02:28Z",
+      "ticker": "HDFCBANK",
+      "company": "HDFC Bank",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A 50 bps repo rate hike by the RBI increases the cost of funds and puts downward pressure on net interest margins for large retail lenders.",
+      "why_now": "The rate hike announcement occurred on 2026-12-06, creating an immediate repricing event for banking sector assets.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "macro_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a539b538a808"
+      ],
+      "primary_source_event_id": "EVT-a539b538a808",
+      "source_headlines": [
+        "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers"
+      ],
+      "source_headline": "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers",
+      "source_url": "https://www.ndtvprofit.com/personal-finance/car-loan-personal-loan-emis-to-rise-how-the-rbi-s-50-bps-repo-rate-hike-affects-borrowers-12416442#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-06T03:30:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T04:02:28Z",
+      "updated_at": "2026-12-06T04:02:28Z",
+      "decay_at": "2026-12-07T15:30:54Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -285554,81 +285699,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-44728b5b55c4b516",
-      "idea_version_started_at": "2026-12-04T17:34:24Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The airline has grounded all flights due to a severe cash crunch, signaling imminent insolvency and total loss of operational revenue.",
-      "why_now": "The company has ceased all flight operations as of December 4, 2026, triggering a lower circuit halt.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-84f723b3d834",
-        "EVT-9bde5a6c8f4e"
-      ],
-      "primary_source_event_id": "EVT-84f723b3d834",
-      "source_headlines": [
-        "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
-        "SpiceJet Shares Hit 5% Lower Circuit As Airline Grounds All Flights Amid Cash Crunch"
-      ],
-      "source_headline": "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
-      "source_url": "https://www.freepressjournal.in/business/end-of-road-for-spicejet-not-a-single-flight-in-air-as-crisis-deepens-at-airline",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T08:49:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T14:09:21Z",
-      "updated_at": "2026-12-04T17:34:24Z",
-      "decay_at": "2026-12-05T20:49:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -285641,9 +285711,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 517,
+    "total_count": 516,
     "shown_count": 498,
-    "hidden_count": 19,
+    "hidden_count": 18,
     "side_counts": {
       "long": {
         "total_count": 261,
@@ -285651,9 +285721,9 @@
         "hidden_count": 11
       },
       "short": {
-        "total_count": 258,
+        "total_count": 257,
         "shown_count": 250,
-        "hidden_count": 8
+        "hidden_count": 7
       }
     },
     "retention": {
@@ -285892,84 +285962,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-05T22:48:00Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-fae9365a14f8",
-        "idea_version": "IDEAV-44728b5b55c4b516",
-        "idea_version_started_at": "2026-12-04T17:34:24Z",
-        "ticker": "SPICEJET",
-        "company": "SpiceJet",
-        "exchange": "BSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The airline has grounded all flights due to a severe cash crunch, signaling imminent insolvency and total loss of operational revenue.",
-        "why_now": "The company has ceased all flight operations as of December 4, 2026, triggering a lower circuit halt.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-84f723b3d834",
-          "EVT-9bde5a6c8f4e"
-        ],
-        "primary_source_event_id": "EVT-84f723b3d834",
-        "source_headlines": [
-          "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
-          "SpiceJet Shares Hit 5% Lower Circuit As Airline Grounds All Flights Amid Cash Crunch"
-        ],
-        "source_headline": "End Of Road For SpiceJet? Not A Single Flight In Air As Crisis Deepens At Airline",
-        "source_url": "https://www.freepressjournal.in/business/end-of-road-for-spicejet-not-a-single-flight-in-air-as-crisis-deepens-at-airline",
-        "source_name": "Free Press Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-04T08:49:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T14:09:21Z",
-        "updated_at": "2026-12-04T17:34:24Z",
-        "decay_at": "2026-12-05T20:49:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T20:49:00Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -322685,12 +322677,85 @@
         "archived_at": "2026-11-13T02:11:00Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-86decbcb2cb8",
+        "idea_version": "IDEAV-8820318b3f40c019",
+        "idea_version_started_at": "2026-11-10T01:19:46Z",
+        "ticker": "DCGO",
+        "company": "DocGo Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The combination of poor Q3 financial results and an unexpected CEO transition signals internal instability and potential downward revisions to forward guidance.",
+        "why_now": "The earnings and management change were announced on 2026-11-10, and the market typically reacts negatively to simultaneous leadership and financial uncertainty.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3eda6d25831a"
+        ],
+        "primary_source_event_id": "EVT-3eda6d25831a",
+        "source_headlines": [
+          "DocGo Inc. Announces Third Quarter 2026 Results and CEO Transition"
+        ],
+        "source_headline": "DocGo Inc. Announces Third Quarter 2026 Results and CEO Transition",
+        "source_url": "https://www.nasdaq.com/articles/docgo-inc-announces-third-quarter-2026-results-and-ceo-transition",
+        "source_name": "Nasdaq",
+        "materiality_max": 90,
+        "newest_source_at": "2026-11-10T00:21:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-10T01:19:46Z",
+        "updated_at": "2026-11-10T01:19:46Z",
+        "decay_at": "2026-11-11T12:21:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-13T00:55:51Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2952,
-    "live_count": 45,
+    "surfaced_total": 2953,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
