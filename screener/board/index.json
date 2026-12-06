@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T12:23:26Z",
+  "generated_at": "2026-12-06T12:28:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-183",
@@ -194,6 +194,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-193",
+      "headline": "South Africa’s Transnet Declares Force Majeure After Cyberattack",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-06/south-africa-s-transnet-declares-force-majeure-after-cyberattack",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T12:15:19Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Transnet has declared force majeure due to a cyberattack, which will disrupt logistics and supply chain operations in South Africa.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Transnet has declared force majeure due to a cyberattack, which will disrupt logistics and supply chain operations in South Africa.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Transnet",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1915,55 +1965,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-122",
-      "headline": "Edita raises Morocco stake to 99% after buying Dislog’s share",
-      "headline_en": null,
-      "url": "https://dailynewsegypt.com/2026/12/06/edita-raises-morocco-stake-to-99-after-buying-dislogs-share/",
-      "source_name": "Daily News Egypt — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T05:50:45Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Edita Food Industries increased its stake in its Moroccan subsidiary to 99% by acquiring the remaining share from Dislog Group.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Edita Food Industries increased its stake in its Moroccan subsidiary to 99% by acquiring the remaining share from Dislog Group.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Edita Food Industries",
-          "ticker": null,
-          "listing_country": "EG"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323722,9 +323723,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1882,
-    "news_picked_today": 356,
-    "news_dropped_today": 1516
+    "news_seen_today": 1891,
+    "news_picked_today": 358,
+    "news_dropped_today": 1523
   },
   "book_momentum": {
     "live_count": 8,
