@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T01:57:02Z",
+  "generated_at": "2026-12-06T02:02:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-038",
@@ -763,6 +763,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-040",
+      "headline": "KMT chair Cheng’s post-election checklist: cross-strait policy divide, party leadership",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/china/politics/article/3376978/kmt-chair-chengs-post-election-checklist-cross-strait-policy-divide-party-leadership",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T02:00:11Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The KMT party's policy shifts regarding cross-strait relations are a significant factor in regional geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The KMT party's policy shifts regarding cross-strait relations are a significant factor in regional geopolitical risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322529,7 +322572,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5726,
+    "inbox_unconsumed": 5727,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -322538,9 +322581,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 286,
-    "news_picked_today": 39,
-    "news_dropped_today": 247
+    "news_seen_today": 298,
+    "news_picked_today": 41,
+    "news_dropped_today": 257
   },
   "book_momentum": {
     "live_count": 8,
