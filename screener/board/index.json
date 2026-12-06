@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-06T10:18:57Z",
+  "generated_at": "2026-12-06T10:23:26Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-169",
+      "headline": "IMAGI INT'L (00585): MAJOR TRANSACTION IN RELATION TO (1) ACQUISITION OF 67% OF THE ENTIRE ISSUED SHARE CAPITAL IN THE TARGET COMPANY INVOLVING ISSUANCE OF CONSIDERATION SHARES UNDER GENERAL MANDATE AND FORMATION OF JOINT VENTURE COMPANY; (2) ISSUANCE OF UNLISTED WARRANTS UNDER SPECIFIC MANDATE; AND (3) NOTICE OF SPECIAL GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600019.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-06T10:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Imagi International is acquiring a 67% stake in a target company and forming a joint venture, which is a significant corporate transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imagi International is acquiring a 67% stake in a target company and forming a joint venture, which is a significant corporate transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imagi International",
+          "ticker": "00585",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261206-108",
       "headline": "‎Retal EGM approves capital hike to acquire Al Fozan’s stake in Ajdan",
@@ -1905,55 +1954,6 @@
           "name": "Al Rajhi REIT",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-081",
-      "headline": "Kuwait Removes Bank Muscat from Central Bank Register",
-      "headline_en": null,
-      "url": "https://www.arabtimesonline.com/news/kuwait-removes-bank-muscat-from-central-bank-register/",
-      "source_name": "Arab Times Kuwait — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T04:20:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Bank Muscat has been removed from the Kuwait Central Bank register, indicating a cessation of its operations or authorization in the country.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Bank Muscat has been removed from the Kuwait Central Bank register, indicating a cessation of its operations or authorization in the country.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank Muscat",
-          "ticker": null,
-          "listing_country": "OM"
         }
       ],
       "size_bucket": "mid",
@@ -323423,9 +323423,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1501,
-    "news_picked_today": 274,
-    "news_dropped_today": 1217
+    "news_seen_today": 1512,
+    "news_picked_today": 279,
+    "news_dropped_today": 1223
   },
   "book_momentum": {
     "live_count": 8,
