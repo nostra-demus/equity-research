@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:47:05Z",
+  "generated_at": "2026-12-06T23:47:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-237",
@@ -281669,6 +281669,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-9048ab0ec675",
+      "idea_version": "IDEAV-15e00bb30d9a87b1",
+      "idea_version_started_at": "2026-12-06T23:47:23Z",
+      "ticker": "ING",
+      "company": "Ingenia Communities",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Warburg Pincus has dropped its takeover plan for Ingenia, removing a potential upside catalyst and leaving the company's standalone valuation exposed.",
+      "why_now": "Warburg Pincus announced it will not proceed with the takeover offer on December 6, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3c7f5e39720f"
+      ],
+      "primary_source_event_id": "EVT-3c7f5e39720f",
+      "source_headlines": [
+        "Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan"
+      ],
+      "source_headline": "Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-06/warburg-pincus-drops-out-of-ingenia-takeover-as-avid-bid-remains",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T22:46:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T23:47:23Z",
+      "updated_at": "2026-12-06T23:47:23Z",
+      "decay_at": "2026-12-08T10:46:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-07357f289e8b",
       "idea_version": "IDEAV-4050f0964e69066b",
       "idea_version_started_at": "2026-12-06T23:02:21Z",
@@ -323826,8 +323899,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2978,
-    "live_count": 44,
+    "surfaced_total": 2979,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
