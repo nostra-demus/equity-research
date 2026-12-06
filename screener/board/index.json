@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T01:37:52Z",
+  "generated_at": "2026-12-06T01:42:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -247,6 +247,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-034",
+      "headline": "Interac cyberattack latest in wave of data breaches",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-interac-ai-assisted-cyberattack-exposed-personal-or-sensitive/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:21:53Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Interac is experiencing a cyberattack, highlighting operational and data security risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Interac is experiencing a cyberattack, highlighting operational and data security risks.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Interac",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-030",
       "headline": "2 of 5 major banks exceed annual household loan growth targets",
       "headline_en": null,
@@ -339,6 +388,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-033",
+      "headline": "Aquis weekly movers: Equipmake deal with Sai Green",
+      "headline_en": null,
+      "url": "https://ukinvestormagazine.co.uk/aquis-weekly-movers-equipmake-deal-with-sai-green/",
+      "source_name": "UK Investor Magazine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:38:46Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Equipmake announced a new commercial deal with Sai Green.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Equipmake announced a new commercial deal with Sai Green.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Equipmake",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-021",
       "headline": "Iran to Lose All Oil Revenue by End of Year, CIA Chief Says",
       "headline_en": null,
@@ -419,6 +517,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-032",
+      "headline": "IMC Seals Brilliant Convention Centre In Indore Over Alleged ₹16 Crore Tax Dues, Reverses Action After 30 Minutes Following Discrepancy",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/indore/imc-seals-brilliant-convention-centre-in-indore-over-alleged-16-crore-tax-dues-reverses-action-after-30-minutes-following-discrepancy",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The Indore Municipal Corporation sealed a convention center over 160 million INR in tax dues, though the action was quickly reversed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "The Indore Municipal Corporation sealed a convention center over 160 million INR in tax dues, though the action was quickly reversed.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brilliant Convention Centre",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -322076,7 +322223,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5718,
+    "inbox_unconsumed": 5721,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -322085,9 +322232,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 235,
-    "news_picked_today": 31,
-    "news_dropped_today": 204
+    "news_seen_today": 250,
+    "news_picked_today": 34,
+    "news_dropped_today": 216
   },
   "book_momentum": {
     "live_count": 8,
