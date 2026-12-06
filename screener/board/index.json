@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T04:12:00Z",
+  "generated_at": "2026-12-06T04:17:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-079",
@@ -1632,6 +1632,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-080",
+      "headline": "‘Tata sons feud shouldn’t play out in public’: Nirmala Sitharaman seeks Parsi community, corporate leaders’ intervention",
+      "headline_en": null,
+      "url": "https://www.hindustantimes.com/business/settle-it-indoors-nirmala-sitharaman-urges-parsi-elders-to-help-resolve-tata-sons-noel-tata-chandrasekaran-row-101796526311204.html",
+      "source_name": "Hindustan Times (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T03:33:42Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The Indian Finance Minister is commenting on the ongoing governance and public dispute involving Tata Sons.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "The Indian Finance Minister is commenting on the ongoing governance and public dispute involving Tata Sons.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-014",
       "headline": "SIA, Malaysia Airlines to let travellers switch to earlier flights on Singapore-KL route from 2027",
       "headline_en": null,
@@ -1859,55 +1908,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-036",
-      "headline": "AIM weekly movers: RentGuarantor growth rate declines",
-      "headline_en": null,
-      "url": "https://ukinvestormagazine.co.uk/aim-weekly-movers-rentguarantor-growth-rate-declines/",
-      "source_name": "UK Investor Magazine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T01:41:32Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "RentGuarantor reported a decline in its growth rate, which may impact investor expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "RentGuarantor reported a decline in its growth rate, which may impact investor expectations.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "RentGuarantor",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322791,9 +322791,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 599,
-    "news_picked_today": 91,
-    "news_dropped_today": 508
+    "news_seen_today": 607,
+    "news_picked_today": 93,
+    "news_dropped_today": 514
   },
   "book_momentum": {
     "live_count": 8,
