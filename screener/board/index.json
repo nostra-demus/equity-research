@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T01:42:03Z",
+  "generated_at": "2026-12-06T01:47:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -144,6 +144,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-035",
+      "headline": "Standard Chartered Singapore’s online, mobile banking services remain unavailable on Dec 6",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/standard-chartered-singapores-online-mobile-banking-services-remain-unavailable-dec-6",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:40:09Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Standard Chartered is experiencing a significant operational outage affecting digital banking services in Singapore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Standard Chartered is experiencing a significant operational outage affecting digital banking services in Singapore.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Standard Chartered",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -621,6 +671,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-036",
+      "headline": "AIM weekly movers: RentGuarantor growth rate declines",
+      "headline_en": null,
+      "url": "https://ukinvestormagazine.co.uk/aim-weekly-movers-rentguarantor-growth-rate-declines/",
+      "source_name": "UK Investor Magazine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:41:32Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "RentGuarantor reported a decline in its growth rate, which may impact investor expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "RentGuarantor reported a decline in its growth rate, which may impact investor expectations.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RentGuarantor",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322223,7 +322322,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5721,
+    "inbox_unconsumed": 5723,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -322232,9 +322331,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 250,
-    "news_picked_today": 34,
-    "news_dropped_today": 216
+    "news_seen_today": 258,
+    "news_picked_today": 36,
+    "news_dropped_today": 222
   },
   "book_momentum": {
     "live_count": 8,
