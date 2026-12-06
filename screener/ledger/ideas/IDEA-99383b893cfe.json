@@ -1,0 +1,74 @@
+{
+  "idea_id": "IDEA-99383b893cfe",
+  "idea_version": "IDEAV-eb7a36c9697de56d",
+  "idea_version_started_at": "2026-12-06T14:33:48Z",
+  "ticker": "USO",
+  "company": "United States Oil Fund",
+  "exchange": "NYSE Arca",
+  "ticker_verified": false,
+  "listing_verified": false,
+  "liquidity_verified": false,
+  "listing_verification_source": null,
+  "direction": "long",
+  "pair_with": null,
+  "reason": "The reported shelling of oil tankers in the Strait of Hormuz creates an immediate supply-side risk premium for crude oil prices due to potential transit disruptions in a critical global chokepoint.",
+  "why_now": "The event is live as of 2026-12-06T14:21:00Z following reports of active military engagement in the Strait.",
+  "conviction": 75,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 45,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 23,
+    "specificity": 7,
+    "timing": 10,
+    "expression": 0,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "watch_only",
+  "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
+    "live liquidity",
+    "dated catalyst",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "commodity_conditional",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-908cd528bdea"
+  ],
+  "primary_source_event_id": "EVT-908cd528bdea",
+  "source_headlines": [
+    "+++ Iran War +++: Iran reports shelling of oil tankers in the Strait of Hormuz"
+  ],
+  "source_headline": "+++ Iran-Krieg +++: Iran meldet Beschuss von Öltankern in der Straße von Hormus",
+  "source_url": "https://www.handelsblatt.com/politik/international/iran-krieg-iran-meldet-beschuss-von-oeltankern-in-der-strasse-von-hormus/100136895.html",
+  "source_name": "Handelsblatt",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-06T14:21:00Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-06T14:33:48Z",
+  "updated_at": "2026-12-06T14:33:48Z",
+  "decay_at": "2026-12-08T02:21:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
