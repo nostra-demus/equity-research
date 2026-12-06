@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-06T22:37:16Z",
+  "generated_at": "2026-12-06T22:41:52Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-229",
+      "headline": "NMG: NMG to Acquire 100% of the Tuckanarra Gold Project [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NMG?key=2924-03171520-6A1359171",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-06T22:34:35Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "NMG is acquiring 100% of the Tuckanarra Gold Project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NMG is acquiring 100% of the Tuckanarra Gold Project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NMG",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261206-227",
       "headline": "GL1: Completion of Nova Operation Acquisition [price-sensitive]",
@@ -1921,55 +1970,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-131",
-      "headline": "Indian Oil Approves ₹16,649 Crore Investment In Four Projects, Green Ammonia & Petrochemical Expansion Take Centre Stage",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/indian-oil-approves-16649-crore-investment-in-four-projects-green-ammonia-petrochemical-expansion-take-centre-stage",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T06:13:32Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Indian Oil has approved a major capital expenditure of ₹16,649 crore for green ammonia and petrochemical expansion projects.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Indian Oil has approved a major capital expenditure of ₹16,649 crore for green ammonia and petrochemical expansion projects.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Indian Oil",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323631,9 +323631,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3958,
-    "news_picked_today": 778,
-    "news_dropped_today": 3170
+    "news_seen_today": 3973,
+    "news_picked_today": 784,
+    "news_dropped_today": 3179
   },
   "book_momentum": {
     "live_count": 8,
