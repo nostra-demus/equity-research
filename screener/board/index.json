@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-06T11:02:12Z",
+  "generated_at": "2026-12-06T11:07:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-181",
+      "headline": "SF REIT (02191): Notification Letter and Request Form to Non-registered Unitholders-Notice of publication of i)Circular dated 7Dec2026 regarding1)Proposed Very Substantial Disposal and Connected Party Transaction;2)Proposed Special Distribution and Proposed 2026 Second Interim Distribution;3)Proposed Termination, Proposed Liquidation, Proposed Delisting and Proposed Deauthorisation of SF REIT;4)Application of Note 7 to Rule 2 of the Takeovers Code;and5)EGM and Closure of Regi",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600074.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-06T11:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "SF REIT is proposing a very substantial disposal, termination, liquidation, and delisting.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SF REIT is proposing a very substantial disposal, termination, liquidation, and delisting.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SF REIT",
+          "ticker": "02191",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261206-180",
       "headline": "SR MEDICAL (00108): DISCLOSEABLE TRANSACTION DISPOSAL OF THE ENTIRE ISSUED SHARE CAPITAL OF THE TARGET COMPANY",
@@ -1917,55 +1967,6 @@
           "name": "LG Energy Solution",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-152",
-      "headline": "Mercedes reaches labour deal, taking German site closures off the table",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/transport-logistics/mercedes-reaches-labour-deal-taking-german-site-closures-table",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T08:01:50Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Mercedes-Benz reached a labor agreement that avoids planned site closures in Germany, reducing operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Mercedes-Benz reached a labor agreement that avoids planned site closures in Germany, reducing operational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mercedes-Benz Group",
-          "ticker": null,
-          "listing_country": "DE"
         }
       ],
       "size_bucket": "mega",
@@ -323583,9 +323584,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1631,
-    "news_picked_today": 304,
-    "news_dropped_today": 1317
+    "news_seen_today": 1653,
+    "news_picked_today": 310,
+    "news_dropped_today": 1333
   },
   "book_momentum": {
     "live_count": 8,
