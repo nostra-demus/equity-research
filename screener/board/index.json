@@ -1,6 +1,141 @@
 {
-  "generated_at": "2026-12-05T23:53:04Z",
+  "generated_at": "2026-12-06T00:02:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-003",
+      "headline": "Federation sells Riverina BESS to Banpu, delivers double-digit return",
+      "headline_en": null,
+      "url": "https://www.afr.com/street-talk/federation-sells-riverina-bess-to-banpu-delivers-double-digit-return-20261206-p61ic9?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T23:57:11Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Federation Asset Management sold the Riverina Battery Energy Storage System to Banpu, indicating a successful exit and capital realization.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Federation Asset Management sold the Riverina Battery Energy Storage System to Banpu, indicating a successful exit and capital realization.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Banpu",
+          "ticker": null,
+          "listing_country": "TH"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-002",
+      "headline": "Russia Nears a Second Gas Route to China as Europe Closes Its Market",
+      "headline_en": null,
+      "url": "https://oilprice.com/Energy/Natural-Gas/Russia-Nears-a-Second-Gas-Route-to-China-as-Europe-Closes-Its-Market.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Russia is nearing a second gas pipeline to China, signaling a long-term shift in energy export infrastructure and market dependency.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "Russia is nearing a second gas pipeline to China, signaling a long-term shift in energy export infrastructure and market dependency.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-001",
+      "headline": "US military probes friendly fire in jet downed near Iran, media reports say",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/us-military-probes-friendly-fire-jet-downed-near-iran-media-reports-say",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T23:55:39Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "A US military jet being downed near Iran represents a significant geopolitical escalation risk in a volatile region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "A US military jet being downed near Iran represents a significant geopolitical escalation risk in a volatile region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261205-220",
       "headline": "Australian, South African nationals among eight killed in Pakistan's Barrick's gold mine attack",
@@ -320510,7 +320645,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5687,
+    "inbox_unconsumed": 5690,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -320519,9 +320654,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4188,
-    "news_picked_today": 762,
-    "news_dropped_today": 3426
+    "news_seen_today": 14,
+    "news_picked_today": 3,
+    "news_dropped_today": 11
   },
   "book_momentum": {
     "live_count": 8,
