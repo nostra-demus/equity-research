@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T17:47:37Z",
+  "generated_at": "2026-12-06T17:53:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-183",
@@ -194,6 +194,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-214",
+      "headline": "The Villages’ Own Health System Went Bankrupt Owing the Government $361 Million. Its Clinics Now Belong to Humana",
+      "headline_en": null,
+      "url": "https://247wallst.com/personal-finance/2026/12/06/the-villages-own-health-system-went-bankrupt-owing-the-government-361-million-its-clinics-now-belong-to-humana/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T17:38:27Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The Villages Health system filed for bankruptcy with $361 million in debt and was acquired by Humana.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The Villages Health system filed for bankruptcy with $361 million in debt and was acquired by Humana.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Humana",
+          "ticker": "HUM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1924,49 +1974,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-213",
-      "headline": "Saudi Arabia confirms Houthi drone strike on Riyadh office tower",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/abnews/saudi-arabia-confirms-houthi-drone-strike-on-riyadh-office-tower",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T17:34:44Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "A confirmed drone strike on a major office tower in Riyadh represents a significant geopolitical escalation in the Middle East, likely impacting regional risk premiums.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "A confirmed drone strike on a major office tower in Riyadh represents a significant geopolitical escalation in the Middle East, likely impacting regional risk premiums.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323978,9 +323985,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2884,
-    "news_picked_today": 526,
-    "news_dropped_today": 2348
+    "news_seen_today": 2902,
+    "news_picked_today": 530,
+    "news_dropped_today": 2362
   },
   "book_momentum": {
     "live_count": 8,
