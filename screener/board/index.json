@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T02:27:00Z",
+  "generated_at": "2026-12-06T02:32:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-038",
@@ -1102,6 +1102,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-047",
+      "headline": "OpenAI and Anthropic identify weaknesses in encryption protocols, dismiss immediate threat",
+      "headline_en": null,
+      "url": "https://gulfnews.com/technology/openai-and-anthropic-identify-weaknesses-in-encryption-protocols-dismiss-immediate-threat-1.500772788",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T02:15:33Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "OpenAI and Anthropic identified encryption weaknesses but stated there is no immediate threat to their systems.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "OpenAI and Anthropic identified encryption weaknesses but stated there is no immediate threat to their systems.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Anthropic",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-005",
       "headline": "Labor flags $6b in cuts, opens door to softer capital gains tax changes",
       "headline_en": null,
@@ -1556,6 +1610,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-046",
+      "headline": "Grenade injures Lebanese security forces during Hezbollah protests",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/6/aje-onl-nf_grenade-injures-lebanese-security-forces-hezbollah-051226?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-06T02:19:56Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Escalation of civil unrest and violence in Lebanon involving Hezbollah represents a significant geopolitical risk in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Escalation of civil unrest and violence in Lebanon involving Hezbollah represents a significant geopolitical risk in the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-045",
       "headline": "Fears of another rebel takeover in DRC grow as fighting nears Uvira",
       "headline_en": null,
@@ -1753,92 +1850,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-023",
-      "headline": "Iranian missile or friendly fire? Mystery deepens over downed US F-16",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/mena/iranian-missile-or-friendly-fire-mystery-deepens-over-downed-us-f-16-1.500772747",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T00:41:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "A potential military incident involving a US aircraft in the Middle East represents a significant geopolitical escalation risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "A potential military incident involving a US aircraft in the Middle East represents a significant geopolitical escalation risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-006",
-      "headline": "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-says-five-tankers-using-unauthorised-route-catch-fire-hormuz",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T00:01:16Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Reports of five tankers catching fire in the Strait of Hormuz represent a significant geopolitical and supply chain risk to global oil markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Reports of five tankers catching fire in the Strait of Hormuz represent a significant geopolitical and supply chain risk to global oil markets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -322596,9 +322607,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 355,
-    "news_picked_today": 46,
-    "news_dropped_today": 309
+    "news_seen_today": 367,
+    "news_picked_today": 48,
+    "news_dropped_today": 319
   },
   "book_momentum": {
     "live_count": 8,
