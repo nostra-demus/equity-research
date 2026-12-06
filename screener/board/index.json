@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:32:09Z",
+  "generated_at": "2026-12-06T00:37:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -281062,6 +281062,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-887dbee70f05",
+      "idea_version": "IDEAV-a179074145af6537",
+      "idea_version_started_at": "2026-12-06T00:37:10Z",
+      "ticker": "INTC",
+      "company": "Intel",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A successful AI-assisted cyberattack exposing sensitive information at Interac suggests potential vulnerabilities in the broader semiconductor and payment processing sectors, which could impact companies like Intel.",
+      "why_now": "The news of an AI-assisted cyberattack on Interac, reported on December 6, 2026, highlights current cybersecurity risks.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 61,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f89228541a1e"
+      ],
+      "primary_source_event_id": "EVT-f89228541a1e",
+      "source_headlines": [
+        "AI-assisted cyberattack exposed ‘personal or sensitive information,’ Interac says"
+      ],
+      "source_headline": "AI-assisted cyberattack exposed ‘personal or sensitive information,’ Interac says",
+      "source_url": "https://www.theglobeandmail.com/business/article-interac-ai-assisted-cyberattack-exposed-personal-or-sensitive/",
+      "source_name": "The Globe and Mail",
+      "materiality_max": 85,
+      "newest_source_at": "2026-12-06T00:21:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T00:37:10Z",
+      "updated_at": "2026-12-06T00:37:10Z",
+      "decay_at": "2026-12-07T12:21:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8ce0d29dfa32",
       "idea_version": "IDEAV-58a17352734571e7",
       "idea_version_started_at": "2026-12-04T23:43:57Z",
@@ -282455,6 +282526,84 @@
       "surfaced_at": "2026-12-05T02:07:46Z",
       "updated_at": "2026-12-05T02:07:46Z",
       "decay_at": "2026-12-06T12:39:04Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-be16a3f18c55",
+      "idea_version": "IDEAV-ce2fc63d787caac2",
+      "idea_version_started_at": "2026-12-06T00:37:10Z",
+      "ticker": "XOM",
+      "company": "Exxon Mobil",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Disruptions in the Strait of Hormuz can lead to higher oil prices, benefiting major oil producers like Exxon Mobil.",
+      "why_now": "Reports of five oil tankers catching fire in the Strait of Hormuz on December 6, 2026, create immediate upward pressure on oil prices.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 23,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4f6437ab6bf5",
+        "EVT-1d451cae4d20",
+        "EVT-d345e8a4c3e5",
+        "EVT-900901cfe7cb",
+        "EVT-bf18fbc4d859"
+      ],
+      "primary_source_event_id": "EVT-4f6437ab6bf5",
+      "source_headlines": [
+        "Five oil tankers catch fire in Strait of Hormuz, Iran says",
+        "Iran war live: IRGC says 5 tankers on fire; Hezbollah protests in Beirut",
+        "Iran war live: IRGC says 5 ships on fire; Hezbollah protests in Beirut",
+        "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz"
+      ],
+      "source_headline": "Five oil tankers catch fire in Strait of Hormuz, Iran says",
+      "source_url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "materiality_max": 68,
+      "newest_source_at": "2026-12-06T00:01:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T00:37:10Z",
+      "updated_at": "2026-12-06T00:37:10Z",
+      "decay_at": "2026-12-07T12:01:16Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -321147,8 +321296,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2945,
-    "live_count": 38,
+    "surfaced_total": 2947,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -321167,9 +321316,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 70,
+    "news_seen_today": 80,
     "news_picked_today": 13,
-    "news_dropped_today": 57
+    "news_dropped_today": 67
   },
   "book_momentum": {
     "live_count": 8,
