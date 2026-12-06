@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-06T21:53:20Z",
+  "generated_at": "2026-12-06T21:57:10Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-224",
+      "headline": "BBN: FY27 Trading Update [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BBN?key=2924-03171430-3A708368",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-06T21:52:29Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "A trading update labeled price-sensitive by the exchange indicates material information regarding financial performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A trading update labeled price-sensitive by the exchange indicates material information regarding financial performance.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baby Bunting Group",
+          "ticker": "BBN",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261206-222",
       "headline": "WWG: Market Update and 1H FY27 Revenue Guidance Upgrade [price-sensitive]",
@@ -1922,56 +1971,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-104",
-      "headline": "SpiceJet Faces Going-Concern Uncertainty; Auditor Issues Disclaimer On Accounts",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/spicejets-survival-depends-on-raising-funds-settling-dues-auditor-report-12424047#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T04:56:26Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "SpiceJet auditor issued a disclaimer of opinion on accounts, citing going-concern uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet auditor issued a disclaimer of opinion on accounts, citing going-concern uncertainty.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323703,9 +323702,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3739,
-    "news_picked_today": 707,
-    "news_dropped_today": 3022
+    "news_seen_today": 3753,
+    "news_picked_today": 714,
+    "news_dropped_today": 3029
   },
   "book_momentum": {
     "live_count": 8,
