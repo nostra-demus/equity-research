@@ -1204,6 +1204,87 @@ def eval_bq_forecast_settlement_basis(decision_date, forecast_ledger):
                       f"settled by a company document (§19)")
     return issues
 
+# ── Check BT (§19 / §27 / synthesizer.md Forecast Ledger "Window covers the filing deadline") — a forecast
+# settled by a company document must stay open until the latest date that document may lawfully be
+# published. A bar can be clean (BP), benchmarked (BK) and struck on the settling document's own caption
+# (BQ) and still go unscored, because its window closes on the date the print was EXPECTED — a vendor
+# calendar date, or management's announced date — and the company files a few days later. The review
+# rightly refuses to stretch a frozen window, records "not assessable" (or "expired"), and the row leaves
+# the Brier score although the number itself was readable.
+#
+# Measured on the committed corpus (2026-12-06): 80 forecast reads have reached a terminal status across
+# 45 reviews, and 38 of them are "not assessable". After BQ's definition/vendor cases and BP's dead
+# zones, the largest remaining mechanical cause is this one:
+#   - ORCL_2026-08-14: all three numeric forecasts carried a ONE-DAY window, 2026-09-04 to 2026-09-04,
+#     the expected FQ1 FY2027 date. Oracle reported on 2026-09-10, well inside the 10-Q deadline; the
+#     30d and 90d reviews both record the release as "outside the frozen September 4 window".
+#   - SMPL_2026-08-06 SMPL-FCST-001: window "By 2026-10-23" (the expected FQ4 date); the release came on
+#     2026-10-27, so the 90d review read it "not assessable" and the ad-hoc review "expired" — with
+#     sales of $333.3m sitting on the page.
+# A scheduled report's expected date is a guess; its filing deadline under the listing regime (§27 — a
+# 10-Q's 40/45 days, a 10-K's 60/75/90 days, SEBI LODR Reg 33's 45 days or 60 days for the fourth
+# quarter, the local rule elsewhere) is a fact.
+#
+# Contract: every numeric forecast_ledger row whose `settles_on.basis` is `as_reported` or `derived`
+# (check BQ's company-document rows) carries `settles_on.filing_deadline` — an ISO date, the latest date
+# the named document may be published for that period under the company's listing regime, or, where no
+# rule fixes one, the announced date plus 14 days, said so in `definition`. Fails: a missing or
+# non-calendar deadline; a deadline before the decision date (the document is due already, so the row is
+# not a forecast); and a window whose end — `window_end`, else the latest date `time_window` names — falls
+# before the deadline, or cannot be read at all. Vendor-settled rows (the snapshot date is their
+# definition) and event rows are N/A; a numeric row with no `settles_on` is BQ's failure and is not
+# double-reported here. Forward-looking: committed runs predate the field, so they are N/A, not
+# retro-failed. A company that files after its own legal deadline still expires the row — that late
+# filing is itself the evidence a reviewer should read.
+BT_DATE = "2026-12-14"
+
+def eval_bt_settlement_window_covers_deadline(decision_date, forecast_ledger):
+    """Core of check BT. Returns None (N/A — pre-gate, malformed/empty ledger, or no company-document-
+    settled numeric row) or a list of violation strings (empty list = every judged row's window stays open
+    through its settling document's filing deadline). Side-effect-free + module-level so the eval selftest
+    and the live finish gate call the same logic."""
+    if not (_isdate(decision_date) and decision_date >= BT_DATE):
+        return None
+    if not isinstance(forecast_ledger, list) or not forecast_ledger:
+        return None  # T flags a non-list ledger; an empty ledger is allowed (§19)
+    issues = []
+    judged = 0
+    for i, e in enumerate(forecast_ledger):
+        if not isinstance(e, dict) or not _bk_pins_a_threshold(e):
+            continue
+        so = e.get("settles_on")
+        if not isinstance(so, dict) or so.get("basis") not in ("as_reported", "derived"):
+            continue  # no settles_on is BQ's failure; a vendor reading has no filing deadline
+        judged += 1
+        tag = f"forecast_ledger[{i}] ({str(e.get('forecast_id') or f'#{i}')[:60]})"
+        fd = so.get("filing_deadline")
+        fd = fd.strip()[:10] if isinstance(fd, str) else ""
+        if not (_AO_ISO_RE.fullmatch(fd) and _isdate(fd)):
+            issues.append(f"{tag} settles on a company document but settles_on.filing_deadline is "
+                          f"{so.get('filing_deadline')!r} — give the ISO date by which that document must be "
+                          f"published for the period under the listing regime (§27), so the window can be "
+                          f"held open until it (§19)")
+            continue
+        if fd < decision_date[:10]:
+            issues.append(f"{tag} settles_on.filing_deadline {fd} is before the decision date "
+                          f"{decision_date[:10]} — the settling document is already due, so the row is not a "
+                          f"forecast; settle it on the next document, or correct the deadline")
+            continue
+        we = e.get("window_end")
+        we = we.strip()[:10] if isinstance(we, str) and _isdate(we.strip()[:10]) else _ao_latest_date(
+            e.get("time_window") if isinstance(e.get("time_window"), str) else "")
+        if we is None:
+            issues.append(f"{tag} has no machine-readable window end (no window_end, and time_window names no "
+                          f"date) — set window_end on or after the filing deadline {fd}")
+        elif we < fd:
+            issues.append(f"{tag} window closes {we}, before its settling document's filing deadline {fd} — "
+                          f"a company that reports later than expected but on time leaves the row unscored "
+                          f"(ORCL_2026-08-14 reported six days after its one-day window); end the window on or "
+                          f"after {fd} (§19, §27)")
+    if not judged:
+        return None
+    return issues
+
 
 def _isdate(s):
     import datetime
