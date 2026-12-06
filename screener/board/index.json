@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T02:32:01Z",
+  "generated_at": "2026-12-06T02:32:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-038",
@@ -283971,33 +283971,36 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e402cc95df0c",
-      "idea_version": "IDEAV-1c78661a9a037d3a",
-      "idea_version_started_at": "2026-12-03T11:29:45Z",
-      "ticker": "BHP",
-      "company": "BHP Group",
-      "exchange": "NYSE",
-      "direction": "long",
+      "idea_id": "IDEA-a6e1554fcac7",
+      "idea_version": "IDEAV-003484bad7abe5dd",
+      "idea_version_started_at": "2026-12-06T02:32:23Z",
+      "ticker": "O39",
+      "company": "Oversea-Chinese Banking Corporation",
+      "exchange": "SGX",
+      "direction": "short",
       "pair_with": null,
-      "reason": "Approval of the Vicuna Stage 1 copper project secures long-term production growth in a critical industrial metal.",
-      "why_now": "The project approval was formally announced via exchange filing on 2026-12-03.",
-      "conviction": 75,
+      "reason": "OCBC's decision to block AI agents from transacting creates a friction point for tech-forward users and signals potential regulatory or security-driven limitations on future digital growth.",
+      "why_now": "The bank officially announced the block on AI agents like Muse on December 6, 2024.",
+      "conviction": 45,
       "conviction_basis": "pre_edge_proxy",
-      "trade_score": 78,
+      "trade_score": 44,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 15,
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
         "timing": 10,
-        "expression": 7,
+        "expression": 0,
         "corroboration": 0,
         "learning_adjustment": 0
       },
-      "trade_readiness": "needs_data",
+      "trade_readiness": "watch_only",
       "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
         "live liquidity",
         "dated catalyst",
+        "independent confirmation",
         "live price, liquidity, and consensus"
       ],
       "learning": {
@@ -284014,30 +284017,103 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-e68bc9bbc463"
+        "EVT-e7309fe60588"
       ],
-      "primary_source_event_id": "EVT-e68bc9bbc463",
+      "primary_source_event_id": "EVT-e7309fe60588",
       "source_headlines": [
-        "BHP: BHP approves Vicuna Stage 1 copper project and investment"
+        "OCBC blocks AI agents like Muse from transacting on users’ behalf; other banks discourage use"
       ],
-      "source_headline": "BHP: BHP approves Vicuna Stage 1 copper project and investment",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BHP?key=2924-03170541-3A708206",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-03T02:27:48Z",
+      "source_headline": "OCBC blocks AI agents like Muse from transacting on users’ behalf; other banks discourage use",
+      "source_url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/ocbc-blocks-ai-agents-muse-transacting-users-behalf-other-banks-discourage-use",
+      "source_name": "The Business Times (Singapore)",
+      "materiality_max": 67,
+      "newest_source_at": "2026-12-06T02:07:47Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
         "latest_decision": null,
         "data_pool_present": false
       },
-      "surfaced_at": "2026-12-03T11:29:45Z",
-      "updated_at": "2026-12-03T11:29:45Z",
-      "decay_at": "2026-12-04T14:27:48Z",
+      "surfaced_at": "2026-12-06T02:32:23Z",
+      "updated_at": "2026-12-06T02:32:23Z",
+      "decay_at": "2026-12-07T14:07:47Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
-      "stale": true
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d527d611e7a4",
+      "idea_version": "IDEAV-9dbd327677b1a1a4",
+      "idea_version_started_at": "2026-12-06T02:32:23Z",
+      "ticker": "RGG",
+      "company": "RentGuarantor Holdings PLC",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is experiencing a decline in its growth rate, which typically leads to a multiple compression for small-cap AIM-listed growth stocks.",
+      "why_now": "The decline in growth rate was highlighted in the weekly movers report on December 6, 2024.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 42,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 11,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-197a557e1956"
+      ],
+      "primary_source_event_id": "EVT-197a557e1956",
+      "source_headlines": [
+        "AIM weekly movers: RentGuarantor growth rate declines"
+      ],
+      "source_headline": "AIM weekly movers: RentGuarantor growth rate declines",
+      "source_url": "https://ukinvestormagazine.co.uk/aim-weekly-movers-rentguarantor-growth-rate-declines/",
+      "source_name": "UK Investor Magazine",
+      "materiality_max": 60,
+      "newest_source_at": "2026-12-06T01:41:32Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T02:32:23Z",
+      "updated_at": "2026-12-06T02:32:23Z",
+      "decay_at": "2026-12-07T13:41:32Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
     },
     {
       "idea_id": "IDEA-5f21e96f4405",
@@ -285539,14 +285615,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 520,
+    "total_count": 519,
     "shown_count": 498,
-    "hidden_count": 22,
+    "hidden_count": 21,
     "side_counts": {
       "long": {
-        "total_count": 263,
+        "total_count": 262,
         "shown_count": 250,
-        "hidden_count": 13
+        "hidden_count": 12
       },
       "short": {
         "total_count": 259,
@@ -285556,12 +285632,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2386,
+      "evicted_count": 2387,
       "oldest_retained_at": "2026-11-10T19:10:10Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1510,
-          "oldest_retained_at": "2026-11-14T07:53:13Z"
+          "evicted_count": 1511,
+          "oldest_retained_at": "2026-11-14T09:46:51Z"
         },
         "short": {
           "evicted_count": 878,
@@ -287190,8 +287266,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-04T14:27:48Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-06T02:32:33Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -322587,8 +322663,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2948,
-    "live_count": 41,
+    "surfaced_total": 2950,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
