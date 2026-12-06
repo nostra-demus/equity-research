@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T04:02:56Z",
+  "generated_at": "2026-12-06T04:07:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-072",
@@ -92,6 +92,55 @@
           "name": "Trump Media & Technology Group",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-074",
+      "headline": "FirstCry parent Brainbees Solutions cuts Swara Baby IPO size to ₹632 crore; files prospectus",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/firstcry-parent-brainbees-solutions-cuts-swara-baby-ipo-size-rs-632-crore-files-prospectus-20048981.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T03:56:47Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Brainbees Solutions reduced its IPO size to ₹632 crore, indicating a change in capital raising plans.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Brainbees Solutions reduced its IPO size to ₹632 crore, indicating a change in capital raising plans.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brainbees Solutions",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -334,6 +383,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-078",
+      "headline": "Bombs, Billions and Satyanarayan Nuwal's Audacious Bet to Turn Solar Industries into a Defence Giant",
+      "headline_en": null,
+      "url": "https://www.outlookbusiness.com/magazine/bombs-billions-and-satyanarayan-nuwals-audacious-bet-to-turn-solar-industries-into-a-defence-giant",
+      "source_name": "Outlook Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T02:25:18Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Solar Industries is undergoing a significant strategic pivot and capacity expansion into the defense sector, which is a major driver of its current growth profile.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Solar Industries is undergoing a significant strategic pivot and capacity expansion into the defense sector, which is a major driver of its current growth profile.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Solar Industries India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1537,6 +1636,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-077",
+      "headline": "Mohit Joshi's Makeover Magic and the Remaking of Tech Mahindra in the AI Age",
+      "headline_en": null,
+      "url": "https://www.outlookbusiness.com/magazine/mohit-joshis-makeover-magic-and-the-remaking-of-tech-mahindra-in-the-ai-age",
+      "source_name": "Outlook Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T02:27:50Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The article discusses the ongoing strategic transformation and management approach at Tech Mahindra under CEO Mohit Joshi.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The article discusses the ongoing strategic transformation and management approach at Tech Mahindra under CEO Mohit Joshi.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tech Mahindra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-040",
       "headline": "KMT chair Cheng’s post-election checklist: cross-strait policy divide, party leadership",
       "headline_en": null,
@@ -1715,163 +1863,28 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261206-069",
-      "headline": "Maruti 800 Billed As Swift Dzire, Scorpio As Innova Crysta: RTO Records Expose Alleged Vehicle Hiring Scam In MP Education Department; ₹1.75 Crore Paid",
+      "inbox_id": "INB-20261206-076",
+      "headline": "ComfortDelGro sets sights on major overseas transport contracts to drive growth",
       "headline_en": null,
-      "url": "https://www.freepressjournal.in/bhopal/maruti-800-billed-as-swift-dzire-scorpio-as-innova-crysta-rto-records-expose-alleged-vehicle-hiring-scam-in-mp-education-department-175-crore-paid",
-      "source_name": "Free Press Journal",
+      "url": "https://www.businesstimes.com.sg/opinion-features/comfortdelgro-sets-sights-major-overseas-transport-contracts-drive-growth",
+      "source_name": "The Business Times (Singapore)",
       "input_nature": "news_headline",
-      "found_at": "2026-12-06T03:30:00Z",
+      "found_at": "2026-12-06T04:00:00Z",
       "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Investigation into a 1.75 crore INR vehicle hiring scam involving government departments.",
+      "prelim_note": "ComfortDelGro is targeting major overseas contracts to drive growth.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 58,
-      "triage_reason": "Investigation into a 1.75 crore INR vehicle hiring scam involving government departments.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-017",
-      "headline": "IPA, 인천~베트남 하이퐁 신규 항로 개설",
-      "headline_en": "IPA, Incheon-Vietnam Haiphong new shipping route opened",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283000",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T00:35:51Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Incheon Port Authority has opened a new shipping route between Incheon and Haiphong, Vietnam.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Incheon Port Authority has opened a new shipping route between Incheon and Haiphong, Vietnam.",
-      "region": "KR",
-      "relevance": "material",
+      "triage_reason": "ComfortDelGro is targeting major overseas contracts to drive growth.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
       "materiality_pre_score": 45,
       "rank_factors": {
         "materiality": 45,
         "source_tier": 0,
         "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Incheon Port Authority",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-059",
-      "headline": "5 held by police following deadly tunnel fire in east China",
-      "headline_en": null,
-      "url": "https://news.cgtn.com/news/2026-12-06/5-held-by-police-following-deadly-tunnel-fire-in-east-China-1SE6SUqtSG4/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=China",
-      "source_name": "CGTN China",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T01:36:29Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Police have detained 5 individuals following a deadly tunnel fire, indicating potential regulatory or safety investigations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Police have detained 5 individuals following a deadly tunnel fire, indicating potential regulatory or safety investigations.",
-      "region": "CN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-029",
-      "headline": "‘One of the Worst Decisions in Business History,’ Says ‘Big Short’ Investor Steve Eisman of What Oracle’s Bet on OpenAI Could Prove to Be. The Stock Just Closed Below $100 for the First Time Since 2023",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/05/one-of-the-worst-decisions-in-business-history-says-big-short-investor-steve-eisman-of-what-oracles-bet-on-openai-could-prove-to-be-the-stock-just-closed-below-100-for-the-first-time-sinc/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T01:17:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Opinion piece regarding Oracle's strategic investments and recent stock price movement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Opinion piece regarding Oracle's strategic investments and recent stock price movement.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
+        "event": 0,
         "size": 2,
         "recency": 5,
         "materiality_label_floor": 0,
@@ -1879,21 +1892,21 @@
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
+        "event_id": null,
+        "size_bucket": "large"
       },
       "event_types": [
-        "management"
+        "commercial"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Oracle",
+          "name": "ComfortDelGro",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": "SG"
         }
       ],
-      "size_bucket": "mega",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -322774,9 +322787,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 552,
-    "news_picked_today": 81,
-    "news_dropped_today": 471
+    "news_seen_today": 580,
+    "news_picked_today": 86,
+    "news_dropped_today": 494
   },
   "book_momentum": {
     "live_count": 8,
