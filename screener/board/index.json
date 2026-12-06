@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:23:30Z",
+  "generated_at": "2026-12-06T00:28:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-012",
+      "headline": "AI-assisted cyberattack exposed ‘personal or sensitive information,’ Interac says",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-interac-ai-assisted-cyberattack-exposed-personal-or-sensitive/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:21:53Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Interac confirmed a data breach involving personal or sensitive information due to an AI-assisted cyberattack.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Interac confirmed a data breach involving personal or sensitive information due to an AI-assisted cyberattack.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Interac",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -321066,7 +321115,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5698,
+    "inbox_unconsumed": 5699,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -321075,9 +321124,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 57,
-    "news_picked_today": 11,
-    "news_dropped_today": 46
+    "news_seen_today": 63,
+    "news_picked_today": 12,
+    "news_dropped_today": 51
   },
   "book_momentum": {
     "live_count": 8,
