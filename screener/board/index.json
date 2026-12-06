@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T19:32:02Z",
+  "generated_at": "2026-12-06T19:37:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-183",
@@ -194,6 +194,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-221",
+      "headline": "Barrick mine in Pakistan comes under attack, eight employees killed",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/world/article-barrick-mine-pakistan-reko-diq/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T19:30:17Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "An attack on a Barrick Gold mine resulting in eight deaths is a major operational and security crisis for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "An attack on a Barrick Gold mine resulting in eight deaths is a major operational and security crisis for the company.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1924,56 +1973,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-079",
-      "headline": "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/adani-ports-completes-acquisition-of-karanja-terminal-plans-rs-2000-crore-investment-20048984.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T04:08:54Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Adani Ports acquired Karanja Terminal for ₹682 crore and announced a ₹2,000 crore capital expenditure plan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Adani Ports acquired Karanja Terminal for ₹682 crore and announced a ₹2,000 crore capital expenditure plan.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Ports and Special Economic Zone",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323914,9 +323913,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3232,
-    "news_picked_today": 582,
-    "news_dropped_today": 2640
+    "news_seen_today": 3249,
+    "news_picked_today": 590,
+    "news_dropped_today": 2649
   },
   "book_momentum": {
     "live_count": 8,
