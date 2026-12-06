@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T10:43:02Z",
+  "generated_at": "2026-12-06T10:47:11Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-169",
@@ -1631,6 +1631,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-178",
+      "headline": "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600037.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-06T10:44:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Mabwell announced positive interim results for two Phase III clinical trials of 9MW2821.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Mabwell announced positive interim results for two Phase III clinical trials of 9MW2821.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Mabwell (Shanghai) Bioscience Co., Ltd.",
+          "ticker": "02493",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-100",
       "headline": "‎Retal shareholders approve capital increase to acquire Al Fozan’s stake in Ajdan",
       "headline_en": null,
@@ -1914,55 +1963,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-114",
-      "headline": "SpiceJet Faces Fund Utilisation Delays, CARE Ratings Flags ₹101.56 Crore In Unused Proceeds",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/spicejet-faces-fund-utilisation-delays-care-ratings-flags-10156-crore-in-unused-proceeds",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T05:40:18Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "CARE Ratings flagged ₹101.56 crore in unused proceeds for SpiceJet, indicating potential fund utilization issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "CARE Ratings flagged ₹101.56 crore in unused proceeds for SpiceJet, indicating potential fund utilization issues.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "credit_rating_downgrade"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323577,9 +323577,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1578,
-    "news_picked_today": 297,
-    "news_dropped_today": 1271
+    "news_seen_today": 1594,
+    "news_picked_today": 300,
+    "news_dropped_today": 1284
   },
   "book_momentum": {
     "live_count": 8,
