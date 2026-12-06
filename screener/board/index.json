@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T03:17:46Z",
+  "generated_at": "2026-12-06T03:23:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-038",
@@ -1514,6 +1514,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-065",
+      "headline": "Canada’s cybersecurity agency presses for stronger encryption as AI capabilities advance",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/technology/article-canada-cybersecurity-agency-presses-stronger-encryption-ai/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T03:14:52Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Canadian government push for stronger encryption standards reflects broader regulatory trends in cybersecurity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "Canadian government push for stronger encryption standards reflects broader regulatory trends in cybersecurity.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-047",
       "headline": "OpenAI and Anthropic identify weaknesses in encryption protocols, dismiss immediate threat",
       "headline_en": null,
@@ -1847,49 +1890,6 @@
         "management"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-010",
-      "headline": "EPA concludes Army's munitions detonation in Iowa 'not a lead deposition event'",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/energy-environment/6261705-iowa-army-munitions-blast-results/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T00:15:59Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "The EPA ruling clears the Army of environmental violations regarding lead deposition in Iowa.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 51,
-      "triage_reason": "The EPA ruling clears the Army of environmental violations regarding lead deposition in Iowa.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -322784,9 +322784,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 465,
-    "news_picked_today": 66,
-    "news_dropped_today": 399
+    "news_seen_today": 479,
+    "news_picked_today": 68,
+    "news_dropped_today": 411
   },
   "book_momentum": {
     "live_count": 8,
