@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T02:02:40Z",
+  "generated_at": "2026-12-06T02:07:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-038",
@@ -1136,40 +1136,40 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261206-013",
-      "headline": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+      "inbox_id": "INB-20261206-041",
+      "headline": "Albanese vows to contest 2028 federal election amid Labor disquiet over Victorian wipeout",
       "headline_en": null,
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-06T00:00:00Z",
+      "url": "https://www.theguardian.com/australia-news/2026/dec/06/albanese-vows-to-contest-2028-federal-election-amid-labor-disquiet-over-victorian-wipeout",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:39:25Z",
       "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Reports of five tankers on fire in Iran and regional protests indicate a significant escalation in geopolitical conflict, likely to impact global energy supply and market stability.",
+      "prelim_note": "Political uncertainty regarding the 2028 election in Australia is not currently material to market valuations.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 52,
-      "triage_reason": "Reports of five tankers on fire in Iran and regional protests indicate a significant escalation in geopolitical conflict, likely to impact global energy supply and market stability.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 90,
+      "triage_score": 51,
+      "triage_reason": "Political uncertainty regarding the 2028 election in Australia is not currently material to market valuations.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
       "rank_factors": {
-        "materiality": 90,
+        "materiality": 40,
         "source_tier": 0,
-        "scope": -43,
-        "event": 0,
+        "scope": 2,
+        "event": 4,
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "macro",
+        "scope_id": "policy",
         "source_tier_id": "news",
-        "event_id": null,
+        "event_id": "management",
         "size_bucket": "unknown"
       },
       "event_types": [
-        "macro_sector"
+        "management"
       ],
       "issuer_linkage": "macro",
       "companies": [],
@@ -322581,9 +322581,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 298,
-    "news_picked_today": 41,
-    "news_dropped_today": 257
+    "news_seen_today": 317,
+    "news_picked_today": 42,
+    "news_dropped_today": 275
   },
   "book_momentum": {
     "live_count": 8,
