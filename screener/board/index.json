@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T08:42:07Z",
+  "generated_at": "2026-12-06T08:47:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-108",
@@ -150,6 +150,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-157",
+      "headline": "SpiceJet auditors flag doubts over airline’s ability to continue as a going concern",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/spicejet-auditors-flag-doubts-over-airline-ability-to-continue-as-a-going-concern-20049068.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T08:41:45Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Auditors have raised a going concern doubt regarding the airline's ability to continue operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Auditors have raised a going concern doubt regarding the airline's ability to continue operations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1907,56 +1956,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-078",
-      "headline": "Bombs, Billions and Satyanarayan Nuwal's Audacious Bet to Turn Solar Industries into a Defence Giant",
-      "headline_en": null,
-      "url": "https://www.outlookbusiness.com/magazine/bombs-billions-and-satyanarayan-nuwals-audacious-bet-to-turn-solar-industries-into-a-defence-giant",
-      "source_name": "Outlook Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T02:25:18Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Solar Industries is undergoing a significant strategic pivot and capacity expansion into the defense sector, which is a major driver of its current growth profile.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Solar Industries is undergoing a significant strategic pivot and capacity expansion into the defense sector, which is a major driver of its current growth profile.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Solar Industries India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323276,9 +323275,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1235,
-    "news_picked_today": 219,
-    "news_dropped_today": 1006
+    "news_seen_today": 1244,
+    "news_picked_today": 222,
+    "news_dropped_today": 1012
   },
   "book_momentum": {
     "live_count": 8,
