@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T05:28:24Z",
+  "generated_at": "2026-12-06T05:33:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-088",
@@ -1075,6 +1075,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-095",
+      "headline": "Anthropic and OpenAI models uncover weaknesses in online encryption",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/technology/anthropic-and-openai-models-uncover-weaknesses-in-online-encryption/8518",
+      "source_name": "Emirates 24|7 — Flash News (general)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T05:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Research indicates that AI models from Anthropic and OpenAI have identified vulnerabilities in online encryption, posing a potential operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Research indicates that AI models from Anthropic and OpenAI have identified vulnerabilities in online encryption, posing a potential operational risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anthropic",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-034",
       "headline": "Interac cyberattack latest in wave of data breaches",
       "headline_en": null,
@@ -1874,56 +1928,6 @@
           "name": "Tata Sons",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-042",
-      "headline": "OCBC blocks AI agents like Muse from transacting on users’ behalf; other banks discourage use",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/ocbc-blocks-ai-agents-muse-transacting-users-behalf-other-banks-discourage-use",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T02:07:47Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "OCBC is restricting the use of AI agents for transactions due to security concerns, reflecting broader banking sector caution regarding AI integration.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "OCBC is restricting the use of AI agents for transactions due to security concerns, reflecting broader banking sector caution regarding AI integration.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OCBC Bank",
-          "ticker": null,
-          "listing_country": "SG"
         }
       ],
       "size_bucket": "large",
@@ -323027,9 +323031,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 749,
-    "news_picked_today": 115,
-    "news_dropped_today": 634
+    "news_seen_today": 757,
+    "news_picked_today": 117,
+    "news_dropped_today": 640
   },
   "book_momentum": {
     "live_count": 8,
