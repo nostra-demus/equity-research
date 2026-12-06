@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:58:35Z",
+  "generated_at": "2026-12-06T01:03:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-022",
+      "headline": "Why Wall Street is punishing Life360 for chasing profits",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/why-wall-street-is-punishing-life360-for-chasing-profits-20261206-p61jcf?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Market reaction to Life360's shift in profitability strategy indicates investor skepticism regarding management's execution or valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Market reaction to Life360's shift in profitability strategy indicates investor skepticism regarding management's execution or valuation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Life360",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -786,6 +835,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-024",
+      "headline": "Saudi-led coalition air defences intercept Houthi drone over Riyadh region",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/saudi-led-coalition-air-defences-intercept-houthi-drone-over-riyadh",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:57:56Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Continued drone attacks over Riyadh indicate ongoing regional conflict escalation, impacting geopolitical risk premiums.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Continued drone attacks over Riyadh indicate ongoing regional conflict escalation, impacting geopolitical risk premiums.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-018",
       "headline": "US defense chief presses for massive Pentagon spending boost",
       "headline_en": null,
@@ -811,6 +903,49 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-023",
+      "headline": "Iranian missile or friendly fire? Mystery deepens over downed US F-16",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/mena/iranian-missile-or-friendly-fire-mystery-deepens-over-downed-us-f-16-1.500772747",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:41:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "A potential military incident involving a US aircraft in the Middle East represents a significant geopolitical escalation risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "A potential military incident involving a US aircraft in the Middle East represents a significant geopolitical escalation risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -321686,7 +321821,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5708,
+    "inbox_unconsumed": 5711,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -321695,9 +321830,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 153,
-    "news_picked_today": 21,
-    "news_dropped_today": 132
+    "news_seen_today": 165,
+    "news_picked_today": 24,
+    "news_dropped_today": 141
   },
   "book_momentum": {
     "live_count": 8,
