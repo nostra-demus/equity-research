@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T16:43:32Z",
+  "generated_at": "2026-12-06T16:48:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-183",
@@ -1830,6 +1830,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-209",
+      "headline": "Air strikes on Yemen’s Sanaa injure three people, Houthi media",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/air-strikes-yemens-sanaa-injure-three-people-houthi-media",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T16:45:26Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Air strikes in Yemen represent a geopolitical escalation in a region critical to global shipping and energy supply chains.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Air strikes in Yemen represent a geopolitical escalation in a region critical to global shipping and energy supply chains.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-159",
       "headline": "SpiceJet's Q4 loss widens to Rs 705 crore; fundraise to put airline on ‘stable footing’, says MD Ajay Singh",
       "headline_en": null,
@@ -1916,55 +1959,6 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-205",
-      "headline": "Riyadh’s Faisaliah tower struck by drone, report says",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/riyadhs-faisaliah-tower-struck-drone-report-says",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T16:18:53Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "A drone strike on a major landmark in Riyadh represents a significant geopolitical escalation and security risk in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "A drone strike on a major landmark in Riyadh represents a significant geopolitical escalation and security risk in the region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Al Faisaliah Center",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -324047,9 +324041,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2679,
-    "news_picked_today": 494,
-    "news_dropped_today": 2175
+    "news_seen_today": 2702,
+    "news_picked_today": 502,
+    "news_dropped_today": 2190
   },
   "book_momentum": {
     "live_count": 8,
