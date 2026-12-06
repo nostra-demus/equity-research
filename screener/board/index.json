@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:54:01Z",
+  "generated_at": "2026-12-06T00:58:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -193,6 +193,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-021",
+      "headline": "Iran to Lose All Oil Revenue by End of Year, CIA Chief Says",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-06/iran-to-lose-all-oil-revenue-by-end-of-year-cia-chief-says",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:13:07Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "A CIA assessment predicting the total loss of oil revenue for a major producer like Iran would constitute a significant global supply shock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "A CIA assessment predicting the total loss of oil revenue for a major producer like Iran would constitute a significant global supply shock.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -689,6 +732,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-020",
+      "headline": "Tesla's European Comeback Is in Full Swing, but There's a Catch",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/teslas-european-comeback-full-swing-theres-catch",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:05:02Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Routine market commentary on Tesla's regional performance without new material data.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Routine market commentary on Tesla's regional performance without new material data.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -321594,7 +321686,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5706,
+    "inbox_unconsumed": 5708,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -321603,9 +321695,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 127,
-    "news_picked_today": 19,
-    "news_dropped_today": 108
+    "news_seen_today": 153,
+    "news_picked_today": 21,
+    "news_dropped_today": 132
   },
   "book_momentum": {
     "live_count": 8,
