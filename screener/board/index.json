@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:52:33Z",
+  "generated_at": "2026-12-06T23:56:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-237",
@@ -640,6 +640,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-243",
+      "headline": "Metcash profit slumps on cost pressures as tobacco sales rebound",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/retail/metcash-profit-slumps-on-cost-pressures-as-tobacco-sales-rebound-20261207-p61kbb?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T23:51:39Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Metcash reported a slump in profit due to cost pressures, indicating a direct negative impact on financial performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Metcash reported a slump in profit due to cost pressures, indicating a direct negative impact on financial performance.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Metcash",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1922,56 +1971,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-142",
-      "headline": "India’s SpiceJet auditors flag concerns as airline posts US$76 million loss",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/transport-logistics/indias-spicejet-auditors-flag-concerns-airline-posts-us76-million-loss",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T07:38:31Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "SpiceJet auditors flagged going-concern concerns alongside a reported US$76 million loss.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet auditors flagged going-concern concerns alongside a reported US$76 million loss.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -283118,81 +283117,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e795f2669d9a",
-      "idea_version": "IDEAV-bd2e34fe7eec69a2",
-      "idea_version_started_at": "2026-12-05T14:08:01Z",
-      "ticker": "ABX",
-      "company": "Barrick Gold",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Barrick Gold's Reko Diq project in Pakistan has experienced security incidents including militant attacks and hostage-taking, raising operational risks.",
-      "why_now": "Multiple reports of attacks and security concerns at the project surfaced on December 5, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e266ae54fb7f",
-        "EVT-455d434fd7e0",
-        "EVT-e8a85d79efe0"
-      ],
-      "primary_source_event_id": "EVT-e266ae54fb7f",
-      "source_headlines": [
-        "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
-        "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
-        "Reko Diq attack: Can Pakistan protect its biggest mining bet?"
-      ],
-      "source_headline": "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
-      "source_url": "https://www.nasdaq.com/articles/barrick-mining-confirms-attack-pakistans-reko-diq-project",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-05T11:55:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-05T14:08:01Z",
-      "updated_at": "2026-12-05T14:08:01Z",
-      "decay_at": "2026-12-06T23:55:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-db6e2344da7e",
       "idea_version": "IDEAV-95628035724e1e15",
       "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -285848,6 +285772,81 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e795f2669d9a",
+      "idea_version": "IDEAV-bd2e34fe7eec69a2",
+      "idea_version_started_at": "2026-12-05T14:08:01Z",
+      "ticker": "ABX",
+      "company": "Barrick Gold",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Barrick Gold's Reko Diq project in Pakistan has experienced security incidents including militant attacks and hostage-taking, raising operational risks.",
+      "why_now": "Multiple reports of attacks and security concerns at the project surfaced on December 5, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e266ae54fb7f",
+        "EVT-455d434fd7e0",
+        "EVT-e8a85d79efe0"
+      ],
+      "primary_source_event_id": "EVT-e266ae54fb7f",
+      "source_headlines": [
+        "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
+        "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
+        "Reko Diq attack: Can Pakistan protect its biggest mining bet?"
+      ],
+      "source_headline": "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
+      "source_url": "https://www.nasdaq.com/articles/barrick-mining-confirms-attack-pakistans-reko-diq-project",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-05T11:55:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T14:08:01Z",
+      "updated_at": "2026-12-05T14:08:01Z",
+      "decay_at": "2026-12-06T23:55:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-fceeb64e107d",
       "idea_version": "IDEAV-07233bc918aa7833",
       "idea_version_started_at": "2026-12-05T10:12:56Z",
@@ -286820,9 +286819,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 532,
+    "total_count": 533,
     "shown_count": 498,
-    "hidden_count": 34,
+    "hidden_count": 35,
     "side_counts": {
       "long": {
         "total_count": 266,
@@ -286830,9 +286829,9 @@
         "hidden_count": 16
       },
       "short": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       }
     },
     "retention": {
@@ -286851,6 +286850,84 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e795f2669d9a",
+        "idea_version": "IDEAV-bd2e34fe7eec69a2",
+        "idea_version_started_at": "2026-12-05T14:08:01Z",
+        "ticker": "ABX",
+        "company": "Barrick Gold",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Barrick Gold's Reko Diq project in Pakistan has experienced security incidents including militant attacks and hostage-taking, raising operational risks.",
+        "why_now": "Multiple reports of attacks and security concerns at the project surfaced on December 5, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 10,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e266ae54fb7f",
+          "EVT-455d434fd7e0",
+          "EVT-e8a85d79efe0"
+        ],
+        "primary_source_event_id": "EVT-e266ae54fb7f",
+        "source_headlines": [
+          "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
+          "Militants kill 5 at Barrick's Pakistan gold mine, foreign hostages held, 950 rescued",
+          "Reko Diq attack: Can Pakistan protect its biggest mining bet?"
+        ],
+        "source_headline": "Barrick Mining Confirms Attack At Pakistan's Reko Diq Project",
+        "source_url": "https://www.nasdaq.com/articles/barrick-mining-confirms-attack-pakistans-reko-diq-project",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-05T11:55:42Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-05T14:08:01Z",
+        "updated_at": "2026-12-05T14:08:01Z",
+        "decay_at": "2026-12-06T23:55:42Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-06T23:55:42Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ded03913152d",
         "idea_version": "IDEAV-172ac635a943b071",
@@ -323822,85 +323899,12 @@
         "archived_at": "2026-11-14T20:09:37Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-618dd4911398",
-        "idea_version": "IDEAV-d7be8916e443e69b",
-        "idea_version_started_at": "2026-11-11T23:47:52Z",
-        "ticker": "LAC",
-        "company": "Lithium Americas",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The 31% increase in the Thacker Pass project cost estimate to $3.83bn significantly pressures the company's capital requirements and dilutive financing risk.",
-        "why_now": "The cost revision was announced on 2026-11-11, creating immediate pressure on the company's balance sheet outlook.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-091d5158bf14"
-        ],
-        "primary_source_event_id": "EVT-091d5158bf14",
-        "source_headlines": [
-          "Lithium Americas raises Thacker Pass cost estimate by 31% to $3.83bn"
-        ],
-        "source_headline": "Lithium Americas raises Thacker Pass cost estimate by 31% to $3.83bn",
-        "source_url": "https://www.thenationalnews.com/news/us/2026/11/11/lithium-americas-raises-thacker-pass-cost-estimate-by-31-to-383bn/",
-        "source_name": "The National — All News",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-11T18:20:49Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-11T23:47:52Z",
-        "updated_at": "2026-11-11T23:47:52Z",
-        "decay_at": "2026-11-13T06:20:49Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-14T18:53:59Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2979,
-    "live_count": 45,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -323919,9 +323923,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4231,
-    "news_picked_today": 834,
-    "news_dropped_today": 3387
+    "news_seen_today": 4238,
+    "news_picked_today": 839,
+    "news_dropped_today": 3389
   },
   "book_momentum": {
     "live_count": 8,
