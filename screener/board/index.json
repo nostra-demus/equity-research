@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T11:32:26Z",
+  "generated_at": "2026-12-06T11:37:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-183",
@@ -194,6 +194,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-189",
+      "headline": "Massive car bomb used at Reko Diq gold mine attack: Pakistan regional minister",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/asia/massive-car-bomb-used-at-reko-diq-gold-mine-attack-pakistan-regional-minister-4244132",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T11:19:37Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "A major attack involving a car bomb at the Reko Diq gold mine represents a significant operational and security risk to the project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A major attack involving a car bomb at the Reko Diq gold mine represents a significant operational and security risk to the project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1912,55 +1961,6 @@
           "name": "Mabwell (Shanghai) Bioscience Co., Ltd.",
           "ticker": "02493",
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-100",
-      "headline": "‎Retal shareholders approve capital increase to acquire Al Fozan’s stake in Ajdan",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1958927",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T09:43:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Retal Urban Development shareholders approved a capital increase to acquire a stake in Ajdan, signaling a strategic expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Retal Urban Development shareholders approved a capital increase to acquire a stake in Ajdan, signaling a strategic expansion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Retal Urban Development",
-          "ticker": null,
-          "listing_country": "SA"
         }
       ],
       "size_bucket": "mid",
@@ -323578,9 +323578,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1742,
-    "news_picked_today": 332,
-    "news_dropped_today": 1400
+    "news_seen_today": 1753,
+    "news_picked_today": 334,
+    "news_dropped_today": 1409
   },
   "book_momentum": {
     "live_count": 8,
