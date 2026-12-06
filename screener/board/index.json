@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:42:55Z",
+  "generated_at": "2026-12-06T07:47:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-108",
@@ -200,6 +200,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-147",
+      "headline": "Adani Ports acquires Karanja Terminal for ₹682 crore; plans ₹2,000-crore investment over next decade | What we know",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/adani-ports-acquires-karanja-terminal-for-rs-682-crore-plans-rs-2-000-crore-investment-over-next-decade-what-we-know-11796542106190.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T07:38:14Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Adani Ports is acquiring Karanja Terminal for ₹682 crore and committing to a ₹2,000-crore investment plan over the next decade.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani Ports is acquiring Karanja Terminal for ₹682 crore and committing to a ₹2,000-crore investment plan over the next decade.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Ports and Special Economic Zone",
+          "ticker": "ADANIPORTS",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1908,61 +1958,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-099",
-      "headline": "Tukaram Mundhe-led Maharashtra FDA crackdown on Blinkit, Zepto, other e-commerce establishments: What's behind action?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/india/tukaram-mundhe-led-maharashtra-fda-crackdown-on-blinkit-swiggy-zepto-bigbasket-establishments-what-is-behind-the-action-11796533972703.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T05:33:59Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Regulatory crackdown by the Maharashtra FDA on major quick-commerce platforms Blinkit and Zepto creates operational and compliance risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Regulatory crackdown by the Maharashtra FDA on major quick-commerce platforms Blinkit and Zepto creates operational and compliance risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Blinkit",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Zepto",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323210,9 +323205,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1115,
-    "news_picked_today": 191,
-    "news_dropped_today": 914
+    "news_seen_today": 1122,
+    "news_picked_today": 193,
+    "news_dropped_today": 919
   },
   "book_momentum": {
     "live_count": 8,
