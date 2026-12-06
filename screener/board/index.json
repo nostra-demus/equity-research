@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:53:41Z",
+  "generated_at": "2026-12-06T07:57:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-108",
@@ -937,6 +937,56 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-151",
+      "headline": "Adani Ports & SEZ completes ₹682-cr acquisition of Karanja Terminal near Mumbai; plans ₹2,000-cr expansion",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/adani-ports-sez-completes-682-cr-acquisition-of-karanja-terminal-near-mumbai-plans-2000-cr-expansion/article71783321.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T07:48:59Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Adani Ports completed a ₹682-cr acquisition and announced a ₹2,000-cr expansion plan for the Karanja Terminal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Adani Ports completed a ₹682-cr acquisition and announced a ₹2,000-cr expansion plan for the Karanja Terminal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Ports & SEZ",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1909,56 +1959,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-135",
-      "headline": "Standard Chartered digital banking services hit by outages in India, Singapore, Japan: What we know so far",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/banking/standard-chartered-digital-banking-services-hit-by-outages-in-india-singapore-japan-what-we-know-so-far-11796538772969.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T06:53:04Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Service outages across multiple major markets represent a significant operational failure for Standard Chartered's digital banking platform.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Service outages across multiple major markets represent a significant operational failure for Standard Chartered's digital banking platform.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Standard Chartered",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323206,9 +323206,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1126,
-    "news_picked_today": 195,
-    "news_dropped_today": 921
+    "news_seen_today": 1139,
+    "news_picked_today": 198,
+    "news_dropped_today": 931
   },
   "book_momentum": {
     "live_count": 8,
