@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:42:33Z",
+  "generated_at": "2026-12-06T00:47:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -51,6 +51,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-015",
+      "headline": "Roberts Co’s new owner is taking the builder to London",
+      "headline_en": null,
+      "url": "https://www.afr.com/property/commercial/roberts-co-s-new-owner-is-taking-the-builder-to-london-20261206-p618zp?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:44:45Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Roberts Co is expanding its operations to the London market under new ownership.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Roberts Co is expanding its operations to the London market under new ownership.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Roberts Co",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-012",
       "headline": "AI-assisted cyberattack exposed ‘personal or sensitive information,’ Interac says",
       "headline_en": null,
@@ -95,6 +144,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-016",
+      "headline": "Xiaomi 18 Pro India launch confirmed for 2027: 200MP cameras, battery, features and price",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/xiaomi-18-pro-india-launch-confirmed-for-2027-200mp-cameras-battery-features-and-price-571339-2026-12-06?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:30:07Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Xiaomi confirmed the launch of the 18 Pro model in India for 2027, signaling future product pipeline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Xiaomi confirmed the launch of the 18 Pro model in India for 2027, signaling future product pipeline.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Xiaomi",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -192,6 +290,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-017",
+      "headline": "IPA, 인천~베트남 하이퐁 신규 항로 개설",
+      "headline_en": "IPA, Incheon-Vietnam Haiphong new shipping route opened",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283000",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:35:51Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Incheon Port Authority has opened a new shipping route between Incheon and Haiphong, Vietnam.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 58,
+      "triage_reason": "Incheon Port Authority has opened a new shipping route between Incheon and Haiphong, Vietnam.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Incheon Port Authority",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -321361,7 +321508,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5701,
+    "inbox_unconsumed": 5704,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -321370,9 +321517,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 90,
-    "news_picked_today": 14,
-    "news_dropped_today": 76
+    "news_seen_today": 110,
+    "news_picked_today": 17,
+    "news_dropped_today": 93
   },
   "book_momentum": {
     "live_count": 8,
