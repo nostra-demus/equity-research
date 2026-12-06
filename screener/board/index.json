@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T01:03:31Z",
+  "generated_at": "2026-12-06T01:13:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -479,6 +479,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-026",
+      "headline": "₹6.70 lakh Kawasaki KLE500 S launched! Why it's ₹1.81 lakh costlier than Himalayan 750",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/rs6-70-lakh-kawasaki-kle500-s-launched-why-its-rs1-81-lakh-costlier-than-himalayan-750-571347-2026-12-06?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:45:03Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The launch of a new motorcycle model is a routine commercial activity for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "The launch of a new motorcycle model is a routine commercial activity for the company.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kawasaki",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-007",
       "headline": "Iran war live: IRGC says 5 ships on fire; Hezbollah protests in Beirut",
       "headline_en": null,
@@ -732,6 +781,55 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-025",
+      "headline": "LG CLOiD bipedal home robot to debut at CES 2027: Features, AI technology and launch date",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/photo/lg-cloid-bipedal-home-robot-to-debut-at-ces-2027-features-ai-technology-and-launch-date-571346-2026-12-06?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T01:00:03Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The announcement of a new product launch at a future trade show is routine marketing news.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "The announcement of a new product launch at a future trade show is routine marketing news.",
+      "region": "GLOBAL",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LG Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -321821,7 +321919,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5711,
+    "inbox_unconsumed": 5713,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -321830,9 +321928,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 165,
-    "news_picked_today": 24,
-    "news_dropped_today": 141
+    "news_seen_today": 187,
+    "news_picked_today": 26,
+    "news_dropped_today": 161
   },
   "book_momentum": {
     "live_count": 8,
