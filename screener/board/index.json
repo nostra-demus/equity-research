@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:47:04Z",
+  "generated_at": "2026-12-06T00:53:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -694,6 +694,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261206-018",
+      "headline": "US defense chief presses for massive Pentagon spending boost",
+      "headline_en": null,
+      "url": "https://www.al-monitor.com/originals/2026/12/us-defense-chief-presses-massive-pentagon-spending-boost",
+      "source_name": "Al-Monitor",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T00:46:28Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The US Secretary of Defense is pushing for a massive increase in Pentagon spending, which would significantly impact the defense sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "The US Secretary of Defense is pushing for a massive increase in Pentagon spending, which would significantly impact the defense sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261206-006",
       "headline": "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz",
       "headline_en": null,
@@ -762,6 +805,49 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-019",
+      "headline": "Venezuela opposition leader’s convoy attacked during pilgrimage to basilica",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/news/2026/12/06/world/politics/venezuela-opposition-chief-convoy-attacked/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-05T23:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "An attack on a major opposition leader's convoy in Venezuela signals a significant escalation in political instability and geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 46,
+      "triage_reason": "An attack on a major opposition leader's convoy in Venezuela signals a significant escalation in political instability and geopolitical risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -321508,7 +321594,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5704,
+    "inbox_unconsumed": 5706,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -321517,9 +321603,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 110,
-    "news_picked_today": 17,
-    "news_dropped_today": 93
+    "news_seen_today": 127,
+    "news_picked_today": 19,
+    "news_dropped_today": 108
   },
   "book_momentum": {
     "live_count": 8,
