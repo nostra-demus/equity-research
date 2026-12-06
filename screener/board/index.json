@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-06T23:07:09Z",
+  "generated_at": "2026-12-06T23:12:18Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261206-237",
+      "headline": "MTH: Suspension from Quotation [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MTH?key=2924-03171564-2A1715507",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-06T23:03:40Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Suspension from quotation is a significant liquidity and operational risk event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Suspension from quotation is a significant liquidity and operational risk event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MTH",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261206-234",
       "headline": "RDM: RDM Comments on Cash Takeover Offer for MMA",
@@ -1921,56 +1970,6 @@
           "name": "Adani Ports and Special Economic Zone",
           "ticker": "ADANIPORTS",
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-146",
-      "headline": "Australia, Canada Condemn Pakistan's Reko Diq Mine Attack That Killed 8, Barrick Suspends Operations",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/australia-canada-condemn-pakistans-reko-diq-mine-attack-that-killed-8-barrick-suspends-operations",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T07:16:14Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Barrick Gold suspended operations at the Reko Diq mine following a deadly attack, creating a supply shock risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Barrick Gold suspended operations at the Reko Diq mine following a deadly attack, creating a supply shock risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Barrick Gold",
-          "ticker": null,
-          "listing_country": "CA"
         }
       ],
       "size_bucket": "large",
@@ -323848,9 +323847,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4090,
-    "news_picked_today": 810,
-    "news_dropped_today": 3270
+    "news_seen_today": 4113,
+    "news_picked_today": 813,
+    "news_dropped_today": 3290
   },
   "book_momentum": {
     "live_count": 8,
