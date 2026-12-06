@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T06:13:33Z",
+  "generated_at": "2026-12-06T06:17:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-108",
@@ -49,6 +49,55 @@
           "name": "Ajdan Real Estate Development Company",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-116",
+      "headline": "‎SASCO inks MoU to sell real estate for SAR305M",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1958930",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T08:56:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "SASCO signed an MoU to sell real estate assets for SAR 305 million, representing a significant capital inflow.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SASCO signed an MoU to sell real estate assets for SAR 305 million, representing a significant capital inflow.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SASCO",
+          "ticker": null,
+          "listing_country": "SA"
         }
       ],
       "size_bucket": "mid",
@@ -785,55 +834,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-112",
-      "headline": "‎SASCO inks MoU to sell real estate assets for SAR305M, retain operations",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1958930",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T09:56:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "SASCO signed an MoU to sell real estate assets for SAR305M while retaining operations, improving liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "SASCO signed an MoU to sell real estate assets for SAR305M while retaining operations, improving liquidity.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SASCO",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323071,9 +323071,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 874,
-    "news_picked_today": 143,
-    "news_dropped_today": 721
+    "news_seen_today": 887,
+    "news_picked_today": 146,
+    "news_dropped_today": 731
   },
   "book_momentum": {
     "live_count": 8,
