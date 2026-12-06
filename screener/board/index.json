@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T12:08:27Z",
+  "generated_at": "2026-12-06T12:13:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-183",
@@ -194,6 +194,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-192",
+      "headline": "OYO Parent PRISM Eyes ₹27,000 Crore Enterprise Value For IPO, Price Band Likely On December 7",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/oyo-parent-prism-eyes-27000-crore-enterprise-value-for-ipo-price-band-likely-on-december-7",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T11:44:32Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "OYO parent Oravel Stays (PRISM) is targeting a specific valuation of 270 billion INR for its upcoming IPO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "OYO parent Oravel Stays (PRISM) is targeting a specific valuation of 270 billion INR for its upcoming IPO.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OYO",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1912,55 +1961,6 @@
           "name": "Edita Food Industries",
           "ticker": null,
           "listing_country": "EG"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-178",
-      "headline": "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600037.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-06T10:44:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Mabwell announced positive interim results for two Phase III clinical trials of 9MW2821.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Mabwell announced positive interim results for two Phase III clinical trials of 9MW2821.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mabwell (Shanghai) Bioscience Co., Ltd.",
-          "ticker": "02493",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
@@ -323649,9 +323649,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1835,
-    "news_picked_today": 348,
-    "news_dropped_today": 1477
+    "news_seen_today": 1851,
+    "news_picked_today": 351,
+    "news_dropped_today": 1490
   },
   "book_momentum": {
     "live_count": 8,
