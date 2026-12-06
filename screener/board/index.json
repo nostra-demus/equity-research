@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T04:23:25Z",
+  "generated_at": "2026-12-06T04:32:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-079",
@@ -237,6 +237,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-081",
+      "headline": "Kuwait Removes Bank Muscat from Central Bank Register",
+      "headline_en": null,
+      "url": "https://www.arabtimesonline.com/news/kuwait-removes-bank-muscat-from-central-bank-register/",
+      "source_name": "Arab Times Kuwait — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T04:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Bank Muscat has been removed from the Kuwait Central Bank register, indicating a cessation of its operations or authorization in the country.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Bank Muscat has been removed from the Kuwait Central Bank register, indicating a cessation of its operations or authorization in the country.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank Muscat",
+          "ticker": null,
+          "listing_country": "OM"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1851,49 +1900,6 @@
         "event": 4,
         "size": 0,
         "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-058",
-      "headline": "Japan to set ¥15 million income requirement for ‘Highly Skilled Professional’ visa",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/12/06/japan/politics/15-million-income-foreign-biz-managers/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T01:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Japan is setting a specific income requirement of 15 million yen for highly skilled professional visas, impacting labor market policy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Japan is setting a specific income requirement of 15 million yen for highly skilled professional visas, impacting labor market policy.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
@@ -322863,9 +322869,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 621,
-    "news_picked_today": 93,
-    "news_dropped_today": 528
+    "news_seen_today": 636,
+    "news_picked_today": 94,
+    "news_dropped_today": 542
   },
   "book_momentum": {
     "live_count": 8,
