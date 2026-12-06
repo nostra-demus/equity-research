@@ -1,0 +1,80 @@
+{
+  "idea_id": "IDEA-be16a3f18c55",
+  "idea_version": "IDEAV-ce2fc63d787caac2",
+  "idea_version_started_at": "2026-12-06T00:37:10Z",
+  "ticker": "XOM",
+  "company": "Exxon Mobil",
+  "exchange": "NYSE",
+  "ticker_verified": false,
+  "listing_verified": false,
+  "liquidity_verified": false,
+  "listing_verification_source": null,
+  "direction": "long",
+  "pair_with": null,
+  "reason": "Disruptions in the Strait of Hormuz can lead to higher oil prices, benefiting major oil producers like Exxon Mobil.",
+  "why_now": "Reports of five oil tankers catching fire in the Strait of Hormuz on December 6, 2026, create immediate upward pressure on oil prices.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 45,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 23,
+    "specificity": 7,
+    "timing": 10,
+    "expression": 0,
+    "corroboration": 7,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "watch_only",
+  "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "commodity_conditional",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-4f6437ab6bf5",
+    "EVT-1d451cae4d20",
+    "EVT-d345e8a4c3e5",
+    "EVT-900901cfe7cb",
+    "EVT-bf18fbc4d859"
+  ],
+  "primary_source_event_id": "EVT-4f6437ab6bf5",
+  "source_headlines": [
+    "Five oil tankers catch fire in Strait of Hormuz, Iran says",
+    "Iran war live: IRGC says 5 tankers on fire; Hezbollah protests in Beirut",
+    "Iran war live: IRGC says 5 ships on fire; Hezbollah protests in Beirut",
+    "IRGC says five tankers using 'unauthorised route' catch fire in Hormuz"
+  ],
+  "source_headline": "Five oil tankers catch fire in Strait of Hormuz, Iran says",
+  "source_url": "https://www.aljazeera.com/news/2026/12/5/five-oil-tankers-catch-fire-in-strait-of-hormuz-irgc-navy-says?traffic_source=rss",
+  "source_name": "Al Jazeera — All news",
+  "materiality_max": 68,
+  "newest_source_at": "2026-12-06T00:01:16Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-06T00:37:10Z",
+  "updated_at": "2026-12-06T00:37:10Z",
+  "decay_at": "2026-12-07T12:01:16Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
