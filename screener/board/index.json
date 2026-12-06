@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:42:19Z",
+  "generated_at": "2026-12-06T23:47:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-237",
@@ -640,6 +640,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-239",
+      "headline": "Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-06/warburg-pincus-drops-out-of-ingenia-takeover-as-avid-bid-remains",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-06T22:46:08Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "The collapse of a takeover plan by Warburg Pincus removes a significant premium for Ingenia shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The collapse of a takeover plan by Warburg Pincus removes a significant premium for Ingenia shareholders.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ingenia",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1923,56 +1972,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261206-147",
-      "headline": "Adani Ports acquires Karanja Terminal for ₹682 crore; plans ₹2,000-crore investment over next decade | What we know",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/adani-ports-acquires-karanja-terminal-for-rs-682-crore-plans-rs-2-000-crore-investment-over-next-decade-what-we-know-11796542106190.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T07:38:14Z",
-      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
-      "prelim_note": "Adani Ports is acquiring Karanja Terminal for ₹682 crore and committing to a ₹2,000-crore investment plan over the next decade.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Adani Ports is acquiring Karanja Terminal for ₹682 crore and committing to a ₹2,000-crore investment plan over the next decade.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Ports and Special Economic Zone",
-          "ticker": "ADANIPORTS",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -323847,9 +323846,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4206,
-    "news_picked_today": 828,
-    "news_dropped_today": 3368
+    "news_seen_today": 4218,
+    "news_picked_today": 832,
+    "news_dropped_today": 3376
   },
   "book_momentum": {
     "live_count": 8,
