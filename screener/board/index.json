@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T00:28:11Z",
+  "generated_at": "2026-12-06T00:32:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261206-003",
@@ -243,6 +243,49 @@
       "launched_signal_id": null,
       "triage_score": 52,
       "triage_reason": "Reports of 5 tankers on fire in Iran and regional protests indicate a significant escalation in geopolitical conflict, likely to impact global energy supply and market stability.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261206-013",
+      "headline": "Iran war live: IRGC says five tankers on fire; Hezbollah protests in Beirut",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/liveblog/2026/12/6/iran-war-live-irgc-says-5-ships-on-fire-hezbollah-protests-in-beirut?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-06T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-06_sweep.json",
+      "prelim_note": "Reports of five tankers on fire in Iran and regional protests indicate a significant escalation in geopolitical conflict, likely to impact global energy supply and market stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 52,
+      "triage_reason": "Reports of five tankers on fire in Iran and regional protests indicate a significant escalation in geopolitical conflict, likely to impact global energy supply and market stability.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 90,
@@ -321115,7 +321158,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5699,
+    "inbox_unconsumed": 5700,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -321124,9 +321167,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 63,
-    "news_picked_today": 12,
-    "news_dropped_today": 51
+    "news_seen_today": 70,
+    "news_picked_today": 13,
+    "news_dropped_today": 57
   },
   "book_momentum": {
     "live_count": 8,
