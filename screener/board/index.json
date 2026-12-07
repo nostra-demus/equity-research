@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:51:06Z",
+  "generated_at": "2026-12-07T23:02:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-1013",
@@ -1082,6 +1082,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-1035",
+      "headline": "Tractor Maker AGCO Says Results to Be Impacted by Cyber Attack",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/tractor-maker-agco-says-results-to-be-impacted-by-cyber-attack",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T22:31:39Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "AGCO confirmed that its results will be impacted by a cyber attack, indicating a material operational disruption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AGCO confirmed that its results will be impacted by a cyber attack, indicating a material operational disruption.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AGCO Corporation",
+          "ticker": "AGCO",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-1029",
       "headline": "US investment giant DigitalBridge targets $5bn Gulf expansion with major UAE data centre ambitions",
       "headline_en": null,
@@ -1950,60 +1999,6 @@
           "name": "Whirlpool",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-857",
-      "headline": "Letterboxd’s cofounders started it as a side project. Now, the New York Times is paying $330 million, and their early backer gets a 5.8x return",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/12/07/new-york-times-letterboxd-330-million-tiny-founders/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T19:13:19Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The New York Times is acquiring Letterboxd for $330 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The New York Times is acquiring Letterboxd for $330 million.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The New York Times",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Letterboxd",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -327439,9 +327434,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 679714,
-    "news_picked_today": 1832,
-    "news_dropped_today": 18354
+    "news_seen_today": 680002,
+    "news_picked_today": 1848,
+    "news_dropped_today": 18530
   },
   "book_momentum": {
     "live_count": 8,
