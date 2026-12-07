@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T10:48:33Z",
+  "generated_at": "2026-12-07T10:54:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-391",
@@ -590,6 +590,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-421",
+      "headline": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T10:30:01Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Blue Origin secured its first outside funding round, establishing a valuation of approximately $140 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Blue Origin secured its first outside funding round, establishing a valuation of approximately $140 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Blue Origin",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-425",
+      "headline": "Adani Plans ₹1 Lakh Crore Data Centre Push In Telangana, Know What Does The 1.5 GW Target Mean",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/adani-plans-1-lakh-crore-data-centre-push-in-telangana-know-what-does-the-15-gw-target-mean",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T10:17:30Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Adani announced a major ₹1 lakh crore investment plan for a 1.5 GW data center project in Telangana.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani announced a major ₹1 lakh crore investment plan for a 1.5 GW data center project in Telangana.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-399",
       "headline": "SpiceJet auditor resigns after flagging going-concern uncertainty and gaps in financial information for FY26",
       "headline_en": null,
@@ -631,6 +729,56 @@
         {
           "name": "SpiceJet",
           "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-417",
+      "headline": "SpiceJet’s Financial Turbulence Intensifies, Auditor Resigns Amid ₹1,805 Crore Annual Loss",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/spicejets-financial-turbulence-intensifies-auditor-resigns-amid-1805-crore-annual-loss",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T10:01:14Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "SpiceJet's auditor resigned and company reported ₹1,805 crore annual loss, signaling going-concern and accounting distress risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet's auditor resigned and company reported ₹1,805 crore annual loss, signaling going-concern and accounting distress risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": "SPICEJET",
           "listing_country": "IN"
         }
       ],
@@ -1828,155 +1976,6 @@
           "name": "LG Energy Solution",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-280",
-      "headline": "Taiwan Stock Market Crashes 5% As Nvidia Reviews Chip Shipments Over US Regulatory Compliance",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/taiwan-stock-market-crashes-5-as-nvidia-reviews-chip-shipments-over-us-regulatory-compliance",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T05:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Taiwan's stock market crashed 5% as Nvidia reviews chip shipments over US regulatory compliance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Taiwan's stock market crashed 5% as Nvidia reviews chip shipments over US regulatory compliance.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-224",
-      "headline": "SpiceJet Shares Plunge 73% In 2026, ₹1,810 Crore Annual Loss & Auditor Warning Rattle Investors",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/spicejet-shares-plunge-73-in-2026-1810-crore-annual-loss-auditor-warning-rattle-investors",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T05:26:52Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "SpiceJet shares down 73% in 2026, ₹1,810 crore annual loss reported, auditor warning flags potential going-concern or solvency risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet shares down 73% in 2026, ₹1,810 crore annual loss reported, auditor warning flags potential going-concern or solvency risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 77,
-      "rank_factors": {
-        "materiality": 77,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": "SPICEJET",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-218",
-      "headline": "Kioxia shares surge after US$14 billion buyback announcement",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/kioxia-shares-surge-after-us14-billion-buyback-announcement",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T05:12:05Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Kioxia announced a US$14 billion buyback, causing shares to surge.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Kioxia announced a US$14 billion buyback, causing shares to surge.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kioxia",
-          "ticker": null,
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -327198,9 +327197,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 27966,
-    "news_picked_today": 828,
-    "news_dropped_today": 9962
+    "news_seen_today": 28107,
+    "news_picked_today": 846,
+    "news_dropped_today": 10085
   },
   "book_momentum": {
     "live_count": 8,
