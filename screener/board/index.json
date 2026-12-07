@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T06:37:01Z",
+  "generated_at": "2026-12-07T06:45:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-238",
@@ -443,6 +443,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-264",
+      "headline": "Indian Oil approves 4 projects worth ₹16,649 cr, including a ₹10,000 cr green ammonia plant in Tamil Nadu | Details",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/indian-oil-approves-4-projects-worth-rs-16-649-cr-including-a-rs-10-000-cr-green-ammonia-plant-in-tamil-nadu-details-11796624260098.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T06:26:50Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Indian Oil Corporation approves ₹16,649 crore capex including ₹10,000 crore green ammonia plant in Tamil Nadu, shifting capital allocation and strategic energy positioning.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Indian Oil Corporation approves ₹16,649 crore capex including ₹10,000 crore green ammonia plant in Tamil Nadu, shifting capital allocation and strategic energy positioning.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Indian Oil Corporation",
+          "ticker": "IOCL.NS",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-242",
       "headline": "EGA’s Al Taweelah alumina refinery is back at full production after Iranian attack",
       "headline_en": null,
@@ -527,6 +576,56 @@
       "event_types": [
         "operations",
         "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LG Energy Solution",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-261",
+      "headline": "LG Energy Solution halts global production as cyberattack puts LG Group on alert",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10961452",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T05:52:17Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "LG Energy Solution halts global production due to cyberattack, disrupting revenue and cash generation for a major EV battery maker.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "LG Energy Solution halts global production due to cyberattack, disrupting revenue and cash generation for a major EV battery maker.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1880,98 +1979,6 @@
       "companies": [
         {
           "name": "Santos",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-122",
-      "headline": "Israel's Eisenkot forms new government, seeks parliament approval",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/mena/israels-eisenkot-forms-new-government-seeks-parliament-approval-1.500773609",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T02:27:49Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Formation of a new government in Israel represents a significant political shift.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Formation of a new government in Israel represents a significant political shift.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-056",
-      "headline": "Lendlease bonds slump hard as debts drag down development giant",
-      "headline_en": null,
-      "url": "https://www.afr.com/property/commercial/lendlease-bonds-slump-hard-as-debts-drag-down-development-giant-20261207-p61kc4?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T01:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Lendlease bonds are experiencing a significant slump due to concerns over the company's debt levels.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Lendlease bonds are experiencing a significant slump due to concerns over the company's debt levels.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lendlease",
           "ticker": null,
           "listing_country": "AU"
         }
@@ -327042,9 +327049,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16259,
-    "news_picked_today": 408,
-    "news_dropped_today": 7037
+    "news_seen_today": 16470,
+    "news_picked_today": 429,
+    "news_dropped_today": 7136
   },
   "book_momentum": {
     "live_count": 8,
