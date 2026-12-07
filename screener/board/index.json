@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:44:51Z",
+  "generated_at": "2026-12-07T04:49:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-176",
@@ -1201,6 +1201,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-199",
+      "headline": "OYO parent PRISM to launch ₹3,350-cr IPO on Dec 11; price band set at ₹12-13",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/markets/stock-markets/oyo-parent-prism-to-launch-3350-cr-ipo-on-dec-11-price-band-set-at-12-13/article71785725.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T04:42:54Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "OYO parent PRISM announced a 3350 crore IPO launch for December 11.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "OYO parent PRISM announced a 3350 crore IPO launch for December 11.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OYO",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-035",
       "headline": "Kioxia Shares Poised to Advance After $14 Billion Buyback Plans",
       "headline_en": null,
@@ -1916,66 +1965,6 @@
           "name": "Cerberus Capital Management",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-063",
-      "headline": "Woolworths’ customer data for sale on hacking forum; Warburg quits $3b race for Ingenia; Goldman’s 13 Buffett-like ASX picks",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/woolworths-customer-data-for-sale-on-hacking-forum-warburg-quits-3b-race-for-ingenia-goldman-s-13-buffett-like-asx-picks-20261207-p61ke4?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T01:01:43Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Woolworths faces a data breach while Warburg Pincus has reportedly withdrawn from a $3 billion acquisition race for Ingenia Communities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Woolworths faces a data breach while Warburg Pincus has reportedly withdrawn from a $3 billion acquisition race for Ingenia Communities.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths Group",
-          "ticker": "WOW",
-          "listing_country": "AU"
-        },
-        {
-          "name": "Ingenia Communities Group",
-          "ticker": "INA",
-          "listing_country": "AU"
-        },
-        {
-          "name": "Warburg Pincus",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -326900,9 +326889,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1584,
-    "news_picked_today": 297,
-    "news_dropped_today": 1287
+    "news_seen_today": 1610,
+    "news_picked_today": 303,
+    "news_dropped_today": 1307
   },
   "book_momentum": {
     "live_count": 8,
