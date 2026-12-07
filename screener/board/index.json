@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T19:04:59Z",
+  "generated_at": "2026-12-07T19:29:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-557",
@@ -881,6 +881,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-560",
+      "headline": "New York Times Makes $330 Million Hollywood Play With Letterboxd Acquisition",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/m-a/26/12/63930786/new-york-times-makes-330-million-hollywood-play-with-letterboxd-acquisition",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T18:53:26Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "The New York Times is acquiring Letterboxd for $330 million, a significant capital allocation and strategic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The New York Times is acquiring Letterboxd for $330 million, a significant capital allocation and strategic expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "The New York Times",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1922,56 +1971,6 @@
         "size": -1,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "executive_exit",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-364",
-      "headline": "SpiceJet's auditor resigns, unable to complete audit amid unresolved financial concerns",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/spicejet-auditor-resigns-unable-to-complete-audit-unresolved-financial-concerns-20049646.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T09:26:25Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The auditor of SpiceJet resigned citing inability to complete the audit due to unresolved financial concerns, signaling severe governance and financial risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The auditor of SpiceJet resigned citing inability to complete the audit due to unresolved financial concerns, signaling severe governance and financial risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -286067,78 +286066,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5efadd64af04",
-      "idea_version": "IDEAV-b8a7978434ad4c73",
-      "idea_version_started_at": "2026-12-06T07:42:25Z",
-      "ticker": "8306",
-      "company": "Mitsubishi UFJ Financial Group",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Higher interest rates in Japan improve net interest margins for major domestic banks, directly benefiting their core lending profitability.",
-      "why_now": "The Bank of Japan is reportedly set to raise rates to 1.5% as of December 6, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "sector_cycle",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d6603fded1e6"
-      ],
-      "primary_source_event_id": "EVT-d6603fded1e6",
-      "source_headlines": [
-        "BOJ set for 3rd rate hike this year, to 1.5%: sources"
-      ],
-      "source_headline": "BOJ set for 3rd rate hike this year, to 1.5%: sources",
-      "source_url": "https://mainichi.jp/english/articles/20261206/p2g/00m/0bu/024000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-06T07:17:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T07:42:25Z",
-      "updated_at": "2026-12-06T07:42:25Z",
-      "decay_at": "2026-12-07T19:17:10Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-661a368ec8c5",
       "idea_version": "IDEAV-ebd281843a511961",
       "idea_version_started_at": "2026-12-07T04:04:19Z",
@@ -289212,6 +289139,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5efadd64af04",
+      "idea_version": "IDEAV-b8a7978434ad4c73",
+      "idea_version_started_at": "2026-12-06T07:42:25Z",
+      "ticker": "8306",
+      "company": "Mitsubishi UFJ Financial Group",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Higher interest rates in Japan improve net interest margins for major domestic banks, directly benefiting their core lending profitability.",
+      "why_now": "The Bank of Japan is reportedly set to raise rates to 1.5% as of December 6, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "sector_cycle",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d6603fded1e6"
+      ],
+      "primary_source_event_id": "EVT-d6603fded1e6",
+      "source_headlines": [
+        "BOJ set for 3rd rate hike this year, to 1.5%: sources"
+      ],
+      "source_headline": "BOJ set for 3rd rate hike this year, to 1.5%: sources",
+      "source_url": "https://mainichi.jp/english/articles/20261206/p2g/00m/0bu/024000c",
+      "source_name": "The Mainichi",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-06T07:17:10Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T07:42:25Z",
+      "updated_at": "2026-12-06T07:42:25Z",
+      "decay_at": "2026-12-07T19:17:10Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-279942e1dba3",
       "idea_version": "IDEAV-40376d9a2d0f1b14",
       "idea_version_started_at": "2026-12-06T04:02:28Z",
@@ -290112,14 +290111,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 277,
@@ -290143,6 +290142,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5efadd64af04",
+        "idea_version": "IDEAV-b8a7978434ad4c73",
+        "idea_version_started_at": "2026-12-06T07:42:25Z",
+        "ticker": "8306",
+        "company": "Mitsubishi UFJ Financial Group",
+        "exchange": "TSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Higher interest rates in Japan improve net interest margins for major domestic banks, directly benefiting their core lending profitability.",
+        "why_now": "The Bank of Japan is reportedly set to raise rates to 1.5% as of December 6, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "sector_cycle",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d6603fded1e6"
+        ],
+        "primary_source_event_id": "EVT-d6603fded1e6",
+        "source_headlines": [
+          "BOJ set for 3rd rate hike this year, to 1.5%: sources"
+        ],
+        "source_headline": "BOJ set for 3rd rate hike this year, to 1.5%: sources",
+        "source_url": "https://mainichi.jp/english/articles/20261206/p2g/00m/0bu/024000c",
+        "source_name": "The Mainichi",
+        "materiality_max": 92,
+        "newest_source_at": "2026-12-06T07:17:10Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T07:42:25Z",
+        "updated_at": "2026-12-06T07:42:25Z",
+        "decay_at": "2026-12-07T19:17:10Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T19:17:10Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3ca8f8fe21a8",
         "idea_version": "IDEAV-62c479b835f69a5d",
@@ -323982,80 +324056,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-48e2750517b8",
-        "idea_version": "IDEAV-32912864568b4e46",
-        "idea_version_started_at": "2026-11-15T10:34:12Z",
-        "ticker": "2565",
-        "company": "PegBio Co Ltd",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company's core product, Paidakang (visepegenatide injection), was successfully included in the 2026 National Reimbursement Drug List (NRDL), significantly expanding hospital access and patient coverage across China.",
-        "why_now": "Official voluntary regulatory filing posted on the HKEX on November 15, 2026, confirms inclusion in the 2026 NRDL catalog.",
-        "conviction": 72,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-09b50932c0c2"
-        ],
-        "primary_source_event_id": "EVT-09b50932c0c2",
-        "source_headlines": [
-          "PEGBIO CO-B (02565): VOLUNTARY ANNOUNCEMENT SUCCESSFUL INCLUSION OF THE GROUP'S CORE PRODUCT PAIDAKANG (VISEPEGENATIDE INJECTION) INTO THE 2026 NRDL"
-        ],
-        "source_headline": "PEGBIO CO-B (02565): VOLUNTARY ANNOUNCEMENT SUCCESSFUL INCLUSION OF THE GROUP'S CORE PRODUCT PAIDAKANG (VISEPEGENATIDE INJECTION) INTO THE 2026 NRDL",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1115/2026111500003.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 93,
-        "newest_source_at": "2026-11-15T10:06:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T10:34:12Z",
-        "updated_at": "2026-11-15T10:34:12Z",
-        "decay_at": "2026-11-16T22:06:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-9a4fb8f4339f",
         "idea_version": "IDEAV-c0a2914f052fdcec",
         "idea_version_started_at": "2026-11-15T11:22:53Z",
@@ -327191,7 +327191,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3001,
-    "live_count": 47,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -327210,9 +327210,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 517884,
-    "news_picked_today": 1196,
-    "news_dropped_today": 13407
+    "news_seen_today": 578663,
+    "news_picked_today": 1201,
+    "news_dropped_today": 13642
   },
   "book_momentum": {
     "live_count": 8,
