@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:43:46Z",
+  "generated_at": "2026-12-07T15:59:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-524",
@@ -837,20 +837,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261207-511",
-      "headline": "New York Times Company To Buy Letterboxd For $330 Mln In Cash",
+      "inbox_id": "INB-20261207-525",
+      "headline": "New York Times to acquire film community platform Letterboxd for $330M US",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/new-york-times-company-buy-letterboxd-330-mln-cash",
-      "source_name": "Nasdaq",
+      "url": "https://www.cbc.ca/news/entertainment/nyt-letterboxd-acquisition-deal-finalized-330m-9.7450815?cmp=rss",
+      "source_name": "CBC — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-07T13:31:15Z",
+      "found_at": "2026-12-07T15:12:52Z",
       "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "New York Times Company announced cash acquisition of Letterboxd (film-curation social platform) for $330 million, a material capital deployment representing ~5% of NYT's enterprise value.",
+      "prelim_note": "New York Times Company to acquire Letterboxd (private film platform) for $330M USD, a named M&A deal representing capital deployment by a large-cap public company.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "New York Times Company announced cash acquisition of Letterboxd (film-curation social platform) for $330 million, a material capital deployment representing ~5% of NYT's enterprise value.",
+      "triage_reason": "New York Times Company to acquire Letterboxd (private film platform) for $330M USD, a named M&A deal representing capital deployment by a large-cap public company.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -860,7 +860,7 @@
         "scope": 5,
         "event": 9,
         "size": 2,
-        "recency": 4,
+        "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 6,
         "boost_weight": 1,
@@ -878,6 +878,11 @@
           "name": "New York Times Company",
           "ticker": "NYT",
           "listing_country": "US"
+        },
+        {
+          "name": "Letterboxd",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -327193,9 +327198,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 237954,
-    "news_picked_today": 1074,
-    "news_dropped_today": 11801
+    "news_seen_today": 255205,
+    "news_picked_today": 1079,
+    "news_dropped_today": 11820
   },
   "book_momentum": {
     "live_count": 8,
