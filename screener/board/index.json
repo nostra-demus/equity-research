@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T23:36:11Z",
+  "generated_at": "2026-12-07T23:43:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-1013",
@@ -1180,20 +1180,69 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261207-1070",
-      "headline": "ASX rises; KFC operator dives 10pc after flagging softer margins",
+      "inbox_id": "INB-20261207-1089",
+      "headline": "Why BKV Stock Swooned by Almost 36% Today",
       "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-poised-to-defy-wall-street-selling-pressure-20261208-p61kjz?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
+      "url": "https://www.fool.com/investing/2026/12/07/why-bkv-stock-swooned-by-almost-36-today/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
       "input_nature": "news_headline",
-      "found_at": "2026-12-07T23:08:21Z",
+      "found_at": "2026-12-07T23:35:36Z",
       "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The KFC operator flagged softer margins and saw a 10% share price decline.",
+      "prelim_note": "BKV Corporation stock declined by 36% following a significant market event.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "The KFC operator flagged softer margins and saw a 10% share price decline.",
+      "triage_reason": "BKV Corporation stock declined by 36% following a significant market event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BKV Corporation",
+          "ticker": "BKV",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-1083",
+      "headline": "ASX rises; KFC operator dives 11pc after flagging softer margins",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/asx-poised-to-defy-wall-street-selling-pressure-20261208-p61kjz?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T23:33:23Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Collins Foods (KFC operator) shares fell 11% after flagging softer margins.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Collins Foods (KFC operator) shares fell 11% after flagging softer margins.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1202,7 +1251,7 @@
         "source_tier": 0,
         "scope": 6,
         "event": 5,
-        "size": 0,
+        "size": 1,
         "recency": 5,
         "materiality_label_floor": 10,
         "quantified": 0,
@@ -1210,7 +1259,7 @@
         "scope_id": "single_name",
         "source_tier_id": "news",
         "event_id": "earnings_revenue_margin",
-        "size_bucket": "unknown"
+        "size_bucket": "mid"
       },
       "event_types": [
         "earnings_revenue_margin"
@@ -1218,12 +1267,61 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "KFC operator",
+          "name": "Collins Foods",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "AU"
         }
       ],
-      "size_bucket": "unknown",
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-1078",
+      "headline": "Stock Market Today, Dec. 7: Nvidia Falls After Delayed 10-Q Filing Discloses Material Internal-Control Weaknesses",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/stock-market-today-dec-7-nvidia-falls-after-delayed-10-q-filing-discloses-material",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T22:53:28Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Disclosure of material internal-control weaknesses and a delayed 10-Q filing are significant red flags for corporate governance and financial reporting.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Disclosure of material internal-control weaknesses and a delayed 10-Q filing are significant red flags for corporate governance and financial reporting.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1883,104 +1981,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-925",
-      "headline": "Founders of Tennessee whiskey brand charged in $250m fraud scheme",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/us-news/2026/dec/07/uncle-nearest-whisky-founders-fraud-charges",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T20:20:11Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Founders of Tennessee whiskey brand charged in $250m fraud scheme.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Founders of Tennessee whiskey brand charged in $250m fraud scheme.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Uncle Nearest",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-581",
-      "headline": "McDonald's rival burger chain seeks sale in Chapter 11 bankruptcy",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/restaurants/burger-lounge-seeks-sale-in-chapter-11-bankruptcy",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T20:01:52Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "A burger chain is seeking a sale while in Chapter 11 bankruptcy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A burger chain is seeking a sale while in Chapter 11 bankruptcy.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "McDonald's",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327280,9 +327280,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 680585,
-    "news_picked_today": 1947,
-    "news_dropped_today": 18785
+    "news_seen_today": 680661,
+    "news_picked_today": 1967,
+    "news_dropped_today": 18841
   },
   "book_momentum": {
     "live_count": 8,
