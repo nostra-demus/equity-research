@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T20:50:01Z",
+  "generated_at": "2026-12-07T21:00:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-557",
@@ -1136,6 +1136,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-776",
+      "headline": "Healthcare Dealmakers—CVS Health's breakup, Oura's $625M virtual care purchase and more",
+      "headline_en": null,
+      "url": "https://www.fiercehealthcare.com/finance/healthcare-dealmakers-cvs-healths-breakup-ouras-625m-virtual-care-purchase-and-more",
+      "source_name": "Fierce Healthcare",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T19:48:05Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "CVS Health is undergoing a potential breakup and Oura is acquiring a virtual care company for $625 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CVS Health is undergoing a potential breakup and Oura is acquiring a virtual care company for $625 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CVS Health",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Oura",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-585",
       "headline": "Tesla-SpaceX Merger Collapses, Nvidia Crisis Deepens",
       "headline_en": null,
@@ -1195,6 +1250,158 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-779",
+      "headline": "Whirlpool Bonds Deepen Distress as Shares Hit a 17-Year Low",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/whirlpool-bonds-deepen-distress-as-shares-hit-a-17-year-low",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T19:38:06Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Whirlpool bonds are signaling distress and shares have hit a 17-year low, indicating significant financial pressure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Whirlpool bonds are signaling distress and shares have hit a 17-year low, indicating significant financial pressure.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Whirlpool",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-857",
+      "headline": "Letterboxd’s cofounders started it as a side project. Now, the New York Times is paying $330 million, and their early backer gets a 5.8x return",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/07/new-york-times-letterboxd-330-million-tiny-founders/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T19:13:19Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "The New York Times is acquiring Letterboxd for $330 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The New York Times is acquiring Letterboxd for $330 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "The New York Times",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Letterboxd",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-815",
+      "headline": "Saudi PIF launches global ports and logistics company targeting $13.2bn in investments",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/transport/saudi-pif-launches-global-ports-and-logistics-company-targeting-13-2bn-in-investments",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T19:07:11Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Saudi PIF is launching a new logistics company with a $13.2 billion investment target.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Saudi PIF is launching a new logistics company with a $13.2 billion investment target.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Public Investment Fund",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-563",
       "headline": "Tesla Ends Merger Talks With SpaceX Over Valuation Differences",
       "headline_en": null,
@@ -1241,6 +1448,56 @@
           "name": "SpaceX",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-814",
+      "headline": "Nvidia Shares Plunge as Secret China Deal Surfaces, Board Sued Over Jensen Huang’s Return",
+      "headline_en": null,
+      "url": "https://decrypt.co/384753/nvidia-shares-plunge-secret-china-deal-board-sued-jensen-huang",
+      "source_name": "Decrypt — Crypto News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T19:02:09Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Nvidia shares are plunging due to a secret China deal and a lawsuit against the board.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia shares are plunging due to a secret China deal and a lawsuit against the board.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1298,6 +1555,371 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-792",
+      "headline": "Bharat Forge-led consortium beats Tata-L&T combine for ₹15,000 crore AMCA prototype project",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/india/bharat-forge-led-consortium-beats-tata-lt-combine-for-rs15000-crore-amca-prototype-project-20050091.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T18:52:00Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Bharat Forge-led consortium won a major ₹15,000 crore defense prototype project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bharat Forge-led consortium won a major ₹15,000 crore defense prototype project.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bharat Forge",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Tata Group",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Larsen & Toubro",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-858",
+      "headline": "TPG Said to Near $6.5 Billion Deal for ParetoHealth",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/tpg-said-to-near-6-5-billion-deal-for-paretohealth",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T18:47:11Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "TPG is nearing a $6.5 billion acquisition of ParetoHealth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TPG is nearing a $6.5 billion acquisition of ParetoHealth.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TPG",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "ParetoHealth",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-850",
+      "headline": "Nvidia shares slide as Huang scandal delays quarterly financial filing",
+      "headline_en": null,
+      "url": "https://www.cityam.com/nvidia-shares-slide-as-huang-scandal-delays-quarterly-financial-filing/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T18:25:11Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "A delay in financial filings combined with a management scandal creates significant uncertainty and potential regulatory risk for a mega-cap company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A delay in financial filings combined with a management scandal creates significant uncertainty and potential regulatory risk for a mega-cap company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-855",
+      "headline": "Authentic Said to Weigh Zuru as Partner If It Buys Mattel",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/authentic-said-to-weigh-zuru-as-partner-if-it-acquires-mattel",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T18:03:20Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Authentic is considering a partnership with Zuru to potentially acquire Mattel, a major M&A development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Authentic is considering a partnership with Zuru to potentially acquire Mattel, a major M&A development.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Mattel",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Authentic",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-884",
+      "headline": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund a data center at Delta Forge 1",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/applied-digital-announces-proposed-offering-149-billion-senior-secured-notes-fund-data",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T17:29:24Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Applied Digital is raising $1.49 billion in debt to fund a new data center project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Applied Digital is raising $1.49 billion in debt to fund a new data center project.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Applied Digital",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-883",
+      "headline": "Verizon Fires Up Broadband Battle With Two Deals Worth $8 Billion",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/m-a/26/12/63925965/verizon-fires-up-broadband-battle-with-two-deals-worth-8-billion",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T17:26:42Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Verizon announced two deals worth $8 billion to expand its broadband footprint.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Verizon announced two deals worth $8 billion to expand its broadband footprint.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Verizon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-902",
+      "headline": "Regter bevind Eskrid het teen die einde as ’n Ponzi-skema bedryf",
+      "headline_en": "Judge finds Eskrid operated as a Ponzi scheme at the end",
+      "url": "https://www.moneyweb.co.za/moneyweb-radio/rsg-geldsake/regter-bevind-eskrid-het-teen-die-einde-as-n-ponzi-skema-bedryf/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T17:13:43Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "A judge has ruled that Eskrid operated as a Ponzi scheme, confirming a total loss/default event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A judge has ruled that Eskrid operated as a Ponzi scheme, confirming a total loss/default event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 3,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Eskrid",
+          "ticker": null,
+          "listing_country": "ZA"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-551",
       "headline": "The Children’s Place bankruptcy puts customers on a deadline",
       "headline_en": null,
@@ -1347,666 +1969,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261207-531",
-      "headline": "SpiceJet board accepts auditors’ resignation over audit evidence gaps",
+      "inbox_id": "INB-20261207-923",
+      "headline": "Audi to cut another 12,500 jobs in coming years: Reports",
       "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/spicejet-board-accepts-auditors-resignation-over-audit-evidence-gaps/article71787826.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T15:36:38Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "SpiceJet auditor resignation citing evidence gaps raises material going-concern and financial-statement credibility risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet auditor resignation citing evidence gaps raises material going-concern and financial-statement credibility risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "executive_exit",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-545",
-      "headline": "Verizon snaps up Fidium for $6.5bn in fiber push, also secures $1.5bn deal to buy Array's C-Band spectrum",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/verizon-snaps-up-fidium-for-65bn-in-fiber-push-also-secures-15bn-deal-to-buy-arrays-c-band-spectrum/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T15:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Verizon acquires Fidium fiber ISP for $6.5bn and C-Band spectrum from Array for $1.5bn ($7.5bn total); material M&A affecting capital allocation, FCF guidance, and competitive 5G/fiber positioning.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Verizon acquires Fidium fiber ISP for $6.5bn and C-Band spectrum from Array for $1.5bn ($7.5bn total); material M&A affecting capital allocation, FCF guidance, and competitive 5G/fiber positioning.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Verizon",
-          "ticker": "VZ",
-          "listing_country": "US"
-        },
-        {
-          "name": "Fidium",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Array",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-525",
-      "headline": "New York Times to acquire film community platform Letterboxd for $330M US",
-      "headline_en": null,
-      "url": "https://www.cbc.ca/news/entertainment/nyt-letterboxd-acquisition-deal-finalized-330m-9.7450815?cmp=rss",
-      "source_name": "CBC — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T15:12:52Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "New York Times Company to acquire Letterboxd (private film platform) for $330M USD, a named M&A deal representing capital deployment by a large-cap public company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "New York Times Company to acquire Letterboxd (private film platform) for $330M USD, a named M&A deal representing capital deployment by a large-cap public company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "New York Times Company",
-          "ticker": "NYT",
-          "listing_country": "US"
-        },
-        {
-          "name": "Letterboxd",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-495",
-      "headline": "SpiceJet auditor quits over lack of info, flags going-concern risks in fresh setback to fundraising efforts",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/spicejet-auditor-quits-over-lack-of-info-flags-going-concern-risks-in-fresh-setback-to-fundraising-efforts-4245220",
+      "url": "https://www.deccanherald.com/business/companies/audi-to-cut-another-12500-jobs-in-coming-years-reports-4245691",
       "source_name": "Deccan Herald",
       "input_nature": "news_headline",
-      "found_at": "2026-12-07T13:10:07Z",
+      "found_at": "2026-12-07T17:00:30Z",
       "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "SpiceJet auditor resigns citing lack of information and flags going-concern risks; fundraising effort derailed, survival at risk.",
+      "prelim_note": "Audi plans to cut 12,500 jobs, indicating significant operational restructuring and cost-cutting measures.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "SpiceJet auditor resigns citing lack of information and flags going-concern risks; fundraising effort derailed, survival at risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "executive_exit",
-        "default_distress",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": "SJET",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-497",
-      "headline": "Ovintiv Inc. to Acquire CSV Midstream Solutions Corp. for C$1.7 billion",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/ovintiv-inc-acquire-csv-midstream-solutions-corp-c-17-billion",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T12:48:52Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Ovintiv announces acquisition of CSV Midstream Solutions for C$1.7 billion, a confirmed material capital deployment affecting debt, cash flow, and capital allocation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ovintiv announces acquisition of CSV Midstream Solutions for C$1.7 billion, a confirmed material capital deployment affecting debt, cash flow, and capital allocation.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ovintiv Inc.",
-          "ticker": "OVV",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-490",
-      "headline": "SpaceX, Tesla Call Off Talks Toward Largest Merger in History",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/spacex-tesla-stop-merger-talks-d258a995?mod=rss_Technology",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T12:40:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Termination of talks for what would have been the largest merger in history between two major Elon Musk-led companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Termination of talks for what would have been the largest merger in history between two major Elon Musk-led companies.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": "TSLA",
-          "listing_country": "US"
-        },
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-467",
-      "headline": "Accenture Dismisses Americas CEO John Walsh Over Employee Relationship",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/accenture-dismisses-americas-ceo-john-walsh-over-employee-relationship-b9ca36b9?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T12:19:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Accenture dismisses Americas CEO John Walsh over an employee relationship.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Accenture dismisses Americas CEO John Walsh over an employee relationship.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Accenture",
-          "ticker": "ACN",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-487",
-      "headline": "SpiceJet on the Brink? Auditor’s Exit, Cash Crunch Put Airline’s Survival Under Scanner",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/spicejet-on-the-brink-auditors-exit-cash-crunch-put-airlines-survival-under-scanner",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T12:05:40Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "SpiceJet faces a survival crisis following an auditor's exit and a severe cash crunch.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet faces a survival crisis following an auditor's exit and a severe cash crunch.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 88,
-      "rank_factors": {
-        "materiality": 88,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "executive_exit",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": "SPICEJET",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-440",
-      "headline": "Fortis Healthcare to acquire Gleneagles India for ₹2,182 crore, IHH to pump in ₹2,000 crore",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stocks/fortis-healthcare-share-price-to-acquire-gleneagles-india-for-rs-2182-crore-ihh-to-pump-in-rs-2000-crore-20049759.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T10:57:51Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Fortis Healthcare is acquiring Gleneagles India for ₹2,182 crore, a significant M&A transaction involving substantial capital deployment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Fortis Healthcare is acquiring Gleneagles India for ₹2,182 crore, a significant M&A transaction involving substantial capital deployment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fortis Healthcare",
-          "ticker": "532843",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-436",
-      "headline": "Chemplast Sanmar to sell commodity business to promoter group entity for ₹800 crore",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stocks/chemplast-sanmar-share-price-to-sell-commodity-business-to-promoter-group-entity-for-rs-800-crore-20049740.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T10:49:31Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Chemplast Sanmar is selling its commodity business to a promoter group entity for ₹800 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Chemplast Sanmar is selling its commodity business to a promoter group entity for ₹800 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Chemplast Sanmar",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-421",
-      "headline": "Bezos' Blue Origin valued at roughly $140 billion after closing first outside funding round",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/07/blue-origin-funding-round-valuation.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T10:30:01Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Blue Origin secured its first outside funding round, establishing a valuation of approximately $140 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Blue Origin secured its first outside funding round, establishing a valuation of approximately $140 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Blue Origin",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-425",
-      "headline": "Adani Plans ₹1 Lakh Crore Data Centre Push In Telangana, Know What Does The 1.5 GW Target Mean",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/adani-plans-1-lakh-crore-data-centre-push-in-telangana-know-what-does-the-15-gw-target-mean",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T10:17:30Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Adani announced a major ₹1 lakh crore investment plan for a 1.5 GW data center project in Telangana.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Adani announced a major ₹1 lakh crore investment plan for a 1.5 GW data center project in Telangana.",
-      "region": "IN",
+      "triage_reason": "Audi plans to cut 12,500 jobs, indicating significant operational restructuring and cost-cutting measures.",
+      "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
         "materiality": 75,
         "source_tier": 0,
         "scope": 6,
-        "event": 6,
+        "event": 4,
         "size": 2,
-        "recency": 5,
+        "recency": 3,
         "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "capex",
+        "event_id": "restructuring_layoffs",
         "size_bucket": "large"
       },
       "event_types": [
-        "capex"
+        "restructuring_layoffs"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Adani",
+          "name": "Audi",
           "ticker": null,
-          "listing_country": "IN"
+          "listing_country": "DE"
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-399",
-      "headline": "SpiceJet auditor resigns after flagging going-concern uncertainty and gaps in financial information for FY26",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/spicejet-auditor-resigns-after-flagging-going-concern-uncertainty-and-gaps-in-financial-information-for-fy26-11796636498075.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T10:02:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The resignation of an auditor citing going-concern uncertainty is a severe red flag for financial stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The resignation of an auditor citing going-concern uncertainty is a severe red flag for financial stability.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress",
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -285429,78 +285435,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-92da7ee83cd5",
-      "idea_version": "IDEAV-c15abbdd96f7e737",
-      "idea_version_started_at": "2026-12-06T09:02:33Z",
-      "ticker": "SASCO",
-      "company": "Saudi Automotive Services Co.",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company signed an MoU to sell real estate assets for SAR 305 million, which will significantly improve liquidity and potentially fund further expansion or debt reduction.",
-      "why_now": "The MoU was announced on December 6, 2026, providing a near-term cash-infusion catalyst.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a55f8927192f"
-      ],
-      "primary_source_event_id": "EVT-a55f8927192f",
-      "source_headlines": [
-        "‎SASCO inks MoU to sell real estate for SAR305M"
-      ],
-      "source_headline": "‎SASCO inks MoU to sell real estate for SAR305M",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1958930",
-      "source_name": "Argaam — Main News (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T08:56:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T09:02:33Z",
-      "updated_at": "2026-12-06T09:02:33Z",
-      "decay_at": "2026-12-07T20:56:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-db6e2344da7e",
       "idea_version": "IDEAV-95628035724e1e15",
       "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -288209,6 +288143,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-92da7ee83cd5",
+      "idea_version": "IDEAV-c15abbdd96f7e737",
+      "idea_version_started_at": "2026-12-06T09:02:33Z",
+      "ticker": "SASCO",
+      "company": "Saudi Automotive Services Co.",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company signed an MoU to sell real estate assets for SAR 305 million, which will significantly improve liquidity and potentially fund further expansion or debt reduction.",
+      "why_now": "The MoU was announced on December 6, 2026, providing a near-term cash-infusion catalyst.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a55f8927192f"
+      ],
+      "primary_source_event_id": "EVT-a55f8927192f",
+      "source_headlines": [
+        "‎SASCO inks MoU to sell real estate for SAR305M"
+      ],
+      "source_headline": "‎SASCO inks MoU to sell real estate for SAR305M",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1958930",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T08:56:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T09:02:33Z",
+      "updated_at": "2026-12-06T09:02:33Z",
+      "decay_at": "2026-12-07T20:56:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3495b6682569",
       "idea_version": "IDEAV-1a1fe1bedb19026e",
       "idea_version_started_at": "2026-12-06T04:17:44Z",
@@ -290124,14 +290130,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 276,
@@ -290155,6 +290161,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-92da7ee83cd5",
+        "idea_version": "IDEAV-c15abbdd96f7e737",
+        "idea_version_started_at": "2026-12-06T09:02:33Z",
+        "ticker": "SASCO",
+        "company": "Saudi Automotive Services Co.",
+        "exchange": "TSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company signed an MoU to sell real estate assets for SAR 305 million, which will significantly improve liquidity and potentially fund further expansion or debt reduction.",
+        "why_now": "The MoU was announced on December 6, 2026, providing a near-term cash-infusion catalyst.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a55f8927192f"
+        ],
+        "primary_source_event_id": "EVT-a55f8927192f",
+        "source_headlines": [
+          "‎SASCO inks MoU to sell real estate for SAR305M"
+        ],
+        "source_headline": "‎SASCO inks MoU to sell real estate for SAR305M",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1958930",
+        "source_name": "Argaam — Main News (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T08:56:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T09:02:33Z",
+        "updated_at": "2026-12-06T09:02:33Z",
+        "decay_at": "2026-12-07T20:56:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T20:56:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c5bcca8340cd",
         "idea_version": "IDEAV-c1c7c99265b889af",
@@ -323995,80 +324076,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-9d8361f512d2",
-        "idea_version": "IDEAV-9835cfbba6b73b24",
-        "idea_version_started_at": "2026-11-15T11:03:12Z",
-        "ticker": "01801",
-        "company": "Innovent Biologics",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The inclusion of seven innovative products, including Mazdutide, in the 2026 National Reimbursement Drug List significantly expands the addressable market and commercial reach for these therapies in China.",
-        "why_now": "The company announced the official inclusion in the 2026 NRDL via a voluntary filing on 2026-11-15.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e7755b8b31a2"
-        ],
-        "primary_source_event_id": "EVT-e7755b8b31a2",
-        "source_headlines": [
-          "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - INCLUSION OF SEVEN INNOVATIVE PRODUCTS INCLUDING MAZDUTIDE AND PECONDLE IN THE 2026 NATIONAL REIMBURSEMENT DRUG LIST"
-        ],
-        "source_headline": "INNOVENT BIO (01801): VOLUNTARY ANNOUNCEMENT - INCLUSION OF SEVEN INNOVATIVE PRODUCTS INCLUDING MAZDUTIDE AND PECONDLE IN THE 2026 NATIONAL REIMBURSEMENT DRUG LIST",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1115/2026111500017.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 95,
-        "newest_source_at": "2026-11-15T10:11:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T11:03:12Z",
-        "updated_at": "2026-11-15T11:03:12Z",
-        "decay_at": "2026-11-16T22:11:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-9a4fb8f4339f",
         "idea_version": "IDEAV-c0a2914f052fdcec",
         "idea_version_started_at": "2026-11-15T11:22:53Z",
@@ -327204,7 +327211,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3004,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
