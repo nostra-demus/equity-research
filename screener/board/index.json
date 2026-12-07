@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:10:52Z",
+  "generated_at": "2026-12-07T01:14:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -1515,6 +1515,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-065",
+      "headline": "RBI's next move: Will repo rate rise another 50 bps to 6.50%?",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rbi-raises-repo-rate-to-6-economists-debate-future-tightening-cycle-and-inflation-forecasts/articleshow/136511779.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T00:57:37Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Speculation surrounds the Reserve Bank of India's next repo rate decision regarding a potential 50 bps move to 6.50%.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "Speculation surrounds the Reserve Bank of India's next repo rate decision regarding a potential 50 bps move to 6.50%.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-049",
       "headline": "Oxford Economics’ Loo Sees Quarter-Point Fed Rate Hike",
       "headline_en": null,
@@ -1882,49 +1925,6 @@
         "regulatory"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-018",
-      "headline": "UK watchdogs to set out rules for tokenised markets by 2028",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/uk-watchdogs-to-set-out-rules-for-tokenised-markets-by-2028-11796601764830.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T00:02:44Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "UK regulators plan to establish a framework for tokenized markets by 2028, impacting the financial services sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "UK regulators plan to establish a framework for tokenized markets by 2028, impacting the financial services sector.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -326282,9 +326282,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 341,
-    "news_picked_today": 70,
-    "news_dropped_today": 271
+    "news_seen_today": 364,
+    "news_picked_today": 74,
+    "news_dropped_today": 290
   },
   "book_momentum": {
     "live_count": 8,
