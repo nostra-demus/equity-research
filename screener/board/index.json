@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T06:11:09Z",
+  "generated_at": "2026-12-07T06:14:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-176",
@@ -439,6 +439,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-224",
+      "headline": "SpiceJet Shares Plunge 73% In 2026, ₹1,810 Crore Annual Loss & Auditor Warning Rattle Investors",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/spicejet-shares-plunge-73-in-2026-1810-crore-annual-loss-auditor-warning-rattle-investors",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T05:26:52Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "SpiceJet shares down 73% in 2026, ₹1,810 crore annual loss reported, auditor warning flags potential going-concern or solvency risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet shares down 73% in 2026, ₹1,810 crore annual loss reported, auditor warning flags potential going-concern or solvency risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 77,
+      "rank_factors": {
+        "materiality": 77,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": "SPICEJET",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1925,55 +1974,6 @@
           "name": "MMR",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-048",
-      "headline": "CONTIOCEAN (02613): EXCHANGE NOTICE - SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700240.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-07T00:39:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Suspension of trading indicates potential material uncertainty or pending disclosure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Suspension of trading indicates potential material uncertainty or pending disclosure.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Contiocean",
-          "ticker": "02613",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "small",
@@ -327042,9 +327042,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 12600,
-    "news_picked_today": 350,
-    "news_dropped_today": 6615
+    "news_seen_today": 13500,
+    "news_picked_today": 355,
+    "news_dropped_today": 6658
   },
   "book_momentum": {
     "live_count": 8,
