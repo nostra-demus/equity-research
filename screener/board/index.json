@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:30:01Z",
+  "generated_at": "2026-12-07T01:34:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -1141,6 +1141,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-079",
+      "headline": "US NSA weighing restrictions on AI-powered cryptography work, says report",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/world/us-nsa-weighing-restrictions-on-ai-powered-cryptography-work-says-report-20049256.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T01:22:59Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Potential US restrictions on AI-powered cryptography could impact the operational and regulatory environment for the global AI and cybersecurity sectors.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Potential US restrictions on AI-powered cryptography could impact the operational and regulatory environment for the global AI and cybersecurity sectors.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-062",
       "headline": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
       "headline_en": null,
@@ -1179,6 +1222,55 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-080",
+      "headline": "Gujarat Victory Forgings IPO opens December 7: Should you subscribe? Check price band, dates and more",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/gujarat-victory-forgings-ipo-opens-december-7-should-you-subscribe-check-gmp-price-band-dates-more-20049221.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T01:25:41Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Gujarat Victory Forgings is launching an IPO, representing a new capital market event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Gujarat Victory Forgings is launching an IPO, representing a new capital market event for the company.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gujarat Victory Forgings",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1847,92 +1939,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-065",
-      "headline": "RBI's next move: Will repo rate rise another 50 bps to 6.50%?",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/rbi-raises-repo-rate-to-6-economists-debate-future-tightening-cycle-and-inflation-forecasts/articleshow/136511779.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T00:57:37Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Speculation surrounds the Reserve Bank of India's next repo rate decision regarding a potential 50 bps move to 6.50%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "Speculation surrounds the Reserve Bank of India's next repo rate decision regarding a potential 50 bps move to 6.50%.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-049",
-      "headline": "Oxford Economics’ Loo Sees Quarter-Point Fed Rate Hike",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-07/oxford-economics-loo-sees-quarter-point-fed-rate-hike-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T00:40:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "An economist forecasts a 25 basis point interest rate hike by the Federal Reserve.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "An economist forecasts a 25 basis point interest rate hike by the Federal Reserve.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326360,9 +326366,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 432,
-    "news_picked_today": 92,
-    "news_dropped_today": 340
+    "news_seen_today": 450,
+    "news_picked_today": 97,
+    "news_dropped_today": 353
   },
   "book_momentum": {
     "live_count": 8,
