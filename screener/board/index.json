@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:29:58Z",
+  "generated_at": "2026-12-07T14:43:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-489",
@@ -684,6 +684,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-511",
+      "headline": "New York Times Company To Buy Letterboxd For $330 Mln In Cash",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/new-york-times-company-buy-letterboxd-330-mln-cash",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T13:31:15Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "New York Times Company announced cash acquisition of Letterboxd (film-curation social platform) for $330 million, a material capital deployment representing ~5% of NYT's enterprise value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "New York Times Company announced cash acquisition of Letterboxd (film-curation social platform) for $330 million, a material capital deployment representing ~5% of NYT's enterprise value.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "New York Times Company",
+          "ticker": "NYT",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1928,60 +1977,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-312",
-      "headline": "Premier Foods To Buy Australia's Openway Food For A$165 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/premier-foods-buy-australias-openway-food-165-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T07:34:22Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Premier Foods announced an agreement to acquire Australia's Openway Food Group for A$165 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Premier Foods announced an agreement to acquire Australia's Openway Food Group for A$165 million.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Premier Foods plc",
-          "ticker": "PFD",
-          "listing_country": "GB"
-        },
-        {
-          "name": "Openway Food Group",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -286846,78 +286841,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c9b7224cbdda",
-      "idea_version": "IDEAV-2c2deb9caa1dff20",
-      "idea_version_started_at": "2026-12-06T02:47:24Z",
-      "ticker": "MQG",
-      "company": "Macquarie Group",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Regulatory hurdles and operational delays in the London airport expansion project threaten the capital expenditure returns and growth outlook for the infrastructure division.",
-      "why_now": "The report on December 6, 2026, highlights a critical, ongoing regulatory impasse that complicates the firm's strategic expansion.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0c20c4084291"
-      ],
-      "primary_source_event_id": "EVT-0c20c4084291",
-      "source_headlines": [
-        "Macquarie’s London airport expansion faces bumpy ride"
-      ],
-      "source_headline": "Macquarie’s London airport expansion faces bumpy ride",
-      "source_url": "https://www.afr.com/world/europe/macquarie-s-london-airport-expansion-faces-bumpy-ride-20261206-p61jd8?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-06T02:33:15Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T02:47:24Z",
-      "updated_at": "2026-12-06T02:47:24Z",
-      "decay_at": "2026-12-07T14:33:15Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b014adfcf2af",
       "idea_version": "IDEAV-e1f340d13c264d67",
       "idea_version_started_at": "2026-12-05T09:32:33Z",
@@ -289875,6 +289798,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c9b7224cbdda",
+      "idea_version": "IDEAV-2c2deb9caa1dff20",
+      "idea_version_started_at": "2026-12-06T02:47:24Z",
+      "ticker": "MQG",
+      "company": "Macquarie Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Regulatory hurdles and operational delays in the London airport expansion project threaten the capital expenditure returns and growth outlook for the infrastructure division.",
+      "why_now": "The report on December 6, 2026, highlights a critical, ongoing regulatory impasse that complicates the firm's strategic expansion.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 44,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0c20c4084291"
+      ],
+      "primary_source_event_id": "EVT-0c20c4084291",
+      "source_headlines": [
+        "Macquarie’s London airport expansion faces bumpy ride"
+      ],
+      "source_headline": "Macquarie’s London airport expansion faces bumpy ride",
+      "source_url": "https://www.afr.com/world/europe/macquarie-s-london-airport-expansion-faces-bumpy-ride-20261206-p61jd8?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-06T02:33:15Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T02:47:24Z",
+      "updated_at": "2026-12-06T02:47:24Z",
+      "decay_at": "2026-12-07T14:33:15Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e2df8bb11a50",
       "idea_version": "IDEAV-fe471383f1281a47",
       "idea_version_started_at": "2026-12-06T01:53:32Z",
@@ -290102,9 +290097,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 543,
     "shown_count": 498,
-    "hidden_count": 44,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -290112,9 +290107,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -290133,6 +290128,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c9b7224cbdda",
+        "idea_version": "IDEAV-2c2deb9caa1dff20",
+        "idea_version_started_at": "2026-12-06T02:47:24Z",
+        "ticker": "MQG",
+        "company": "Macquarie Group",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Regulatory hurdles and operational delays in the London airport expansion project threaten the capital expenditure returns and growth outlook for the infrastructure division.",
+        "why_now": "The report on December 6, 2026, highlights a critical, ongoing regulatory impasse that complicates the firm's strategic expansion.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 44,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 13,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0c20c4084291"
+        ],
+        "primary_source_event_id": "EVT-0c20c4084291",
+        "source_headlines": [
+          "Macquarie’s London airport expansion faces bumpy ride"
+        ],
+        "source_headline": "Macquarie’s London airport expansion faces bumpy ride",
+        "source_url": "https://www.afr.com/world/europe/macquarie-s-london-airport-expansion-faces-bumpy-ride-20261206-p61jd8?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-06T02:33:15Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T02:47:24Z",
+        "updated_at": "2026-12-06T02:47:24Z",
+        "decay_at": "2026-12-07T14:33:15Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T14:33:15Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-be16a3f18c55",
         "idea_version": "IDEAV-1760589f2722e6ed",
@@ -327098,85 +327168,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-e1d40a598d73",
-        "idea_version": "IDEAV-896aa4599f6ab45d",
-        "idea_version_started_at": "2026-11-12T13:36:01Z",
-        "ticker": "SZG.DE",
-        "company": "Salzgitter",
-        "exchange": "XETRA",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a downward revision to its FY26 guidance, signaling deteriorating earnings expectations.",
-        "why_now": "The guidance update was announced on November 12, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-22048ffb244a"
-        ],
-        "primary_source_event_id": "EVT-22048ffb244a",
-        "source_headlines": [
-          "Salzgitter Announces Revised FY26 Guidance - Update"
-        ],
-        "source_headline": "Salzgitter Announces Revised FY26 Guidance - Update",
-        "source_url": "https://www.nasdaq.com/articles/salzgitter-announces-revised-fy26-guidance-update",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T10:45:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T13:36:01Z",
-        "updated_at": "2026-11-12T13:36:01Z",
-        "decay_at": "2026-11-13T22:45:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-15T11:03:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3001,
-    "live_count": 53,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -327195,9 +327192,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 148588,
-    "news_picked_today": 1015,
-    "news_dropped_today": 11188
+    "news_seen_today": 164532,
+    "news_picked_today": 1041,
+    "news_dropped_today": 11354
   },
   "book_momentum": {
     "live_count": 8,
