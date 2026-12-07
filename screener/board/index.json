@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:49:53Z",
+  "generated_at": "2026-12-07T01:54:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -1608,6 +1608,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-092",
+      "headline": "DGR: Change in substantial holding",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DGR?key=2924-03171649-2A1715550",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-07T01:46:30Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "A change in substantial holding indicates a shift in ownership structure for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 74,
+      "triage_reason": "A change in substantial holding indicates a shift in ownership structure for the company.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DGR Global",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-013",
       "headline": "UNISOUND (09678): VOLUNTARY ANNOUNCEMENT FORMAL INCLUSION OF THE COMPANY AS A CONSTITUENT STOCK OF THE HANG SENG TECH INDEX",
       "headline_en": null,
@@ -1897,55 +1946,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-003",
-      "headline": "CHINASOFT INT'L (00354): Chinasoft Wins Bid for HarmonyOS + AI R&D and Scenario Implementation Project in the Gas Industry",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700170.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-06T23:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Chinasoft International secured a contract for HarmonyOS and AI R&D in the gas industry, indicating new commercial activity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "Chinasoft International secured a contract for HarmonyOS and AI R&D in the gas industry, indicating new commercial activity.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CHINASOFT INT'L",
-          "ticker": "00354",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326445,9 +326445,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 502,
-    "news_picked_today": 111,
-    "news_dropped_today": 391
+    "news_seen_today": 520,
+    "news_picked_today": 114,
+    "news_dropped_today": 406
   },
   "book_momentum": {
     "live_count": 8,
