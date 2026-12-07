@@ -1,0 +1,72 @@
+{
+  "idea_id": "IDEA-0ac5d784c64f",
+  "idea_version": "IDEAV-29f1ee7450fd1b7e",
+  "idea_version_started_at": "2026-12-07T20:35:32Z",
+  "ticker": "TSLA",
+  "company": "Tesla",
+  "exchange": "NASDAQ",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "The termination of merger talks with SpaceX removes the potential for vertical integration synergies and capital structure benefits that the market may have been pricing in.",
+  "why_now": "The collapse of the deal was reported on 2026-12-07, forcing a repricing of the company's standalone growth prospects.",
+  "conviction": 65,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 67,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 21,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-bf2818e96fe9"
+  ],
+  "primary_source_event_id": "EVT-bf2818e96fe9",
+  "source_headlines": [
+    "SpaceX, Tesla Call Off Talks Toward Largest Merger in History"
+  ],
+  "source_headline": "SpaceX, Tesla Call Off Talks Toward Largest Merger in History",
+  "source_url": "https://www.wsj.com/business/spacex-tesla-stop-merger-talks-d258a995?mod=rss_Technology",
+  "source_name": "The Wall Street Journal",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-07T12:40:00Z",
+  "prior_coverage": {
+    "has_run": true,
+    "latest_run": "analyses/TSLA_2026-07-25",
+    "latest_decision": "Short Candidate",
+    "data_pool_present": true
+  },
+  "surfaced_at": "2026-12-07T20:35:32Z",
+  "updated_at": "2026-12-07T20:35:32Z",
+  "decay_at": "2026-12-09T00:40:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
