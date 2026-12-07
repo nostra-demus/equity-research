@@ -1,0 +1,75 @@
+{
+  "idea_id": "IDEA-661a368ec8c5",
+  "idea_version": "IDEAV-a29fae66ffad5986",
+  "idea_version_started_at": "2026-12-07T02:25:12Z",
+  "ticker": "9984",
+  "company": "SoftBank Group",
+  "exchange": "TSE",
+  "ticker_verified": false,
+  "listing_verified": false,
+  "liquidity_verified": false,
+  "listing_verification_source": null,
+  "direction": "short",
+  "pair_with": null,
+  "reason": "SoftBank's credit default swap spreads spiking to 2009 highs due to exposure to OpenAI increases borrowing costs and puts severe pressure on its capital structure and tech asset valuations.",
+  "why_now": "Credit risk metrics breached 17-year highs on December 7, 2026.",
+  "conviction": 65,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 45,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 16,
+    "specificity": 7,
+    "timing": 10,
+    "expression": 0,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "watch_only",
+  "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
+    "live liquidity",
+    "dated catalyst",
+    "priced-in risk",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "priced",
+  "thesis_type": "balance_sheet_survival",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-35802d3b34bd"
+  ],
+  "primary_source_event_id": "EVT-35802d3b34bd",
+  "source_headlines": [
+    "SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns"
+  ],
+  "source_headline": "SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns",
+  "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/softbank-credit-risk-hits-highest-since-2009-on-openai-woes",
+  "source_name": "Bloomberg",
+  "materiality_max": 90,
+  "newest_source_at": "2026-12-07T01:50:16Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-07T02:25:12Z",
+  "updated_at": "2026-12-07T02:25:12Z",
+  "decay_at": "2026-12-08T13:50:16Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
