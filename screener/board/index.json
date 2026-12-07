@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:54:53Z",
+  "generated_at": "2026-12-07T01:58:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -1000,6 +1000,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-093",
+      "headline": "Fibe IPO: Social Worth Technologies sets price band at ₹170-179 per share",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/fibe-ipo-social-worth-technologies-sets-price-band-subscription-dates-20049268.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T01:53:28Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Social Worth Technologies (Fibe) has set the price band for its IPO at 170-179 rupees per share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Social Worth Technologies (Fibe) has set the price band for its IPO at 170-179 rupees per share.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Social Worth Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-027",
       "headline": "ASX rises; Woolworths customer data for sale on Russian hacking forum",
       "headline_en": null,
@@ -1893,55 +1942,6 @@
         {
           "name": "PLS",
           "ticker": "PLS",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-077",
-      "headline": "PDN: Becoming a substantial holder",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PDN?key=2924-03171637-6A1359219",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-07T01:21:45Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Change in substantial holding indicates institutional movement in the company's equity structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "Change in substantial holding indicates institutional movement in the company's equity structure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PDN",
-          "ticker": "PDN",
           "listing_country": null
         }
       ],
@@ -285136,79 +285136,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e4ce1e3fbb7c",
-      "idea_version": "IDEAV-029fcc49538e4bbc",
-      "idea_version_started_at": "2026-12-05T14:08:01Z",
-      "ticker": "IOC",
-      "company": "Indian Oil Corporation",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Indian Oil Corporation has approved significant investments totaling over ₹16,600 crore in four projects, including a green ammonia plant.",
-      "why_now": "The investment approvals were announced on December 5, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e111636b4ca9",
-        "EVT-42f79f10f02c"
-      ],
-      "primary_source_event_id": "EVT-e111636b4ca9",
-      "source_headlines": [
-        "IOC approves four projects worth ₹16,659 crore",
-        "Indian Oil clears ₹16,649 crore investment in four projects, including green ammonia plant"
-      ],
-      "source_headline": "IOC approves four projects worth ₹16,659 crore",
-      "source_url": "https://www.thehindubusinessline.com/companies/ioc-approves-four-projects-worth-16659-crore/article71780810.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-05T13:57:19Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-05T14:08:01Z",
-      "updated_at": "2026-12-05T14:08:01Z",
-      "decay_at": "2026-12-07T01:57:19Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-db6e2344da7e",
       "idea_version": "IDEAV-95628035724e1e15",
       "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -288294,6 +288221,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e4ce1e3fbb7c",
+      "idea_version": "IDEAV-029fcc49538e4bbc",
+      "idea_version_started_at": "2026-12-05T14:08:01Z",
+      "ticker": "IOC",
+      "company": "Indian Oil Corporation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Indian Oil Corporation has approved significant investments totaling over ₹16,600 crore in four projects, including a green ammonia plant.",
+      "why_now": "The investment approvals were announced on December 5, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e111636b4ca9",
+        "EVT-42f79f10f02c"
+      ],
+      "primary_source_event_id": "EVT-e111636b4ca9",
+      "source_headlines": [
+        "IOC approves four projects worth ₹16,659 crore",
+        "Indian Oil clears ₹16,649 crore investment in four projects, including green ammonia plant"
+      ],
+      "source_headline": "IOC approves four projects worth ₹16,659 crore",
+      "source_url": "https://www.thehindubusinessline.com/companies/ioc-approves-four-projects-worth-16659-crore/article71780810.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-05T13:57:19Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T14:08:01Z",
+      "updated_at": "2026-12-05T14:08:01Z",
+      "decay_at": "2026-12-07T01:57:19Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e795f2669d9a",
       "idea_version": "IDEAV-bd2e34fe7eec69a2",
       "idea_version_started_at": "2026-12-05T14:08:01Z",
@@ -289341,14 +289341,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 533,
+    "total_count": 534,
     "shown_count": 498,
-    "hidden_count": 35,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
-        "total_count": 266,
+        "total_count": 267,
         "shown_count": 250,
-        "hidden_count": 16
+        "hidden_count": 17
       },
       "short": {
         "total_count": 269,
@@ -289372,6 +289372,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e4ce1e3fbb7c",
+        "idea_version": "IDEAV-029fcc49538e4bbc",
+        "idea_version_started_at": "2026-12-05T14:08:01Z",
+        "ticker": "IOC",
+        "company": "Indian Oil Corporation",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Indian Oil Corporation has approved significant investments totaling over ₹16,600 crore in four projects, including a green ammonia plant.",
+        "why_now": "The investment approvals were announced on December 5, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e111636b4ca9",
+          "EVT-42f79f10f02c"
+        ],
+        "primary_source_event_id": "EVT-e111636b4ca9",
+        "source_headlines": [
+          "IOC approves four projects worth ₹16,659 crore",
+          "Indian Oil clears ₹16,649 crore investment in four projects, including green ammonia plant"
+        ],
+        "source_headline": "IOC approves four projects worth ₹16,659 crore",
+        "source_url": "https://www.thehindubusinessline.com/companies/ioc-approves-four-projects-worth-16659-crore/article71780810.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-05T13:57:19Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-05T14:08:01Z",
+        "updated_at": "2026-12-05T14:08:01Z",
+        "decay_at": "2026-12-07T01:57:19Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T01:57:19Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-e795f2669d9a",
         "idea_version": "IDEAV-bd2e34fe7eec69a2",
@@ -322924,81 +323000,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-fe0a4c2c5819",
-        "idea_version": "IDEAV-f643dbdf4e843431",
-        "idea_version_started_at": "2026-11-15T06:44:12Z",
-        "ticker": "005930",
-        "company": "Samsung Electronics",
-        "exchange": "KRX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is pivoting its capital expenditure toward building data centers, creating a new vertical for its AI chip and infrastructure business.",
-        "why_now": "The strategic shift was reported on 2026-11-15.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-70485ee78c39"
-        ],
-        "primary_source_event_id": "EVT-70485ee78c39",
-        "source_headlines": [
-          "Samsung conquered AI chips. Now it wants to build data centres"
-        ],
-        "source_headline": "Samsung conquered AI chips. Now it wants to build data centres",
-        "source_url": "https://www.ft.com/content/ee5b23b3-89b3-41f7-9158-56c1586759c2?syn-25a6b1a6=1",
-        "source_name": "Financial Times",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-15T05:00:04Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T06:44:12Z",
-        "updated_at": "2026-11-15T06:44:12Z",
-        "decay_at": "2026-11-16T17:00:04Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-b1b9987637d7",
         "idea_version": "IDEAV-c46629a78fb41361",
         "idea_version_started_at": "2026-11-15T05:19:32Z",
@@ -326426,7 +326427,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 2987,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -326445,9 +326446,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 520,
-    "news_picked_today": 114,
-    "news_dropped_today": 406
+    "news_seen_today": 530,
+    "news_picked_today": 116,
+    "news_dropped_today": 414
   },
   "book_momentum": {
     "live_count": 8,
