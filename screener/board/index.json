@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:45:37Z",
+  "generated_at": "2026-12-07T01:49:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -793,6 +793,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-090",
+      "headline": "Adani, Muthoot FinCorp to raise Rs 1,700 crore via NCD route",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-muthoot-fincorp-to-raise-rs-1700-crore-via-ncd-route/articleshow/136511950.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T01:27:03Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Adani and Muthoot FinCorp are raising a combined Rs 1,700 crore through non-convertible debentures.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Adani and Muthoot FinCorp are raising a combined Rs 1,700 crore through non-convertible debentures.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Enterprises",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Muthoot FinCorp",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1892,55 +1946,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-083",
-      "headline": "ELV: Change in substantial holding",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ELV?key=2924-03171641-2A1715547",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-07T01:32:20Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "A change in substantial holding indicates a shift in institutional ownership.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "A change in substantial holding indicates a shift in institutional ownership.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Elvexys",
-          "ticker": "ELV",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326440,9 +326445,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 488,
-    "news_picked_today": 108,
-    "news_dropped_today": 380
+    "news_seen_today": 502,
+    "news_picked_today": 111,
+    "news_dropped_today": 391
   },
   "book_momentum": {
     "live_count": 8,
