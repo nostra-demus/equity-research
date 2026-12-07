@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T09:58:56Z",
+  "generated_at": "2026-12-07T10:02:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-391",
@@ -639,6 +639,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-396",
+      "headline": "Adani Group to invest Rs 1 lakh crore in Telangana data centres over 5 years",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/adani-group-to-invest-rs-1-lakh-crore-in-telangana-data-centres-over-5-years-571632-2026-12-07?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T09:31:10Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Adani Group announced a major capital expenditure plan to invest Rs 1 lakh crore in data centers over 5 years.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani Group announced a major capital expenditure plan to invest Rs 1 lakh crore in data centers over 5 years.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-381",
       "headline": "SpiceJet auditor Kalyaniwalla & Mistry resigns a day after signing FY26 results",
       "headline_en": null,
@@ -784,55 +833,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-363",
-      "headline": "Adani Group to invest ₹1 lakh crore in Telangana data centres",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/adani-group-to-invest-1-lakh-cr-in-telangana-for-data-centres/article71786300.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T08:56:06Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Adani Group announces ₹1 lakh crore (~$12 billion) investment commitment in Telangana data-centre infrastructure — transformative capacity-expansion announcement affecting capital structure and business mix.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Adani Group announces ₹1 lakh crore (~$12 billion) investment commitment in Telangana data-centre infrastructure — transformative capacity-expansion announcement affecting capital structure and business mix.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327212,9 +327212,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 27233,
-    "news_picked_today": 758,
-    "news_dropped_today": 9591
+    "news_seen_today": 27319,
+    "news_picked_today": 769,
+    "news_dropped_today": 9623
   },
   "book_momentum": {
     "live_count": 8,
