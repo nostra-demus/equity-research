@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T07:20:36Z",
+  "generated_at": "2026-12-07T07:30:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-296",
@@ -484,6 +484,55 @@
           "name": "ZHONG JI LS",
           "ticker": "00767",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-298",
+      "headline": "Lessor warns Delhi HC of SpiceJet insolvency risk, seeks urgent hearing",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/lessor-warns-delhi-hc-of-spicejet-insolvency-risk-seeks-urgent-hearing-11796623045007.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T07:03:42Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Aircraft lessor escalates to Delhi High Court warning of SpiceJet insolvency risk and seeking urgent hearing; going-concern signal for airline with high operating leverage and debt service obligations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aircraft lessor escalates to Delhi High Court warning of SpiceJet insolvency risk and seeking urgent hearing; going-concern signal for airline with high operating leverage and debt service obligations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet Limited",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1706,6 +1755,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-297",
+      "headline": "JBF Industries Limited: The Exchange has sought clarification from JBF Industries Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company is required to clarify the following: -1. Consolidated Financial Results not submitted The response of the Company is awaited.",
+      "headline_en": null,
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=JBFIND&seq=106880160",
+      "source_name": "BSE / NSE Exchange Filing",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-07T07:03:40Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "NSE/BSE exchange formally seeks clarification from JBF Industries Limited for missing consolidated quarterly results (Q2 FY27 ended 30-Sep-2026) under SEBI LODR Reg 33; company required to respond.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "NSE/BSE exchange formally seeks clarification from JBF Industries Limited for missing consolidated quarterly results (Q2 FY27 ended 30-Sep-2026) under SEBI LODR Reg 33; company required to respond.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JBF Industries Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-166",
       "headline": "RWC: Scheme becomes effective",
       "headline_en": null,
@@ -1894,104 +1993,6 @@
           "name": "Kioxia",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-197",
-      "headline": "ZHENROPPT SPCS ZHENRO PPT (04596 06158): CLARIFICATION ANNOUNCEMENT; AND CONTINUED SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700378.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-07T04:26:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Continued suspension of trading for a property developer indicates ongoing financial distress and lack of transparency.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Continued suspension of trading for a property developer indicates ongoing financial distress and lack of transparency.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Zhenro Properties",
-          "ticker": "06158",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-008",
-      "headline": "CHINA EB LTD (00165): DISCLOSEABLE TRANSACTION AND ANNOUNCEMENT PURSUANT TO RULE 14.36 OF THE LISTING RULES IN RESPECT OF (I) FURTHER EXTENSION OF THE SECOND LOAN; (II) FURTHER EXTENSION OF THE LOAN FACILITY; AND (III) EXTENSION OF THE NEW LOAN",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700031.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-06T22:16:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The company announced extensions for multiple loan facilities, indicating a restructuring of debt obligations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "The company announced extensions for multiple loan facilities, indicating a restructuring of debt obligations.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CHINA EB LTD",
-          "ticker": "00165",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "large",
@@ -327059,9 +327060,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 23875,
-    "news_picked_today": 473,
-    "news_dropped_today": 8191
+    "news_seen_today": 24077,
+    "news_picked_today": 499,
+    "news_dropped_today": 8333
   },
   "book_momentum": {
     "live_count": 8,
