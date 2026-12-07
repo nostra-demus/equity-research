@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T22:43:08Z",
+  "generated_at": "2026-12-07T22:51:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-1013",
@@ -1082,6 +1082,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-1029",
+      "headline": "US investment giant DigitalBridge targets $5bn Gulf expansion with major UAE data centre ambitions",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/technology/us-investment-giant-digitalbridge-targets-5bn-gulf-expansion-with-major-uae-data-centre-ambitions",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T22:20:12Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "DigitalBridge announces $5 billion capital expansion plan in UAE data centres, a named capex commitment in a strategic growth geography.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "DigitalBridge announces $5 billion capital expansion plan in UAE data centres, a named capex commitment in a strategic growth geography.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DigitalBridge",
+          "ticker": "DBRG",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-980",
       "headline": "Stock Market Today, Dec. 7: Tesla and SpaceX Call Off Historic Merger, Sending Tesla Stock Tumbling 10%",
       "headline_en": null,
@@ -1955,55 +2004,6 @@
           "name": "Letterboxd",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-815",
-      "headline": "Saudi PIF launches global ports and logistics company targeting $13.2bn in investments",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/business/transport/saudi-pif-launches-global-ports-and-logistics-company-targeting-13-2bn-in-investments",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T19:07:11Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Saudi PIF is launching a new logistics company with a $13.2 billion investment target.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Saudi PIF is launching a new logistics company with a $13.2 billion investment target.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Public Investment Fund",
-          "ticker": null,
-          "listing_country": "SA"
         }
       ],
       "size_bucket": "large",
@@ -283466,76 +283466,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-391dacb197dd",
-      "idea_version": "IDEAV-349c7cf1355b659b",
-      "idea_version_started_at": "2026-12-06T19:38:28Z",
-      "ticker": "SOFI",
-      "company": "SoFi Technologies",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company forecast $0.90 in earnings per share for 2027, suggesting a positive outlook on future profitability.",
-      "why_now": "The earnings per share forecast was released on December 6, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bab63bb3b791"
-      ],
-      "primary_source_event_id": "EVT-bab63bb3b791",
-      "source_headlines": [
-        "SoFi Just Forecast $0.90 in Earnings Per Share in 2027. Here's What That Says About the Stock's Valuation."
-      ],
-      "source_headline": "SoFi Just Forecast $0.90 in Earnings Per Share in 2027. Here's What That Says About the Stock's Valuation.",
-      "source_url": "https://www.nasdaq.com/articles/sofi-just-forecast-090-earnings-share-2027-heres-what-says-about-stocks-valuation",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T10:50:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T10:42:29Z",
-      "updated_at": "2026-12-06T19:38:28Z",
-      "decay_at": "2026-12-07T22:50:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-b72f5594ff6da7c3",
       "idea_version_started_at": "2026-12-07T04:04:19Z",
@@ -286142,77 +286072,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-94fa24a94275",
-      "idea_version": "IDEAV-4e8ffa182eab6d2d",
-      "idea_version_started_at": "2026-12-06T11:37:36Z",
-      "ticker": "02493",
-      "company": "Mabwell (Shanghai) Bioscience",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company met primary endpoints in two Phase III clinical trials for its 9MW2821 drug, significantly de-risking its core pipeline asset.",
-      "why_now": "Clinical data was presented at the 2026 ESMO Asia conference on December 6, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-07d4dc969ffe"
-      ],
-      "primary_source_event_id": "EVT-07d4dc969ffe",
-      "source_headlines": [
-        "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821"
-      ],
-      "source_headline": "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600037.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-06T10:44:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T11:37:36Z",
-      "updated_at": "2026-12-06T11:37:36Z",
-      "decay_at": "2026-12-07T22:44:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1fc35a818da5",
       "idea_version": "IDEAV-3286eade776d1be1",
       "idea_version_started_at": "2026-12-07T03:20:22Z",
@@ -287408,6 +287267,76 @@
       "surfaced_at": "2026-12-05T02:54:16Z",
       "updated_at": "2026-12-05T02:54:16Z",
       "decay_at": "2026-12-06T13:10:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-391dacb197dd",
+      "idea_version": "IDEAV-349c7cf1355b659b",
+      "idea_version_started_at": "2026-12-06T19:38:28Z",
+      "ticker": "SOFI",
+      "company": "SoFi Technologies",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company forecast $0.90 in earnings per share for 2027, suggesting a positive outlook on future profitability.",
+      "why_now": "The earnings per share forecast was released on December 6, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bab63bb3b791"
+      ],
+      "primary_source_event_id": "EVT-bab63bb3b791",
+      "source_headlines": [
+        "SoFi Just Forecast $0.90 in Earnings Per Share in 2027. Here's What That Says About the Stock's Valuation."
+      ],
+      "source_headline": "SoFi Just Forecast $0.90 in Earnings Per Share in 2027. Here's What That Says About the Stock's Valuation.",
+      "source_url": "https://www.nasdaq.com/articles/sofi-just-forecast-090-earnings-share-2027-heres-what-says-about-stocks-valuation",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T10:50:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T10:42:29Z",
+      "updated_at": "2026-12-06T19:38:28Z",
+      "decay_at": "2026-12-07T22:50:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -289219,6 +289148,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-94fa24a94275",
+      "idea_version": "IDEAV-4e8ffa182eab6d2d",
+      "idea_version_started_at": "2026-12-06T11:37:36Z",
+      "ticker": "02493",
+      "company": "Mabwell (Shanghai) Bioscience",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company met primary endpoints in two Phase III clinical trials for its 9MW2821 drug, significantly de-risking its core pipeline asset.",
+      "why_now": "Clinical data was presented at the 2026 ESMO Asia conference on December 6, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-07d4dc969ffe"
+      ],
+      "primary_source_event_id": "EVT-07d4dc969ffe",
+      "source_headlines": [
+        "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821"
+      ],
+      "source_headline": "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600037.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-06T10:44:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T11:37:36Z",
+      "updated_at": "2026-12-06T11:37:36Z",
+      "decay_at": "2026-12-07T22:44:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-f73890e94dcd",
       "idea_version": "IDEAV-57199c26db7e43eb",
       "idea_version_started_at": "2026-12-05T00:43:46Z",
@@ -290336,14 +290336,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 27
       },
       "short": {
         "total_count": 275,
@@ -290367,6 +290367,153 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-391dacb197dd",
+        "idea_version": "IDEAV-349c7cf1355b659b",
+        "idea_version_started_at": "2026-12-06T19:38:28Z",
+        "ticker": "SOFI",
+        "company": "SoFi Technologies",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company forecast $0.90 in earnings per share for 2027, suggesting a positive outlook on future profitability.",
+        "why_now": "The earnings per share forecast was released on December 6, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bab63bb3b791"
+        ],
+        "primary_source_event_id": "EVT-bab63bb3b791",
+        "source_headlines": [
+          "SoFi Just Forecast $0.90 in Earnings Per Share in 2027. Here's What That Says About the Stock's Valuation."
+        ],
+        "source_headline": "SoFi Just Forecast $0.90 in Earnings Per Share in 2027. Here's What That Says About the Stock's Valuation.",
+        "source_url": "https://www.nasdaq.com/articles/sofi-just-forecast-090-earnings-share-2027-heres-what-says-about-stocks-valuation",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T10:50:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T10:42:29Z",
+        "updated_at": "2026-12-06T19:38:28Z",
+        "decay_at": "2026-12-07T22:50:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T22:50:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-94fa24a94275",
+        "idea_version": "IDEAV-4e8ffa182eab6d2d",
+        "idea_version_started_at": "2026-12-06T11:37:36Z",
+        "ticker": "02493",
+        "company": "Mabwell (Shanghai) Bioscience",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company met primary endpoints in two Phase III clinical trials for its 9MW2821 drug, significantly de-risking its core pipeline asset.",
+        "why_now": "Clinical data was presented at the 2026 ESMO Asia conference on December 6, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-07d4dc969ffe"
+        ],
+        "primary_source_event_id": "EVT-07d4dc969ffe",
+        "source_headlines": [
+          "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821"
+        ],
+        "source_headline": "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600037.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-06T10:44:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T11:37:36Z",
+        "updated_at": "2026-12-06T11:37:36Z",
+        "decay_at": "2026-12-07T22:44:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T22:44:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b706ef544d93",
         "idea_version": "IDEAV-a7e14a698cf9dd57",
@@ -324138,154 +324285,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-e10cd888ea10",
-        "idea_version": "IDEAV-1307a1b9ffd169c7",
-        "idea_version_started_at": "2026-11-15T11:03:12Z",
-        "ticker": "06887",
-        "company": "Sunshine Guojian Pharmaceutical",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Successful inclusion of Olorigliflozin capsules in the 2026 National Reimbursement Drug List provides a critical catalyst for revenue growth through increased public insurance coverage.",
-        "why_now": "The regulatory approval for reimbursement was confirmed in a voluntary filing on 2026-11-15.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-954c8218d1c2"
-        ],
-        "primary_source_event_id": "EVT-954c8218d1c2",
-        "source_headlines": [
-          "SUNSHINE PHARMA (06887): VOLUNTARY ANNOUNCEMENT SUCCESSFUL INCLUSION OF OLORIGLIFLOZIN CAPSULES IN THE 2026 NATIONAL REIMBURSEMENT DRUG LIST"
-        ],
-        "source_headline": "SUNSHINE PHARMA (06887): VOLUNTARY ANNOUNCEMENT SUCCESSFUL INCLUSION OF OLORIGLIFLOZIN CAPSULES IN THE 2026 NATIONAL REIMBURSEMENT DRUG LIST",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1115/2026111500031.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-15T10:24:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T11:03:12Z",
-        "updated_at": "2026-11-15T11:03:12Z",
-        "decay_at": "2026-11-16T22:24:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d7a1e8eb149e",
-        "idea_version": "IDEAV-4140304f11e5cdde",
-        "idea_version_started_at": "2026-11-15T11:03:12Z",
-        "ticker": "02696",
-        "company": "Henlius",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Inclusion of Hansizhuang (serplulimab injection) in the 2026 National Reimbursement Drug List improves the competitive positioning and volume potential for this oncology asset.",
-        "why_now": "The inclusion was confirmed via a voluntary filing on 2026-11-15.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b708d54271aa"
-        ],
-        "primary_source_event_id": "EVT-b708d54271aa",
-        "source_headlines": [
-          "HENLIUS (02696): VOLUNTARY ANNOUNCEMENT - INCLUSION OF HANSIZHUANG (SERPLULIMAB INJECTION) AND OTHERS IN THE NATIONAL REIMBURSEMENT DRUG LIST"
-        ],
-        "source_headline": "HENLIUS (02696): VOLUNTARY ANNOUNCEMENT - INCLUSION OF HANSIZHUANG (SERPLULIMAB INJECTION) AND OTHERS IN THE NATIONAL REIMBURSEMENT DRUG LIST",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1115/2026111500027.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-15T10:16:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T11:03:12Z",
-        "updated_at": "2026-11-15T11:03:12Z",
-        "decay_at": "2026-11-16T22:16:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-9a4fb8f4339f",
         "idea_version": "IDEAV-c0a2914f052fdcec",
         "idea_version_started_at": "2026-11-15T11:22:53Z",
@@ -327421,7 +327420,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3008,
-    "live_count": 50,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -327440,9 +327439,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 679552,
-    "news_picked_today": 1804,
-    "news_dropped_today": 18220
+    "news_seen_today": 679714,
+    "news_picked_today": 1832,
+    "news_dropped_today": 18354
   },
   "book_momentum": {
     "live_count": 8,
