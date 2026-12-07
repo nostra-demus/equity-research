@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:15:02Z",
+  "generated_at": "2026-12-07T01:19:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -1889,44 +1889,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261207-058",
-      "headline": "Customs agency releases list of 258 defaulters owing 1.5 tr won in duties",
+      "inbox_id": "INB-20261207-067",
+      "headline": "Brookfield eyes more deals to manage insurers' assets in Japan, Asia",
       "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10960949",
-      "source_name": "The Korea Herald — All News",
+      "url": "https://asia.nikkei.com/business/business-deals/brookfield-eyes-more-deals-to-manage-insurers-assets-in-japan-asia",
+      "source_name": "Nikkei Asia",
       "input_nature": "news_headline",
-      "found_at": "2026-12-07T01:06:32Z",
+      "found_at": "2026-12-07T01:17:24Z",
       "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The South Korean customs agency identified 258 entities with 1.5 trillion won in unpaid duties, indicating significant tax enforcement activity.",
+      "prelim_note": "Brookfield is signaling intent to expand its asset management footprint in the Asian insurance sector.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "The South Korean customs agency identified 258 entities with 1.5 trillion won in unpaid duties, indicating significant tax enforcement activity.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
+      "triage_score": 63,
+      "triage_reason": "Brookfield is signaling intent to expand its asset management footprint in the Asian insurance sector.",
+      "region": "GLOBAL",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 45,
         "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "policy",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
+        "event_id": "strategic_review",
+        "size_bucket": "large"
       },
       "event_types": [
-        "regulatory"
+        "strategic_review"
       ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brookfield",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326282,9 +326288,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 364,
-    "news_picked_today": 74,
-    "news_dropped_today": 290
+    "news_seen_today": 381,
+    "news_picked_today": 77,
+    "news_dropped_today": 304
   },
   "book_momentum": {
     "live_count": 8,
