@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:10:20Z",
+  "generated_at": "2026-12-07T08:14:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-311",
@@ -585,6 +585,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-312",
+      "headline": "Premier Foods To Buy Australia's Openway Food For A$165 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/premier-foods-buy-australias-openway-food-165-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T07:34:22Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Premier Foods announced an agreement to acquire Australia's Openway Food Group for A$165 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Premier Foods announced an agreement to acquire Australia's Openway Food Group for A$165 million.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Premier Foods plc",
+          "ticker": "PFD",
+          "listing_country": "GB"
+        },
+        {
+          "name": "Openway Food Group",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1952,56 +2006,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-297",
-      "headline": "JBF Industries Limited: The Exchange has sought clarification from JBF Industries Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company is required to clarify the following: -1. Consolidated Financial Results not submitted The response of the Company is awaited.",
-      "headline_en": null,
-      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=JBFIND&seq=106880160",
-      "source_name": "BSE / NSE Exchange Filing",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-07T07:03:40Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "NSE/BSE exchange formally seeks clarification from JBF Industries Limited for missing consolidated quarterly results (Q2 FY27 ended 30-Sep-2026) under SEBI LODR Reg 33; company required to respond.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "NSE/BSE exchange formally seeks clarification from JBF Industries Limited for missing consolidated quarterly results (Q2 FY27 ended 30-Sep-2026) under SEBI LODR Reg 33; company required to respond.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "accounting_restatement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JBF Industries Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327069,9 +327073,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 24730,
-    "news_picked_today": 588,
-    "news_dropped_today": 8727
+    "news_seen_today": 24778,
+    "news_picked_today": 591,
+    "news_dropped_today": 8748
   },
   "book_momentum": {
     "live_count": 8,
