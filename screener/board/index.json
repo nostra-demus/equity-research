@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T00:33:30Z",
+  "generated_at": "2026-12-07T00:38:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-021",
@@ -198,55 +198,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261207-037",
-      "headline": "Kioxia Shares Advance After $14 Billion Buyback Announcement",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-07/kioxia-shares-poised-to-advance-after-14-billion-buyback-plans",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T00:02:20Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Kioxia announced a $14 billion buyback, which is a significant capital return event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Kioxia announced a $14 billion buyback, which is a significant capital return event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kioxia",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261207-008",
       "headline": "CHINA EB LTD (00165): DISCLOSEABLE TRANSACTION AND ANNOUNCEMENT PURSUANT TO RULE 14.36 OF THE LISTING RULES IN RESPECT OF (I) FURTHER EXTENSION OF THE SECOND LOAN; (II) FURTHER EXTENSION OF THE LOAN FACILITY; AND (III) EXTENSION OF THE NEW LOAN",
       "headline_en": null,
@@ -389,55 +340,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-006",
-      "headline": "MGU: New Assays Return High-Desorption TbDy at Piracanjuba North [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MGU?key=2924-03171593-6A1359201",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-06T23:55:40Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The company reported high-desorption assay results for terbium and dysprosium at its Piracanjuba North project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "The company reported high-desorption assay results for terbium and dysprosium at its Piracanjuba North project.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MGU",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1687,6 +1589,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-045",
+      "headline": "Centcom says commercial tanker 'violating' naval blockade disabled in Gulf of Oman",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/centcom-says-commercial-tanker-violating-naval-blockade-disabled-gulf",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T00:34:41Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "A commercial tanker was disabled in the Gulf of Oman, indicating a significant escalation in regional maritime security risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "A commercial tanker was disabled in the Gulf of Oman, indicating a significant escalation in regional maritime security risks.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-031",
       "headline": "Israeli strike on Gaza kills two, wounds several others",
       "headline_en": null,
@@ -1855,6 +1800,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-042",
+      "headline": "FF Robotics (FFR) Announces 429 Robots Sold in November, Setting Another Monthly Record, and Delivers First FF Master Mini and FX Aegis Classic Edu Robots and Educational Materials to a Top California School District",
+      "headline_en": null,
+      "url": "https://www.prnewswire.com/news-releases/ff-robotics-ffr-announces-429-robots-sold-in-november-setting-another-monthly-record-and-delivers-first-ff-master-mini-and-fx-aegis-classic-edu-robots-and-educational-materials-to-a-top-california-school-district-302958705.html",
+      "source_name": "PR Newswire — All News Releases",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-07T00:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "FF Robotics reported a record 429 robots sold in November.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 44,
+      "triage_reason": "FF Robotics reported a record 429 robots sold in November.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "FF Robotics",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326259,9 +326253,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 188,
-    "news_picked_today": 41,
-    "news_dropped_today": 147
+    "news_seen_today": 208,
+    "news_picked_today": 45,
+    "news_dropped_today": 163
   },
   "book_momentum": {
     "live_count": 8,
