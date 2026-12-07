@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:18:37Z",
+  "generated_at": "2026-12-07T04:24:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-176",
@@ -588,6 +588,56 @@
       "event_types": [
         "default_distress",
         "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-195",
+      "headline": "SpiceJet shares hit 5% lower circuit as auditor flags Rs 4,000 crore in unverified transactions, flags survival risks",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/spicejet-shares-in-focus-as-auditor-flags-rs-4000-cr-unverified-transactions-raises-doubt-over-survival/articleshow/136514143.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T03:52:34Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Auditor flagged Rs 4,000 crore in unverified transactions and raised concerns regarding the company's survival.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Auditor flagged Rs 4,000 crore in unverified transactions and raised concerns regarding the company's survival.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1929,55 +1979,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-174",
-      "headline": "Adani Enterprises to raise ₹1,000 cr via NCDs, 75% of proceeds to go towards debt repayment",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/adani-enterprises-to-raise-1000-cr-via-ncds-75-of-proceeds-to-go-towards-debt-repayment/article71785704.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T03:53:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Adani Enterprises is raising ₹1,000 crore via NCDs, with 75% allocated to debt repayment, impacting its capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Adani Enterprises is raising ₹1,000 crore via NCDs, with 75% allocated to debt repayment, impacting its capital structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Enterprises",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326754,9 +326755,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1447,
-    "news_picked_today": 268,
-    "news_dropped_today": 1179
+    "news_seen_today": 1464,
+    "news_picked_today": 273,
+    "news_dropped_today": 1191
   },
   "book_momentum": {
     "live_count": 8,
