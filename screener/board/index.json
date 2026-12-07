@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-07T03:54:50Z",
+  "generated_at": "2026-12-07T03:58:43Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261207-169",
+      "headline": "PPC: Results of Scheme Meeting",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PPC?key=2924-03171693-6A1359241",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-07T03:50:41Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Pacific Current Group (PPC) shareholders voted on a scheme of arrangement, a key step in a potential acquisition or restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pacific Current Group (PPC) shareholders voted on a scheme of arrangement, a key step in a potential acquisition or restructuring.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pacific Current Group",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261207-155",
       "headline": "Offer to Buy – Acquisition Window (Takeover) for KENRIK INDUSTRIES LIMITED– Live Activities Schedule",
@@ -1329,6 +1378,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-175",
+      "headline": "Woolworths customer data available on dark web after major breach",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/retail/russian-hacking-ring-claims-responsibility-for-woolworths-data-breach-20261207-p61kdm?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T03:46:17Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "A major data breach at Woolworths involving customer data on the dark web poses significant operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "A major data breach at Woolworths involving customer data on the dark web poses significant operational and reputational risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-113",
       "headline": "'Policy Error' to 'More to Come' - Here's what economists said after Friday's RBI rate hike",
       "headline_en": null,
@@ -1530,6 +1628,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-174",
+      "headline": "Adani Enterprises to raise ₹1,000 cr via NCDs, 75% of proceeds to go towards debt repayment",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/adani-enterprises-to-raise-1000-cr-via-ncds-75-of-proceeds-to-go-towards-debt-repayment/article71785704.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T03:53:00Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Adani Enterprises is raising ₹1,000 crore via NCDs, with 75% allocated to debt repayment, impacting its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Adani Enterprises is raising ₹1,000 crore via NCDs, with 75% allocated to debt repayment, impacting its capital structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Enterprises",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-154",
       "headline": "SoftBank credit risk hits highest since 2009 on OpenAI concerns",
       "headline_en": null,
@@ -1677,6 +1824,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-173",
+      "headline": "Brainbees Solutions shares fall up to 3% after Swara Baby IPO size cut",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/brainbees-solutions-share-price-falls-firstcry-swara-baby-ipo-size-cut-20049344.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T03:49:25Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Brainbees Solutions shares fell following a reduction in the IPO size of its subsidiary, Swara Baby, signaling potential capital raising challenges.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Brainbees Solutions shares fell following a reduction in the IPO size of its subsidiary, Swara Baby, signaling potential capital raising challenges.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brainbees Solutions",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-131",
       "headline": "Anglo American seeks copper tenements near Andrew Forrest-backed mine",
       "headline_en": null,
@@ -1775,203 +1971,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-057",
-      "headline": "DOJ Says No Evidence Huang, Nvidia Committed Crime",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-07/doj-says-no-evidence-huang-nvidia-committed-crime-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T00:53:15Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The DOJ has cleared Nvidia and its executive of criminal wrongdoing, removing a significant legal overhang.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The DOJ has cleared Nvidia and its executive of criminal wrongdoing, removing a significant legal overhang.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-012",
-      "headline": "Nvidia’s Huang to Confront More Questions as Scandal Deepens",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-06/nvidia-s-huang-to-confront-more-questions-as-scandal-deepens",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-06T23:52:29Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Nvidia CEO Jensen Huang faces intensifying scrutiny surrounding a deepening scandal, posing potential governance and sentiment risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Nvidia CEO Jensen Huang faces intensifying scrutiny surrounding a deepening scandal, posing potential governance and sentiment risks.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia Corporation",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-023",
-      "headline": "CH BIOTECH SER (08037): VOLUNTARY ANNOUNCEMENT - NEUCURE BORON NEUTRON CAPTURE THERAPY (BNCT) SYSTEM'S INDICATION EXPANDED TO RECURRENT MENINGIOMA FOLLOWING APPROVAL BY HAINAN PROVINCIAL MEDICAL PRODUCTS ADMINISTRATION",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1207/2026120700212.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-07T00:13:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "CH Biotech Ser received regulatory approval to expand the indication of its BNCT system to recurrent meningioma.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "CH Biotech Ser received regulatory approval to expand the indication of its BNCT system to recurrent meningioma.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CH Biotech Ser",
-          "ticker": "08037",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-167",
-      "headline": "Sensex Today | Stock Market LIVE Updates: Corona Remedies shares worth ₹413 crore change hands in large trade",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stock-market-live-updates-sensex-nifty-50-today-new-cas-rules-midcaps-banks-glenmark-drl-ioc-spicejet-adani-gold-share-price-liveblog-20049245.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T03:31:52Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "A large block trade of Corona Remedies shares worth ₹413 crore indicates significant institutional activity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A large block trade of Corona Remedies shares worth ₹413 crore indicates significant institutional activity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Corona Remedies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326834,9 +326833,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1050,
-    "news_picked_today": 223,
-    "news_dropped_today": 827
+    "news_seen_today": 1070,
+    "news_picked_today": 230,
+    "news_dropped_today": 840
   },
   "book_momentum": {
     "live_count": 8,
