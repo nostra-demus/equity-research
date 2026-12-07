@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-07T14:43:37Z",
+  "generated_at": "2026-12-07T14:57:36Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261207-520",
+      "headline": "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1836981/000087666126000997/0000876661-26-000997-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-07T14:21:44Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "BigBear.ai Holdings delisting from NYSE signals restructuring, distress, or capital-structure change—a forced delisting is an explicit default_distress event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BigBear.ai Holdings delisting from NYSE signals restructuring, distress, or capital-structure change—a forced delisting is an explicit default_distress event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BigBear.ai Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261207-489",
       "headline": "AMASSE CAPITAL (08168): (1) APPOINTMENT OF AN INDEPENDENT INVESTIGATOR; (2) APPOINTMENT OF AN INDEPENDENT INTERNAL CONTROL CONSULTANT AND (3) CONTINUED SUSPENSION OF TRADING",
@@ -1928,55 +1977,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-305",
-      "headline": "Bajaj Finance shares surge after NBFC raises guidance across parameters for FY27",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/bajaj-finance-share-price-surges-nbfc-raises-guidance-across-parameters-for-fy27-20049563.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T07:41:09Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Bajaj Finance raised guidance across parameters for FY27, a significant positive signal for earnings.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bajaj Finance raised guidance across parameters for FY27, a significant positive signal for earnings.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bajaj Finance",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327192,9 +327192,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 164532,
-    "news_picked_today": 1041,
-    "news_dropped_today": 11354
+    "news_seen_today": 168326,
+    "news_picked_today": 1058,
+    "news_dropped_today": 11481
   },
   "book_momentum": {
     "live_count": 8,
