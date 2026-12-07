@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:59:01Z",
+  "generated_at": "2026-12-07T05:05:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-176",
@@ -439,6 +439,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-216",
+      "headline": "(2nd LD) LG Energy Solution suspends production at global plants after cyberattack",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261207004052320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T04:54:30Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "LG Energy Solution suspended production at global plants following a cyberattack, impacting supply chain and output.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "LG Energy Solution suspended production at global plants following a cyberattack, impacting supply chain and output.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LG Energy Solution",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1397,6 +1447,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-205",
+      "headline": "JHS Svendgaard Laboratories Limited: The Exchange has sought clarification from JHS Svendgaard Laboratories Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company is required to clarify the following: -1. Standalone limited review report not submitted -2. Consolidated limited review report not submitted The response of the Company is awaited.",
+      "headline_en": null,
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=JHS&seq=106879958",
+      "source_name": "BSE / NSE Exchange Filing",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-07T04:51:36Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "JHS Svendgaard Laboratories failed to submit required standalone and consolidated limited review reports.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "JHS Svendgaard Laboratories failed to submit required standalone and consolidated limited review reports.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JHS Svendgaard Laboratories Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-177",
       "headline": "CDYL B3112-R (85531): NOTICE OF LISTING ON THE STOCK EXCHANGE OF HONG KONG LIMITED - CNY500,000,000 2.40 PER CENT. CREDIT ENHANCED SUSTAINABLE BONDS DUE 2031 ISSUED BY CHENGDU YUNLAI INVESTMENT GROUP CO., LTD.",
       "headline_en": null,
@@ -1873,98 +1973,6 @@
           "name": "Woolworths",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-113",
-      "headline": "'Policy Error' to 'More to Come' - Here's what economists said after Friday's RBI rate hike",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/economy/rbi-policy-outcome-50-basis-points-hike-more-to-come-say-economists-20049293.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T02:25:51Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The RBI rate hike is a significant macroeconomic event affecting the Indian economy and financial markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The RBI rate hike is a significant macroeconomic event affecting the Indian economy and financial markets.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-130",
-      "headline": "Meet the Canadian giants bidding for Cerberus Capital’s Lincoln Place",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/meet-the-canadian-giants-bidding-for-cerberus-capital-s-lincoln-place-20261207-p61k5f?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T03:00:55Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Canadian firms are bidding for Lincoln Place, indicating a significant real estate transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Canadian firms are bidding for Lincoln Place, indicating a significant real estate transaction.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cerberus Capital Management",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -326962,9 +326970,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2261,
-    "news_picked_today": 306,
-    "news_dropped_today": 1955
+    "news_seen_today": 2308,
+    "news_picked_today": 323,
+    "news_dropped_today": 1985
   },
   "book_momentum": {
     "live_count": 8,
