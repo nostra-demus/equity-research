@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T01:44:52Z",
+  "generated_at": "2026-12-07T01:45:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -283612,6 +283612,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-e088f1069e09",
+      "idea_version": "IDEAV-682b4189d97c2a37",
+      "idea_version_started_at": "2026-12-07T01:45:18Z",
+      "ticker": "373220",
+      "company": "LG Energy Solution",
+      "exchange": "KRX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major cyberattack has forced a global production halt, which will directly impact quarterly revenue and operational margins.",
+      "why_now": "The production halt is active as of December 7, 2026, creating immediate supply chain disruption.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 23,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b73d1bd9ffd8"
+      ],
+      "primary_source_event_id": "EVT-b73d1bd9ffd8",
+      "source_headlines": [
+        "LG Energy Halts Global Production After Cyberattack; Shares Drop"
+      ],
+      "source_headline": "LG Energy Halts Global Production After Cyberattack; Shares Drop",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/lg-energy-halts-all-global-output-after-cyberattack-shares-drop",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-07T01:27:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T01:45:18Z",
+      "updated_at": "2026-12-07T01:45:18Z",
+      "decay_at": "2026-12-08T13:27:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-fae9365a14f8",
       "idea_version": "IDEAV-1c5a8da28beb8600",
       "idea_version_started_at": "2026-12-07T00:23:46Z",
@@ -326348,8 +326420,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 2986,
-    "live_count": 51,
+    "surfaced_total": 2987,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -326368,9 +326440,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 471,
-    "news_picked_today": 104,
-    "news_dropped_today": 367
+    "news_seen_today": 488,
+    "news_picked_today": 108,
+    "news_dropped_today": 380
   },
   "book_momentum": {
     "live_count": 8,
