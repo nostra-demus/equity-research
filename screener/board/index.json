@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-07T15:13:43Z",
+  "generated_at": "2026-12-07T15:43:30Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261207-524",
+      "headline": "EVERG SERVICES (06666): JOINT ANNOUNCEMENT - (1) COMPLETION OF THE SHARE PURCHASE AGREEMENT (2) UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES) (3) APPOINTMENT OF NEW DIRECTORS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120701779.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-07T14:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Goldman Sachs unconditional mandatory cash offer for all issued shares of HK-listed EVERG SERVICES (06666) completed; major M&A with share purchase agreement completion and capital-structure change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Goldman Sachs unconditional mandatory cash offer for all issued shares of HK-listed EVERG SERVICES (06666) completed; major M&A with share purchase agreement completion and capital-structure change.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EVERG SERVICES",
+          "ticker": "06666",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261207-520",
       "headline": "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)",
@@ -1927,56 +1977,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-337",
-      "headline": "Cyberattack Forces LG Energy Solution to Halt Battery Production Worldwide",
-      "headline_en": null,
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Cyberattack-Forces-LG-Energy-Solution-to-Halt-Battery-Production-Worldwide.html",
-      "source_name": "OilPrice.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T08:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "A cyberattack has forced a global halt in battery production for LG Energy Solution.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A cyberattack has forced a global halt in battery production for LG Energy Solution.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LG Energy Solution",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -286266,78 +286266,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-279942e1dba3",
-      "idea_version": "IDEAV-40376d9a2d0f1b14",
-      "idea_version_started_at": "2026-12-06T04:02:28Z",
-      "ticker": "HDFCBANK",
-      "company": "HDFC Bank",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A 50 bps repo rate hike by the RBI increases the cost of funds and puts downward pressure on net interest margins for large retail lenders.",
-      "why_now": "The rate hike announcement occurred on 2026-12-06, creating an immediate repricing event for banking sector assets.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a539b538a808"
-      ],
-      "primary_source_event_id": "EVT-a539b538a808",
-      "source_headlines": [
-        "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers"
-      ],
-      "source_headline": "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers",
-      "source_url": "https://www.ndtvprofit.com/personal-finance/car-loan-personal-loan-emis-to-rise-how-the-rbi-s-50-bps-repo-rate-hike-affects-borrowers-12416442#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-06T03:30:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T04:02:28Z",
-      "updated_at": "2026-12-06T04:02:28Z",
-      "decay_at": "2026-12-07T15:30:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d2754ff6c535",
       "idea_version": "IDEAV-293e3efc79a52082",
       "idea_version_started_at": "2026-12-06T05:17:33Z",
@@ -289414,6 +289342,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-279942e1dba3",
+      "idea_version": "IDEAV-40376d9a2d0f1b14",
+      "idea_version_started_at": "2026-12-06T04:02:28Z",
+      "ticker": "HDFCBANK",
+      "company": "HDFC Bank",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A 50 bps repo rate hike by the RBI increases the cost of funds and puts downward pressure on net interest margins for large retail lenders.",
+      "why_now": "The rate hike announcement occurred on 2026-12-06, creating an immediate repricing event for banking sector assets.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "macro_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a539b538a808"
+      ],
+      "primary_source_event_id": "EVT-a539b538a808",
+      "source_headlines": [
+        "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers"
+      ],
+      "source_headline": "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers",
+      "source_url": "https://www.ndtvprofit.com/personal-finance/car-loan-personal-loan-emis-to-rise-how-the-rbi-s-50-bps-repo-rate-hike-affects-borrowers-12416442#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-06T03:30:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T04:02:28Z",
+      "updated_at": "2026-12-06T04:02:28Z",
+      "decay_at": "2026-12-07T15:30:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-16820ffedab2",
       "idea_version": "IDEAV-017339dd4b3f3d7f",
       "idea_version_started_at": "2026-12-06T00:18:55Z",
@@ -290097,9 +290097,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 543,
+    "total_count": 544,
     "shown_count": 498,
-    "hidden_count": 45,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
         "total_count": 271,
@@ -290107,9 +290107,9 @@
         "hidden_count": 21
       },
       "short": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -290128,6 +290128,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-279942e1dba3",
+        "idea_version": "IDEAV-40376d9a2d0f1b14",
+        "idea_version_started_at": "2026-12-06T04:02:28Z",
+        "ticker": "HDFCBANK",
+        "company": "HDFC Bank",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A 50 bps repo rate hike by the RBI increases the cost of funds and puts downward pressure on net interest margins for large retail lenders.",
+        "why_now": "The rate hike announcement occurred on 2026-12-06, creating an immediate repricing event for banking sector assets.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "macro_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a539b538a808"
+        ],
+        "primary_source_event_id": "EVT-a539b538a808",
+        "source_headlines": [
+          "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers"
+        ],
+        "source_headline": "Car Loan, Personal Loan EMIs To Rise? How The RBI's 50 Bps Repo Rate Hike Affects Borrowers",
+        "source_url": "https://www.ndtvprofit.com/personal-finance/car-loan-personal-loan-emis-to-rise-how-the-rbi-s-50-bps-repo-rate-hike-affects-borrowers-12416442#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 92,
+        "newest_source_at": "2026-12-06T03:30:54Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T04:02:28Z",
+        "updated_at": "2026-12-06T04:02:28Z",
+        "decay_at": "2026-12-07T15:30:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T15:30:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c9b7224cbdda",
         "idea_version": "IDEAV-2c2deb9caa1dff20",
@@ -327094,86 +327169,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5880efc59f2d",
-        "idea_version": "IDEAV-75d5d0ba16547141",
-        "idea_version_started_at": "2026-11-12T16:29:30Z",
-        "ticker": "08507",
-        "company": "Chi Eco Land Mt",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, signaling deteriorating financial performance and potential margin compression.",
-        "why_now": "The profit warning was filed on 2026-11-12.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e6f994dbaef2"
-        ],
-        "primary_source_event_id": "EVT-e6f994dbaef2",
-        "source_headlines": [
-          "CHI ECO LAND MT (08507): PROFIT WARNING"
-        ],
-        "source_headline": "CHI ECO LAND MT (08507): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1112/2026111201452.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T13:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-12T16:29:30Z",
-        "updated_at": "2026-11-12T16:29:30Z",
-        "decay_at": "2026-11-14T01:00:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3001,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -327192,9 +327193,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 197998,
-    "news_picked_today": 1066,
-    "news_dropped_today": 11713
+    "news_seen_today": 237954,
+    "news_picked_today": 1074,
+    "news_dropped_today": 11801
   },
   "book_momentum": {
     "live_count": 8,
