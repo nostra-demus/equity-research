@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:17:05Z",
+  "generated_at": "2026-12-07T08:25:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-311",
@@ -533,6 +533,55 @@
           "name": "ZHONG JI LS",
           "ticker": "00767",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-318",
+      "headline": "Topps Tiles’ profits plummet amid trading woes and overhaul",
+      "headline_en": null,
+      "url": "https://www.independent.co.uk/news/business/competition-and-markets-authority-leicestershire-oxfordshire-earth-holly-williams-b3097807.html",
+      "source_name": "The Independent — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T08:16:10Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Topps Tiles reported a significant profit decline due to trading difficulties and restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Topps Tiles reported a significant profit decline due to trading difficulties and restructuring.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Topps Tiles",
+          "ticker": null,
+          "listing_country": "GB"
         }
       ],
       "size_bucket": "small",
@@ -1957,55 +2006,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-032",
-      "headline": "Auditor raises doubts over SpiceJet’s financial health",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/auditor-raises-doubts-over-spicejets-financial-health/articleshow/136511509.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T00:02:32Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "The company's auditor has raised going-concern doubts regarding its financial health.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The company's auditor has raised going-concern doubts regarding its financial health.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327073,9 +327073,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 24802,
-    "news_picked_today": 594,
-    "news_dropped_today": 8769
+    "news_seen_today": 24865,
+    "news_picked_today": 600,
+    "news_dropped_today": 8812
   },
   "book_momentum": {
     "live_count": 8,
