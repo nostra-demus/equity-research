@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:23:44Z",
+  "generated_at": "2026-12-07T05:44:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-176",
@@ -436,6 +436,56 @@
           "name": "LG Energy Solution",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-218",
+      "headline": "Kioxia shares surge after US$14 billion buyback announcement",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/kioxia-shares-surge-after-us14-billion-buyback-announcement",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T05:12:05Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Kioxia announced a US$14 billion buyback, causing shares to surge.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kioxia announced a US$14 billion buyback, causing shares to surge.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kioxia",
+          "ticker": null,
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -1897,55 +1947,6 @@
       "launched_signal_id": null,
       "triage_score": 92,
       "triage_reason": "A major data breach at Woolworths involving customer data on the dark web poses significant operational and reputational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-178",
-      "headline": "Hacked personal data of 10m Woolworths customers offered for sale on dark web",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/07/hacked-personal-data-woolworths-customers-offered-for-sale-on-dark-web-ntwnfb",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T03:41:14Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "A data breach involving 10 million customers poses significant operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "A data breach involving 10 million customers poses significant operational and reputational risk.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -327114,9 +327115,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4781,
-    "news_picked_today": 323,
-    "news_dropped_today": 3689
+    "news_seen_today": 9666,
+    "news_picked_today": 338,
+    "news_dropped_today": 5283
   },
   "book_momentum": {
     "live_count": 8,
