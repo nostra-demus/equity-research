@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T15:59:15Z",
+  "generated_at": "2026-12-07T16:20:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-524",
@@ -832,6 +832,116 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-531",
+      "headline": "SpiceJet board accepts auditors’ resignation over audit evidence gaps",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/spicejet-board-accepts-auditors-resignation-over-audit-evidence-gaps/article71787826.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T15:36:38Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "SpiceJet auditor resignation citing evidence gaps raises material going-concern and financial-statement credibility risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet auditor resignation citing evidence gaps raises material going-concern and financial-statement credibility risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-545",
+      "headline": "Verizon snaps up Fidium for $6.5bn in fiber push, also secures $1.5bn deal to buy Array's C-Band spectrum",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/verizon-snaps-up-fidium-for-65bn-in-fiber-push-also-secures-15bn-deal-to-buy-arrays-c-band-spectrum/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T15:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Verizon acquires Fidium fiber ISP for $6.5bn and C-Band spectrum from Array for $1.5bn ($7.5bn total); material M&A affecting capital allocation, FCF guidance, and competitive 5G/fiber positioning.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Verizon acquires Fidium fiber ISP for $6.5bn and C-Band spectrum from Array for $1.5bn ($7.5bn total); material M&A affecting capital allocation, FCF guidance, and competitive 5G/fiber positioning.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Verizon",
+          "ticker": "VZ",
+          "listing_country": "US"
+        },
+        {
+          "name": "Fidium",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Array",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1884,104 +1994,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-374",
-      "headline": "MEIL to pump Rs 27,100 crore into Telangana, backs energy storage and EV ecosystem",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/engineering/meil-to-pump-rs-27100-crore-into-telangana-backs-energy-storage-and-ev-ecosystem/articleshow/136520547.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T08:51:46Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "MEIL announced a major capital investment of Rs 27,100 crore into energy storage and EV infrastructure in Telangana.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "MEIL announced a major capital investment of Rs 27,100 crore into energy storage and EV infrastructure in Telangana.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megha Engineering and Infrastructures Ltd",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-333",
-      "headline": "Eisenkot says he has formed a government to replace Netanyahu as Israeli PM",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — World",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T08:36:25Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Political instability in Israel following the formation of a rival government to replace the incumbent PM.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Political instability in Israel following the formation of a rival government to replace the incumbent PM.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Israel Government",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -285334,78 +285346,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3495b6682569",
-      "idea_version": "IDEAV-1a1fe1bedb19026e",
-      "idea_version_started_at": "2026-12-06T04:17:44Z",
-      "ticker": "ADANIPORTS",
-      "company": "Adani Ports and Special Economic Zone",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Karanja Terminal and the planned ₹2,000 crore investment will expand the company's port capacity and market share in the high-growth logistics sector.",
-      "why_now": "The acquisition was officially completed and announced on 2026-12-06, signaling immediate capital deployment.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-37a33610c956"
-      ],
-      "primary_source_event_id": "EVT-37a33610c956",
-      "source_headlines": [
-        "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment"
-      ],
-      "source_headline": "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment",
-      "source_url": "https://www.cnbctv18.com/market/adani-ports-completes-acquisition-of-karanja-terminal-plans-rs-2000-crore-investment-20048984.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T04:08:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T04:17:44Z",
-      "updated_at": "2026-12-06T04:17:44Z",
-      "decay_at": "2026-12-07T16:08:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-db6e2344da7e",
       "idea_version": "IDEAV-95628035724e1e15",
       "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -286265,78 +286205,6 @@
       "surfaced_at": "2026-12-06T07:42:25Z",
       "updated_at": "2026-12-06T07:42:25Z",
       "decay_at": "2026-12-07T19:17:10Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-d2754ff6c535",
-      "idea_version": "IDEAV-293e3efc79a52082",
-      "idea_version_started_at": "2026-12-06T05:17:33Z",
-      "ticker": "BKMB",
-      "company": "Bank Muscat",
-      "exchange": "MSM",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Central Bank of Kuwait has officially removed the bank from its register, effectively terminating its ability to operate in that jurisdiction.",
-      "why_now": "The regulatory removal was reported on December 6, 2026, representing a definitive loss of license in a key regional market.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-edd67b2842db"
-      ],
-      "primary_source_event_id": "EVT-edd67b2842db",
-      "source_headlines": [
-        "Kuwait Removes Bank Muscat from Central Bank Register"
-      ],
-      "source_headline": "Kuwait Removes Bank Muscat from Central Bank Register",
-      "source_url": "https://www.arabtimesonline.com/news/kuwait-removes-bank-muscat-from-central-bank-register/",
-      "source_name": "Arab Times Kuwait — Business",
-      "materiality_max": 91,
-      "newest_source_at": "2026-12-06T04:20:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T05:17:33Z",
-      "updated_at": "2026-12-06T05:17:33Z",
-      "decay_at": "2026-12-07T16:20:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -288404,6 +288272,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3495b6682569",
+      "idea_version": "IDEAV-1a1fe1bedb19026e",
+      "idea_version_started_at": "2026-12-06T04:17:44Z",
+      "ticker": "ADANIPORTS",
+      "company": "Adani Ports and Special Economic Zone",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Karanja Terminal and the planned ₹2,000 crore investment will expand the company's port capacity and market share in the high-growth logistics sector.",
+      "why_now": "The acquisition was officially completed and announced on 2026-12-06, signaling immediate capital deployment.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-37a33610c956"
+      ],
+      "primary_source_event_id": "EVT-37a33610c956",
+      "source_headlines": [
+        "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment"
+      ],
+      "source_headline": "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment",
+      "source_url": "https://www.cnbctv18.com/market/adani-ports-completes-acquisition-of-karanja-terminal-plans-rs-2000-crore-investment-20048984.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T04:08:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T04:17:44Z",
+      "updated_at": "2026-12-06T04:17:44Z",
+      "decay_at": "2026-12-07T16:08:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-03014f76e3f0",
       "idea_version": "IDEAV-67e398d58bfba4a8",
       "idea_version_started_at": "2026-12-05T19:52:57Z",
@@ -289419,6 +289359,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d2754ff6c535",
+      "idea_version": "IDEAV-293e3efc79a52082",
+      "idea_version_started_at": "2026-12-06T05:17:33Z",
+      "ticker": "BKMB",
+      "company": "Bank Muscat",
+      "exchange": "MSM",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Central Bank of Kuwait has officially removed the bank from its register, effectively terminating its ability to operate in that jurisdiction.",
+      "why_now": "The regulatory removal was reported on December 6, 2026, representing a definitive loss of license in a key regional market.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-edd67b2842db"
+      ],
+      "primary_source_event_id": "EVT-edd67b2842db",
+      "source_headlines": [
+        "Kuwait Removes Bank Muscat from Central Bank Register"
+      ],
+      "source_headline": "Kuwait Removes Bank Muscat from Central Bank Register",
+      "source_url": "https://www.arabtimesonline.com/news/kuwait-removes-bank-muscat-from-central-bank-register/",
+      "source_name": "Arab Times Kuwait — Business",
+      "materiality_max": 91,
+      "newest_source_at": "2026-12-06T04:20:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T05:17:33Z",
+      "updated_at": "2026-12-06T05:17:33Z",
+      "decay_at": "2026-12-07T16:20:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-16820ffedab2",
       "idea_version": "IDEAV-017339dd4b3f3d7f",
       "idea_version_started_at": "2026-12-06T00:18:55Z",
@@ -290102,19 +290114,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 546,
     "shown_count": 498,
-    "hidden_count": 46,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -290133,6 +290145,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d2754ff6c535",
+        "idea_version": "IDEAV-293e3efc79a52082",
+        "idea_version_started_at": "2026-12-06T05:17:33Z",
+        "ticker": "BKMB",
+        "company": "Bank Muscat",
+        "exchange": "MSM",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The Central Bank of Kuwait has officially removed the bank from its register, effectively terminating its ability to operate in that jurisdiction.",
+        "why_now": "The regulatory removal was reported on December 6, 2026, representing a definitive loss of license in a key regional market.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-edd67b2842db"
+        ],
+        "primary_source_event_id": "EVT-edd67b2842db",
+        "source_headlines": [
+          "Kuwait Removes Bank Muscat from Central Bank Register"
+        ],
+        "source_headline": "Kuwait Removes Bank Muscat from Central Bank Register",
+        "source_url": "https://www.arabtimesonline.com/news/kuwait-removes-bank-muscat-from-central-bank-register/",
+        "source_name": "Arab Times Kuwait — Business",
+        "materiality_max": 91,
+        "newest_source_at": "2026-12-06T04:20:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T05:17:33Z",
+        "updated_at": "2026-12-06T05:17:33Z",
+        "decay_at": "2026-12-07T16:20:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T16:20:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-3495b6682569",
+        "idea_version": "IDEAV-1a1fe1bedb19026e",
+        "idea_version_started_at": "2026-12-06T04:17:44Z",
+        "ticker": "ADANIPORTS",
+        "company": "Adani Ports and Special Economic Zone",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of Karanja Terminal and the planned ₹2,000 crore investment will expand the company's port capacity and market share in the high-growth logistics sector.",
+        "why_now": "The acquisition was officially completed and announced on 2026-12-06, signaling immediate capital deployment.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-37a33610c956"
+        ],
+        "primary_source_event_id": "EVT-37a33610c956",
+        "source_headlines": [
+          "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment"
+        ],
+        "source_headline": "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment",
+        "source_url": "https://www.cnbctv18.com/market/adani-ports-completes-acquisition-of-karanja-terminal-plans-rs-2000-crore-investment-20048984.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T04:08:54Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T04:17:44Z",
+        "updated_at": "2026-12-06T04:17:44Z",
+        "decay_at": "2026-12-07T16:08:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-07T16:08:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-279942e1dba3",
         "idea_version": "IDEAV-40376d9a2d0f1b14",
@@ -323821,82 +323983,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8f8d5f22e7d9",
-        "idea_version": "IDEAV-23c9fdc9bc8accb5",
-        "idea_version_started_at": "2026-11-15T10:34:12Z",
-        "ticker": "2310",
-        "company": "Sahara International Petrochemical Co. (Sipchem)",
-        "exchange": "TSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Sipchem has completed the Al-Waha plant expansion, increasing overall polypropylene production capacity at the unit by over 30% to directly drive higher top-line volumes and operating cash flow.",
-        "why_now": "The completion of the plant expansion was announced on November 15, 2026, marking immediate operational readiness for the increased capacity.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4287e804a21a",
-          "EVT-feb5fedea299"
-        ],
-        "primary_source_event_id": "EVT-4287e804a21a",
-        "source_headlines": [
-          "‎Sipchem completes Al-Waha plant expansions, raising production capacity by over 30%",
-          "‎Sipchem completes Al-Waha plant expansion, boosting capacity by over 30%"
-        ],
-        "source_headline": "‎Sipchem completes Al-Waha plant expansions, raising production capacity by over 30%",
-        "source_url": "https://www.argaam.com/en/article/articledetail/id/1953814",
-        "source_name": "Argaam — Main News (English)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-15T09:59:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T10:34:12Z",
-        "updated_at": "2026-11-15T10:34:12Z",
-        "decay_at": "2026-11-16T21:59:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-9a4fb8f4339f",
         "idea_version": "IDEAV-c0a2914f052fdcec",
         "idea_version_started_at": "2026-11-15T11:22:53Z",
@@ -327100,86 +327186,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-568ff94c6eb6",
-        "idea_version": "IDEAV-54b9542838a02244",
-        "idea_version_started_at": "2026-11-12T19:23:01Z",
-        "ticker": "PLCE",
-        "company": "The Children's Place",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has filed for Chapter 11 bankruptcy and is closing all retail locations, signaling a total loss of equity value for shareholders.",
-        "why_now": "The bankruptcy filing and store closure announcement occurred on November 12, 2026.",
-        "conviction": 95,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-232b059d895d"
-        ],
-        "primary_source_event_id": "EVT-232b059d895d",
-        "source_headlines": [
-          "Children’s Place closing all its stores in Chapter 11 bankruptcy"
-        ],
-        "source_headline": "Children’s Place closing all its stores in Chapter 11 bankruptcy",
-        "source_url": "https://www.thestreet.com/retail/childrens-place-closing-all-its-stores-in-chapter-11-bankruptcy",
-        "source_name": "TheStreet",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T16:43:29Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-09T19:22:55Z",
-        "updated_at": "2026-11-12T19:23:01Z",
-        "decay_at": "2026-11-14T04:43:29Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3001,
-    "live_count": 51,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -327198,9 +327210,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 255205,
-    "news_picked_today": 1079,
-    "news_dropped_today": 11820
+    "news_seen_today": 290518,
+    "news_picked_today": 1104,
+    "news_dropped_today": 11867
   },
   "book_momentum": {
     "live_count": 8,
