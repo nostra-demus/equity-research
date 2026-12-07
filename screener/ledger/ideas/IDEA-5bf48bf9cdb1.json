@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-5bf48bf9cdb1",
-  "idea_version": "IDEAV-726e9d6cf1160cb2",
-  "idea_version_started_at": "2026-12-06T10:42:29Z",
+  "idea_version": "IDEAV-07d00433cd06c659",
+  "idea_version_started_at": "2026-12-07T02:03:44Z",
   "ticker": "LGES",
   "company": "LG Energy Solution",
   "exchange": "KRX",
@@ -11,19 +11,19 @@
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "A global shutdown of IT systems following a cyberattack will likely disrupt operations, production, and potentially lead to financial losses.",
-  "why_now": "The cyberattack and system shutdown are an immediate operational event.",
-  "conviction": 70,
+  "reason": "LG Energy Solution has halted global production due to a cyberattack, directly impacting operations and revenue.",
+  "why_now": "The cyberattack and subsequent production halt were reported today.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
+    "impact": 23,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 0,
+    "corroboration": 10,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -49,17 +48,21 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-05d7b8b88b5e"
+    "EVT-52328b56c857",
+    "EVT-b73d1bd9ffd8",
+    "EVT-cd79faaa372c"
   ],
-  "primary_source_event_id": "EVT-05d7b8b88b5e",
+  "primary_source_event_id": "EVT-b73d1bd9ffd8",
   "source_headlines": [
-    "LG Energy Solution shuts down global IT systems after cyberattack"
+    "LG Energy Halts Global Production After Cyberattack; Shares Drop",
+    "Woolworths’ customer data for sale on hacking forum; Warburg quits $3b race for Ingenia; Goldman’s 13 Buffett-like ASX picks",
+    "Battery maker LG Energy Solution suspends plants globally over cyberattack"
   ],
-  "source_headline": "LG Energy Solution shuts down global IT systems after cyberattack",
-  "source_url": "https://www.koreaherald.com/article/10960562",
-  "source_name": "The Korea Herald — Business",
-  "materiality_max": 92,
-  "newest_source_at": "2026-12-06T10:30:47Z",
+  "source_headline": "LG Energy Halts Global Production After Cyberattack; Shares Drop",
+  "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/lg-energy-halts-all-global-output-after-cyberattack-shares-drop",
+  "source_name": "Bloomberg",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-07T01:53:55Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +70,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-06T10:42:29Z",
-  "updated_at": "2026-12-06T10:42:29Z",
-  "decay_at": "2026-12-07T22:30:47Z",
+  "updated_at": "2026-12-07T02:03:44Z",
+  "decay_at": "2026-12-08T13:53:55Z",
   "status": "live",
   "promoted_signal_id": null
 }
