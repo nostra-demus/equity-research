@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T14:08:42Z",
+  "generated_at": "2026-12-07T14:15:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-489",
@@ -735,6 +735,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-497",
+      "headline": "Ovintiv Inc. to Acquire CSV Midstream Solutions Corp. for C$1.7 billion",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ovintiv-inc-acquire-csv-midstream-solutions-corp-c-17-billion",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T12:48:52Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Ovintiv announces acquisition of CSV Midstream Solutions for C$1.7 billion, a confirmed material capital deployment affecting debt, cash flow, and capital allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ovintiv announces acquisition of CSV Midstream Solutions for C$1.7 billion, a confirmed material capital deployment affecting debt, cash flow, and capital allocation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ovintiv Inc.",
+          "ticker": "OVV",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1932,60 +1982,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-308",
-      "headline": "Koc to Acquire Güntner in $1.8 Billion Data Center Cooling Bet",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-07/koc-to-acquire-guntner-in-1-8-billion-data-center-cooling-bet",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T07:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "Koc is acquiring Güntner for $1.8 billion, a significant M&A transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Koc is acquiring Güntner for $1.8 billion, a significant M&A transaction.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Koc Holding",
-          "ticker": null,
-          "listing_country": "TR"
-        },
-        {
-          "name": "Güntner",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -327201,9 +327197,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 129937,
-    "news_picked_today": 1000,
-    "news_dropped_today": 11011
+    "news_seen_today": 137145,
+    "news_picked_today": 1012,
+    "news_dropped_today": 11167
   },
   "book_momentum": {
     "live_count": 8,
