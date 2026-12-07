@@ -1,0 +1,77 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-07T23:24:00Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-633a10107fb3",
+    "idea_version": "IDEAV-978fb2b982351070",
+    "idea_version_started_at": "2026-12-04T23:23:56Z",
+    "ticker": "FTHM",
+    "company": "Fathom Holdings Inc.",
+    "exchange": "NASDAQ",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "The company has disclosed a debt default, received a Nasdaq delisting notice, and is experiencing executive turnover, indicating severe liquidity and operational distress.",
+    "why_now": "The default and delisting notice were disclosed on December 4, 2026, signaling an imminent threat to shareholder equity.",
+    "conviction": 85,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 67,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 21,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "balance_sheet_survival",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-d53d80381c2e"
+    ],
+    "primary_source_event_id": "EVT-d53d80381c2e",
+    "source_headlines": [
+      "Fathom Holdings Inc. Discloses Debt Default, Nasdaq Delisting Notice, and Executive Departure"
+    ],
+    "source_headline": "Fathom Holdings Inc. Discloses Debt Default, Nasdaq Delisting Notice, and Executive Departure",
+    "source_url": "https://www.nasdaq.com/articles/fathom-holdings-inc-discloses-debt-default-nasdaq-delisting-notice-and-executive-departure",
+    "source_name": "Nasdaq",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-04T22:28:53Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-04T23:23:56Z",
+    "updated_at": "2026-12-04T23:23:56Z",
+    "decay_at": "2026-12-06T10:28:53Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

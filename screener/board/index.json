@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T23:23:29Z",
+  "generated_at": "2026-12-07T23:24:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-1013",
@@ -283391,6 +283391,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-434665829c7d356f",
+      "idea_version_started_at": "2026-12-07T23:23:54Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The combination of an earnings delay and a reported probe into a key executive creates significant uncertainty and downside risk for the stock.",
+      "why_now": "The news of the probe and earnings delay surfaced on 2026-12-07.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0ea4fd00df72"
+      ],
+      "primary_source_event_id": "EVT-0ea4fd00df72",
+      "source_headlines": [
+        "Nvidia shares drop nearly 9% on earnings delay, reported Alice Huang probe"
+      ],
+      "source_headline": "Nvidia shares drop nearly 9% on earnings delay, reported Alice Huang probe",
+      "source_url": "https://asia.nikkei.com/business/tech/semiconductors/nvidia-shares-drop-nearly-9-on-earnings-delay-reported-alice-huang-probe2",
+      "source_name": "Nikkei Asia",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-07T21:00:47Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T05:07:43Z",
+      "updated_at": "2026-12-07T23:23:54Z",
+      "decay_at": "2026-12-09T09:00:47Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-46c3f797929b",
       "idea_version": "IDEAV-a454595ac13534d9",
       "idea_version_started_at": "2026-12-07T20:35:32Z",
@@ -283455,76 +283525,6 @@
       "surfaced_at": "2026-12-07T20:35:32Z",
       "updated_at": "2026-12-07T20:35:32Z",
       "decay_at": "2026-12-09T00:19:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-b72f5594ff6da7c3",
-      "idea_version_started_at": "2026-12-07T04:04:19Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A review of chip shipments causing a 5% drop in the Taiwan equity market suggests a material disruption in the semiconductor supply chain or demand outlook.",
-      "why_now": "The 5% market-wide reaction in Taiwan on December 7, 2026, serves as a leading indicator for Nvidia's own price adjustment when US markets open.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6aefdce4b8d3"
-      ],
-      "primary_source_event_id": "EVT-6aefdce4b8d3",
-      "source_headlines": [
-        "Taiwan stocks fall 5% as Nvidia reviews chip shipments"
-      ],
-      "source_headline": "Taiwan stocks fall 5% as Nvidia reviews chip shipments",
-      "source_url": "https://www.cnbctv18.com/market/taiwan-stocks-crash-5-as-nvidia-reviews-chip-shipments-20049311.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-07T03:05:31Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T05:07:43Z",
-      "updated_at": "2026-12-07T04:04:19Z",
-      "decay_at": "2026-12-08T15:05:31Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -286768,76 +286768,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-633a10107fb3",
-      "idea_version": "IDEAV-978fb2b982351070",
-      "idea_version_started_at": "2026-12-04T23:23:56Z",
-      "ticker": "FTHM",
-      "company": "Fathom Holdings Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has disclosed a debt default, received a Nasdaq delisting notice, and is experiencing executive turnover, indicating severe liquidity and operational distress.",
-      "why_now": "The default and delisting notice were disclosed on December 4, 2026, signaling an imminent threat to shareholder equity.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d53d80381c2e"
-      ],
-      "primary_source_event_id": "EVT-d53d80381c2e",
-      "source_headlines": [
-        "Fathom Holdings Inc. Discloses Debt Default, Nasdaq Delisting Notice, and Executive Departure"
-      ],
-      "source_headline": "Fathom Holdings Inc. Discloses Debt Default, Nasdaq Delisting Notice, and Executive Departure",
-      "source_url": "https://www.nasdaq.com/articles/fathom-holdings-inc-discloses-debt-default-nasdaq-delisting-notice-and-executive-departure",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T22:28:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T23:23:56Z",
-      "updated_at": "2026-12-04T23:23:56Z",
-      "decay_at": "2026-12-06T10:28:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-9f47945c8197",
       "idea_version": "IDEAV-bda512d0008fa686",
       "idea_version_started_at": "2026-12-06T03:23:44Z",
@@ -287830,77 +287760,6 @@
       "surfaced_at": "2026-12-06T00:37:10Z",
       "updated_at": "2026-12-06T00:37:10Z",
       "decay_at": "2026-12-07T12:21:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-8ce0d29dfa32",
-      "idea_version": "IDEAV-58a17352734571e7",
-      "idea_version_started_at": "2026-12-04T23:43:57Z",
-      "ticker": "PATH",
-      "company": "UiPath Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "UiPath issued Q4 revenue guidance below market expectations, pointing to slowing enterprise adoption and revenue growth deceleration.",
-      "why_now": "Guidance miss disclosed after market close on December 4, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0c2b7c0e0d3d"
-      ],
-      "primary_source_event_id": "EVT-0c2b7c0e0d3d",
-      "source_headlines": [
-        "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations"
-      ],
-      "source_headline": "Stock Market Today, Dec. 4: UiPath Falls After Fourth-Quarter Revenue Guidance Misses Expectations",
-      "source_url": "https://www.nasdaq.com/articles/stock-market-today-dec-4-uipath-falls-after-fourth-quarter-revenue-guidance-misses",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T23:10:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T23:23:56Z",
-      "updated_at": "2026-12-04T23:43:57Z",
-      "decay_at": "2026-12-06T11:10:03Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -290331,9 +290190,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 551,
     "shown_count": 498,
-    "hidden_count": 55,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -290341,23 +290200,23 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 276,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 24
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2409,
-      "oldest_retained_at": "2026-11-11T13:30:43Z",
+      "evicted_count": 2411,
+      "oldest_retained_at": "2026-11-11T20:37:00Z",
       "side_counts": {
         "long": {
           "evicted_count": 1524,
           "oldest_retained_at": "2026-11-15T07:52:55Z"
         },
         "short": {
-          "evicted_count": 887,
-          "oldest_retained_at": "2026-11-11T13:30:43Z"
+          "evicted_count": 889,
+          "oldest_retained_at": "2026-11-11T20:37:00Z"
         }
       }
     },
@@ -294422,8 +294281,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-06T11:10:03Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-07T23:24:00Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -294495,8 +294354,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-06T10:28:53Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-07T23:24:00Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
