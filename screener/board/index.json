@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T03:04:05Z",
+  "generated_at": "2026-12-07T03:08:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -1633,6 +1633,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-133",
+      "headline": "StanChart Outage Persists as Security Measures Put in Place",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/stanchart-restores-mobile-banking-services-after-major-outage",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T02:09:54Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Standard Chartered is experiencing a persistent service outage due to security measures, impacting operational stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Standard Chartered is experiencing a persistent service outage due to security measures, impacting operational stability.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Standard Chartered",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-097",
       "headline": "Russian hacking ring claims responsibility for Woolworths data breach",
       "headline_en": null,
@@ -1829,6 +1879,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-134",
+      "headline": "ABL Bio wins FDA fast track for acral melanoma drug candidate",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10961286",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T03:04:43Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "ABL Bio received FDA fast track designation for its acral melanoma drug candidate, accelerating the potential commercialization timeline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "ABL Bio received FDA fast track designation for its acral melanoma drug candidate, accelerating the potential commercialization timeline.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ABL Bio",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-106",
       "headline": "Taiwan working with US to investigate transshipment of AI servers to China",
       "headline_en": null,
@@ -1866,104 +1966,6 @@
       ],
       "issuer_linkage": "sector",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-030",
-      "headline": "비나우 ‘노크’, 론칭 1년 만에 매출 100억 원 달성",
-      "headline_en": "B-Now 'Knock' achieves 10 billion KRW in revenue within 1 year of launch",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283004",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "B-Now's 'Knock' platform achieved 10 billion KRW in revenue within one year of launch.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "B-Now's 'Knock' platform achieved 10 billion KRW in revenue within one year of launch.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "B-Now",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-108",
-      "headline": "Hackerangriffe: Cyberangriff verzögert IPO des japanischen Unternehmens WHI",
-      "headline_en": "Hacker attacks: Cyberattack delays IPO of Japanese company WHI",
-      "url": "https://www.handelsblatt.com/finanzen/maerkte/aktien/hackerangriffe-cyberangriff-verzoegert-ipo-des-japanischen-unternehmens-whi/100275513.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T02:16:49Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "A cyberattack has delayed the IPO of Japanese company WHI, creating uncertainty for investors and operational disruption.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "A cyberattack has delayed the IPO of Japanese company WHI, creating uncertainty for investors and operational disruption.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "WHI",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -326757,9 +326759,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 798,
-    "news_picked_today": 173,
-    "news_dropped_today": 625
+    "news_seen_today": 816,
+    "news_picked_today": 176,
+    "news_dropped_today": 640
   },
   "book_momentum": {
     "live_count": 8,
