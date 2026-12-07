@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T00:07:51Z",
+  "generated_at": "2026-12-07T00:11:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-002",
@@ -346,6 +346,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261207-019",
+      "headline": "Corporate loan rates may rise as banks pass on higher deposit costs after RBI's jumbo hike",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/banking/corporate-loan-rates-may-rise-as-banks-pass-on-higher-deposit-costs-after-rbi-repo-rate-hike-11796549602322.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T00:05:46Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Rising corporate loan rates in India following an RBI rate hike will increase borrowing costs for businesses.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "Rising corporate loan rates in India following an RBI rate hike will increase borrowing costs for businesses.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261207-016",
       "headline": "Minns willing for NSW take ‘haircut’ in mid-year budget update",
       "headline_en": null,
@@ -580,6 +623,92 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-020",
+      "headline": "Govt shifts chana sales to small millers to curb hoarding, check price rise",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/india-plans-new-chana-buffer-stock-release-playbook-to-check-food-inflation-by-preventing-hoarding-by-large-buyers-11796379026774.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T00:10:26Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "The Indian government is changing chana distribution channels to small millers to mitigate hoarding and price volatility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "The Indian government is changing chana distribution channels to small millers to mitigate hoarding and price volatility.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-018",
+      "headline": "UK watchdogs to set out rules for tokenised markets by 2028",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/uk-watchdogs-to-set-out-rules-for-tokenised-markets-by-2028-11796601764830.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T00:02:44Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "UK regulators plan to establish a framework for tokenized markets by 2028, impacting the financial services sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "UK regulators plan to establish a framework for tokenized markets by 2028, impacting the financial services sector.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -324947,7 +325076,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5744,
+    "inbox_unconsumed": 5747,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -324956,9 +325085,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 87,
-    "news_picked_today": 17,
-    "news_dropped_today": 70
+    "news_seen_today": 106,
+    "news_picked_today": 20,
+    "news_dropped_today": 86
   },
   "book_momentum": {
     "live_count": 8,
