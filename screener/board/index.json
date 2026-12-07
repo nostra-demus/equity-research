@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:03:42Z",
+  "generated_at": "2026-12-07T04:04:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-176",
@@ -283498,6 +283498,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-b72f5594ff6da7c3",
+      "idea_version_started_at": "2026-12-07T04:04:19Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A review of chip shipments causing a 5% drop in the Taiwan equity market suggests a material disruption in the semiconductor supply chain or demand outlook.",
+      "why_now": "The 5% market-wide reaction in Taiwan on December 7, 2026, serves as a leading indicator for Nvidia's own price adjustment when US markets open.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6aefdce4b8d3"
+      ],
+      "primary_source_event_id": "EVT-6aefdce4b8d3",
+      "source_headlines": [
+        "Taiwan stocks fall 5% as Nvidia reviews chip shipments"
+      ],
+      "source_headline": "Taiwan stocks fall 5% as Nvidia reviews chip shipments",
+      "source_url": "https://www.cnbctv18.com/market/taiwan-stocks-crash-5-as-nvidia-reviews-chip-shipments-20049311.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-07T03:05:31Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-02T05:07:43Z",
+      "updated_at": "2026-12-07T04:04:19Z",
+      "decay_at": "2026-12-08T15:05:31Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-887dbee70f05",
       "idea_version": "IDEAV-a179074145af6537",
       "idea_version_started_at": "2026-12-06T00:37:10Z",
@@ -285956,15 +286026,15 @@
     },
     {
       "idea_id": "IDEA-661a368ec8c5",
-      "idea_version": "IDEAV-a29fae66ffad5986",
-      "idea_version_started_at": "2026-12-07T02:25:12Z",
+      "idea_version": "IDEAV-ebd281843a511961",
+      "idea_version_started_at": "2026-12-07T04:04:19Z",
       "ticker": "9984",
       "company": "SoftBank Group",
       "exchange": "TSE",
       "direction": "short",
       "pair_with": null,
-      "reason": "SoftBank's credit default swap spreads spiking to 2009 highs due to exposure to OpenAI increases borrowing costs and puts severe pressure on its capital structure and tech asset valuations.",
-      "why_now": "Credit risk metrics breached 17-year highs on December 7, 2026.",
+      "reason": "Credit risk reaching 15-year highs due to exposure concerns regarding OpenAI suggests a potential re-rating of the company's massive debt load and investment valuation.",
+      "why_now": "Credit default swaps or risk metrics spiked to 2009 levels on December 7, 2026, indicating a live deterioration in market confidence.",
       "conviction": 65,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 45,
@@ -285984,7 +286054,6 @@
         "verified listing",
         "live liquidity",
         "dated catalyst",
-        "priced-in risk",
         "independent confirmation",
         "live price, liquidity, and consensus"
       ],
@@ -285997,22 +286066,22 @@
         "basis": "not_enough_outcomes",
         "evidenceIds": []
       },
-      "priced_in": "priced",
+      "priced_in": "room",
       "thesis_type": "balance_sheet_survival",
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-35802d3b34bd"
+        "EVT-8e65a254465c"
       ],
-      "primary_source_event_id": "EVT-35802d3b34bd",
+      "primary_source_event_id": "EVT-8e65a254465c",
       "source_headlines": [
-        "SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns"
+        "SoftBank credit risk hits highest since 2009 on OpenAI concerns"
       ],
-      "source_headline": "SoftBank Credit Risk Hits Highest Since 2009 on OpenAI Concerns",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/softbank-credit-risk-hits-highest-since-2009-on-openai-woes",
-      "source_name": "Bloomberg",
+      "source_headline": "SoftBank credit risk hits highest since 2009 on OpenAI concerns",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/07/companies/softbank-credit-risk-highest/",
+      "source_name": "The Japan Times",
       "materiality_max": 90,
-      "newest_source_at": "2026-12-07T01:50:16Z",
+      "newest_source_at": "2026-12-07T03:16:00Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -286020,8 +286089,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-07T02:25:12Z",
-      "updated_at": "2026-12-07T02:25:12Z",
-      "decay_at": "2026-12-08T13:50:16Z",
+      "updated_at": "2026-12-07T04:04:19Z",
+      "decay_at": "2026-12-08T15:16:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -286965,83 +287034,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": false
-    },
-    {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-3856f297e94534ae",
-      "idea_version_started_at": "2026-12-04T23:08:39Z",
-      "ticker": "NVDA",
-      "company": "NVIDIA Corp",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has disclosed material weaknesses in internal controls and delayed its 10-Q filing, creating significant uncertainty regarding the integrity of its financial reporting.",
-      "why_now": "The NT 10-Q filing and subsequent news reports confirming the delay and internal control issues were released on 2026-12-04.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 88,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5627924ab730",
-        "EVT-47a78f6f100e",
-        "EVT-3bb1b493b6de",
-        "EVT-9a083218f588",
-        "EVT-28488397fc39",
-        "EVT-7f8e72822aff"
-      ],
-      "primary_source_event_id": "EVT-5627924ab730",
-      "source_headlines": [
-        "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
-        "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
-        "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
-        "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls"
-      ],
-      "source_headline": "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
-      "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T22:32:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-02T05:07:43Z",
-      "updated_at": "2026-12-04T23:08:39Z",
-      "decay_at": "2026-12-06T10:32:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     },
     {
       "idea_id": "IDEA-b014adfcf2af",
@@ -288391,77 +288383,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-646fec0a2bcb",
-      "idea_version": "IDEAV-b34f0e801bee57f7",
-      "idea_version_started_at": "2026-12-04T14:09:21Z",
-      "ticker": "GPMT",
-      "company": "Granite Point Mortgage Trust Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The receipt of a delisting notice from the NYSE and the transition to OTC trading signals severe distress and likely liquidity impairment for shareholders.",
-      "why_now": "The delisting notice was announced on December 4, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2983ebb33359"
-      ],
-      "primary_source_event_id": "EVT-2983ebb33359",
-      "source_headlines": [
-        "Granite Point Mortgage Trust Inc. Receives NYSE Delisting Notice and Announces OTC Trading Transition"
-      ],
-      "source_headline": "Granite Point Mortgage Trust Inc. Receives NYSE Delisting Notice and Announces OTC Trading Transition",
-      "source_url": "https://www.nasdaq.com/articles/granite-point-mortgage-trust-inc-receives-nyse-delisting-notice-and-announces-otc-trading",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-04T03:48:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T14:09:21Z",
-      "updated_at": "2026-12-04T14:09:21Z",
-      "decay_at": "2026-12-05T15:48:36Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-5e9553127804",
       "idea_version": "IDEAV-d40ee64aa42e60d1",
       "idea_version_started_at": "2026-12-05T02:54:16Z",
@@ -289725,9 +289646,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 536,
+    "total_count": 534,
     "shown_count": 498,
-    "hidden_count": 38,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
         "total_count": 268,
@@ -289735,23 +289656,23 @@
         "hidden_count": 18
       },
       "short": {
-        "total_count": 270,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 18
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2401,
-      "oldest_retained_at": "2026-11-11T07:18:30Z",
+      "evicted_count": 2402,
+      "oldest_retained_at": "2026-11-11T10:03:12Z",
       "side_counts": {
         "long": {
           "evicted_count": 1520,
           "oldest_retained_at": "2026-11-15T06:30:00Z"
         },
         "short": {
-          "evicted_count": 883,
-          "oldest_retained_at": "2026-11-11T07:18:30Z"
+          "evicted_count": 884,
+          "oldest_retained_at": "2026-11-11T10:03:12Z"
         }
       }
     },
@@ -291872,86 +291793,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-50f379c78b21",
-        "idea_version": "IDEAV-3856f297e94534ae",
-        "idea_version_started_at": "2026-12-04T23:08:39Z",
-        "ticker": "NVDA",
-        "company": "NVIDIA Corp",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has disclosed material weaknesses in internal controls and delayed its 10-Q filing, creating significant uncertainty regarding the integrity of its financial reporting.",
-        "why_now": "The NT 10-Q filing and subsequent news reports confirming the delay and internal control issues were released on 2026-12-04.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 88,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 10,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5627924ab730",
-          "EVT-47a78f6f100e",
-          "EVT-3bb1b493b6de",
-          "EVT-9a083218f588",
-          "EVT-28488397fc39",
-          "EVT-7f8e72822aff"
-        ],
-        "primary_source_event_id": "EVT-5627924ab730",
-        "source_headlines": [
-          "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
-          "Nvidia delays 10-Q report, investigates ex-sales chief for relationship with customer",
-          "Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls",
-          "Nvidia Misses Key SEC Filing Deadline, Cites “Material Weakness” in Internal Controls"
-        ],
-        "source_headline": "NT 10-Q - NVIDIA CORP (0001045810) (Filer)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index.htm",
-        "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-04T22:32:50Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T05:07:43Z",
-        "updated_at": "2026-12-04T23:08:39Z",
-        "decay_at": "2026-12-06T10:32:50Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-06T10:32:50Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-633a10107fb3",
         "idea_version": "IDEAV-978fb2b982351070",
         "idea_version_started_at": "2026-12-04T23:23:56Z",
@@ -292614,8 +292455,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-05T15:48:36Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-07T04:04:27Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -326804,12 +326645,85 @@
         "archived_at": "2026-11-15T00:38:37Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-ce779af9c495",
+        "idea_version": "IDEAV-fc37c86125c08e57",
+        "idea_version_started_at": "2026-11-11T23:47:52Z",
+        "ticker": "LCID",
+        "company": "Lucid Group",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A vehicle recall combined with product delays and the explicit need for further share sales to survive 2027 highlights severe liquidity and operational risks.",
+        "why_now": "The negative operational updates were reported on 2026-11-11, underscoring the ongoing cash burn and survival risk.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-03b0ed5c4713"
+        ],
+        "primary_source_event_id": "EVT-03b0ed5c4713",
+        "source_headlines": [
+          "Lucid Recalled 4,400 Gravity SUVs, Delayed the Cosmos, and Is \"Buying Time.\" Here's How Many Shares It Needs to Sell to Survive 2027."
+        ],
+        "source_headline": "Lucid Recalled 4,400 Gravity SUVs, Delayed the Cosmos, and Is \"Buying Time.\" Here's How Many Shares It Needs to Sell to Survive 2027.",
+        "source_url": "https://www.fool.com/investing/2026/11/11/lucid-recalled-4400-gravity-suvs-delayed-the-cosmo/?source=iedfolrf0000001",
+        "source_name": "The Motley Fool",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-11T20:05:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-09T22:47:11Z",
+        "updated_at": "2026-11-11T23:47:52Z",
+        "decay_at": "2026-11-13T08:05:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-14T20:09:37Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 2992,
-    "live_count": 54,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
