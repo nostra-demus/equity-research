@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T02:48:42Z",
+  "generated_at": "2026-12-07T02:54:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261207-054",
@@ -291,6 +291,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261207-128",
+      "headline": "Warburg Pincus Withdraws $1.5 Billion Offer for Australia’s Ingenia",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/warburg-pincus-withdraws-1-5-billion-offer-for-australias-ingenia-51e5e4ba?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T02:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
+      "prelim_note": "Warburg Pincus withdrew a $1.5 billion acquisition offer for Ingenia, ending a potential M&A deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Warburg Pincus withdrew a $1.5 billion acquisition offer for Ingenia, ending a potential M&A deal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ingenia Communities Group",
+          "ticker": "INA",
+          "listing_country": "AU"
+        },
+        {
+          "name": "Warburg Pincus",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1911,55 +1965,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261207-069",
-      "headline": "Multi-currency mobile wallet iChange hit by cyber breach; card services remain down",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/multi-currency-mobile-wallet-ichange-hit-by-cyber-breach-card-services-remain-down",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T01:20:00Z",
-      "sweep_file": "screener/inbox/2026-12-07_sweep.json",
-      "prelim_note": "A cyber breach causing service outages at a financial services firm creates operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "A cyber breach causing service outages at a financial services firm creates operational and reputational risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "iChange",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -326752,9 +326757,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 741,
-    "news_picked_today": 160,
-    "news_dropped_today": 581
+    "news_seen_today": 756,
+    "news_picked_today": 165,
+    "news_dropped_today": 591
   },
   "book_momentum": {
     "live_count": 8,
