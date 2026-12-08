@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-08T11:43:22Z",
+  "generated_at": "2026-12-08T11:46:28Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261208-402",
+      "headline": "CHINA RES LAND CR LAND N2902 CR LAND N2910 CR LAND N2811 CR LAND N3011-R (01109 05786 05819 40005 85095): PROPOSED INCREASE IN AUTHORISED SHARE CAPITAL AND PROPOSED RIGHTS ISSUE ON THE BASIS OF FIFTEEN (15) RIGHTS SHARES FOR ONE HUNDRED (100) SHARES HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120801147.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T11:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "China Resources Land announced a rights issue, which is dilutive to existing shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "China Resources Land announced a rights issue, which is dilutive to existing shareholders.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Resources Land",
+          "ticker": "01109",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261208-342",
       "headline": "BOSS ZHIPIN-W (02076): INSIDE INFORMATION PROPOSED OFFERING OF APPROXIMATELY US$480 MILLION CONVERTIBLE SENIOR NOTES AND CONCURRENT DELTA REPURCHASE",
@@ -498,6 +547,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-408",
+      "headline": "Johnson & Johnson (JNJ) Sees 8% Earnings Growth, 5% to 6% Sales Rise in 2027",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-08/johnson-johnson-jnj-sees-8-earnings-growth-5-to-6-sales-rise-in-2027",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T11:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Johnson & Johnson provided 2027 guidance of 8% earnings growth and 5-6% sales growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Johnson & Johnson provided 2027 guidance of 8% earnings growth and 5-6% sales growth.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Johnson & Johnson",
+          "ticker": "JNJ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1922,105 +2020,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-281",
-      "headline": "Fortis plans acquisitions, greenfield hospitals after ₹2,000 crore IHH infusion",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/videos/business/fortis-gleneagles-acquisition-12000-beds-2032-ihh-stake-expansion-20050415.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T06:09:51Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Fortis Healthcare confirmed a ₹2,000 crore capital infusion from IHH to fund acquisitions and new hospitals.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Fortis Healthcare confirmed a ₹2,000 crore capital infusion from IHH to fund acquisitions and new hospitals.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fortis Healthcare Ltd",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-259",
-      "headline": "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/chemplast-sanmar-share-price-to-exit-commodity-chemicals-business-acquire-stake-in-cabot-sanmar-20050125.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T05:21:20Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Chemplast Sanmar shares rose 14% following the announcement of a significant Rs 1,600 crore restructuring plan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Chemplast Sanmar shares rose 14% following the announcement of a significant Rs 1,600 crore restructuring plan.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Chemplast Sanmar",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328930,9 +328929,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 143930,
-    "news_picked_today": 752,
-    "news_dropped_today": 10686
+    "news_seen_today": 146666,
+    "news_picked_today": 759,
+    "news_dropped_today": 10703
   },
   "book_momentum": {
     "live_count": 8,
