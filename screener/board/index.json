@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T19:35:00Z",
+  "generated_at": "2026-12-08T19:39:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-449",
@@ -744,6 +744,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-938",
+      "headline": "Autoindustrie: Volkswagen will kurzfristig rund 7500 Stellen abbauen und senkt die Umsatzprognose für 2026",
+      "headline_en": "Automotive industry: Volkswagen to cut around 7,500 jobs in the short term and lower its 2026 revenue guidance.",
+      "url": "https://www.handelsblatt.com/unternehmen/dienstleister/auto-volkswagen-will-kurzfristig-7500-jobs-abbauen-umsatzprognose-sinkt/100276145.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T18:37:27Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Volkswagen cuts 2026 revenue guidance and cuts 7,500 jobs near-term, reducing earnings visibility and signaling operational contraction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Volkswagen cuts 2026 revenue guidance and cuts 7,500 jobs near-term, reducing earnings visibility and signaling operational contraction.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 87,
+      "rank_factors": {
+        "materiality": 87,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volkswagen",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1946,55 +1996,6 @@
       "companies": [
         {
           "name": "Eli Lilly",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-926",
-      "headline": "AT&T Shares Slip on Tepid Subscriber-Growth Forecasts",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-08/at-t-shares-slip-on-tepid-subscriber-growth-forecasts",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T14:37:45Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "AT&T shares declined following tepid subscriber-growth forecasts, signaling a potential miss in analyst expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AT&T shares declined following tepid subscriber-growth forecasts, signaling a potential miss in analyst expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AT&T",
           "ticker": null,
           "listing_country": "US"
         }
@@ -329202,9 +329203,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 369868,
-    "news_picked_today": 1740,
-    "news_dropped_today": 16874
+    "news_seen_today": 371936,
+    "news_picked_today": 1764,
+    "news_dropped_today": 16922
   },
   "book_momentum": {
     "live_count": 8,
