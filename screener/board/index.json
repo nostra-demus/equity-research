@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:17:44Z",
+  "generated_at": "2026-12-08T03:23:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-130",
@@ -1816,6 +1816,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-177",
+      "headline": "COMAC secures orders for 250 planes at 16th Airshow China",
+      "headline_en": null,
+      "url": "https://news.cgtn.com/news/2026-12-08/COMAC-secures-orders-for-250-planes-at-16th-Airshow-China-1SGzWgZdklO/p.html?UTM_Source=cgtn&UTM_Medium=rss&UTM_Campaign=Business",
+      "source_name": "CGTN Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T02:04:46Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "COMAC secures 250 aircraft orders at Airshow China, a material addition to future revenue backlog and near-term capacity utilization expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "COMAC secures 250 aircraft orders at Airshow China, a material addition to future revenue backlog and near-term capacity utilization expectations.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "COMAC",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-143",
       "headline": "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report",
       "headline_en": null,
@@ -1959,56 +2009,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-145",
-      "headline": "AGILE GROUP (03383): TRADING HALT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800211.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T02:03:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Agile Group has requested a trading halt on the HKEX pending an announcement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Agile Group has requested a trading halt on the HKEX pending an announcement.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Agile Group Holdings Limited",
-          "ticker": "3383",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329123,9 +329123,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1572,
-    "news_picked_today": 231,
-    "news_dropped_today": 988
+    "news_seen_today": 1629,
+    "news_picked_today": 234,
+    "news_dropped_today": 1004
   },
   "book_momentum": {
     "live_count": 8,
