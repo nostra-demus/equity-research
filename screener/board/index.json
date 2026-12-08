@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T22:34:52Z",
+  "generated_at": "2026-12-08T22:38:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-939",
@@ -942,6 +942,106 @@
           "name": "JBM HEALTHCARE",
           "ticker": "02161",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-993",
+      "headline": "Synopsys Reports Strong Q4 Results, Guides Q1 Above Estimates",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/earnings/26/12/63979884/snps-q4-26-earnings",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T22:10:31Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Company reported strong Q4 results and provided Q1 guidance above estimates.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company reported strong Q4 results and provided Q1 guidance above estimates.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Synopsys",
+          "ticker": "SNPS",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-990",
+      "headline": "Children's Place To Close All Stores After Bankruptcy",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/childrens-place-close-all-stores-after-bankruptcy",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T22:04:51Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Company is closing all stores following a bankruptcy filing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company is closing all stores following a bankruptcy filing.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Children's Place",
+          "ticker": "PLCE",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1915,104 +2015,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-688",
-      "headline": "Nvidia discloses material weaknesses, delays 10-Q",
-      "headline_en": null,
-      "url": "https://www.esgdive.com/news/nvidia-discloses-material-weaknesses-delays-10-q/876688/",
-      "source_name": "ESG Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T16:20:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Nvidia disclosed material weaknesses in internal controls and is delaying its 10-Q filing, a significant red flag.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia disclosed material weaknesses in internal controls and is delaying its 10-Q filing, a significant red flag.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-734",
-      "headline": "GQG is said to sell Adani Power shares worth $1.35 billion",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/gqg-is-said-to-sell-adani-power-shares-worth-135-billion/article71791881.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T16:11:36Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "GQG Partners is reportedly selling $1.35 billion worth of Adani Power shares.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "GQG Partners is reportedly selling $1.35 billion worth of Adani Power shares.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Power",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329142,9 +329144,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 388118,
-    "news_picked_today": 2194,
-    "news_dropped_today": 19279
+    "news_seen_today": 388903,
+    "news_picked_today": 2204,
+    "news_dropped_today": 19293
   },
   "book_momentum": {
     "live_count": 8,
