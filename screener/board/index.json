@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:35:47Z",
+  "generated_at": "2026-12-08T18:44:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-449",
@@ -1354,6 +1354,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-780",
+      "headline": "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/08/toll-brothers-stock-tanks-nearly-10-as-it-sees-up-to-19-fewer-home-sales-next-year/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T16:07:17Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Toll Brothers stock dropped nearly 10% following a guidance cut projecting up to 19% fewer home sales.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Toll Brothers stock dropped nearly 10% following a guidance cut projecting up to 19% fewer home sales.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Toll Brothers",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-738",
       "headline": "Ultra-luxury living in Pali Hill: Puravankara to build ₹2,700-crore housing project in Mumbai; check amenities",
       "headline_en": null,
@@ -1956,56 +2005,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-221",
-      "headline": "Indian carrier SpiceJet's auditor quits, flights grounded as Iran war takes a toll",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/08/india-airline-grounded-iran-war-spicejet.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T04:48:03Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "SpiceJet's auditor resigned and flights are grounded amid Iran war, raising operational and solvency concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet's auditor resigned and flights are grounded amid Iran war, raising operational and solvency concerns.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "executive_exit",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329208,9 +329207,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 356162,
-    "news_picked_today": 1338,
-    "news_dropped_today": 15572
+    "news_seen_today": 358431,
+    "news_picked_today": 1388,
+    "news_dropped_today": 15714
   },
   "book_momentum": {
     "live_count": 8,
