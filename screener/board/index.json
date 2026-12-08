@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-08T00:02:18Z",
+  "generated_at": "2026-12-08T00:07:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261208-011",
+      "headline": "JBM HEALTHCARE (02161): UPDATE ON THE PROPOSED SPIN-OFF AND SEPARATE LISTING OF JPJ (TCM) LIMITED ON THE MAIN BOARD OF THE STOCK EXCHANGE PUBLICATION OF PROSPECTUS BY JPJ AND EXPECTED SIZE OF THE GLOBAL OFFERING AND THE OFFER PRICE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800091.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "JBM Healthcare announced the prospectus and pricing details for the spin-off and separate listing of JPJ (TCM) Limited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JBM Healthcare announced the prospectus and pricing details for the spin-off and separate listing of JPJ (TCM) Limited.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JBM HEALTHCARE",
+          "ticker": "02161",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261208-009",
       "headline": "Stock Crash: Texas-based driller sinks 36% after $2 billion shale assets deal",
@@ -92,6 +141,55 @@
           "name": "A24",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-013",
+      "headline": "Empty chairs at SpiceJet: auditor exit puts governance lapses in focus",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/spicejet-crisis-cfo-auditor-missing-financials-11796633992465.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:00:53Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "SpiceJet is facing governance scrutiny following the resignation of its auditor.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SpiceJet is facing governance scrutiny following the resignation of its auditor.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -198,6 +296,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-021",
+      "headline": "International Money Express, Inc. Announces Executive Departures",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/international-money-express-inc-announces-executive-departures",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T23:49:08Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Executive departures can signal internal instability or strategic shifts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Executive departures can signal internal instability or strategic shifts.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "International Money Express, Inc.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-015",
+      "headline": "Nvidia Gave China Assurances to Win Approval to Buy Israeli Firm",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-gave-china-assurances-to-win-approval-to-buy-israeli-firm",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T23:44:44Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Nvidia provided assurances to Chinese regulators to secure approval for the acquisition of an Israeli firm.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Nvidia provided assurances to Chinese regulators to secure approval for the acquisition of an Israeli firm.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-001",
       "headline": "JIHONG CO (02603): (1)PROPOSED GRANT OF GENERAL MANDATE TO REPURCHASE H SHARES;(2)PROPOSED CHANGE IN PURPOSE OF CERTAIN REPURCHASED A SHARES AND THEIR CANCELLATION AND REDUCTION OF COMPANY'S REGISTERED CAPITAL;(3)PROPOSED CHANGE OF COMPANY'S REGISTERED CAPITAL AND AMENDMENTS TO ITS ARTICLES OF ASSOCIATION;(4)PROPOSED ESTIMATED GUARANTEE AMOUNT PROVIDED FOR FINANCING AND PERFORMANCE BY CONTROLLED SUBSIDIARIES IN 2027;(5)PROPOSED ESTIMATED ORDINARY RELATED PARTY TRANS",
       "headline_en": null,
@@ -243,6 +439,104 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-016",
+      "headline": "SDF: Becoming a substantial holder",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SDF?key=2924-03172186-2A1715896",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T00:01:50Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Disclosure of a substantial holder in the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "Disclosure of a substantial holder in the company.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SDF",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-018",
+      "headline": "AX1: Change in substantial holding",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AX1?key=2924-03172183-2A1715895",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-07T23:59:55Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Disclosure of a change in substantial holding.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "Disclosure of a change in substantial holding.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AX1",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -297,6 +591,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-017",
+      "headline": "CWY: Becoming a substantial holder",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CWY?key=2924-03172185-3A708499",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T00:01:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Disclosure of a substantial holder in the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "Disclosure of a substantial holder in the company.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CWY",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-019",
+      "headline": "INA: Becoming a substantial holder",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.INA?key=2924-03172182-2A1715894",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-07T23:59:10Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Disclosure of a substantial holder in the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "Disclosure of a substantial holder in the company.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "INA",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-004",
       "headline": "MMG (01208): CONNECTED TRANSACTION - PROVISION OF DETAILED ENGINEERING SERVICES FOR THE RELOCATION OF THE PRIMARY CRUSHER SERVICES AGREEMENT",
       "headline_en": null,
@@ -346,6 +738,153 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-020",
+      "headline": "PRF Technologies Ltd. Amends Proxy Agenda for December 21, 2026 Meeting Following Court Order",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/prf-technologies-ltd-amends-proxy-agenda-december-21-2026-meeting-following-court-order",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T23:49:09Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Court-ordered amendment to proxy agenda indicates legal/governance friction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Court-ordered amendment to proxy agenda indicates legal/governance friction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PRF Technologies Ltd.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-022",
+      "headline": "Nvidia’s $25m donation to White House ballroom ‘bears every hallmark of a pay-to-play scheme’, Democratic senator says - live",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/us-news/live/2026/dec/07/chuck-schumer-jd-vance-iran-war-politics-latest-news-updates",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-07T23:43:34Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Political scrutiny regarding a $25m donation creates reputational and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "Political scrutiny regarding a $25m donation creates reputational and regulatory risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-014",
+      "headline": "Air India names former SIA executive Balagopal Kunduvara as next group CFO: Memo",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/air-india-names-former-sia-executive-balagopal-kunduvara-as-next-group-cfo-memo",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Air India appointed a new group CFO, a key leadership change for the airline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Air India appointed a new group CFO, a key leadership change for the airline.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Air India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-010",
       "headline": "Qatar LNG Squeeze to Extend into 2029",
       "headline_en": null,
@@ -389,6 +928,98 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-012",
+      "headline": "Naughty Ventures Corp. Announces Change of Auditor | BADVF Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/BADVF/naughty-ventures-corp-announces-change-of-hwjijhnckco3.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-08T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Naughty Ventures Corp. announced a change of auditor, which often signals potential governance or accounting concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "Naughty Ventures Corp. announced a change of auditor, which often signals potential governance or accounting concerns.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "executive_exit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Naughty Ventures Corp.",
+          "ticker": "BADVF",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-024",
+      "headline": "Kuwait now rated as a 'closed' country in latest civic rights rankings",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/news/kuwait-now-rated-closed-country-latest-civic-rights",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:02:52Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Downgrade in civic rights ranking increases country-level risk profile.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 46,
+      "triage_reason": "Downgrade in civic rights ranking increases country-level risk profile.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
+      "rank_factors": {
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-002",
       "headline": "UNIVERSAL TECH (01026): GENERAL MANDATES TO ISSUE NEW SHARES AND BUY-BACK SHARES, RE-ELECTION OF DIRECTORS, RE-APPOINTMENT OF AUDITOR, PROPOSED ADOPTION OF NEW ARTICLES OF ASSOCIATION, AND NOTICE OF ANNUAL GENERAL MEETING",
       "headline_en": null,
@@ -423,6 +1054,49 @@
       },
       "event_types": [],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-023",
+      "headline": "Embryo research limit should be extended to 30 days, says UK bioethics body",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/49e2d81c-a324-47c6-9d10-ab733a393986?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:01:05Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Bioethics recommendation for research limits, potential long-term sector impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 41,
+      "triage_reason": "Bioethics recommendation for research limits, potential long-term sector impact.",
+      "region": "GB",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 30,
+      "rank_factors": {
+        "materiality": 30,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -327839,7 +328513,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5776,
+    "inbox_unconsumed": 5790,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -327848,9 +328522,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 0,
-    "news_picked_today": 0,
-    "news_dropped_today": 0
+    "news_seen_today": 113,
+    "news_picked_today": 24,
+    "news_dropped_today": 89
   },
   "book_momentum": {
     "live_count": 8,
