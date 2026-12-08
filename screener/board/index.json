@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:12:46Z",
+  "generated_at": "2026-12-08T00:15:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-011",
@@ -389,6 +389,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-025",
+      "headline": "Malaysia’s $2 Billion Hydrogen Plant Scrapped After Subsidy Miss",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-08/malaysia-s-2-billion-hydrogen-plant-scrapped-after-subsidy-miss",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Malaysia scrapped a $2B hydrogen-plant capex due to subsidy failure; reduces energy-sector investment and climate-transition capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 79,
+      "triage_reason": "Malaysia scrapped a $2B hydrogen-plant capex due to subsidy failure; reduces energy-sector investment and climate-transition capacity.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 56,
+      "rank_factors": {
+        "materiality": 56,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 14,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -972,6 +1015,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-026",
+      "headline": "Seoul stocks open sharply lower on lingering AI woes sparked by Nvidia",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261208001400320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:04:10Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Seoul stocks opened sharply lower on lingering Nvidia-driven AI sector weakness; confirms semiconductor and AI-sector momentum reversal affecting valuations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "Seoul stocks opened sharply lower on lingering Nvidia-driven AI sector weakness; confirms semiconductor and AI-sector momentum reversal affecting valuations.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 59,
+      "rank_factors": {
+        "materiality": 59,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 11,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328653,7 +328739,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5790,
+    "inbox_unconsumed": 5792,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -328662,9 +328748,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 143,
-    "news_picked_today": 24,
-    "news_dropped_today": 113
+    "news_seen_today": 149,
+    "news_picked_today": 26,
+    "news_dropped_today": 117
   },
   "book_momentum": {
     "live_count": 8,
