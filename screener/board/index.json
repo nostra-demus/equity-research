@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T09:46:43Z",
+  "generated_at": "2026-12-08T09:54:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -1563,6 +1563,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-313",
+      "headline": "VPOWER GROUP (01608): INSIDE INFORMATION - UPDATE ON THE PROPOSED RESTRUCTURING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800708.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T09:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "VPower Group is providing an update on its proposed restructuring, which is a material event for its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "VPower Group is providing an update on its proposed restructuring, which is a material event for its capital structure.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VPower Group",
+          "ticker": "01608",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-192",
       "headline": "Bharat Forge-Led Consortium Beats Tata, L&T To Win ₹15,000 Crore AMCA Project For India's Fifth-Generation Fighter Jet",
       "headline_en": null,
@@ -1965,55 +2014,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-306",
-      "headline": "Nvidia directors mull further delay in filing earnings report, Semafor says",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/nvidia-directors-mull-further-delay-in-filing-earnings-report-semafor-says-20050548.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T08:27:55Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Potential delays in filing earnings reports for a company of Nvidia's size create significant uncertainty and market concern.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Potential delays in filing earnings reports for a company of Nvidia's size create significant uncertainty and market concern.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328848,9 +328848,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 114590,
-    "news_picked_today": 540,
-    "news_dropped_today": 9386
+    "news_seen_today": 116774,
+    "news_picked_today": 550,
+    "news_dropped_today": 9520
   },
   "book_momentum": {
     "live_count": 8,
