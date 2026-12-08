@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T06:19:00Z",
+  "generated_at": "2026-12-08T06:28:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -1526,6 +1526,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-262",
+      "headline": "Bajaj Finance raises FY27 outlook on lower credit costs; Sanjiv Bajaj sees stronger growth ahead",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/bajaj-finance-fy27-outlook-credit-costs-stronger-growth-ahead-finserv-rbi-repo-rate-hike-sanjiv-bajaj-alpha-article-20050336.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T05:52:51Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Bajaj Finance raised FY27 profit outlook attributed to lower credit costs, signaling margin improvement and faster growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Bajaj Finance raised FY27 profit outlook attributed to lower credit costs, signaling margin improvement and faster growth.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bajaj Finance",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-055",
       "headline": "SCHEDULE 13D - RAYONIER ADVANCED MATERIALS INC. (0001597672) (Subject)",
       "headline_en": null,
@@ -1989,56 +2039,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-232",
-      "headline": "SUH: Amended - Drilling Intersects Copper - New Hermosa Prospect [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SUH?key=2924-03172326-6A1359520",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T05:03:16Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "SUH drilling intersects copper at new Hermosa prospect flagged price-sensitive by exchange; resource discoveries can materially reshape mining-company valuations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "SUH drilling intersects copper at new Hermosa prospect flagged price-sensitive by exchange; resource discoveries can materially reshape mining-company valuations.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SUH",
-          "ticker": "SUH",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329153,9 +329153,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 13608,
-    "news_picked_today": 366,
-    "news_dropped_today": 2720
+    "news_seen_today": 16791,
+    "news_picked_today": 376,
+    "news_dropped_today": 2782
   },
   "book_momentum": {
     "live_count": 8,
