@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:46:28Z",
+  "generated_at": "2026-12-08T11:51:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-402",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-409",
+      "headline": "SKYFAME REALTY SKYFAME B3311 SKYFAME B3311B SKYFAME B3111B SKYFAME B3211 SKYFAME B3111 (00059 05311 05379 05567 05602 05855): CLARIFICATION ANNOUNCEMENT AND CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120801127.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T11:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Skyfame Realty remains suspended from trading, indicating ongoing financial distress or regulatory issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Skyfame Realty remains suspended from trading, indicating ongoing financial distress or regulatory issues.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Skyfame Realty",
+          "ticker": "00059",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1971,55 +2020,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-287",
-      "headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/newsletters/2026-12-08/british-american-tobacco-announces-1-5-billion-share-buyback",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T07:38:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "British American Tobacco announced a 1.5 billion pound share buyback.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "British American Tobacco announced a 1.5 billion pound share buyback.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "British American Tobacco",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287255,78 +287255,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a1ee99dc56e5",
-      "idea_version": "IDEAV-a960539dc9ddab5f",
-      "idea_version_started_at": "2026-12-07T04:40:21Z",
-      "ticker": "MTS",
-      "company": "Metcash Limited",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Operating cost pressures severely impacted profitability, overriding revenue contributions from tobacco sales and compressing net margins.",
-      "why_now": "Earnings results detailing the profit slump were released on December 6, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-23b75a701019"
-      ],
-      "primary_source_event_id": "EVT-23b75a701019",
-      "source_headlines": [
-        "Metcash profit slumps on cost pressures as tobacco sales rebound"
-      ],
-      "source_headline": "Metcash profit slumps on cost pressures as tobacco sales rebound",
-      "source_url": "https://www.afr.com/companies/retail/metcash-profit-slumps-on-cost-pressures-as-tobacco-sales-rebound-20261207-p61kbb?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T23:51:39Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T04:40:21Z",
-      "updated_at": "2026-12-07T04:40:21Z",
-      "decay_at": "2026-12-08T11:51:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4c44b0276def",
       "idea_version": "IDEAV-99b033f7989b2ae0",
       "idea_version_started_at": "2026-12-07T04:25:14Z",
@@ -289186,6 +289114,78 @@
       "surfaced_at": "2026-12-06T00:37:10Z",
       "updated_at": "2026-12-06T00:37:10Z",
       "decay_at": "2026-12-07T12:21:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-a1ee99dc56e5",
+      "idea_version": "IDEAV-a960539dc9ddab5f",
+      "idea_version_started_at": "2026-12-07T04:40:21Z",
+      "ticker": "MTS",
+      "company": "Metcash Limited",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Operating cost pressures severely impacted profitability, overriding revenue contributions from tobacco sales and compressing net margins.",
+      "why_now": "Earnings results detailing the profit slump were released on December 6, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-23b75a701019"
+      ],
+      "primary_source_event_id": "EVT-23b75a701019",
+      "source_headlines": [
+        "Metcash profit slumps on cost pressures as tobacco sales rebound"
+      ],
+      "source_headline": "Metcash profit slumps on cost pressures as tobacco sales rebound",
+      "source_url": "https://www.afr.com/companies/retail/metcash-profit-slumps-on-cost-pressures-as-tobacco-sales-rebound-20261207-p61kbb?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T23:51:39Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T04:40:21Z",
+      "updated_at": "2026-12-07T04:40:21Z",
+      "decay_at": "2026-12-08T11:51:39Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -291806,9 +291806,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 543,
     "shown_count": 498,
-    "hidden_count": 44,
+    "hidden_count": 45,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -291816,9 +291816,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       }
     },
     "retention": {
@@ -291837,6 +291837,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a1ee99dc56e5",
+        "idea_version": "IDEAV-a960539dc9ddab5f",
+        "idea_version_started_at": "2026-12-07T04:40:21Z",
+        "ticker": "MTS",
+        "company": "Metcash Limited",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Operating cost pressures severely impacted profitability, overriding revenue contributions from tobacco sales and compressing net margins.",
+        "why_now": "Earnings results detailing the profit slump were released on December 6, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-23b75a701019"
+        ],
+        "primary_source_event_id": "EVT-23b75a701019",
+        "source_headlines": [
+          "Metcash profit slumps on cost pressures as tobacco sales rebound"
+        ],
+        "source_headline": "Metcash profit slumps on cost pressures as tobacco sales rebound",
+        "source_url": "https://www.afr.com/companies/retail/metcash-profit-slumps-on-cost-pressures-as-tobacco-sales-rebound-20261207-p61kbb?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T23:51:39Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-07T04:40:21Z",
+        "updated_at": "2026-12-07T04:40:21Z",
+        "decay_at": "2026-12-08T11:51:39Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-08T11:51:39Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f0b27483e753",
         "idea_version": "IDEAV-110bc1ad0926ff8d",
@@ -328831,86 +328906,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c888c8854826",
-        "idea_version": "IDEAV-3fe200bc605efdd8",
-        "idea_version_started_at": "2026-11-13T13:41:15Z",
-        "ticker": "02682",
-        "company": "Yun Lee Marine",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A formal profit warning indicates significant earnings pressure, likely driven by operational or market-specific headwinds.",
-        "why_now": "The filing was released today, November 13, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4f9245a4b232"
-        ],
-        "primary_source_event_id": "EVT-4f9245a4b232",
-        "source_headlines": [
-          "YUN LEE MARINE (02682): PROFIT WARNING"
-        ],
-        "source_headline": "YUN LEE MARINE (02682): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111300797.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-13T09:55:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-13T13:41:15Z",
-        "updated_at": "2026-11-13T13:41:15Z",
-        "decay_at": "2026-11-14T21:55:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3026,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -328929,9 +328930,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 146666,
-    "news_picked_today": 759,
-    "news_dropped_today": 10703
+    "news_seen_today": 149306,
+    "news_picked_today": 761,
+    "news_dropped_today": 10797
   },
   "book_momentum": {
     "live_count": 8,
