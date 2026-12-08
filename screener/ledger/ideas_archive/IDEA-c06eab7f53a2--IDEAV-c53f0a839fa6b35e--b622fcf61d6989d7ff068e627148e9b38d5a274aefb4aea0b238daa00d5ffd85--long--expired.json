@@ -1,0 +1,76 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-08T01:44:09Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-c06eab7f53a2",
+    "idea_version": "IDEAV-c53f0a839fa6b35e",
+    "idea_version_started_at": "2026-12-05T02:54:16Z",
+    "ticker": "CLBT",
+    "company": "Cellebrite DI Ltd.",
+    "exchange": "NASDAQ",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "long",
+    "pair_with": null,
+    "reason": "A new Schedule 13D filing indicates a significant stake acquisition or activist intent by a major shareholder, which often precedes demands for capital returns or strategic changes.",
+    "why_now": "The 13D filing was made public on December 5, 2026.",
+    "conviction": 55,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 72,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 25,
+      "impact": 15,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-9c60b2e648c0"
+    ],
+    "primary_source_event_id": "EVT-9c60b2e648c0",
+    "source_headlines": [
+      "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)"
+    ],
+    "source_headline": "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1854587/000091957426008372/0000919574-26-008372-index.htm",
+    "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+    "materiality_max": 96,
+    "newest_source_at": "2026-12-05T01:31:17Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-05T02:54:16Z",
+    "updated_at": "2026-12-05T02:54:16Z",
+    "decay_at": "2026-12-06T13:31:17Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
