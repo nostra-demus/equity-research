@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:26:28Z",
+  "generated_at": "2026-12-08T02:34:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-130",
@@ -813,6 +813,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-159",
+      "headline": "MP1: Pause in Trading [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MP1?key=2924-03172261-2A1715942",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T02:26:16Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Trading halt indicates a pending material announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Trading halt indicates a pending material announcement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaport",
+          "ticker": "MP1",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-055",
       "headline": "SCHEDULE 13D - RAYONIER ADVANCED MATERIALS INC. (0001597672) (Subject)",
       "headline_en": null,
@@ -1004,6 +1053,55 @@
       "companies": [
         {
           "name": "Toll Brothers",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-155",
+      "headline": "Albemarle Corporation Will Not Restart Kemerton Lithium Processing Operations and Expects Restructuring Charges",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/albemarle-corporation-will-not-restart-kemerton-lithium-processing-operations-and-expects",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T02:08:35Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Albemarle is ceasing operations at its Kemerton lithium plant and incurring restructuring charges, signaling a negative impact on capacity and earnings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Albemarle is ceasing operations at its Kemerton lithium plant and incurring restructuring charges, signaling a negative impact on capacity and earnings.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Albemarle Corporation",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1510,6 +1608,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-154",
+      "headline": "Nvidia lawyer says earliest China chip diversion concern he recalls likely involved Supermicro",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/08/nvidia-blocked-several-prospective-supermicro-deals-tim-teter-says.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T02:17:56Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Nvidia's legal counsel identified Supermicro in potential China chip diversion concerns, increasing regulatory and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Nvidia's legal counsel identified Supermicro in potential China chip diversion concerns, increasing regulatory and reputational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Supermicro",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-143",
       "headline": "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report",
       "headline_en": null,
@@ -1851,155 +2004,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-151",
-      "headline": "BRC Group Holdings, Inc. Publicly Files Registration Statement for Proposed Exchange Offers for Its 6.00% Senior Notes due January 2028 (Nasdaq: RILYT) and 5.25% Senior Notes due August 2028 (Nasdaq: RILYZ)",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/brc-group-holdings-inc-publicly-files-registration-statement-proposed-exchange-offers-its",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T01:18:39Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Filing of a registration statement for exchange offers on senior notes due 2028.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Filing of a registration statement for exchange offers on senior notes due 2028.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "B. Riley Financial, Inc.",
-          "ticker": "RILY",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-115",
-      "headline": "AGCO Corporation Reports November 15, 2026 Cybersecurity Incident Impacting PTx Business",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/agco-corporation-reports-november-15-2026-cybersecurity-incident-impacting-ptx-business",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T01:08:35Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "AGCO confirms cybersecurity incident impacting its PTx business line, raising operational and revenue disruption risk without disclosed outage duration or financial impact.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "AGCO confirms cybersecurity incident impacting its PTx business line, raising operational and revenue disruption risk without disclosed outage duration or financial impact.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AGCO Corporation",
-          "ticker": "AGCO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-112",
-      "headline": "Skillful Craftsman Education Technology Limited Enters into Third Amendment Agreement to Extend Promissory Note Maturity Date",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/skillful-craftsman-education-technology-limited-enters-third-amendment-agreement-extend",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:58:29Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Company extended the maturity date of a promissory note, suggesting liquidity constraints.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Company extended the maturity date of a promissory note, suggesting liquidity constraints.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Skillful Craftsman Education Technology Limited",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329114,9 +329118,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1109,
-    "news_picked_today": 189,
-    "news_dropped_today": 723
+    "news_seen_today": 1185,
+    "news_picked_today": 205,
+    "news_dropped_today": 759
   },
   "book_momentum": {
     "live_count": 8,
