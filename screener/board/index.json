@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:38:25Z",
+  "generated_at": "2026-12-08T00:43:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-052",
@@ -193,6 +193,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-066",
+      "headline": "Hyperscale Data Raises Exchange Offer to More than Double the Market Price; $0.34 Per Share in 12% Preferred Stock and Cash, an Approximately 124% Premium to the November 19, 2026 Closing Price",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hyperscale-data-raises-exchange-offer-more-double-market-price-034-share-12-preferred",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:19:56Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Hyperscale Data increased its exchange offer to a 124% premium, representing a significant valuation shift for shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hyperscale Data increased its exchange offer to a 124% premium, representing a significant valuation shift for shareholders.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hyperscale Data",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -549,6 +598,104 @@
           "name": "Blackwattle",
           "ticker": null,
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-065",
+      "headline": "The Bank of N.T. Butterfield & Son Limited Furnishes Unaudited Pro Forma Condensed Combined Financial Information and Risk Factors Relating to CIBC Caribbean Acquisition",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bank-nt-butterfield-son-limited-furnishes-unaudited-pro-forma-condensed-combined-financial",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:19:59Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "The Bank of N.T. Butterfield & Son is providing updated financial disclosures regarding its acquisition of CIBC Caribbean, which is a significant step in the M&A process.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "The Bank of N.T. Butterfield & Son is providing updated financial disclosures regarding its acquisition of CIBC Caribbean, which is a significant step in the M&A process.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "The Bank of N.T. Butterfield & Son Limited",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-074",
+      "headline": "USANA Health Sciences Expects To Receive Approximately $180 Million in Pre-Tax Proceeds in Connection with the Sale of Built Brands",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/usana-health-sciences-expects-receive-approximately-180-million-pre-tax-proceeds",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T00:19:58Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "USANA expects to receive 180 million USD in proceeds from a divestiture, which impacts cash flow and capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "USANA expects to receive 180 million USD in proceeds from a divestiture, which impacts cash flow and capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "USANA Health Sciences",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mid",
@@ -1809,141 +1956,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-060",
-      "headline": "Australia Arrests Citizen Over Allegedly Spying for China",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-08/australia-arrests-citizen-over-allegedly-spying-for-china",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:26:37Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "The arrest of a citizen for spying for China represents a geopolitical escalation in Australia-China relations, potentially impacting trade and diplomatic stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "The arrest of a citizen for spying for China represents a geopolitical escalation in Australia-China relations, potentially impacting trade and diplomatic stability.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-050",
-      "headline": "Trump Administration Moves to Boost Cyber Threat Reporting",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/us-news/trump-administration-moves-to-boost-cyber-threat-reporting-11796689420131.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:23:39Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "The US administration is moving to increase cyber threat reporting requirements, impacting corporate compliance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "The US administration is moving to increase cyber threat reporting requirements, impacting corporate compliance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-014",
-      "headline": "Air India names former SIA executive Balagopal Kunduvara as next group CFO: Memo",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/air-india-names-former-sia-executive-balagopal-kunduvara-as-next-group-cfo-memo",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:02:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Air India appointed a new group CFO, a key leadership change for the airline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "Air India appointed a new group CFO, a key leadership change for the airline.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Air India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287330,79 +287342,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-027063182384",
-      "idea_version": "IDEAV-8bdcaf8fc1b3a3fc",
-      "idea_version_started_at": "2026-12-06T15:37:51Z",
-      "ticker": "GOLD",
-      "company": "Barrick Gold",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The violent attack on the Reko Diq project in Pakistan creates significant operational risk and potential asset impairment for the company's major growth project.",
-      "why_now": "The attack occurred and was confirmed on December 6, 2026, creating immediate uncertainty regarding project continuity.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-11af6c876d0d",
-        "EVT-71d86170eda3"
-      ],
-      "primary_source_event_id": "EVT-11af6c876d0d",
-      "source_headlines": [
-        "Barrick Confirms Eight Fatalities In Attack On Pakistan's Reko Diq Project",
-        "Massive car bomb used at Reko Diq gold mine attack: Pakistan regional minister"
-      ],
-      "source_headline": "Barrick Confirms Eight Fatalities In Attack On Pakistan's Reko Diq Project",
-      "source_url": "https://www.nasdaq.com/articles/barrick-confirms-eight-fatalities-attack-pakistans-reko-diq-project",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T12:39:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-05T03:32:31Z",
-      "updated_at": "2026-12-06T15:37:51Z",
-      "decay_at": "2026-12-08T00:39:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-99383b893cfe",
       "idea_version": "IDEAV-eb7a36c9697de56d",
       "idea_version_started_at": "2026-12-06T14:33:48Z",
@@ -290116,6 +290055,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-027063182384",
+      "idea_version": "IDEAV-8bdcaf8fc1b3a3fc",
+      "idea_version_started_at": "2026-12-06T15:37:51Z",
+      "ticker": "GOLD",
+      "company": "Barrick Gold",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The violent attack on the Reko Diq project in Pakistan creates significant operational risk and potential asset impairment for the company's major growth project.",
+      "why_now": "The attack occurred and was confirmed on December 6, 2026, creating immediate uncertainty regarding project continuity.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-11af6c876d0d",
+        "EVT-71d86170eda3"
+      ],
+      "primary_source_event_id": "EVT-11af6c876d0d",
+      "source_headlines": [
+        "Barrick Confirms Eight Fatalities In Attack On Pakistan's Reko Diq Project",
+        "Massive car bomb used at Reko Diq gold mine attack: Pakistan regional minister"
+      ],
+      "source_headline": "Barrick Confirms Eight Fatalities In Attack On Pakistan's Reko Diq Project",
+      "source_url": "https://www.nasdaq.com/articles/barrick-confirms-eight-fatalities-attack-pakistans-reko-diq-project",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T12:39:41Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-05T03:32:31Z",
+      "updated_at": "2026-12-06T15:37:51Z",
+      "decay_at": "2026-12-08T00:39:41Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-7ef41286b1f4",
       "idea_version": "IDEAV-a08532bfc4f22bfb",
       "idea_version_started_at": "2026-12-06T15:37:51Z",
@@ -292396,9 +292408,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -292406,9 +292418,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -292427,6 +292439,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-027063182384",
+        "idea_version": "IDEAV-8bdcaf8fc1b3a3fc",
+        "idea_version_started_at": "2026-12-06T15:37:51Z",
+        "ticker": "GOLD",
+        "company": "Barrick Gold",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The violent attack on the Reko Diq project in Pakistan creates significant operational risk and potential asset impairment for the company's major growth project.",
+        "why_now": "The attack occurred and was confirmed on December 6, 2026, creating immediate uncertainty regarding project continuity.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-11af6c876d0d",
+          "EVT-71d86170eda3"
+        ],
+        "primary_source_event_id": "EVT-11af6c876d0d",
+        "source_headlines": [
+          "Barrick Confirms Eight Fatalities In Attack On Pakistan's Reko Diq Project",
+          "Massive car bomb used at Reko Diq gold mine attack: Pakistan regional minister"
+        ],
+        "source_headline": "Barrick Confirms Eight Fatalities In Attack On Pakistan's Reko Diq Project",
+        "source_url": "https://www.nasdaq.com/articles/barrick-confirms-eight-fatalities-attack-pakistans-reko-diq-project",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T12:39:41Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-05T03:32:31Z",
+        "updated_at": "2026-12-06T15:37:51Z",
+        "decay_at": "2026-12-08T00:39:41Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-08T00:39:41Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-34081ba4b67d",
         "idea_version": "IDEAV-96d62af0213b458e",
@@ -329409,86 +329497,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-32e55b08bf45",
-        "idea_version": "IDEAV-8b8557b5c9f1c918",
-        "idea_version_started_at": "2026-11-13T00:55:31Z",
-        "ticker": "FLO",
-        "company": "Flowers Foods",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a 64% plunge in Q3 profits and issued a downward revision to its full-year 2026 outlook.",
-        "why_now": "The guidance cut was announced on 2026-11-12.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-126c71a1aa8e"
-        ],
-        "primary_source_event_id": "EVT-126c71a1aa8e",
-        "source_headlines": [
-          "Flowers Foods Q3 Profit Plunges 64%; Cuts FY26 Outlook"
-        ],
-        "source_headline": "Flowers Foods Q3 Profit Plunges 64%; Cuts FY26 Outlook",
-        "source_url": "https://www.nasdaq.com/articles/flowers-foods-q3-profit-plunges-64-cuts-fy26-outlook",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-12T21:38:55Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-13T00:55:31Z",
-        "updated_at": "2026-11-13T00:55:31Z",
-        "decay_at": "2026-11-14T09:38:55Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3012,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -329507,9 +329521,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 294,
-    "news_picked_today": 63,
-    "news_dropped_today": 225
+    "news_seen_today": 311,
+    "news_picked_today": 74,
+    "news_dropped_today": 231
   },
   "book_momentum": {
     "live_count": 8,
