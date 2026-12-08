@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-233cdad20081",
-  "idea_version": "IDEAV-cee411efc9d46129",
-  "idea_version_started_at": "2026-12-07T04:25:14Z",
+  "idea_version": "IDEAV-c8f7fc1518e125f6",
+  "idea_version_started_at": "2026-12-08T07:50:33Z",
   "ticker": "WOW",
-  "company": "Woolworths Group",
+  "company": "Woolworths Group Ltd",
   "exchange": "ASX",
   "ticker_verified": false,
   "listing_verified": false,
@@ -11,19 +11,19 @@
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "Customer data exposure on the dark web damages consumer trust and incurs remediation expenses as well as potential regulatory penalties.",
-  "why_now": "Disclosed on December 7, 2026, initiating immediate reputational and compliance risks.",
-  "conviction": 65,
+  "reason": "Repeated cybersecurity incidents and the resulting shutdown of online shopping operations will likely lead to immediate revenue loss and significant remediation costs.",
+  "why_now": "The company confirmed a second cyberattack and subsequent online platform shutdown on 2026-12-08.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
-    "evidence": 14,
+    "evidence": 25,
     "impact": 19,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 0,
+    "corroboration": 7,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -49,17 +48,19 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-5e7845ef566a"
+    "EVT-140166212239",
+    "EVT-1ed666d7e782"
   ],
-  "primary_source_event_id": "EVT-5e7845ef566a",
+  "primary_source_event_id": "EVT-140166212239",
   "source_headlines": [
-    "Woolworths customer data available on dark web after major breach"
+    "WOW: Woolworths investigating further cyber security incident [price-sensitive]",
+    "Woolworths Shuts Online Shopping After Second Cyberattack"
   ],
-  "source_headline": "Woolworths customer data available on dark web after major breach",
-  "source_url": "https://www.afr.com/companies/retail/russian-hacking-ring-claims-responsibility-for-woolworths-data-breach-20261207-p61kdm?ref=rss&utm_medium=rss&utm_source=rss_feed",
-  "source_name": "Australian Financial Review",
-  "materiality_max": 92,
-  "newest_source_at": "2026-12-07T03:46:17Z",
+  "source_headline": "WOW: Woolworths investigating further cyber security incident [price-sensitive]",
+  "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WOW?key=2924-03172292-2A1715955",
+  "source_name": "ASX (Australia Exchange Filing)",
+  "materiality_max": 95,
+  "newest_source_at": "2026-12-08T03:58:32Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +68,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-07T00:23:46Z",
-  "updated_at": "2026-12-07T04:25:14Z",
-  "decay_at": "2026-12-08T15:46:17Z",
+  "updated_at": "2026-12-08T07:50:33Z",
+  "decay_at": "2026-12-09T15:58:32Z",
   "status": "live",
   "promoted_signal_id": null
 }
