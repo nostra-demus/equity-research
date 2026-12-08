@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T23:16:59Z",
+  "generated_at": "2026-12-08T23:23:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-939",
@@ -1247,6 +1247,106 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-1060",
+      "headline": "Lululemon To Exit Footwear Business; Q3 Revenue Falls 9%",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/lululemon-exit-footwear-business-q3-revenue-falls-9",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T21:39:50Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Lululemon reported a 9% revenue decline and announced an exit from its footwear business.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lululemon reported a 9% revenue decline and announced an exit from its footwear business.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lululemon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-1065",
+      "headline": "Lululemon plots footwear exit as revenue plummets 9%",
+      "headline_en": null,
+      "url": "https://www.retaildive.com/news/lululemon-exits-footwear-q3-sales-plummet/876752/",
+      "source_name": "Retail Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T21:38:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Lululemon is exiting its footwear business following a 9% revenue drop.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lululemon is exiting its footwear business following a 9% revenue drop.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lululemon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-964",
       "headline": "Lululemon cuts annual revenue forecast, plans to exit footwear business",
       "headline_en": null,
@@ -1895,105 +1995,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-636",
-      "headline": "Autoindustrie: Volkswagen will kurzfristig rund 7500 Stellen abbauen und senkt Umsatzprognose für 2026",
-      "headline_en": "Auto industry: Volkswagen plans to cut around 7500 jobs in the short term and lowers revenue forecast for 2026",
-      "url": "https://www.handelsblatt.com/unternehmen/dienstleister/auto-volkswagen-will-kurzfristig-7500-jobs-abbauen-umsatzprognose-sinkt/100276145.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T17:54:36Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Volkswagen plans to cut 7500 jobs and has lowered its 2026 revenue guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Volkswagen plans to cut 7500 jobs and has lowered its 2026 revenue guidance.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-615",
-      "headline": "BKV Stock Just Lost a Third of Its Value on a $2 Billion Deal",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/08/bkv-stock-just-lost-a-third-of-its-value-on-a-2-billion-deal/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T17:42:08Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "BKV stock dropped by one-third following the announcement of a $2 billion acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BKV stock dropped by one-third following the announcement of a $2 billion acquisition.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BKV",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329196,9 +329197,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 392788,
-    "news_picked_today": 2300,
-    "news_dropped_today": 19917
+    "news_seen_today": 393285,
+    "news_picked_today": 2319,
+    "news_dropped_today": 19970
   },
   "book_momentum": {
     "live_count": 8,
