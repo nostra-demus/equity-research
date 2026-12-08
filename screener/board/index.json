@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:34:39Z",
+  "generated_at": "2026-12-08T02:41:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-130",
@@ -1910,6 +1910,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-163",
+      "headline": "Eskrid trustees make cumulative R190m settlement offer to investors",
+      "headline_en": null,
+      "url": "https://www.moneyweb.co.za/news/south-africa/eskrid-trustees-make-cumulative-r190m-settlement-offer-to-investors/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T02:02:57Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Eskrid trustees have made a R190m settlement offer to investors, indicating a significant legal or financial resolution event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Eskrid trustees have made a R190m settlement offer to investors, indicating a significant legal or financial resolution event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Eskrid",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-137",
       "headline": "Tim Hortons to expand S. Korean outlets to 50 by early 2027",
       "headline_en": null,
@@ -1955,55 +2004,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-129",
-      "headline": "Nvidia made ‘non-public’ deal with China, testimony shows",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10962242",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T01:31:12Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Testimony regarding a non-public deal with China could trigger regulatory scrutiny or sanctions for Nvidia.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Testimony regarding a non-public deal with China could trigger regulatory scrutiny or sanctions for Nvidia.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329118,9 +329118,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1185,
-    "news_picked_today": 205,
-    "news_dropped_today": 759
+    "news_seen_today": 1243,
+    "news_picked_today": 210,
+    "news_dropped_today": 812
   },
   "book_momentum": {
     "live_count": 8,
