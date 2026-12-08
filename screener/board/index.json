@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:04:21Z",
+  "generated_at": "2026-12-08T05:10:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -1365,6 +1365,66 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-220",
+      "headline": "Bharat Forge, BEML, Data Patterns shares gain up to 13% on ₹15,000 crore AMCA project win",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/bharat-forge-beml-data-patterns-share-price-15000-crore-acma-project-win-outbids-peers-scope-parts-timeline-impact-20050218.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T04:18:02Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Three named Indian defence companies (BEML, Bharat Forge, Data Patterns) confirmed to win ₹15,000 crore government contract for AMCA fighter-aircraft project, a material capex procurement affecting revenue and capital deployment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Three named Indian defence companies (BEML, Bharat Forge, Data Patterns) confirmed to win ₹15,000 crore government contract for AMCA fighter-aircraft project, a material capex procurement affecting revenue and capital deployment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BEML",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Bharat Forge",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Data Patterns",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-217",
       "headline": "Bharat Forge, BEML, Data Patterns shares gain up to 12% on ₹15,000 crore AMCA project win",
       "headline_en": null,
@@ -1976,55 +2036,6 @@
       "companies": [
         {
           "name": "The Bank of N.T. Butterfield & Son Limited",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-074",
-      "headline": "USANA Health Sciences Expects To Receive Approximately $180 Million in Pre-Tax Proceeds in Connection with the Sale of Built Brands",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/usana-health-sciences-expects-receive-approximately-180-million-pre-tax-proceeds",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:19:58Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "USANA expects to receive 180 million USD in proceeds from a divestiture, which impacts cash flow and capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "USANA expects to receive 180 million USD in proceeds from a divestiture, which impacts cash flow and capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "USANA Health Sciences",
           "ticker": null,
           "listing_country": "US"
         }
@@ -329144,9 +329155,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4824,
-    "news_picked_today": 292,
-    "news_dropped_today": 2201
+    "news_seen_today": 4889,
+    "news_picked_today": 303,
+    "news_dropped_today": 2255
   },
   "book_momentum": {
     "live_count": 8,
