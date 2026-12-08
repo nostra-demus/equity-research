@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:02:27Z",
+  "generated_at": "2026-12-08T02:11:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-130",
@@ -911,6 +911,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-140",
+      "headline": "A Valuation Hurdle Torpedoed the Tesla-SpaceX Merger at the 11th Hour",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/a-valuation-hurdle-torpedoed-the-tesla-spacex-merger-at-the-11th-hour-9f34f42c?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T02:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "A reported merger between Tesla and SpaceX reportedly failed at the 11th hour due to a valuation dispute.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "A reported merger between Tesla and SpaceX reportedly failed at the 11th hour due to a valuation dispute.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tesla, Inc.",
+          "ticker": "TSLA",
+          "listing_country": "US"
+        },
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-098",
       "headline": "Toll Brothers Reports FY 2026 Fourth Quarter Results",
       "headline_en": null,
@@ -1406,6 +1460,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-143",
+      "headline": "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/accenture-fires-americas-ceo-john-walsh-over-undisclosed-employee-relationship-report-571752-2026-12-08?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T01:53:06Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Accenture terminated its Americas CEO John Walsh over an undisclosed employee relationship.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Accenture terminated its Americas CEO John Walsh over an undisclosed employee relationship.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "executive_exit",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Accenture plc",
+          "ticker": "ACN",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-124",
       "headline": "Bharat Forge-led consortium wins bid to develop fifth-gen fighter jets; to boost IAF’s AMCA programme | Details",
       "headline_en": null,
@@ -1499,6 +1603,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-145",
+      "headline": "AGILE GROUP (03383): TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800211.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T02:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Agile Group has requested a trading halt on the HKEX pending an announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Agile Group has requested a trading halt on the HKEX pending an announcement.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "operations",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Agile Group Holdings Limited",
+          "ticker": "3383",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1652,6 +1806,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-151",
+      "headline": "BRC Group Holdings, Inc. Publicly Files Registration Statement for Proposed Exchange Offers for Its 6.00% Senior Notes due January 2028 (Nasdaq: RILYT) and 5.25% Senior Notes due August 2028 (Nasdaq: RILYZ)",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/brc-group-holdings-inc-publicly-files-registration-statement-proposed-exchange-offers-its",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T01:18:39Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Filing of a registration statement for exchange offers on senior notes due 2028.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Filing of a registration statement for exchange offers on senior notes due 2028.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "B. Riley Financial, Inc.",
+          "ticker": "RILY",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-115",
       "headline": "AGCO Corporation Reports November 15, 2026 Cybersecurity Incident Impacting PTx Business",
       "headline_en": null,
@@ -1776,202 +1980,6 @@
         "size": 2,
         "recency": 5,
         "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-083",
-      "headline": "California jury awards man $21.1M in disability discrimination case against In-N-Out",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/california-jury-awards-man-21-1m-in-disability-discrimination-case-against-innout-11796690779122.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:46:18Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "A jury awarded $21.1M in damages against the company in a discrimination case.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A jury awarded $21.1M in damages against the company in a discrimination case.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 25,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "In-N-Out",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-043",
-      "headline": "Why BKV Stock Swooned by Almost 36% Today",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/why-bkv-stock-swooned-almost-36-today",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T23:55:36Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "BKV Corporation stock declined by 36% following market reaction to recent performance or news.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "BKV Corporation stock declined by 36% following market reaction to recent performance or news.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BKV Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-021",
-      "headline": "International Money Express, Inc. Announces Executive Departures",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/international-money-express-inc-announces-executive-departures",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T23:49:08Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Executive departures can signal internal instability or strategic shifts.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Executive departures can signal internal instability or strategic shifts.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "International Money Express, Inc.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-015",
-      "headline": "Nvidia Gave China Assurances to Win Approval to Buy Israeli Firm",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-07/nvidia-gave-china-assurances-to-win-approval-to-buy-israeli-firm",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T23:44:44Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Nvidia provided assurances to Chinese regulators to secure approval for the acquisition of an Israeli firm.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Nvidia provided assurances to Chinese regulators to secure approval for the acquisition of an Israeli firm.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -329174,9 +329182,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 859,
-    "news_picked_today": 166,
-    "news_dropped_today": 623
+    "news_seen_today": 930,
+    "news_picked_today": 180,
+    "news_dropped_today": 657
   },
   "book_momentum": {
     "live_count": 8,
