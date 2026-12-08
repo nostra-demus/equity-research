@@ -1,19 +1,19 @@
 {
-  "idea_id": "IDEA-e4ce1e3fbb7c",
-  "idea_version": "IDEAV-029fcc49538e4bbc",
-  "idea_version_started_at": "2026-12-05T14:08:01Z",
-  "ticker": "IOC",
-  "company": "Indian Oil Corporation",
+  "idea_id": "IDEA-5a869a148cbe",
+  "idea_version": "IDEAV-59d60c79e572d419",
+  "idea_version_started_at": "2026-12-08T20:44:19Z",
+  "ticker": "ADANIPOWER",
+  "company": "Adani Power",
   "exchange": "NSE",
   "ticker_verified": false,
   "listing_verified": false,
   "liquidity_verified": false,
   "listing_verification_source": null,
-  "direction": "long",
+  "direction": "short",
   "pair_with": null,
-  "reason": "Indian Oil Corporation has approved significant investments totaling over ₹16,600 crore in four projects, including a green ammonia plant.",
-  "why_now": "The investment approvals were announced on December 5, 2026.",
-  "conviction": 65,
+  "reason": "A major institutional shareholder (GQG) is offloading a $1.35 billion stake, which will create significant supply-side pressure on the stock price.",
+  "why_now": "The sale is reported as active/ongoing as of December 8, 2026.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
@@ -23,7 +23,7 @@
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 7,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,6 +32,7 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -48,28 +49,26 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-e111636b4ca9",
-    "EVT-42f79f10f02c"
+    "EVT-8400b9616ab9"
   ],
-  "primary_source_event_id": "EVT-e111636b4ca9",
+  "primary_source_event_id": "EVT-8400b9616ab9",
   "source_headlines": [
-    "IOC approves four projects worth ₹16,659 crore",
-    "Indian Oil clears ₹16,649 crore investment in four projects, including green ammonia plant"
+    "GQG is said to sell Adani Power shares worth $1.35 billion"
   ],
-  "source_headline": "IOC approves four projects worth ₹16,659 crore",
-  "source_url": "https://www.thehindubusinessline.com/companies/ioc-approves-four-projects-worth-16659-crore/article71780810.ece",
+  "source_headline": "GQG is said to sell Adani Power shares worth $1.35 billion",
+  "source_url": "https://www.thehindubusinessline.com/markets/gqg-is-said-to-sell-adani-power-shares-worth-135-billion/article71791881.ece",
   "source_name": "The Hindu BusinessLine",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-05T13:57:19Z",
+  "newest_source_at": "2026-12-08T16:11:36Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
     "latest_decision": null,
     "data_pool_present": false
   },
-  "surfaced_at": "2026-12-05T14:08:01Z",
-  "updated_at": "2026-12-05T14:08:01Z",
-  "decay_at": "2026-12-07T01:57:19Z",
+  "surfaced_at": "2026-12-08T20:44:19Z",
+  "updated_at": "2026-12-08T20:44:19Z",
+  "decay_at": "2026-12-10T04:11:36Z",
   "status": "live",
   "promoted_signal_id": null
 }
