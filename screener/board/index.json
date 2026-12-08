@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T21:19:42Z",
+  "generated_at": "2026-12-08T21:27:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-939",
@@ -803,6 +803,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-956",
+      "headline": "US charges link Megaspeed’s alleged Nvidia chip smuggling to Super Micro executive",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/e0ff2f9f-2977-4d36-90fd-362a5db70122?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T18:42:58Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "US charges link a Super Micro executive to the illegal smuggling of Nvidia chips, creating significant legal and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "US charges link a Super Micro executive to the illegal smuggling of Nvidia chips, creating significant legal and operational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Super Micro Computer",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-938",
       "headline": "Autoindustrie: Volkswagen will kurzfristig rund 7500 Stellen abbauen und senkt die Umsatzprognose für 2026",
       "headline_en": "Automotive industry: Volkswagen to cut around 7,500 jobs in the short term and lower its 2026 revenue guidance.",
@@ -848,6 +903,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-957",
+      "headline": "Autoindustrie: Volkswagen will kurzfristig rund 7500 Stellen abbauen und senkt die Umsatzprognose für 2026",
+      "headline_en": "Auto industry: Volkswagen to cut around 7,500 jobs in the short term and lowers its 2026 revenue forecast",
+      "url": "https://www.handelsblatt.com/unternehmen/industrie/vw-volkswagen-will-kurzfristig-7500-jobs-abbauen-umsatzprognose-sinkt/100276145.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T18:37:27Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Volkswagen plans to cut 7,500 jobs and has lowered its 2026 revenue forecast.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Volkswagen plans to cut 7,500 jobs and has lowered its 2026 revenue forecast.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "restructuring_layoffs",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volkswagen",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1907,104 +2012,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-849",
-      "headline": "Adani Urban Developers secures ₹5,000 crore HUDCO funding for Dharavi redevelopment",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/hudco-sanctions-rs-5000-crore-loan-for-dharavi-redevelopment-project-20050765.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T15:15:45Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Adani Urban Developers secured a significant ₹5,000 crore funding for a major redevelopment project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Adani Urban Developers secured a significant ₹5,000 crore funding for a major redevelopment project.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Urban Developers",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-899",
-      "headline": "Clean Holding Company plots up to $12.5bn data center and gas power plant in Newton County, Texas",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/clean-holding-company-plots-up-to-125bn-data-center-and-gas-power-plant-in-newton-county-texas/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T15:00:46Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Clean Holding Company announced a $12.5 billion investment in a data center and power plant, a major capital expenditure project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Clean Holding Company announced a $12.5 billion investment in a data center and power plant, a major capital expenditure project.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Clean Holding Company",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328922,9 +328929,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 381897,
-    "news_picked_today": 2049,
-    "news_dropped_today": 18173
+    "news_seen_today": 382260,
+    "news_picked_today": 2072,
+    "news_dropped_today": 18294
   },
   "book_momentum": {
     "live_count": 8,
