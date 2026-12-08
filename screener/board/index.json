@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T01:33:42Z",
+  "generated_at": "2026-12-08T01:39:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-080",
@@ -1351,6 +1351,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-115",
+      "headline": "AGCO Corporation Reports November 15, 2026 Cybersecurity Incident Impacting PTx Business",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/agco-corporation-reports-november-15-2026-cybersecurity-incident-impacting-ptx-business",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T01:08:35Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "AGCO confirms cybersecurity incident impacting its PTx business line, raising operational and revenue disruption risk without disclosed outage duration or financial impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "AGCO confirms cybersecurity incident impacting its PTx business line, raising operational and revenue disruption risk without disclosed outage duration or financial impact.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AGCO Corporation",
+          "ticker": "AGCO",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-112",
       "headline": "Skillful Craftsman Education Technology Limited Enters into Third Amendment Agreement to Extend Promissory Note Maturity Date",
       "headline_en": null,
@@ -1909,49 +1959,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-033",
-      "headline": "India likely to stick to local solar cell rules as China supply concerns loom",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/energy/india-vs-china-solar-cell-module-manufacturing-solar-power-industry-11796634864287.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:15:33Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "India's potential adherence to local solar cell rules amid China supply concerns impacts the solar manufacturing sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "India's potential adherence to local solar cell rules amid China supply concerns impacts the solar manufacturing sector.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -329138,9 +329145,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 643,
-    "news_picked_today": 130,
-    "news_dropped_today": 485
+    "news_seen_today": 687,
+    "news_picked_today": 135,
+    "news_dropped_today": 502
   },
   "book_momentum": {
     "live_count": 8,
