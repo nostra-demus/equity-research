@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:09:05Z",
+  "generated_at": "2026-12-08T11:11:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-342",
@@ -1578,6 +1578,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-349",
+      "headline": "JU TENG INTL (03336): DISCLOSEABLE TRANSACTION - DISPOSAL OF 100% EQUITY INTERESTS IN SUBSIDIARY OF THE COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800945.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T10:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Ju Teng International announced the disposal of a 100% equity interest in a subsidiary.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Ju Teng International announced the disposal of a 100% equity interest in a subsidiary.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ju Teng International",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-290",
       "headline": "CHUNCHENG HEAT (01853): CONNECTED TRANSACTION - ACQUISITION OF ASSETS",
       "headline_en": null,
@@ -1968,67 +2017,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-228",
-      "headline": "BEML Limited: The Exchange has sought clarification from BEML Limited with respect to recent news item captioned Bharat Forge, BEML, Data Patterns shares gain up to 13% on ₹15,000 crore AMCA project win. The response from the Company is awaited.",
-      "headline_en": null,
-      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=BEML&seq=106881107",
-      "source_name": "BSE / NSE Exchange Filing",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T05:02:29Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Exchange seeks clarification from BEML, Bharat Forge, and Data Patterns on claimed ₹15,000 crore AMCA defense-project involvement after 13% share-price jump.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Exchange seeks clarification from BEML, Bharat Forge, and Data Patterns on claimed ₹15,000 crore AMCA defense-project involvement after 13% share-price jump.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BEML Limited",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Bharat Forge",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Data Patterns",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328938,9 +328926,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 133613,
-    "news_picked_today": 669,
-    "news_dropped_today": 10361
+    "news_seen_today": 134726,
+    "news_picked_today": 675,
+    "news_dropped_today": 10427
   },
   "book_momentum": {
     "live_count": 8,
