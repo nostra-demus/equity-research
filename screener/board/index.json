@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T10:23:01Z",
+  "generated_at": "2026-12-08T10:34:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-314",
@@ -494,6 +494,66 @@
           "name": "Thyssenkrupp",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-326",
+      "headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T07:32:17Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Bharat Forge secured a major ₹15,000 crore defense contract, which also positively impacts BEML and Data Patterns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bharat Forge secured a major ₹15,000 crore defense contract, which also positively impacts BEML and Data Patterns.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bharat Forge",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "BEML",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Data Patterns",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1777,6 +1837,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-324",
+      "headline": "AFC Invests $306 Million in African Power Developer Gridworks",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-08/afc-invests-306-million-in-african-power-developer-gridworks",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T07:38:39Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "AFC is investing $306 million into Gridworks to develop power infrastructure, representing a significant capital deployment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "AFC is investing $306 million into Gridworks to develop power infrastructure, representing a significant capital deployment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Africa Finance Corporation",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Gridworks",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-312",
       "headline": "TRANSMIT ENT (01326): UPDATE ON THE LEGAL PROCEEDINGS RELATING TO WENLAN AND THE OUTSTANDING AUDIT MATTERS",
       "headline_en": null,
@@ -1920,105 +2034,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-262",
-      "headline": "Bajaj Finance raises FY27 outlook on lower credit costs; Sanjiv Bajaj sees stronger growth ahead",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/bajaj-finance-fy27-outlook-credit-costs-stronger-growth-ahead-finserv-rbi-repo-rate-hike-sanjiv-bajaj-alpha-article-20050336.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T05:52:51Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Bajaj Finance raised FY27 profit outlook attributed to lower credit costs, signaling margin improvement and faster growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Bajaj Finance raised FY27 profit outlook attributed to lower credit costs, signaling margin improvement and faster growth.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bajaj Finance",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-055",
-      "headline": "SCHEDULE 13D - RAYONIER ADVANCED MATERIALS INC. (0001597672) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1597672/000110465926135349/0001104659-26-135349-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-08T00:32:39Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Condire Management filed a 13D indicating a significant stake in Rayonier Advanced Materials.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Condire Management filed a 13D indicating a significant stake in Rayonier Advanced Materials.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "RAYONIER ADVANCED MATERIALS INC.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287544,77 +287559,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-299dbb415ee4",
-      "idea_version": "IDEAV-8c597dc4606e5a62",
-      "idea_version_started_at": "2026-12-06T22:42:44Z",
-      "ticker": "GL1",
-      "company": "Global Lithium Resources",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has finalized the acquisition of the Nova Operation, shifting its status from explorer to producer or near-term operator with an immediate asset base.",
-      "why_now": "The acquisition completion was officially filed on December 6, 2026, marking the formal transfer of ownership and operational control.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a7736e6625d9"
-      ],
-      "primary_source_event_id": "EVT-a7736e6625d9",
-      "source_headlines": [
-        "GL1: Completion of Nova Operation Acquisition [price-sensitive]"
-      ],
-      "source_headline": "GL1: Completion of Nova Operation Acquisition [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GL1?key=2924-03171510-6A1359172",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T22:31:15Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T22:42:44Z",
-      "updated_at": "2026-12-06T22:42:44Z",
-      "decay_at": "2026-12-08T10:31:15Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-cc24cb0317c0",
       "idea_version": "IDEAV-c8fe11b1be91898b",
       "idea_version_started_at": "2026-12-06T22:42:44Z",
@@ -289396,6 +289340,77 @@
       "surfaced_at": "2026-12-06T00:37:10Z",
       "updated_at": "2026-12-06T00:37:10Z",
       "decay_at": "2026-12-07T12:21:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-299dbb415ee4",
+      "idea_version": "IDEAV-8c597dc4606e5a62",
+      "idea_version_started_at": "2026-12-06T22:42:44Z",
+      "ticker": "GL1",
+      "company": "Global Lithium Resources",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has finalized the acquisition of the Nova Operation, shifting its status from explorer to producer or near-term operator with an immediate asset base.",
+      "why_now": "The acquisition completion was officially filed on December 6, 2026, marking the formal transfer of ownership and operational control.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a7736e6625d9"
+      ],
+      "primary_source_event_id": "EVT-a7736e6625d9",
+      "source_headlines": [
+        "GL1: Completion of Nova Operation Acquisition [price-sensitive]"
+      ],
+      "source_headline": "GL1: Completion of Nova Operation Acquisition [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GL1?key=2924-03171510-6A1359172",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T22:31:15Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T22:42:44Z",
+      "updated_at": "2026-12-06T22:42:44Z",
+      "decay_at": "2026-12-08T10:31:15Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -291733,14 +291748,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 538,
+    "total_count": 539,
     "shown_count": 498,
-    "hidden_count": 40,
+    "hidden_count": 41,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 267,
@@ -291764,6 +291779,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-299dbb415ee4",
+        "idea_version": "IDEAV-8c597dc4606e5a62",
+        "idea_version_started_at": "2026-12-06T22:42:44Z",
+        "ticker": "GL1",
+        "company": "Global Lithium Resources",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has finalized the acquisition of the Nova Operation, shifting its status from explorer to producer or near-term operator with an immediate asset base.",
+        "why_now": "The acquisition completion was officially filed on December 6, 2026, marking the formal transfer of ownership and operational control.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a7736e6625d9"
+        ],
+        "primary_source_event_id": "EVT-a7736e6625d9",
+        "source_headlines": [
+          "GL1: Completion of Nova Operation Acquisition [price-sensitive]"
+        ],
+        "source_headline": "GL1: Completion of Nova Operation Acquisition [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.GL1?key=2924-03171510-6A1359172",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T22:31:15Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T22:42:44Z",
+        "updated_at": "2026-12-06T22:42:44Z",
+        "decay_at": "2026-12-08T10:31:15Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-08T10:31:15Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2bce5c4db904",
         "idea_version": "IDEAV-20eabb6f59e36eb6",
@@ -325623,81 +325712,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-a289625cef3a",
-        "idea_version": "IDEAV-d9079b2475a76c56",
-        "idea_version_started_at": "2026-11-19T19:29:33Z",
-        "ticker": "CBK",
-        "company": "Commerzbank",
-        "exchange": "XETRA",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "UniCredit has reached an agreement with the German government regarding a potential takeover, which typically forces a premium for the target's shares.",
-        "why_now": "The deal agreement was announced on 2026-11-19.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-55ae87f0e6d9"
-        ],
-        "primary_source_event_id": "EVT-55ae87f0e6d9",
-        "source_headlines": [
-          "UniCredit agrees deal with Berlin on Commerzbank takeover"
-        ],
-        "source_headline": "UniCredit agrees deal with Berlin on Commerzbank takeover",
-        "source_url": "https://www.ft.com/content/0c6bb979-bc3f-4368-86fc-a0306fd52d78?syn-25a6b1a6=1",
-        "source_name": "Financial Times",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T09:27:50Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-19T19:29:33Z",
-        "updated_at": "2026-11-19T19:29:33Z",
-        "decay_at": "2026-11-20T21:27:50Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T09:33:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-23755eca98f6",
         "idea_version": "IDEAV-73267e7bcb085a11",
         "idea_version_started_at": "2026-11-19T19:29:33Z",
@@ -328834,7 +328848,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3022,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -328853,9 +328867,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 126319,
-    "news_picked_today": 598,
-    "news_dropped_today": 9880
+    "news_seen_today": 128537,
+    "news_picked_today": 612,
+    "news_dropped_today": 10034
   },
   "book_momentum": {
     "live_count": 8,
