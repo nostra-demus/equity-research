@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:40:07Z",
+  "generated_at": "2026-12-08T07:49:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -1218,6 +1218,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-281",
+      "headline": "Fortis plans acquisitions, greenfield hospitals after ₹2,000 crore IHH infusion",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/videos/business/fortis-gleneagles-acquisition-12000-beds-2032-ihh-stake-expansion-20050415.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T06:09:51Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Fortis Healthcare confirmed a ₹2,000 crore capital infusion from IHH to fund acquisitions and new hospitals.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Fortis Healthcare confirmed a ₹2,000 crore capital infusion from IHH to fund acquisitions and new hospitals.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fortis Healthcare Ltd",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-259",
       "headline": "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring",
       "headline_en": null,
@@ -1723,6 +1773,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-279",
+      "headline": "Fortis targets 12,000 beds by 2032 after Gleneagles acquisition, eyes tier-II expansion",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/fortis-healthcare-2032-target-12000-beds-gleneagles-acquisition-tier-ii-expansion-ihh-ashutosh-raghuvanshi-alpha-article-20050364.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T06:21:46Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Fortis Healthcare announced a major expansion plan targeting 12,000 beds by 2032.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Fortis Healthcare announced a major expansion plan targeting 12,000 beds by 2032.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fortis Healthcare Ltd",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-263",
       "headline": "Albemarle Rules Out Restarting Kemerton Lithium Facility; Sees Up To $2.6 Bln Restructuring Charges",
       "headline_en": null,
@@ -1925,109 +2025,6 @@
           "name": "Woolworths",
           "ticker": "WOW",
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-140",
-      "headline": "A Valuation Hurdle Torpedoed the Tesla-SpaceX Merger at the 11th Hour",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/a-valuation-hurdle-torpedoed-the-tesla-spacex-merger-at-the-11th-hour-9f34f42c?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T02:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "A reported merger between Tesla and SpaceX reportedly failed at the 11th hour due to a valuation dispute.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "A reported merger between Tesla and SpaceX reportedly failed at the 11th hour due to a valuation dispute.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla, Inc.",
-          "ticker": "TSLA",
-          "listing_country": "US"
-        },
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-098",
-      "headline": "Toll Brothers Reports FY 2026 Fourth Quarter Results",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/toll-brothers-reports-fy-2026-fourth-quarter-results",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:48:27Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Toll Brothers reported FY 2026 Q4 financial results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Toll Brothers reported FY 2026 Q4 financial results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Toll Brothers",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -329145,9 +329142,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 67010,
-    "news_picked_today": 437,
-    "news_dropped_today": 3969
+    "news_seen_today": 78368,
+    "news_picked_today": 486,
+    "news_dropped_today": 4832
   },
   "book_momentum": {
     "live_count": 8,
