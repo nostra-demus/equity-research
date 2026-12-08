@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:32:13Z",
+  "generated_at": "2026-12-08T11:42:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-342",
@@ -651,6 +651,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-395",
+      "headline": "Singapore’s DayOne joins Portugal’s data centre boom with $7 billion project",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/singapores-dayone-joins-portugals-data-centre-boom-with-7-billion-project",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T09:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Singapore's DayOne announced a $7 billion data center development project in Portugal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Singapore's DayOne announced a $7 billion data center development project in Portugal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DayOne",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-401",
+      "headline": "Moonpig shares under pressure amid warning over experience sales hit",
+      "headline_en": null,
+      "url": "https://www.independent.co.uk/news/business/moonpig-shares-holly-williams-b3098582.html",
+      "source_name": "The Independent — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T08:56:40Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Moonpig issued a warning regarding a hit to experience sales, putting pressure on shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Moonpig issued a warning regarding a hit to experience sales, putting pressure on shares.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Moonpig",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1923,105 +2021,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-225",
-      "headline": "‘Significant risk of default’: Travelodge debt suffers another ratings downgrade",
-      "headline_en": null,
-      "url": "https://www.cityam.com/travelodge-debt-ratings-downgrade-significant-risk-of-default/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Travelodge debt suffers another ratings downgrade with quoted 'significant risk of default', signalling elevated refinancing and solvency risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Travelodge debt suffers another ratings downgrade with quoted 'significant risk of default', signalling elevated refinancing and solvency risk.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "credit_rating_downgrade",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Travelodge",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-343",
-      "headline": "VITAL INNO (06133): ADDITIONAL RESUMPTION GUIDANCE AND CONTINUED SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800971.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T10:35:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Vital Inno remains suspended from trading with additional resumption guidance, indicating ongoing governance or financial issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Vital Inno remains suspended from trading with additional resumption guidance, indicating ongoing governance or financial issues.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "VITAL INNO",
-          "ticker": "06133",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -288632,77 +288631,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-f0b27483e753",
-      "idea_version": "IDEAV-110bc1ad0926ff8d",
-      "idea_version_started_at": "2026-12-07T00:23:46Z",
-      "ticker": "00354",
-      "company": "Chinasoft International",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a contract to implement HarmonyOS and AI solutions for the gas industry, expanding its footprint in high-growth industrial digital transformation.",
-      "why_now": "The contract win was officially disclosed in a filing dated December 6, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e682b4c5ef8c"
-      ],
-      "primary_source_event_id": "EVT-e682b4c5ef8c",
-      "source_headlines": [
-        "CHINASOFT INT'L (00354): Chinasoft Wins Bid for HarmonyOS + AI R&D and Scenario Implementation Project in the Gas Industry"
-      ],
-      "source_headline": "CHINASOFT INT'L (00354): Chinasoft Wins Bid for HarmonyOS + AI R&D and Scenario Implementation Project in the Gas Industry",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700170.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 70,
-      "newest_source_at": "2026-12-06T23:33:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T00:23:46Z",
-      "updated_at": "2026-12-07T00:23:46Z",
-      "decay_at": "2026-12-08T11:33:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-90b902d53889",
       "idea_version": "IDEAV-65f5177cff383835",
       "idea_version_started_at": "2026-12-05T15:43:58Z",
@@ -291437,6 +291365,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-f0b27483e753",
+      "idea_version": "IDEAV-110bc1ad0926ff8d",
+      "idea_version_started_at": "2026-12-07T00:23:46Z",
+      "ticker": "00354",
+      "company": "Chinasoft International",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a contract to implement HarmonyOS and AI solutions for the gas industry, expanding its footprint in high-growth industrial digital transformation.",
+      "why_now": "The contract win was officially disclosed in a filing dated December 6, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e682b4c5ef8c"
+      ],
+      "primary_source_event_id": "EVT-e682b4c5ef8c",
+      "source_headlines": [
+        "CHINASOFT INT'L (00354): Chinasoft Wins Bid for HarmonyOS + AI R&D and Scenario Implementation Project in the Gas Industry"
+      ],
+      "source_headline": "CHINASOFT INT'L (00354): Chinasoft Wins Bid for HarmonyOS + AI R&D and Scenario Implementation Project in the Gas Industry",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700170.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 70,
+      "newest_source_at": "2026-12-06T23:33:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T00:23:46Z",
+      "updated_at": "2026-12-07T00:23:46Z",
+      "decay_at": "2026-12-08T11:33:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-be16a3f18c55",
       "idea_version": "IDEAV-1760589f2722e6ed",
       "idea_version_started_at": "2026-12-06T03:23:44Z",
@@ -291808,14 +291807,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 541,
+    "total_count": 542,
     "shown_count": 498,
-    "hidden_count": 43,
+    "hidden_count": 44,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       },
       "short": {
         "total_count": 268,
@@ -291839,6 +291838,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-f0b27483e753",
+        "idea_version": "IDEAV-110bc1ad0926ff8d",
+        "idea_version_started_at": "2026-12-07T00:23:46Z",
+        "ticker": "00354",
+        "company": "Chinasoft International",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a contract to implement HarmonyOS and AI solutions for the gas industry, expanding its footprint in high-growth industrial digital transformation.",
+        "why_now": "The contract win was officially disclosed in a filing dated December 6, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 13,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e682b4c5ef8c"
+        ],
+        "primary_source_event_id": "EVT-e682b4c5ef8c",
+        "source_headlines": [
+          "CHINASOFT INT'L (00354): Chinasoft Wins Bid for HarmonyOS + AI R&D and Scenario Implementation Project in the Gas Industry"
+        ],
+        "source_headline": "CHINASOFT INT'L (00354): Chinasoft Wins Bid for HarmonyOS + AI R&D and Scenario Implementation Project in the Gas Industry",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1207/2026120700170.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 70,
+        "newest_source_at": "2026-12-06T23:33:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-07T00:23:46Z",
+        "updated_at": "2026-12-07T00:23:46Z",
+        "decay_at": "2026-12-08T11:33:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-08T11:33:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-07357f289e8b",
         "idea_version": "IDEAV-4050f0964e69066b",
@@ -325329,80 +325402,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-cfe4e0354efc",
-        "idea_version": "IDEAV-7086c412c4549238",
-        "idea_version_started_at": "2026-11-20T17:10:35Z",
-        "ticker": "BILL",
-        "company": "BILL Holdings, Inc.",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "BILL Holdings is being acquired for approximately $6 billion by TPG and Corpay, which typically results in the stock price converging toward the acquisition offer price.",
-        "why_now": "The acquisition news was reported on November 19, 2026.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b4c65a87e9af"
-        ],
-        "primary_source_event_id": "EVT-b4c65a87e9af",
-        "source_headlines": [
-          "TPG, Corpay to Buy Finance Platform BILL for About $6 Billion"
-        ],
-        "source_headline": "TPG, Corpay to Buy Finance Platform BILL for About $6 Billion",
-        "source_url": "https://www.wsj.com/business/deals/tpg-corpay-to-buy-finance-platform-bill-for-about-6-billion-9f8be10c?mod=rss_markets_main",
-        "source_name": "The Wall Street Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T23:19:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T17:10:35Z",
-        "updated_at": "2026-11-20T17:10:35Z",
-        "decay_at": "2026-11-21T11:19:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T23:36:05Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-3eb5e87acb4c",
         "idea_version": "IDEAV-412c4ab7bf77d5a1",
         "idea_version_started_at": "2026-11-20T14:40:23Z",
@@ -328912,7 +328911,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3026,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -328931,9 +328930,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 141120,
-    "news_picked_today": 708,
-    "news_dropped_today": 10562
+    "news_seen_today": 143930,
+    "news_picked_today": 752,
+    "news_dropped_today": 10686
   },
   "book_momentum": {
     "live_count": 8,
