@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:58:23Z",
+  "generated_at": "2026-12-08T01:03:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-080",
@@ -1488,6 +1488,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-091",
+      "headline": "The US has a kill switch for Chinese robots. Is it a self-destruct button?",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/china/science/article/3377125/us-has-kill-switch-chinese-robots-it-self-destruct-button",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T01:00:08Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Potential US regulatory action targeting Chinese robotics could restrict market access and operational viability for the sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Potential US regulatory action targeting Chinese robotics could restrict market access and operational viability for the sector.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-035",
       "headline": "Tiktok, Twitch & Co.: Großbritannien verbietet soziale Medien für unter 16-Jährige ab Mai 2027",
       "headline_en": "Tiktok, Twitch & Co.: Great Britain bans social media for under 16s from May 2027",
@@ -1907,49 +1950,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-077",
-      "headline": "UBPINAN@EP2701A UBBAIDU@EP2701A UB#DJIA RC2612A UB#NQ100RC2612B UB#HSI RC2612X UB#HSI RC2612Q UB#HSI RC2612N UB#HSI RC2612S UB#HSI RC2612M UB#POMRTRC2612D (14550 14566 49541 49568 54323 55653 66471 67311 67395 69239): EXCHANGE NOTICE - SUSPENSION OF TRADING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800135.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T00:43:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Multiple structured products suspended trading on the HKEX.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "Multiple structured products suspended trading on the HKEX.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329121,9 +329121,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 412,
-    "news_picked_today": 88,
-    "news_dropped_today": 318
+    "news_seen_today": 448,
+    "news_picked_today": 96,
+    "news_dropped_today": 346
   },
   "book_momentum": {
     "live_count": 8,
