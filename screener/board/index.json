@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T09:36:37Z",
+  "generated_at": "2026-12-08T09:41:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -345,6 +345,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-300",
+      "headline": "UPL scraps February restructuring plan; to acquire investor stakes for ₹6,085 crore",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/upl-share-price-scraps-february-restructuring-plan-to-consolidate-crop-protection-biz-stake-6085-crore-20050517.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T09:15:49Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "UPL is acquiring investor stakes for ₹6,085 crore, signaling a major shift in capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "UPL is acquiring investor stakes for ₹6,085 crore, signaling a major shift in capital structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UPL",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-298",
+      "headline": "Thyssenkrupp Shares Slip After Guidance Disappoints",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/earnings/thyssenkrupp-slips-to-net-loss-despite-flat-sales-e199b8da?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T09:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Thyssenkrupp shares fell following disappointing guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Thyssenkrupp shares fell following disappointing guidance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Thyssenkrupp",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1218,6 +1316,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-290",
+      "headline": "CHUNCHENG HEAT (01853): CONNECTED TRANSACTION - ACQUISITION OF ASSETS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800608.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T09:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Company announced a connected transaction for the acquisition of assets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Company announced a connected transaction for the acquisition of assets.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CHUNCHENG HEAT",
+          "ticker": "01853",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-287",
       "headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
       "headline_en": null,
@@ -1773,6 +1920,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-306",
+      "headline": "Nvidia directors mull further delay in filing earnings report, Semafor says",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/nvidia-directors-mull-further-delay-in-filing-earnings-report-semafor-says-20050548.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T08:27:55Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Potential delays in filing earnings reports for a company of Nvidia's size create significant uncertainty and market concern.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Potential delays in filing earnings reports for a company of Nvidia's size create significant uncertainty and market concern.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-260",
       "headline": "ENV: Enova Exercises Option to Acquire Caraubas Monazite Project [price-sensitive]",
       "headline_en": null,
@@ -1817,216 +2013,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-279",
-      "headline": "Fortis targets 12,000 beds by 2032 after Gleneagles acquisition, eyes tier-II expansion",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/fortis-healthcare-2032-target-12000-beds-gleneagles-acquisition-tier-ii-expansion-ihh-ashutosh-raghuvanshi-alpha-article-20050364.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T06:21:46Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Fortis Healthcare announced a major expansion plan targeting 12,000 beds by 2032.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Fortis Healthcare announced a major expansion plan targeting 12,000 beds by 2032.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fortis Healthcare Ltd",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-263",
-      "headline": "Albemarle Rules Out Restarting Kemerton Lithium Facility; Sees Up To $2.6 Bln Restructuring Charges",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/albemarle-rules-out-restarting-kemerton-lithium-facility-sees-26-bln-restructuring-charges",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T05:39:31Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Albemarle rules out restarting Kemerton lithium facility and discloses up to $2.6 billion restructuring charges, affecting capacity decisions and cash flow in a critical commodity business.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Albemarle rules out restarting Kemerton lithium facility and discloses up to $2.6 billion restructuring charges, affecting capacity decisions and cash flow in a critical commodity business.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "restructuring_layoffs",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Albemarle Corporation",
-          "ticker": "ALB",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-267",
-      "headline": "Adani Green Raises Khavda Battery Storage Capacity To Over 10 GWh",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/adani-green-raises-khavda-battery-storage-capacity-to-over-10-gwh-12432539#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T05:12:51Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Adani Green is expanding its Khavda battery storage capacity to over 10 GWh.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Adani Green is expanding its Khavda battery storage capacity to over 10 GWh.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Green",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-217",
-      "headline": "Bharat Forge, BEML, Data Patterns shares gain up to 12% on ₹15,000 crore AMCA project win",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/bharat-forge-beml-data-patterns-share-price-15000-crore-acma-project-win-outbids-peers-scope-parts-timeline-impact-20050218.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T04:07:43Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Three Indian defence contractors (Bharat Forge, BEML, Data Patterns) awarded ₹15,000 crore AMCA fighter-aircraft project; market confirmed materiality with 12% share-price gains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Three Indian defence contractors (Bharat Forge, BEML, Data Patterns) awarded ₹15,000 crore AMCA fighter-aircraft project; market confirmed materiality with 12% share-price gains.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bharat Forge",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "BEML",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Data Patterns",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287765,77 +287751,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-96df55ef1168",
-      "idea_version": "IDEAV-566aebb54f676c07",
-      "idea_version_started_at": "2026-12-06T21:42:41Z",
-      "ticker": "WWG",
-      "company": "Whitehaven Coal",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company issued a 1H FY27 revenue guidance upgrade, signaling stronger-than-expected operational performance or pricing realization for the period.",
-      "why_now": "The guidance upgrade was filed via official ASX disclosure on 2026-12-06.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3982e3d0de19"
-      ],
-      "primary_source_event_id": "EVT-3982e3d0de19",
-      "source_headlines": [
-        "WWG: Market Update and 1H FY27 Revenue Guidance Upgrade [price-sensitive]"
-      ],
-      "source_headline": "WWG: Market Update and 1H FY27 Revenue Guidance Upgrade [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WWG?key=2924-03171412-2A1715386",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T21:37:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T21:42:41Z",
-      "updated_at": "2026-12-06T21:42:41Z",
-      "decay_at": "2026-12-08T09:37:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-6d5b36e90728",
       "idea_version": "IDEAV-cd0ba2123cac61ab",
       "idea_version_started_at": "2026-12-08T07:50:33Z",
@@ -289546,6 +289461,77 @@
       "surfaced_at": "2026-12-06T00:37:10Z",
       "updated_at": "2026-12-06T00:37:10Z",
       "decay_at": "2026-12-07T12:21:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-96df55ef1168",
+      "idea_version": "IDEAV-566aebb54f676c07",
+      "idea_version_started_at": "2026-12-06T21:42:41Z",
+      "ticker": "WWG",
+      "company": "Whitehaven Coal",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company issued a 1H FY27 revenue guidance upgrade, signaling stronger-than-expected operational performance or pricing realization for the period.",
+      "why_now": "The guidance upgrade was filed via official ASX disclosure on 2026-12-06.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3982e3d0de19"
+      ],
+      "primary_source_event_id": "EVT-3982e3d0de19",
+      "source_headlines": [
+        "WWG: Market Update and 1H FY27 Revenue Guidance Upgrade [price-sensitive]"
+      ],
+      "source_headline": "WWG: Market Update and 1H FY27 Revenue Guidance Upgrade [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WWG?key=2924-03171412-2A1715386",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T21:37:29Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T21:42:41Z",
+      "updated_at": "2026-12-06T21:42:41Z",
+      "decay_at": "2026-12-08T09:37:29Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -291741,14 +291727,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 536,
+    "total_count": 537,
     "shown_count": 498,
-    "hidden_count": 38,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
-        "total_count": 271,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 22
       },
       "short": {
         "total_count": 267,
@@ -291772,6 +291758,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-96df55ef1168",
+        "idea_version": "IDEAV-566aebb54f676c07",
+        "idea_version_started_at": "2026-12-06T21:42:41Z",
+        "ticker": "WWG",
+        "company": "Whitehaven Coal",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company issued a 1H FY27 revenue guidance upgrade, signaling stronger-than-expected operational performance or pricing realization for the period.",
+        "why_now": "The guidance upgrade was filed via official ASX disclosure on 2026-12-06.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3982e3d0de19"
+        ],
+        "primary_source_event_id": "EVT-3982e3d0de19",
+        "source_headlines": [
+          "WWG: Market Update and 1H FY27 Revenue Guidance Upgrade [price-sensitive]"
+        ],
+        "source_headline": "WWG: Market Update and 1H FY27 Revenue Guidance Upgrade [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WWG?key=2924-03171412-2A1715386",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T21:37:29Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T21:42:41Z",
+        "updated_at": "2026-12-06T21:42:41Z",
+        "decay_at": "2026-12-08T09:37:29Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-08T09:37:29Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-db6e2344da7e",
         "idea_version": "IDEAV-95628035724e1e15",
@@ -325707,79 +325767,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-e3d96e3a636a",
-        "idea_version": "IDEAV-b3eb3b51c464a4a3",
-        "idea_version_started_at": "2026-11-19T19:29:33Z",
-        "ticker": "TGT",
-        "company": "Target",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Target reported its strongest sales growth in five years and raised its forward guidance, signaling improved consumer demand and operational efficiency.",
-        "why_now": "The guidance hike was announced on 2026-11-18.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 6,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2f8e89418618"
-        ],
-        "primary_source_event_id": "EVT-2f8e89418618",
-        "source_headlines": [
-          "Target posts best sales growth in five years, raises guidance"
-        ],
-        "source_headline": "Target posts best sales growth in five years, raises guidance",
-        "source_url": "https://www.cnbc.com/2026/11/18/target-tgt-q3-2026-earnings.html",
-        "source_name": "CNBC",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-18T13:29:33Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-19T19:29:33Z",
-        "updated_at": "2026-11-19T19:29:33Z",
-        "decay_at": "2026-11-20T01:29:33Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-21T13:34:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-16a841936d98",
         "idea_version": "IDEAV-34f350aeb558fc28",
         "idea_version_started_at": "2026-11-15T12:58:39Z",
@@ -328841,7 +328828,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3022,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -328860,9 +328847,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 112205,
-    "news_picked_today": 509,
-    "news_dropped_today": 9273
+    "news_seen_today": 113354,
+    "news_picked_today": 533,
+    "news_dropped_today": 9321
   },
   "book_momentum": {
     "live_count": 8,
