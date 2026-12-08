@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-08T15:07:44Z",
+  "generated_at": "2026-12-08T15:13:47Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261208-448",
+      "headline": "CBK HOLDINGS (08428): (I) APPLICATION FOR A REVIEW BY THE GEM LISTING REVIEW COMMITTEE; AND (II) CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1208/2026120801483.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T14:09:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "CBK Holdings is facing continued trading suspension and is appealing a listing review committee decision, indicating significant delisting risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CBK Holdings is facing continued trading suspension and is appealing a listing review committee decision, indicating significant delisting risk.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CBK Holdings Limited",
+          "ticker": "08428",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261208-427",
       "headline": "LAJIN ENT (08172): CANCELLATION OF LISTING",
@@ -1968,55 +2018,6 @@
       "companies": [
         {
           "name": "Hycroft Mining Holding Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-009",
-      "headline": "Stock Crash: Texas-based driller sinks 36% after $2 billion shale assets deal",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stock-crash-2-billion-dollar-deal-sinks-texas-based-driller-stock-by-36-percent-in-a-session-20050099.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-07T23:52:02Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "A Texas-based driller's stock fell 36% following a $2 billion shale asset acquisition, reflecting severe market disapproval.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A Texas-based driller's stock fell 36% following a $2 billion shale asset acquisition, reflecting severe market disapproval.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vital Energy",
           "ticker": null,
           "listing_country": "US"
         }
@@ -329222,9 +329223,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 234861,
-    "news_picked_today": 937,
-    "news_dropped_today": 12421
+    "news_seen_today": 237648,
+    "news_picked_today": 958,
+    "news_dropped_today": 12496
   },
   "book_momentum": {
     "live_count": 8,
