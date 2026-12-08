@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T07:11:23Z",
+  "generated_at": "2026-12-08T07:29:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -1774,6 +1774,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-267",
+      "headline": "Adani Green Raises Khavda Battery Storage Capacity To Over 10 GWh",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/adani-green-raises-khavda-battery-storage-capacity-to-over-10-gwh-12432539#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T05:12:51Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Adani Green is expanding its Khavda battery storage capacity to over 10 GWh.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Adani Green is expanding its Khavda battery storage capacity to over 10 GWh.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Green",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-217",
       "headline": "Bharat Forge, BEML, Data Patterns shares gain up to 12% on ₹15,000 crore AMCA project win",
       "headline_en": null,
@@ -1979,65 +2028,6 @@
           "name": "Toll Brothers",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-198",
-      "headline": "Bharat Forge, BEML, Data Patterns shares gain up to 7% on ₹15,000 crore AMCA project win",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/bharat-forge-beml-data-patterns-share-price-15000-crore-acma-project-win-outbids-peers-scope-parts-timeline-impact-20050218.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T03:43:09Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Three Indian defence firms win ₹15,000 crore AMCA fighter jet project, shares rise up to 7%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Three Indian defence firms win ₹15,000 crore AMCA fighter jet project, shares rise up to 7%.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bharat Forge",
-          "ticker": "BHARATFORG",
-          "listing_country": "IN"
-        },
-        {
-          "name": "BEML",
-          "ticker": "BEML",
-          "listing_country": "IN"
-        },
-        {
-          "name": "Data Patterns",
-          "ticker": "DATAPATTNS",
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -329155,9 +329145,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 43216,
-    "news_picked_today": 402,
-    "news_dropped_today": 3068
+    "news_seen_today": 55690,
+    "news_picked_today": 435,
+    "news_dropped_today": 3875
   },
   "book_momentum": {
     "live_count": 8,
