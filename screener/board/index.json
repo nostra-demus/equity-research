@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T02:54:31Z",
+  "generated_at": "2026-12-08T03:01:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-130",
@@ -1960,50 +1960,55 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261208-163",
-      "headline": "Eskrid trustees make cumulative R190m settlement offer to investors",
+      "inbox_id": "INB-20261208-169",
+      "headline": "Oyo parent Prism revives IPO plans after two years of profitability",
       "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/south-africa/eskrid-trustees-make-cumulative-r190m-settlement-offer-to-investors/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/oyo-parent-prism-revives-ipo-plans-after-two-years-of-profitability/articleshow/136545961.cms",
+      "source_name": "The Economic Times",
       "input_nature": "news_headline",
-      "found_at": "2026-12-08T02:02:57Z",
+      "found_at": "2026-12-08T02:30:22Z",
       "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Eskrid trustees have made a R190m settlement offer to investors, indicating a significant legal or financial resolution event.",
+      "prelim_note": "Oyo parent Prism revives IPO plans after two years of profitability, signaling likely near-term capital-market access and material shareholder-structure change.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 87,
-      "triage_reason": "Eskrid trustees have made a R190m settlement offer to investors, indicating a significant legal or financial resolution event.",
-      "region": "OTHER",
+      "triage_reason": "Oyo parent Prism revives IPO plans after two years of profitability, signaling likely near-term capital-market access and material shareholder-structure change.",
+      "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 60,
         "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
+        "scope": 5,
+        "event": 5,
+        "size": 2,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "single_name",
+        "scope_id": "multi_name",
         "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
+        "event_id": "strategic_review",
+        "size_bucket": "large"
       },
       "event_types": [
-        "litigation_enforcement"
+        "strategic_review"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Eskrid",
+          "name": "Oyo",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "IN"
+        },
+        {
+          "name": "Prism",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "unknown",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329118,9 +329123,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1373,
-    "news_picked_today": 216,
-    "news_dropped_today": 871
+    "news_seen_today": 1434,
+    "news_picked_today": 220,
+    "news_dropped_today": 904
   },
   "book_momentum": {
     "live_count": 8,
