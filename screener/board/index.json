@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T13:30:26Z",
+  "generated_at": "2026-12-08T13:45:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-427",
@@ -1977,50 +1977,51 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261208-369",
-      "headline": "Pakistan says more than three dozen ‘terrorists’ killed after Barrick mine attack",
+      "inbox_id": "INB-20261208-429",
+      "headline": "REALWAY CAPITAL (01835): JOINT ANNOUNCEMENT (1) COMPLETION OF SHARE PURCHASE AGREEMENTS; THE SHARE SUBSCRIPTION UNDER SPECIFIC MANDATE AND THE PLACING UNDER SPECIFIC MANDATE AND; (2) THE UNCONDITIONAL MANDATORY CASH OFFER BY ALLIANCE CAPITAL PARTNERS LIMITED FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED H SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
       "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-pakistan-says-more-than-three-dozen-terrorists-killed-after-barrick/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T10:19:11Z",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120801413.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T13:23:00Z",
       "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "A security incident involving an attack on a Barrick Gold mine in Pakistan represents a significant operational and geopolitical risk.",
+      "prelim_note": "Hong Kong-listed REALWAY CAPITAL completes share-purchase agreements with concurrent unconditional mandatory cash offer from Alliance Capital Partners, effecting change of control.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 99,
-      "triage_reason": "A security incident involving an attack on a Barrick Gold mine in Pakistan represents a significant operational and geopolitical risk.",
-      "region": "OTHER",
+      "triage_reason": "Hong Kong-listed REALWAY CAPITAL completes share-purchase agreements with concurrent unconditional mandatory cash offer from Alliance Capital Partners, effecting change of control.",
+      "region": "CN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 72,
       "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "operations"
+        "mna",
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Barrick Gold",
-          "ticker": null,
-          "listing_country": null
+          "name": "REALWAY CAPITAL",
+          "ticker": "01835",
+          "listing_country": "HK"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329216,9 +329217,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 183727,
-    "news_picked_today": 891,
-    "news_dropped_today": 11915
+    "news_seen_today": 191171,
+    "news_picked_today": 896,
+    "news_dropped_today": 11958
   },
   "book_momentum": {
     "live_count": 8,
