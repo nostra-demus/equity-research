@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-08T10:56:27Z",
+  "generated_at": "2026-12-08T11:01:11Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261208-342",
+      "headline": "BOSS ZHIPIN-W (02076): INSIDE INFORMATION PROPOSED OFFERING OF APPROXIMATELY US$480 MILLION CONVERTIBLE SENIOR NOTES AND CONCURRENT DELTA REPURCHASE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800989.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T10:38:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Boss Zhipin is raising $480 million via convertible notes, which dilutes existing shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Boss Zhipin is raising $480 million via convertible notes, which dilutes existing shareholders.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BOSS ZHIPIN-W",
+          "ticker": "02076",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261208-327",
       "headline": "CONTIOCEAN (02613): GUIDANCE TRADING SUSPENSION; AND CONTINUED SUSPENSION OF TRADING",
@@ -1775,6 +1825,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-343",
+      "headline": "VITAL INNO (06133): ADDITIONAL RESUMPTION GUIDANCE AND CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800971.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T10:35:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Vital Inno remains suspended from trading with additional resumption guidance, indicating ongoing governance or financial issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Vital Inno remains suspended from trading with additional resumption guidance, indicating ongoing governance or financial issues.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VITAL INNO",
+          "ticker": "06133",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-313",
       "headline": "VPOWER GROUP (01608): INSIDE INFORMATION - UPDATE ON THE PROPOSED RESTRUCTURING",
       "headline_en": null,
@@ -1930,110 +2029,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-324",
-      "headline": "AFC Invests $306 Million in African Power Developer Gridworks",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-08/afc-invests-306-million-in-african-power-developer-gridworks",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T07:38:39Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "AFC is investing $306 million into Gridworks to develop power infrastructure, representing a significant capital deployment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "AFC is investing $306 million into Gridworks to develop power infrastructure, representing a significant capital deployment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Africa Finance Corporation",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Gridworks",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-312",
-      "headline": "TRANSMIT ENT (01326): UPDATE ON THE LEGAL PROCEEDINGS RELATING TO WENLAN AND THE OUTSTANDING AUDIT MATTERS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800480.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T08:46:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Ongoing legal proceedings and outstanding audit matters represent significant operational and financial risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Ongoing legal proceedings and outstanding audit matters represent significant operational and financial risk.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TRANSMIT ENT",
-          "ticker": "01326",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287561,77 +287556,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-07357f289e8b",
-      "idea_version": "IDEAV-4050f0964e69066b",
-      "idea_version_started_at": "2026-12-06T23:02:21Z",
-      "ticker": "RDM",
-      "company": "Red Metal Limited",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Red Metal Limited has confirmed receipt of a cash takeover offer for its interest in MMA Offshore, which typically drives the target's stock toward the offer price.",
-      "why_now": "The company issued a formal response to the takeover offer on 2026-12-06.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-14cccdfd982b"
-      ],
-      "primary_source_event_id": "EVT-14cccdfd982b",
-      "source_headlines": [
-        "RDM: RDM Comments on Cash Takeover Offer for MMA"
-      ],
-      "source_headline": "RDM: RDM Comments on Cash Takeover Offer for MMA",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RDM?key=2924-03171561-2A1715484",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T22:58:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T23:02:21Z",
-      "updated_at": "2026-12-06T23:02:21Z",
-      "decay_at": "2026-12-08T10:58:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-648fcb4b1d79",
       "idea_version": "IDEAV-16e41ce4dab10d91",
       "idea_version_started_at": "2026-12-08T10:34:53Z",
@@ -289487,6 +289411,77 @@
       "surfaced_at": "2026-12-06T23:47:23Z",
       "updated_at": "2026-12-06T23:47:23Z",
       "decay_at": "2026-12-08T10:46:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-07357f289e8b",
+      "idea_version": "IDEAV-4050f0964e69066b",
+      "idea_version_started_at": "2026-12-06T23:02:21Z",
+      "ticker": "RDM",
+      "company": "Red Metal Limited",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Red Metal Limited has confirmed receipt of a cash takeover offer for its interest in MMA Offshore, which typically drives the target's stock toward the offer price.",
+      "why_now": "The company issued a formal response to the takeover offer on 2026-12-06.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-14cccdfd982b"
+      ],
+      "primary_source_event_id": "EVT-14cccdfd982b",
+      "source_headlines": [
+        "RDM: RDM Comments on Cash Takeover Offer for MMA"
+      ],
+      "source_headline": "RDM: RDM Comments on Cash Takeover Offer for MMA",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RDM?key=2924-03171561-2A1715484",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-06T22:58:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T23:02:21Z",
+      "updated_at": "2026-12-06T23:02:21Z",
+      "decay_at": "2026-12-08T10:58:05Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -291820,14 +291815,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 540,
+    "total_count": 541,
     "shown_count": 498,
-    "hidden_count": 42,
+    "hidden_count": 43,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       },
       "short": {
         "total_count": 268,
@@ -291851,6 +291846,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-07357f289e8b",
+        "idea_version": "IDEAV-4050f0964e69066b",
+        "idea_version_started_at": "2026-12-06T23:02:21Z",
+        "ticker": "RDM",
+        "company": "Red Metal Limited",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Red Metal Limited has confirmed receipt of a cash takeover offer for its interest in MMA Offshore, which typically drives the target's stock toward the offer price.",
+        "why_now": "The company issued a formal response to the takeover offer on 2026-12-06.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-14cccdfd982b"
+        ],
+        "primary_source_event_id": "EVT-14cccdfd982b",
+        "source_headlines": [
+          "RDM: RDM Comments on Cash Takeover Offer for MMA"
+        ],
+        "source_headline": "RDM: RDM Comments on Cash Takeover Offer for MMA",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RDM?key=2924-03171561-2A1715484",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-06T22:58:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-06T23:02:21Z",
+        "updated_at": "2026-12-06T23:02:21Z",
+        "decay_at": "2026-12-08T10:58:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-08T10:58:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7aec883d8fe6",
         "idea_version": "IDEAV-16a3779b9501540a",
@@ -325341,80 +325410,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ee0cbc4e5540",
-        "idea_version": "IDEAV-c89b58c175aa2a4f",
-        "idea_version_started_at": "2026-11-20T17:10:35Z",
-        "ticker": "INTU",
-        "company": "Intuit Inc.",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Intuit is divesting its Mailchimp unit for $3.68 billion, allowing the company to focus on its core tax and accounting software business while potentially unlocking capital for share buybacks or debt reduction.",
-        "why_now": "The divestiture agreement was announced on November 19, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 76,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 23,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-300f847d1ca7",
-          "EVT-c77486e98a37"
-        ],
-        "primary_source_event_id": "EVT-300f847d1ca7",
-        "source_headlines": [
-          "Intuit Inc. Reports First-Quarter Fiscal 2027 Results and Enters Agreement to Sell Mailchimp to Bending Spoons for $3.68 billion",
-          "Intuit to sell Mailchimp to Bending Spoons for $3.68 billion"
-        ],
-        "source_headline": "Intuit Inc. Reports First-Quarter Fiscal 2027 Results and Enters Agreement to Sell Mailchimp to Bending Spoons for $3.68 billion",
-        "source_url": "https://www.nasdaq.com/articles/intuit-inc-reports-first-quarter-fiscal-2027-results-and-enters-agreement-sell-mailchimp",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T22:52:36Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T17:10:35Z",
-        "updated_at": "2026-11-20T17:10:35Z",
-        "decay_at": "2026-11-21T10:52:36Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T23:09:02Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-3eb5e87acb4c",
         "idea_version": "IDEAV-412c4ab7bf77d5a1",
         "idea_version_started_at": "2026-11-20T14:40:23Z",
@@ -328924,7 +328919,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3026,
-    "live_count": 51,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -328943,9 +328938,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 130664,
-    "news_picked_today": 659,
-    "news_dropped_today": 10275
+    "news_seen_today": 132476,
+    "news_picked_today": 666,
+    "news_dropped_today": 10340
   },
   "book_momentum": {
     "live_count": 8,
