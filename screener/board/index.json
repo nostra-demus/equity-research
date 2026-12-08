@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T11:17:35Z",
+  "generated_at": "2026-12-08T11:28:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-342",
@@ -498,6 +498,61 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-368",
+      "headline": "flydubai confirms order for 150 Airbus A321neo aircraft worth $24 billion",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/business/flydubai-confirms-order-for-150-airbus-a321neo-aircraft-worth-24-billion/8594",
+      "source_name": "Emirates 24|7 — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T10:58:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "flydubai has placed a firm order for 150 Airbus A321neo aircraft valued at $24 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "flydubai has placed a firm order for 150 Airbus A321neo aircraft valued at $24 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Airbus SE",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "flydubai",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1529,6 +1584,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-369",
+      "headline": "Pakistan says more than three dozen ‘terrorists’ killed after Barrick mine attack",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-pakistan-says-more-than-three-dozen-terrorists-killed-after-barrick/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T10:19:11Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "A security incident involving an attack on a Barrick Gold mine in Pakistan represents a significant operational and geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "A security incident involving an attack on a Barrick Gold mine in Pakistan represents a significant operational and geopolitical risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Barrick Gold",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-251",
       "headline": "(URGENT) Some 5.7 million pieces of personal information leaked via hacking from digital wallet platform NHN PAYCO",
       "headline_en": null,
@@ -1918,105 +2022,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-313",
-      "headline": "VPOWER GROUP (01608): INSIDE INFORMATION - UPDATE ON THE PROPOSED RESTRUCTURING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800708.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T09:34:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "VPower Group is providing an update on its proposed restructuring, which is a material event for its capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "VPower Group is providing an update on its proposed restructuring, which is a material event for its capital structure.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "VPower Group",
-          "ticker": "01608",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-192",
-      "headline": "Bharat Forge-Led Consortium Beats Tata, L&T To Win ₹15,000 Crore AMCA Project For India's Fifth-Generation Fighter Jet",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/india/bharat-forge-led-consortium-beats-tata-lt-to-win-15000-crore-amca-project-for-indias-fifth-generation-fighter-jet",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T03:11:29Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Bharat Forge-led consortium wins ₹15,000 crore AMCA fifth-generation fighter-jet contract, named value over Tata and L&T; a quantified, multiyear capex and revenue win for the primary company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Bharat Forge-led consortium wins ₹15,000 crore AMCA fifth-generation fighter-jet contract, named value over Tata and L&T; a quantified, multiyear capex and revenue win for the primary company.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 73,
-      "rank_factors": {
-        "materiality": 73,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bharat Forge Limited",
-          "ticker": "BHARATFORGE",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328926,9 +328931,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 135992,
-    "news_picked_today": 679,
-    "news_dropped_today": 10447
+    "news_seen_today": 139858,
+    "news_picked_today": 703,
+    "news_dropped_today": 10543
   },
   "book_momentum": {
     "live_count": 8,
