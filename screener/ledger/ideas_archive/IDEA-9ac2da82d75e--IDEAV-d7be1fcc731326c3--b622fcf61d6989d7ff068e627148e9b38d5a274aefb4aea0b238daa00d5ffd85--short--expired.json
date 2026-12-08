@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-14T08:13:20Z",
+  "archived_at": "2026-12-08T01:44:09Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-af413d25539b",
-    "idea_version": "IDEAV-8427480e67ce78b6",
-    "idea_version_started_at": "2026-11-11T11:14:28Z",
-    "ticker": "NSANY",
-    "company": "Nissan Motor Co., Ltd.",
-    "exchange": "OTC Markets",
+    "idea_id": "IDEA-9ac2da82d75e",
+    "idea_version": "IDEAV-d7be1fcc731326c3",
+    "idea_version_started_at": "2026-12-05T02:54:16Z",
+    "ticker": "NMTC",
+    "company": "NeuroOne Medical Technologies Corporation",
+    "exchange": "NASDAQ",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "short",
     "pair_with": null,
-    "reason": "The company reported a quarterly loss and significantly lowered its sales guidance due to a severe slump in the Chinese market.",
-    "why_now": "The guidance cut was announced today, November 11, 2026.",
+    "reason": "The company has received a formal notice of delisting from Nasdaq, which typically triggers forced selling by institutional holders and severely limits future capital raising.",
+    "why_now": "The notice was received and reported on December 5, 2026.",
     "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 66,
+    "trade_score": 65,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 20,
+      "impact": 19,
       "specificity": 15,
       "timing": 10,
       "expression": 7,
@@ -47,30 +47,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "company_specific",
+    "thesis_type": "balance_sheet_survival",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-93d936ffd4b9"
+      "EVT-0c4541db409b"
     ],
-    "primary_source_event_id": "EVT-93d936ffd4b9",
+    "primary_source_event_id": "EVT-0c4541db409b",
     "source_headlines": [
-      "Nissan Posts Quarterly Loss, Cuts Sales View on China Slump"
+      "NeuroOne Medical Technologies Corporation Received Notice of Delisting from Nasdaq"
     ],
-    "source_headline": "Nissan Posts Quarterly Loss, Cuts Sales View on China Slump",
-    "source_url": "https://www.wsj.com/business/autos/nissan-posts-quarterly-loss-cuts-sales-view-on-china-slump-d5cbb640?mod=pls_whats_news_us_business_f",
-    "source_name": "The Wall Street Journal",
+    "source_headline": "NeuroOne Medical Technologies Corporation Received Notice of Delisting from Nasdaq",
+    "source_url": "https://www.nasdaq.com/articles/neuroone-medical-technologies-corporation-received-notice-delisting-nasdaq",
+    "source_name": "Nasdaq",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-11T07:32:00Z",
+    "newest_source_at": "2026-12-05T01:38:33Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-11T11:14:28Z",
-    "updated_at": "2026-11-11T11:14:28Z",
-    "decay_at": "2026-11-12T19:32:00Z",
+    "surfaced_at": "2026-12-05T02:54:16Z",
+    "updated_at": "2026-12-05T02:54:16Z",
+    "decay_at": "2026-12-06T13:38:33Z",
     "status": "live",
     "promoted_signal_id": null
   }
