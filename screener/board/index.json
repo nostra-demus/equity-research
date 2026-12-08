@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T09:41:10Z",
+  "generated_at": "2026-12-08T09:45:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -1674,6 +1674,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-312",
+      "headline": "TRANSMIT ENT (01326): UPDATE ON THE LEGAL PROCEEDINGS RELATING TO WENLAN AND THE OUTSTANDING AUDIT MATTERS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800480.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T08:46:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Ongoing legal proceedings and outstanding audit matters represent significant operational and financial risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Ongoing legal proceedings and outstanding audit matters represent significant operational and financial risk.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TRANSMIT ENT",
+          "ticker": "01326",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-202",
       "headline": "WOW: Woolworths investigating further cyber security incident [price-sensitive]",
       "headline_en": null,
@@ -1964,55 +2014,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-260",
-      "headline": "ENV: Enova Exercises Option to Acquire Caraubas Monazite Project [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ENV?key=2924-03172359-3A708539",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-08T05:35:21Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Enova exercises option to acquire Caraubas Monazite Project; capex event marked price-sensitive, but valuation and strategic impact not disclosed—need details to assess full magnitude.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Enova exercises option to acquire Caraubas Monazite Project; capex event marked price-sensitive, but valuation and strategic impact not disclosed—need details to assess full magnitude.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 67,
-      "rank_factors": {
-        "materiality": 67,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Enova",
-          "ticker": "ENV",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -328847,9 +328848,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 113354,
-    "news_picked_today": 533,
-    "news_dropped_today": 9321
+    "news_seen_today": 114590,
+    "news_picked_today": 540,
+    "news_dropped_today": 9386
   },
   "book_momentum": {
     "live_count": 8,
