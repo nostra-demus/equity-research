@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:45:16Z",
+  "generated_at": "2026-12-08T18:54:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-449",
@@ -749,6 +749,160 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-794",
+      "headline": "Flydubai confirms $24bn order for 150 Airbus aircraft in major fleet expansion",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/transport/flydubai-confirms-24bn-order-for-150-airbus-aircraft",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T18:25:20Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Flydubai confirmed a $24 billion order for 150 Airbus aircraft.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Flydubai confirmed a $24 billion order for 150 Airbus aircraft.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Flydubai",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Airbus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-782",
+      "headline": "Chinese CEO accused of diverting AI chips to China on behalf of Megaspeed",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/technology/2026/dec/08/chinese-ceo-accused-of-diverting-ai-chips-to-china",
+      "source_name": "The Guardian — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T18:22:05Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "A CEO is accused of diverting AI chips to China, violating export controls.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A CEO is accused of diverting AI chips to China, violating export controls.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-784",
+      "headline": "Dermata Therapeutics, Inc. Files for Chapter 7 Bankruptcy and Ceases Operations",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/dermata-therapeutics-inc-files-chapter-7-bankruptcy-and-ceases-operations",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T18:18:29Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Dermata Therapeutics filed for Chapter 7 bankruptcy and is ceasing operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Dermata Therapeutics filed for Chapter 7 bankruptcy and is ceasing operations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dermata Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-560",
       "headline": "Deadly attack on Reko Diq copper-gold mine in Pakistan: 5 things to know",
       "headline_en": null,
@@ -1142,6 +1296,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-790",
+      "headline": "Nvidia Chip Diversion Case Widens: US Indicts Chinese CEO Linked To Megaspeed",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/nvidia-chip-diversion-case-widens-us-indicts-chinese-ceo-linked-to-megaspeed-12436419#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T17:23:33Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "US authorities have indicted a Chinese CEO for diverting Nvidia chips to Megaspeed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "US authorities have indicted a Chinese CEO for diverting Nvidia chips to Megaspeed.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-678",
       "headline": "Modexus Stock Jumps 33% as Samsung Nears a $15 Billion Deal",
       "headline_en": null,
@@ -1452,48 +1661,194 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261208-433",
-      "headline": "ED Attaches ₹72 Crore Assets In Parimatch Betting Probe; Uncovers ₹300 Crore Hawala-Crypto Trail And Fake AI Investments",
+      "inbox_id": "INB-20261208-808",
+      "headline": "Audi clashes with unions over plans to cut 12,500 jobs to compete with rivals",
       "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/ed-attaches-72-crore-assets-in-parimatch-betting-probe-uncovers-300-crore-hawala-crypto-trail-and-fake-ai-investments",
-      "source_name": "Free Press Journal",
+      "url": "https://www.theguardian.com/business/2026/dec/08/audi-unions-carmaker-job-cuts-china-rivals",
+      "source_name": "The Guardian — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-08T14:13:43Z",
+      "found_at": "2026-12-08T15:27:35Z",
       "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "ED (Enforcement Directorate) attached ₹72 crore in assets from Parimatch in a betting and money-laundering investigation, uncovering ₹300 crore in hawala-crypto flows; ongoing financial-crime probe threatens operational continuity and capital structure.",
+      "prelim_note": "Audi is planning to cut 12,500 jobs, representing a significant restructuring and operational shift.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "ED (Enforcement Directorate) attached ₹72 crore in assets from Parimatch in a betting and money-laundering investigation, uncovering ₹300 crore in hawala-crypto flows; ongoing financial-crime probe threatens operational continuity and capital structure.",
-      "region": "IN",
+      "triage_reason": "Audi is planning to cut 12,500 jobs, representing a significant restructuring and operational shift.",
+      "region": "OTHER",
       "relevance": "material",
-      "materiality_pre_score": 72,
+      "materiality_pre_score": 85,
       "rank_factors": {
-        "materiality": 72,
+        "materiality": 85,
         "source_tier": 0,
         "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 13,
+        "event": 4,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "large"
       },
       "event_types": [
-        "litigation_enforcement",
-        "regulatory"
+        "restructuring_layoffs"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Parimatch",
+          "name": "Audi",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-810",
+      "headline": "Trafigura to pay $8 billion to 1,400 traders, executives on Iran war windfall",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/08/trafigura-earnings-oil-iran-war.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T15:27:32Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Trafigura is distributing $8 billion in payouts to staff, indicating massive windfall profits.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trafigura is distributing $8 billion in payouts to staff, indicating massive windfall profits.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trafigura",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-841",
+      "headline": "Adani Group's big AI infrastructure bet: ₹1 lakh cr investment planned in Telangana over 5 years: What Jeet Adani said",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/adani-groups-big-ai-infrastructure-bet-1-lakh-cr-investment-planned-in-telangana-over-5-years-what-jeet-adani-said-11796741300655.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T15:20:10Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Adani Group announced a major ₹1 lakh crore investment in AI infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani Group announced a major ₹1 lakh crore investment in AI infrastructure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-849",
+      "headline": "Adani Urban Developers secures ₹5,000 crore HUDCO funding for Dharavi redevelopment",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/hudco-sanctions-rs-5000-crore-loan-for-dharavi-redevelopment-project-20050765.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T15:15:45Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Adani Urban Developers secured a significant ₹5,000 crore funding for a major redevelopment project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani Urban Developers secured a significant ₹5,000 crore funding for a major redevelopment project.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Urban Developers",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "unknown",
@@ -1502,20 +1857,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261208-408",
-      "headline": "Johnson & Johnson (JNJ) Sees 8% Earnings Growth, 5% to 6% Sales Rise in 2027",
+      "inbox_id": "INB-20261208-899",
+      "headline": "Clean Holding Company plots up to $12.5bn data center and gas power plant in Newton County, Texas",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-08/johnson-johnson-jnj-sees-8-earnings-growth-5-to-6-sales-rise-in-2027",
-      "source_name": "Bloomberg",
+      "url": "https://www.datacenterdynamics.com/en/news/clean-holding-company-plots-up-to-125bn-data-center-and-gas-power-plant-in-newton-county-texas/",
+      "source_name": "DataCenterDynamics",
       "input_nature": "news_headline",
-      "found_at": "2026-12-08T11:20:00Z",
+      "found_at": "2026-12-08T15:00:46Z",
       "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Johnson & Johnson provided 2027 guidance of 8% earnings growth and 5-6% sales growth.",
+      "prelim_note": "Clean Holding Company announced a $12.5 billion investment in a data center and power plant, a major capital expenditure project.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Johnson & Johnson provided 2027 guidance of 8% earnings growth and 5-6% sales growth.",
+      "triage_reason": "Clean Holding Company announced a $12.5 billion investment in a data center and power plant, a major capital expenditure project.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1523,251 +1878,48 @@
         "materiality": 75,
         "source_tier": 0,
         "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
+        "event": 6,
+        "size": 0,
+        "recency": 3,
         "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
+        "event_id": "capex",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Johnson & Johnson",
-          "ticker": "JNJ",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-368",
-      "headline": "flydubai confirms order for 150 Airbus A321neo aircraft worth $24 billion",
-      "headline_en": null,
-      "url": "https://www.emirates247.com/business/flydubai-confirms-order-for-150-airbus-a321neo-aircraft-worth-24-billion/8594",
-      "source_name": "Emirates 24|7 — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T10:58:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "flydubai has placed a firm order for 150 Airbus A321neo aircraft valued at $24 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "flydubai has placed a firm order for 150 Airbus A321neo aircraft valued at $24 billion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna",
         "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Airbus SE",
+          "name": "Clean Holding Company",
           "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "flydubai",
-          "ticker": null,
-          "listing_country": null
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "mega",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261208-425",
-      "headline": "GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale",
+      "inbox_id": "INB-20261208-900",
+      "headline": "Lilly’s Next Weight-Loss Drug Beat Zepbound, and Eli Lilly Is Buying Back $30 Billion of Stock",
       "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-08/gqg-dumps-most-of-its-adani-power-shares-in-1-35-billion-india-sale",
-      "source_name": "Bloomberg",
+      "url": "https://247wallst.com/investing/2026/12/08/lillys-next-weight-loss-drug-beat-zepbound-and-eli-lilly-is-buying-back-30-billion-of-stock/",
+      "source_name": "24/7 Wall St.",
       "input_nature": "news_headline",
-      "found_at": "2026-12-08T09:31:46Z",
+      "found_at": "2026-12-08T14:52:30Z",
       "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "GQG Partners sold $1.35 billion worth of shares in Adani Power.",
+      "prelim_note": "Eli Lilly announced a $30 billion stock buyback and positive clinical results for a new weight-loss drug, significantly impacting capital structure and growth outlook.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "GQG Partners sold $1.35 billion worth of shares in Adani Power.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Power",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-412",
-      "headline": "One day of bauxite stock left: Vedanta moves SC over Odisha supply dispute",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/vedanta-moves-supreme-court-over-odisha-bauxite-supply-crunch-lanjigarh-plant-20050575.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T09:17:32Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Vedanta faces a critical supply shortage with only one day of bauxite stock remaining, threatening production.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vedanta faces a critical supply shortage with only one day of bauxite stock remaining, threatening production.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vedanta",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-300",
-      "headline": "UPL scraps February restructuring plan; to acquire investor stakes for ₹6,085 crore",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/upl-share-price-scraps-february-restructuring-plan-to-consolidate-crop-protection-biz-stake-6085-crore-20050517.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T09:15:49Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "UPL is acquiring investor stakes for ₹6,085 crore, signaling a major shift in capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "UPL is acquiring investor stakes for ₹6,085 crore, signaling a major shift in capital structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UPL",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-298",
-      "headline": "Thyssenkrupp Shares Slip After Guidance Disappoints",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/earnings/thyssenkrupp-slips-to-net-loss-despite-flat-sales-e199b8da?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T09:13:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Thyssenkrupp shares fell following disappointing guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Thyssenkrupp shares fell following disappointing guidance.",
+      "triage_reason": "Eli Lilly announced a $30 billion stock buyback and positive clinical results for a new weight-loss drug, significantly impacting capital structure and growth outlook.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 80,
@@ -1775,147 +1927,50 @@
         "materiality": 80,
         "source_tier": 0,
         "scope": 6,
-        "event": 7,
+        "event": 5,
         "size": 2,
-        "recency": 5,
+        "recency": 3,
         "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
       },
       "event_types": [
-        "guidance_change"
+        "earnings_revenue_margin",
+        "capital_actions"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Thyssenkrupp",
+          "name": "Eli Lilly",
           "ticker": null,
           "listing_country": "US"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261208-395",
-      "headline": "Singapore’s DayOne joins Portugal’s data centre boom with $7 billion project",
+      "inbox_id": "INB-20261208-926",
+      "headline": "AT&T Shares Slip on Tepid Subscriber-Growth Forecasts",
       "headline_en": null,
-      "url": "https://www.straitstimes.com/business/singapores-dayone-joins-portugals-data-centre-boom-with-7-billion-project",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T09:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Singapore's DayOne announced a $7 billion data center development project in Portugal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Singapore's DayOne announced a $7 billion data center development project in Portugal.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DayOne",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-401",
-      "headline": "Moonpig shares under pressure amid warning over experience sales hit",
-      "headline_en": null,
-      "url": "https://www.independent.co.uk/news/business/moonpig-shares-holly-williams-b3098582.html",
-      "source_name": "The Independent — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T08:56:40Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Moonpig issued a warning regarding a hit to experience sales, putting pressure on shares.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Moonpig issued a warning regarding a hit to experience sales, putting pressure on shares.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Moonpig",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-341",
-      "headline": "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-08/bat-sees-flat-profit-growth-in-2027-on-cost-of-living-pressure",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-08/at-t-shares-slip-on-tepid-subscriber-growth-forecasts",
       "source_name": "Bloomberg",
       "input_nature": "news_headline",
-      "found_at": "2026-12-08T07:53:50Z",
+      "found_at": "2026-12-08T14:37:45Z",
       "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "British American Tobacco reported a disappointing profit outlook due to consumer pressure.",
+      "prelim_note": "AT&T shares declined following tepid subscriber-growth forecasts, signaling a potential miss in analyst expectations.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "British American Tobacco reported a disappointing profit outlook due to consumer pressure.",
-      "region": "GLOBAL",
+      "triage_reason": "AT&T shares declined following tepid subscriber-growth forecasts, signaling a potential miss in analyst expectations.",
+      "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
@@ -1924,7 +1979,7 @@
         "scope": 6,
         "event": 7,
         "size": 2,
-        "recency": 4,
+        "recency": 3,
         "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
@@ -1939,72 +1994,12 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "British American Tobacco",
+          "name": "AT&T",
           "ticker": null,
-          "listing_country": "GB"
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-326",
-      "headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T07:32:17Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Bharat Forge secured a major ₹15,000 crore defense contract, which also positively impacts BEML and Data Patterns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bharat Forge secured a major ₹15,000 crore defense contract, which also positively impacts BEML and Data Patterns.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bharat Forge",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "BEML",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Data Patterns",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329207,9 +329202,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 358431,
-    "news_picked_today": 1388,
-    "news_dropped_today": 15714
+    "news_seen_today": 360580,
+    "news_picked_today": 1658,
+    "news_dropped_today": 16308
   },
   "book_momentum": {
     "live_count": 8,
