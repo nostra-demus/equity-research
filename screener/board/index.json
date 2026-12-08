@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T05:10:02Z",
+  "generated_at": "2026-12-08T05:19:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261208-200",
@@ -345,6 +345,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-221",
+      "headline": "Indian carrier SpiceJet's auditor quits, flights grounded as Iran war takes a toll",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/08/india-airline-grounded-iran-war-spicejet.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T04:48:03Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "SpiceJet's auditor resigned and flights are grounded amid Iran war, raising operational and solvency concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet's auditor resigned and flights are grounded amid Iran war, raising operational and solvency concerns.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1119,6 +1169,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-225",
+      "headline": "‘Significant risk of default’: Travelodge debt suffers another ratings downgrade",
+      "headline_en": null,
+      "url": "https://www.cityam.com/travelodge-debt-ratings-downgrade-significant-risk-of-default/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T05:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Travelodge debt suffers another ratings downgrade with quoted 'significant risk of default', signalling elevated refinancing and solvency risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Travelodge debt suffers another ratings downgrade with quoted 'significant risk of default', signalling elevated refinancing and solvency risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "credit_rating_downgrade",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Travelodge",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-192",
       "headline": "Bharat Forge-Led Consortium Beats Tata, L&T To Win ₹15,000 Crore AMCA Project For India's Fifth-Generation Fighter Jet",
       "headline_en": null,
@@ -1164,6 +1264,67 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261208-228",
+      "headline": "BEML Limited: The Exchange has sought clarification from BEML Limited with respect to recent news item captioned Bharat Forge, BEML, Data Patterns shares gain up to 13% on ₹15,000 crore AMCA project win. The response from the Company is awaited.",
+      "headline_en": null,
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=BEML&seq=106881107",
+      "source_name": "BSE / NSE Exchange Filing",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T05:02:29Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Exchange seeks clarification from BEML, Bharat Forge, and Data Patterns on claimed ₹15,000 crore AMCA defense-project involvement after 13% share-price jump.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Exchange seeks clarification from BEML, Bharat Forge, and Data Patterns on claimed ₹15,000 crore AMCA defense-project involvement after 13% share-price jump.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BEML Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Bharat Forge",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Data Patterns",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1360,66 +1521,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-220",
-      "headline": "Bharat Forge, BEML, Data Patterns shares gain up to 13% on ₹15,000 crore AMCA project win",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/bharat-forge-beml-data-patterns-share-price-15000-crore-acma-project-win-outbids-peers-scope-parts-timeline-impact-20050218.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T04:18:02Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Three named Indian defence companies (BEML, Bharat Forge, Data Patterns) confirmed to win ₹15,000 crore government contract for AMCA fighter-aircraft project, a material capex procurement affecting revenue and capital deployment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Three named Indian defence companies (BEML, Bharat Forge, Data Patterns) confirmed to win ₹15,000 crore government contract for AMCA fighter-aircraft project, a material capex procurement affecting revenue and capital deployment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BEML",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Bharat Forge",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Data Patterns",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1746,6 +1847,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261208-232",
+      "headline": "SUH: Amended - Drilling Intersects Copper - New Hermosa Prospect [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SUH?key=2924-03172326-6A1359520",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T05:03:16Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "SUH drilling intersects copper at new Hermosa prospect flagged price-sensitive by exchange; resource discoveries can materially reshape mining-company valuations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "SUH drilling intersects copper at new Hermosa prospect flagged price-sensitive by exchange; resource discoveries can materially reshape mining-company valuations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SUH",
+          "ticker": "SUH",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261208-205",
       "headline": "MICOT PHARMA-B (02335): VOLUNTARY ANNOUNCEMENT-COMPLETION OF DATABASE LOCK AND UPCOMING UNBLINDING FOR THE PHASE III CLINICAL TRIAL OF MT1013 IN CKD-SHPT",
       "headline_en": null,
@@ -1889,158 +2040,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-183",
-      "headline": "Tesla Stock Plunged After the SpaceX Merger Talks Ended. History Says What Usually Follows a Drop This Steep.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/tesla-stock-plunged-after-spacex-merger-talks-ended-history-says-what-usually-follows-drop",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T02:57:02Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "SpaceX-Tesla merger talks reportedly ended; eliminates potential strategic capital-structure transaction and affects future strategic options.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "SpaceX-Tesla merger talks reportedly ended; eliminates potential strategic capital-structure transaction and affects future strategic options.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": "TSLA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-051",
-      "headline": "Russel Pillemer’s Pengana set to sell non-core funds to Blackwattle",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/russel-pillemer-s-pengana-set-to-sell-non-core-funds-to-blackwattle-20261208-p61km0?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:26:22Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Pengana is set to sell non-core funds to Blackwattle, representing a strategic asset disposal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Pengana is set to sell non-core funds to Blackwattle, representing a strategic asset disposal.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pengana",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Blackwattle",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-065",
-      "headline": "The Bank of N.T. Butterfield & Son Limited Furnishes Unaudited Pro Forma Condensed Combined Financial Information and Risk Factors Relating to CIBC Caribbean Acquisition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bank-nt-butterfield-son-limited-furnishes-unaudited-pro-forma-condensed-combined-financial",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T00:19:59Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "The Bank of N.T. Butterfield & Son is providing updated financial disclosures regarding its acquisition of CIBC Caribbean, which is a significant step in the M&A process.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "The Bank of N.T. Butterfield & Son is providing updated financial disclosures regarding its acquisition of CIBC Caribbean, which is a significant step in the M&A process.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The Bank of N.T. Butterfield & Son Limited",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329155,9 +329154,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 4889,
-    "news_picked_today": 303,
-    "news_dropped_today": 2255
+    "news_seen_today": 5103,
+    "news_picked_today": 318,
+    "news_dropped_today": 2336
   },
   "book_momentum": {
     "live_count": 8,
