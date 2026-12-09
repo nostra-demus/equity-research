@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:46:49Z",
+  "generated_at": "2026-12-09T00:48:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -288467,6 +288467,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-40819af81f1f",
+      "idea_version": "IDEAV-d63547cdf8d945ae",
+      "idea_version_started_at": "2026-12-09T00:46:59Z",
+      "ticker": "F",
+      "company": "Ford Motor Company",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Persistent quality control issues and rising recall counts directly inflate warranty costs and erode operating margins.",
+      "why_now": "The CEO's public admission on 2026-12-09 confirms that operational fixes are not yet yielding the expected results.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-cabb4c34a032"
+      ],
+      "primary_source_event_id": "EVT-cabb4c34a032",
+      "source_headlines": [
+        "Ford CEO admitted quality isn't fixed, and recall count agrees"
+      ],
+      "source_headline": "Ford CEO admitted quality isn't fixed, and recall count agrees",
+      "source_url": "https://www.thestreet.com/automotive/ford-ceo-admitted-quality-isnt-fixed-and-recall-count-agrees",
+      "source_name": "TheStreet",
+      "materiality_max": 85,
+      "newest_source_at": "2026-12-09T00:03:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T00:46:59Z",
+      "updated_at": "2026-12-09T00:46:59Z",
+      "decay_at": "2026-12-10T12:03:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8dbe5ec41352",
       "idea_version": "IDEAV-1899e15b3b4a1a0f",
       "idea_version_started_at": "2026-12-09T00:22:44Z",
@@ -288676,78 +288747,6 @@
       "surfaced_at": "2026-12-05T03:32:31Z",
       "updated_at": "2026-12-08T20:44:19Z",
       "decay_at": "2026-12-10T06:18:26Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-5a869a148cbe",
-      "idea_version": "IDEAV-59d60c79e572d419",
-      "idea_version_started_at": "2026-12-08T20:44:19Z",
-      "ticker": "ADANIPOWER",
-      "company": "Adani Power",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A major institutional shareholder (GQG) is offloading a $1.35 billion stake, which will create significant supply-side pressure on the stock price.",
-      "why_now": "The sale is reported as active/ongoing as of December 8, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8400b9616ab9"
-      ],
-      "primary_source_event_id": "EVT-8400b9616ab9",
-      "source_headlines": [
-        "GQG is said to sell Adani Power shares worth $1.35 billion"
-      ],
-      "source_headline": "GQG is said to sell Adani Power shares worth $1.35 billion",
-      "source_url": "https://www.thehindubusinessline.com/markets/gqg-is-said-to-sell-adani-power-shares-worth-135-billion/article71791881.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T16:11:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T20:44:19Z",
-      "updated_at": "2026-12-08T20:44:19Z",
-      "decay_at": "2026-12-10T04:11:36Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -289905,6 +289904,78 @@
       "surfaced_at": "2026-12-07T08:32:40Z",
       "updated_at": "2026-12-08T07:50:33Z",
       "decay_at": "2026-12-09T17:52:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-5a869a148cbe",
+      "idea_version": "IDEAV-311b7518f46427fd",
+      "idea_version_started_at": "2026-12-09T00:46:59Z",
+      "ticker": "ADANIPOWER",
+      "company": "Adani Power",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major institutional investor (GQG) offloading a 3% stake creates significant supply-side pressure on the stock price.",
+      "why_now": "The sale of 10,000 crore worth of shares was reported on 2026-12-08, creating an immediate liquidity overhang.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-13249afc00c8"
+      ],
+      "primary_source_event_id": "EVT-13249afc00c8",
+      "source_headlines": [
+        "GQG sells 3% in Adani Power for over 10,000 crore"
+      ],
+      "source_headline": "GQG sells 3% in Adani Power for over 10,000 crore",
+      "source_url": "https://timesofindia.indiatimes.com/business/india-business/gqg-sells-3-in-adani-power-for-over-10000-crore/articleshow/136576572.cms",
+      "source_name": "The Times of India (Business)",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-08T23:56:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T20:44:19Z",
+      "updated_at": "2026-12-09T00:46:59Z",
+      "decay_at": "2026-12-10T11:56:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331224,8 +331295,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3040,
-    "live_count": 41,
+    "surfaced_total": 3041,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
