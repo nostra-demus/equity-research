@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:21:59Z",
+  "generated_at": "2026-12-09T15:30:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -1078,6 +1078,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-909",
+      "headline": "Rivian’s answer to Tesla FSD will unlock another $250M investment from Uber",
+      "headline_en": null,
+      "url": "https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber/",
+      "source_name": "TechCrunch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T14:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Rivian is securing a $250M investment from Uber to support its autonomous driving technology development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rivian is securing a $250M investment from Uber to support its autonomous driving technology development.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rivian Automotive",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Uber Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-677",
       "headline": "Marriott Vacations Worldwide Raises 2026 Guidance and Unveils Next Chapter of Growth and Long-Term Financial Outlook at Investor Day",
       "headline_en": null,
@@ -1907,55 +1962,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-558",
-      "headline": "Samsung to buy Modexus in record $14.5 billion deal, its latest bet on data centre cooling",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/samsung-to-buy-modexus-in-record-145-billion-deal-its-latest-bet-on-data-centre-cooling",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T10:35:05Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Samsung is acquiring Modexus for $14.5 billion, a major M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung is acquiring Modexus for $14.5 billion, a major M&A event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331354,9 +331360,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 102865,
-    "news_picked_today": 1508,
-    "news_dropped_today": 14312
+    "news_seen_today": 103458,
+    "news_picked_today": 1539,
+    "news_dropped_today": 14449
   },
   "book_momentum": {
     "live_count": 8,
