@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-09T23:31:51Z",
+  "generated_at": "2026-12-09T23:41:27Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-1224",
+      "headline": "SLA: Solara to Acquire Significant US Hard Rock Lithium Projects [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SLA?key=2924-03173232-6A1359919",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T23:25:25Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Solara announced the acquisition of significant US lithium projects.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Solara announced the acquisition of significant US lithium projects.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Solara",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-1119",
       "headline": "NXT: Response to Share Raid by Goodman Group and Digital Realty [price-sensitive]",
@@ -991,6 +1040,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1247",
+      "headline": "Adobe Inc. Reports Record FY2026 Revenue of $26.64 billion",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/adobe-inc-reports-record-fy2026-revenue-2664-billion",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T22:59:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Adobe reported record full-year fiscal 2026 revenue of $26.64 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adobe reported record full-year fiscal 2026 revenue of $26.64 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adobe Inc.",
+          "ticker": "ADBE",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1161",
       "headline": "Nvidia Files Delayed 10-Q Ahead of Final Deadline, Warns of 'Material' Fines",
       "headline_en": null,
@@ -1875,105 +1973,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-1050",
-      "headline": "NTPC Green Energy to develop renewable energy projects of up to 9 GW in Telangana",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/energy/ntpc-green-energy-signs-mou-with-tgredco-for-renewable-energy-projects-20051726.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T17:38:34Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "NTPC Green Energy is set to develop 9 GW of renewable energy projects in Telangana, representing a major capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "NTPC Green Energy is set to develop 9 GW of renewable energy projects in Telangana, representing a major capacity expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NTPC Green Energy",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-1028",
-      "headline": "Lululemon Stock Sinks After It Kills Its Footwear Line and Warns Sales Could Fall 17%",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/09/lululemon-stock-sinks-after-it-kills-its-footwear-line-and-warns-sales-could-fall-17/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T17:22:24Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Lululemon announced the discontinuation of its footwear line and warned of a potential 17% sales decline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Lululemon announced the discontinuation of its footwear line and warned of a potential 17% sales decline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lululemon",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331593,9 +331592,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 119906,
-    "news_picked_today": 2522,
-    "news_dropped_today": 19536
+    "news_seen_today": 120096,
+    "news_picked_today": 2557,
+    "news_dropped_today": 19691
   },
   "book_momentum": {
     "live_count": 8,
