@@ -310,7 +310,9 @@ receives priority on the next ≤~2 min deploy tick. No later manual step.** The
 GitHub App token, reads the exact Actions run, checks `ui-server`, `eval-contracts`, `tools-tests`, `ui-web`,
 and `edge` itself, and binds the successful workflow head plus the complete non-data program digest into a
 one-shot local receipt. A PR badge, an earlier PR workflow, or four of five jobs cannot release. Pure data-only
-pushes do not run release CI and cannot cancel it. Every 120s `deploy.sh` publishes writer intent only after
+pushes do not run release CI and cannot cancel it. The verifier reads the branch's push history and checks
+the latest matching run and attempt directly. An older success cannot override a pending or failed run
+for the same program. Every 120s `deploy.sh` publishes writer intent only after
 that proof. An already-running
 research/scanner lifecycle finishes safely, but no new provider lifecycle is admitted ahead of the pending
 deployment; this bounds convergence to the current lifecycle plus one deploy tick instead of letting the
