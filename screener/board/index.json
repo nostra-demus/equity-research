@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T11:53:59Z",
+  "generated_at": "2026-12-09T11:59:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-570",
@@ -394,6 +394,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-601",
+      "headline": "Melrose in talks over £8.8bn private equity takeover",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/8ad731f6-69cb-4303-882f-8212c6bd884a?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T11:20:45Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Melrose Industries is in talks regarding an £8.8 billion private equity takeover, a major M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Melrose Industries is in talks regarding an £8.8 billion private equity takeover, a major M&A event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Melrose Industries",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-546",
       "headline": "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer - business live",
       "headline_en": null,
@@ -778,55 +827,6 @@
           "name": "Melrose Industries",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-592",
-      "headline": "Melrose receives £8.8bn bid from private equity firms",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/8ad731f6-69cb-4303-882f-8212c6bd884a",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T10:06:23Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Melrose Industries received an unsolicited £8.8bn takeover bid.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Melrose Industries received an unsolicited £8.8bn takeover bid.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Melrose Industries",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -331249,9 +331249,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 71832,
-    "news_picked_today": 997,
-    "news_dropped_today": 12099
+    "news_seen_today": 72540,
+    "news_picked_today": 1007,
+    "news_dropped_today": 12209
   },
   "book_momentum": {
     "live_count": 8,
