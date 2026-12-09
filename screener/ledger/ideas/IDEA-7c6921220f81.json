@@ -1,0 +1,77 @@
+{
+  "idea_id": "IDEA-7c6921220f81",
+  "idea_version": "IDEAV-adc375cc9ebad580",
+  "idea_version_started_at": "2026-12-09T23:42:03Z",
+  "ticker": "AVGO",
+  "company": "Broadcom",
+  "exchange": "NASDAQ",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "long",
+  "pair_with": null,
+  "reason": "Broadcom reported a 245% surge in AI chip sales and authorized a $20 billion share buyback, signaling sustained demand and capital return.",
+  "why_now": "The earnings beat and buyback announcement occurred on 2026-12-09.",
+  "conviction": 85,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 77,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 21,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 10,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-262f95237c2b",
+    "EVT-38156260d5b4",
+    "EVT-92f8b2bbee88",
+    "EVT-0e48d5a320cc"
+  ],
+  "primary_source_event_id": "EVT-262f95237c2b",
+  "source_headlines": [
+    "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
+    "Broadcom beats on earnings and revenue, issues strong guidance",
+    "Broadcom’s Forecast Tops Estimates in Sign of Further AI Inroads",
+    "Broadcom Gets $20 Billion Buyback Authorization as AI Demand Boosts Revenue"
+  ],
+  "source_headline": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
+  "source_url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
+  "source_name": "CNBC",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-09T21:45:00Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-09T23:42:03Z",
+  "updated_at": "2026-12-09T23:42:03Z",
+  "decay_at": "2026-12-11T09:45:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}

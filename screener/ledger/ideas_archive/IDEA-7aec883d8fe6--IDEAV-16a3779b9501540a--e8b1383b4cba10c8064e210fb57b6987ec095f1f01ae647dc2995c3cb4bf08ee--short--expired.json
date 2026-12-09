@@ -1,28 +1,28 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-19T15:14:32Z",
+  "archived_at": "2026-12-09T23:42:32Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-c296fa8a7a76",
-    "idea_version": "IDEAV-6b7fa0b208a65cb3",
-    "idea_version_started_at": "2026-11-13T12:06:09Z",
-    "ticker": "08490",
-    "company": "Niche-Tech Semi",
-    "exchange": "HKEX",
+    "idea_id": "IDEA-7aec883d8fe6",
+    "idea_version": "IDEAV-16a3779b9501540a",
+    "idea_version_started_at": "2026-12-07T00:07:24Z",
+    "ticker": "INA",
+    "company": "Ingenia Communities Group",
+    "exchange": "ASX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The resignation of auditors is a high-risk signal often preceding accounting irregularities or governance failures.",
-    "why_now": "The filing was published on November 13, 2026, and the market has not yet fully priced the potential for restatements or regulatory scrutiny.",
-    "conviction": 70,
+    "reason": "The collapse of the Warburg Pincus takeover bid removes the acquisition premium from the share price, likely leading to a significant downward re-rating.",
+    "why_now": "The news of the deal termination broke on 2026-12-06, making this an immediate catalyst for price adjustment.",
+    "conviction": 85,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
+      "evidence": 14,
       "impact": 19,
       "specificity": 7,
       "timing": 10,
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -48,30 +49,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "governance_turnaround",
+    "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-29b2b49790ec"
+      "EVT-3c7f5e39720f"
     ],
-    "primary_source_event_id": "EVT-29b2b49790ec",
+    "primary_source_event_id": "EVT-3c7f5e39720f",
     "source_headlines": [
-      "NICHE-TECH SEMI (08490): RESIGNATION OF AUDITORS"
+      "Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan"
     ],
-    "source_headline": "NICHE-TECH SEMI (08490): RESIGNATION OF AUDITORS",
-    "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1113/2026111300055.docx",
-    "source_name": "HKEXnews (HK Exchange Filing)",
+    "source_headline": "Ingenia Shares Sink as Warburg Pincus Drops Takeover Plan",
+    "source_url": "https://www.bloomberg.com/news/articles/2026-12-06/warburg-pincus-drops-out-of-ingenia-takeover-as-avid-bid-remains",
+    "source_name": "Bloomberg",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-13T04:01:00Z",
+    "newest_source_at": "2026-12-06T22:46:08Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-13T12:06:09Z",
-    "updated_at": "2026-11-13T12:06:09Z",
-    "decay_at": "2026-11-14T16:01:00Z",
+    "surfaced_at": "2026-12-07T00:07:24Z",
+    "updated_at": "2026-12-07T00:07:24Z",
+    "decay_at": "2026-12-08T10:46:08Z",
     "status": "live",
     "promoted_signal_id": null
   }
