@@ -1,4 +1,4 @@
-// node:test — origin retry policy. Zero deps, zero network; only the deadline case uses a short timer.
+// node:test — origin retry policy. No network or third-party dependencies.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { HEALTH_GATEWAY_RETRY_DELAY_MS, classifyRequest, proxyOrigin } from '../src/proxy.mjs'
@@ -248,22 +248,32 @@ test('unsafe methods and SSE never retry, including on allowlisted bootstrap pat
   }
 })
 
-test('one overall deadline covers the first response, health backoff, and retry', async () => {
+test('one overall deadline covers the first response, health backoff, and retry', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const flush = () => new Promise(resolve => setImmediate(resolve))
   const cancelled = []
+  let finishFirst
   const origin = sequence([
-    gatewayResponse(502, 'first', cancelled),
-    new Response('must not run after deadline', { status: 200 }),
+    new Promise(resolve => { finishFirst = resolve }),
+    new Response('retry must not run after deadline', { status: 200 }),
   ])
-  const started = Date.now()
+  let result
+  const done = proxyOrigin(request(), origin.fetch, { budgetMs: 15 }).then(value => { result = value })
 
-  // Use the real abort-aware delay. The 15ms overall budget must stop the 750ms health backoff and must
-  // not start a second attempt, proving the timer is shared rather than reset for each fetch.
-  const result = await proxyOrigin(request(), origin.fetch, { budgetMs: 15 })
-
+  // Spend 7 ms on the first response. The real 750 ms backoff must be interrupted at
+  // the original 15 ms deadline, even if a busy CI runner takes longer to schedule the test.
+  t.mock.timers.tick(7)
+  finishFirst(gatewayResponse(502, 'first', cancelled))
+  await flush()
+  assert.deepEqual(cancelled, ['first'])
+  t.mock.timers.tick(7)
+  await flush()
+  assert.equal(result, undefined)
+  t.mock.timers.tick(1)
+  await flush()
   assert.deepEqual(result, { kind: 'offline' })
   assert.equal(origin.requests.length, 1)
-  assert.deepEqual(cancelled, ['first'])
-  assert.ok(Date.now() - started < 250, 'shared deadline should interrupt the 750ms retry delay')
+  await done
 })
 
 test('a deliberate origin 503 passes through unchanged without retry or synthetic success', async () => {
