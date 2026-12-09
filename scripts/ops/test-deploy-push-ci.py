@@ -55,6 +55,7 @@ def workflow_run(
 ) -> dict[str, object]:
     return {
         "id": run_id,
+        "run_number": run_id,
         "run_attempt": 1,
         "path": ".github/workflows/ci.yml",
         "event": event,
@@ -92,7 +93,10 @@ class GitHubFixture(http.server.BaseHTTPRequestHandler):
             run_id = int(jobs_match.group(1))
             value = {"jobs": self.jobs_by_run.get(run_id, [])}
         elif "/actions/workflows/" in path and path.endswith("/runs"):
-            value = {"workflow_runs": self.workflow_runs}
+            # Production symptom: the status-filtered index omitted a green main push that the
+            # same branch/event list returned. Ignore its presence there when verifying the fix.
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            value = {"workflow_runs": self.workflow_runs if "status" not in query else []}
         else:
             self.send_error(404)
             return
@@ -290,8 +294,25 @@ with tempfile.TemporaryDirectory(prefix="deploy-push-ci-test-") as temporary:
             refused = authorize_to(root / label, ok=False)
             assert refused.returncode == 1 and "required push-CI job is not green" in refused.stderr
 
-        # Selection is not "first row wins": invalid newer rows are ignored and the exact green main-push
-        # run is selected from a multi-run response.
+        # The newest push for the reviewed SHA wins regardless of response order. PRs cannot approve
+        # or veto a production release. A non-green run or attempt supersedes an older green one.
+        for label, updates in (
+            ("newer-failure", {"conclusion": "failure"}),
+            ("newer-pending", {"status": "in_progress", "conclusion": None}),
+            ("newer-attempt", {"run_number": 7001, "id": 7001, "run_attempt": 2, "conclusion": "cancelled"}),
+        ):
+            GitHubFixture.workflow_runs = [workflow_run(reviewed), dict(workflow_run(reviewed, run_id=7002), **updates)]
+            GitHubFixture.jobs_by_run = {7001: job_rows(), 7002: job_rows()}
+            refused = authorize_to(root / label, ok=False)
+            assert refused.returncode == 1 and "latest matching run is not green" in refused.stderr
+            assert not (root / label / "deploy-authorization.json").exists()
+
+        GitHubFixture.workflow_runs = [workflow_run(reviewed), workflow_run(reviewed, run_id=7002)]
+        GitHubFixture.jobs_by_run = {7001: job_rows(), 7002: job_rows(missing=JOB_NAMES[-1])}
+        refused = authorize_to(root / "newer-unproved-jobs", ok=False)
+        assert refused.returncode == 1 and "required push-CI job is not green" in refused.stderr
+
+        # A newer fully green run supersedes an older run with incomplete job proof.
         GitHubFixture.workflow_runs = [
             workflow_run(reviewed, run_id=7201),
             workflow_run(reviewed, run_id=7202, event="pull_request"),

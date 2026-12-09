@@ -7,7 +7,7 @@
 #   - the engine "up" while its scanner scheduler is stale, its queue evidence is damaged, or all providers
 #     are blocked. Only the scheduler-stale class is restarted; provider/storage/capacity faults are logged
 #     with their real remedy because restarting cannot repair them.
-# Local failures repair after 2 consecutive checks. A public/tunnel failure gets one immediate repair,
+# Local failures repair after 2 consecutive checks. A confirmed public/tunnel failure gets one immediate repair,
 # then a convergence cooldown prevents repeated tunnel restarts from extending an edge rollout flap.
 # Every check/incident/repair is logged to ~/Library/Logs/nostradamus-watchdog.log ("keep a track").
 set -uo pipefail
@@ -29,6 +29,44 @@ cooldown_remaining() {
   else
     printf '%s\n' "$((cooldown - elapsed))"
   fi
+}
+
+# curl status 000 means no HTTP response. Before restarting anything, inspect the managed
+# cloudflared process's own /ready listener. Its loopback port may change across restarts.
+tunnel_readiness() {
+  local job pid addr
+  job="$(launchctl print "gui/$UID_NUM/com.nostradamus.tunnel" 2>/dev/null)" || {
+    # launchctl returns 113 when the requested service is absent from an existing domain.
+    if [ "$?" -eq 113 ]; then echo stopped; else echo unknown; fi
+    return
+  }
+  pid="$(awk '$1=="pid" && $2=="=" && $3~/^[1-9][0-9]*$/ {print $3; exit}' <<< "$job")"
+  if [ -z "$pid" ]; then
+    if grep -Eq '^[[:space:]]*state = (not running|waiting on spawn)$' <<< "$job"; then echo stopped; else echo unknown; fi
+    return
+  fi
+  addr="$(lsof -nP -a -p "$pid" -iTCP -sTCP:LISTEN -Fn 2>/dev/null |
+    awk '/^n(127[.]0[.]0[.]1|\[::1\]):[0-9]+$/ {
+      addr=substr($0,2); port=addr; sub(/^.*:/,"",port)
+      if (chosen && port!=chosen_port) ambiguous=1
+      if (!chosen || addr ~ /^127[.]/) {chosen=addr; chosen_port=port}
+    } END {if (!ambiguous) print chosen}')"
+  if [ -z "$addr" ]; then echo unknown; return; fi
+  # Require agreement between HTTP and the cloudflared readiness body. A failed, malformed,
+  # or ambiguous metrics probe leaves public reachability unverified.
+  curl --noproxy '*' -gsS --max-time 2 -w $'\n%{http_code}' "http://$addr/ready" 2>/dev/null |
+    "$PYTHON" -I -c '
+import json, sys
+try:
+    body, code = sys.stdin.read().rstrip().rsplit("\n", 1)
+    data = json.loads(body)
+    count = data["readyConnections"]
+    if type(count) is int and data["status"] == int(code):
+        if code == "200" and count > 0: print("ready"); sys.exit()
+        if code == "503" and count == 0: print("disconnected"); sys.exit()
+except (ValueError, TypeError, KeyError):
+    pass
+print("unknown")'
 }
 
 # Safely install/refresh the independent connector supervisor from the immutable reviewed Git object. This
@@ -250,21 +288,23 @@ if [ "$problem" != "engine-down" ]; then
   fi
 fi
 
-# 3) tunnel / public reachability (only checked when the engine is locally healthy). Capture the HTTP
-#    code, total time, AND the x-engine-status header so we can tell apart three distinct states:
-#      - dead tunnel       (code 000, or a Cloudflare 5xx >= 520)        -> re-kick the tunnel
-#      - public-offline    (edge serving offline while local /api/health is fast: x-engine-status:offline
-#                           or a 503) -> the tunnel dropped or the edge can't reach the origin; re-kick it.
-#                           (The OLD check only caught code==000, so this whole class self-healed never.)
-#      - slow-but-working  (200, just slow) -> LOG only, never heal (healing a working path = churn).
+# 3) Public reachability. Access can answer before the origin. If this machine receives no
+# HTTP response, get independent local evidence before disrupting every connected client.
 if [ -z "$problem" ] && [ -f "$AGENTS_DIR/com.nostradamus.tunnel.plist" ]; then
   # tunnel is DOER-ONLY: only supervise the public path on a machine that actually owns the tunnel, so an
   # admin-role host never tries to heal a URL it doesn't serve (which would fight the real doer's tunnel).
   hdr="$STATE_DIR/pub.hdr"
-  pub_meta="$(curl -s -o /dev/null -D "$hdr" -w '%{http_code} %{time_total}' --max-time 12 "https://app.nostra-demus.com/api/health" 2>/dev/null || echo '000 0')"
+  pub_meta="$(curl -s -o /dev/null -D "$hdr" -w '%{http_code} %{time_total}' --max-time 12 "https://app.nostra-demus.com/api/health" 2>/dev/null || true)"
+  pub_meta="${pub_meta:-000 0}"
   pub="${pub_meta%% *}"; pub_time="${pub_meta##* }"
   pub_engine="$(awk -F': *' 'tolower($1)=="x-engine-status"{gsub(/\r/,"",$2);print tolower($2)}' "$hdr" 2>/dev/null)"
-  if [ "$pub" = "000" ] || { [ "$pub" -ge 520 ] 2>/dev/null; }; then
+  if [ "$pub" = "000" ]; then
+    readiness="$(tunnel_readiness)"
+    case "$readiness" in
+      stopped|disconnected) problem="tunnel-down"; detail="pub=000 tunnel=$readiness";;
+      *) log "PUBLIC-UNVERIFIED pub=000 tunnel=${readiness:-unknown} — no tunnel restart";;
+    esac
+  elif [ "$pub" -ge 520 ] 2>/dev/null; then
     problem="tunnel-down"; detail="pub=$pub"
   elif [ "$pub_engine" = "offline" ] || [ "$pub" = "503" ]; then
     problem="public-offline"; detail="pub=$pub engine=${pub_engine:-?}"
@@ -323,6 +363,9 @@ if [ -n "$problem" ]; then
         ;;
     esac
   fi
+elif [ "$pub" = "000" ]; then
+  # Keep a prior repair pending. Only a subsequent public response can demonstrate recovery.
+  set_fails 0
 else
   if [ "$(get_fails)" != "0" ] || [ -f "$STATE_DIR/healing" ]; then
     log "RECOVERED${detail:+ [$detail]}"; rm -f "$STATE_DIR/healing"

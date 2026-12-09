@@ -1909,6 +1909,7 @@ import openpyxl
 import pypdf
 import xlrd
 from striprtf.striprtf import rtf_to_text
+pypdf.PdfWriter().encrypt("", algorithm="AES-256-R5")
 PYEXTRACTORREADY
 }
 CLEAR_DEPLOY_INTENT_ON_EXIT=0

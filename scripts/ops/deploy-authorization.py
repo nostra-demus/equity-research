@@ -518,39 +518,39 @@ def exact_green_push(
 ) -> dict[str, Any]:
     encoded_repository = urllib.parse.quote(repository, safe="/")
     encoded_workflow = urllib.parse.quote("ci.yml", safe="")
+    # GitHub's status-filtered index can omit a completed run visible in this branch/event list.
+    # Validate status and conclusion directly on the latest matching run below.
     value = github_json(
         api_base,
         token,
         f"/repos/{encoded_repository}/actions/workflows/{encoded_workflow}/runs"
-        "?branch=main&event=push&status=completed&per_page=100",
+        "?branch=main&event=push&per_page=100",
     )
     raw_runs = value.get("workflow_runs")
     if not isinstance(raw_runs, list):
         raise AuthorizationError("GitHub Actions workflow-runs response is malformed")
     target_digest, target_count = program_manifest(repo, target)
-    last_job_error: AuthorizationError | None = None
+    candidates = []
     for raw in raw_runs:
         if not isinstance(raw, dict):
             continue
         head = raw.get("head_sha")
-        run_id = raw.get("id")
-        run_attempt = raw.get("run_attempt")
         if (
             raw.get("path") != WORKFLOW_PATH
             or raw.get("event") != "push"
             or raw.get("head_branch") != "main"
-            or raw.get("status") != "completed"
-            or raw.get("conclusion") != "success"
-            or not isinstance(run_id, int)
-            or isinstance(run_id, bool)
-            or run_id <= 0
-            or not isinstance(run_attempt, int)
-            or isinstance(run_attempt, bool)
-            or run_attempt <= 0
             or not isinstance(head, str)
             or not SHA_RE.fullmatch(head)
         ):
             continue
+        # A newer run/attempt of the same workflow on this SHA supersedes its old result.
+        # run_number is monotonic for a single workflow and stays fixed for a re-run.
+        if any(type(raw.get(k)) is not int or raw[k] < 1 for k in ("id", "run_number", "run_attempt")):
+            raise AuthorizationError("GitHub Actions returned an invalid workflow run identity")
+        candidates.append(raw)
+
+    for raw in sorted(candidates, key=lambda r: (r["run_number"], r["run_attempt"]), reverse=True):
+        head = raw["head_sha"]
         try:
             require_commit(repo, head)
             if not git_is_ancestor(repo, head, target):
@@ -560,11 +560,10 @@ def exact_green_push(
             continue
         if head_digest != target_digest or head_count != target_count:
             continue
-        try:
-            jobs = required_job_proof(api_base, token, repository, run_id)
-        except AuthorizationError as error:
-            last_job_error = error
-            continue
+        if raw.get("status") != "completed" or raw.get("conclusion") != "success":
+            raise AuthorizationError("no exact all-green main push workflow: latest matching run is not green")
+        run_id, run_attempt = raw["id"], raw["run_attempt"]
+        jobs = required_job_proof(api_base, token, repository, run_id)
         run_url = raw.get("html_url")
         if not isinstance(run_url, str) or not run_url.startswith(f"https://github.com/{repository}/actions/runs/"):
             raise AuthorizationError("successful push-CI run URL is malformed")
@@ -588,8 +587,6 @@ def exact_green_push(
             "updated_at": updated_at,
             "jobs": jobs,
         }
-    if last_job_error is not None:
-        raise last_job_error
     raise AuthorizationError("no exact all-green main push workflow proves this program")
 
 

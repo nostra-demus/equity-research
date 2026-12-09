@@ -310,7 +310,9 @@ receives priority on the next ≤~2 min deploy tick. No later manual step.** The
 GitHub App token, reads the exact Actions run, checks `ui-server`, `eval-contracts`, `tools-tests`, `ui-web`,
 and `edge` itself, and binds the successful workflow head plus the complete non-data program digest into a
 one-shot local receipt. A PR badge, an earlier PR workflow, or four of five jobs cannot release. Pure data-only
-pushes do not run release CI and cannot cancel it. Every 120s `deploy.sh` publishes writer intent only after
+pushes do not run release CI and cannot cancel it. The verifier reads the branch's push history and checks
+the latest matching run and attempt directly. An older success cannot override a pending or failed run
+for the same program. Every 120s `deploy.sh` publishes writer intent only after
 that proof. An already-running
 research/scanner lifecycle finishes safely, but no new provider lifecycle is admitted ahead of the pending
 deployment; this bounds convergence to the current lifecycle plus one deploy tick instead of letting the
@@ -416,13 +418,14 @@ merged either; its commits have to be replayed onto the new base.
 `KeepAlive` only restarts a **crashed** process. The watchdog covers what it can't: a non-launchd
 process squatting `:8787`, the engine being up but serving **broken content** (the blank page = HTML
 returned for the `.js` bundle), an unreachable tunnel, or a **publicly-broken-but-locally-up** state.
-Every 30s it checks (1) `/api/health`, (2) that the served JavaScript entry comes back as real
-`application/javascript`, and (3) the public URL — capturing the HTTP code, latency, **and** the
-`x-engine-status` header so it can tell a dead tunnel (code `000`/`>=520`) apart from the edge serving
-*offline* while the local engine is fine (`x-engine-status: offline` or `503` → `public-offline`) apart
-from a merely slow-but-working origin (logged as `SLOW`, never healed). Engine/bundle repairs fire after
-**2** consecutive failures (anti-flicker); the first **tunnel/public failure heals immediately** by
-re-`kickstart`ing the tunnel. The watchdog then persists a **300-second convergence cooldown**, including
+Every 30s it checks the local `/api/health`, the served JavaScript entry's content type, and the public
+URL. If the public probe gets no HTTP response (`000`), the watchdog checks the managed cloudflared
+process and its loopback `/ready` endpoint. A stopped service or a disconnected connector qualifies
+for repair. A ready connector or an inconclusive readiness check is logged as `PUBLIC-UNVERIFIED`
+and left running. A Cloudflare response of 520 or above, a 503, or an `x-engine-status: offline`
+header still qualifies for immediate repair when local engine checks pass. A slow response is logged
+as `SLOW`. Engine and bundle repairs require two consecutive failures. After a tunnel restart, the
+watchdog persists a **300-second convergence cooldown**, including
 across an intervening healthy check, and logs `SUPPRESS HEAL` instead of repeatedly restarting a tunnel
 whose old connector is still draining. A failed restart command does not start the cooldown. Override the
 window with `WATCHDOG_TUNNEL_HEAL_COOLDOWN_SECONDS` (`0` disables suppression). It also kills a **stray

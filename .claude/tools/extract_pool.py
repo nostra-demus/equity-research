@@ -777,6 +777,17 @@ def _prov_summary(row):
     return "external: " + " · ".join(bits)
 
 
+def _pdf_aes_available():
+    # A plain pypdf import succeeds without an AES backend. Exercise its public API on an
+    # empty in-memory writer (no file or user data), just as setup and deploy do.
+    try:
+        import pypdf
+        pypdf.PdfWriter().encrypt("", algorithm="AES-256-R5")
+        return True
+    except Exception:
+        return False
+
+
 def _ensure_deps():
     """The extractor needs xlrd/openpyxl for workbooks, pypdf for portable PDF text, and
     striprtf for portable CIQ relationship-table extraction.
@@ -790,9 +801,9 @@ def _ensure_deps():
     try:
         import xlrd  # noqa
         import openpyxl  # noqa
-        import pypdf  # noqa  [DD-16] pure-Python PDF text fallback when poppler is absent
         from striprtf.striprtf import rtf_to_text  # noqa
-        return
+        if _pdf_aes_available():
+            return
     except Exception:
         pass
     # A venv's bin/python is a SYMLINK to the same base binary, so comparing
@@ -2598,6 +2609,7 @@ def _cache_guard_snapshot(data_path, out_dir, manifest, *, captured=None, extrac
         "policy_modules": policy_modules,
         "reader_state": {
             "pypdf": pypdf_version,
+            "pypdf_aes": _pdf_aes_available(),
             "pdftotext": _tool_guard_identity("pdftotext"),
             "ocr_enabled": bool(_OCR_ENABLED),
             "tesseract": _tool_guard_identity("tesseract"),
