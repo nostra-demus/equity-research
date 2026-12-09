@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T04:21:56Z",
+  "generated_at": "2026-12-09T04:22:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -288251,6 +288251,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-6c35cc46cb13",
+      "idea_version": "IDEAV-01b33c9339104461",
+      "idea_version_started_at": "2026-12-09T04:22:04Z",
+      "ticker": "NU",
+      "company": "Nu Holdings Ltd.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The authorization of a $2 billion share repurchase program provides a significant floor for the stock and signals management's confidence in capital allocation.",
+      "why_now": "The repurchase program was authorized and announced on December 9, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f56e2961f772"
+      ],
+      "primary_source_event_id": "EVT-f56e2961f772",
+      "source_headlines": [
+        "Nu Holdings Authorizes New Share Repurchase Program of up to US$2.0 Billion"
+      ],
+      "source_headline": "Nu Holdings Authorizes New Share Repurchase Program of up to US$2.0 Billion",
+      "source_url": "https://www.nasdaq.com/articles/nu-holdings-authorizes-new-share-repurchase-program-us-20-billion",
+      "source_name": "Nasdaq",
+      "materiality_max": 98,
+      "newest_source_at": "2026-12-09T03:18:31Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/NU_2026-09-06",
+        "latest_decision": null,
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-09T04:22:04Z",
+      "updated_at": "2026-12-09T04:22:04Z",
+      "decay_at": "2026-12-10T15:18:31Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-e7a507224103",
       "idea_version": "IDEAV-87e7500dfaa0746e",
       "idea_version_started_at": "2026-12-08T12:46:12Z",
@@ -288809,6 +288879,78 @@
       "surfaced_at": "2026-12-09T00:46:59Z",
       "updated_at": "2026-12-09T00:46:59Z",
       "decay_at": "2026-12-10T12:03:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-cd4a106c4f9f42ea",
+      "idea_version_started_at": "2026-12-09T04:22:04Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet Limited",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is facing a severe liquidity crisis characterized by unpaid salaries and missing statutory deposits, indicating imminent insolvency risk.",
+      "why_now": "The report of the Rs 450 crore dues crisis was published on December 9, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-34d34972d544"
+      ],
+      "primary_source_event_id": "EVT-34d34972d544",
+      "source_headlines": [
+        "Salary unpaid, PF missing, TDS not deposited: Inside SpiceJet's Rs 450 crore employee dues crisis"
+      ],
+      "source_headline": "Salary unpaid, PF missing, TDS not deposited: Inside SpiceJet's Rs 450 crore employee dues crisis",
+      "source_url": "https://www.businesstoday.in/latest/corporate/story/salary-unpaid-pf-missing-tds-not-deposited-inside-spicejets-rs-450-crore-employee-dues-crisis-572044-2026-12-09?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T03:30:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T14:09:21Z",
+      "updated_at": "2026-12-09T04:22:04Z",
+      "decay_at": "2026-12-10T15:30:09Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -290616,78 +290758,6 @@
       "surfaced_at": "2026-12-08T20:44:19Z",
       "updated_at": "2026-12-09T00:46:59Z",
       "decay_at": "2026-12-10T11:56:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-fd354609da8f6f2c",
-      "idea_version_started_at": "2026-12-08T00:08:53Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The resignation of the auditor amid governance concerns suggests potential accounting irregularities or financial instability.",
-      "why_now": "The report of the auditor exit surfaced on December 8, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-62f777b7857a"
-      ],
-      "primary_source_event_id": "EVT-62f777b7857a",
-      "source_headlines": [
-        "Empty chairs at SpiceJet: auditor exit puts governance lapses in focus"
-      ],
-      "source_headline": "Empty chairs at SpiceJet: auditor exit puts governance lapses in focus",
-      "source_url": "https://www.livemint.com/companies/news/spicejet-crisis-cfo-auditor-missing-financials-11796633992465.html",
-      "source_name": "Mint",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-08T00:00:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T14:09:21Z",
-      "updated_at": "2026-12-08T00:08:53Z",
-      "decay_at": "2026-12-09T12:00:53Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -292928,78 +292998,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3495b6682569",
-      "idea_version": "IDEAV-1a1fe1bedb19026e",
-      "idea_version_started_at": "2026-12-06T04:17:44Z",
-      "ticker": "ADANIPORTS",
-      "company": "Adani Ports and Special Economic Zone",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Karanja Terminal and the planned ₹2,000 crore investment will expand the company's port capacity and market share in the high-growth logistics sector.",
-      "why_now": "The acquisition was officially completed and announced on 2026-12-06, signaling immediate capital deployment.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-37a33610c956"
-      ],
-      "primary_source_event_id": "EVT-37a33610c956",
-      "source_headlines": [
-        "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment"
-      ],
-      "source_headline": "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment",
-      "source_url": "https://www.cnbctv18.com/market/adani-ports-completes-acquisition-of-karanja-terminal-plans-rs-2000-crore-investment-20048984.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T04:08:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T04:17:44Z",
-      "updated_at": "2026-12-06T04:17:44Z",
-      "decay_at": "2026-12-07T16:08:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-db6e2344da7e",
       "idea_version": "IDEAV-95628035724e1e15",
       "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -293793,78 +293791,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-d2754ff6c535",
-      "idea_version": "IDEAV-293e3efc79a52082",
-      "idea_version_started_at": "2026-12-06T05:17:33Z",
-      "ticker": "BKMB",
-      "company": "Bank Muscat",
-      "exchange": "MSM",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Central Bank of Kuwait has officially removed the bank from its register, effectively terminating its ability to operate in that jurisdiction.",
-      "why_now": "The regulatory removal was reported on December 6, 2026, representing a definitive loss of license in a key regional market.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-edd67b2842db"
-      ],
-      "primary_source_event_id": "EVT-edd67b2842db",
-      "source_headlines": [
-        "Kuwait Removes Bank Muscat from Central Bank Register"
-      ],
-      "source_headline": "Kuwait Removes Bank Muscat from Central Bank Register",
-      "source_url": "https://www.arabtimesonline.com/news/kuwait-removes-bank-muscat-from-central-bank-register/",
-      "source_name": "Arab Times Kuwait — Business",
-      "materiality_max": 91,
-      "newest_source_at": "2026-12-06T04:20:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T05:17:33Z",
-      "updated_at": "2026-12-06T05:17:33Z",
-      "decay_at": "2026-12-07T16:20:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-661a368ec8c5",
       "idea_version": "IDEAV-ebd281843a511961",
       "idea_version_started_at": "2026-12-07T04:04:19Z",
@@ -294306,33 +294232,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 545,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
-        "total_count": 276,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 25
       },
       "short": {
-        "total_count": 273,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 22
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2451,
-      "oldest_retained_at": "2026-11-14T04:43:29Z",
+      "evicted_count": 2453,
+      "oldest_retained_at": "2026-11-14T06:32:53Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1543,
-          "oldest_retained_at": "2026-11-16T21:59:00Z"
+          "evicted_count": 1544,
+          "oldest_retained_at": "2026-11-16T22:06:00Z"
         },
         "short": {
-          "evicted_count": 910,
-          "oldest_retained_at": "2026-11-14T04:43:29Z"
+          "evicted_count": 911,
+          "oldest_retained_at": "2026-11-14T06:32:53Z"
         }
       }
     },
@@ -297936,8 +297862,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-07T16:20:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-09T04:22:20Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -298011,8 +297937,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-07T16:08:54Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-09T04:22:20Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -331430,8 +331356,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3051,
-    "live_count": 52,
+    "surfaced_total": 3052,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
