@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:29:14Z",
+  "generated_at": "2026-12-09T19:39:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -926,6 +926,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-1063",
+      "headline": "Samsung to Buy Modexus, SpaceX-Tesla Merger Nixed",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-09/samsung-to-buy-modexus-spacex-tesla-merger-nixed-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T19:24:09Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung announced the acquisition of Modexus, a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung announced the acquisition of Modexus, a significant M&A event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Modexus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1924,55 +1978,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-778",
-      "headline": "Melrose Industries Considering $11.44 Billion Takeover Proposal From Advent",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/melrose-considering-11-44-billion-takeover-proposal-from-advent-4ae9ae18?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T14:52:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Melrose Industries is considering an $11.44 billion takeover proposal from Advent.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Melrose Industries is considering an $11.44 billion takeover proposal from Advent.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Melrose Industries",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -289991,78 +289996,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-985b365ebada",
-      "idea_version": "IDEAV-ff2b1a3a3b398f7f",
-      "idea_version_started_at": "2026-12-08T10:54:56Z",
-      "ticker": "BHARATFORG",
-      "company": "Bharat Forge",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a major defense contract as part of a ₹15,000 crore fighter jet project, significantly increasing its order book and long-term revenue visibility.",
-      "why_now": "The contract win was reported on 2026-12-08, driving immediate market reaction.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-01f47422906f"
-      ],
-      "primary_source_event_id": "EVT-01f47422906f",
-      "source_headlines": [
-        "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns"
-      ],
-      "source_headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
-      "source_url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T07:32:17Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T01:44:00Z",
-      "updated_at": "2026-12-08T10:54:56Z",
-      "decay_at": "2026-12-09T19:32:17Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c07fe9c5910d",
       "idea_version": "IDEAV-e45e0e3e2462cb4d",
       "idea_version_started_at": "2026-12-08T10:54:56Z",
@@ -290201,79 +290134,6 @@
       "surfaced_at": "2026-12-09T02:20:27Z",
       "updated_at": "2026-12-09T02:20:27Z",
       "decay_at": "2026-12-10T13:44:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-648fcb4b1d79",
-      "idea_version": "IDEAV-16e41ce4dab10d91",
-      "idea_version_started_at": "2026-12-08T10:34:53Z",
-      "ticker": "BATS",
-      "company": "British American Tobacco",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company announced a £1.5 billion share buyback program, which will reduce the share count and provide direct support to earnings per share.",
-      "why_now": "The buyback was officially announced on December 8, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-16dcb9ad25ec"
-      ],
-      "primary_source_event_id": "EVT-16dcb9ad25ec",
-      "source_headlines": [
-        "British American Tobacco Announces £1.5 Billion Share Buyback"
-      ],
-      "source_headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
-      "source_url": "https://www.bloomberg.com/news/newsletters/2026-12-08/british-american-tobacco-announces-1-5-billion-share-buyback",
-      "source_name": "Bloomberg",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-08T07:38:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T10:34:53Z",
-      "updated_at": "2026-12-08T10:34:53Z",
-      "decay_at": "2026-12-09T19:38:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -291262,6 +291122,78 @@
       "surfaced_at": "2026-12-08T01:24:46Z",
       "updated_at": "2026-12-08T01:24:46Z",
       "decay_at": "2026-12-09T12:48:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-985b365ebada",
+      "idea_version": "IDEAV-ff2b1a3a3b398f7f",
+      "idea_version_started_at": "2026-12-08T10:54:56Z",
+      "ticker": "BHARATFORG",
+      "company": "Bharat Forge",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a major defense contract as part of a ₹15,000 crore fighter jet project, significantly increasing its order book and long-term revenue visibility.",
+      "why_now": "The contract win was reported on 2026-12-08, driving immediate market reaction.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-01f47422906f"
+      ],
+      "primary_source_event_id": "EVT-01f47422906f",
+      "source_headlines": [
+        "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns"
+      ],
+      "source_headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
+      "source_url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T07:32:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T01:44:00Z",
+      "updated_at": "2026-12-08T10:54:56Z",
+      "decay_at": "2026-12-09T19:32:17Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -293142,6 +293074,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-648fcb4b1d79",
+      "idea_version": "IDEAV-16e41ce4dab10d91",
+      "idea_version_started_at": "2026-12-08T10:34:53Z",
+      "ticker": "BATS",
+      "company": "British American Tobacco",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company announced a £1.5 billion share buyback program, which will reduce the share count and provide direct support to earnings per share.",
+      "why_now": "The buyback was officially announced on December 8, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-16dcb9ad25ec"
+      ],
+      "primary_source_event_id": "EVT-16dcb9ad25ec",
+      "source_headlines": [
+        "British American Tobacco Announces £1.5 Billion Share Buyback"
+      ],
+      "source_headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
+      "source_url": "https://www.bloomberg.com/news/newsletters/2026-12-08/british-american-tobacco-announces-1-5-billion-share-buyback",
+      "source_name": "Bloomberg",
+      "materiality_max": 98,
+      "newest_source_at": "2026-12-08T07:38:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T10:34:53Z",
+      "updated_at": "2026-12-08T10:34:53Z",
+      "decay_at": "2026-12-09T19:38:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6d5b36e90728",
       "idea_version": "IDEAV-cd0ba2123cac61ab",
       "idea_version_started_at": "2026-12-08T07:50:33Z",
@@ -294234,14 +294239,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 552,
     "shown_count": 498,
-    "hidden_count": 52,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 27
       },
       "short": {
         "total_count": 277,
@@ -294265,6 +294270,157 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-648fcb4b1d79",
+        "idea_version": "IDEAV-16e41ce4dab10d91",
+        "idea_version_started_at": "2026-12-08T10:34:53Z",
+        "ticker": "BATS",
+        "company": "British American Tobacco",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company announced a £1.5 billion share buyback program, which will reduce the share count and provide direct support to earnings per share.",
+        "why_now": "The buyback was officially announced on December 8, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-16dcb9ad25ec"
+        ],
+        "primary_source_event_id": "EVT-16dcb9ad25ec",
+        "source_headlines": [
+          "British American Tobacco Announces £1.5 Billion Share Buyback"
+        ],
+        "source_headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
+        "source_url": "https://www.bloomberg.com/news/newsletters/2026-12-08/british-american-tobacco-announces-1-5-billion-share-buyback",
+        "source_name": "Bloomberg",
+        "materiality_max": 98,
+        "newest_source_at": "2026-12-08T07:38:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T10:34:53Z",
+        "updated_at": "2026-12-08T10:34:53Z",
+        "decay_at": "2026-12-09T19:38:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T19:38:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-985b365ebada",
+        "idea_version": "IDEAV-ff2b1a3a3b398f7f",
+        "idea_version_started_at": "2026-12-08T10:54:56Z",
+        "ticker": "BHARATFORG",
+        "company": "Bharat Forge",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a major defense contract as part of a ₹15,000 crore fighter jet project, significantly increasing its order book and long-term revenue visibility.",
+        "why_now": "The contract win was reported on 2026-12-08, driving immediate market reaction.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-01f47422906f"
+        ],
+        "primary_source_event_id": "EVT-01f47422906f",
+        "source_headlines": [
+          "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns"
+        ],
+        "source_headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
+        "source_url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
+        "source_name": "Free Press Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T07:32:17Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T01:44:00Z",
+        "updated_at": "2026-12-08T10:54:56Z",
+        "decay_at": "2026-12-09T19:32:17Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T19:32:17Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ee7156fae646",
         "idea_version": "IDEAV-d093b54e667c4a41",
@@ -328011,79 +328167,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-758b4b62af9a",
-        "idea_version": "IDEAV-64bc1d5f93411643",
-        "idea_version_started_at": "2026-11-21T13:34:44Z",
-        "ticker": "ROK",
-        "company": "Rockwell Automation",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of AGILOX accelerates Rockwell's autonomous mobile robot capabilities, providing a clear path to expanding their industrial automation market share.",
-        "why_now": "The acquisition was announced on 2026-11-21, and the market has yet to fully digest the long-term margin accretion from this vertical integration.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ebd8b7988278"
-        ],
-        "primary_source_event_id": "EVT-ebd8b7988278",
-        "source_headlines": [
-          "Rockwell Automation to acquire AGILOX to boost autonomous mobile robots business"
-        ],
-        "source_headline": "Rockwell Automation to acquire AGILOX to boost autonomous mobile robots business",
-        "source_url": "https://www.thehindubusinessline.com/companies/rockwell-automation-to-acquire-agilox-to-boost-autonomous-mobile-robots-business/article71728359.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 96,
-        "newest_source_at": "2026-11-21T13:20:54Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T13:34:44Z",
-        "updated_at": "2026-11-21T13:34:44Z",
-        "decay_at": "2026-11-23T01:20:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-89d7962b5610",
         "idea_version": "IDEAV-51d450ec99fc6852",
         "idea_version_started_at": "2026-11-21T12:49:26Z",
@@ -328221,81 +328304,6 @@
         "surfaced_at": "2026-11-21T12:06:31Z",
         "updated_at": "2026-11-21T12:06:31Z",
         "decay_at": "2026-11-22T23:38:42Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-cdd269b5c982",
-        "idea_version": "IDEAV-639dc319e47b263e",
-        "idea_version_started_at": "2026-11-21T12:49:26Z",
-        "ticker": "WEB",
-        "company": "Webuild S.p.A.",
-        "exchange": "BIT",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Webuild has completed its takeover of construction group Trevi, which should consolidate its market position and potentially improve operational efficiencies.",
-        "why_now": "The takeover completion was announced on November 21, 2026, making this a live event.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1a41fc7a2766"
-        ],
-        "primary_source_event_id": "EVT-1a41fc7a2766",
-        "source_headlines": [
-          "Italy’s Webuild Completes Takeover of Construction Group Trevi"
-        ],
-        "source_headline": "Italy’s Webuild Completes Takeover of Construction Group Trevi",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-21/italy-s-webuild-completes-takeover-of-construction-group-trevi",
-        "source_name": "Bloomberg",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-21T08:42:34Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T12:49:26Z",
-        "updated_at": "2026-11-21T12:49:26Z",
-        "decay_at": "2026-11-22T20:42:34Z",
         "status": "expired",
         "promoted_signal_id": null,
         "feedback": null,
@@ -331358,7 +331366,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3065,
-    "live_count": 48,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331377,9 +331385,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 111392,
-    "news_picked_today": 2071,
-    "news_dropped_today": 16855
+    "news_seen_today": 111466,
+    "news_picked_today": 2086,
+    "news_dropped_today": 16914
   },
   "book_momentum": {
     "live_count": 8,
