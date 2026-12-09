@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:40:48Z",
+  "generated_at": "2026-12-09T00:46:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -249,6 +249,55 @@
           "name": "Modexus",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-060",
+      "headline": "삼성전자, 145억 달러에 美 모덱서스 인수",
+      "headline_en": "Samsung Electronics acquires US-based Modexus for $14.5 billion",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283230",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:02:50Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung Electronics announced the acquisition of US-based Modexus for $14.5 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung Electronics announced the acquisition of US-based Modexus for $14.5 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
         }
       ],
       "size_bucket": "mega",
@@ -939,6 +988,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-056",
+      "headline": "Borealis Foods Inc. Receives Nasdaq Deficiency Notice for Delayed Periodic Report",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/borealis-foods-inc-receives-nasdaq-deficiency-notice-delayed-periodic-report",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:30:10Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Borealis Foods received a Nasdaq deficiency notice due to a delayed periodic report, indicating potential delisting risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Borealis Foods received a Nasdaq deficiency notice due to a delayed periodic report, indicating potential delisting risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Borealis Foods Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-032",
       "headline": "Up to 44,000 students are at universities facing closure, spending watchdog warns",
       "headline_en": null,
@@ -1521,6 +1619,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-058",
+      "headline": "Anthropic Bans Claude Use For Cryptography",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-09/anthropic-bans-claude-use-for-cryptography-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:37:18Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Anthropic has banned the use of its Claude AI for cryptography, potentially impacting specific enterprise use cases.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "Anthropic has banned the use of its Claude AI for cryptography, potentially impacting specific enterprise use cases.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anthropic",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-023",
       "headline": "DoorDash Instacart deal faces fresh scrutiny over grocery prices",
       "headline_en": null,
@@ -1722,6 +1869,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-059",
+      "headline": "대웅제약 나보타, 요르단·레바논 독점 계약… 중동 12개국 영토 확장",
+      "headline_en": "Daewoong Pharmaceutical Nabota, exclusive contract in Jordan and Lebanon... expanding territory to 12 Middle Eastern countries",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283232",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:09:37Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Daewoong Pharmaceutical signed an exclusive contract for Nabota in Jordan and Lebanon, expanding its footprint to 12 Middle Eastern countries.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "Daewoong Pharmaceutical signed an exclusive contract for Nabota in Jordan and Lebanon, expanding its footprint to 12 Middle Eastern countries.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Daewoong Pharmaceutical",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-029",
       "headline": "OpenAI appoints ex-vice president of LG as new head of S. Korean office",
       "headline_en": null,
@@ -1765,192 +1961,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-021",
-      "headline": "CPI Aerostructures, Inc. Enters Into Interest Rate Swap Transaction",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/cpi-aerostructures-inc-enters-interest-rate-swap-transaction",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T23:59:56Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "CPI Aerostructures entered an interest rate swap to manage interest rate risk on its debt.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "CPI Aerostructures entered an interest rate swap to manage interest rate risk on its debt.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CPI Aerostructures",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-051",
-      "headline": "Monument prüft die Ankündigung von Odyssey bezüglich der beabsichtigten Übernahme von 80 % am Tuckanarra-Goldprojekt",
-      "headline_en": "Monument is reviewing Odyssey's announcement regarding the intended acquisition of 80% of the Tuckanarra gold project",
-      "url": "https://www.globenewswire.com/news-release/2026/12/09/3417915/0/de/monument-pr%C3%BCft-die-ank%C3%BCndigung-von-odyssey-bez%C3%BCglich-der-beabsichtigten-%C3%BCbernahme-von-80-am-tuckanarra-goldprojekt.html",
-      "source_name": "GlobeNewswire — News about Public Companies",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-09T00:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Monument is reviewing a proposal to divest its 80% stake in the Tuckanarra gold project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Monument is reviewing a proposal to divest its 80% stake in the Tuckanarra gold project.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "strategic_review",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Monument Mining",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-041",
-      "headline": "UN expert voices concerns impeachment push against S. Korean chief justice threatens judicial independence",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10963434",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:14:28Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Concerns over judicial independence in South Korea.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "Concerns over judicial independence in South Korea.",
-      "region": "KR",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-020",
-      "headline": "Christmas retail jobs in UK ‘could be at risk from employment reforms’",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/09/uk-christmas-retail-jobs-at-risk-employment-reforms",
-      "source_name": "The Guardian — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:01:52Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Proposed UK employment reforms may increase costs or reduce flexibility for retail employers during the peak Christmas season.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "Proposed UK employment reforms may increase costs or reduce flexibility for retail employers during the peak Christmas season.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -331234,9 +331244,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 269,
-    "news_picked_today": 55,
-    "news_dropped_today": 214
+    "news_seen_today": 299,
+    "news_picked_today": 60,
+    "news_dropped_today": 239
   },
   "book_momentum": {
     "live_count": 8,
