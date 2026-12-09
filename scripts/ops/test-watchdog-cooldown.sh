@@ -146,8 +146,19 @@ case "${0##*/}" in
       http://127.0.0.1:8787/assets/main-test.js)
         printf '200:application/javascript'
         ;;
+      http://127.0.0.1:20242/ready)
+        case "$WATCHDOG_TEST_TUNNEL" in
+          ready) printf '{"status":200,"readyConnections":4}\n200' ;;
+          disconnected) printf '{"status":503,"readyConnections":0}\n503' ;;
+          mismatch) printf '{"status":503,"readyConnections":0}\n200' ;;
+          *) printf 'not JSON\n503' ;;
+        esac
+        ;;
       https://app.nostra-demus.com/api/health)
         status="${WATCHDOG_TEST_PUBLIC_STATUS:-503}"
+        if [ "$status" = 000 ]; then
+          : > "$header"; printf '000 12.000'; exit 28
+        fi
         engine=offline; [ "$status" = 200 ] && engine=online
         printf 'HTTP/1.1 %s Test\r\nx-engine-status: %s\r\n\r\n' "$status" "$engine" > "$header"
         printf '%s 0.100' "$status"
@@ -158,6 +169,11 @@ case "${0##*/}" in
   launchctl)
     printf '%s\n' "$*" >> "$WATCHDOG_TEST_LAUNCHCTL_LOG"
     case "$*" in
+      print*com.nostradamus.tunnel)
+        [ "$WATCHDOG_TEST_TUNNEL" != absent ] || exit 113
+        printf 'state = running\npid = 4567\n'
+        exit 0
+        ;;
       print*com.nostradamus.connectors*)
         [ "${WATCHDOG_TEST_CONNECTOR_LOADED:-1}" = 1 ] || exit 1
         if [ "${WATCHDOG_TEST_CONNECTOR_RUNNING:-0}" = 1 ]; then
@@ -178,6 +194,9 @@ case "${0##*/}" in
     exit 0
     ;;
   lsof)
+    if [ "$*" = '-nP -a -p 4567 -iTCP -sTCP:LISTEN -Fn' ]; then
+      printf 'p4567\nn127.0.0.1:20242\n'
+    fi
     exit 0
     ;;
   stat)
@@ -203,6 +222,7 @@ done
 run_watchdog() {
   local scanner_line="${WATCHDOG_TEST_SCANNER_LINE_OVERRIDE:-}"
   [ -n "$scanner_line" ] || scanner_line=$'healthy\thealthy\tnone\tScanner is healthy.'
+  WATCHDOG_TEST_TUNNEL="${WATCHDOG_TEST_TUNNEL_OVERRIDE:-ready}" \
   WATCHDOG_TEST_PUBLIC_STATUS="$1" \
   WATCHDOG_TEST_LOCAL_HEALTH="$2" \
   WATCHDOG_TEST_LAUNCHCTL_FAIL="${3:-0}" \
@@ -241,6 +261,47 @@ elif grep -q 'com.nostradamus.connectors' "$LAUNCHCTL_LOG"; then
 else
   echo "  ok  watchdog delegates connector convergence to the installed reviewed supervisor"
 fi
+
+# A transport timeout must not tear down a working connector or claim recovery. An explicit
+# disconnection or missing service retains the original immediate repair and cooldown.
+tunnel_at="$TEST_HOME/Library/Application Support/nostradamus/tunnel-heal.at"
+healing="$TEST_HOME/Library/Application Support/nostradamus/healing"
+watchdog_log="$TEST_HOME/Library/Logs/nostradamus-watchdog.log"
+: > "$healing"
+for readiness in ready malformed mismatch; do
+  WATCHDOG_TEST_TUNNEL_OVERRIDE="$readiness" run_watchdog 000 up
+  report="$readiness"; [ "$readiness" = ready ] || report=unknown
+  if [ "$(count_kickstarts tunnel)" != 0 ] || [ -f "$tunnel_at" ] || [ ! -f "$healing" ] \
+      || ! grep -q "PUBLIC-UNVERIFIED pub=000 tunnel=$report" "$watchdog_log"; then
+    echo "  FAIL public timeout with $readiness readiness restarted the tunnel, claimed recovery, or was not recorded"
+    failures=$((failures + 1))
+  else
+    echo "  ok  public timeout with $readiness readiness leaves the tunnel and recovery marker alone"
+  fi
+done
+for readiness in disconnected absent; do
+  rm -f "$tunnel_at"
+  : > "$LAUNCHCTL_LOG"
+  WATCHDOG_TEST_TUNNEL_OVERRIDE="$readiness" run_watchdog 000 up
+  WATCHDOG_TEST_TUNNEL_OVERRIDE="$readiness" run_watchdog 000 up
+  if [ "$(count_kickstarts tunnel)" != 1 ] || [ ! -s "$tunnel_at" ]; then
+    echo "  FAIL $readiness tunnel must restart once and respect cooldown when public HTTP fails"
+    failures=$((failures + 1))
+  else
+    echo "  ok  $readiness tunnel restarts once and respects cooldown"
+  fi
+done
+rm -f "$tunnel_at"
+: > "$LAUNCHCTL_LOG"
+run_watchdog 530 up
+if [ "$(count_kickstarts tunnel)" != 1 ] || [ ! -s "$tunnel_at" ]; then
+  echo "  FAIL Cloudflare tunnel error must remain actionable even with ready local metrics"
+  failures=$((failures + 1))
+else
+  echo "  ok  explicit Cloudflare tunnel failure repairs immediately"
+fi
+rm -f "$tunnel_at"
+: > "$LAUNCHCTL_LOG"
 
 run_watchdog 503 up
 first_heal_at="$(cat "$TEST_HOME/Library/Application Support/nostradamus/tunnel-heal.at")"

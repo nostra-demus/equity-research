@@ -34,7 +34,15 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- React replaces this on its first render. Keep it usable when the entry module is slow or fails. -->
+    <div id="root">
+      <main aria-label="Dashboard startup" style="padding: 2rem; font-family: system-ui, sans-serif">
+        <h1>Nostra</h1>
+        <p role="status">Loading the research dashboard…</p>
+        <p>If this screen stays here, <a href="">reload the dashboard</a>.</p>
+        <noscript>Enable JavaScript to open the dashboard.</noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
