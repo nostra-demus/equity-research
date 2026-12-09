@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:30:58Z",
+  "generated_at": "2026-12-09T00:35:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -349,6 +349,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-042",
+      "headline": "Petco Health and Wellness Company, Inc. Reports Third Quarter 2026 Results",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/petco-health-and-wellness-company-inc-reports-third-quarter-2026-results",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:09:50Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Petco Health and Wellness Company, Inc. reported its third quarter 2026 financial results.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Petco Health and Wellness Company, Inc. reported its third quarter 2026 financial results.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Petco Health and Wellness Company, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-025",
       "headline": "Torrent takes 49% of L&T’s Panipat unit",
       "headline_en": null,
@@ -395,6 +444,55 @@
           "name": "L&T",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-047",
+      "headline": "Celanese Corporation Issues Notice of Redemption for 6.165% Senior Notes due July 15, 2027",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/celanese-corporation-issues-notice-redemption-6165-senior-notes-due-july-15-2027",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:09:50Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Celanese Corporation is redeeming its 6.165% senior notes due 2027, affecting its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Celanese Corporation is redeeming its 6.165% senior notes due 2027, affecting its capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Celanese Corporation",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -921,6 +1019,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-045",
+      "headline": "SCHEDULE 13D/A - Pagaya Technologies Ltd. (0001883085) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1883085/000162828026078006/0001628280-26-078006-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-09T00:32:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "A Schedule 13D/A filing indicates a change in significant ownership for Pagaya Technologies Ltd.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 71,
+      "triage_reason": "A Schedule 13D/A filing indicates a change in significant ownership for Pagaya Technologies Ltd.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pagaya Technologies Ltd.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-035",
       "headline": "SCHEDULE 13D/A - Krubiner Gal (0001935363) (Filed by)",
       "headline_en": null,
@@ -970,37 +1117,92 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261209-036",
-      "headline": "SCHEDULE 13D/A - Pagaya Technologies Ltd. (0001883085) (Subject)",
+      "inbox_id": "INB-20261209-043",
+      "headline": "Marvell CEO defends Lumentum deal, touting earnings potential despite stock sell-off",
       "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1883085/000162828026077997/0001628280-26-077997-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-09T00:27:32Z",
+      "url": "https://www.cnbc.com/2026/12/08/marvell-ceo-defends-lumentum-deal-despite-steep-stock-sell-off.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:24:32Z",
       "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Routine 13D/A filing indicating a change in ownership stake.",
+      "prelim_note": "Marvell CEO is defending the strategic rationale of the Lumentum acquisition amid market skepticism.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 71,
-      "triage_reason": "Routine 13D/A filing indicating a change in ownership stake.",
+      "triage_reason": "Marvell CEO is defending the strategic rationale of the Lumentum acquisition amid market skepticism.",
       "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
+      "relevance": "material",
+      "materiality_pre_score": 50,
       "rank_factors": {
-        "materiality": 40,
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Marvell Technology, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Lumentum Holdings Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-044",
+      "headline": "SCHEDULE 13D/A - Guerrilla RF, Inc. (0001832487) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1832487/000143774926039168/0001437749-26-039168-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-09T00:32:41Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "A Schedule 13D/A filing indicates a change in significant ownership for Guerrilla RF, Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 69,
+      "triage_reason": "A Schedule 13D/A filing indicates a change in significant ownership for Guerrilla RF, Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
         "source_tier": 8,
         "scope": 6,
         "event": 6,
-        "size": 1,
+        "size": -1,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
         "event_id": "ownership_activist",
-        "size_bucket": "mid"
+        "size_bucket": "small"
       },
       "event_types": [
         "ownership_activist"
@@ -1008,12 +1210,12 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Pagaya Technologies",
+          "name": "Guerrilla RF, Inc.",
           "ticker": null,
           "listing_country": "US"
         }
       ],
-      "size_bucket": "mid",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1719,201 +1921,6 @@
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-012",
-      "headline": "Alkane Drills 73.3m @ 2.7g/t Gold, Extending the Gold-Antimony Mineral System at Nagambie, Victoria",
-      "headline_en": null,
-      "url": "https://www.globenewswire.com/news-release/2026/12/09/3417908/0/en/alkane-drills-73-3m-2-7g-t-gold-extending-the-gold-antimony-mineral-system-at-nagambie-victoria.html",
-      "source_name": "GlobeNewswire — News about Public Companies",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-09T00:04:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The company reported positive drilling results of 73.3m at 2.7g/t gold, indicating potential resource expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 46,
-      "triage_reason": "The company reported positive drilling results of 73.3m at 2.7g/t gold, indicating potential resource expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "operations",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alkane Resources",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-033",
-      "headline": "Dimon, Solomon Among CEOs Invited to Meet Trump’s AI Task Force",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/dimon-solomon-among-ceos-invited-to-meet-trump-s-ai-task-force",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:13:43Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Routine invitation of CEOs to a government task force; does not imply immediate material change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 46,
-      "triage_reason": "Routine invitation of CEOs to a government task force; does not imply immediate material change.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 30,
-      "rank_factors": {
-        "materiality": 30,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JPMorgan Chase",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Blackstone",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-013",
-      "headline": "Promino Announces Proposed Private Placement & Share Consolidation",
-      "headline_en": null,
-      "url": "https://www.globenewswire.com/news-release/2026/12/09/3417907/0/en/promino-announces-proposed-private-placement-share-consolidation.html",
-      "source_name": "GlobeNewswire — News about Public Companies",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-09T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The company announced a share consolidation and a private placement, which typically dilutes existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 44,
-      "triage_reason": "The company announced a share consolidation and a private placement, which typically dilutes existing shareholders.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": -36,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Promino",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-017",
-      "headline": "Pentagon Warns of Economic Fallout If $1.5 Trillion Ask Denied",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/pentagon-warns-of-economic-fallout-if-1-5-trillion-ask-denied",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:05:16Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The Pentagon warned of significant economic consequences if a $1.5 trillion funding request is not approved.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 43,
-      "triage_reason": "The Pentagon warned of significant economic consequences if a $1.5 trillion funding request is not approved.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "macro",
         "source_tier_id": "news",
@@ -331209,9 +331216,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 190,
-    "news_picked_today": 41,
-    "news_dropped_today": 149
+    "news_seen_today": 230,
+    "news_picked_today": 47,
+    "news_dropped_today": 183
   },
   "book_momentum": {
     "live_count": 8,
