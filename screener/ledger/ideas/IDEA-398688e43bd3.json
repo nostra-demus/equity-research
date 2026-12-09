@@ -1,0 +1,71 @@
+{
+  "idea_id": "IDEA-398688e43bd3",
+  "idea_version": "IDEAV-1c7e72b01bed883f",
+  "idea_version_started_at": "2026-12-09T03:25:21Z",
+  "ticker": "MCY.NZ",
+  "company": "Mercury NZ",
+  "exchange": "New Zealand",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "long",
+  "pair_with": null,
+  "reason": "Mercury NZ is selling its Bridgeport assets, which is expected to be a positive event for the company.",
+  "why_now": "A sale notice was issued on December 9, 2026.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 75,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 25,
+    "impact": 18,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-296b65981981"
+  ],
+  "primary_source_event_id": "EVT-296b65981981",
+  "source_headlines": [
+    "MEL: Bridgeport Sale Notice [price-sensitive]"
+  ],
+  "source_headline": "MEL: Bridgeport Sale Notice [price-sensitive]",
+  "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEL?key=2924-03172851-2A1716185",
+  "source_name": "ASX (Australia Exchange Filing)",
+  "materiality_max": 99,
+  "newest_source_at": "2026-12-09T02:56:21Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-09T03:25:21Z",
+  "updated_at": "2026-12-09T03:25:21Z",
+  "decay_at": "2026-12-10T14:56:21Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
