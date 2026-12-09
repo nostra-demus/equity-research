@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T05:02:29Z",
+  "generated_at": "2026-12-09T05:15:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -290116,79 +290116,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-568ff94c6eb6",
-      "idea_version": "IDEAV-cf2d2082403652eb",
-      "idea_version_started_at": "2026-12-07T21:09:10Z",
-      "ticker": "PLCE",
-      "company": "The Children's Place",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has entered bankruptcy proceedings, which typically results in equity holders being wiped out during the restructuring process.",
-      "why_now": "The bankruptcy status was confirmed on 2026-12-07.",
-      "conviction": 90,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-83ac7f840043"
-      ],
-      "primary_source_event_id": "EVT-83ac7f840043",
-      "source_headlines": [
-        "The Children’s Place bankruptcy puts customers on a deadline"
-      ],
-      "source_headline": "The Children’s Place bankruptcy puts customers on a deadline",
-      "source_url": "https://www.thestreet.com/retail/the-childrens-place-bankruptcy-gift-card-deadline-december-12",
-      "source_name": "TheStreet",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-07T17:13:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T21:09:10Z",
-      "updated_at": "2026-12-07T21:09:10Z",
-      "decay_at": "2026-12-09T05:13:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-83400333f146",
       "idea_version": "IDEAV-4dccc8375f321566",
       "idea_version_started_at": "2026-12-09T02:20:27Z",
@@ -291116,6 +291043,79 @@
       "surfaced_at": "2026-12-06T10:42:29Z",
       "updated_at": "2026-12-06T19:38:28Z",
       "decay_at": "2026-12-07T22:50:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-568ff94c6eb6",
+      "idea_version": "IDEAV-cf2d2082403652eb",
+      "idea_version_started_at": "2026-12-07T21:09:10Z",
+      "ticker": "PLCE",
+      "company": "The Children's Place",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has entered bankruptcy proceedings, which typically results in equity holders being wiped out during the restructuring process.",
+      "why_now": "The bankruptcy status was confirmed on 2026-12-07.",
+      "conviction": 90,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-83ac7f840043"
+      ],
+      "primary_source_event_id": "EVT-83ac7f840043",
+      "source_headlines": [
+        "The Children’s Place bankruptcy puts customers on a deadline"
+      ],
+      "source_headline": "The Children’s Place bankruptcy puts customers on a deadline",
+      "source_url": "https://www.thestreet.com/retail/the-childrens-place-bankruptcy-gift-card-deadline-december-12",
+      "source_name": "TheStreet",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-07T17:13:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T21:09:10Z",
+      "updated_at": "2026-12-07T21:09:10Z",
+      "decay_at": "2026-12-09T05:13:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294013,79 +294013,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-14e8a146693a",
-      "idea_version": "IDEAV-42b56ac02dc7da99",
-      "idea_version_started_at": "2026-12-06T05:17:33Z",
-      "ticker": "005930",
-      "company": "Samsung Electronics",
-      "exchange": "KRX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Threats of 300% tariffs on imported chips create extreme margin pressure and supply chain disruption for South Korean memory manufacturers exporting to the US.",
-      "why_now": "Fresh tariff threats on December 6, 2026, increase geopolitical risk premiums for Korean tech majors immediately.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f355bbaebfb4"
-      ],
-      "primary_source_event_id": "EVT-f355bbaebfb4",
-      "source_headlines": [
-        "Trump’s 300% tariff threat piles pressure on Samsung, SK hynix"
-      ],
-      "source_headline": "Trump’s 300% tariff threat piles pressure on Samsung, SK hynix",
-      "source_url": "https://www.koreaherald.com/article/10960400",
-      "source_name": "The Korea Herald — Business",
-      "materiality_max": 79,
-      "newest_source_at": "2026-12-06T04:45:44Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T05:17:33Z",
-      "updated_at": "2026-12-06T05:17:33Z",
-      "decay_at": "2026-12-07T16:45:44Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-258eb834757e",
       "idea_version": "IDEAV-8211a90d49671b8c",
       "idea_version_started_at": "2026-12-07T00:07:24Z",
@@ -294255,20 +294182,96 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2453,
-      "oldest_retained_at": "2026-11-14T06:32:53Z",
+      "evicted_count": 2454,
+      "oldest_retained_at": "2026-11-14T06:43:00Z",
       "side_counts": {
         "long": {
           "evicted_count": 1544,
           "oldest_retained_at": "2026-11-16T22:06:00Z"
         },
         "short": {
-          "evicted_count": 911,
-          "oldest_retained_at": "2026-11-14T06:32:53Z"
+          "evicted_count": 912,
+          "oldest_retained_at": "2026-11-14T06:43:00Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-568ff94c6eb6",
+        "idea_version": "IDEAV-cf2d2082403652eb",
+        "idea_version_started_at": "2026-12-07T21:09:10Z",
+        "ticker": "PLCE",
+        "company": "The Children's Place",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has entered bankruptcy proceedings, which typically results in equity holders being wiped out during the restructuring process.",
+        "why_now": "The bankruptcy status was confirmed on 2026-12-07.",
+        "conviction": 90,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-83ac7f840043"
+        ],
+        "primary_source_event_id": "EVT-83ac7f840043",
+        "source_headlines": [
+          "The Children’s Place bankruptcy puts customers on a deadline"
+        ],
+        "source_headline": "The Children’s Place bankruptcy puts customers on a deadline",
+        "source_url": "https://www.thestreet.com/retail/the-childrens-place-bankruptcy-gift-card-deadline-december-12",
+        "source_name": "TheStreet",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-07T17:13:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-07T21:09:10Z",
+        "updated_at": "2026-12-07T21:09:10Z",
+        "decay_at": "2026-12-09T05:13:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T05:13:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-64b6fc5fd2e8",
         "idea_version": "IDEAV-0672383c07d86137",
@@ -297793,8 +297796,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-07T16:45:44Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-09T05:15:11Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -331282,88 +331285,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c6f63711400d",
-        "idea_version": "IDEAV-f7f40ba582d34e1d",
-        "idea_version_started_at": "2026-11-14T05:18:57Z",
-        "ticker": "JUBILANT",
-        "company": "Jubilant Pharmova",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Net profit crashed 74% to ₹31 crore, indicating severe margin compression despite growth in the generics segment.",
-        "why_now": "The earnings results were released on November 14, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ee49a4719fe3"
-        ],
-        "primary_source_event_id": "EVT-ee49a4719fe3",
-        "source_headlines": [
-          "Jubilant Pharmova's Q2 Earnings Take A Bitter Pill, Net Profit Crashes 74% To ₹31 Crore Despite Generics Growth"
-        ],
-        "source_headline": "Jubilant Pharmova's Q2 Earnings Take A Bitter Pill, Net Profit Crashes 74% To ₹31 Crore Despite Generics Growth",
-        "source_url": "https://www.freepressjournal.in/business/jubilant-pharmovas-q2-earnings-take-a-bitter-pill-net-profit-crashes-74-to-31-crore-despite-generics-growth",
-        "source_name": "Free Press Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-14T04:10:52Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-14T05:18:57Z",
-        "updated_at": "2026-11-14T05:18:57Z",
-        "decay_at": "2026-11-15T16:10:52Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3052,
-    "live_count": 53,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331382,9 +331309,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2895,
+    "news_seen_today": 4470,
     "news_picked_today": 447,
-    "news_dropped_today": 2155
+    "news_dropped_today": 2419
   },
   "book_momentum": {
     "live_count": 8,
