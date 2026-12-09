@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T02:14:09Z",
+  "generated_at": "2026-12-09T02:19:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -1288,6 +1288,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-186",
+      "headline": "Malaysia says nearly US$4.8 billion 1MDB losses may fall on taxpayers",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3377365/malaysia-says-nearly-us48-billion-1mdb-losses-may-fall-taxpayers",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T02:14:20Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "The Malaysian government indicates that nearly US$4.8 billion in 1MDB-related losses may be absorbed by taxpayers, impacting sovereign fiscal health.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The Malaysian government indicates that nearly US$4.8 billion in 1MDB-related losses may be absorbed by taxpayers, impacting sovereign fiscal health.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-011",
       "headline": "SANBASE CORP (08501): MAJOR TRANSACTION AND CONNECTED TRANSACTION AT SUBSIDIARY LEVEL IN RELATION TO THE DISPOSAL OF A SUBSIDIARY",
       "headline_en": null,
@@ -1912,55 +1955,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-138",
-      "headline": "GIC, LIC set to lead anchor investment in SoftBank-backed Oyo parent's IPO",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/gic-lic-set-to-lead-anchor-investment-in-softbank-backed-oyo-parents-ipo/article71792670.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:35:04Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "GIC and LIC are set to lead anchor investment in Oyo's upcoming IPO, signaling institutional confidence.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "GIC and LIC are set to lead anchor investment in Oyo's upcoming IPO, signaling institutional confidence.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oyo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331531,9 +331525,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 844,
-    "news_picked_today": 205,
-    "news_dropped_today": 639
+    "news_seen_today": 866,
+    "news_picked_today": 211,
+    "news_dropped_today": 655
   },
   "book_momentum": {
     "live_count": 8,
