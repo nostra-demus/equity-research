@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "ticker": "HCG",
+  "original_decision_date": "2026-06-01",
+  "review_date": "2026-12-09",
+  "review_window": "180d",
+  "original_decision": "Avoid",
+  "basket": "Rejected",
+  "entry_price": 646.15,
+  "tracking_price": null,
+  "review_price": 638.35,
+  "absolute_return_pct": -1.2072,
+  "benchmark_return_pct": null,
+  "sector_return_pct": null,
+  "benchmark_relative_return_pct": null,
+  "sector_relative_return_pct": null,
+  "thesis_status": "on-track",
+  "forecast_results": [
+    {
+      "prediction": "HCG trades below INR 646.15 (the decision price) in 12 months",
+      "status": "still open",
+      "evidence": "The June 2027 horizon has not elapsed. The December 9 quote is an interim observation.",
+      "as_of": "2026-12-09",
+      "forecast_index": 1,
+      "probability": 60
+    },
+    {
+      "prediction": "FY27 EPS-Normalized consensus is NOT raised net-positive over the next 6 months",
+      "status": "not assessable",
+      "evidence": "No post-window dated like-for-like FY27 normalised EPS revisions and net analyst breadth were found. Actual reported profit is a different metric.",
+      "as_of": "2026-12-09",
+      "forecast_index": 2,
+      "probability": 60
+    },
+    {
+      "prediction": "FQ1 FY27 revenue misses the ~INR 7,340.9M (~+20% implied) consensus bar",
+      "status": "confirmed",
+      "evidence": "Q1 statutory consolidated operating revenue was INR6,933.9m, below INR7,340.9m. The historical test remains confirmed despite a scope difference from the older press-release figure. [HCG Q2 FY27 results, November 5, 2026, consolidated statement, p. 11](https://www.hcgoncology.com/uploads/ir/Outcome%20-%2005Nov26.pdf#page=11)",
+      "as_of": "2026-12-09",
+      "forecast_index": 3,
+      "probability": 55
+    },
+    {
+      "prediction": "Group statutory ROIC stays below the ~11-12% cost of capital in FY27",
+      "status": "still open",
+      "evidence": "Annual FY27 statutory ROIC requires the full year and matched invested capital.",
+      "as_of": "2026-12-09",
+      "forecast_index": 4,
+      "probability": 70
+    },
+    {
+      "prediction": "Reported (audited) FY26 PAT does NOT reconcile up to the ~INR 557M adjusted figure cleanly",
+      "status": "not assessable",
+      "evidence": "FY26 profit attributable to owners was INR137.55m. Adding the INR319m fertility goodwill impairment and roughly INR100m after-tax labour-code charge gives approximately INR556.55m. The arithmetic reconciles to management’s rounded INR557m. The enduring annual labour cost is not separately identified. The statutory level is settled; the separate test that only genuinely non-recurring items bridge the whole gap cannot be decided from the reported bridge. [HCG FY26 annual report, August 27, 2026, consolidated results and directors’ report](https://nsearchives.nseindia.com/corporate/HCG1_27082026215424_SE_Intimation_Notice_of_AGM_27_August_2026.pdf#page=173) [HCG investor presentation, May 19, 2026, FY26 P&L footnote 1](https://nsearchives.nseindia.com/corporate/HCG1_19052026233100_HCG_IP_-_May2026.pdf#page=20)",
+      "as_of": "2026-12-09",
+      "forecast_index": 5,
+      "probability": 55
+    },
+    {
+      "prediction": "No further CFO/auditor exit before the next governance review",
+      "status": "still open",
+      "evidence": "Correction to September 2 review and forecast 6. The Raghavan-to-Ritolia handoff was August 20–21, 2023. Sanjeev Kumar was appointed in May 2026 and represented HCG as CFO in November. Withdraw the supposed August 2026 exit and related governance trigger. The observation window runs to June 2027. [HCG CFO intimation, August 18, 2023, Annexure I](https://www.hcghospitals.com/sites/default/files/previous-years/2024/se-intimation-change-of-cfo-aug-18-2023.pdf#page=3) and [November 6, 2026 Q2 call filed with NSE, participants](https://nsearchives.nseindia.com/corporate/HCG1_09112026154426_Intimation_Earnings_Call_Transcript_Q2FY27.pdf#page=2)",
+      "as_of": "2026-12-09",
+      "forecast_index": 6,
+      "probability": 55,
+      "supersedes_prior_resolution": {
+        "prior_status": "falsified",
+        "prior_review_date": "2026-09-02",
+        "error_class": "bad extraction",
+        "reason": "The dated issuer intimation is from August 18, 2023, and the November 2026 call names Sanjeev Kumar. The claimed 2026 exit was a misdated event. Reopen the no-exit forecast to its June 2027 deadline. [HCG CFO intimation, August 18, 2023, Annexure I](https://www.hcghospitals.com/sites/default/files/previous-years/2024/se-intimation-change-of-cfo-aug-18-2023.pdf#page=3) and [November 6, 2026 Q2 call filed with NSE, participants](https://nsearchives.nseindia.com/corporate/HCG1_09112026154426_Intimation_Earnings_Call_Transcript_Q2FY27.pdf#page=2)"
+      }
+    }
+  ],
+  "catalyst_results": [
+    {
+      "catalyst": "FQ1 FY27 results (quarter ended 30-Jun-2026)",
+      "status": "materialized",
+      "evidence": "Board-approved 2026-08-06; earnings call 2026-08-07. Revenue INR 6,951M (+13% YoY); adjusted EBITDA INR 1,339M (+20% YoY, margin 19.4% vs 18.2%); adjusted PAT INR 138M (+190% YoY); non-institutional revenue mix rose to 69% from 67%; the newly commissioned North Bangalore centre contributed INR 67M with >550 new patient registrations. [InvestyWise / ScanX coverage of the 2026-08-06/07 results and call]",
+      "as_of": "2026-09-02"
+    },
+    {
+      "catalyst": "Milann/BACC fertility-business divestiture close",
+      "status": "materialized",
+      "evidence": "The 99.999% stake in BACC Health Care Pvt Ltd was sold to Inviga Healthcare Fund I for total consideration of ~INR 37.64 crore (~INR 376.4M); an initial payment of ~INR 28.23 crore (~INR 282.3M) was received 2026-06-29, with the balance a non-contingent deferred payment within 18 months. Note this consideration is markedly smaller than the ~INR 632M EV figure cited in the 30d review -- an unreconciled discrepancy, possibly a difference between an earlier reported enterprise value and the final equity consideration; flagged, not resolved. No independent fairness opinion was found in the coverage checked, so RF-RPT-002 (promoter-linked RPT, fairness-opinion evidence absent) remains open. [InvestyWise / ScanX coverage of the BACC divestment, dated on/around the 2026-06-29 payment]",
+      "as_of": "2026-09-02"
+    },
+    {
+      "catalyst": "FY26 audited statutory annual report",
+      "status": "materialized",
+      "evidence": "FY26 profit attributable to owners was INR137.55m. Adding the INR319m fertility goodwill impairment and roughly INR100m after-tax labour-code charge gives approximately INR556.55m. The arithmetic reconciles to management’s rounded INR557m. The enduring annual labour cost is not separately identified. [HCG FY26 annual report, August 27, 2026, consolidated results and directors’ report](https://nsearchives.nseindia.com/corporate/HCG1_27082026215424_SE_Intimation_Notice_of_AGM_27_August_2026.pdf#page=173) [HCG investor presentation, May 19, 2026, FY26 P&L footnote 1](https://nsearchives.nseindia.com/corporate/HCG1_19052026233100_HCG_IP_-_May2026.pdf#page=20)",
+      "as_of": "2026-12-09"
+    },
+    {
+      "catalyst": "DPCO / government-scheme tariff reviews",
+      "status": "not materialized as killer trigger (tracking)",
+      "evidence": "No new procedure-tariff cut or scheme-rate cap was found beyond the June 2026 DPCO Amendment Order already noted at the 30d review (which addressed drug-pricing mechanisms, not hospital procedure tariffs). No update found this review.",
+      "as_of": "2026-09-02"
+    }
+  ],
+  "risk_results": [
+    {
+      "risk": "RF-MGT-001 — Further CFO/auditor departure",
+      "status": "not materialized on the previously cited event",
+      "evidence": "Correction to September 2 review and forecast 6. The Raghavan-to-Ritolia handoff was August 20–21, 2023. Sanjeev Kumar was appointed in May 2026 and represented HCG as CFO in November. Withdraw the supposed August 2026 exit and related governance trigger. The observation window runs to June 2027. [HCG CFO intimation, August 18, 2023, Annexure I](https://www.hcghospitals.com/sites/default/files/previous-years/2024/se-intimation-change-of-cfo-aug-18-2023.pdf#page=3) and [November 6, 2026 Q2 call filed with NSE, participants](https://nsearchives.nseindia.com/corporate/HCG1_09112026154426_Intimation_Earnings_Call_Transcript_Q2FY27.pdf#page=2)",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "RF-RPT-002: Milann sale to promoter-linked buyer without a confirmed fairness opinion",
+      "status": "pending resolution",
+      "evidence": "The sale has closed (see catalyst_results above) but no independent fairness opinion was found in the coverage checked for this review.",
+      "as_of": "2026-09-02"
+    },
+    {
+      "risk": "Valuation re-rating failure (killer risk): market pricing a FCF/margin trajectory the business has not produced",
+      "status": "pending",
+      "evidence": "Statutory Q2 consolidated PAT was INR92.5m versus INR206.6m, while the presentation’s adjusted EBITDA margin rose 51 bp to 19.7% on its specified perimeter. Stronger operating margins have yet to produce comparable bottom-line growth. [HCG Q2 FY27 results, November 5, 2026, consolidated statement, p. 11](https://www.hcgoncology.com/uploads/ir/Outcome%20-%2005Nov26.pdf#page=11) [HCG Q2 FY27 investor presentation, November 5, 2026, p. 17, adjusted comparatives](https://nsearchives.nseindia.com/corporate/HCG1_05112026204549_HCG_Intimation_on_Investor_Presentation_-_05Nov2026.pdf#page=18)",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "BSS-overdraft-call / minority-put crystallisation",
+      "status": "not assessable",
+      "evidence": "No new lender or covenant information found; the FY26 audited AR (debt notes) would be needed to update this.",
+      "as_of": "2026-09-02"
+    },
+    {
+      "risk": "RF-CAP-001 — Large acquisition with vague rationale (Vizag INR 3,410m, 60.7% goodwill, no disclosed ROI target) + ~INR 3,318m bank-dependent minority put/forward buy-out obligations (INR 1,401.34m already current) management 'cannot assure' it can fund",
+      "status": "not separately assessable",
+      "evidence": "Original flag retained. An independent resolution of this full risk has not been established; related observations and limits are stated above. [analyses/HCG_2026-06-01/decision_record.json, red_flags, 2026-06-01]",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "RF-DISC-001 — Management commentary omits the numbers: FY26 reported PAT (-69% to INR 138m) and the 4-year EPS-miss pattern omitted from the worst-year narrative; framing leads only on adjusted EBITDA/PAT",
+      "status": "not separately assessable",
+      "evidence": "Original flag retained. An independent resolution of this full risk has not been established; related observations and limits are stated above. [analyses/HCG_2026-06-01/decision_record.json, red_flags, 2026-06-01]",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "RF-DISC-002 — Recurring 'one-off' adjustments: labour-code statutory cost (INR 127m, recurs forward) added back to adjusted PAT; +304.7% adjusted-vs-reported PAT gap",
+      "status": "not separately assessable",
+      "evidence": "Original flag retained. An independent resolution of this full risk has not been established; related observations and limits are stated above. [analyses/HCG_2026-06-01/decision_record.json, red_flags, 2026-06-01]",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "RF-SHR-001 — 25.99% of minority shareholders voted against the promoter-funded KMP bonus (>20% dissent threshold)",
+      "status": "not separately assessable",
+      "evidence": "Original flag retained. An independent resolution of this full risk has not been established; related observations and limits are stated above. [analyses/HCG_2026-06-01/decision_record.json, red_flags, 2026-06-01]",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "RF-FIN-004 — INR 319m goodwill impairment on the Milann/BACC fertility acquisition (negative return on deployed capital); further goodwill at risk in Indore (INR 416.89m) and CCC (INR 484.52m) CGUs",
+      "status": "not separately assessable",
+      "evidence": "Original flag retained. An independent resolution of this full risk has not been established; related observations and limits are stated above. [analyses/HCG_2026-06-01/decision_record.json, red_flags, 2026-06-01]",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "earnings-08-cluster — Earnings red-flag agent verdict 'Material concerns' (0 Critical / 10 High): EBITDA-up/PAT-down divergence; target prices raised while FY27 EPS cut -19%; ~33% of revenue on uncontrollable DPCO/government-scheme tariffs; structural below-EBITDA EPS miss (3 of last 4 FYs); adjusted PAT +305% of reported",
+      "status": "not separately assessable",
+      "evidence": "Original flag retained. An independent resolution of this full risk has not been established; related observations and limits are stated above. [analyses/HCG_2026-06-01/decision_record.json, red_flags, 2026-06-01]",
+      "as_of": "2026-12-09"
+    },
+    {
+      "risk": "valuation-value-trap — Value-trap risk: the -32% EV/EBITDA discount to peers is warranted, not opportunity - it flips to a +9% EV/EBIT and +64% NTM P/E premium once weak profit conversion is priced; price implies ~33% FCF CAGR/decade never achieved; no margin of safety (-12.4%)",
+      "status": "not separately assessable",
+      "evidence": "Original flag retained. An independent resolution of this full risk has not been established; related observations and limits are stated above. [analyses/HCG_2026-06-01/decision_record.json, red_flags, 2026-06-01]",
+      "as_of": "2026-12-09"
+    }
+  ],
+  "decision_quality": "not assessable",
+  "error_taxonomy": [],
+  "lessons": [
+    "Use the issuer’s original effective dates for KMP changes and distinguish the reported PAT bridge from recurring economics.",
+    "NSE HCG was INR638.35 on December 9, versus a late-May INR646.15 vendor snapshot. The descriptive price difference excludes rights, distributions and costs. No exact opening date for a like-dated benchmark/sector comparison is available. [NDTV Profit, December 9, 2026, indicative/unverified](https://www.ndtvprofit.com/stocks/healthcare-global-enterprises-ltd-share-price-HCG)"
+  ],
+  "module_calibration_notes": {
+    "management-governance": "The September review dated an old event incorrectly. This is a review error, not proof of a defect in the frozen June thesis. [HCG CFO intimation, August 18, 2023, Annexure I](https://www.hcghospitals.com/sites/default/files/previous-years/2024/se-intimation-change-of-cfo-aug-18-2023.pdf#page=3) and [November 6, 2026 Q2 call filed with NSE, participants](https://nsearchives.nseindia.com/corporate/HCG1_09112026154426_Intimation_Earnings_Call_Transcript_Q2FY27.pdf#page=2)",
+    "earnings": "Statutory Q2 consolidated PAT was INR92.5m versus INR206.6m, while the presentation’s adjusted EBITDA margin rose 51 bp to 19.7% on its specified perimeter. Stronger operating margins have yet to produce comparable bottom-line growth. [HCG Q2 FY27 results, November 5, 2026, consolidated statement, p. 11](https://www.hcgoncology.com/uploads/ir/Outcome%20-%2005Nov26.pdf#page=11) [HCG Q2 FY27 investor presentation, November 5, 2026, p. 17, adjusted comparatives](https://nsearchives.nseindia.com/corporate/HCG1_05112026204549_HCG_Intimation_on_Investor_Presentation_-_05Nov2026.pdf#page=18)"
+  },
+  "action_now": {
+    "label": "Stay away",
+    "reason": "Keep the original Avoid provisional. Audited profit was well below adjusted profit. HCG disclosed the bridge, and primary evidence overturns the prior claim of a new CFO exit."
+  },
+  "confidence_update": {
+    "before": 64,
+    "after": null,
+    "change_reason": "No calibrated numeric update. Keep the original Avoid provisional. Audited profit was well below adjusted profit. HCG disclosed the bridge, and primary evidence overturns the prior claim of a new CFO exit."
+  },
+  "next_check": {
+    "date": "2027-06-01",
+    "label": "FY27 returns on capital, management changes and June price checkpoint",
+    "trigger": "Check annual FY27 statutory ROIC against 11–12% and the June 1, 2027 price against INR646.15."
+  },
+  "learning": {
+    "why_right_or_wrong": "Keep the original Avoid provisional. Audited profit was well below adjusted profit. HCG disclosed the bridge, and primary evidence overturns the prior claim of a new CFO exit.",
+    "error_source": "",
+    "rule_for_future": "Check officer, entity and year before counting a resignation as a fresh event.",
+    "future_research_check": "Use the issuer’s original effective dates for KMP changes and distinguish the reported PAT bridge from recurring economics."
+  },
+  "pre_mortem_check": {
+    "pre_mortem_file": "analyses/HCG_2026-06-01/pre_mortem.json",
+    "pre_mortem_verdict": "Survives with haircut",
+    "pre_mortem_confidence_haircut": 6,
+    "outcome_vs_verdict": "too_early",
+    "notes": "Audited earnings support caution. The specific CFO event cited by the previous review predates the decision, and the annual return test remains open."
+  },
+  "memo_delta": {
+    "summary": "Keep the original Avoid provisional. Audited profit was well below adjusted profit. HCG disclosed the bridge, and primary evidence overturns the prior claim of a new CFO exit.",
+    "thesis_delta_verdict": "unchanged",
+    "changed_sections": [
+      {
+        "section": "Governance and kill criteria",
+        "original_claim": "A new CFO or auditor departure would deepen the Avoid.",
+        "new_evidence": "Correction to September 2 review and forecast 6. The Raghavan-to-Ritolia handoff was August 20–21, 2023. Sanjeev Kumar was appointed in May 2026 and represented HCG as CFO in November. Withdraw the supposed August 2026 exit and related governance trigger. The observation window runs to June 2027.",
+        "evidence_source": "[HCG CFO intimation, August 18, 2023, Annexure I](https://www.hcghospitals.com/sites/default/files/previous-years/2024/se-intimation-change-of-cfo-aug-18-2023.pdf#page=3) and [November 6, 2026 Q2 call filed with NSE, participants](https://nsearchives.nseindia.com/corporate/HCG1_09112026154426_Intimation_Earnings_Call_Transcript_Q2FY27.pdf#page=2)",
+        "materiality_score": 85,
+        "impact_direction": "positive",
+        "impacted_modules": [
+          "management-governance"
+        ],
+        "rerun_recommended": true,
+        "rerun_command": "/research:management-governance HCG",
+        "rerun_reason": "Correction to September 2 review and forecast 6. The Raghavan-to-Ritolia handoff was August 20–21, 2023. Sanjeev Kumar was appointed in May 2026 and represented HCG as CFO in November. Withdraw the supposed August 2026 exit and related governance trigger. The observation window runs to June 2027."
+      },
+      {
+        "section": "Earnings quality",
+        "original_claim": "Audited and adjusted PAT might remain difficult to reconcile.",
+        "new_evidence": "FY26 profit attributable to owners was INR137.55m. Adding the INR319m fertility goodwill impairment and roughly INR100m after-tax labour-code charge gives approximately INR556.55m. The arithmetic reconciles to management’s rounded INR557m. The enduring annual labour cost is not separately identified.",
+        "evidence_source": "[HCG FY26 annual report, August 27, 2026, consolidated results and directors’ report](https://nsearchives.nseindia.com/corporate/HCG1_27082026215424_SE_Intimation_Notice_of_AGM_27_August_2026.pdf#page=173) [HCG investor presentation, May 19, 2026, FY26 P&L footnote 1](https://nsearchives.nseindia.com/corporate/HCG1_19052026233100_HCG_IP_-_May2026.pdf#page=20)",
+        "materiality_score": 72,
+        "impact_direction": "mixed",
+        "impacted_modules": [
+          "earnings"
+        ],
+        "rerun_recommended": false,
+        "rerun_command": "",
+        "rerun_reason": ""
+      },
+      {
+        "section": "Operating performance",
+        "original_claim": "New centres might earn more as their utilisation rose.",
+        "new_evidence": "Statutory Q2 consolidated PAT was INR92.5m versus INR206.6m, while the presentation’s adjusted EBITDA margin rose 51 bp to 19.7% on its specified perimeter. Stronger operating margins have yet to produce comparable bottom-line growth.",
+        "evidence_source": "[HCG Q2 FY27 results, November 5, 2026, consolidated statement, p. 11](https://www.hcgoncology.com/uploads/ir/Outcome%20-%2005Nov26.pdf#page=11) [HCG Q2 FY27 investor presentation, November 5, 2026, p. 17, adjusted comparatives](https://nsearchives.nseindia.com/corporate/HCG1_05112026204549_HCG_Intimation_on_Investor_Presentation_-_05Nov2026.pdf#page=18)",
+        "materiality_score": 55,
+        "impact_direction": "mixed",
+        "impacted_modules": [
+          "earnings"
+        ],
+        "rerun_recommended": false,
+        "rerun_command": "",
+        "rerun_reason": ""
+      }
+    ],
+    "stage_one_comment": "HCG’s audited annual report now resolves the size of the profit gap. Owners earned about 138 million rupees. The company gets to roughly 557 million by adding back the fertility-business impairment and the after-tax labour-code charge. We can reproduce the bridge. We cannot yet measure the recurring employment expense from those disclosures. One important reason for escalating governance concerns has also changed. The CFO transition cited in September actually occurred in 2023. The company identified Sanjeev Kumar as its CFO on the November call. Governance still warrants monitoring, but the old transition provides no reason to penalise this decision again. Keep the Avoid provisional while tracking reported returns on capital.",
+    "watch_items": [
+      "Check annual FY27 statutory ROIC against 11–12% and the June 1, 2027 price against INR646.15.",
+      "Obtain dated FY27 EPS-revision breadth and the continuing labour-code expense.",
+      "Monitor actual officer-change filings and the fair-value process for Milann."
+    ],
+    "management_questions": [
+      "Which part of the labour-code expense recurs annually?",
+      "How much can ramping centres earn on incremental capital?",
+      "Was an independent valuation or fairness opinion obtained for Milann?"
+    ],
+    "memo_delta_file": "analyses/HCG_2026-06-01/reviews/2026-12-09_180d_memo_delta.md"
+  },
+  "return_measurement": {
+    "schema_version": "reported-return-points/v1",
+    "anchor_kind": "entry_price",
+    "return_basis": "price_return_ex_distributions_and_costs",
+    "stock": null,
+    "benchmark": null,
+    "sector": null,
+    "sector_gap": "The frozen sector has no matched start and end observations."
+  },
+  "price_evidence": "NSE HCG was INR638.35 on December 9, versus a late-May INR646.15 vendor snapshot. The descriptive price difference excludes rights, distributions and costs. No exact opening date for a like-dated benchmark/sector comparison is available. [NDTV Profit, December 9, 2026, indicative/unverified](https://www.ndtvprofit.com/stocks/healthcare-global-enterprises-ltd-share-price-HCG)"
+}
