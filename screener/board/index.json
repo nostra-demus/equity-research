@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-09T07:14:02Z",
+  "generated_at": "2026-12-09T07:17:08Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-324",
+      "headline": "TZL: Administration Update [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TZL?key=2924-03172944-2A1716233",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T06:23:02Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "TZL has provided an update regarding its administration status, which is a survival-level event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TZL has provided an update regarding its administration status, which is a survival-level event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TZL",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-005",
       "headline": "FAMEGLOW (03774): COMPOSITE OFFER AND RESPONSE DOCUMENT RELATING TO UNCONDITIONAL MANDATORY CASH OFFER BY OCTAL CAPITAL LIMITED AND GET NICE SECURITIES LIMITED FOR AND ON BEHALF OF SHENG ZHAN INTERNATIONAL LIMITED TO ACQUIRE ALL THE ISSUED SHARES OF FAMEGLOW HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED BY THE OFFEROR, MR. MAN AND PARTIES ACTING IN CONCERT WITH ANY OF THEM)",
@@ -1930,49 +1979,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-072",
-      "headline": "Afghanistan launches strikes on Pakistan targeting ISI site",
-      "headline_en": null,
-      "url": "https://www.newarab.com/news/afghanistan-launches-strikes-pakistan-targeting-isi-site",
-      "source_name": "The New Arab",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:35:33Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Military strikes between Afghanistan and Pakistan represent a significant geopolitical escalation in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Military strikes between Afghanistan and Pakistan represent a significant geopolitical escalation in the region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "geopolitical",
@@ -331540,9 +331546,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 24921,
-    "news_picked_today": 540,
-    "news_dropped_today": 5398
+    "news_seen_today": 26038,
+    "news_picked_today": 541,
+    "news_dropped_today": 5421
   },
   "book_momentum": {
     "live_count": 8,
