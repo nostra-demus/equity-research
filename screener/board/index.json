@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-09T14:34:01Z",
+  "generated_at": "2026-12-09T14:42:08Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-693",
+      "headline": "WENYE GROUP (01802): (1) QUARTERLY UPDATE ON PROGRESS OF RESUMPTION; AND (2) CONTINUED SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901322.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T13:51:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Company suspended from trading; quarterly resumption update confirms ongoing de facto default and equity-holder liquidity crisis creating delisting risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company suspended from trading; quarterly resumption update confirms ongoing de facto default and equity-holder liquidity crisis creating delisting risk.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "WENYE GROUP",
+          "ticker": "01802",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-678",
       "headline": "UNI-BIO GROUP (00690): (1) PROPOSED CAPITAL REORGANISATION AND CHANGE IN BOARD LOT SIZE; (2) CONDITIONAL CASH OFFER BY HALCYON SECURITIES LIMITED ON BEHALF OF UNI-BIO SCIENCE GROUP LIMITED TO BUY-BACK UP TO 17,920,000 NEW SHARES AT HK$0.78 PER NEW SHARE; (3) APPLICATION FOR WHITEWASH WAIVER; (4) APPOINTMENT OF INDEPENDENT FINANCIAL ADVISER; AND (5) RESUMPTION OF TRADING",
@@ -1935,55 +1985,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-481",
-      "headline": "Philippine builder Vista Land risks first bond payment miss",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/asean/philippine-builder-vista-land-risks-first-bond-payment-miss",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T07:51:23Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Vista Land faces a potential first-time bond payment default, indicating severe liquidity distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vista Land faces a potential first-time bond payment default, indicating severe liquidity distress.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vista Land & Lifescapes",
-          "ticker": null,
-          "listing_country": "PH"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331384,9 +331385,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 95004,
-    "news_picked_today": 1263,
-    "news_dropped_today": 13429
+    "news_seen_today": 96215,
+    "news_picked_today": 1268,
+    "news_dropped_today": 13544
   },
   "book_momentum": {
     "live_count": 8,
