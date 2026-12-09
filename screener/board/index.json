@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-09T13:48:55Z",
+  "generated_at": "2026-12-09T13:57:54Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-647",
+      "headline": "CN HEALTH TECH (01069): INSIDE INFORMATION (I) DELAY IN PUBLICATION OF ANNUAL RESULTS; (II) POSTPONEMENT OF BOARD MEETING; AND (III) SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901249.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T13:07:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "CN Health Tech is delaying its annual results and suspending trading, indicating potential financial distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CN Health Tech is delaying its annual results and suspending trading, indicating potential financial distress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CN Health Tech",
+          "ticker": "01069",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-641",
       "headline": "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING",
@@ -1947,55 +1997,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-425",
-      "headline": "Citigroup To Meet FY26 View; Unveils Near-term, Medium-term Outlook",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/citigroup-meet-fy26-view-unveils-near-term-medium-term-outlook",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T06:24:01Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Citigroup to meet FY26 view and unveils outlook, providing forward-looking financial guidance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Citigroup to meet FY26 view and unveils outlook, providing forward-looking financial guidance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Citigroup",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -288360,76 +288361,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-46c3f797929b",
-      "idea_version": "IDEAV-7f43669b9cc9ec7d",
-      "idea_version_started_at": "2026-12-08T02:11:39Z",
-      "ticker": "ACN",
-      "company": "Accenture plc",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The abrupt termination of the Americas CEO due to misconduct creates leadership uncertainty and potential reputational risk during a critical period for the firm.",
-      "why_now": "The termination was reported on December 8, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b3a0fbb6833c"
-      ],
-      "primary_source_event_id": "EVT-b3a0fbb6833c",
-      "source_headlines": [
-        "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report"
-      ],
-      "source_headline": "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report",
-      "source_url": "https://www.businesstoday.in/latest/corporate/story/accenture-fires-americas-ceo-john-walsh-over-undisclosed-employee-relationship-report-571752-2026-12-08?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-08T01:53:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T20:35:32Z",
-      "updated_at": "2026-12-08T02:11:39Z",
-      "decay_at": "2026-12-09T13:53:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-76905c2eec7f",
       "idea_version": "IDEAV-864ce38d39b59dd9",
       "idea_version_started_at": "2026-12-09T11:52:34Z",
@@ -291287,6 +291218,76 @@
       "surfaced_at": "2026-12-08T01:03:56Z",
       "updated_at": "2026-12-08T01:03:56Z",
       "decay_at": "2026-12-09T12:19:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-46c3f797929b",
+      "idea_version": "IDEAV-7f43669b9cc9ec7d",
+      "idea_version_started_at": "2026-12-08T02:11:39Z",
+      "ticker": "ACN",
+      "company": "Accenture plc",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The abrupt termination of the Americas CEO due to misconduct creates leadership uncertainty and potential reputational risk during a critical period for the firm.",
+      "why_now": "The termination was reported on December 8, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b3a0fbb6833c"
+      ],
+      "primary_source_event_id": "EVT-b3a0fbb6833c",
+      "source_headlines": [
+        "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report"
+      ],
+      "source_headline": "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report",
+      "source_url": "https://www.businesstoday.in/latest/corporate/story/accenture-fires-americas-ceo-john-walsh-over-undisclosed-employee-relationship-report-571752-2026-12-08?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-08T01:53:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T20:35:32Z",
+      "updated_at": "2026-12-08T02:11:39Z",
+      "decay_at": "2026-12-09T13:53:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294259,9 +294260,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
         "total_count": 274,
@@ -294269,9 +294270,9 @@
         "hidden_count": 24
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -294290,6 +294291,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-46c3f797929b",
+        "idea_version": "IDEAV-7f43669b9cc9ec7d",
+        "idea_version_started_at": "2026-12-08T02:11:39Z",
+        "ticker": "ACN",
+        "company": "Accenture plc",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The abrupt termination of the Americas CEO due to misconduct creates leadership uncertainty and potential reputational risk during a critical period for the firm.",
+        "why_now": "The termination was reported on December 8, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b3a0fbb6833c"
+        ],
+        "primary_source_event_id": "EVT-b3a0fbb6833c",
+        "source_headlines": [
+          "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report"
+        ],
+        "source_headline": "Accenture fires Americas CEO John Walsh over undisclosed employee relationship: Report",
+        "source_url": "https://www.businesstoday.in/latest/corporate/story/accenture-fires-americas-ceo-john-walsh-over-undisclosed-employee-relationship-report-571752-2026-12-08?utm_source=rssfeed",
+        "source_name": "Business Today",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-08T01:53:06Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-07T20:35:32Z",
+        "updated_at": "2026-12-08T02:11:39Z",
+        "decay_at": "2026-12-09T13:53:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T13:53:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3979fcdfe648",
         "idea_version": "IDEAV-567953dd3e0f58a3",
@@ -331299,87 +331373,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-8f3693de9b05",
-        "idea_version": "IDEAV-b4571006468bf685",
-        "idea_version_started_at": "2026-11-14T14:14:26Z",
-        "ticker": "TVSELECT",
-        "company": "TVS Electronics",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a net loss of ₹1.41 crore and a 9.4% decline in revenue, indicating significant operational weakness and margin compression.",
-        "why_now": "The Q2 earnings results were released on 2026-11-14.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c1de8c26e245"
-        ],
-        "primary_source_event_id": "EVT-c1de8c26e245",
-        "source_headlines": [
-          "TVS Electronics Q2 Results: Company posts ₹1.41 crore net loss; revenue falls 9.4%"
-        ],
-        "source_headline": "TVS Electronics Q2 Results: Company posts ₹1.41 crore net loss; revenue falls 9.4%",
-        "source_url": "https://www.cnbctv18.com/market/earnings/tvs-electronics-q2-results-net-loss-revenue-falls-share-price-20034119.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-14T13:03:14Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-14T14:14:26Z",
-        "updated_at": "2026-11-14T14:14:26Z",
-        "decay_at": "2026-11-16T01:03:14Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3063,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331398,9 +331397,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 86697,
-    "news_picked_today": 1154,
-    "news_dropped_today": 12986
+    "news_seen_today": 87844,
+    "news_picked_today": 1174,
+    "news_dropped_today": 13038
   },
   "book_momentum": {
     "live_count": 8,
