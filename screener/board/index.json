@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:48:39Z",
+  "generated_at": "2026-12-09T12:52:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-570",
@@ -987,6 +987,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-629",
+      "headline": "ADNOC, TAQA achieve first water from $2.2 billion project targeting up to 30 percent energy savings",
+      "headline_en": null,
+      "url": "https://economymiddleeast.com/news/adnoc-taqa-achieve-first-water-from-2-2-billion-project-targeting-up-to-30-percent-energy-savings/?utm_source=rss&utm_medium=rss&utm_campaign=adnoc-taqa-achieve-first-water-from-2-2-billion-project-targeting-up-to-30-percent-energy-savings",
+      "source_name": "Economy Middle East",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T09:44:47Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "ADNOC and TAQA achieved first water from a $2.2 billion project targeting up to 30 percent energy savings.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ADNOC and TAQA achieved first water from a $2.2 billion project targeting up to 30 percent energy savings.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Abu Dhabi National Oil Company",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "TAQA",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-514",
       "headline": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable",
       "headline_en": null,
@@ -1940,55 +1995,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-450",
-      "headline": "Rio Tinto plans $2.9bn expansion of Utah copper mine",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/mineweb/rio-tinto-plans-2-9bn-expansion-of-utah-copper-mine/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T06:06:29Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Rio Tinto announced a $2.9 billion expansion project for its Utah copper mine.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rio Tinto announced a $2.9 billion expansion project for its Utah copper mine.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rio Tinto",
-          "ticker": "RIO",
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331244,9 +331250,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 75660,
-    "news_picked_today": 1074,
-    "news_dropped_today": 12622
+    "news_seen_today": 75768,
+    "news_picked_today": 1092,
+    "news_dropped_today": 12688
   },
   "book_momentum": {
     "live_count": 8,
