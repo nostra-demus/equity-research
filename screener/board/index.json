@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T07:47:55Z",
+  "generated_at": "2026-12-09T07:52:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-324",
@@ -190,6 +190,57 @@
           "name": "Kingdom Holding",
           "ticker": null,
           "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-332",
+      "headline": "TUI GROUP Q4 Profit, Revenues Drop; Lifts Dividend; Sees Growth In FY27",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tui-group-q4-profit-revenues-drop-lifts-dividend-sees-growth-fy27",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T07:05:10Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "TUI Group reported a drop in Q4 profit and revenue, but increased its dividend and provided positive FY27 growth guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TUI Group reported a drop in Q4 profit and revenue, but increased its dividend and provided positive FY27 growth guidance.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "capital_actions",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TUI Group",
+          "ticker": null,
+          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -1949,49 +2000,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-205",
-      "headline": "Afghanistan claims retaliatory airstrike in Balochistan 'killed or wounded' 24 Pakistanis",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/world/pakistan/afghanistan-claims-retaliatory-airstrike-in-balochistan-killed-or-wounded-24-pakistanis-4247433",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T02:59:15Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Military airstrike escalation between Pakistan and Afghanistan increases regional geopolitical risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Military airstrike escalation between Pakistan and Afghanistan increases regional geopolitical risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331618,9 +331626,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 30512,
-    "news_picked_today": 568,
-    "news_dropped_today": 6330
+    "news_seen_today": 31838,
+    "news_picked_today": 585,
+    "news_dropped_today": 6409
   },
   "book_momentum": {
     "live_count": 8,
