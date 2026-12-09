@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T04:02:49Z",
+  "generated_at": "2026-12-09T04:10:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -1387,6 +1387,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-245",
+      "headline": "CHGHKTM B3612-R CHGHKTM B4612-R (85529 85530): PUBLICATION OF THE OFFERING CIRCULAR - China Huaneng Group (Hong Kong) Treasury Management Holding Limited - CNY 1,500,000,000 2.06 per cent. Guaranteed Green Bonds due 2036 and CNY 1,800,000,000 2.40 per cent. Guaranteed Green Bonds due 2046",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120900219.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T04:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "The company issued CNY 3.3 billion in guaranteed green bonds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The company issued CNY 3.3 billion in guaranteed green bonds.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Huaneng Group",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-253",
+      "headline": "Saudi Kingdom Tower damaged and 13 injured in latest Houthi attack on a Riyadh landmark",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/news/2026/12/09/world/politics/houthis-saudi-landmark-warning/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T03:58:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "A Houthi attack on a major Riyadh landmark causing injuries represents a significant geopolitical escalation in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "A Houthi attack on a major Riyadh landmark causing injuries represents a significant geopolitical escalation in the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingdom Tower",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-235",
       "headline": "Nu Holdings Authorizes New Share Repurchase Program of up to US$2.0 Billion",
       "headline_en": null,
@@ -1473,55 +1571,6 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-172",
-      "headline": "Riyadh Kingdom Tower damaged in Houthi attack as Saudi billionaire orders repairs",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/abnews/riyadh-kingdom-tower-damaged-in-houthi-attack-as-saudi-billionaire-orders-repairs",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:46:29Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "A physical attack on a major landmark in Riyadh represents a significant geopolitical escalation and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "A physical attack on a major landmark in Riyadh represents a significant geopolitical escalation and operational risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kingdom Tower",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1905,55 +1954,6 @@
         {
           "name": "Monro, Inc.",
           "ticker": "MNRO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-194",
-      "headline": "SCHEDULE 13D/A - Centuri Holdings, Inc. (0001981599) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1981599/000153949726003272/0001539497-26-003272-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-09T02:30:09Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "An amended 13D filing indicates a change in ownership or intent for Centuri Holdings, Inc.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "An amended 13D filing indicates a change in ownership or intent for Centuri Holdings, Inc.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Centuri Holdings, Inc.",
-          "ticker": "CTRI",
           "listing_country": "US"
         }
       ],
@@ -331450,9 +331450,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1638,
-    "news_picked_today": 366,
-    "news_dropped_today": 1272
+    "news_seen_today": 1687,
+    "news_picked_today": 385,
+    "news_dropped_today": 1302
   },
   "book_momentum": {
     "live_count": 8,
