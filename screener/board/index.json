@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:49:15Z",
+  "generated_at": "2026-12-09T23:51:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-1224",
@@ -1040,6 +1040,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1250",
+      "headline": "Broadcom shares surge over 4% in extended trading after strong Q4 results, outlook",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/broadcom-q4-results-beat-estimates-strong-guidance-ai-chip-sales-nvidia-share-price-boost-20051811.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T23:32:45Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Broadcom reported strong Q4 results and outlook, driving a 4% share price increase.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Broadcom reported strong Q4 results and outlook, driving a 4% share price increase.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broadcom",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1247",
       "headline": "Adobe Inc. Reports Record FY2026 Revenue of $26.64 billion",
       "headline_en": null,
@@ -1924,55 +1974,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-1053",
-      "headline": "Johnson & Johnson Just Raised Its Growth Target Through 2032",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/09/johnson-johnson-just-raised-its-growth-target-through-2032/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T17:42:12Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Johnson & Johnson has raised its long-term growth target through 2032, signaling management confidence in future performance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Johnson & Johnson has raised its long-term growth target through 2032, signaling management confidence in future performance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Johnson & Johnson",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331309,9 +331310,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 120096,
-    "news_picked_today": 2557,
-    "news_dropped_today": 19691
+    "news_seen_today": 120167,
+    "news_picked_today": 2573,
+    "news_dropped_today": 19746
   },
   "book_momentum": {
     "live_count": 8,
