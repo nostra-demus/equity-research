@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:35:56Z",
+  "generated_at": "2026-12-09T00:40:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -46,6 +46,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-054",
+      "headline": "Amazon joins a $10 billion bet on Elon Musk's biggest rival",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/amazon-joins-a-10-billion-bet-on-elon-musks-biggest-rival",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Amazon is participating in a $10 billion investment round for a competitor in the electric vehicle or space sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Amazon is participating in a $10 billion investment round for a competitor in the electric vehicle or space sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-055",
+      "headline": "JSW seeks up to $300 million for electric fleet business",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/jsw-eco-mobility-electric-bus-business-funding-11796726491337.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:31:01Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "JSW is seeking to raise $300 million to fund its electric fleet business expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JSW is seeking to raise $300 million to fund its electric fleet business expansion.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JSW",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344,6 +442,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-048",
+      "headline": "Chinese CEO diverted AI chips on Megaspeed’s behalf, U.S. says",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/09/tech/chinese-ceo-ai-chips-megaspeed-us/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "A Chinese CEO is accused of diverting AI chips, indicating potential export control violations and operational risk for the involved entity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "A Chinese CEO is accused of diverting AI chips, indicating potential export control violations and operational risk for the involved entity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1117,6 +1265,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-052",
+      "headline": "Amazon Tried to Stop SpaceX's 1 Million AI Satellites. The FCC Said Yes Anyway.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/amazon-tried-stop-spacexs-1-million-ai-satellites-fcc-said-yes-anyway",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:25:02Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "The FCC approved SpaceX's satellite expansion despite Amazon's opposition, representing a regulatory win for SpaceX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 71,
+      "triage_reason": "The FCC approved SpaceX's satellite expansion despite Amazon's opposition, representing a regulatory win for SpaceX.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Amazon",
+          "ticker": "AMZN",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-043",
       "headline": "Marvell CEO defends Lumentum deal, touting earnings potential despite stock sell-off",
       "headline_en": null,
@@ -1213,6 +1415,55 @@
           "name": "Guerrilla RF, Inc.",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-049",
+      "headline": "CLA: Security Class Reinstatement to Quotation - CLAO [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CLA?key=2924-03172794-6A1359717",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T00:34:25Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Security class reinstatement to quotation is a material event for liquidity and trading status.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "Security class reinstatement to quotation is a material event for liquidity and trading status.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Class Limited",
+          "ticker": "CLA",
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "small",
@@ -1422,6 +1673,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-053",
+      "headline": "Rivian's Biggest Software Customer Is Coming Back for More",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/rivians-biggest-software-customer-coming-back-more",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:09:02Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Rivian secured a repeat software customer, indicating commercial traction for its software-as-a-service business.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "Rivian secured a repeat software customer, indicating commercial traction for its software-as-a-service business.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rivian",
+          "ticker": "RIVN",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-029",
       "headline": "OpenAI appoints ex-vice president of LG as new head of S. Korean office",
       "headline_en": null,
@@ -1520,50 +1820,51 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261209-002",
-      "headline": "Rivian's Biggest Software Customer Is Coming Back for More",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/08/rivian-s-biggest-software-customer-is-coming-back-for-more/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T23:49:02Z",
+      "inbox_id": "INB-20261209-051",
+      "headline": "Monument prüft die Ankündigung von Odyssey bezüglich der beabsichtigten Übernahme von 80 % am Tuckanarra-Goldprojekt",
+      "headline_en": "Monument is reviewing Odyssey's announcement regarding the intended acquisition of 80% of the Tuckanarra gold project",
+      "url": "https://www.globenewswire.com/news-release/2026/12/09/3417915/0/de/monument-pr%C3%BCft-die-ank%C3%BCndigung-von-odyssey-bez%C3%BCglich-der-beabsichtigten-%C3%BCbernahme-von-80-am-tuckanarra-goldprojekt.html",
+      "source_name": "GlobeNewswire — News about Public Companies",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-09T00:33:00Z",
       "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Rivian is expanding its software customer base, which is a positive commercial signal.",
+      "prelim_note": "Monument is reviewing a proposal to divest its 80% stake in the Tuckanarra gold project.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 58,
-      "triage_reason": "Rivian is expanding its software customer base, which is a positive commercial signal.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
+      "triage_reason": "Monument is reviewing a proposal to divest its 80% stake in the Tuckanarra gold project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
+        "materiality": 60,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
         "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
+        "materiality_label_floor": 10,
+        "quantified": 6,
         "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "small"
       },
       "event_types": [
-        "commercial"
+        "strategic_review",
+        "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Rivian",
+          "name": "Monument Mining",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": "CA"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1612,60 +1913,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261209-030",
-      "headline": "Amazon Tried to Stop SpaceX's 1 Million AI Satellites. The FCC Said Yes Anyway.",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/08/amazon-tried-to-stop-spacexs-1-million-ai-satellites-the-fcc-said-yes-anyway/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:05:02Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "FCC approved SpaceX's 1 million satellite constellation despite Amazon's opposition, strengthening competition in satellite broadband where Amazon's Project Kuiper is early-stage and not yet material to revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 56,
-      "triage_reason": "FCC approved SpaceX's 1 million satellite constellation despite Amazon's opposition, strengthening competition in satellite broadband where Amazon's Project Kuiper is early-stage and not yet material to revenue.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon",
-          "ticker": "AMZN",
-          "listing_country": "US"
-        },
-        {
-          "name": "SpaceX",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261209-020",
       "headline": "Christmas retail jobs in UK ‘could be at risk from employment reforms’",
       "headline_en": null,
@@ -1703,234 +1950,6 @@
         "restructuring_layoffs"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-015",
-      "headline": "GameStop's eBay Bet Got So Big It Could Be Treated Like an Investment Fund. Should Shareholders Worry?",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/08/gamestop-s-ebay-bet-got-so-big-it-could-be-treated-like-an-investment-fund-should-shareholders-worry/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:01:25Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "GameStop's eBay partnership may face investment-fund regulatory treatment; no confirmed financial impact stated.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 55,
-      "triage_reason": "GameStop's eBay partnership may face investment-fund regulatory treatment; no confirmed financial impact stated.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GameStop",
-          "ticker": "GME",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-026",
-      "headline": "US Gasoline, Distillate Inventories See Huge Gains",
-      "headline_en": null,
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Gasoline-Distillate-Inventories-See-Huge-Gains.html",
-      "source_name": "OilPrice.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:12:26Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "US gasoline and distillate inventories saw significant gains, suggesting potential softening in demand or oversupply.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "US gasoline and distillate inventories saw significant gains, suggesting potential softening in demand or oversupply.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-019",
-      "headline": "Second Vesta 15MW Wind Turbine Blade Breaks Causing Investor Concern",
-      "headline_en": null,
-      "url": "https://maritime-executive.com/article/second-vesta-15mw-wind-turbine-blade-breaks-causing-investor-concern",
-      "source_name": "Maritime Executive",
-      "input_nature": "shipping_rate_move",
-      "found_at": "2026-12-09T00:06:38Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "A second failure of a 15MW wind turbine blade has raised operational and safety concerns for the manufacturer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 50,
-      "triage_reason": "A second failure of a 15MW wind turbine blade has raised operational and safety concerns for the manufacturer.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": -33,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "official_data",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vestas",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-040",
-      "headline": "Missile hits central Riyadh after Houthis threaten to attack tower",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/west-asia/missile-hits-central-riyadh-after-houthis-threaten-to-attack-tower-4247398",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:14:28Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Military strike on a major capital city in the Middle East represents a significant geopolitical escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Military strike on a major capital city in the Middle East represents a significant geopolitical escalation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-001",
-      "headline": "Iran war live: Houthis issue evacuation warning for Kingdom Tower in Riyadh",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/abnews/iran-us-israel-war-live-latest-updates",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T23:51:15Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "A Houthi threat against a major landmark in Riyadh represents a significant geopolitical escalation in the Middle East.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "A Houthi threat against a major landmark in Riyadh represents a significant geopolitical escalation in the Middle East.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -287595,76 +287614,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0ac5d784c64f",
-      "idea_version": "IDEAV-29f1ee7450fd1b7e",
-      "idea_version_started_at": "2026-12-07T20:35:32Z",
-      "ticker": "TSLA",
-      "company": "Tesla",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The termination of merger talks with SpaceX removes the potential for vertical integration synergies and capital structure benefits that the market may have been pricing in.",
-      "why_now": "The collapse of the deal was reported on 2026-12-07, forcing a repricing of the company's standalone growth prospects.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bf2818e96fe9"
-      ],
-      "primary_source_event_id": "EVT-bf2818e96fe9",
-      "source_headlines": [
-        "SpaceX, Tesla Call Off Talks Toward Largest Merger in History"
-      ],
-      "source_headline": "SpaceX, Tesla Call Off Talks Toward Largest Merger in History",
-      "source_url": "https://www.wsj.com/business/spacex-tesla-stop-merger-talks-d258a995?mod=rss_Technology",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-07T12:40:00Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/TSLA_2026-07-25",
-        "latest_decision": "Short Candidate",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-07T20:35:32Z",
-      "updated_at": "2026-12-07T20:35:32Z",
-      "decay_at": "2026-12-09T00:40:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-434665829c7d356f",
       "idea_version_started_at": "2026-12-07T23:23:54Z",
@@ -290090,6 +290039,76 @@
       "surfaced_at": "2026-12-07T02:03:44Z",
       "updated_at": "2026-12-07T02:03:44Z",
       "decay_at": "2026-12-08T13:22:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-0ac5d784c64f",
+      "idea_version": "IDEAV-29f1ee7450fd1b7e",
+      "idea_version_started_at": "2026-12-07T20:35:32Z",
+      "ticker": "TSLA",
+      "company": "Tesla",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The termination of merger talks with SpaceX removes the potential for vertical integration synergies and capital structure benefits that the market may have been pricing in.",
+      "why_now": "The collapse of the deal was reported on 2026-12-07, forcing a repricing of the company's standalone growth prospects.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bf2818e96fe9"
+      ],
+      "primary_source_event_id": "EVT-bf2818e96fe9",
+      "source_headlines": [
+        "SpaceX, Tesla Call Off Talks Toward Largest Merger in History"
+      ],
+      "source_headline": "SpaceX, Tesla Call Off Talks Toward Largest Merger in History",
+      "source_url": "https://www.wsj.com/business/spacex-tesla-stop-merger-talks-d258a995?mod=rss_Technology",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-07T12:40:00Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/TSLA_2026-07-25",
+        "latest_decision": "Short Candidate",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-07T20:35:32Z",
+      "updated_at": "2026-12-07T20:35:32Z",
+      "decay_at": "2026-12-09T00:40:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294069,9 +294088,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 498,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -294079,9 +294098,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -294100,6 +294119,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-0ac5d784c64f",
+        "idea_version": "IDEAV-29f1ee7450fd1b7e",
+        "idea_version_started_at": "2026-12-07T20:35:32Z",
+        "ticker": "TSLA",
+        "company": "Tesla",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The termination of merger talks with SpaceX removes the potential for vertical integration synergies and capital structure benefits that the market may have been pricing in.",
+        "why_now": "The collapse of the deal was reported on 2026-12-07, forcing a repricing of the company's standalone growth prospects.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bf2818e96fe9"
+        ],
+        "primary_source_event_id": "EVT-bf2818e96fe9",
+        "source_headlines": [
+          "SpaceX, Tesla Call Off Talks Toward Largest Merger in History"
+        ],
+        "source_headline": "SpaceX, Tesla Call Off Talks Toward Largest Merger in History",
+        "source_url": "https://www.wsj.com/business/spacex-tesla-stop-merger-talks-d258a995?mod=rss_Technology",
+        "source_name": "The Wall Street Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-07T12:40:00Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/TSLA_2026-07-25",
+          "latest_decision": "Short Candidate",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-12-07T20:35:32Z",
+        "updated_at": "2026-12-07T20:35:32Z",
+        "decay_at": "2026-12-09T00:40:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T00:40:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-bd856ddd0165",
         "idea_version": "IDEAV-331a3223212efcc8",
@@ -331118,86 +331210,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1b04785ad8b2",
-        "idea_version": "IDEAV-2d3975fdb5942b91",
-        "idea_version_started_at": "2026-11-14T22:39:34Z",
-        "ticker": "01001",
-        "company": "HK SH Alliance",
-        "exchange": null,
-        "direction": "short",
-        "pair_with": null,
-        "reason": "HK SH Alliance has issued a profit warning, indicating a likely decrease in its financial performance.",
-        "why_now": "The company filed a profit warning with the HKEXnews on November 13, 2026, making this a live catalyst.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 6,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5d2e3d86f134"
-        ],
-        "primary_source_event_id": "EVT-5d2e3d86f134",
-        "source_headlines": [
-          "HK SH ALLIANCE (01001): PROFIT WARNING"
-        ],
-        "source_headline": "HK SH ALLIANCE (01001): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111301326.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-13T13:14:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-14T00:48:11Z",
-        "updated_at": "2026-11-14T22:39:34Z",
-        "decay_at": "2026-11-15T01:14:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3040,
-    "live_count": 42,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331216,9 +331234,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 230,
-    "news_picked_today": 47,
-    "news_dropped_today": 183
+    "news_seen_today": 269,
+    "news_picked_today": 55,
+    "news_dropped_today": 214
   },
   "book_momentum": {
     "live_count": 8,
