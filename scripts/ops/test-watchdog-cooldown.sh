@@ -148,7 +148,7 @@ case "${0##*/}" in
         ;;
       http://127.0.0.1:20242/ready)
         case "$WATCHDOG_TEST_TUNNEL" in
-          ready) printf '{"status":200,"readyConnections":4}\n200' ;;
+          ready|dual) printf '{"status":200,"readyConnections":4}\n200\n' ;;
           disconnected) printf '{"status":503,"readyConnections":0}\n503' ;;
           mismatch) printf '{"status":503,"readyConnections":0}\n200' ;;
           *) printf 'not JSON\n503' ;;
@@ -195,7 +195,12 @@ case "${0##*/}" in
     ;;
   lsof)
     if [ "$*" = '-nP -a -p 4567 -iTCP -sTCP:LISTEN -Fn' ]; then
-      printf 'p4567\nn127.0.0.1:20242\n'
+      printf 'p4567\n'
+      case "$WATCHDOG_TEST_TUNNEL" in
+        dual) printf 'n[::1]:20242\n' ;;
+        ambiguous) printf 'n[::1]:20243\n' ;;
+      esac
+      printf 'n127.0.0.1:20242\n'
     fi
     exit 0
     ;;
@@ -268,9 +273,10 @@ tunnel_at="$TEST_HOME/Library/Application Support/nostradamus/tunnel-heal.at"
 healing="$TEST_HOME/Library/Application Support/nostradamus/healing"
 watchdog_log="$TEST_HOME/Library/Logs/nostradamus-watchdog.log"
 : > "$healing"
-for readiness in ready malformed mismatch; do
+for readiness in ready dual malformed mismatch ambiguous; do
+  : > "$watchdog_log"
   WATCHDOG_TEST_TUNNEL_OVERRIDE="$readiness" run_watchdog 000 up
-  report="$readiness"; [ "$readiness" = ready ] || report=unknown
+  case "$readiness" in ready|dual) report=ready;; *) report=unknown;; esac
   if [ "$(count_kickstarts tunnel)" != 0 ] || [ -f "$tunnel_at" ] || [ ! -f "$healing" ] \
       || ! grep -q "PUBLIC-UNVERIFIED pub=000 tunnel=$report" "$watchdog_log"; then
     echo "  FAIL public timeout with $readiness readiness restarted the tunnel, claimed recovery, or was not recorded"

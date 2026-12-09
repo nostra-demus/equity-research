@@ -46,7 +46,11 @@ tunnel_readiness() {
     return
   fi
   addr="$(lsof -nP -a -p "$pid" -iTCP -sTCP:LISTEN -Fn 2>/dev/null |
-    awk '/^n(127[.]0[.]0[.]1|\[::1\]):[0-9]+$/ {if (++n==1) first=substr($0,2)} END {if (n==1) print first}')"
+    awk '/^n(127[.]0[.]0[.]1|\[::1\]):[0-9]+$/ {
+      addr=substr($0,2); port=addr; sub(/^.*:/,"",port)
+      if (chosen && port!=chosen_port) ambiguous=1
+      if (!chosen || addr ~ /^127[.]/) {chosen=addr; chosen_port=port}
+    } END {if (!ambiguous) print chosen}')"
   if [ -z "$addr" ]; then echo unknown; return; fi
   # Require agreement between HTTP and the cloudflared readiness body. A failed, malformed,
   # or ambiguous metrics probe leaves public reachability unverified.
@@ -54,7 +58,7 @@ tunnel_readiness() {
     "$PYTHON" -I -c '
 import json, sys
 try:
-    body, code = sys.stdin.read().rsplit("\n", 1)
+    body, code = sys.stdin.read().rstrip().rsplit("\n", 1)
     data = json.loads(body)
     count = data["readyConnections"]
     if type(count) is int and data["status"] == int(code):

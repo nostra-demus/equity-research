@@ -84,9 +84,11 @@ jobs:
             python3 "$test" || rc=1
           done
           python3 scripts/memory_baseline.py --check || rc=1
-          # Profile the unchanged validator without swallowing its original exit status.
+          # Keep wall time and validator results on every event. Full call tracing is expensive
+          # on the growing ledger, so collect it on main pushes and debug runs.
           python3 - <<'PYMEMORY' || rc=1
           import cProfile
+          import os
           import json
           import pathlib
           import pstats
@@ -98,22 +100,23 @@ jobs:
           from memory import main
 
           sys.argv = ["scripts/memory.py", "doctor", "--root", "."]
-          profiler = cProfile.Profile()
+          trace_calls = os.environ.get("GITHUB_EVENT_NAME") == "push" or os.environ.get("RUNNER_DEBUG") == "1"
+          profiler = cProfile.Profile() if trace_calls else None
           returned_status = None
           started = time.monotonic()
           try:
-              returned_status = profiler.runcall(main)
+              returned_status = profiler.runcall(main) if profiler is not None else main()
           finally:
               try:
                   elapsed = time.monotonic() - started
-                  stats = pstats.Stats(profiler)
+                  stats = pstats.Stats(profiler).stats if profiler is not None else {}
                   observed = {"memory.py", "memory_adapters.py", "memory_projection.py",
                               "memory_contract.py", "canonical_json.py", "subprocess.py", "pathlib.py"}
                   functions = [
                       {"file": pathlib.Path(file).name, "line": line, "function": name,
                        "primitive_calls": cc, "total_calls": nc,
                        "self_seconds": tt, "cumulative_seconds": ct}
-                      for (file, line, name), (cc, nc, tt, ct, _) in stats.stats.items()
+                      for (file, line, name), (cc, nc, tt, ct, _) in stats.items()
                       if pathlib.Path(file).name in observed
                   ]
                   print("MEMORY_DOCTOR_TIMING=" + json.dumps({
@@ -121,6 +124,7 @@ jobs:
                       "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                       "wall_seconds_after_import": elapsed,
                       "returned_status": returned_status,
+                      "call_profile_enabled": trace_calls,
                       "cumulative_timings_overlap": True,
                       "functions": sorted(functions, key=lambda item: item["cumulative_seconds"], reverse=True),
                   }, sort_keys=True), flush=True)
