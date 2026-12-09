@@ -1,6 +1,66 @@
 {
-  "generated_at": "2026-12-09T22:19:21Z",
+  "generated_at": "2026-12-09T22:28:00Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-1119",
+      "headline": "NXT: Response to Share Raid by Goodman Group and Digital Realty [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03173114-2A1716301",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T21:54:10Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "NextDC responded to a share raid launched by Goodman Group and Digital Realty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NextDC responded to a share raid launched by Goodman Group and Digital Realty.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NextDC",
+          "ticker": "NXT",
+          "listing_country": "AU"
+        },
+        {
+          "name": "Goodman Group",
+          "ticker": null,
+          "listing_country": "AU"
+        },
+        {
+          "name": "Digital Realty",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-775",
       "headline": "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY",
@@ -1914,55 +1974,6 @@
       "companies": [
         {
           "name": "Melrose Industries",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-958",
-      "headline": "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid",
-      "headline_en": null,
-      "url": "https://www.independent.co.uk/news/business/melrose-london-stock-exchange-apollo-swedish-b3099585.html",
-      "source_name": "The Independent — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T15:47:56Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Melrose is in talks for an £8.8 billion takeover bid.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Melrose is in talks for an £8.8 billion takeover bid.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Melrose",
           "ticker": null,
           "listing_country": "GB"
         }
@@ -331517,9 +331528,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 115631,
-    "news_picked_today": 2313,
-    "news_dropped_today": 18519
+    "news_seen_today": 116385,
+    "news_picked_today": 2334,
+    "news_dropped_today": 18690
   },
   "book_momentum": {
     "live_count": 8,
