@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T06:51:33Z",
+  "generated_at": "2026-12-09T06:52:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -287860,6 +287860,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b35d714cccaa",
+      "idea_version": "IDEAV-26ae5615888b5475",
+      "idea_version_started_at": "2026-12-09T06:52:00Z",
+      "ticker": "POAHY",
+      "company": "Porsche Automobil Holding SE",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Porsche Automobil's earnings are highly sensitive to Volkswagen's performance, and the downward revision in guidance signals deteriorating margins for its primary asset.",
+      "why_now": "The guidance revision was announced on 2026-12-09, creating immediate pressure on the stock.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d1cd6c865c1b"
+      ],
+      "primary_source_event_id": "EVT-d1cd6c865c1b",
+      "source_headlines": [
+        "Porsche Automobil Revises FY26 Earnings View In Line With Volkswagen's Update"
+      ],
+      "source_headline": "Porsche Automobil Revises FY26 Earnings View In Line With Volkswagen's Update",
+      "source_url": "https://www.nasdaq.com/articles/porsche-automobil-revises-fy26-earnings-view-line-volkswagens-update",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T05:17:22Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T06:52:00Z",
+      "updated_at": "2026-12-09T06:52:00Z",
+      "decay_at": "2026-12-10T17:17:22Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-32233d4bb430",
       "idea_version": "IDEAV-7d7d7359ca532c73",
       "idea_version_started_at": "2026-12-09T02:20:27Z",
@@ -288908,6 +288978,78 @@
       "surfaced_at": "2026-12-09T00:46:59Z",
       "updated_at": "2026-12-09T00:46:59Z",
       "decay_at": "2026-12-10T12:03:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-04ff478f1d78",
+      "idea_version": "IDEAV-3348ef6630d5d8de",
+      "idea_version_started_at": "2026-12-09T06:52:00Z",
+      "ticker": "TTKPRESTIG",
+      "company": "TTK Prestige Ltd",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is committing ₹500 crore in capex to expand product lines and distribution reach, which should drive long-term revenue growth.",
+      "why_now": "The investment plan was officially announced on 2026-12-09.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f2c9642616e5"
+      ],
+      "primary_source_event_id": "EVT-f2c9642616e5",
+      "source_headlines": [
+        "TTK Prestige commits ₹500 crore investment over 3 years; plans 380 new products, 40% wider reach"
+      ],
+      "source_headline": "TTK Prestige commits ₹500 crore investment over 3 years; plans 380 new products, 40% wider reach",
+      "source_url": "https://www.cnbctv18.com/business/ttk-prestige-share-price-commits-500-crore-investment-plans-380-new-products-wider-reach-20051158.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T06:17:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T06:52:00Z",
+      "updated_at": "2026-12-09T06:52:00Z",
+      "decay_at": "2026-12-10T18:17:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -331378,8 +331520,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3053,
-    "live_count": 52,
+    "surfaced_total": 3055,
+    "live_count": 54,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
