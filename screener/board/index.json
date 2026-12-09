@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-09T13:24:13Z",
+  "generated_at": "2026-12-09T13:33:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-641",
+      "headline": "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901213.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T12:43:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Zhaojin Mining announced plans to issue up to RMB 12 billion in corporate and renewable bonds, alongside executive changes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Zhaojin Mining announced plans to issue up to RMB 12 billion in corporate and renewable bonds, alongside executive changes.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zhaojin Mining",
+          "ticker": "01818",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-570",
       "headline": "SKYFAME REALTY SKYFAME B3311 SKYFAME B3311B SKYFAME B3111B SKYFAME B3211 SKYFAME B3111 (00059 05311 05379 05567 05602 05855): (1) UPDATES ON RESUMPTION PROGRESS; (2) ADJOURNMENT OF HEARING OF WINDING UP PETITION IN HONG KONG; AND (3) CONTINUED SUSPENSION OF TRADING",
@@ -1946,55 +1996,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-320",
-      "headline": "TTK Prestige commits ₹500 crore investment over 3 years; plans 380 new products, 40% wider reach",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/ttk-prestige-share-price-commits-500-crore-investment-plans-380-new-products-wider-reach-20051158.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T06:17:11Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "TTK Prestige announced a ₹500 crore investment plan over 3 years to expand product lines and market reach.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TTK Prestige announced a ₹500 crore investment plan over 3 years to expand product lines and market reach.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TTK Prestige",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -289865,78 +289866,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3979fcdfe648",
-      "idea_version": "IDEAV-567953dd3e0f58a3",
-      "idea_version_started_at": "2026-12-08T01:44:00Z",
-      "ticker": "CHEMPLAST",
-      "company": "Chemplast Sanmar",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Exiting the volatile commodity chemicals business in favor of higher-margin segments should improve the company's overall return on capital and reduce earnings cyclicality.",
-      "why_now": "The strategic restructuring plan was announced on December 8, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d75ad81d9163"
-      ],
-      "primary_source_event_id": "EVT-d75ad81d9163",
-      "source_headlines": [
-        "Chemplast to exit commodity chemicals in 1,600 crore rejig"
-      ],
-      "source_headline": "Chemplast to exit commodity chemicals in 1,600 crore rejig",
-      "source_url": "https://timesofindia.indiatimes.com/business/india-business/chemplast-to-exit-commodity-chemicals-in-1600-crore-rejig/articleshow/136545330.cms",
-      "source_name": "The Times of India (Business)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T01:31:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T01:44:00Z",
-      "updated_at": "2026-12-08T01:44:00Z",
-      "decay_at": "2026-12-09T13:31:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-83400333f146",
       "idea_version": "IDEAV-4dccc8375f321566",
       "idea_version_started_at": "2026-12-09T02:20:27Z",
@@ -291212,6 +291141,78 @@
       "surfaced_at": "2026-12-08T01:24:46Z",
       "updated_at": "2026-12-08T01:24:46Z",
       "decay_at": "2026-12-09T12:48:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-3979fcdfe648",
+      "idea_version": "IDEAV-567953dd3e0f58a3",
+      "idea_version_started_at": "2026-12-08T01:44:00Z",
+      "ticker": "CHEMPLAST",
+      "company": "Chemplast Sanmar",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Exiting the volatile commodity chemicals business in favor of higher-margin segments should improve the company's overall return on capital and reduce earnings cyclicality.",
+      "why_now": "The strategic restructuring plan was announced on December 8, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d75ad81d9163"
+      ],
+      "primary_source_event_id": "EVT-d75ad81d9163",
+      "source_headlines": [
+        "Chemplast to exit commodity chemicals in 1,600 crore rejig"
+      ],
+      "source_headline": "Chemplast to exit commodity chemicals in 1,600 crore rejig",
+      "source_url": "https://timesofindia.indiatimes.com/business/india-business/chemplast-to-exit-commodity-chemicals-in-1600-crore-rejig/articleshow/136545330.cms",
+      "source_name": "The Times of India (Business)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T01:31:41Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T01:44:00Z",
+      "updated_at": "2026-12-08T01:44:00Z",
+      "decay_at": "2026-12-09T13:31:41Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294113,14 +294114,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       },
       "short": {
         "total_count": 276,
@@ -294144,6 +294145,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3979fcdfe648",
+        "idea_version": "IDEAV-567953dd3e0f58a3",
+        "idea_version_started_at": "2026-12-08T01:44:00Z",
+        "ticker": "CHEMPLAST",
+        "company": "Chemplast Sanmar",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Exiting the volatile commodity chemicals business in favor of higher-margin segments should improve the company's overall return on capital and reduce earnings cyclicality.",
+        "why_now": "The strategic restructuring plan was announced on December 8, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d75ad81d9163"
+        ],
+        "primary_source_event_id": "EVT-d75ad81d9163",
+        "source_headlines": [
+          "Chemplast to exit commodity chemicals in 1,600 crore rejig"
+        ],
+        "source_headline": "Chemplast to exit commodity chemicals in 1,600 crore rejig",
+        "source_url": "https://timesofindia.indiatimes.com/business/india-business/chemplast-to-exit-commodity-chemicals-in-1600-crore-rejig/articleshow/136545330.cms",
+        "source_name": "The Times of India (Business)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T01:31:41Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T01:44:00Z",
+        "updated_at": "2026-12-08T01:44:00Z",
+        "decay_at": "2026-12-09T13:31:41Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T13:31:41Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7137e0cf25b2",
         "idea_version": "IDEAV-cdf71ce7235fb4bd",
@@ -327957,81 +328033,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-752298f81b73",
-        "idea_version": "IDEAV-a6a65f408c814866",
-        "idea_version_started_at": "2026-11-21T08:14:10Z",
-        "ticker": "ADANIENT.NS",
-        "company": "Adani Energy Solutions",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company secured a significant renewable power deal to supply 2,500 MW, which is expected to boost its revenue and capacity.",
-        "why_now": "The deal was announced today, providing an immediate catalyst for the stock.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-54da6f7ffb9d"
-        ],
-        "primary_source_event_id": "EVT-54da6f7ffb9d",
-        "source_headlines": [
-          "Adani Energy Solutions Bags Major Renewable Power Deal In West Bengal, 2,500 MW Supply Capacity On The Horizon"
-        ],
-        "source_headline": "Adani Energy Solutions Bags Major Renewable Power Deal In West Bengal, 2,500 MW Supply Capacity On The Horizon",
-        "source_url": "https://www.freepressjournal.in/business/adani-energy-solutions-bags-major-renewable-power-deal-in-west-bengal-2500-mw-supply-capacity-on-the-horizon",
-        "source_name": "Free Press Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-21T07:30:36Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T08:14:10Z",
-        "updated_at": "2026-11-21T08:14:10Z",
-        "decay_at": "2026-11-22T19:30:36Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-c1a1a479f11f",
         "idea_version": "IDEAV-448a2231571be149",
         "idea_version_started_at": "2026-11-21T03:54:43Z",
@@ -331233,7 +331234,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3060,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331252,9 +331253,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 84492,
-    "news_picked_today": 1119,
-    "news_dropped_today": 12757
+    "news_seen_today": 85131,
+    "news_picked_today": 1141,
+    "news_dropped_today": 12903
   },
   "book_momentum": {
     "live_count": 8,
