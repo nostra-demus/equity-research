@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T03:24:49Z",
+  "generated_at": "2026-12-09T03:26:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -287124,6 +287124,146 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-398688e43bd3",
+      "idea_version": "IDEAV-1c7e72b01bed883f",
+      "idea_version_started_at": "2026-12-09T03:25:21Z",
+      "ticker": "MCY.NZ",
+      "company": "Mercury NZ",
+      "exchange": "New Zealand",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Mercury NZ is selling its Bridgeport assets, which is expected to be a positive event for the company.",
+      "why_now": "A sale notice was issued on December 9, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 75,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-296b65981981"
+      ],
+      "primary_source_event_id": "EVT-296b65981981",
+      "source_headlines": [
+        "MEL: Bridgeport Sale Notice [price-sensitive]"
+      ],
+      "source_headline": "MEL: Bridgeport Sale Notice [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEL?key=2924-03172851-2A1716185",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-09T02:56:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T03:25:21Z",
+      "updated_at": "2026-12-09T03:25:21Z",
+      "decay_at": "2026-12-10T14:56:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-4ba039a627fc",
+      "idea_version": "IDEAV-7242c63bb8cac752",
+      "idea_version_started_at": "2026-12-09T03:25:21Z",
+      "ticker": "SSNLF",
+      "company": "Samsung",
+      "exchange": "OTC Markets",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Samsung is acquiring Modexus for $14.5 billion to expand its data center operations.",
+      "why_now": "The acquisition was announced on December 9, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3d0495a3cfaf",
+        "EVT-2b47612d0a32"
+      ],
+      "primary_source_event_id": "EVT-3d0495a3cfaf",
+      "source_headlines": [
+        "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
+        "Samsung takes over US data centre cooling group in record $14.5bn swoop"
+      ],
+      "source_headline": "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
+      "source_url": "https://www.ndtvprofit.com/business/samsung-to-buy-modexus-for-14-5-billion-dollar-in-data-center-push-12437250#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T02:18:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T03:25:21Z",
+      "updated_at": "2026-12-09T03:25:21Z",
+      "decay_at": "2026-12-10T14:18:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-9dc6cd23dc08",
       "idea_version": "IDEAV-0bf36ea69541a847",
       "idea_version_started_at": "2026-12-09T00:22:44Z",
@@ -287538,6 +287678,76 @@
       "surfaced_at": "2026-12-08T12:46:12Z",
       "updated_at": "2026-12-08T12:46:12Z",
       "decay_at": "2026-12-09T21:31:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-3ca8f8fe21a8",
+      "idea_version": "IDEAV-9a9e6583d3ff4275",
+      "idea_version_started_at": "2026-12-09T03:25:21Z",
+      "ticker": "RIO",
+      "company": "Rio Tinto",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Rio Tinto is investing $2.9 billion to extend the life of its US copper mine, increasing future production capacity.",
+      "why_now": "The investment was announced on December 9, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-416954d0f824"
+      ],
+      "primary_source_event_id": "EVT-416954d0f824",
+      "source_headlines": [
+        "Rio Tinto to extend life of US copper mine with $2.9bn investment"
+      ],
+      "source_headline": "Rio Tinto to extend life of US copper mine with $2.9bn investment",
+      "source_url": "https://asia.nikkei.com/business/markets/commodities/rio-tinto-to-extend-life-of-us-copper-mine-with-2.9bn-investment",
+      "source_name": "Nikkei Asia",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T03:22:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-06T06:28:20Z",
+      "updated_at": "2026-12-09T03:25:21Z",
+      "decay_at": "2026-12-10T15:22:01Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -290753,76 +290963,6 @@
       "surfaced_at": "2026-12-07T20:35:32Z",
       "updated_at": "2026-12-07T20:35:32Z",
       "decay_at": "2026-12-09T00:40:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-3ca8f8fe21a8",
-      "idea_version": "IDEAV-62c479b835f69a5d",
-      "idea_version_started_at": "2026-12-06T06:28:20Z",
-      "ticker": "RIO",
-      "company": "Rio Tinto",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The divestment of $7 billion in power assets allows the company to streamline its portfolio and unlock capital for core mining operations.",
-      "why_now": "Binding offers have been received as of December 6, 2026, signaling the imminent conclusion of the asset sale process.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f45ae272e25d"
-      ],
-      "primary_source_event_id": "EVT-f45ae272e25d",
-      "source_headlines": [
-        "Binding offers land for Rio Tinto’s $7b power assets; Blackstone out"
-      ],
-      "source_headline": "Binding offers land for Rio Tinto’s $7b power assets; Blackstone out",
-      "source_url": "https://www.afr.com/street-talk/binding-offers-land-for-rio-tinto-s-7b-power-assets-blackstone-out-20261206-p61k7b?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-06T06:18:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T06:28:20Z",
-      "updated_at": "2026-12-06T06:28:20Z",
-      "decay_at": "2026-12-07T18:18:13Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294231,14 +294371,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 51,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
-        "total_count": 277,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 26
       },
       "short": {
         "total_count": 274,
@@ -297711,79 +297851,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-07T19:17:10Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3ca8f8fe21a8",
-        "idea_version": "IDEAV-62c479b835f69a5d",
-        "idea_version_started_at": "2026-12-06T06:28:20Z",
-        "ticker": "RIO",
-        "company": "Rio Tinto",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The divestment of $7 billion in power assets allows the company to streamline its portfolio and unlock capital for core mining operations.",
-        "why_now": "Binding offers have been received as of December 6, 2026, signaling the imminent conclusion of the asset sale process.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f45ae272e25d"
-        ],
-        "primary_source_event_id": "EVT-f45ae272e25d",
-        "source_headlines": [
-          "Binding offers land for Rio Tinto’s $7b power assets; Blackstone out"
-        ],
-        "source_headline": "Binding offers land for Rio Tinto’s $7b power assets; Blackstone out",
-        "source_url": "https://www.afr.com/street-talk/binding-offers-land-for-rio-tinto-s-7b-power-assets-blackstone-out-20261206-p61k7b?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T06:18:13Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T06:28:20Z",
-        "updated_at": "2026-12-06T06:28:20Z",
-        "decay_at": "2026-12-07T18:18:13Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-07T18:18:13Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -327996,6 +328063,80 @@
         "audit_only": true
       },
       {
+        "idea_id": "IDEA-62b270b217f0",
+        "idea_version": "IDEAV-9202c926eb7db594",
+        "idea_version_started_at": "2026-11-21T00:05:01Z",
+        "ticker": "DIN",
+        "company": "Dine Brands Global, Inc.",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Arkhouse Management filed an amended Schedule 13D/A, signaling ongoing active ownership involvement and potential catalysts for corporate action or strategic changes.",
+        "why_now": "Amended Schedule 13D/A filing posted on November 21, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 72,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "governance_turnaround",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-0c2356cf1ea0",
+          "EVT-5bd249f2c3de"
+        ],
+        "primary_source_event_id": "EVT-0c2356cf1ea0",
+        "source_headlines": [
+          "SCHEDULE 13D/A - Arkhouse Management Co. LP (0002021808) (Filed by)",
+          "SCHEDULE 13D/A - Dine Brands Global, Inc. (0000049754) (Subject)"
+        ],
+        "source_headline": "SCHEDULE 13D/A - Arkhouse Management Co. LP (0002021808) (Filed by)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/2021808/000121390026122826/0001213900-26-122826-index.htm",
+        "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+        "materiality_max": 94,
+        "newest_source_at": "2026-11-21T00:00:24Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-21T00:05:01Z",
+        "updated_at": "2026-11-21T00:05:01Z",
+        "decay_at": "2026-11-22T12:00:24Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-24T19:36:18Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
+      },
+      {
         "idea_id": "IDEA-ec19b2ff9b03",
         "idea_version": "IDEAV-849bee7d895c9fa0",
         "idea_version_started_at": "2026-11-21T20:09:39Z",
@@ -331354,8 +331495,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3049,
-    "live_count": 49,
+    "surfaced_total": 3051,
+    "live_count": 52,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
