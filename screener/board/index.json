@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-08T23:59:55Z",
+  "generated_at": "2026-12-09T00:07:07Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261208-1122",
+      "headline": "PME: PME signs 5-year A$83M Open Archive deal with Sutter Health [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PME?key=2924-03172776-3A708640",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-08T23:54:35Z",
+      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
+      "prelim_note": "Pro Medicus signed a 5-year contract worth A$83 million with Sutter Health.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pro Medicus signed a 5-year contract worth A$83 million with Sutter Health.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pro Medicus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261208-939",
       "headline": "ECA2026-917 - Information Regarding the Business Combination of JATT II Acquisition Corp (JATT) & Talawar Tx Inc.",
@@ -1959,56 +2008,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261208-938",
-      "headline": "Autoindustrie: Volkswagen will kurzfristig rund 7500 Stellen abbauen und senkt die Umsatzprognose für 2026",
-      "headline_en": "Automotive industry: Volkswagen to cut around 7,500 jobs in the short term and lower its 2026 revenue guidance.",
-      "url": "https://www.handelsblatt.com/unternehmen/dienstleister/auto-volkswagen-will-kurzfristig-7500-jobs-abbauen-umsatzprognose-sinkt/100276145.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-08T18:37:27Z",
-      "sweep_file": "screener/inbox/2026-12-08_sweep.json",
-      "prelim_note": "Volkswagen cuts 2026 revenue guidance and cuts 7,500 jobs near-term, reducing earnings visibility and signaling operational contraction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Volkswagen cuts 2026 revenue guidance and cuts 7,500 jobs near-term, reducing earnings visibility and signaling operational contraction.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 87,
-      "rank_factors": {
-        "materiality": 87,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329211,9 +329210,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 394084,
-    "news_picked_today": 2433,
-    "news_dropped_today": 20446
+    "news_seen_today": 0,
+    "news_picked_today": 0,
+    "news_dropped_today": 0
   },
   "book_momentum": {
     "live_count": 8,
