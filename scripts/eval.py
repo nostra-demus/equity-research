@@ -529,6 +529,7 @@ from rating_caps import (
     BD_DATE, WACC_ESCALATION_TAG, eval_bd_cost_of_capital_reality_test,
     BE_DATE, REV_DECOMP_TAG, MARGIN_BRIDGE_TAG, BE_RECONCILE_TOLERANCE, eval_be_driver_attribution_residual,
     BL_DATE, TIMING_WEAK_MAX_BL, extract_catalyst_timing, eval_bl_catalyst_timing_gate,
+    BU_DATE, CONTINGENT_AGG_TAG, eval_bu_contingent_exposure_aggregate_build,
 )
 
 # ── Check AG (§18 Phase 6 calibration-feedback gate) ─────────────────────────────────────────────
@@ -4103,6 +4104,45 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BE({_dd!r}) -> {got!r} (want {_want!r})")
         if not ok: bad+=1
 
+    # ---- check BU: §15 aggregates travel with their build (off-balance-sheet contingent aggregate) ----
+    _bu_ok_mixed = "RF-OBS-002: gross contingent exposure reconciled — components 6.3 + 10.0 + 8.7 = 25.0, mixed-basis yes — factoring drawn + undrawn guarantee limit + litigation ceiling\n"
+    _bu_ok_nomix = "RF-OBS-002: gross contingent exposure reconciled — components 100 + 50 = 150, mixed-basis no\n"
+    _bu_ok_endash = "RF-OBS-002: gross contingent exposure reconciled – components 100 + 50 = 150, mixed-basis no\n"
+    _bu_ok_commas = "RF-OBS-002: gross contingent exposure reconciled — components 4,000 + 6,100 = 10,000, mixed-basis no\n"  # 1.0% off, within 1.5%
+    _bu_ok_notagg = "RF-OBS-002: gross contingent exposure not aggregated — only a single disputed tax claim is disclosed\n"
+    _bu_absent = "## 4. Contingent Exposure Summary\nTotal maximum / gross exposure: 25.0\n"
+    _bu_table_row = "| RF-OBS-002 | reconciled | 25.0 |\n"
+    _bu_badmath = "RF-OBS-002: gross contingent exposure reconciled — components 6.3 + 10.0 + 8.7 = 40.0, mixed-basis yes — a + b + c\n"
+    _bu_mixed_nonote = "RF-OBS-002: gross contingent exposure reconciled — components 10 + 20 = 30, mixed-basis yes\n"
+    _bu_one_addend = "RF-OBS-002: gross contingent exposure reconciled — components 30 = 30, mixed-basis no\n"
+    _bu_notagg_bare = "RF-OBS-002: gross contingent exposure not aggregated — \n"
+    _bu_malformed = "RF-OBS-002: gross contingent exposure reconciled — see the table above\n"
+    bucases=[  # (decision_date, obs_txt(05), expect: None=N/A, []=pass, [substr]=fail-with)
+        ("2026-12-09",_bu_ok_mixed,[]),                                        # mixed-basis build, named + reconciles → pass
+        ("2026-12-09",_bu_ok_nomix,[]),                                        # same-basis build, reconciles → pass
+        ("2026-12-09",_bu_ok_endash,[]),                                       # en-dash separator → pass
+        ("2026-12-09",_bu_ok_commas,[]),                                       # comma thousands + within tolerance → pass
+        ("2026-12-09",_bu_ok_notagg,[]),                                       # legit not-aggregated escape → pass
+        ("2026-12-09",_bu_absent,["is absent from 05_off-balance-sheet"]),     # tag missing → FAIL
+        ("2026-12-09",_bu_table_row,["is absent from 05_off-balance-sheet"]),  # table-row guard → treated absent → FAIL
+        ("2026-12-09",_bu_badmath,["does not reconcile"]),                     # arithmetic mismatch → FAIL
+        ("2026-12-09",_bu_mixed_nonote,["names nothing"]),                     # mixed-basis yes with no note → FAIL
+        ("2026-12-09",_bu_one_addend,["only 1 component"]),                    # degenerate one-component build → FAIL
+        ("2026-12-09",_bu_notagg_bare,["no reason given"]),                    # bare not-aggregated dodge → FAIL
+        ("2026-12-09",_bu_malformed,["does not match either sanctioned form"]),# malformed → FAIL
+        ("2026-12-08",_bu_ok_nomix,None),                                      # predates BU_DATE → N/A
+        ("2026-12-09",None,None),                                              # specialist did not run → N/A
+        ("not-a-date",_bu_ok_nomix,None),                                      # unparseable decision_date → N/A
+    ]
+    for _dd,_o5,_want in bucases:
+        got=eval_bu_contingent_exposure_aggregate_build(_dd,_o5)
+        if _want is None:
+            ok = got is None
+        else:
+            ok = got is not None and len(got)==len(_want) and all(any(w in g for g in got) for w in _want)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BU({_dd!r}) -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
+
     for dt_,fl_,exp in aocases:
         got=eval_ao_forecast_resolvability(dt_,fl_)
         if exp is None: ok=(got is None)
@@ -4518,7 +4558,7 @@ if scope=="selftest":
         _ok = _got == _want
         print(f"  [{'ok' if _ok else 'XX'}] {_nm}")
         if not _ok: bad += 1
-    print(("SELFTEST PASS" if not bad else f"SELFTEST FAIL ({bad} case(s))")+f" — {len(cases)} check-W + {len(xcases)} check-X + {len(aycases)} check-AY + {len(azcases)} check-AZ + {len(bmcases)} check-BM + {len(ycases)} check-Y + {len(zcases)} check-Z + {len(t2cases)} check-T2 + {len(t3cases)} check-T3 + {len(t4cases)} check-T4 + {len(aacases)} check-AA + {len(evcases)} AA-extractor + {len(abcases)} check-AB + {len(accases)} check-AC + {len(adcases)} check-AD + {len(aecases)} check-AE + {len(afcases)} check-AF + {len(aqcases)} check-AQ + {len(agcases)+len(agci_cases)} check-AG + {len(ahcases)} check-AH + {len(aicases)} check-AI + {len(ajcases)} check-AJ + {len(akcases)} check-AK + {len(ancases)+len(angatecases)} check-AN + {len(amcases)} check-AM + {len(arcases)} check-AR + {len(aocases)} check-AO + {len(ascases)} check-AS + {len(awcases)} check-AW + {len(bacases)} check-BA + {len(bbcases)} check-BB + {len(becases)} check-BE + {len(atcases)} check-AT + {len(aucases)} check-AU + {len(avcases)} check-AV + {len(bccases)} check-BC + {len(bdcases)} check-BD + {len(axcases)} check-AX cases + AP lever-sidecar (module selftest)")
+    print(("SELFTEST PASS" if not bad else f"SELFTEST FAIL ({bad} case(s))")+f" — {len(cases)} check-W + {len(xcases)} check-X + {len(aycases)} check-AY + {len(azcases)} check-AZ + {len(bmcases)} check-BM + {len(ycases)} check-Y + {len(zcases)} check-Z + {len(t2cases)} check-T2 + {len(t3cases)} check-T3 + {len(t4cases)} check-T4 + {len(aacases)} check-AA + {len(evcases)} AA-extractor + {len(abcases)} check-AB + {len(accases)} check-AC + {len(adcases)} check-AD + {len(aecases)} check-AE + {len(afcases)} check-AF + {len(aqcases)} check-AQ + {len(agcases)+len(agci_cases)} check-AG + {len(ahcases)} check-AH + {len(aicases)} check-AI + {len(ajcases)} check-AJ + {len(akcases)} check-AK + {len(ancases)+len(angatecases)} check-AN + {len(amcases)} check-AM + {len(arcases)} check-AR + {len(aocases)} check-AO + {len(ascases)} check-AS + {len(awcases)} check-AW + {len(bacases)} check-BA + {len(bbcases)} check-BB + {len(becases)} check-BE + {len(bucases)} check-BU + {len(atcases)} check-AT + {len(aucases)} check-AU + {len(avcases)} check-AV + {len(bccases)} check-BC + {len(bdcases)} check-BD + {len(axcases)} check-AX cases + AP lever-sidecar (module selftest)")
     sys.exit(0 if not bad else 1)
 
 runs=sorted(glob.glob("analyses/*/decision_record.json"))
@@ -5204,6 +5244,25 @@ for drp in runs:
     else:
         add("BE_driver_attribution_residual", True,
             f"N/A (decision_date {ddte!r} predates BE_DATE {BE_DATE!r})", na=True)
+    # BU §15 aggregates travel with their build — off-balance-sheet contingent-exposure aggregate
+    # (forward-looking; landing BU_DATE). See the BU_DATE / eval_bu_contingent_exposure_aggregate_build
+    # comment block in rating_caps.py for the full rationale. Reads
+    # balance-sheet-survival/05_off-balance-sheet-and-contingencies.md for the standalone RF-OBS-002 tag,
+    # via the _read_specialist_text closure hoisted above.
+    if isdate(ddte) and ddte>=BU_DATE:
+        _bss05_txt = _read_specialist_text("balance-sheet-survival", "05_")
+        _bur = eval_bu_contingent_exposure_aggregate_build(ddte, _bss05_txt)
+        if _bur is None:
+            add("BU_contingent_exposure_aggregate_build", True,
+                "N/A (05_off-balance-sheet-and-contingencies did not run)", na=True)
+        elif _bur:
+            add("BU_contingent_exposure_aggregate_build", False, "; ".join(_bur))
+        else:
+            add("BU_contingent_exposure_aggregate_build", True,
+                "the gross contingent-exposure total declares its reconciled build (or a stated non-aggregation)")
+    else:
+        add("BU_contingent_exposure_aggregate_build", True,
+            f"N/A (decision_date {ddte!r} predates BU_DATE {BU_DATE!r})", na=True)
     # W sector ↔ valuation-method consistency (forward-looking; landing SECTOR_DATE / SECTOR_OVERLAYS.md).
     #   When business_type AND primary_valuation_method are both set, verify the method is not one
     #   SECTOR_OVERLAYS.md forbids for that sector type (logic + forbidden list live in SECTOR_FORBIDDEN /
