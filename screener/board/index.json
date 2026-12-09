@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:56:22Z",
+  "generated_at": "2026-12-09T16:58:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -1186,6 +1186,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-970",
+      "headline": "AeroVironment soars 15% on a record $2 billion backlog",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/09/aerovironment-soars-15-on-a-record-2-billion-backlog/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T15:28:42Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "AeroVironment reported a record $2 billion backlog, significantly impacting future revenue visibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AeroVironment reported a record $2 billion backlog, significantly impacting future revenue visibility.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AeroVironment",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-951",
       "headline": "Cathie Wood’s ARK Held $33 Million of AeroVironment Before Earnings. The Stock Is Soaring 25% on a Record $2 Billion Backlog, Adding $8 Million to That Stake",
       "headline_en": null,
@@ -1930,56 +1979,6 @@
           "name": "Modexus",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-773",
-      "headline": "Apple Fights the EU’s $2 Billion Fine, but Its Track Record in Courts There Isn’t Great",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/09/apple-fights-the-eus-2-billion-fine-but-its-track-record-in-courts-there-isnt-great/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T12:33:26Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Apple is contesting a $2 billion EU antitrust fine, which represents a significant financial and regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Apple is contesting a $2 billion EU antitrust fine, which represents a significant financial and regulatory risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Apple",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -331384,9 +331383,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 108359,
-    "news_picked_today": 1741,
-    "news_dropped_today": 15416
+    "news_seen_today": 108577,
+    "news_picked_today": 1745,
+    "news_dropped_today": 15436
   },
   "book_momentum": {
     "live_count": 8,
