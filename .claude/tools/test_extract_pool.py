@@ -857,7 +857,7 @@ def test_readiness_replaces_partial_ocr_before_freezing() -> None:
               repr(summary))
 
 
-def _synthetic_pdf(path, pages):
+def _synthetic_pdf(path, pages, *, password=None):
     """Tiny native / truly blank / image / vector pages; no rendering dependency."""
     from pypdf import PdfWriter
     from pypdf.generic import DictionaryObject, NameObject, NumberObject, DecodedStreamObject
@@ -888,8 +888,31 @@ def _synthetic_pdf(path, pages):
         else:
             stream.set_data(b"0 0 100 100 re f")
         page[NameObject("/Contents")] = writer._add_object(stream)
+    if password is not None:
+        writer.encrypt(password, owner_password="fixture-owner", algorithm="AES-256-R5")
     with open(path, "wb") as handle:
         writer.write(handle)
+
+
+def test_pdf_aes_coverage() -> None:
+    scratch = _HERE.parents[1] / ".cache" / "extract-pdf-tests"
+    scratch.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch) as td:
+        path = Path(td) / "issuer.pdf"
+        _synthetic_pdf(path, [("text", "PUBLIC-FILING"), ("blank", "")], password="")
+        actual = ep._inspect_pdf_pages(str(path))
+        check("public AES PDF: physical coverage and text survive encryption",
+              actual["page_count"] == 2 and not actual["error"] and "PUBLIC-FILING" in actual["text"], repr(actual))
+        _synthetic_pdf(path, [("text", "PRIVATE")], password="fixture-password")
+        blocked = ep._inspect_pdf_pages(str(path))
+        check("password-required AES PDF: remains unavailable without a password",
+              blocked["page_count"] is None and bool(blocked["error"]) and not blocked["text"], repr(blocked))
+        with patch("pypdf.PdfWriter.encrypt", side_effect=ImportError("no AES backend")):
+            before = ep._cache_guard_snapshot(td, td, {})
+        after = ep._cache_guard_snapshot(td, td, {})
+        check("repairing AES support invalidates cached evidence with the same pypdf version",
+              before["reader_state"]["pypdf"] == after["reader_state"]["pypdf"] and
+              not before["reader_state"]["pypdf_aes"] and after["reader_state"]["pypdf_aes"])
 
 
 def test_pdf_physical_page_coverage() -> None:
@@ -2388,6 +2411,7 @@ def main() -> int:
     print("== readiness freezes only complete provider-neutral OCR ==")
     test_readiness_replaces_partial_ocr_before_freezing()
     print("== physical PDF page coverage and diagnostic-only partial reads ==")
+    test_pdf_aes_coverage()
     test_pdf_physical_page_coverage()
     test_pdf_visual_completeness()
     test_pdf_old_generation_coverage()

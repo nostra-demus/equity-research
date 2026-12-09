@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:57:03Z",
+  "generated_at": "2026-12-09T21:08:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -931,6 +931,207 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1072",
+      "headline": "Petco Stock Is in the Doghouse, Dropping 24% on Wednesday",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/09/petco-stock-is-in-the-doghouse-dropping-24-on-wednesday/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T20:30:01Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Petco stock dropped 24% following a significant earnings or guidance disappointment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Petco stock dropped 24% following a significant earnings or guidance disappointment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Petco",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-1063",
+      "headline": "Samsung to Buy Modexus, SpaceX-Tesla Merger Nixed",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-09/samsung-to-buy-modexus-spacex-tesla-merger-nixed-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T19:24:09Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung announced the acquisition of Modexus, a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung announced the acquisition of Modexus, a significant M&A event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Modexus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-1060",
+      "headline": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+      "headline_en": null,
+      "url": "https://techcrunch.com/2026/12/09/ai-search-startup-exa-raises-500m-at-7b-valuation-a-3x-bump-in-7-months/",
+      "source_name": "TechCrunch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T19:11:23Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Exa raised $500M at a $7B valuation, representing a significant capital injection and valuation milestone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Exa raised $500M at a $7B valuation, representing a significant capital injection and valuation milestone.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Exa",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-1057",
+      "headline": "Lululemon Cuts Outlook as New CEO Resets Expectations",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-09/lululemon-cuts-outlook-as-new-ceo-resets-expectations-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T17:52:12Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Lululemon cut its financial outlook, signaling a material change in expected performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lululemon cut its financial outlook, signaling a material change in expected performance.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lululemon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1053",
       "headline": "Johnson & Johnson Just Raised Its Growth Target Through 2032",
       "headline_en": null,
@@ -1772,207 +1973,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-967",
-      "headline": "NextEra, Dominion reach agreement with South Carolina stakeholders on $66.8B merger",
-      "headline_en": null,
-      "url": "https://www.utilitydive.com/news/nextera-dominion-merger-agreement-south-carolina/876809/",
-      "source_name": "Utility Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T14:57:14Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "NextEra and Dominion reached an agreement on a $66.8B merger.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "NextEra and Dominion reached an agreement on a $66.8B merger.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextEra",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Dominion",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-778",
-      "headline": "Melrose Industries Considering $11.44 Billion Takeover Proposal From Advent",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/melrose-considering-11-44-billion-takeover-proposal-from-advent-4ae9ae18?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T14:52:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Melrose Industries is considering an $11.44 billion takeover proposal from Advent.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Melrose Industries is considering an $11.44 billion takeover proposal from Advent.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Melrose Industries",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-822",
-      "headline": "French syrup maker MONIN pours ₹400 crore into new Telangana plant, eyes SE Asia exports",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/french-syrup-maker-monin-pours-400-crore-into-new-telangana-plant-eyes-se-asia-exports/article71796337.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T14:51:54Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Monin is investing ₹400 crore in a new manufacturing plant in Telangana.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Monin is investing ₹400 crore in a new manufacturing plant in Telangana.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Monin",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-830",
-      "headline": "Dangote Group Plans $68-Billion Expansion in Africa",
-      "headline_en": null,
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Dangote-Group-Plans-68-Billion-Expansion-in-Africa.html",
-      "source_name": "OilPrice.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T14:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Dangote Group plans a massive $68 billion expansion in Africa.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Dangote Group plans a massive $68 billion expansion in Africa.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dangote Group",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287707,6 +287707,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-f60d317b461b",
+      "idea_version": "IDEAV-4bbbb768cdcbfc13",
+      "idea_version_started_at": "2026-12-09T20:46:20Z",
+      "ticker": "ENSG",
+      "company": "The Ensign Group",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of 38 skilled nursing facilities for $1.06 billion significantly expands the company's footprint in Texas, providing immediate scale and accretive revenue growth in a core market.",
+      "why_now": "The definitive agreement was announced on 2026-12-09, creating an immediate catalyst for valuation adjustment based on the expanded asset base.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5f9ae9252d25"
+      ],
+      "primary_source_event_id": "EVT-5f9ae9252d25",
+      "source_headlines": [
+        "The Ensign Group Announces Agreement to Acquire 38 Texas Skilled Nursing Facilities and Certain Ancillary Businesses from Cantex Continuing Care Network in $1.06 Billion Transaction"
+      ],
+      "source_headline": "The Ensign Group Announces Agreement to Acquire 38 Texas Skilled Nursing Facilities and Certain Ancillary Businesses from Cantex Continuing Care Network in $1.06 Billion Transaction",
+      "source_url": "https://www.nasdaq.com/articles/ensign-group-announces-agreement-acquire-38-texas-skilled-nursing-facilities-and-certain",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T15:38:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T20:46:20Z",
+      "updated_at": "2026-12-09T20:46:20Z",
+      "decay_at": "2026-12-11T03:38:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3ca8f8fe21a8",
       "idea_version": "IDEAV-9f58df8fb457eb9b",
       "idea_version_started_at": "2026-12-09T11:52:34Z",
@@ -288267,34 +288337,34 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e7a507224103",
-      "idea_version": "IDEAV-87e7500dfaa0746e",
-      "idea_version_started_at": "2026-12-08T12:46:12Z",
-      "ticker": "MOON.L",
-      "company": "Moonpig Group",
-      "exchange": "London",
-      "direction": "short",
+      "idea_id": "IDEA-4ecf8bb31ab3",
+      "idea_version": "IDEAV-5c98d4a7a60f2db7",
+      "idea_version_started_at": "2026-12-09T21:07:50Z",
+      "ticker": "NUS",
+      "company": "Nu Skin Enterprises",
+      "exchange": "NYSE",
+      "direction": "long",
       "pair_with": null,
-      "reason": "The company issued a warning regarding a decline in experience-based sales, which directly threatens their revenue growth and margin targets.",
-      "why_now": "The guidance warning was released today, December 8, 2026.",
-      "conviction": 75,
+      "reason": "The company has entered a definitive agreement to be acquired for a $320 million buyout, ending its public listing.",
+      "why_now": "The buyout announcement occurred on 2026-12-09.",
+      "conviction": 90,
       "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
+      "trade_score": 60,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 18,
+        "impact": 20,
         "specificity": 15,
         "timing": 10,
         "expression": 7,
-        "corroboration": 0,
+        "corroboration": 7,
         "learning_adjustment": 0
       },
       "trade_readiness": "needs_data",
       "missing_checks": [
         "live liquidity",
         "dated catalyst",
-        "independent confirmation",
+        "priced-in risk",
         "live price, liquidity, and consensus"
       ],
       "learning": {
@@ -288306,31 +288376,33 @@
         "basis": "not_enough_outcomes",
         "evidenceIds": []
       },
-      "priced_in": "room",
+      "priced_in": "priced",
       "thesis_type": "company_specific",
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-9c5f8e6ac449"
+        "EVT-466a277fc9e3",
+        "EVT-571cac2f0196"
       ],
-      "primary_source_event_id": "EVT-9c5f8e6ac449",
+      "primary_source_event_id": "EVT-466a277fc9e3",
       "source_headlines": [
-        "Moonpig shares under pressure amid warning over experience sales hit"
+        "Investment Group Led by Sandlot Partners and Including Nu Skin Founders to Acquire Nu Skin Enterprises",
+        "Nu Skin's 30-Year Wall Street Run to End With $320 Million Buyout"
       ],
-      "source_headline": "Moonpig shares under pressure amid warning over experience sales hit",
-      "source_url": "https://www.independent.co.uk/news/business/moonpig-shares-holly-williams-b3098582.html",
-      "source_name": "The Independent — Business",
+      "source_headline": "Investment Group Led by Sandlot Partners and Including Nu Skin Founders to Acquire Nu Skin Enterprises",
+      "source_url": "https://www.nasdaq.com/articles/investment-group-led-sandlot-partners-and-including-nu-skin-founders-acquire-nu-skin",
+      "source_name": "Nasdaq",
       "materiality_max": 100,
-      "newest_source_at": "2026-12-08T08:56:40Z",
+      "newest_source_at": "2026-12-09T17:12:38Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
         "latest_decision": null,
         "data_pool_present": false
       },
-      "surfaced_at": "2026-12-08T12:46:12Z",
-      "updated_at": "2026-12-08T12:46:12Z",
-      "decay_at": "2026-12-09T20:56:40Z",
+      "surfaced_at": "2026-12-09T21:07:50Z",
+      "updated_at": "2026-12-09T21:07:50Z",
+      "decay_at": "2026-12-11T05:12:38Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -288621,6 +288693,152 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-cab6eabb2c08",
+      "idea_version": "IDEAV-4f74936b2fff5518",
+      "idea_version_started_at": "2026-12-09T21:07:50Z",
+      "ticker": "MRO",
+      "company": "Melrose Industries",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is the subject of an £8.8 billion private equity takeover bid, which typically sets a floor near the offer price.",
+      "why_now": "The takeover offer was reported on 2026-12-09, creating an immediate arbitrage or event-driven opportunity.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-663140b5e60b",
+        "EVT-caa0034b4f89"
+      ],
+      "primary_source_event_id": "EVT-663140b5e60b",
+      "source_headlines": [
+        "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened",
+        "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid"
+      ],
+      "source_headline": "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened",
+      "source_url": "https://www.theguardian.com/business/live/2026/dec/09/spotify-cut-400-jobs-asian-markets-slide-worries-nvidia-ai-boom-jcb-federal-reserve-rate-hike-live-updates",
+      "source_name": "The Guardian — Stock markets",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T15:54:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T13:46:17Z",
+      "updated_at": "2026-12-09T21:07:50Z",
+      "decay_at": "2026-12-11T03:54:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-dbcd29e8ecf7",
+      "idea_version": "IDEAV-c09eab9bcc974d02",
+      "idea_version_started_at": "2026-12-09T20:46:20Z",
+      "ticker": "03738",
+      "company": "Vobile Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The issuance of HK$180 million in convertible bonds at a 1% coupon creates significant potential equity dilution for existing shareholders upon conversion.",
+      "why_now": "The proposal was filed on 2026-12-09, and the market typically discounts equity value immediately upon the announcement of dilutive financing.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ed25a956eafa"
+      ],
+      "primary_source_event_id": "EVT-ed25a956eafa",
+      "source_headlines": [
+        "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE"
+      ],
+      "source_headline": "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901456.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T14:55:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T20:46:20Z",
+      "updated_at": "2026-12-09T20:46:20Z",
+      "decay_at": "2026-12-11T02:55:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-14e8a146693a",
       "idea_version": "IDEAV-d9f12cfaaa667d89",
       "idea_version_started_at": "2026-12-09T15:13:56Z",
@@ -288832,79 +289050,6 @@
       "surfaced_at": "2026-12-09T13:46:17Z",
       "updated_at": "2026-12-09T13:46:17Z",
       "decay_at": "2026-12-10T21:41:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-cab6eabb2c08",
-      "idea_version": "IDEAV-18f337e6b6203b11",
-      "idea_version_started_at": "2026-12-09T13:46:17Z",
-      "ticker": "MRO",
-      "company": "Melrose Industries",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has received a significant takeover bid, which typically provides a floor for the share price and potential upside if a bidding war ensues.",
-      "why_now": "Takeover offers were reported on 2026-12-09.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2a5403445a88",
-        "EVT-b63a8177e7dc"
-      ],
-      "primary_source_event_id": "EVT-2a5403445a88",
-      "source_headlines": [
-        "Melrose receives £8.8bn takeover bid from private equity firms",
-        "Melrose Industries Gets $11.44 Billion Takeover Offer From Advent"
-      ],
-      "source_headline": "Melrose receives £8.8bn takeover bid from private equity firms",
-      "source_url": "https://www.cityam.com/melrose-receives-8-8bn-takeover-bid-from-private-equity-firms/",
-      "source_name": "City A.M.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T10:07:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T13:46:17Z",
-      "updated_at": "2026-12-09T13:46:17Z",
-      "decay_at": "2026-12-10T22:07:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -289846,79 +289991,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-22bd8ea65993",
-      "idea_version": "IDEAV-628522a8d8fc4361",
-      "idea_version_started_at": "2026-12-08T10:54:56Z",
-      "ticker": "BATS",
-      "company": "British American Tobacco",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company lowered its profit outlook due to mounting consumer pressure, signaling potential margin compression and volume declines in core markets.",
-      "why_now": "The guidance disappointment was reported on 2026-12-08.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-906770a5d855"
-      ],
-      "primary_source_event_id": "EVT-906770a5d855",
-      "source_headlines": [
-        "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts"
-      ],
-      "source_headline": "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-08/bat-sees-flat-profit-growth-in-2027-on-cost-of-living-pressure",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T07:53:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T10:54:56Z",
-      "updated_at": "2026-12-08T10:54:56Z",
-      "decay_at": "2026-12-09T19:53:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-35a7f9f1ffd3",
       "idea_version": "IDEAV-84514f72491c46ef",
       "idea_version_started_at": "2026-12-08T10:54:56Z",
@@ -289985,78 +290057,6 @@
       "surfaced_at": "2026-12-08T10:54:56Z",
       "updated_at": "2026-12-08T10:54:56Z",
       "decay_at": "2026-12-09T21:15:49Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-985b365ebada",
-      "idea_version": "IDEAV-ff2b1a3a3b398f7f",
-      "idea_version_started_at": "2026-12-08T10:54:56Z",
-      "ticker": "BHARATFORG",
-      "company": "Bharat Forge",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a major defense contract as part of a ₹15,000 crore fighter jet project, significantly increasing its order book and long-term revenue visibility.",
-      "why_now": "The contract win was reported on 2026-12-08, driving immediate market reaction.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-01f47422906f"
-      ],
-      "primary_source_event_id": "EVT-01f47422906f",
-      "source_headlines": [
-        "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns"
-      ],
-      "source_headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
-      "source_url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T07:32:17Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T01:44:00Z",
-      "updated_at": "2026-12-08T10:54:56Z",
-      "decay_at": "2026-12-09T19:32:17Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -290201,79 +290201,6 @@
       "surfaced_at": "2026-12-09T02:20:27Z",
       "updated_at": "2026-12-09T02:20:27Z",
       "decay_at": "2026-12-10T13:44:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-648fcb4b1d79",
-      "idea_version": "IDEAV-16e41ce4dab10d91",
-      "idea_version_started_at": "2026-12-08T10:34:53Z",
-      "ticker": "BATS",
-      "company": "British American Tobacco",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company announced a £1.5 billion share buyback program, which will reduce the share count and provide direct support to earnings per share.",
-      "why_now": "The buyback was officially announced on December 8, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-16dcb9ad25ec"
-      ],
-      "primary_source_event_id": "EVT-16dcb9ad25ec",
-      "source_headlines": [
-        "British American Tobacco Announces £1.5 Billion Share Buyback"
-      ],
-      "source_headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
-      "source_url": "https://www.bloomberg.com/news/newsletters/2026-12-08/british-american-tobacco-announces-1-5-billion-share-buyback",
-      "source_name": "Bloomberg",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-08T07:38:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T10:34:53Z",
-      "updated_at": "2026-12-08T10:34:53Z",
-      "decay_at": "2026-12-09T19:38:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -290987,6 +290914,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e7a507224103",
+      "idea_version": "IDEAV-87e7500dfaa0746e",
+      "idea_version_started_at": "2026-12-08T12:46:12Z",
+      "ticker": "MOON.L",
+      "company": "Moonpig Group",
+      "exchange": "London",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a warning regarding a decline in experience-based sales, which directly threatens their revenue growth and margin targets.",
+      "why_now": "The guidance warning was released today, December 8, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9c5f8e6ac449"
+      ],
+      "primary_source_event_id": "EVT-9c5f8e6ac449",
+      "source_headlines": [
+        "Moonpig shares under pressure amid warning over experience sales hit"
+      ],
+      "source_headline": "Moonpig shares under pressure amid warning over experience sales hit",
+      "source_url": "https://www.independent.co.uk/news/business/moonpig-shares-holly-williams-b3098582.html",
+      "source_name": "The Independent — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T08:56:40Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T12:46:12Z",
+      "updated_at": "2026-12-08T12:46:12Z",
+      "decay_at": "2026-12-09T20:56:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-99a574f2e453",
       "idea_version": "IDEAV-23d93a97afe4b00a",
       "idea_version_started_at": "2026-12-07T23:48:42Z",
@@ -291262,6 +291259,151 @@
       "surfaced_at": "2026-12-08T01:24:46Z",
       "updated_at": "2026-12-08T01:24:46Z",
       "decay_at": "2026-12-09T12:48:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-22bd8ea65993",
+      "idea_version": "IDEAV-628522a8d8fc4361",
+      "idea_version_started_at": "2026-12-08T10:54:56Z",
+      "ticker": "BATS",
+      "company": "British American Tobacco",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company lowered its profit outlook due to mounting consumer pressure, signaling potential margin compression and volume declines in core markets.",
+      "why_now": "The guidance disappointment was reported on 2026-12-08.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-906770a5d855"
+      ],
+      "primary_source_event_id": "EVT-906770a5d855",
+      "source_headlines": [
+        "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts"
+      ],
+      "source_headline": "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-08/bat-sees-flat-profit-growth-in-2027-on-cost-of-living-pressure",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T07:53:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T10:54:56Z",
+      "updated_at": "2026-12-08T10:54:56Z",
+      "decay_at": "2026-12-09T19:53:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-985b365ebada",
+      "idea_version": "IDEAV-ff2b1a3a3b398f7f",
+      "idea_version_started_at": "2026-12-08T10:54:56Z",
+      "ticker": "BHARATFORG",
+      "company": "Bharat Forge",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a major defense contract as part of a ₹15,000 crore fighter jet project, significantly increasing its order book and long-term revenue visibility.",
+      "why_now": "The contract win was reported on 2026-12-08, driving immediate market reaction.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-01f47422906f"
+      ],
+      "primary_source_event_id": "EVT-01f47422906f",
+      "source_headlines": [
+        "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns"
+      ],
+      "source_headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
+      "source_url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T07:32:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T01:44:00Z",
+      "updated_at": "2026-12-08T10:54:56Z",
+      "decay_at": "2026-12-09T19:32:17Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -293142,6 +293284,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-648fcb4b1d79",
+      "idea_version": "IDEAV-16e41ce4dab10d91",
+      "idea_version_started_at": "2026-12-08T10:34:53Z",
+      "ticker": "BATS",
+      "company": "British American Tobacco",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company announced a £1.5 billion share buyback program, which will reduce the share count and provide direct support to earnings per share.",
+      "why_now": "The buyback was officially announced on December 8, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-16dcb9ad25ec"
+      ],
+      "primary_source_event_id": "EVT-16dcb9ad25ec",
+      "source_headlines": [
+        "British American Tobacco Announces £1.5 Billion Share Buyback"
+      ],
+      "source_headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
+      "source_url": "https://www.bloomberg.com/news/newsletters/2026-12-08/british-american-tobacco-announces-1-5-billion-share-buyback",
+      "source_name": "Bloomberg",
+      "materiality_max": 98,
+      "newest_source_at": "2026-12-08T07:38:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T10:34:53Z",
+      "updated_at": "2026-12-08T10:34:53Z",
+      "decay_at": "2026-12-09T19:38:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6d5b36e90728",
       "idea_version": "IDEAV-cd0ba2123cac61ab",
       "idea_version_started_at": "2026-12-08T07:50:33Z",
@@ -293209,79 +293424,6 @@
       "surfaced_at": "2026-12-08T07:50:33Z",
       "updated_at": "2026-12-08T07:50:33Z",
       "decay_at": "2026-12-09T17:21:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-db6e2344da7e",
-      "idea_version": "IDEAV-95628035724e1e15",
-      "idea_version_started_at": "2026-12-06T16:33:58Z",
-      "ticker": "SAUDI.AB",
-      "company": "Saudi Arabian Oil Company",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Faisaliah tower in Riyadh was reportedly struck by a drone, indicating potential geopolitical instability that could impact oil production or infrastructure, negatively affecting the company.",
-      "why_now": "This is a fresh report of an attack in a key region, creating immediate uncertainty.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b0cee147e3c8"
-      ],
-      "primary_source_event_id": "EVT-b0cee147e3c8",
-      "source_headlines": [
-        "Riyadh’s Faisaliah tower struck by drone, report says"
-      ],
-      "source_headline": "Riyadh’s Faisaliah tower struck by drone, report says",
-      "source_url": "https://www.middleeasteye.net/live-blog/live-blog-update/riyadhs-faisaliah-tower-struck-drone-report-says",
-      "source_name": "Middle East Eye",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-06T16:18:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T16:33:58Z",
-      "updated_at": "2026-12-06T16:33:58Z",
-      "decay_at": "2026-12-08T04:18:53Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294234,37 +294376,337 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 553,
     "shown_count": 498,
-    "hidden_count": 52,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
-        "total_count": 275,
-        "shown_count": 250,
-        "hidden_count": 25
-      },
-      "short": {
         "total_count": 277,
         "shown_count": 250,
         "hidden_count": 27
+      },
+      "short": {
+        "total_count": 278,
+        "shown_count": 250,
+        "hidden_count": 28
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2466,
-      "oldest_retained_at": "2026-11-14T10:28:40Z",
+      "evicted_count": 2467,
+      "oldest_retained_at": "2026-11-14T16:00:16Z",
       "side_counts": {
         "long": {
           "evicted_count": 1554,
           "oldest_retained_at": "2026-11-19T23:51:00Z"
         },
         "short": {
-          "evicted_count": 914,
-          "oldest_retained_at": "2026-11-14T10:28:40Z"
+          "evicted_count": 915,
+          "oldest_retained_at": "2026-11-14T16:00:16Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e7a507224103",
+        "idea_version": "IDEAV-87e7500dfaa0746e",
+        "idea_version_started_at": "2026-12-08T12:46:12Z",
+        "ticker": "MOON.L",
+        "company": "Moonpig Group",
+        "exchange": "London",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a warning regarding a decline in experience-based sales, which directly threatens their revenue growth and margin targets.",
+        "why_now": "The guidance warning was released today, December 8, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 64,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9c5f8e6ac449"
+        ],
+        "primary_source_event_id": "EVT-9c5f8e6ac449",
+        "source_headlines": [
+          "Moonpig shares under pressure amid warning over experience sales hit"
+        ],
+        "source_headline": "Moonpig shares under pressure amid warning over experience sales hit",
+        "source_url": "https://www.independent.co.uk/news/business/moonpig-shares-holly-williams-b3098582.html",
+        "source_name": "The Independent — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T08:56:40Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T12:46:12Z",
+        "updated_at": "2026-12-08T12:46:12Z",
+        "decay_at": "2026-12-09T20:56:40Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T20:56:40Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-22bd8ea65993",
+        "idea_version": "IDEAV-628522a8d8fc4361",
+        "idea_version_started_at": "2026-12-08T10:54:56Z",
+        "ticker": "BATS",
+        "company": "British American Tobacco",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company lowered its profit outlook due to mounting consumer pressure, signaling potential margin compression and volume declines in core markets.",
+        "why_now": "The guidance disappointment was reported on 2026-12-08.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-906770a5d855"
+        ],
+        "primary_source_event_id": "EVT-906770a5d855",
+        "source_headlines": [
+          "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts"
+        ],
+        "source_headline": "BAT’s Profit Outlook Disappoints as Consumer Pressure Mounts",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-08/bat-sees-flat-profit-growth-in-2027-on-cost-of-living-pressure",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T07:53:50Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T10:54:56Z",
+        "updated_at": "2026-12-08T10:54:56Z",
+        "decay_at": "2026-12-09T19:53:50Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T19:53:50Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-648fcb4b1d79",
+        "idea_version": "IDEAV-16e41ce4dab10d91",
+        "idea_version_started_at": "2026-12-08T10:34:53Z",
+        "ticker": "BATS",
+        "company": "British American Tobacco",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company announced a £1.5 billion share buyback program, which will reduce the share count and provide direct support to earnings per share.",
+        "why_now": "The buyback was officially announced on December 8, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-16dcb9ad25ec"
+        ],
+        "primary_source_event_id": "EVT-16dcb9ad25ec",
+        "source_headlines": [
+          "British American Tobacco Announces £1.5 Billion Share Buyback"
+        ],
+        "source_headline": "British American Tobacco Announces £1.5 Billion Share Buyback",
+        "source_url": "https://www.bloomberg.com/news/newsletters/2026-12-08/british-american-tobacco-announces-1-5-billion-share-buyback",
+        "source_name": "Bloomberg",
+        "materiality_max": 98,
+        "newest_source_at": "2026-12-08T07:38:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T10:34:53Z",
+        "updated_at": "2026-12-08T10:34:53Z",
+        "decay_at": "2026-12-09T19:38:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T19:38:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-985b365ebada",
+        "idea_version": "IDEAV-ff2b1a3a3b398f7f",
+        "idea_version_started_at": "2026-12-08T10:54:56Z",
+        "ticker": "BHARATFORG",
+        "company": "Bharat Forge",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a major defense contract as part of a ₹15,000 crore fighter jet project, significantly increasing its order book and long-term revenue visibility.",
+        "why_now": "The contract win was reported on 2026-12-08, driving immediate market reaction.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-01f47422906f"
+        ],
+        "primary_source_event_id": "EVT-01f47422906f",
+        "source_headlines": [
+          "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns"
+        ],
+        "source_headline": "Bharat Forge Soars 11% On Mega Defence Win, ₹15,000 Crore Fighter Jet Project Lifts BEML And Data Patterns",
+        "source_url": "https://www.freepressjournal.in/business/bharat-forge-soars-11-on-mega-defence-win-15000-crore-fighter-jet-project-lifts-beml-and-data-patterns",
+        "source_name": "Free Press Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T07:32:17Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T01:44:00Z",
+        "updated_at": "2026-12-08T10:54:56Z",
+        "decay_at": "2026-12-09T19:32:17Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T19:32:17Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ee7156fae646",
         "idea_version": "IDEAV-d093b54e667c4a41",
@@ -298144,8 +298586,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-08T04:18:53Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-09T20:46:43Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -328011,79 +328453,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-758b4b62af9a",
-        "idea_version": "IDEAV-64bc1d5f93411643",
-        "idea_version_started_at": "2026-11-21T13:34:44Z",
-        "ticker": "ROK",
-        "company": "Rockwell Automation",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of AGILOX accelerates Rockwell's autonomous mobile robot capabilities, providing a clear path to expanding their industrial automation market share.",
-        "why_now": "The acquisition was announced on 2026-11-21, and the market has yet to fully digest the long-term margin accretion from this vertical integration.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ebd8b7988278"
-        ],
-        "primary_source_event_id": "EVT-ebd8b7988278",
-        "source_headlines": [
-          "Rockwell Automation to acquire AGILOX to boost autonomous mobile robots business"
-        ],
-        "source_headline": "Rockwell Automation to acquire AGILOX to boost autonomous mobile robots business",
-        "source_url": "https://www.thehindubusinessline.com/companies/rockwell-automation-to-acquire-agilox-to-boost-autonomous-mobile-robots-business/article71728359.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 96,
-        "newest_source_at": "2026-11-21T13:20:54Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T13:34:44Z",
-        "updated_at": "2026-11-21T13:34:44Z",
-        "decay_at": "2026-11-23T01:20:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-89d7962b5610",
         "idea_version": "IDEAV-51d450ec99fc6852",
         "idea_version_started_at": "2026-11-21T12:49:26Z",
@@ -328221,81 +328590,6 @@
         "surfaced_at": "2026-11-21T12:06:31Z",
         "updated_at": "2026-11-21T12:06:31Z",
         "decay_at": "2026-11-22T23:38:42Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-cdd269b5c982",
-        "idea_version": "IDEAV-639dc319e47b263e",
-        "idea_version_started_at": "2026-11-21T12:49:26Z",
-        "ticker": "WEB",
-        "company": "Webuild S.p.A.",
-        "exchange": "BIT",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Webuild has completed its takeover of construction group Trevi, which should consolidate its market position and potentially improve operational efficiencies.",
-        "why_now": "The takeover completion was announced on November 21, 2026, making this a live event.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1a41fc7a2766"
-        ],
-        "primary_source_event_id": "EVT-1a41fc7a2766",
-        "source_headlines": [
-          "Italy’s Webuild Completes Takeover of Construction Group Trevi"
-        ],
-        "source_headline": "Italy’s Webuild Completes Takeover of Construction Group Trevi",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-21/italy-s-webuild-completes-takeover-of-construction-group-trevi",
-        "source_name": "Bloomberg",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-21T08:42:34Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T12:49:26Z",
-        "updated_at": "2026-11-21T12:49:26Z",
-        "decay_at": "2026-11-22T20:42:34Z",
         "status": "expired",
         "promoted_signal_id": null,
         "feedback": null,
@@ -331207,158 +331501,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-457dc04b7a30",
-        "idea_version": "IDEAV-ca064395134d5367",
-        "idea_version_started_at": "2026-11-15T01:33:50Z",
-        "ticker": "SSNLF",
-        "company": "Samsung Electronics",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Aggressive $34 billion capital expenditure on High Bandwidth Memory (HBM) capacity risks exacerbating a supply glut, which would compress margins in the memory segment.",
-        "why_now": "The report regarding the scale of the HBM investment and associated glut risks was published on November 15, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "sector_cycle",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c50666fc8b4a"
-        ],
-        "primary_source_event_id": "EVT-c50666fc8b4a",
-        "source_headlines": [
-          "Samsung’s $34 Billion HBM Bet Raises Memory Glut Risks"
-        ],
-        "source_headline": "Samsung’s $34 Billion HBM Bet Raises Memory Glut Risks",
-        "source_url": "https://247wallst.com/investing/2026/11/14/samsungs-34-billion-hbm-bet-raises-memory-glut-risks/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-15T01:08:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T01:33:50Z",
-        "updated_at": "2026-11-15T01:33:50Z",
-        "decay_at": "2026-11-16T13:08:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-144f18f1eed3",
-        "idea_version": "IDEAV-632be66818793b28",
-        "idea_version_started_at": "2026-11-15T00:38:32Z",
-        "ticker": "LHX",
-        "company": "L3Harris Technologies",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A single L3Harris router is suspected of causing a US aviation system shutdown, which could lead to reputational damage and potential loss of future government contracts.",
-        "why_now": "The news of the potential malfunction and its impact on US aviation systems is fresh as of November 15, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 59,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a39bbfd1d9ad"
-        ],
-        "primary_source_event_id": "EVT-a39bbfd1d9ad",
-        "source_headlines": [
-          "Single L3Harris router may have triggered US aviation system shutdown"
-        ],
-        "source_headline": "Single L3Harris router may have triggered US aviation system shutdown",
-        "source_url": "https://www.thehindubusinessline.com/economy/logistics/single-l3harris-router-may-have-triggered-us-aviation-system-shutdown/article71703978.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 83,
-        "newest_source_at": "2026-11-15T00:16:49Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T00:38:32Z",
-        "updated_at": "2026-11-15T00:38:32Z",
-        "decay_at": "2026-11-16T12:16:49Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3065,
-    "live_count": 48,
+    "surfaced_total": 3068,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331377,9 +331525,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 110255,
-    "news_picked_today": 1898,
-    "news_dropped_today": 16154
+    "news_seen_today": 112221,
+    "news_picked_today": 2196,
+    "news_dropped_today": 17502
   },
   "book_momentum": {
     "live_count": 8,
