@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:14:26Z",
+  "generated_at": "2026-12-09T17:31:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -931,6 +931,202 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-999",
+      "headline": "Nu Skin's 30-Year Wall Street Run to End With $320 Million Buyout",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/m-a/26/12/64004080/nu-skins-30-year-wall-street-run-to-end-with-320-million-buyout",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T17:12:38Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Nu Skin Enterprises is being taken private in a $320 million buyout.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nu Skin Enterprises is being taken private in a $320 million buyout.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nu Skin Enterprises",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-1002",
+      "headline": "Boeing supplier raises $960M, plans engineering platform buildout",
+      "headline_en": null,
+      "url": "https://www.manufacturingdive.com/news/amca-960m-funding-engineering-platform-supply-chain-tobyhanna-u-s-army/876725/",
+      "source_name": "Manufacturing Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T17:03:59Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "A Boeing supplier raised $960 million to fund a major engineering platform expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A Boeing supplier raised $960 million to fund a major engineering platform expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Boeing",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-1025",
+      "headline": "Petrobras Unveils Its Biggest Investment Plan in More Than a Decade",
+      "headline_en": null,
+      "url": "https://oilprice.com/Energy/Crude-Oil/Petrobras-Unveils-Its-Biggest-Investment-Plan-in-More-Than-a-Decade.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T17:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Petrobras announced its largest investment plan in over a decade.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Petrobras announced its largest investment plan in over a decade.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Petrobras",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-997",
+      "headline": "Volkswagen offers $70,000 bonuses to step up layoffs",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/companies-markets/volkswagen-offers-70000-bonuses-to-step-up-layoffs",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T16:48:58Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Volkswagen is offering $70,000 bonuses to incentivize voluntary layoffs, indicating significant restructuring efforts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Volkswagen is offering $70,000 bonuses to incentivize voluntary layoffs, indicating significant restructuring efforts.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volkswagen",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-961",
       "headline": "Investment Group Led by Sandlot Partners and Including Nu Skin Founders to Acquire Nu Skin Enterprises",
       "headline_en": null,
@@ -1778,202 +1974,6 @@
           "name": "Campbell Soup",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-691",
-      "headline": "The Campbell's Company Reports First Quarter Fiscal 2027 Results",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/campbells-company-reports-first-quarter-fiscal-2027-results",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T13:40:11Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The Campbell's Company reported Q1 fiscal 2027 results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The Campbell's Company reported Q1 fiscal 2027 results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The Campbell's Company",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-911",
-      "headline": "Ströer: Finanzinvestoren bieten 2,5 Milliarden Euro für Außenwerber – Ströer-Aktie legt zu",
-      "headline_en": "Ströer: Financial investors offer 2.5 billion euros for outdoor advertiser – Ströer share rises",
-      "url": "https://www.handelsblatt.com/unternehmen/dienstleister/stroeer-finanzinvestoren-bieten-25-milliarden-euro-fuer-aussenwerber/100276396.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T13:21:18Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Financial investors have made a 2.5 billion euro takeover offer for Ströer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Financial investors have made a 2.5 billion euro takeover offer for Ströer.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ströer",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-879",
-      "headline": "Sanofi Sees Slightly Lower Business EPS In FY27 On Insmed Costs, Yet Growth From FY28- FY30",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/sanofi-sees-slightly-lower-business-eps-fy27-insmed-costs-yet-growth-fy28-fy30",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T13:18:25Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Sanofi lowers FY27 business EPS guidance due to Insmed costs.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sanofi lowers FY27 business EPS guidance due to Insmed costs.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sanofi",
-          "ticker": null,
-          "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-652",
-      "headline": "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid",
-      "headline_en": null,
-      "url": "https://www.independent.co.uk/news/business/melrose-london-stock-exchange-swedish-apollo-b3099585.html",
-      "source_name": "The Independent — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T12:45:54Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Melrose is in talks for an £8.8bn private equity takeover bid, a major M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Melrose is in talks for an £8.8bn private equity takeover bid, a major M&A event.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Melrose",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -290284,79 +290284,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6d5b36e90728",
-      "idea_version": "IDEAV-cd0ba2123cac61ab",
-      "idea_version_started_at": "2026-12-08T07:50:33Z",
-      "ticker": "CHEMPLASTS",
-      "company": "Chemplast Sanmar",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A ₹1,600 crore restructuring plan is expected to optimize capital allocation and improve operational efficiency.",
-      "why_now": "The restructuring announcement was made on 2026-12-08.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e1905e7ab706"
-      ],
-      "primary_source_event_id": "EVT-e1905e7ab706",
-      "source_headlines": [
-        "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring"
-      ],
-      "source_headline": "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring",
-      "source_url": "https://www.cnbctv18.com/market/chemplast-sanmar-share-price-to-exit-commodity-chemicals-business-acquire-stake-in-cabot-sanmar-20050125.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-08T05:21:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T07:50:33Z",
-      "updated_at": "2026-12-08T07:50:33Z",
-      "decay_at": "2026-12-09T17:21:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ee7156fae646",
       "idea_version": "IDEAV-d093b54e667c4a41",
       "idea_version_started_at": "2026-12-08T07:50:33Z",
@@ -293291,6 +293218,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6d5b36e90728",
+      "idea_version": "IDEAV-cd0ba2123cac61ab",
+      "idea_version_started_at": "2026-12-08T07:50:33Z",
+      "ticker": "CHEMPLASTS",
+      "company": "Chemplast Sanmar",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A ₹1,600 crore restructuring plan is expected to optimize capital allocation and improve operational efficiency.",
+      "why_now": "The restructuring announcement was made on 2026-12-08.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e1905e7ab706"
+      ],
+      "primary_source_event_id": "EVT-e1905e7ab706",
+      "source_headlines": [
+        "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring"
+      ],
+      "source_headline": "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring",
+      "source_url": "https://www.cnbctv18.com/market/chemplast-sanmar-share-price-to-exit-commodity-chemicals-business-acquire-stake-in-cabot-sanmar-20050125.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 98,
+      "newest_source_at": "2026-12-08T05:21:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T07:50:33Z",
+      "updated_at": "2026-12-08T07:50:33Z",
+      "decay_at": "2026-12-09T17:21:20Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-db6e2344da7e",
       "idea_version": "IDEAV-95628035724e1e15",
       "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -294238,14 +294238,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 277,
@@ -294269,6 +294269,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6d5b36e90728",
+        "idea_version": "IDEAV-cd0ba2123cac61ab",
+        "idea_version_started_at": "2026-12-08T07:50:33Z",
+        "ticker": "CHEMPLASTS",
+        "company": "Chemplast Sanmar",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "A ₹1,600 crore restructuring plan is expected to optimize capital allocation and improve operational efficiency.",
+        "why_now": "The restructuring announcement was made on 2026-12-08.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e1905e7ab706"
+        ],
+        "primary_source_event_id": "EVT-e1905e7ab706",
+        "source_headlines": [
+          "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring"
+        ],
+        "source_headline": "Chemplast Sanmar shares jump 14% after company announces ₹1,600 crore restructuring",
+        "source_url": "https://www.cnbctv18.com/market/chemplast-sanmar-share-price-to-exit-commodity-chemicals-business-acquire-stake-in-cabot-sanmar-20050125.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 98,
+        "newest_source_at": "2026-12-08T05:21:20Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T07:50:33Z",
+        "updated_at": "2026-12-08T07:50:33Z",
+        "decay_at": "2026-12-09T17:21:20Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T17:21:20Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-233cdad20081",
         "idea_version": "IDEAV-c8f7fc1518e125f6",
@@ -328231,81 +328307,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-414a14e26ddd",
-        "idea_version": "IDEAV-c0f9263f1279bbdc",
-        "idea_version_started_at": "2026-11-21T08:55:04Z",
-        "ticker": "BMPS",
-        "company": "Banca Monte dei Paschi di Siena",
-        "exchange": "BIT",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The board's assessment that Intesa Sanpaolo's offer is fair but does not fully reflect the bank's value suggests a potential for a sweetened bid or a competitive bidding process.",
-        "why_now": "The formal response to the offer on November 21, 2026, signals the start of price negotiations in a live M&A scenario.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4e8f5525b59b"
-        ],
-        "primary_source_event_id": "EVT-4e8f5525b59b",
-        "source_headlines": [
-          "Paschi Deems Intesa’s Offer Fair Yet Value Not Fully Reflected"
-        ],
-        "source_headline": "Paschi Deems Intesa’s Offer Fair Yet Value Not Fully Reflected",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-21/paschi-deems-intesa-s-offer-fair-yet-value-not-fully-reflected",
-        "source_name": "Bloomberg",
-        "materiality_max": 91,
-        "newest_source_at": "2026-11-21T07:42:12Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T08:55:04Z",
-        "updated_at": "2026-11-21T08:55:04Z",
-        "decay_at": "2026-11-22T19:42:12Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-c1a1a479f11f",
         "idea_version": "IDEAV-448a2231571be149",
         "idea_version_started_at": "2026-11-21T03:54:43Z",
@@ -331359,7 +331360,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3065,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331378,9 +331379,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 109309,
-    "news_picked_today": 1787,
-    "news_dropped_today": 15634
+    "news_seen_today": 109845,
+    "news_picked_today": 1844,
+    "news_dropped_today": 15865
   },
   "book_momentum": {
     "live_count": 8,
