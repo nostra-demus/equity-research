@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:19:57Z",
+  "generated_at": "2026-12-09T23:28:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-1119",
@@ -1240,6 +1240,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1222",
+      "headline": "Broadcom forecasts first-quarter revenue above estimates on AI demand",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-broadcom-forecasts-first-quarter-revenue-above-estimates-on-ai-demand/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T21:29:03Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Broadcom issued Q1 revenue guidance above analyst estimates, signaling strong AI demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Broadcom issued Q1 revenue guidance above analyst estimates, signaling strong AI demand.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broadcom",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1081",
       "headline": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
       "headline_en": null,
@@ -1925,56 +1974,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-1045",
-      "headline": "Rio Tinto Group Announces $2.9 billion Kennecott Mine Investment and $2.75 billion Silver Streaming Agreement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/rio-tinto-group-announces-29-billion-kennecott-mine-investment-and-275-billion-silver",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T17:19:15Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Rio Tinto announces $2.9 billion Kennecott Mine capex investment and $2.75 billion silver streaming agreement—a named, quantified, major capacity-expansion commitment materially affecting capex profile and capital deployment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rio Tinto announces $2.9 billion Kennecott Mine capex investment and $2.75 billion silver streaming agreement—a named, quantified, major capacity-expansion commitment materially affecting capex profile and capital deployment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 13,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rio Tinto Group",
-          "ticker": "RIO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331594,9 +331593,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 119662,
-    "news_picked_today": 2480,
-    "news_dropped_today": 19384
+    "news_seen_today": 119856,
+    "news_picked_today": 2518,
+    "news_dropped_today": 19490
   },
   "book_momentum": {
     "live_count": 8,
