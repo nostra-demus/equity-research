@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-09T10:27:26Z",
+  "generated_at": "2026-12-09T10:36:26Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-537",
+      "headline": "QEEKA HOME (01739): (1) POSSIBLE VERY SUBSTANTIAL DISPOSAL IN RELATION TO DISPOSAL OF SEAGULL SHARES; AND (2) NOTICE OF EXTRAORDINARY GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120900739.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T09:55:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "The company announced a possible very substantial disposal of its Seagull shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced a possible very substantial disposal of its Seagull shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "QEEKA HOME",
+          "ticker": "01739",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-516",
       "headline": "LAJIN ENT (08172): Cancellation of listing",
@@ -1946,55 +1995,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-207",
-      "headline": "Lululemon share price crashes 7% after CEO warns 2027 will be a ‘reset year’ amid prolonged slump; will it rebound?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/lululemon-share-price-crashes-7-after-ceo-warns-2027-will-be-a-reset-year-amid-prolonged-slump-will-it-rebound-11796784650158.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T03:13:24Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Lululemon CEO warned that 2027 will be a reset year, causing a 7% share price decline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Lululemon CEO warned that 2027 will be a reset year, causing a 7% share price decline.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lululemon",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -288219,76 +288219,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a2c438fb1595",
-      "idea_version": "IDEAV-4092aa08dd0b976d",
-      "idea_version_started_at": "2026-12-07T23:48:42Z",
-      "ticker": "AGCO",
-      "company": "AGCO Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A cyber attack has disrupted AGCO Corporation's operations, threatening immediate manufacturing and distribution bottlenecks that will impair near-term quarterly revenue and operating margins.",
-      "why_now": "Reported on December 7, 2026, as an active operational disruption with unquantified recovery timelines.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5eb518375bdf"
-      ],
-      "primary_source_event_id": "EVT-5eb518375bdf",
-      "source_headlines": [
-        "Tractor Maker AGCO Says Results to Be Impacted by Cyber Attack"
-      ],
-      "source_headline": "Tractor Maker AGCO Says Results to Be Impacted by Cyber Attack",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/tractor-maker-agco-says-results-to-be-impacted-by-cyber-attack",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-07T22:31:39Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T23:48:42Z",
-      "updated_at": "2026-12-07T23:48:42Z",
-      "decay_at": "2026-12-09T10:31:39Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-6c35cc46cb13",
       "idea_version": "IDEAV-01b33c9339104461",
       "idea_version_started_at": "2026-12-09T04:22:04Z",
@@ -291290,6 +291220,76 @@
       "surfaced_at": "2026-12-02T05:07:43Z",
       "updated_at": "2026-12-07T23:23:54Z",
       "decay_at": "2026-12-09T09:00:47Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-a2c438fb1595",
+      "idea_version": "IDEAV-4092aa08dd0b976d",
+      "idea_version_started_at": "2026-12-07T23:48:42Z",
+      "ticker": "AGCO",
+      "company": "AGCO Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A cyber attack has disrupted AGCO Corporation's operations, threatening immediate manufacturing and distribution bottlenecks that will impair near-term quarterly revenue and operating margins.",
+      "why_now": "Reported on December 7, 2026, as an active operational disruption with unquantified recovery timelines.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5eb518375bdf"
+      ],
+      "primary_source_event_id": "EVT-5eb518375bdf",
+      "source_headlines": [
+        "Tractor Maker AGCO Says Results to Be Impacted by Cyber Attack"
+      ],
+      "source_headline": "Tractor Maker AGCO Says Results to Be Impacted by Cyber Attack",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/tractor-maker-agco-says-results-to-be-impacted-by-cyber-attack",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-07T22:31:39Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T23:48:42Z",
+      "updated_at": "2026-12-07T23:48:42Z",
+      "decay_at": "2026-12-09T10:31:39Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294480,9 +294480,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 50,
     "side_counts": {
       "long": {
         "total_count": 275,
@@ -294490,9 +294490,9 @@
         "hidden_count": 25
       },
       "short": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -294511,6 +294511,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a2c438fb1595",
+        "idea_version": "IDEAV-4092aa08dd0b976d",
+        "idea_version_started_at": "2026-12-07T23:48:42Z",
+        "ticker": "AGCO",
+        "company": "AGCO Corporation",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A cyber attack has disrupted AGCO Corporation's operations, threatening immediate manufacturing and distribution bottlenecks that will impair near-term quarterly revenue and operating margins.",
+        "why_now": "Reported on December 7, 2026, as an active operational disruption with unquantified recovery timelines.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5eb518375bdf"
+        ],
+        "primary_source_event_id": "EVT-5eb518375bdf",
+        "source_headlines": [
+          "Tractor Maker AGCO Says Results to Be Impacted by Cyber Attack"
+        ],
+        "source_headline": "Tractor Maker AGCO Says Results to Be Impacted by Cyber Attack",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/tractor-maker-agco-says-results-to-be-impacted-by-cyber-attack",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-07T22:31:39Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-07T23:48:42Z",
+        "updated_at": "2026-12-07T23:48:42Z",
+        "decay_at": "2026-12-09T10:31:39Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T10:31:39Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-99a574f2e453",
         "idea_version": "IDEAV-23d93a97afe4b00a",
@@ -331519,87 +331592,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a5ec7bbbdbd2",
-        "idea_version": "IDEAV-ab5e698e0abc3ba9",
-        "idea_version_started_at": "2026-11-14T10:59:20Z",
-        "ticker": "SECUREKLOUD",
-        "company": "SecureKloud Technologies",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has officially disclosed defaults on interest and principal repayments to banks, signaling severe liquidity distress.",
-        "why_now": "The exchange filing regarding the default was made on November 14, 2026.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-15fb125dba74"
-        ],
-        "primary_source_event_id": "EVT-15fb125dba74",
-        "source_headlines": [
-          "SECUREKLOUD TECHNOLOGIES LIMITED: SECUREKLOUD TECHNOLOGIES LIMITED has informed the Exchange regarding 'Disclosure of defaults on payment of Interest/ Repayment of Principal Amount on Loans from Banks/ Financial Institutions.'."
-        ],
-        "source_headline": "SECUREKLOUD TECHNOLOGIES LIMITED: SECUREKLOUD TECHNOLOGIES LIMITED has informed the Exchange regarding 'Disclosure of defaults on payment of Interest/ Repayment of Principal Amount on Loans from Banks/ Financial Institutions.'.",
-        "source_url": "https://nsearchives.nseindia.com/corporate/SECURKLOUD_14112026131849_E37_IB_CC_default_SD.pdf",
-        "source_name": "BSE / NSE Exchange Filing",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-14T07:49:25Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-14T10:59:20Z",
-        "updated_at": "2026-11-14T10:59:20Z",
-        "decay_at": "2026-11-15T19:49:25Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3057,
-    "live_count": 54,
+    "live_count": 53,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331618,9 +331616,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 58316,
-    "news_picked_today": 907,
-    "news_dropped_today": 9837
+    "news_seen_today": 60525,
+    "news_picked_today": 912,
+    "news_dropped_today": 10288
   },
   "book_momentum": {
     "live_count": 8,
