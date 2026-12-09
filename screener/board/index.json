@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:13:50Z",
+  "generated_at": "2026-12-09T00:21:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -46,6 +46,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-016",
+      "headline": "Samsung shares fall after $14.5 billion Modexus buyout deal to expand AI cooling business",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/09/samsung-modexus-data-center-ai-cooling-.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:10:51Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung shares fell following the announcement of a $14.5 billion acquisition of Modexus.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung shares fell following the announcement of a $14.5 billion acquisition of Modexus.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Modexus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -198,6 +252,202 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-025",
+      "headline": "Torrent takes 49% of L&T’s Panipat unit",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/torrent-takes-49-of-lts-panipat-unit/articleshow/136576596.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:00:49Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Torrent Power is acquiring a 49% stake in L&T's Panipat unit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Torrent Power is acquiring a 49% stake in L&T's Panipat unit.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Torrent Power",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "L&T",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-022",
+      "headline": "Textron Inc. Announces Executive Chairman Retirement and Board Succession, Along with Principal Accounting Officer Transition",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/textron-inc-announces-executive-chairman-retirement-and-board-succession-along-principal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T23:59:47Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Textron announced the retirement of its Executive Chairman and a transition in its Principal Accounting Officer role.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Textron announced the retirement of its Executive Chairman and a transition in its Principal Accounting Officer role.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Textron",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-027",
+      "headline": "Former OpenAI COO Lightcap in Talks for $1.3 Billion Value for New Startup",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-08/former-openai-coo-lightcap-in-talks-for-1-3-billion-value-for-new-startup",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T23:46:49Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Former OpenAI COO is in talks for a $1.3 billion valuation for a new startup.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Former OpenAI COO is in talks for a $1.3 billion valuation for a new startup.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-024",
+      "headline": "GQG sells 3% in Adani Power for over 10,000 crore",
+      "headline_en": null,
+      "url": "https://timesofindia.indiatimes.com/business/india-business/gqg-sells-3-in-adani-power-for-over-10000-crore/articleshow/136576572.cms",
+      "source_name": "The Times of India (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T23:56:06Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "GQG Partners sold a 3% stake in Adani Power for over 10,000 crore rupees.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "GQG Partners sold a 3% stake in Adani Power for over 10,000 crore rupees.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Power",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-004",
       "headline": "REACH NEW HLDGS (08471): RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
       "headline_en": null,
@@ -291,6 +541,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-028",
+      "headline": "Russia Buys Chinese Deep-Sea Robots With Potential Military Use",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/russia-buys-chinese-deep-sea-robots-with-potential-military-use",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:01:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Russia is acquiring Chinese deep-sea robots with potential military applications, raising geopolitical risk concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Russia is acquiring Chinese deep-sea robots with potential military applications, raising geopolitical risk concerns.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -444,6 +737,109 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-023",
+      "headline": "DoorDash Instacart deal faces fresh scrutiny over grocery prices",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/doordash-instacart-deal-faces-fresh-scrutiny-over-grocery-prices",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "DoorDash and Instacart face increased regulatory scrutiny regarding grocery pricing practices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "DoorDash and Instacart face increased regulatory scrutiny regarding grocery pricing practices.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DoorDash",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Instacart",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-018",
+      "headline": "EXR: Letter to Shareholders [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.EXR?key=2924-03172781-6A1359712",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T00:09:05Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Elixir Energy issued a letter to shareholders regarding corporate updates.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "Elixir Energy issued a letter to shareholders regarding corporate updates.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Elixir Energy",
+          "ticker": "EXR",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-010",
       "headline": "CHINFMINING (01258): RENEWAL OF CONTINUING CONNECTED TRANSACTIONS AND NOTICE OF EXTRAORDINARY GENERAL MEETING",
       "headline_en": null,
@@ -488,6 +884,104 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-029",
+      "headline": "OpenAI appoints ex-vice president of LG as new head of S. Korean office",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261209002000320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:08:05Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "OpenAI appointed a former LG executive to lead its South Korean office, signaling expansion efforts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "OpenAI appointed a former LG executive to lead its South Korean office, signaling expansion efforts.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-021",
+      "headline": "CPI Aerostructures, Inc. Enters Into Interest Rate Swap Transaction",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/cpi-aerostructures-inc-enters-interest-rate-swap-transaction",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-08T23:59:56Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "CPI Aerostructures entered an interest rate swap to manage interest rate risk on its debt.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "CPI Aerostructures entered an interest rate swap to manage interest rate risk on its debt.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CPI Aerostructures",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -542,6 +1036,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-030",
+      "headline": "Amazon Tried to Stop SpaceX's 1 Million AI Satellites. The FCC Said Yes Anyway.",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/08/amazon-tried-to-stop-spacexs-1-million-ai-satellites-the-fcc-said-yes-anyway/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:05:02Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "FCC approved SpaceX's 1 million satellite constellation despite Amazon's opposition, strengthening competition in satellite broadband where Amazon's Project Kuiper is early-stage and not yet material to revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "FCC approved SpaceX's 1 million satellite constellation despite Amazon's opposition, strengthening competition in satellite broadband where Amazon's Project Kuiper is early-stage and not yet material to revenue.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon",
+          "ticker": "AMZN",
+          "listing_country": "US"
+        },
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-020",
+      "headline": "Christmas retail jobs in UK ‘could be at risk from employment reforms’",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/2026/dec/09/uk-christmas-retail-jobs-at-risk-employment-reforms",
+      "source_name": "The Guardian — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:01:52Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Proposed UK employment reforms may increase costs or reduce flexibility for retail employers during the peak Christmas season.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "Proposed UK employment reforms may increase costs or reduce flexibility for retail employers during the peak Christmas season.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-015",
       "headline": "GameStop's eBay Bet Got So Big It Could Be Treated Like an Investment Fund. Should Shareholders Worry?",
       "headline_en": null,
@@ -587,6 +1179,98 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-026",
+      "headline": "US Gasoline, Distillate Inventories See Huge Gains",
+      "headline_en": null,
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/US-Gasoline-Distillate-Inventories-See-Huge-Gains.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:12:26Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "US gasoline and distillate inventories saw significant gains, suggesting potential softening in demand or oversupply.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "US gasoline and distillate inventories saw significant gains, suggesting potential softening in demand or oversupply.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-019",
+      "headline": "Second Vesta 15MW Wind Turbine Blade Breaks Causing Investor Concern",
+      "headline_en": null,
+      "url": "https://maritime-executive.com/article/second-vesta-15mw-wind-turbine-blade-breaks-causing-investor-concern",
+      "source_name": "Maritime Executive",
+      "input_nature": "shipping_rate_move",
+      "found_at": "2026-12-09T00:06:38Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "A second failure of a 15MW wind turbine blade has raised operational and safety concerns for the manufacturer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 50,
+      "triage_reason": "A second failure of a 15MW wind turbine blade has raised operational and safety concerns for the manufacturer.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": -33,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "official_data",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vestas",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -728,6 +1412,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-017",
+      "headline": "Pentagon Warns of Economic Fallout If $1.5 Trillion Ask Denied",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/pentagon-warns-of-economic-fallout-if-1-5-trillion-ask-denied",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:05:16Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "The Pentagon warned of significant economic consequences if a $1.5 trillion funding request is not approved.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 43,
+      "triage_reason": "The Pentagon warned of significant economic consequences if a $1.5 trillion funding request is not approved.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -329932,7 +330659,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5822,
+    "inbox_unconsumed": 5837,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -329941,9 +330668,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 86,
-    "news_picked_today": 15,
-    "news_dropped_today": 71
+    "news_seen_today": 142,
+    "news_picked_today": 30,
+    "news_dropped_today": 112
   },
   "book_momentum": {
     "live_count": 8,
