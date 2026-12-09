@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T02:21:40Z",
+  "generated_at": "2026-12-09T02:30:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -77,6 +77,60 @@
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Modexus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-188",
+      "headline": "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/samsung-to-buy-modexus-for-14-5-billion-dollar-in-data-center-push-12437250#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T02:18:51Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung announced the acquisition of Modexus for $14.5 billion to expand its data center capabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung announced the acquisition of Modexus for $14.5 billion to expand its data center capabilities.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "multi_name",
         "source_tier_id": "news",
@@ -1906,55 +1960,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-042",
-      "headline": "Petco Health and Wellness Company, Inc. Reports Third Quarter 2026 Results",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/petco-health-and-wellness-company-inc-reports-third-quarter-2026-results",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:09:50Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Petco Health and Wellness Company, Inc. reported its third quarter 2026 financial results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Petco Health and Wellness Company, Inc. reported its third quarter 2026 financial results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Petco Health and Wellness Company, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287059,75 +287064,6 @@
   "handoffs": [],
   "ideas": [
     {
-      "idea_id": "IDEA-64b6fc5fd2e8",
-      "idea_version": "IDEAV-0672383c07d86137",
-      "idea_version_started_at": "2026-12-07T21:09:10Z",
-      "ticker": "BBAI",
-      "company": "BigBear.ai Holdings, Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has received a delisting notification from the NYSE, signaling severe financial distress and potential loss of liquidity.",
-      "why_now": "The filing was published on 2026-12-07.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 76,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1c4a318e041f"
-      ],
-      "primary_source_event_id": "EVT-1c4a318e041f",
-      "source_headlines": [
-        "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)"
-      ],
-      "source_headline": "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1836981/000087666126000997/0000876661-26-000997-index.htm",
-      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-07T14:21:44Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T21:09:10Z",
-      "updated_at": "2026-12-07T21:09:10Z",
-      "decay_at": "2026-12-09T02:21:44Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-bbe7656cdab8",
       "idea_version": "IDEAV-8c89f713abc026b1",
       "idea_version_started_at": "2026-12-07T21:09:10Z",
@@ -290619,6 +290555,75 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": false
+    },
+    {
+      "idea_id": "IDEA-64b6fc5fd2e8",
+      "idea_version": "IDEAV-0672383c07d86137",
+      "idea_version_started_at": "2026-12-07T21:09:10Z",
+      "ticker": "BBAI",
+      "company": "BigBear.ai Holdings, Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has received a delisting notification from the NYSE, signaling severe financial distress and potential loss of liquidity.",
+      "why_now": "The filing was published on 2026-12-07.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 76,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1c4a318e041f"
+      ],
+      "primary_source_event_id": "EVT-1c4a318e041f",
+      "source_headlines": [
+        "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)"
+      ],
+      "source_headline": "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1836981/000087666126000997/0000876661-26-000997-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-07T14:21:44Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T21:09:10Z",
+      "updated_at": "2026-12-07T21:09:10Z",
+      "decay_at": "2026-12-09T02:21:44Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     },
     {
       "idea_id": "IDEA-5f19e42d97dc",
@@ -294449,9 +294454,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -294459,9 +294464,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -294480,6 +294485,78 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-64b6fc5fd2e8",
+        "idea_version": "IDEAV-0672383c07d86137",
+        "idea_version_started_at": "2026-12-07T21:09:10Z",
+        "ticker": "BBAI",
+        "company": "BigBear.ai Holdings, Inc.",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has received a delisting notification from the NYSE, signaling severe financial distress and potential loss of liquidity.",
+        "why_now": "The filing was published on 2026-12-07.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 76,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-1c4a318e041f"
+        ],
+        "primary_source_event_id": "EVT-1c4a318e041f",
+        "source_headlines": [
+          "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)"
+        ],
+        "source_headline": "25-NSE - BigBear.ai Holdings, Inc. (0001836981) (Subject)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1836981/000087666126000997/0000876661-26-000997-index.htm",
+        "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-07T14:21:44Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-07T21:09:10Z",
+        "updated_at": "2026-12-07T21:09:10Z",
+        "decay_at": "2026-12-09T02:21:44Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T02:21:44Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-0ac5d784c64f",
         "idea_version": "IDEAV-29f1ee7450fd1b7e",
@@ -331496,87 +331573,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-0a9dc564d53d",
-        "idea_version": "IDEAV-7454750a932f998f",
-        "idea_version_started_at": "2026-11-13T22:25:38Z",
-        "ticker": "GPIL",
-        "company": "Godawari Power & Ispat",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a sharp 47.5% drop in Q2 profit while simultaneously committing to a massive ₹1,435 crore capital expenditure program that will likely strain cash flows in a declining earnings environment.",
-        "why_now": "The Q2 results and capex approval were announced on November 13, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7a0d500442ce"
-        ],
-        "primary_source_event_id": "EVT-7a0d500442ce",
-        "source_headlines": [
-          "Godawari Power & Ispat Q2 Results: Profit drops 47.5%; approves ₹1,435 crore capex"
-        ],
-        "source_headline": "Godawari Power & Ispat Q2 Results: Profit drops 47.5%; approves ₹1,435 crore capex",
-        "source_url": "https://www.cnbctv18.com/market/earnings/godawari-power-approves-rs-1435-crore-capex-20033790.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-13T16:52:40Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-13T22:25:38Z",
-        "updated_at": "2026-11-13T22:25:38Z",
-        "decay_at": "2026-11-15T04:52:40Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3049,
-    "live_count": 50,
+    "live_count": 49,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331595,9 +331597,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 866,
-    "news_picked_today": 211,
-    "news_dropped_today": 655
+    "news_seen_today": 928,
+    "news_picked_today": 224,
+    "news_dropped_today": 704
   },
   "book_momentum": {
     "live_count": 8,
