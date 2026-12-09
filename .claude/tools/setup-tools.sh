@@ -25,11 +25,12 @@ fi
 
 python_deps_ready() {
   [ -x "$VENV/bin/python" ] || return 1
-  "$VENV/bin/python" - <<'PY'
+  "$VENV/bin/python" -I - <<'PY'
 import openpyxl
 import pypdf
 import xlrd
 from striprtf.striprtf import rtf_to_text
+pypdf.PdfWriter().encrypt("", algorithm="AES-256-R5")
 PY
 }
 
@@ -41,7 +42,7 @@ if python_deps_ready >/dev/null 2>&1; then
 else
   [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
   PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_DEFAULT_TIMEOUT=15 \
-    "$VENV/bin/python" -m pip install --retries 1 -q -r "$DIR/requirements.txt"
+    "$VENV/bin/python" -I -m pip install --retries 1 -q -r "$DIR/requirements.txt"
   python_deps_ready || { echo "[setup-tools] python dependency verification failed" >&2; exit 1; }
   echo "[setup-tools] python deps installed and verified in $VENV"
 fi

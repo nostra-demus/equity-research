@@ -169,7 +169,9 @@ assert runtime.index("if ! reconcile_extractor_python_deps") > runtime.index("gi
 assert "matches a recently-failed deploy" in global_backoff
 assert runtime.index("matches a recently-failed deploy") < runtime.index("if ! reconcile_extractor_python_deps")
 for dependency in ("import openpyxl", "import pypdf", "import xlrd", "from striprtf.striprtf import rtf_to_text"):
-    assert dependency in setup
+    assert dependency in setup and dependency in preflight
+aes_probe = 'pypdf.PdfWriter().encrypt("", algorithm="AES-256-R5")'
+assert aes_probe in setup and aes_probe in preflight
 assert "if python_deps_ready" in setup
 assert 'if python_deps_ready >/dev/null 2>&1' in setup
 assert 'python_deps_ready || { echo "[setup-tools] python dependency verification failed"' in setup

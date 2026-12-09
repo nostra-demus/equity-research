@@ -5,5 +5,5 @@
 # .claude/tools/requirements.txt`. extract_pool.py auto-re-execs under that venv.
 xlrd>=2.0.1
 openpyxl>=3.1
-pypdf>=4.0  # [DD-16] pure-Python PDF text fallback when poppler/pdftotext is absent (no system dep)
+pypdf[crypto]>=4.0  # PDF page inspection and text extraction, including AES PDFs that open without a password
 striprtf>=0.0.29  # portable CIQ supplier/customer RTF table extraction (Linux + macOS)
