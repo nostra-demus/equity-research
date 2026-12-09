@@ -28,7 +28,8 @@
       "evidence": "Bunge maintained adjusted FY26 EPS guidance of $9.25–9.75. Q3 adjusted diluted EPS was $2.56 versus $2.27. The frozen $9.00–9.50 outcome range still governs forecast 1. [Bunge Q3 results, October 29, 2026, Outlook and earnings highlights](https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/epr09302026.htm)",
       "as_of": "2026-12-09",
       "forecast_index": 1,
-      "probability": 0.6
+      "probability": 60,
+      "frozen_probability_raw": 0.6
     },
     {
       "prediction": "Q2 FY2026 beats on the quarter but management does not raise the full-year guide.",
@@ -36,7 +37,8 @@
       "evidence": "Resolved and unchanged since the 2026-08-01 ad-hoc review: Q2 2026 beat (adjusted diluted EPS $2.00, GAAP diluted EPS $3.47, net income $678M on net sales of $24.04bn), but management DID raise the FY2026 adjusted EPS guide to $9.25-$9.75 from $9.00-$9.50 and lifted the Viterra cost-synergy target from $250M to $350M. The forecast's premise -- a beat without an extrapolated raise -- failed on the raise half. [Bunge Q2 2026 results, 2026-07-29]",
       "as_of": "2026-09-02",
       "forecast_index": 2,
-      "probability": 0.55
+      "probability": 55,
+      "frozen_probability_raw": 0.55
     },
     {
       "prediction": "FY2026 free cash flow turns positive / CFO-to-EBITDA recovers toward 70%.",
@@ -44,7 +46,8 @@
       "evidence": "Nine-month CFO was negative $2,302m. Subtracting $1,163m of capex gives negative $3,465m of free cash flow before dividends. Q4 would have to generate more than $3,465m after capex for full-year FCF to be positive. The ledger’s stronger positive-after-dividend confirmation also remains open. [Bunge Q3 2026 10-Q, filed October 29, cash flow statement, Notes 2, 13 and 15 and MD&A — Debt](https://www.sec.gov/Archives/edgar/data/1996862/000162828026068130/bg-20260930.htm)",
       "as_of": "2026-12-09",
       "forecast_index": 3,
-      "probability": 0.45
+      "probability": 45,
+      "frozen_probability_raw": 0.45
     },
     {
       "prediction": "At the indicative ~$123 price, BG's 12-month total return is negative (<=0%).",
@@ -52,7 +55,8 @@
       "evidence": "The December 8 quote is below the tracking anchor, but the twelve-month total-return horizon ends June 1, 2027. [ChartExchange, NYSE BG closing prices, May 29 and December 8, 2026, indicative/unverified](https://chartexchange.com/symbol/nyse-bg/historical/)",
       "as_of": "2026-12-09",
       "forecast_index": 4,
-      "probability": 0.6
+      "probability": 60,
+      "frozen_probability_raw": 0.6
     },
     {
       "prediction": "No Viterra goodwill impairment in FY2026.",
@@ -60,7 +64,8 @@
       "evidence": "Viterra’s final purchase allocation put goodwill at $2,880m. The $574m measurement-period increase to goodwill did not materially affect income and is distinct from an impairment. The FY26 annual test is still due. [Bunge Q3 2026 10-Q, filed October 29, cash flow statement, Notes 2, 13 and 15 and MD&A — Debt](https://www.sec.gov/Archives/edgar/data/1996862/000162828026068130/bg-20260930.htm)",
       "as_of": "2026-12-09",
       "forecast_index": 5,
-      "probability": 0.7
+      "probability": 70,
+      "frozen_probability_raw": 0.7
     },
     {
       "prediction": "No covenant breach and no downgrade out of investment grade in the next 12 months.",
@@ -68,7 +73,8 @@
       "evidence": "Bunge reported covenant compliance as of September 30. The $3.5bn revolver due in 2028 at decision time was subsequently extended to October 3, 2029. This removes one dated maturity from the original 2028 cluster; it does not remove the term loans or settle twelve months of credit risk. [Bunge Q3 2026 10-Q, filed October 29, cash flow statement, Notes 2, 13 and 15 and MD&A — Debt](https://www.sec.gov/Archives/edgar/data/1996862/000162828026068130/bg-20260930.htm)",
       "as_of": "2026-12-09",
       "forecast_index": 6,
-      "probability": 0.8
+      "probability": 80,
+      "frozen_probability_raw": 0.8
     }
   ],
   "catalyst_results": [
@@ -163,12 +169,14 @@
   "error_taxonomy": [],
   "lessons": [
     "Recheck full-year cash conversion against the dated guide and original fixed earnings threshold.",
-    "Tracking-price basis, no pool entry price. May 29 to December 8 raw price change from the earliest $123.35 anchor to $88.39 is -28.3421%; the S&P 500 price index moved -4.2609%, yielding -24.0812 percentage points of excess. ChartExchange reports $123.30 for May 29. Preserve the original $123.35 indicative anchor rather than silently replacing it. Excludes distributions and fees. Neither an executed return nor an exact 180-day interval. [ChartExchange, NYSE BG closing prices, May 29 and December 8, 2026, indicative/unverified](https://chartexchange.com/symbol/nyse-bg/historical/) [FRED SP500, daily USD price index, May 29, 2026](https://fred.stlouisfed.org/data/SP500) [Associated Press, December 8, 2026, S&P 500 closing level, indicative/unverified](https://apnews.com/article/6070d27fec8b7d8d78c399395771e57e)"
+    "Tracking-price basis, no pool entry price. May 29 to December 8 raw price change from the earliest $123.35 anchor to $88.39 is -28.3421%; the S&P 500 price index moved -4.2609%, yielding -24.0812 percentage points of excess. ChartExchange reports $123.30 for May 29. Preserve the original $123.35 indicative anchor rather than silently replacing it. Excludes distributions and fees. Neither an executed return nor an exact 180-day interval. [ChartExchange, NYSE BG closing prices, May 29 and December 8, 2026, indicative/unverified](https://chartexchange.com/symbol/nyse-bg/historical/) [FRED SP500, daily USD price index, May 29, 2026](https://fred.stlouisfed.org/data/SP500) [Associated Press, December 8, 2026, S&P 500 closing level, indicative/unverified](https://apnews.com/article/6070d27fec8b7d8d78c399395771e57e)",
+    "The frozen JSON stored all six probabilities on a 0–1 scale. The standing scale correction interprets 0.60, 0.55, 0.45, 0.60, 0.70 and 0.80 as 60%, 55%, 45%, 60%, 70% and 80%. [BG June 1 decision corrections, forecast_ledger[].probability scale_fix, checked December 9, 2026](../corrections.json)"
   ],
   "module_calibration_notes": {
     "earnings": "Q2 no-raise limb failed. Q3 retained the raised guide. [Bunge Q3 results, October 29, 2026, Outlook and earnings highlights](https://www.sec.gov/Archives/edgar/data/1996862/000162828026068051/epr09302026.htm)",
     "balance-sheet-survival": "Nine-month CFO was negative $2,302m. Subtracting $1,163m of capex gives negative $3,465m of free cash flow before dividends. Q4 would have to generate more than $3,465m after capex for full-year FCF to be positive. [Bunge Q3 2026 10-Q, filed October 29, cash flow statement, Notes 2, 13 and 15 and MD&A — Debt](https://www.sec.gov/Archives/edgar/data/1996862/000162828026068130/bg-20260930.htm)",
-    "decision_time": "June lacked a confirmed entry price. Retain that cap and the original conviction."
+    "decision_time": "June lacked a confirmed entry price. Retain that cap and the original conviction.",
+    "probability_basis": "The frozen JSON stored all six probabilities on a 0–1 scale. The standing scale correction interprets 0.60, 0.55, 0.45, 0.60, 0.70 and 0.80 as 60%, 55%, 45%, 60%, 70% and 80%. [BG June 1 decision corrections, forecast_ledger[].probability scale_fix, checked December 9, 2026](../corrections.json)"
   },
   "action_now": {
     "label": "Keep watching",
