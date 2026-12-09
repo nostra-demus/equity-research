@@ -1108,3 +1108,140 @@ def eval_bl_catalyst_timing_gate(decision, decision_date, catalyst_txt, confiden
             f"Rules cap it at 'Avoid' or 'Pair Trade / Hedge Required' until a dated, evidenced catalyst "
             f"exists (CLAUDE.md §17/§24; no edge-score bypass)")
     return violations
+
+
+# ── Check BS (§15 aggregates travel with their build — contingent-exposure aggregate) ─────────────
+# CLAUDE.md §15 ("aggregates travel with their build") requires that any total that becomes a headline
+# figure carry its itemised components and their sum wherever it is quoted — "a reader must be able to
+# rebuild the total from what the report shows them. A total nobody else can reconstruct reads as
+# invented even when it is not, and an aggregate that mixes bases overstates the exposure it claims to
+# size." It adds that components of different KINDS (a drawn balance and an undrawn facility limit, an
+# asset-side derecognition and a liability-side programme size, a stock and a flow) "may not be summed
+# into one number without stating the mixed basis and what each part is."
+#
+# This is the one §15 worked-example that, unlike its siblings — the driver-attribution residual
+# (RF-EARN-001/002 → check BE above), the Cost-of-Capital Reality Test (RF-VAL-003 → BD), the Sector
+# Cycle Reality Test (RF-VAL-001/002 → BB), matched-basis ratios (check BF, valuation_basis_checks.py)
+# — had NO mechanical tag and NO eval/finish-gate check: it lived only as prose in CLAUDE.md §15 and a
+# single row of frameworks/MODULE_PIPELINE.md ("Build dropped": `6.3bn factoring + 10.0bn bills +
+# 8.7bn supplier-finance ≈ 25bn` → `~25bn of factoring and supplier finance`). The natural home of the
+# failure is balance-sheet-survival/05_off-balance-sheet-and-contingencies.md Section 4's "Total
+# maximum / gross exposure" — a headline figure summed from components of genuinely different kinds
+# (securitization drawn balances, undrawn guarantee/LC limits, litigation claim ceilings). A fabricated
+# or mixed-basis gross-exposure total there feeds the stress test (06) and the survival read undetected.
+#
+# Detection mirrors BE exactly: 05 Section 4 emits RF-OBS-002 as a standalone tag line in ONE of two
+# sanctioned forms —
+#   "RF-OBS-002: gross contingent exposure reconciled — components {a} + {b} + ... = {total}, mixed-basis {yes|no}[ — {what each differing part is}]"
+#   "RF-OBS-002: gross contingent exposure not aggregated — {reason}"
+# Like BE (and unlike BB's conditional-trigger cap), Section 4 is a standard, always-present part of
+# every balance-sheet-survival run's REPORT STRUCTURE, so tag ABSENCE is itself a violation whenever
+# the specialist ran. The "not aggregated" form is the sanctioned escape (a single contingent item,
+# or no gross exposure disclosed) — never re-derived; this check does not judge whether a sum was
+# genuinely impossible, only that the specialist declared it and said why (the same restraint BD/BE
+# apply to whether THEIR trigger should have fired). The reconciled form carries its own addends and
+# total on ONE line, so — like BE — this check verifies the arithmetic itself (the addends must sum to
+# the stated total within a relative tolerance), directly targeting the §15 failure of a total that
+# "nobody else can reconstruct", and requires at least two addends (a one-component "build" is not a
+# build — use the escape). It also enforces the mixed-basis declaration: when the components mix kinds
+# (`mixed-basis yes`), §15 requires naming what each part is, so a non-empty basis note must follow.
+# What the check does NOT do: re-derive from Section 4's tables whether the declared addends match the
+# tabulated items (that is the verifier's/analyst's judgment, exactly as BE never re-reads the driver
+# table) — it checks the tag's own self-consistency, the mechanical consequence §11 requires be applied.
+#
+# Landing date: today (forward-looking; RF-OBS-002 did not exist in any agent file before this check
+# shipped, so no committed golden fixture could possibly emit it → every fixture is N/A → the suite
+# stays green, exactly as BB/BD/BE shipped).
+BS_DATE = "2026-12-09"
+CONTINGENT_AGG_TAG = "RF-OBS-002"  # off-balance-sheet 05 §4: gross contingent exposure build / escape
+BS_RECONCILE_REL_TOL = 0.015       # 1.5% of the stated total — independently-rounded addends' slack
+BS_RECONCILE_ABS_FLOOR = 0.5       # or this absolute floor, whichever is larger (tiny/zero totals)
+
+_BS_RECON_RE = re.compile(
+    r":\s*gross contingent exposure reconciled\s*[—–\-:]\s*"
+    r"components\s+(?P<expr>[-+0-9.,\s]+?)\s*=\s*(?P<total>-?[\d.,]+)\s*,\s*"
+    r"mixed-basis\s+(?P<mixed>yes|no)\b(?P<note>.*)$",
+    re.IGNORECASE,
+)
+_BS_NOT_AGG_RE = re.compile(
+    r":\s*gross contingent exposure not aggregated\s*[—–\-:]\s*(?P<reason>.*)$",
+    re.IGNORECASE,
+)
+
+
+def _bs_num(tok):
+    """Parse a single numeric token (commas stripped) to float, or None if it is not a finite number."""
+    try:
+        value = float(tok.replace(",", "").strip())
+    except (ValueError, AttributeError):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def eval_bs_contingent_exposure_aggregate_build(decision_date, obs_txt):
+    """Check BS: §15 aggregates travel with their build — the off-balance-sheet contingent-exposure
+    aggregate. Returns None (N/A — pre-gate, or 05_off-balance-sheet-and-contingencies.md absent), or a
+    list of violation strings (empty list = pass). Side-effect-free + module-level so eval.py selftest
+    can drive it. obs_txt: 05_off-balance-sheet-and-contingencies.md specialist text, or None."""
+    if not (isdate(decision_date) and decision_date >= BS_DATE):
+        return None  # forward-looking; pre-gate runs N/A
+    if obs_txt is None:
+        return None  # 05 specialist did not run — N/A
+    rests = _be_tag_line_rests(obs_txt, CONTINGENT_AGG_TAG)
+    filename = "05_off-balance-sheet-and-contingencies.md"
+    if not rests:
+        return [
+            f"{CONTINGENT_AGG_TAG} is absent from {filename} — Section 4's gross contingent-exposure total "
+            f"is a headline aggregate, so it must declare either its itemised build (addends and their sum) "
+            f"or that no aggregation was possible (CLAUDE.md §15 'aggregates travel with their build': a "
+            f"reader must be able to rebuild the total; a total nobody can reconstruct reads as invented)"]
+    if len(rests) != 1:
+        return [f"{CONTINGENT_AGG_TAG} in {filename} must have exactly one standalone declaration; found {len(rests)}"]
+    rest = rests[0]
+    not_agg = _BS_NOT_AGG_RE.fullmatch(rest)
+    if not_agg:
+        reason = not_agg.group("reason").lstrip(_NEG_LEADING_STRIP).strip()
+        if not reason:
+            return [
+                f"{CONTINGENT_AGG_TAG} in {filename} declares 'not aggregated' with no reason given — "
+                f"CLAUDE.md §15 requires stating why no build exists (e.g. a single contingent item, or no "
+                f"gross exposure disclosed), not a bare dodge"]
+        return []
+    match = _BS_RECON_RE.fullmatch(rest)
+    if not match:
+        return [
+            f"{CONTINGENT_AGG_TAG} in {filename} does not match either sanctioned form — "
+            f"'{CONTINGENT_AGG_TAG}: gross contingent exposure reconciled — components {{a}} + {{b}} + ... = "
+            f"{{total}}, mixed-basis {{yes|no}}[ — {{what each differing part is}}]' or "
+            f"'{CONTINGENT_AGG_TAG}: gross contingent exposure not aggregated — {{reason}}' — the build "
+            f"cannot be verified as stated (CLAUDE.md §15; §11: caps must be applied, never silently unverifiable)"]
+    addends = [_bs_num(tok) for tok in match.group("expr").split("+")]
+    if any(value is None for value in addends):
+        return [
+            f"{CONTINGENT_AGG_TAG} in {filename} lists a component that is not a finite number — every "
+            f"addend in the build must be numeric so the total can be rebuilt (CLAUDE.md §15)"]
+    if len(addends) < 2:
+        return [
+            f"{CONTINGENT_AGG_TAG} in {filename} lists only {len(addends)} component in the reconciled form — "
+            f"a one-component 'build' is not a build; use 'not aggregated — {{reason}}' when a single "
+            f"contingent item is disclosed (CLAUDE.md §15 'aggregates travel with their build')"]
+    total = _bs_num(match.group("total"))
+    if total is None:
+        return [f"{CONTINGENT_AGG_TAG} in {filename} requires a finite stated total"]
+    built = sum(addends)
+    tolerance = max(BS_RECONCILE_ABS_FLOOR, BS_RECONCILE_REL_TOL * abs(total))
+    if abs(built - total) > tolerance:
+        return [
+            f"{CONTINGENT_AGG_TAG} in {filename} states components summing to {built:g} but a stated total of "
+            f"{total:g}, which does not reconcile within {tolerance:g} ({BS_RECONCILE_REL_TOL*100:g}% of the "
+            f"total, or {BS_RECONCILE_ABS_FLOOR:g}) — the aggregate cannot be rebuilt from its parts "
+            f"(CLAUDE.md §15: a total nobody else can reconstruct reads as invented)"]
+    if match.group("mixed").lower() == "yes":
+        note = match.group("note").lstrip(" \t").lstrip(_NEG_LEADING_STRIP).strip()
+        if not note:
+            return [
+                f"{CONTINGENT_AGG_TAG} in {filename} declares 'mixed-basis yes' but names nothing — §15 forbids "
+                f"summing components of different kinds (a drawn balance and an undrawn limit, an asset-side and "
+                f"a liability-side figure, a stock and a flow) into one number 'without stating the mixed basis "
+                f"and what each part is'; add ' — {{what each differing part is}}'"]
+    return []  # empty list = pass — build reconciles and any mixed basis is named

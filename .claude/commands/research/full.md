@@ -769,6 +769,19 @@ viol.extend(svc.eval_bn_reverse_dcf_base_rate_unit(_live_date, _v05_txt) or [])
 _e02_txt = _read_orb("earnings", "02_*.md")
 _e03_txt = _read_orb("earnings", "03_*.md")
 viol.extend(rc.eval_be_driver_attribution_residual(_live_date, _e02_txt, _e03_txt) or [])
+# check BS — §15 aggregates travel with their build, off-balance-sheet contingent-exposure aggregate
+# (live pre-publish; mirrors eval.py check BS via scripts/rating_caps.py, same shared detection module
+# as BB/BE above). Mechanizes balance-sheet-survival/MODULE_RULES.md point 12 / 05 Section 4's rule
+# (CLAUDE.md §15 "aggregates travel with their build"): the headline "Total maximum / gross exposure" —
+# a sum of components of often-different kinds (a drawn securitization balance, an undrawn guarantee/LC
+# limit, a litigation claim ceiling) — must declare, as a standalone RF-OBS-002 tag, either its itemised
+# build (addends arithmetically verified here to sum to the stated total, with the mixed-basis named) or
+# a stated reason no aggregation was possible — never a bare total nobody can rebuild. Like BE, this is a
+# structural completeness check, not a conditional-trigger cap: tag absence itself is a violation whenever
+# 05 ran. `_bss05_txt` is reused by check AQ below (same file), avoiding a duplicate glob/read — mirroring
+# how `_bss_txt` is shared. Uses the same `_live_date` as BB/BE above, for the identical rerun reason.
+_bss05_txt = _read_orb("balance-sheet-survival", "05_*.md")
+viol.extend(rc.eval_bs_contingent_exposure_aggregate_build(_live_date, _bss05_txt) or [])
 # check AQ — §13 cross-module forensic-mosaic conviction cap (live pre-publish; mirrors eval.py check
 # AQ via scripts/rating_caps.py, same shared detection module as AC/AD/AE/AF above). Mechanizes
 # synthesizer.md Pre-Write Gate step 4B's "3+ distinct forensic tags across 2+ modules compound into
@@ -799,7 +812,7 @@ _aq_synth = {
 }
 _aq_spec = {
     "earnings": _read_orb("earnings", "06_*.md"),
-    "balance-sheet-survival": _read_orb("balance-sheet-survival", "05_*.md"),
+    "balance-sheet-survival": _bss05_txt,  # read above for check BS; same file, avoid a duplicate glob/read
     "management-governance": _mg_spec_combined_aq,
     "business-model": _bm_spec_combined_aq,
 }

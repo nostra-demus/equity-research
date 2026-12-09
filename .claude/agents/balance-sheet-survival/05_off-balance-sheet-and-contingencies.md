@@ -98,6 +98,11 @@ Use the company's own probability language (probable / reasonably possible / rem
 | Max exposure ÷ recognized | |
 | Max exposure ÷ total equity | |
 
+**Aggregates travel with their build (CLAUDE.md §15).** The "Total maximum / gross exposure" is a headline figure summed from the items in Sections 1–3 — and those items are often of genuinely different kinds (a securitization/factoring drawn balance, an undrawn guarantee or letter-of-credit limit, a litigation claim ceiling, a stock vs a flow). §15 forbids collapsing such components into one number "without stating the mixed basis and what each part is", and requires that "a reader must be able to rebuild the total from what the report shows them" — a total nobody can reconstruct reads as invented, and one that silently mixes bases overstates the exposure it claims to size. So emit the total's itemised build as a standalone literal line in ONE of two forms so the balance-sheet-survival synthesis, the stress test (`06`), and the eval harness can verify it mechanically (eval check BS, `scripts/rating_caps.py`):
+
+- `RF-OBS-002: gross contingent exposure reconciled — components {a} + {b} + ... = {total}, mixed-basis {yes|no}[ — {what each differing part is}]` — list each component figure as it appears in the tables above (same currency and scale) so the addends sum to the stated total; set `mixed-basis yes` and name the differing parts whenever the components are of different kinds (drawn vs undrawn, asset-side vs liability-side, stock vs flow), else `mixed-basis no`. At least two components — a one-item "build" is not a build.
+- `RF-OBS-002: gross contingent exposure not aggregated — {reason}` — the sanctioned escape when there is nothing to sum (a single contingent item disclosed, or no gross/maximum exposure disclosed at all). State the reason; never a bare dodge.
+
 ## 5. Contingency Read
 
 2–3 blunt sentences: the largest off-balance-sheet or contingent exposure, whether it is live, and what it would mean for solvency if it crystallized.
@@ -113,6 +118,7 @@ If the total maximum/gross exposure is materially larger than the recognized lia
 - [ ] The max-to-recognized and max-to-equity ratios are computed.
 - [ ] No exposures are invented; thin disclosure is flagged, not filled in.
 - [ ] If max exposure ÷ recognized > 3x (or ÷ equity > 15%) AND the matter is live, Section 5 emits `RF-OBS-001 (contingent-liability spike)` as a standalone line.
+- [ ] Section 4 emits `RF-OBS-002` as a standalone line — either the reconciled build (addends summing to the stated total, with the mixed-basis declaration) or a stated non-aggregation reason (CLAUDE.md §15 aggregates travel with their build).
 - [ ] No banned phrases.
 
 # CHAT CONFIRMATION
