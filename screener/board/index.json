@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T05:25:44Z",
+  "generated_at": "2026-12-09T05:36:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-274",
+      "headline": "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/gqg-partners-offloads-10153-crore-stake-in-adani-power-is-the-investment-giant-reversing-its-big-adani-bet",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T04:43:59Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "GQG Partners sold a stake worth ₹10,153 crore in Adani Power, signaling a potential shift in institutional sentiment toward the Adani group.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "GQG Partners sold a stake worth ₹10,153 crore in Adani Power, signaling a potential shift in institutional sentiment toward the Adani group.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Power",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1915,55 +1964,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-131",
-      "headline": "KKR-backed InCred Holdings IPO opens today: Should you subscribe to the ₹1,494.05 crore issue?",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/incred-holdings-ipo-subscription-opens-today-should-you-bid-gmp-price-band-issue-lot-size-20051015.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:29:29Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "InCred Holdings is launching an IPO valued at ₹1,494.05 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "InCred Holdings is launching an IPO valued at ₹1,494.05 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "InCred Holdings",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
