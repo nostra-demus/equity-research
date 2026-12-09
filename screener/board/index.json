@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T08:01:34Z",
+  "generated_at": "2026-12-09T08:10:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-324",
@@ -198,6 +198,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-403",
+      "headline": "G42 completes major milestone on $30bn AI campus",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/business/technology/g42-completes-major-milestone-on-30bn-ai-campus",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T07:24:27Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "G42 reached a milestone on a $30 billion AI campus project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "G42 reached a milestone on a $30 billion AI campus project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "G42",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-332",
       "headline": "TUI GROUP Q4 Profit, Revenues Drop; Lifts Dividend; Sees Growth In FY27",
       "headline_en": null,
@@ -244,6 +293,153 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-399",
+      "headline": "SpiceJet Financial Crisis Deepens As Employee Dues Mount To ₹450 Crore",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/spicejet-financial-crisis-deepens-as-employee-dues-mount-to-450-crore",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T07:03:14Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "SpiceJet faces mounting financial pressure with employee dues reaching 450 crore INR.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet faces mounting financial pressure with employee dues reaching 450 crore INR.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-424",
+      "headline": "Lundin Gold Approves Mine-To-Mill Expansion Plan",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/lundin-gold-approves-mine-mill-expansion-plan",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T06:26:46Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Lundin Gold approves a mine-to-mill expansion plan, indicating significant capital expenditure and potential production increase.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lundin Gold approves a mine-to-mill expansion plan, indicating significant capital expenditure and potential production increase.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lundin Gold",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-425",
+      "headline": "Citigroup To Meet FY26 View; Unveils Near-term, Medium-term Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/citigroup-meet-fy26-view-unveils-near-term-medium-term-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T06:24:01Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Citigroup to meet FY26 view and unveils outlook, providing forward-looking financial guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Citigroup to meet FY26 view and unveils outlook, providing forward-looking financial guidance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Citigroup",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -342,6 +538,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-450",
+      "headline": "Rio Tinto plans $2.9bn expansion of Utah copper mine",
+      "headline_en": null,
+      "url": "https://www.moneyweb.co.za/mineweb/rio-tinto-plans-2-9bn-expansion-of-utah-copper-mine/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T06:06:29Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Rio Tinto announced a $2.9 billion expansion project for its Utah copper mine.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rio Tinto announced a $2.9 billion expansion project for its Utah copper mine.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rio Tinto",
+          "ticker": "RIO",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1750,256 +1995,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-016",
-      "headline": "Samsung shares fall after $14.5 billion Modexus buyout deal to expand AI cooling business",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/09/samsung-modexus-data-center-ai-cooling-.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:10:51Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Samsung shares fell following the announcement of a $14.5 billion acquisition of Modexus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung shares fell following the announcement of a $14.5 billion acquisition of Modexus.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Modexus",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-060",
-      "headline": "삼성전자, 145억 달러에 美 모덱서스 인수",
-      "headline_en": "Samsung Electronics acquires US-based Modexus for $14.5 billion",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283230",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:02:50Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Samsung Electronics announced the acquisition of US-based Modexus for $14.5 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung Electronics announced the acquisition of US-based Modexus for $14.5 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-009",
-      "headline": "(LEAD) Samsung to buy U.S. HVAC firm Modexus Solutions for $14.46 bln",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261209001451320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:01:46Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Samsung is acquiring a U.S. firm for $14.46 billion, a major M&A transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung is acquiring a U.S. firm for $14.46 billion, a major M&A transaction.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-197",
-      "headline": "MEL: Bridgeport Sale Notice [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEL?key=2924-03172851-2A1716185",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-09T02:56:21Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The company announced a price-sensitive asset sale (Bridgeport), which is a material capital event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "The company announced a price-sensitive asset sale (Bridgeport), which is a material capital event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mercury NZ",
-          "ticker": "MEL",
-          "listing_country": "NZ"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-318",
-      "headline": "Aban Offshore Swings To ₹30.79 Crore Q2 Profit, Revenue Climbs 18% Despite Insolvency Challenges",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/aban-offshore-swings-to-3079-crore-q2-profit-revenue-climbs-18-despite-insolvency-challenges",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T05:37:07Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Aban Offshore reported a Q2 profit of ₹30.79 crore and 18% revenue growth despite ongoing insolvency challenges.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Aban Offshore reported a Q2 profit of ₹30.79 crore and 18% revenue growth despite ongoing insolvency challenges.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aban Offshore",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331626,9 +331621,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 33068,
-    "news_picked_today": 588,
-    "news_dropped_today": 6766
+    "news_seen_today": 33938,
+    "news_picked_today": 718,
+    "news_dropped_today": 7428
   },
   "book_momentum": {
     "live_count": 8,
