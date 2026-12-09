@@ -81,15 +81,14 @@ jobs:
       - name: Permanent-memory contracts, adapters, projection, baseline, and append-only guards
         run: |
           rc=0
-          shopt -s nullglob
-          for test in scripts/test_memory_*.py; do
-            echo "== $test =="
-            python3 "$test" || rc=1
-          done
-          python3 scripts/memory_baseline.py --check || rc=1
+          # Both the adapter test and doctor read the live Git history under deadlines.
+          adapter_test=scripts/test_memory_adapters.py
+          echo "== $adapter_test =="
+          python3 "$adapter_test" || rc=1
           # Keep wall time and validator results on every event. Full call tracing is expensive
           # on the growing ledger, so collect it on main pushes and debug runs.
-          python3 - <<'PYMEMORY' || rc=1
+          doctor_log="$RUNNER_TEMP/memory-doctor.log"
+          GIT_OPTIONAL_LOCKS=0 python3 -B - >"$doctor_log" 2>&1 <<'PYMEMORY' &
           import cProfile
           import os
           import json
@@ -139,6 +138,16 @@ jobs:
                       pass
           raise SystemExit(returned_status)
           PYMEMORY
+          doctor_pid=$!
+          shopt -s nullglob
+          for test in scripts/test_memory_*.py; do
+            [[ "$test" == "$adapter_test" ]] && continue
+            echo "== $test =="
+            python3 "$test" || rc=1
+          done
+          python3 scripts/memory_baseline.py --check || rc=1
+          wait "$doctor_pid" || rc=1
+          cat "$doctor_log" || rc=1
           python3 scripts/memory_playbook_drift.py --root . || rc=1
           python3 scripts/memory_resolver.py drill \
             --root . \
