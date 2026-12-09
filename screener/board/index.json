@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:48:50Z",
+  "generated_at": "2026-12-09T21:58:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -1081,6 +1081,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1109",
+      "headline": "Adobe Projects Sales That Miss Expectations on AI Competition",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/adobe-projects-sales-that-miss-expectations-on-ai-competition",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T21:10:58Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Adobe issued revenue guidance that missed analyst expectations due to AI competition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adobe issued revenue guidance that missed analyst expectations due to AI competition.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adobe",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1072",
       "headline": "Petco Stock Is in the Doghouse, Dropping 24% on Wednesday",
       "headline_en": null,
@@ -1922,60 +1972,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-947",
-      "headline": "The Ensign Group Announces Agreement to Acquire 38 Texas Skilled Nursing Facilities and Certain Ancillary Businesses from Cantex Continuing Care Network in $1.06 Billion Transaction",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/ensign-group-announces-agreement-acquire-38-texas-skilled-nursing-facilities-and-certain",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T15:38:38Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The Ensign Group to acquire 38 facilities for $1.06 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The Ensign Group to acquire 38 facilities for $1.06 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "The Ensign Group",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Cantex Continuing Care Network",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -289854,78 +289850,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c07fe9c5910d",
-      "idea_version": "IDEAV-e45e0e3e2462cb4d",
-      "idea_version_started_at": "2026-12-08T10:54:56Z",
-      "ticker": "03336",
-      "company": "Ju Teng International",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is the target of a voluntary conditional general cash offer by Lens Technology, providing a floor near the offer price.",
-      "why_now": "The filing on 2026-12-08 confirms the ongoing status of the pre-conditional offer.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-abce420ddfde"
-      ],
-      "primary_source_event_id": "EVT-abce420ddfde",
-      "source_headlines": [
-        "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)"
-      ],
-      "source_headline": "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800819.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T09:54:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T10:54:56Z",
-      "updated_at": "2026-12-08T10:54:56Z",
-      "decay_at": "2026-12-09T21:54:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-83400333f146",
       "idea_version": "IDEAV-4dccc8375f321566",
       "idea_version_started_at": "2026-12-09T02:20:27Z",
@@ -291407,6 +291331,78 @@
       "surfaced_at": "2026-12-08T01:44:00Z",
       "updated_at": "2026-12-08T10:54:56Z",
       "decay_at": "2026-12-09T19:32:17Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-c07fe9c5910d",
+      "idea_version": "IDEAV-e45e0e3e2462cb4d",
+      "idea_version_started_at": "2026-12-08T10:54:56Z",
+      "ticker": "03336",
+      "company": "Ju Teng International",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is the target of a voluntary conditional general cash offer by Lens Technology, providing a floor near the offer price.",
+      "why_now": "The filing on 2026-12-08 confirms the ongoing status of the pre-conditional offer.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-abce420ddfde"
+      ],
+      "primary_source_event_id": "EVT-abce420ddfde",
+      "source_headlines": [
+        "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)"
+      ],
+      "source_headline": "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800819.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T09:54:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T10:54:56Z",
+      "updated_at": "2026-12-08T10:54:56Z",
+      "decay_at": "2026-12-09T21:54:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294379,14 +294375,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 498,
-    "hidden_count": 58,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 280,
@@ -294410,6 +294406,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c07fe9c5910d",
+        "idea_version": "IDEAV-e45e0e3e2462cb4d",
+        "idea_version_started_at": "2026-12-08T10:54:56Z",
+        "ticker": "03336",
+        "company": "Ju Teng International",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is the target of a voluntary conditional general cash offer by Lens Technology, providing a floor near the offer price.",
+        "why_now": "The filing on 2026-12-08 confirms the ongoing status of the pre-conditional offer.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-abce420ddfde"
+        ],
+        "primary_source_event_id": "EVT-abce420ddfde",
+        "source_headlines": [
+          "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)"
+        ],
+        "source_headline": "JU TENG INTL (03336): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE PRE-CONDITIONAL VOLUNTARY CONDITIONAL GENERAL CASH OFFER BY CLSA LIMITED FOR AND ON BEHALF OF LENS TECHNOLOGY CO., LTD. TO ACQUIRE ALL THE ISSUED SHARES OF JU TENG INTERNATIONAL HOLDINGS LIMITED (OTHER THAN THOSE SHARES ALREADY OWNED OR AGREED TO BE ACQUIRED BY LENS TECHNOLOGY CO., LTD. AND PARTIES ACTING IN CONCERT WITH IT)",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1208/2026120800819.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T09:54:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T10:54:56Z",
+        "updated_at": "2026-12-08T10:54:56Z",
+        "decay_at": "2026-12-09T21:54:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T21:54:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b5da682bfe06",
         "idea_version": "IDEAV-f16e6f101f5a82f7",
@@ -328381,79 +328452,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-29b3246b56c4",
-        "idea_version": "IDEAV-7dce6ff99986dc94",
-        "idea_version_started_at": "2026-11-21T18:39:36Z",
-        "ticker": "ABNB",
-        "company": "Airbnb",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company announced a $12 billion share buyback program supported by a 35% free cash flow margin, which significantly increases earnings per share and signals management's confidence in capital allocation.",
-        "why_now": "The buyback authorization was announced on 2026-11-21 and is effective immediately.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5252841cf9f6"
-        ],
-        "primary_source_event_id": "EVT-5252841cf9f6",
-        "source_headlines": [
-          "Airbnb’s New $12 Billion Buyback Is Backed by a 35% Free Cash Flow Margin. Here’s What It Means for Shareholders."
-        ],
-        "source_headline": "Airbnb’s New $12 Billion Buyback Is Backed by a 35% Free Cash Flow Margin. Here’s What It Means for Shareholders.",
-        "source_url": "https://www.nasdaq.com/articles/airbnbs-new-12-billion-buyback-backed-35-free-cash-flow-margin-heres-what-it-means",
-        "source_name": "Nasdaq",
-        "materiality_max": 98,
-        "newest_source_at": "2026-11-21T18:15:15Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T18:24:30Z",
-        "updated_at": "2026-11-21T18:39:36Z",
-        "decay_at": "2026-11-23T06:15:15Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-8c8824be4bf4",
         "idea_version": "IDEAV-f5d21979e9ce9e67",
         "idea_version_started_at": "2026-11-21T15:29:06Z",
@@ -331503,7 +331501,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3068,
-    "live_count": 44,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331522,9 +331520,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 113694,
-    "news_picked_today": 2257,
-    "news_dropped_today": 18095
+    "news_seen_today": 114313,
+    "news_picked_today": 2277,
+    "news_dropped_today": 18243
   },
   "book_momentum": {
     "live_count": 8,
