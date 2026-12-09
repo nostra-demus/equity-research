@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T21:29:50Z",
+  "generated_at": "2026-12-09T21:48:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -1031,6 +1031,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1095",
+      "headline": "Broadcom’s Forecast Tops Estimates in Sign of Further AI Inroads",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/broadcom-s-forecast-tops-estimates-in-sign-of-further-ai-inroads",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T21:18:03Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Broadcom reported earnings and guidance that exceeded analyst estimates, driven by AI demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Broadcom reported earnings and guidance that exceeded analyst estimates, driven by AI demand.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broadcom",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1072",
       "headline": "Petco Stock Is in the Doghouse, Dropping 24% on Wednesday",
       "headline_en": null,
@@ -1926,55 +1976,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-983",
-      "headline": "Konecta, Lenders Discuss €130 Million New Money to Stay Afloat",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/konecta-lenders-discuss-130-million-new-money-to-stay-afloat",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T15:38:19Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Konecta is in negotiations for €130 million in new funding to avoid insolvency.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Konecta is in negotiations for €130 million in new funding to avoid insolvency.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Konecta",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -287639,76 +287640,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b5da682bfe06",
-      "idea_version": "IDEAV-f16e6f101f5a82f7",
-      "idea_version_started_at": "2026-12-08T12:46:12Z",
-      "ticker": "ADANIPOWER.NS",
-      "company": "Adani Power",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A major institutional investor (GQG) offloading a $1.35 billion stake creates a massive supply overhang that will pressure the stock price in the near term.",
-      "why_now": "The sale was reported today, December 8, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "liquidity_positioning",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-03343a163284"
-      ],
-      "primary_source_event_id": "EVT-03343a163284",
-      "source_headlines": [
-        "GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale"
-      ],
-      "source_headline": "GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-08/gqg-dumps-most-of-its-adani-power-shares-in-1-35-billion-india-sale",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T09:31:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T12:46:12Z",
-      "updated_at": "2026-12-08T12:46:12Z",
-      "decay_at": "2026-12-09T21:31:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-f60d317b461b",
       "idea_version": "IDEAV-4bbbb768cdcbfc13",
       "idea_version_started_at": "2026-12-09T20:46:20Z",
@@ -290488,6 +290419,76 @@
       "surfaced_at": "2026-12-07T02:03:44Z",
       "updated_at": "2026-12-07T02:03:44Z",
       "decay_at": "2026-12-08T13:22:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-b5da682bfe06",
+      "idea_version": "IDEAV-f16e6f101f5a82f7",
+      "idea_version_started_at": "2026-12-08T12:46:12Z",
+      "ticker": "ADANIPOWER.NS",
+      "company": "Adani Power",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major institutional investor (GQG) offloading a $1.35 billion stake creates a massive supply overhang that will pressure the stock price in the near term.",
+      "why_now": "The sale was reported today, December 8, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "liquidity_positioning",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-03343a163284"
+      ],
+      "primary_source_event_id": "EVT-03343a163284",
+      "source_headlines": [
+        "GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale"
+      ],
+      "source_headline": "GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-08/gqg-dumps-most-of-its-adani-power-shares-in-1-35-billion-india-sale",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T09:31:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T12:46:12Z",
+      "updated_at": "2026-12-08T12:46:12Z",
+      "decay_at": "2026-12-09T21:31:46Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -294378,9 +294379,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 498,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -294388,9 +294389,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       }
     },
     "retention": {
@@ -294409,6 +294410,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b5da682bfe06",
+        "idea_version": "IDEAV-f16e6f101f5a82f7",
+        "idea_version_started_at": "2026-12-08T12:46:12Z",
+        "ticker": "ADANIPOWER.NS",
+        "company": "Adani Power",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A major institutional investor (GQG) offloading a $1.35 billion stake creates a massive supply overhang that will pressure the stock price in the near term.",
+        "why_now": "The sale was reported today, December 8, 2026.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "liquidity_positioning",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-03343a163284"
+        ],
+        "primary_source_event_id": "EVT-03343a163284",
+        "source_headlines": [
+          "GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale"
+        ],
+        "source_headline": "GQG Dumps Most of Its Adani Power Shares in $1.35 Billion India Sale",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-08/gqg-dumps-most-of-its-adani-power-shares-in-1-35-billion-india-sale",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T09:31:46Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T12:46:12Z",
+        "updated_at": "2026-12-08T12:46:12Z",
+        "decay_at": "2026-12-09T21:31:46Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-09T21:31:46Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-059f9d498e86",
         "idea_version": "IDEAV-ba55319e0fbff725",
@@ -331424,91 +331498,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-e6f803a425f0",
-        "idea_version": "IDEAV-f4cfcae397bde284",
-        "idea_version_started_at": "2026-11-15T03:29:20Z",
-        "ticker": "SPCE",
-        "company": "Space Exploration Technologies Corp.",
-        "exchange": null,
-        "direction": "short",
-        "pair_with": null,
-        "reason": "SpaceX faces accusations of lying about Starshield restrictions and criticism over its Starship program's operational success, suggesting potential regulatory or political headwinds.",
-        "why_now": "Recent events include a successful Starship catch and ongoing political commentary from Zelenskyy, creating immediate uncertainty.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 10,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a02b6184eaaa",
-          "EVT-e72e67fedeba",
-          "EVT-d1c8e5bbe6b6"
-        ],
-        "primary_source_event_id": "EVT-a02b6184eaaa",
-        "source_headlines": [
-          "HD Hyundai launches 600-ton autonomous vessel with US defense firm Anduril",
-          "Zelenskyy accuses Musk’s SpaceX of lying about restrictions for Starshield, says curbs more ‘political’ than ‘technical’",
-          "SpaceX makes history with successful rocket catch in Texas"
-        ],
-        "source_headline": "HD Hyundai launches 600-ton autonomous vessel with US defense firm Anduril",
-        "source_url": "https://www.koreaherald.com/article/10936725",
-        "source_name": "The Korea Herald — Business",
-        "materiality_max": 82,
-        "newest_source_at": "2026-11-15T03:02:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T03:29:20Z",
-        "updated_at": "2026-11-15T03:29:20Z",
-        "decay_at": "2026-11-16T15:02:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3068,
-    "live_count": 45,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -331527,9 +331522,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 112982,
-    "news_picked_today": 2240,
-    "news_dropped_today": 17848
+    "news_seen_today": 113694,
+    "news_picked_today": 2257,
+    "news_dropped_today": 18095
   },
   "book_momentum": {
     "live_count": 8,
