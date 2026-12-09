@@ -1,0 +1,79 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-09T07:47:01Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-5efadd64af04",
+    "idea_version": "IDEAV-b8a7978434ad4c73",
+    "idea_version_started_at": "2026-12-06T07:42:25Z",
+    "ticker": "8306",
+    "company": "Mitsubishi UFJ Financial Group",
+    "exchange": "TSE",
+    "ticker_verified": false,
+    "listing_verified": false,
+    "liquidity_verified": false,
+    "listing_verification_source": null,
+    "direction": "long",
+    "pair_with": null,
+    "reason": "Higher interest rates in Japan improve net interest margins for major domestic banks, directly benefiting their core lending profitability.",
+    "why_now": "The Bank of Japan is reportedly set to raise rates to 1.5% as of December 6, 2026.",
+    "conviction": 65,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 45,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 21,
+      "specificity": 7,
+      "timing": 10,
+      "expression": 0,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "watch_only",
+    "missing_checks": [
+      "verified listed ticker",
+      "verified listing",
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "sector_cycle",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-d6603fded1e6"
+    ],
+    "primary_source_event_id": "EVT-d6603fded1e6",
+    "source_headlines": [
+      "BOJ set for 3rd rate hike this year, to 1.5%: sources"
+    ],
+    "source_headline": "BOJ set for 3rd rate hike this year, to 1.5%: sources",
+    "source_url": "https://mainichi.jp/english/articles/20261206/p2g/00m/0bu/024000c",
+    "source_name": "The Mainichi",
+    "materiality_max": 92,
+    "newest_source_at": "2026-12-06T07:17:10Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-06T07:42:25Z",
+    "updated_at": "2026-12-06T07:42:25Z",
+    "decay_at": "2026-12-07T19:17:10Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

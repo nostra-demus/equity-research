@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T07:45:57Z",
+  "generated_at": "2026-12-09T07:47:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-324",
@@ -288990,6 +288990,150 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ae978dc55935",
+      "idea_version": "IDEAV-d5ada1e795cd102c",
+      "idea_version_started_at": "2026-12-09T07:46:40Z",
+      "ticker": "TZL",
+      "company": "TZL",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has issued a price-sensitive update regarding its administration status, indicating severe liquidity distress and potential equity wipeout.",
+      "why_now": "The administration update was filed today, December 9, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-485761cfb7bf"
+      ],
+      "primary_source_event_id": "EVT-485761cfb7bf",
+      "source_headlines": [
+        "TZL: Administration Update [price-sensitive]"
+      ],
+      "source_headline": "TZL: Administration Update [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TZL?key=2924-03172944-2A1716233",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T06:23:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T07:46:40Z",
+      "updated_at": "2026-12-09T07:46:40Z",
+      "decay_at": "2026-12-10T18:23:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d2e6aafde25e",
+      "idea_version": "IDEAV-662bcea132cd0478",
+      "idea_version_started_at": "2026-12-09T07:46:40Z",
+      "ticker": "PAH3",
+      "company": "Porsche Automobil Holding SE",
+      "exchange": "XETRA",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Porsche Automobil Holding's earnings are highly sensitive to Volkswagen's performance due to its significant stake, and the downward revision in guidance signals deteriorating cash flow expectations.",
+      "why_now": "The guidance revision was announced today, December 9, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d1cd6c865c1b"
+      ],
+      "primary_source_event_id": "EVT-d1cd6c865c1b",
+      "source_headlines": [
+        "Porsche Automobil Revises FY26 Earnings View In Line With Volkswagen's Update"
+      ],
+      "source_headline": "Porsche Automobil Revises FY26 Earnings View In Line With Volkswagen's Update",
+      "source_url": "https://www.nasdaq.com/articles/porsche-automobil-revises-fy26-earnings-view-line-volkswagens-update",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T05:17:22Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T07:46:40Z",
+      "updated_at": "2026-12-09T07:46:40Z",
+      "decay_at": "2026-12-10T17:17:22Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-04ff478f1d78",
       "idea_version": "IDEAV-3348ef6630d5d8de",
       "idea_version_started_at": "2026-12-09T06:52:00Z",
@@ -293965,78 +294109,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-5efadd64af04",
-      "idea_version": "IDEAV-b8a7978434ad4c73",
-      "idea_version_started_at": "2026-12-06T07:42:25Z",
-      "ticker": "8306",
-      "company": "Mitsubishi UFJ Financial Group",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Higher interest rates in Japan improve net interest margins for major domestic banks, directly benefiting their core lending profitability.",
-      "why_now": "The Bank of Japan is reportedly set to raise rates to 1.5% as of December 6, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "sector_cycle",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d6603fded1e6"
-      ],
-      "primary_source_event_id": "EVT-d6603fded1e6",
-      "source_headlines": [
-        "BOJ set for 3rd rate hike this year, to 1.5%: sources"
-      ],
-      "source_headline": "BOJ set for 3rd rate hike this year, to 1.5%: sources",
-      "source_url": "https://mainichi.jp/english/articles/20261206/p2g/00m/0bu/024000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-06T07:17:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T07:42:25Z",
-      "updated_at": "2026-12-06T07:42:25Z",
-      "decay_at": "2026-12-07T19:17:10Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-661a368ec8c5",
       "idea_version": "IDEAV-ebd281843a511961",
       "idea_version_started_at": "2026-12-07T04:04:19Z",
@@ -294405,14 +294477,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 545,
     "shown_count": 498,
-    "hidden_count": 48,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 24
       },
       "short": {
         "total_count": 273,
@@ -294422,11 +294494,11 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2454,
+      "evicted_count": 2455,
       "oldest_retained_at": "2026-11-14T06:43:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1544,
+          "evicted_count": 1545,
           "oldest_retained_at": "2026-11-16T22:06:00Z"
         },
         "short": {
@@ -298032,8 +298104,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-07T19:17:10Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-09T07:47:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -331526,8 +331598,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3055,
-    "live_count": 54,
+    "surfaced_total": 3057,
+    "live_count": 56,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
