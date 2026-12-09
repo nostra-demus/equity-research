@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T10:02:46Z",
+  "generated_at": "2026-12-09T10:06:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-456",
@@ -198,6 +198,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-514",
+      "headline": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/earnings/nexans-to-buy-cable-maker-viakable-in-4-4-billion-deal-365c306a?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T09:41:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Nexans shares fell following the announcement of a $4.4 billion acquisition, reflecting market concern over the deal size or terms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nexans shares fell following the announcement of a $4.4 billion acquisition, reflecting market concern over the deal size or terms.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nexans",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-515",
+      "headline": "Samsung Electronics To Buy U.S. Data Center Cooling Company For $14.5 Billion",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/yessarrosendar/2026/12/09/samsung-electronics-to-buy-us-data-center-cooling-company-for-145-billion/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T09:25:03Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung Electronics is acquiring a data center cooling company for $14.5 billion, a significant capital allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung Electronics is acquiring a data center cooling company for $14.5 billion, a significant capital allocation.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-319",
       "headline": "‎Kingdom Holding sells 4.3% stake in Four Seasons for SAR1.76 B",
       "headline_en": null,
@@ -239,60 +337,6 @@
           "name": "Kingdom Holding",
           "ticker": null,
           "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-463",
-      "headline": "Nexans to Buy Cable Maker Viakable in $4.4 Billion Deal",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/earnings/nexans-to-buy-cable-maker-viakable-in-4-4-billion-deal-365c306a?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T08:37:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Nexans to acquire cable maker Viakable for $4.4 billion, a confirmed material M&A transaction affecting capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nexans to acquire cable maker Viakable for $4.4 billion, a confirmed material M&A transaction affecting capital structure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nexans",
-          "ticker": null,
-          "listing_country": "FR"
-        },
-        {
-          "name": "Viakable",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -1958,60 +2002,6 @@
           "name": "Samsung",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-125",
-      "headline": "Samsung to buy Modexus Solutions for US$14.5 billion in AI data centre bets",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/samsung-buy-modexus-solutions-us14-5-billion-ai-data-centre-bets",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:25:25Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Samsung announced the acquisition of Modexus Solutions for US$14.5 billion to expand AI data center capabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung announced the acquisition of Modexus Solutions for US$14.5 billion to expand AI data center capabilities.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Modexus Solutions",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -331638,9 +331628,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 49932,
-    "news_picked_today": 873,
-    "news_dropped_today": 9151
+    "news_seen_today": 50489,
+    "news_picked_today": 884,
+    "news_dropped_today": 9164
   },
   "book_momentum": {
     "live_count": 8,
