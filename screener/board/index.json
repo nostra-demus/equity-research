@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T01:28:26Z",
+  "generated_at": "2026-12-09T01:37:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -51,6 +51,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-125",
+      "headline": "Samsung to buy Modexus Solutions for US$14.5 billion in AI data centre bets",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/telcos-media-tech/samsung-buy-modexus-solutions-us14-5-billion-ai-data-centre-bets",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T01:25:25Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung announced the acquisition of Modexus Solutions for US$14.5 billion to expand AI data center capabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung announced the acquisition of Modexus Solutions for US$14.5 billion to expand AI data center capabilities.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Modexus Solutions",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-109",
       "headline": "Popular women's clothing retailer shuts down 202 stores, reveals what's next",
       "headline_en": null,
@@ -89,6 +143,55 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-123",
+      "headline": "Broadridge Financial Solutions, Inc. Targets Fiscal Year 2027-2029 Growth and Raises Fiscal Year 2027 Guidance",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/broadridge-financial-solutions-inc-targets-fiscal-year-2027-2029-growth-and-raises-fiscal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T00:58:56Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Broadridge raised its fiscal year 2027 guidance and provided growth targets for 2027-2029.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Broadridge raised its fiscal year 2027 guidance and provided growth targets for 2027-2029.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broadridge Financial Solutions",
+          "ticker": "BR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -588,6 +691,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-131",
+      "headline": "KKR-backed InCred Holdings IPO opens today: Should you subscribe to the ₹1,494.05 crore issue?",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/incred-holdings-ipo-subscription-opens-today-should-you-bid-gmp-price-band-issue-lot-size-20051015.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T01:29:29Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "InCred Holdings is launching an IPO valued at ₹1,494.05 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "InCred Holdings is launching an IPO valued at ₹1,494.05 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "InCred Holdings",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1761,20 +1913,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261209-085",
-      "headline": "Why Boeing Can’t Make Wings Fast Enough to Keep Up With 737 MAX Orders",
+      "inbox_id": "INB-20261209-124",
+      "headline": "Nvidia Rushes to File 10-Q With Key Fundraising Tool at Risk",
       "headline_en": null,
-      "url": "https://www.wsj.com/business/airlines/why-boeing-cant-make-wings-fast-enough-to-keep-up-with-737-max-orders-cbcd3550?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/nvidia-rushes-to-file-10-q-with-key-fundraising-tool-at-risk",
+      "source_name": "Bloomberg",
       "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:00:00Z",
+      "found_at": "2026-12-09T01:22:46Z",
       "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Boeing is facing production bottlenecks that hinder its ability to fulfill 737 MAX orders, impacting delivery timelines and revenue recognition.",
+      "prelim_note": "Nvidia is rushing to file a 10-Q with a key fundraising tool at risk, indicating potential operational or compliance pressure.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 85,
-      "triage_reason": "Boeing is facing production bottlenecks that hinder its ability to fulfill 737 MAX orders, impacting delivery timelines and revenue recognition.",
+      "triage_reason": "Nvidia is rushing to file a 10-Q with a key fundraising tool at risk, indicating potential operational or compliance pressure.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 65,
@@ -1799,159 +1951,12 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Boeing",
-          "ticker": null,
+          "name": "Nvidia",
+          "ticker": "NVDA",
           "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-096",
-      "headline": "First Trust High Yield Opportunities 2027 Term Fund Board Approves Conversion into an ETF",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/first-trust-high-yield-opportunities-2027-term-fund-board-approves-conversion-etf",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:48:52Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The board approved a conversion into an ETF, which is a significant structural change for the fund.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The board approved a conversion into an ETF, which is a significant structural change for the fund.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "First Trust High Yield Opportunities 2027 Term Fund",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-007",
-      "headline": "Ford CEO admitted quality isn't fixed, and recall count agrees",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/automotive/ford-ceo-admitted-quality-isnt-fixed-and-recall-count-agrees",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:03:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Persistent quality issues and high recall counts negatively impact management credibility and operational costs.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Persistent quality issues and high recall counts negatively impact management credibility and operational costs.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ford",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-112",
-      "headline": "NextDC flips on 22-metre power poles after fierce community backlash",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/infrastructure/nextdc-flips-on-22-metre-power-poles-after-fierce-community-backlash-20261209-p61kxk?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:14:31Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "NextDC is forced to alter infrastructure plans due to community backlash, likely increasing project costs.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "NextDC is forced to alter infrastructure plans due to community backlash, likely increasing project costs.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDC",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
