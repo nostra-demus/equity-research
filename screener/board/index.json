@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-09T10:36:26Z",
+  "generated_at": "2026-12-09T11:08:21Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-538",
+      "headline": "DADI INTL GROUP (08130): CANCELLATION OF LISTING AND CHANGE OF PRINCIPAL PLACE OF BUSINESS IN HONG KONG",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1209/2026120900833.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T10:11:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Company's Hong Kong stock exchange listing is being cancelled and principal place of business relocated, removing market access and disrupting the existing shareholder base in a planned strategic repositioning.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company's Hong Kong stock exchange listing is being cancelled and principal place of business relocated, removing market access and disrupting the existing shareholder base in a planned strategic repositioning.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DADI INTL GROUP",
+          "ticker": "08130",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-537",
       "headline": "QEEKA HOME (01739): (1) POSSIBLE VERY SUBSTANTIAL DISPOSAL IN RELATION TO DISPOSAL OF SEAGULL SHARES; AND (2) NOTICE OF EXTRAORDINARY GENERAL MEETING",
@@ -1952,49 +2001,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-212",
-      "headline": "Saudi confirms Houthi missile attack on Kingdom Tower in Riyadh, 13 injured",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/saudi-kingdom-tower-damaged-in-suspected-houthi-attack-as-strikes-on-riyadh-escalate-20050142.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T03:20:08Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Confirmed missile attack on Riyadh infrastructure confirms a major regional security escalation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Confirmed missile attack on Riyadh infrastructure confirms a major regional security escalation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331616,9 +331622,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 60525,
-    "news_picked_today": 912,
-    "news_dropped_today": 10288
+    "news_seen_today": 67226,
+    "news_picked_today": 915,
+    "news_dropped_today": 11701
   },
   "book_momentum": {
     "live_count": 8,
