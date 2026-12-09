@@ -62,6 +62,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Keep full ancestry for blame and immutable baseline checks. Defer large historical
+          # exports until requested; checkout still fetches every blob in the tested revision.
+          filter: blob:limit=9m
 
       - name: Set up Python
         uses: actions/setup-python@v5
