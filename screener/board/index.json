@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:43:12Z",
+  "generated_at": "2026-12-09T17:47:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-775",
@@ -1030,6 +1030,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1034",
+      "headline": "Coal India bags Rs 8,000-cr order for 975-MW solar project with battery storage in Rajasthan",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/industry/renewables/coal-india-bags-rs-8000-cr-order-for-975-mw-solar-project-with-battery-storage-in-rajasthan/articleshow/136600490.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T17:06:17Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Coal India secured a significant Rs 8,000-crore order for a 975-MW solar project, representing a major diversification and revenue-generating contract.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Coal India secured a significant Rs 8,000-crore order for a 975-MW solar project, representing a major diversification and revenue-generating contract.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coal India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1002",
       "headline": "Boeing supplier raises $960M, plans engineering platform buildout",
       "headline_en": null,
@@ -1522,55 +1572,6 @@
           "name": "AeroVironment",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-978",
-      "headline": "Coal India wins ₹8,000 crore solar-plus-storage project in Rajasthan",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/energy/coal-india-wins-rs-8000-crore-solar-plus-storage-project-in-rajasthan-20051671.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T15:21:42Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Coal India secured a major solar-plus-storage project worth ₹8,000 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Coal India secured a major solar-plus-storage project worth ₹8,000 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Coal India",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -331380,9 +331381,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 110060,
-    "news_picked_today": 1858,
-    "news_dropped_today": 15999
+    "news_seen_today": 110127,
+    "news_picked_today": 1876,
+    "news_dropped_today": 16048
   },
   "book_momentum": {
     "live_count": 8,
