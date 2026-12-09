@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T23:02:50Z",
+  "generated_at": "2026-12-09T23:11:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-1119",
@@ -1340,6 +1340,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-1179",
+      "headline": "HUB Cyber Security Announces Non-Binding Letter of Intent for Proposed $350 Million Business Combination with Brazilian Transition Metals, Owner of the Falcon Rare Earth Elements and Titanium Project in Brazil",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hub-cyber-security-announces-non-binding-letter-intent-proposed-350-million-business",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T21:19:16Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "HUB Cyber Security announced a proposed $350 million business combination.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "HUB Cyber Security announced a proposed $350 million business combination.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HUB Cyber Security",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-1095",
       "headline": "Broadcom’s Forecast Tops Estimates in Sign of Further AI Inroads",
       "headline_en": null,
@@ -1424,6 +1473,55 @@
       },
       "event_types": [
         "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adobe",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-1188",
+      "headline": "Adobe Projects Sales That Miss Expectation on AI Competition",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/adobe-projects-sales-that-miss-expectations-on-ai-competition",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T21:10:58Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Adobe issued revenue guidance that missed expectations due to competition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adobe issued revenue guidance that missed expectations due to competition.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
         "guidance_change"
       ],
       "issuer_linkage": "primary",
@@ -1877,105 +1975,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-999",
-      "headline": "Nu Skin's 30-Year Wall Street Run to End With $320 Million Buyout",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/m-a/26/12/64004080/nu-skins-30-year-wall-street-run-to-end-with-320-million-buyout",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T17:12:38Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Nu Skin Enterprises is being taken private in a $320 million buyout.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nu Skin Enterprises is being taken private in a $320 million buyout.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nu Skin Enterprises",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-1034",
-      "headline": "Coal India bags Rs 8,000-cr order for 975-MW solar project with battery storage in Rajasthan",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/renewables/coal-india-bags-rs-8000-cr-order-for-975-mw-solar-project-with-battery-storage-in-rajasthan/articleshow/136600490.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T17:06:17Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Coal India secured a significant Rs 8,000-crore order for a 975-MW solar project, representing a major diversification and revenue-generating contract.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Coal India secured a significant Rs 8,000-crore order for a 975-MW solar project, representing a major diversification and revenue-generating contract.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Coal India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331595,9 +331594,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 118842,
-    "news_picked_today": 2427,
-    "news_dropped_today": 19173
+    "news_seen_today": 119300,
+    "news_picked_today": 2455,
+    "news_dropped_today": 19241
   },
   "book_momentum": {
     "live_count": 8,
