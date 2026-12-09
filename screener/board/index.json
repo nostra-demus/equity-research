@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-09T09:19:37Z",
+  "generated_at": "2026-12-09T09:31:34Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261209-456",
+      "headline": "FAMEGLOW (03774): JOINT ANNOUNCEMENT DESPATCH OF COMPOSITE DOCUMENT RELATING TO UNCONDITIONAL MANDATORY CASH OFFER BY OCTAL CAPITAL LIMITED AND GET NICE SECURITIES LIMITED FOR AND ON BEHALF OF SHENG ZHAN INTERNATIONAL LIMITED TO ACQUIRE ALL THE ISSUED SHARES OF FAMEGLOW HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED BY THE OFFEROR, MR. MAN AND PARTIES ACTING IN CONCERT WITH ANY OF THEM)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120900334.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-09T08:32:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Unconditional mandatory cash offer by SHENG ZHAN INTERNATIONAL LIMITED (via OCTAL CAPITAL and GET NICE SECURITIES) to acquire all issued shares of FAMEGLOW; capital structure event with unknown offer terms relative to current valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Unconditional mandatory cash offer by SHENG ZHAN INTERNATIONAL LIMITED (via OCTAL CAPITAL and GET NICE SECURITIES) to acquire all issued shares of FAMEGLOW; capital structure event with unknown offer terms relative to current valuation.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "FAMEGLOW HOLDINGS LIMITED",
+          "ticker": "03774",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261209-324",
       "headline": "TZL: Administration Update [price-sensitive]",
@@ -193,6 +242,116 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-463",
+      "headline": "Nexans to Buy Cable Maker Viakable in $4.4 Billion Deal",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/earnings/nexans-to-buy-cable-maker-viakable-in-4-4-billion-deal-365c306a?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T08:37:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Nexans to acquire cable maker Viakable for $4.4 billion, a confirmed material M&A transaction affecting capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nexans to acquire cable maker Viakable for $4.4 billion, a confirmed material M&A transaction affecting capital structure.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nexans",
+          "ticker": null,
+          "listing_country": "FR"
+        },
+        {
+          "name": "Viakable",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-472",
+      "headline": "Samsung to Buy Modexus for $14.5 Billion in AI Infrastructure Push",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/samsung-to-buy-modexus-solutions-9bd09d37?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T08:14:00Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung acquires Modexus for $14.5 billion to expand AI infrastructure capacity, materially redirecting capital allocation into a high-growth segment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung acquires Modexus for $14.5 billion to expand AI infrastructure capacity, materially redirecting capital allocation into a high-growth segment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna",
+        "capex",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": "005930.KS",
+          "listing_country": "KR"
+        },
+        {
+          "name": "Modexus",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1850,158 +2009,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-121",
-      "headline": "Philippines’ Vista Land Bonds Halted Pending Payment Disclosure",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/philippines-vista-land-bonds-halted-pending-payment-disclosure",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:48:57Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Vista Land bonds halted pending payment disclosure, indicating potential default or liquidity distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vista Land bonds halted pending payment disclosure, indicating potential default or liquidity distress.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vista Land",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-079",
-      "headline": "Gorilla Seeks $1.7 Billion Loan for Nvidia-Backed India AI Hub",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/gorilla-seeks-1-7-billion-loan-for-nvidia-backed-india-ai-hub",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:43:48Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Gorilla is seeking a 1.7 billion USD loan to fund an Nvidia-backed AI hub in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Gorilla is seeking a 1.7 billion USD loan to fund an Nvidia-backed AI hub in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gorilla",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-054",
-      "headline": "Amazon joins a $10 billion bet on Elon Musk's biggest rival",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/investing/amazon-joins-a-10-billion-bet-on-elon-musks-biggest-rival",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T00:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Amazon is participating in a $10 billion investment round for a competitor in the electric vehicle or space sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Amazon is participating in a $10 billion investment round for a competitor in the electric vehicle or space sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -331626,9 +331633,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 45880,
-    "news_picked_today": 766,
-    "news_dropped_today": 8586
+    "news_seen_today": 47915,
+    "news_picked_today": 786,
+    "news_dropped_today": 8710
   },
   "book_momentum": {
     "live_count": 8,
