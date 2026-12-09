@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T03:15:29Z",
+  "generated_at": "2026-12-09T03:19:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261209-005",
@@ -252,6 +252,55 @@
       "companies": [
         {
           "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261209-206",
+      "headline": "Samsung takes over US data centre cooling group in record $14.5bn swoop",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/b91733b0-5c3b-46a9-aadc-2ee6ba90993a?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T01:49:33Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Samsung acquires a data center cooling group for $14.5 billion, a major strategic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung acquires a data center cooling group for $14.5 billion, a major strategic expansion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
           "ticker": null,
           "listing_country": "KR"
         }
@@ -913,6 +962,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261209-205",
+      "headline": "Afghanistan claims retaliatory airstrike in Balochistan 'killed or wounded' 24 Pakistanis",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/world/pakistan/afghanistan-claims-retaliatory-airstrike-in-balochistan-killed-or-wounded-24-pakistanis-4247433",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T02:59:15Z",
+      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
+      "prelim_note": "Military airstrike escalation between Pakistan and Afghanistan increases regional geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Military airstrike escalation between Pakistan and Afghanistan increases regional geopolitical risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261209-072",
       "headline": "Afghanistan launches strikes on Pakistan targeting ISI site",
       "headline_en": null,
@@ -951,55 +1043,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-179",
-      "headline": "Samsung seals record $14.5bn data centre cooling deal",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/b91733b0-5c3b-46a9-aadc-2ee6ba90993a?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:49:33Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "Samsung secured a major $14.5 billion contract for data center cooling, a significant revenue-generating event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Samsung secured a major $14.5 billion contract for data center cooling, a significant revenue-generating event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1884,56 +1927,6 @@
       "launched_signal_id": null,
       "triage_score": 94,
       "triage_reason": "The US indictment of a Chinese CEO for diverting restricted Nvidia AI hardware to China represents a significant escalation in export control enforcement and geopolitical risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261209-104",
-      "headline": "US alleges Chinese CEO worked with Megaspeed to divert Nvidia technology to China",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/us-alleges-chinese-ceo-worked-with-megaspeed-to-divert-nvidia-technology-to-china-19848059.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T01:18:19Z",
-      "sweep_file": "screener/inbox/2026-12-09_sweep.json",
-      "prelim_note": "The US government has alleged that a Chinese CEO diverted restricted Nvidia technology to China, creating significant regulatory and legal risk for the companies involved.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "The US government has alleged that a Chinese CEO diverted restricted Nvidia technology to China, creating significant regulatory and legal risk for the companies involved.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -331388,9 +331381,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1178,
-    "news_picked_today": 295,
-    "news_dropped_today": 883
+    "news_seen_today": 1195,
+    "news_picked_today": 304,
+    "news_dropped_today": 891
   },
   "book_momentum": {
     "live_count": 8,
