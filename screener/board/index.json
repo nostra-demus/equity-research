@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:11:25Z",
+  "generated_at": "2026-12-10T04:15:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-199",
@@ -1533,6 +1533,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-240",
+      "headline": "Coal India shares in focus as it bags Rs 8,000-cr solar-plus-storage project in Rajasthan",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/coal-india-shares-in-focus-as-it-bags-rs-8000-cr-solar-plus-storage-project-in-rajasthan/articleshow/136610044.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T03:39:54Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Coal India secured a significant solar-plus-storage project valued at Rs 8,000 crore in Rajasthan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Coal India secured a significant solar-plus-storage project valued at Rs 8,000 crore in Rajasthan.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Coal India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-066",
       "headline": "Nvidia just issued a slew of new warnings about problems with its business",
       "headline_en": null,
@@ -1917,55 +1967,6 @@
           "name": "Manitoba Hydro",
           "ticker": null,
           "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-114",
-      "headline": "Bristol Myers Squibb nears $2bn deal for blood cancer biotech",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/01f8637e-e2c2-489d-b184-bc0f3f7af974?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T01:00:01Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Named M&A: Bristol Myers Squibb acquiring blood-cancer biotech for approximately $2 billion, representing capital deployment and strategic portfolio repositioning.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Named M&A: Bristol Myers Squibb acquiring blood-cancer biotech for approximately $2 billion, representing capital deployment and strategic portfolio repositioning.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bristol Myers Squibb",
-          "ticker": "BMY",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -333055,9 +333056,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1719,
-    "news_picked_today": 369,
-    "news_dropped_today": 1255
+    "news_seen_today": 1741,
+    "news_picked_today": 374,
+    "news_dropped_today": 1272
   },
   "book_momentum": {
     "live_count": 8,
