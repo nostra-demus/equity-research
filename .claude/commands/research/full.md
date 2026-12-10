@@ -769,6 +769,19 @@ viol.extend(svc.eval_bn_reverse_dcf_base_rate_unit(_live_date, _v05_txt) or [])
 _e02_txt = _read_orb("earnings", "02_*.md")
 _e03_txt = _read_orb("earnings", "03_*.md")
 viol.extend(rc.eval_be_driver_attribution_residual(_live_date, _e02_txt, _e03_txt) or [])
+# check BS — §27 interim reporting-basis reconciliation, the beat/miss bar (live pre-publish; mirrors
+# eval.py check BS via scripts/rating_caps.py, same shared detection module as BE above). Mechanizes
+# earnings/MODULE_RULES.md's Reporting-Basis Reconciliation rule (CLAUDE.md §27): 04_guidance-consensus.md
+# §1A must close with a standalone RF-EARN-003 tag declaring either the reconciled vendor-standalone /
+# stub / restated-bar figures (arithmetically verified here — the restated bar must equal the stub plus
+# the vendor standalone and exceed the stub, so a standalone estimate carried as a cumulative bar, the RMB
+# 75.1bn-for-148.8bn half-year miss, cannot ship) or a stated reason the basis is not applicable /
+# unresolved — never silently omitted. Like BE, this is a structural completeness check (tag absence is a
+# violation whenever 04 ran), not a conditional-trigger cap. Uses the same `_live_date` as BE above, for
+# the identical rerun reason (a /research:rerun's decision_date stays pinned to the run's original
+# pre-BS_DATE suffix, so gating on it would make this permanently N/A on the ordinary rerun path).
+_e04_txt = _read_orb("earnings", "04_*.md")
+viol.extend(rc.eval_bs_reporting_basis_reconciliation(_live_date, _e04_txt) or [])
 # check AQ — §13 cross-module forensic-mosaic conviction cap (live pre-publish; mirrors eval.py check
 # AQ via scripts/rating_caps.py, same shared detection module as AC/AD/AE/AF above). Mechanizes
 # synthesizer.md Pre-Write Gate step 4B's "3+ distinct forensic tags across 2+ modules compound into

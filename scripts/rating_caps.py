@@ -1108,3 +1108,148 @@ def eval_bl_catalyst_timing_gate(decision, decision_date, catalyst_txt, confiden
             f"Rules cap it at 'Avoid' or 'Pair Trade / Hedge Required' until a dated, evidenced catalyst "
             f"exists (CLAUDE.md §17/§24; no edge-score bypass)")
     return violations
+
+
+# ── Check BS (§27 interim reporting-basis reconciliation — the beat/miss "bar") ─────────────────────
+# CLAUDE.md §27 ("The interim reporting basis is jurisdictional too, and it is not always a standalone
+# quarter") requires that before a data vendor's consensus is used as a bar to beat or miss, it is
+# restated onto the basis the company will ACTUALLY file. Vendors normalise every issuer into
+# standalone-quarter fields, but many jurisdictions file a CUMULATIVE interim (a Chinese A/H or many
+# European half-year reports; Japanese/Korean cumulative filings; the cumulative leg of an Indian LODR
+# result). Comparing a standalone estimate to a cumulative print "produces a beat/miss verdict that is
+# wrong by roughly the size of the stub, and that verdict then propagates into the risk register, the
+# kill criteria, and the forecast ledger" — the central decision outputs. The doctrine's own worked
+# miss: a vendor's standalone-Q2 consensus of RMB 75.1bn revenue carried as the bar for a HALF-YEAR
+# print when the company had already reported RMB 73.7bn for Q1 — the true half-year bar was ~RMB
+# 148.8bn, so the published bar was "about half the size of the one the company would file".
+#
+# `earnings/04_guidance-consensus.md` §1A already implements the reconciliation in full prose form (a
+# mandatory table: the next filing's period and whether it is standalone or cumulative, the vendor
+# estimate's own period label, the already-reported stub with its citation, the consensus restated onto
+# the filing basis with the arithmetic shown, and the restated-bar ÷ stub sanity ratio), and
+# `05_beat-miss-setup.md` carries the restated bar verbatim. But unlike its sibling reconciliation rules
+# — §15 driver attribution (RF-EARN-001/002 → check BE) and the §16 reality tests (RF-VAL-001/002/003 →
+# checks BB/BD) — §1A had NO standalone tag and NO eval check: a future prompt edit to §1A could silently
+# drop it, and a live run could quote a standalone estimate as a cumulative bar (the exact RMB defect
+# above), print GATE: PASS, and commit straight to `main` (research DATA bypasses PR review, §25/§28),
+# undetected until a later manual `/research:eval` run — if anyone ran it. This check closes that hole.
+#
+# Detection: `04_guidance-consensus.md` §1A closes with a standalone `RF-EARN-003` tag line in ONE of
+# exactly three sanctioned forms:
+#   "RF-EARN-003: reporting basis reconciled — filing {desc}; vendor standalone {V}; already-reported
+#        stub {S}; restated bar {R}"   (a cumulative filing with a stub already reported)
+#   "RF-EARN-003: reporting basis not applicable — {reason}"  (a standalone filing — a US 10-Q — or no
+#        consensus to restate; the §27 escape, exactly BE's "not attempted" escape)
+#   "RF-EARN-003: reporting basis unresolved — {reason}"  (vendor period label unresolvable from the
+#        pool; §1A then forbids quoting a bar and applies the consensus-setup cap)
+# Unlike BB/BD (which gate on a conditional trigger firing), §1A is a standard, always-present part of
+# every guidance-consensus run's REPORT STRUCTURE — so, like check BE, tag ABSENCE is itself a violation
+# whenever 04 ran at all; the two non-reconciled forms are the doctrine's own sanctioned escapes and
+# pass as long as they name a real reason (this check does not re-derive whether the basis genuinely was
+# standalone or unresolvable, only that the specialist declared it and said why).
+#
+# For the reconciled form the three numbers are self-contained on ONE line, so — exactly like BE — this
+# check verifies the ARITHMETIC: the restated bar must equal the already-reported stub plus the vendor's
+# standalone estimate (R ≈ S + V, within a small relative tolerance), with V > 0 and R > S. This single
+# additive identity mechanizes BOTH halves of §1A's own one-line sanity check: it catches the restated
+# bar left equal to the vendor standalone (R ≈ V, the stub never added — the "÷ stub ratio ≈ 1" failure
+# §1A names), and it catches a restated bar that simply does not add up. The tag anchors on the
+# positive-value top line (revenue), the one metric §1A's ÷-stub sanity ratio is defined for ("For EPS,
+# particularly if negative or near-zero, verify the absolute values directly instead of relying on this
+# ratio") — so the arithmetic check never runs on a near-zero or negative EPS where the identity is noisy.
+#
+# Landing date: 2026-12-10 (forward-looking; RF-EARN-003 did not exist in any agent file before this
+# check shipped, so no committed golden fixture can emit it → every fixture is N/A → the suite stays green).
+BS_DATE = "2026-12-10"
+REPORTING_BASIS_TAG = "RF-EARN-003"  # guidance-consensus §1A: interim reporting-basis reconciliation
+BS_RECONCILE_TOLERANCE_PCT = 0.01    # restated bar = stub + vendor standalone, within 1% of the bar
+BS_RECONCILE_TOLERANCE_FLOOR = 1.0   # absolute floor so small-scale figures are not over-constrained
+
+_BS_NUM = r"-?[\d,]*\d(?:\.\d+)?"  # a number, optional thousands commas, optional decimals
+_BS_RECON_RE = re.compile(
+    r":\s*reporting basis reconciled\s*[—–\-:]\s*"
+    r".*?vendor standalone\s+(?P<vendor>" + _BS_NUM + r")\s*;?\s*"
+    r".*?stub\s+(?P<stub>" + _BS_NUM + r")\s*;?\s*"
+    r".*?restated bar\s+(?P<bar>" + _BS_NUM + r")",
+    re.IGNORECASE,
+)
+_BS_ESCAPE_RE = re.compile(
+    r":\s*reporting basis (?P<kind>not applicable|unresolved)\s*[—–\-:]\s*(?P<reason>.*)",
+    re.IGNORECASE,
+)
+
+
+def _bs_num(raw):
+    """Parse a BS figure (strip thousands commas); return float or None."""
+    try:
+        return float(raw.replace(",", ""))
+    except (AttributeError, ValueError):
+        return None
+
+
+def eval_bs_reporting_basis_reconciliation(decision_date, gc_txt):
+    """Check BS: §27 interim reporting-basis reconciliation (guidance-consensus §1A).
+    Returns None (N/A — pre-gate, or 04_guidance-consensus.md absent) or a list of violation strings
+    (empty list = pass). Side-effect-free + module-level so eval.py selftest can drive it fixture-free.
+    gc_txt: 04_guidance-consensus.md specialist text, or None."""
+    if not (isdate(decision_date) and decision_date >= BS_DATE):
+        return None  # forward-looking; pre-gate runs N/A
+    if gc_txt is None:
+        return None  # the specialist did not run — N/A
+    # Reuse BE's exact standalone-tag line-cleaning so the live gate and the retrospective grader can
+    # never see a tag differently (sheds markdown heading/bullet/table/quote/backtick cruft; skips a
+    # first-cell status TABLE ROW).
+    rests = _be_tag_line_rests(gc_txt, REPORTING_BASIS_TAG)
+    if not rests:
+        return [
+            f"{REPORTING_BASIS_TAG} is absent from 04_guidance-consensus.md — §1A must close with the "
+            f"reporting-basis reconciliation tag in one of its three forms (reconciled / not applicable / "
+            f"unresolved), so a vendor's standalone-quarter estimate can never be quoted as the bar for a "
+            f"cumulative print unnoticed (CLAUDE.md §27; MODULE_RULES.md Reporting-Basis Reconciliation)"]
+    if len(rests) != 1:
+        return [f"{REPORTING_BASIS_TAG} in 04_guidance-consensus.md must have exactly one standalone "
+                f"declaration; found {len(rests)}"]
+    rest = rests[0]
+    escape = _BS_ESCAPE_RE.fullmatch(rest)
+    if escape:
+        reason = escape.group("reason").lstrip(_NEG_LEADING_STRIP).strip()
+        if not reason:
+            return [
+                f"{REPORTING_BASIS_TAG} in 04_guidance-consensus.md declares "
+                f"'reporting basis {escape.group('kind').lower()}' with no reason given — CLAUDE.md §27 "
+                f"requires stating why (a standalone filing, no consensus to restate, or why the vendor "
+                f"period label is unresolvable), not a bare dodge"]
+        return []
+    match = _BS_RECON_RE.search(rest)
+    if not match:
+        return [
+            f"{REPORTING_BASIS_TAG} in 04_guidance-consensus.md does not match any sanctioned form — "
+            f"'{REPORTING_BASIS_TAG}: reporting basis reconciled — filing {{desc}}; vendor standalone {{V}}; "
+            f"already-reported stub {{S}}; restated bar {{R}}', or '… not applicable — {{reason}}', or "
+            f"'… unresolved — {{reason}}' — the restated bar cannot be verified as stated (CLAUDE.md §27; "
+            f"§11: caps must be applied, never silently unverifiable)"]
+    vendor, stub, bar = (_bs_num(match.group(n)) for n in ("vendor", "stub", "bar"))
+    if not all(v is not None and math.isfinite(v) for v in (vendor, stub, bar)):
+        return [f"{REPORTING_BASIS_TAG} in 04_guidance-consensus.md requires finite vendor-standalone, "
+                f"stub and restated-bar figures"]
+    if vendor <= 0:
+        return [
+            f"{REPORTING_BASIS_TAG} in 04_guidance-consensus.md states a non-positive vendor standalone "
+            f"estimate ({vendor}) — the reconciled form anchors on the positive-value top line (revenue); "
+            f"a near-zero or negative metric uses the 'not applicable' escape and the EPS absolute-value "
+            f"check instead (CLAUDE.md §27 §1A sanity-ratio scope)"]
+    tol = max(BS_RECONCILE_TOLERANCE_FLOOR, BS_RECONCILE_TOLERANCE_PCT * abs(bar))
+    if abs((stub + vendor) - bar) > tol:
+        return [
+            f"{REPORTING_BASIS_TAG} in 04_guidance-consensus.md states already-reported stub {stub} + "
+            f"vendor standalone {vendor} = {stub + vendor}, which does not reconcile to the stated restated "
+            f"bar {bar} (within {tol:g}) — a standalone estimate carried as a cumulative bar is wrong by "
+            f"roughly the size of the stub (CLAUDE.md §27: the exact RMB 75.1bn-for-148.8bn half-year miss)"]
+    if bar <= stub:
+        return [
+            f"{REPORTING_BASIS_TAG} in 04_guidance-consensus.md states a restated bar {bar} at or below the "
+            f"already-reported stub {stub} — a cumulative-period bar cannot be lower than a sub-period "
+            f"already in the bag for a positive metric; the restated-bar ÷ stub ratio must exceed 1 "
+            f"(CLAUDE.md §27 §1A: a bar barely larger than the stub means the standalone estimate was never "
+            f"converted)"]
+    return []

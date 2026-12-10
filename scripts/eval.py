@@ -527,6 +527,7 @@ from rating_caps import (
     BB_DATE, CYCLE_ELEV_TAG, CYCLE_DEPR_TAG, BB_COMPOUND_CAP, eval_bb_sector_cycle_compounding_cap,
     BD_DATE, WACC_ESCALATION_TAG, eval_bd_cost_of_capital_reality_test,
     BE_DATE, REV_DECOMP_TAG, MARGIN_BRIDGE_TAG, BE_RECONCILE_TOLERANCE, eval_be_driver_attribution_residual,
+    BS_DATE, REPORTING_BASIS_TAG, eval_bs_reporting_basis_reconciliation,
     BL_DATE, TIMING_WEAK_MAX_BL, extract_catalyst_timing, eval_bl_catalyst_timing_gate,
 )
 
@@ -4025,6 +4026,38 @@ if scope=="selftest":
         print(("  [ok] " if ok else "  [BAD] ")+f"BE({_dd!r}) -> {got!r} (want {_want!r})")
         if not ok: bad+=1
 
+    # ---- check BS: §27 interim reporting-basis reconciliation (guidance-consensus §1A) ----
+    _bs_recon = ("## 1A. Reporting-Basis Reconciliation\n"
+                 "RF-EARN-003: reporting basis reconciled — filing H1 FY2026 cumulative; vendor standalone 75076; already-reported stub 73686.7; restated bar 148762.7\n")
+    _bs_defect = "RF-EARN-003: reporting basis reconciled — filing H1 FY2026 cumulative; vendor standalone 75076; already-reported stub 73686.7; restated bar 75076\n"
+    _bs_na = "RF-EARN-003: reporting basis not applicable — next filing is a standalone quarter (US 10-Q); vendor estimate already on that basis\n"
+    _bs_unresolved = "RF-EARN-003: reporting basis unresolved — vendor period label FQ2/H1-derived could not be matched to a filing in the pool\n"
+    _bs_na_empty = "RF-EARN-003: reporting basis not applicable — \n"
+    _bs_absent = "## 1A. Reporting-Basis Reconciliation\nfilled the table but no tag line.\n"
+    _bs_malformed = "RF-EARN-003: reporting basis reconciled — see the table above\n"
+    _bs_table_row = "| RF-EARN-003 | reconciled | 75076 | 73686.7 |\n"
+    bscases=[  # (decision_date, gc_txt(04), expect: None=N/A, []=pass, [substr]=fail-with)
+        ("2026-12-10",_bs_recon,[]),                                             # cumulative reconciled, arithmetic OK → pass
+        ("2026-12-10",_bs_defect,["does not reconcile"]),                        # the RMB defect (stub never added) → FAIL
+        ("2026-12-10",_bs_na,[]),                                                # standalone-filing escape → pass
+        ("2026-12-10",_bs_unresolved,[]),                                        # unresolved escape → pass
+        ("2026-12-10",_bs_na_empty,["no reason given"]),                         # bare dodge → FAIL
+        ("2026-12-10",_bs_absent,["is absent from 04_guidance-consensus.md"]),   # tag missing → FAIL
+        ("2026-12-10",_bs_malformed,["does not match any sanctioned form"]),     # malformed → FAIL
+        ("2026-12-10",_bs_table_row,["is absent from 04_guidance-consensus.md"]),# first-cell table-row guard → treated absent → FAIL
+        ("2026-12-09",_bs_recon,None),                                           # predates BS_DATE → N/A
+        ("2026-12-10",None,None),                                                # 04 did not run → N/A
+        ("not-a-date",_bs_recon,None),                                           # unparseable decision_date → N/A
+    ]
+    for _dd,_g4,_want in bscases:
+        got=eval_bs_reporting_basis_reconciliation(_dd,_g4)
+        if _want is None:
+            ok = got is None
+        else:
+            ok = got is not None and len(got)==len(_want) and all(any(w in g for g in got) for w in _want)
+        print(("  [ok] " if ok else "  [BAD] ")+f"BS({_dd!r}) -> {got!r} (want {_want!r})")
+        if not ok: bad+=1
+
     for dt_,fl_,exp in aocases:
         got=eval_ao_forecast_resolvability(dt_,fl_)
         if exp is None: ok=(got is None)
@@ -5115,6 +5148,24 @@ for drp in runs:
     else:
         add("BE_driver_attribution_residual", True,
             f"N/A (decision_date {ddte!r} predates BE_DATE {BE_DATE!r})", na=True)
+    # BS §27 interim reporting-basis reconciliation — the beat/miss bar (forward-looking; landing
+    # BS_DATE). See the BS_DATE / eval_bs_reporting_basis_reconciliation comment block in rating_caps.py
+    # for the full rationale. Reads 04_guidance-consensus.md for the standalone RF-EARN-003 tag, via the
+    # _read_specialist_text closure hoisted above (same reader as BE's 02/03).
+    if isdate(ddte) and ddte>=BS_DATE:
+        _e04_txt = _read_specialist_text("earnings", "04_")
+        _bsr = eval_bs_reporting_basis_reconciliation(ddte, _e04_txt)
+        if _bsr is None:
+            add("BS_reporting_basis_reconciliation", True,
+                "N/A (04_guidance-consensus did not run)", na=True)
+        elif _bsr:
+            add("BS_reporting_basis_reconciliation", False, "; ".join(_bsr))
+        else:
+            add("BS_reporting_basis_reconciliation", True,
+                "RF-EARN-003 present — the consensus bar is restated onto the filing basis (or a stated non-applicable/unresolved escape)")
+    else:
+        add("BS_reporting_basis_reconciliation", True,
+            f"N/A (decision_date {ddte!r} predates BS_DATE {BS_DATE!r})", na=True)
     # W sector ↔ valuation-method consistency (forward-looking; landing SECTOR_DATE / SECTOR_OVERLAYS.md).
     #   When business_type AND primary_valuation_method are both set, verify the method is not one
     #   SECTOR_OVERLAYS.md forbids for that sector type (logic + forbidden list live in SECTOR_FORBIDDEN /
@@ -5847,7 +5898,7 @@ FRAMEWORK_CONTRACTS={
  ".claude/agents/memo-writer.md":["memo.md","colleague","~10"],
  ".claude/commands/research/full.md":["audit_dossier.md","memo.md","memo-writer","post_mortem_decision","RATING-CAP","TERMINAL","10B.3","GATE-EXPECTATIONS","expectations-gap.md","rating_caps","eval_ad_filter_4_6_cap","eval_ae_filter5_cap","eval_af_filter1_integrity_cap","eval_ac_turnaround_cap","eval_aq_forensic_mosaic_cap","headline_checks","eval_ai_headline_reconciliation","eval_ak_red_flag_severity_reconciliation","eval_bh_net_debt_basis_label","eval_bi_fx_conversion_consistency","eval_bj_quality_double_count","valuation_summary_checks","eval_ap_valuation_summary_integrity","--data-needs-prewrite","before 10B.3A","eval_bo_same_company_memory","find_prior_memory","eval_bn_reverse_dcf_base_rate_unit","eval_bl_catalyst_timing_gate(dec, _live_date,"],
  "scripts/calibration_gate_checks.py":["AG_DATE","eval_ag_calibration_feedback_gate","BO_DATE","BO_CONVICTION_CAP","BO_ALLOWED_WHEN_UNDEFENDED","find_prior_memory","eval_bo_same_company_memory","no defense evidence found"],
- "scripts/rating_caps.py":["AC_DATE","AD_DATE","AE_DATE","AF_DATE","AQ_DATE","eval_ac_turnaround_cap","eval_ad_filter_4_6_cap","eval_ae_filter5_cap","eval_af_filter1_integrity_cap","eval_aq_forensic_mosaic_cap","_tag_fired_standalone","HIGH_CONVICTION_DECISIONS","FORENSIC_TAGS","MOSAIC_MIN_DISTINCT_TAGS","MOSAIC_MIN_DISTINCT_MODULES","BL_DATE","TIMING_WEAK_MAX_BL","extract_catalyst_timing","eval_bl_catalyst_timing_gate"],
+ "scripts/rating_caps.py":["AC_DATE","AD_DATE","AE_DATE","AF_DATE","AQ_DATE","eval_ac_turnaround_cap","eval_ad_filter_4_6_cap","eval_ae_filter5_cap","eval_af_filter1_integrity_cap","eval_aq_forensic_mosaic_cap","_tag_fired_standalone","HIGH_CONVICTION_DECISIONS","FORENSIC_TAGS","MOSAIC_MIN_DISTINCT_TAGS","MOSAIC_MIN_DISTINCT_MODULES","BL_DATE","TIMING_WEAK_MAX_BL","extract_catalyst_timing","eval_bl_catalyst_timing_gate","BS_DATE","REPORTING_BASIS_TAG","eval_bs_reporting_basis_reconciliation","_BS_RECON_RE","_BS_ESCAPE_RE"],
  "scripts/headline_checks.py":["AI_DATE","CONF_SPLIT_DATE","eval_ai_headline_reconciliation","_scorecard_section","_hs_cell","_metric_numbers","_reconciles","AK_DATE","eval_ak_red_flag_severity_reconciliation","_module_critical_count","_AK_CRITICAL_PATTERNS","_AK_DENIAL","_AK_AFFIRM","BG_DATE","eval_bg_tradable_line_and_yield","BH_DATE","eval_bh_net_debt_basis_label","_BH_BASIS","_part_one","BI_DATE","eval_bi_fx_conversion_consistency","_BI_PAIR"],
  "scripts/sector_valuation_checks.py":["SECTOR_DATE","eval_w_sector_valuation","BJ_DATE","eval_bj_quality_double_count","_BJ_FORMULA","_bj_ledger_rows","BN_DATE","eval_bn_reverse_dcf_base_rate_unit","_bn_rows"],
  "scripts/valuation_summary_checks.py":["eval_ap_valuation_summary_integrity","scan_committed","_selftest","_REQUIRED","level_from_multiple"],
@@ -5911,6 +5962,15 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bq_forecast_s
 FRAMEWORK_CONTRACTS[".claude/agents/synthesizer.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS["frameworks/DECISION_LEDGER.md"] += ["check BQ", "settles_on"]
 FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/review-decisions.md", []).append("settles_on")
+# BS — §27 interim reporting-basis reconciliation (the beat/miss bar): detector (rating_caps.py, rows
+# above) + live wiring (full.md) + its two authoring contracts (04_guidance-consensus.md §1A emits the
+# RF-EARN-003 tag; earnings/MODULE_RULES.md documents it and names check BS). Without these rows the
+# tag could be dropped from the authoring prompt while the eval row stayed green — the exact gut the J
+# registry exists to prevent.
+FRAMEWORK_CONTRACTS["scripts/eval.py"] += ["BS_reporting_basis_reconciliation", "eval_bs_reporting_basis_reconciliation", "BS_DATE", "bscases"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bs_reporting_basis_reconciliation(_live_date"]
+FRAMEWORK_CONTRACTS[".claude/agents/earnings/04_guidance-consensus.md"] = ["RF-EARN-003", "reporting basis reconciled", "reporting basis not applicable", "reporting basis unresolved", "restated bar"]
+FRAMEWORK_CONTRACTS[".claude/agents/earnings/MODULE_RULES.md"] += ["RF-EARN-003", "check BS", "Reporting-Basis Reconciliation"]
 jchecks=[]
 for jf,subs in FRAMEWORK_CONTRACTS.items():
     try: jtxt=open(jf).read()

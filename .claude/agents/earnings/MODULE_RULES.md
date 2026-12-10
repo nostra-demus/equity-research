@@ -168,6 +168,38 @@ the pipeline to catch it before the thesis published.
 
 ---
 
+## Reporting-Basis Reconciliation — Restate the Bar Before Using It (`RF-EARN-003`, check BS)
+
+CLAUDE.md §27 ("the interim reporting basis is jurisdictional too, and it is not always a standalone
+quarter"): a data vendor's "next quarter" consensus is often NOT the number the company is about to file.
+Vendors normalise every issuer into standalone-quarter fields, but many jurisdictions file a **cumulative**
+interim — a Chinese A/H or many European half-year reports, Japanese/Korean cumulative filings, the
+cumulative leg of an Indian LODR result. Comparing a standalone estimate to a cumulative print produces a
+beat/miss verdict wrong by roughly the size of the already-reported stub, and that verdict then propagates
+into the risk register, the kill criteria, and the forecast ledger.
+
+*The miss this rule exists for (`CLAUDE.md` §27):* a vendor's standalone-Q2 consensus of RMB 75.1bn revenue
+carried as the bar for a **half-year** print when the company had already reported RMB 73.7bn for Q1 — the
+true half-year bar was ~RMB 148.8bn, so every beat/miss, risk-register, and kill-criterion line built on it
+was testing against a number about half the size of the one the company would file.
+
+**Mechanical check (`scripts/eval.py` check BS).** `04_guidance-consensus` §1A closes with a standalone
+`RF-EARN-003` tag line in one of exactly three forms — `RF-EARN-003: reporting basis reconciled — filing
+{desc}; vendor standalone {V}; already-reported stub {S}; restated bar {R}` (a cumulative filing with a
+stub), `RF-EARN-003: reporting basis not applicable — {reason}` (a standalone US 10-Q, or no consensus to
+restate), or `RF-EARN-003: reporting basis unresolved — {reason}` (the vendor period label cannot be matched
+to a filing, so no bar is quoted and the consensus-setup cap applies). Check BS (`scripts/rating_caps.py`,
+`eval_bs_reporting_basis_reconciliation`) verifies the tag is present whenever the specialist ran — like
+RF-EARN-001/002, §1A is a standard part of every run, so tag absence is itself a violation — and, for the
+reconciled form, arithmetically re-derives that the restated bar equals the stub plus the vendor standalone
+and exceeds the stub (the two halves of §1A's own ÷-stub sanity check in one additive identity). The tag
+anchors on revenue, the positive-value top line the ÷-stub ratio is defined for. It runs both
+retrospectively (`eval.py all`) and live, pre-publish, in `/research:full` Step 10B.1, mirroring checks
+BB/BE. This closes the exact hole the rule above existed to prevent: a standalone estimate quoted as a
+cumulative bar, shipped and committed with nothing in the pipeline to catch it.
+
+---
+
 ## TTM Rule
 
 If quarterly data is available, agents should calculate or extract TTM revenue, EBITDA, EBIT, EPS, CFO, capex, and FCF where useful.

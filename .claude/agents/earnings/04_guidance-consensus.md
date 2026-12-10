@@ -98,6 +98,18 @@ So, before any consensus number is used as a bar, fill this in:
 
 **Sanity check that catches this in one line (for positive-value metrics like revenue):** divide the restated bar by the already-reported stub. For a half-year filing with one quarter reported, the ratio should be roughly 2, not roughly 1. (For EPS, particularly if negative or near-zero, verify the absolute values directly instead of relying on this ratio.) A restated bar that is barely larger than the stub already reported means the vendor's standalone estimate was never converted.
 
+**Close §1A with a standalone machine-checked tag line (`RF-EARN-003`), in exactly one of three forms** (the top line is revenue — the positive-value metric the ÷-stub sanity ratio is defined for; show EPS in the table above, but anchor the tag on revenue):
+
+- A **cumulative** filing with a stub already reported — show the three numbers so the arithmetic can be re-derived:
+  `RF-EARN-003: reporting basis reconciled — filing {period + standalone/cumulative}; vendor standalone {V}; already-reported stub {S}; restated bar {R}`
+  (e.g. `… filing H1 FY2026 cumulative; vendor standalone 75076; already-reported stub 73686.7; restated bar 148762.7` — the restated bar must equal the stub plus the vendor standalone, and must exceed the stub.)
+- A **standalone** filing (a US 10-Q), or no consensus to restate — the §27 escape:
+  `RF-EARN-003: reporting basis not applicable — {reason}` (e.g. `… next filing is a standalone quarter (US 10-Q); vendor estimate already on that basis`, or `… no consensus data available`).
+- The vendor period label cannot be resolved from the pool — §1A then forbids quoting a bar and applies the consensus-setup cap:
+  `RF-EARN-003: reporting basis unresolved — {reason}`.
+
+This tag is mandatory whenever this specialist runs; it is arithmetically verified by check BS (`scripts/eval.py` / `scripts/rating_caps.py`), both retrospectively and live in `/research:full` Step 10B.1, so a standalone-quarter estimate can never be quoted as the bar for a cumulative print unnoticed (CLAUDE.md §27; MODULE_RULES.md Reporting-Basis Reconciliation).
+
 ## 2. Management Guidance
 
 | Metric | Period | Guidance | Type (Point / Range / Qualitative) | Source |
@@ -180,6 +192,7 @@ In 2–3 sentences, explain the rationale. Reference specific gaps and revision 
 # SELF-CHECK
 
 - [ ] **§1A Reporting-Basis Reconciliation is filled before any bar is quoted**: the next filing's period and whether it is standalone or cumulative; the vendor estimate's own period label; the already-reported stub with its citation; the consensus restated onto the filing basis with the arithmetic shown; and the restated-bar ÷ stub sanity ratio. Every downstream "bar" figure is the restated one, labelled with its basis. (CLAUDE.md §27, §15 no mixing of periods without reconciliation.)
+- [ ] **§1A closes with the standalone `RF-EARN-003` tag** in one of its three forms (reconciled with the vendor-standalone / stub / restated-bar numbers shown; not applicable — reason; unresolved — reason). Check BS re-derives that stub + vendor standalone = restated bar and that the restated bar exceeds the stub. (CLAUDE.md §27.)
 - [ ] Section 2 captures all guidance metrics the company provided. If none, this is stated.
 - [ ] If consensus data exists, the gap calculation is correct (Consensus − Guidance).
 - [ ] Revision momentum table uses actual data points, not estimates. Missing cells are marked "N/A."
