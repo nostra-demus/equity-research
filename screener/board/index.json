@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T03:00:07Z",
+  "generated_at": "2026-12-10T03:09:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-111",
@@ -401,6 +401,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-198",
+      "headline": "Honda replaces CEO following $2.6 billion loss on electric cars",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/10/companies/honda-ceo-replace/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T01:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Honda replaced its CEO following a $2.6 billion loss attributed to electric vehicle operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Honda replaced its CEO following a $2.6 billion loss attributed to electric vehicle operations.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Honda",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-164",
       "headline": "Nscale halts construction of $45bn Anthropic data centre",
       "headline_en": null,
@@ -541,56 +591,6 @@
           "name": "Nvidia",
           "ticker": "NVDA",
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-073",
-      "headline": "Honda Replaces CEO Following $2.6 Billion Loss on Electric Cars",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-10/honda-replaces-ceo-following-2-6-billion-loss-on-electric-cars",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T00:42:16Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Honda CEO replaced following a quantified $2.6 billion loss on electric vehicle operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Honda CEO replaced following a quantified $2.6 billion loss on electric vehicle operations.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Honda Motor Co",
-          "ticker": null,
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "mega",
@@ -333140,9 +333140,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1148,
-    "news_picked_today": 271,
-    "news_dropped_today": 804
+    "news_seen_today": 1203,
+    "news_picked_today": 296,
+    "news_dropped_today": 834
   },
   "book_momentum": {
     "live_count": 8,
