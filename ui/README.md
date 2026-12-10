@@ -151,7 +151,8 @@ Drive path and a live "watching for files" indicator that flips to ready the mom
 ## Private completed memos
 
 In the live Research workspace, select the company to see the completed memos that your
-signed-in account may open. Each entry opens the full memo in the dashboard. A private memo
+signed-in account may open. Each entry opens a bookmarkable `/?privateMemo=<TICKER>/<YYYY-MM-DD>`
+page. Opening a bookmark requires the same owner authorization. A private memo
 does not enter the public Calls ledger, a static build, or a new research run.
 
 The live server reads these files under its own home directory, outside the Git checkout.

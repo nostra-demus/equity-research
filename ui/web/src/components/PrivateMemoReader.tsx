@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
+import { whilePrivateMemoVisible } from '../lib/privateMemoVisibility'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { privateMemoBody, privateMemoLive, type PrivateMemoTarget } from '../lib/privateMemos'
@@ -14,18 +14,13 @@ export default function PrivateMemoReader({ target }: { target: PrivateMemoTarge
   const live = privateMemoLive()
   useEffect(() => {
     if (!target || !live) return
-    const controller = new AbortController()
     setBody(null)
     setFailed(false)
-    privateMemoBody(target, controller.signal).then(text => {
-      if (!controller.signal.aborted) setBody(text)
-    }).catch(() => { if (!controller.signal.aborted) setFailed(true) })
-    // A history restoration must recheck authorization rather than reuse the previous owner's text.
-    const leaving = () => { controller.abort(); flushSync(() => setBody(null)) }
-    const restored = (e: PageTransitionEvent) => { if (e.persisted) retry(n => n + 1) }
-    window.addEventListener('pagehide', leaving)
-    window.addEventListener('pageshow', restored)
-    return () => { controller.abort(); window.removeEventListener('pagehide', leaving); window.removeEventListener('pageshow', restored) }
+    return whilePrivateMemoVisible(signal => {
+      privateMemoBody(target, signal).then(text => {
+        if (!signal.aborted) setBody(text)
+      }).catch(() => { if (!signal.aborted) setFailed(true) })
+    }, () => { setBody(null); setFailed(false) })
   }, [target, attempt, live])
   return <main className="privatememo-reader">
     <header><a href={window.location.pathname} referrerPolicy="no-referrer">Back to dashboard</a>

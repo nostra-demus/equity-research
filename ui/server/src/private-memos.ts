@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { webcrypto } from 'node:crypto'
 import { constants, type Stats } from 'node:fs'
 import { lstat, open, readdir, realpath } from 'node:fs/promises'
 import os from 'node:os'
@@ -25,12 +25,16 @@ async function directory(dir: string): Promise<string> {
   return dir
 }
 
-async function readFile(file: string, maxBytes: number, exactBytes?: number): Promise<Buffer> {
+function requireSafeFile(stat: Stats, maxBytes: number, exactBytes?: number): void {
+  if (!stat.isFile() || !owned(stat, [0o400, 0o600]) || stat.nlink !== 1 || stat.size < 1
+    || stat.size > maxBytes || (exactBytes !== undefined && stat.size !== exactBytes)) throw new Error('unavailable')
+}
+
+async function readFile(file: string, maxBytes: number, exactBytes?: number) {
   const handle = await open(file, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK)
   try {
     const stat = await handle.stat()
-    if (!stat.isFile() || !owned(stat, [0o400, 0o600]) || stat.nlink !== 1 || stat.size < 1
-      || stat.size > maxBytes || (exactBytes !== undefined && stat.size !== exactBytes)) throw new Error('unavailable')
+    requireSafeFile(stat, maxBytes, exactBytes)
     // Bound allocation and reads even if an operator is in the middle of replacing a file.
     const bytes = Buffer.alloc(stat.size)
     let offset = 0
@@ -46,7 +50,7 @@ async function readFile(file: string, maxBytes: number, exactBytes?: number): Pr
   }
 }
 
-async function verifiedMemo(tickerDir: string, ticker: string, date: string, owner: string): Promise<string | null> {
+async function ownedMemo(tickerDir: string, ticker: string, date: string, owner: string): Promise<{ file: string; bytes: number; sha256: string } | null> {
   try {
     if (!isValidCalendarISODate(date)) return null
     const dir = await directory(path.join(tickerDir, date))
@@ -54,10 +58,10 @@ async function verifiedMemo(tickerDir: string, ticker: string, date: string, own
     if (receipt?.schema_version !== 1 || receipt.ticker !== ticker || receipt.date !== date || receipt.owner !== owner
         || !Number.isSafeInteger(receipt.bytes) || receipt.bytes < 1 || receipt.bytes > maxMemoBytes
         || typeof receipt.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(receipt.sha256)) return null
-    const bytes = await readFile(path.join(dir, 'memo.md'), maxMemoBytes, receipt.bytes)
-    if (createHash('sha256').update(bytes).digest('hex') !== receipt.sha256) return null
-    // Preserve a legitimate leading BOM as well as every original newline.
-    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes)
+    // Discovery reads receipts and metadata only. The detail request verifies the bytes on its own handle.
+    const file = path.join(dir, 'memo.md')
+    requireSafeFile(await lstat(file), maxMemoBytes, receipt.bytes)
+    return { file, bytes: receipt.bytes, sha256: receipt.sha256 }
   } catch { return null }
 }
 
@@ -93,7 +97,7 @@ export function registerPrivateMemoRoutes(app: FastifyInstance, root = store, re
       const dates = (await readdir(dir, { withFileTypes: true })).filter(e => e.isDirectory() && isValidCalendarISODate(e.name))
         .map(e => e.name).sort().reverse()
       for (const date of dates) {
-        if (await verifiedMemo(dir, ticker, date, owner) !== null) memos.push({ date })
+        if (await ownedMemo(dir, ticker, date, owner)) memos.push({ date })
       }
     } catch { /* Missing, invalid and inaccessible tickers disclose no entries. */ }
     return { memos }
@@ -104,8 +108,15 @@ export function registerPrivateMemoRoutes(app: FastifyInstance, root = store, re
     if (!owner) return reply.code(401).send({ error: 'unauthorized' })
     const { ticker, date } = req.params
     try {
-      const markdown = await verifiedMemo(await tickerDirectory(ticker), ticker, date, owner)
-      if (markdown !== null) return { markdown }
+      const memo = await ownedMemo(await tickerDirectory(ticker), ticker, date, owner)
+      if (memo) {
+        const bytes = await readFile(memo.file, maxMemoBytes, memo.bytes)
+        const hash = await webcrypto.subtle.digest('SHA-256', bytes)
+        if (Buffer.from(hash).toString('hex') === memo.sha256) {
+          // Preserve a legitimate leading BOM as well as every original newline.
+          return { markdown: new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes) }
+        }
+      }
     } catch { /* Same response for missing, unowned, or unverified material. */ }
     return reply.code(404).send({ error: 'not found' })
   })

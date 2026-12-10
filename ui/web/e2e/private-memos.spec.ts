@@ -92,3 +92,33 @@ test('a restored Research tab hides old memo dates and checks the current owner 
   await denied
   await expect(page.getByRole('region', { name: 'Private research memos' })).toHaveCount(0)
 })
+
+test('background memo waits until visible and rechecks revoked access when returning to the tab', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.assign(window, { __ENGINE_LIVE__: true })
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' })
+  })
+  let reads = 0, allow = true
+  await page.route('**/api/private-memos/TEST/2025-04-01', route => {
+    reads++
+    return route.fulfill(allow ? { json: { markdown: 'Owner-only fixture text' } } : { status: 403, json: {} })
+  })
+  const visibility = (value: 'hidden' | 'visible') => page.evaluate(value => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value })
+    document.dispatchEvent(new Event('visibilitychange'))
+  }, value)
+  await page.goto('/?privateMemo=TEST/2025-04-01')
+  await expect(page.getByRole('main')).toContainText('Loading the full memo')
+  expect(reads).toBe(0)
+  await visibility('visible')
+  await expect(page.getByRole('article')).toHaveText('Owner-only fixture text')
+  expect(reads).toBe(1)
+  await visibility('hidden')
+  await expect(page.getByText('Owner-only fixture text')).toHaveCount(0)
+  allow = false
+  await visibility('visible')
+  await visibility('visible') // repeated notifications must not duplicate the read
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByRole('article')).toHaveCount(0)
+  expect(reads).toBe(2)
+})

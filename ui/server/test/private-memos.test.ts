@@ -49,7 +49,10 @@ try {
   await seed('2026-03-02', { owner: ' reader@example.test' })
   await seed('2026-03-03', { ticker: 'ANOTHER' })
   await seed('2026-03-04', { date: '2026-03-03' })
-  await seed('2026-03-05', { sha256: sha('different') })
+  await seed('2026-03-05', {}, 'sealed A')
+  const changed = path.join(dir('2026-03-05'), 'memo.md')
+  await chmod(changed, 0o600)
+  await writeFile(changed, 'sealed B') // same length as the original, mismatched SHA-256
   await seed('2026-03-06', { bytes: 5 })
   await seed('2026-03-07', { schema_version: 2 })
   await seed('2026-03-08', {}, Buffer.from([0xff, 0xff]))
@@ -72,7 +75,9 @@ try {
   await seed('2026-02-31')
   await symlink(dir('2026-03-01'), dir('2026-03-16'))
   await symlink(tickerDir, path.join(store, 'ALIAS'))
-  const dates = { memos: [{ date: '2026-03-01' }, { date: '2026-01-01' }] }
+  // An owned receipt can advertise a date when file type, size and permissions match.
+  // Opening still refuses same-size tampering (05) and hash-valid invalid UTF-8 (08).
+  const dates = { memos: ['2026-03-08', '2026-03-05', '2026-03-01', '2026-01-01'].map(date => ({ date })) }
   const missing = { error: 'not found' }
   assert.deepEqual(await get(prefix, 200), dates)
   assert.deepEqual(await get(prefix + '/2026-03-01', 200), { markdown: memo })
