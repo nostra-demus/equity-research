@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:13:00Z",
+  "generated_at": "2026-12-10T05:14:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-241",
@@ -292750,6 +292750,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-6579afc7683a",
+      "idea_version": "IDEAV-4541eec58c18c6c2",
+      "idea_version_started_at": "2026-12-10T05:13:27Z",
+      "ticker": "JSWHL",
+      "company": "JSW Holdings",
+      "exchange": "BSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "JSW increasing its stake to 47.5% in MG Motor India consolidates control over a high-growth electric vehicle asset, directly enhancing the value of the JSW Group's automotive portfolio.",
+      "why_now": "The stake increase was officially reported on 2026-12-10, signaling a shift toward operational control.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ea9ac2215fae"
+      ],
+      "primary_source_event_id": "EVT-ea9ac2215fae",
+      "source_headlines": [
+        "JSW raises stake in MG Motor India to 47.5%, tightens control"
+      ],
+      "source_headline": "JSW raises stake in MG Motor India to 47.5%, tightens control",
+      "source_url": "https://www.livemint.com/companies/news/jsw-raises-stake-in-mg-motor-india-to-47-5-tightens-control-11796877013052.html",
+      "source_name": "Mint",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-10T04:48:22Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T05:13:27Z",
+      "updated_at": "2026-12-10T05:13:27Z",
+      "decay_at": "2026-12-11T16:48:22Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-49ed13be8258",
       "idea_version": "IDEAV-fc8dbcf59776a2d7",
       "idea_version_started_at": "2026-12-10T03:21:31Z",
@@ -295679,78 +295751,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-af0cfd9b248d",
-      "idea_version": "IDEAV-73079744bb3c1129",
-      "idea_version_started_at": "2026-12-07T06:10:43Z",
-      "ticker": "000660",
-      "company": "SK Hynix",
-      "exchange": "KRX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Canceling a $45 billion capital expenditure project signals a significant shift in growth strategy and potential demand concerns for NAND memory.",
-      "why_now": "The cancellation was announced on 2026-12-07.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a841eacd0094"
-      ],
-      "primary_source_event_id": "EVT-a841eacd0094",
-      "source_headlines": [
-        "SK hynix Scraps $45 Billion Plan for New York NAND Complex"
-      ],
-      "source_headline": "SK hynix Scraps $45 Billion Plan for New York NAND Complex",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283025",
-      "source_name": "Business Korea — All English Articles",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-07T04:46:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-06T05:53:46Z",
-      "updated_at": "2026-12-07T06:10:43Z",
-      "decay_at": "2026-12-08T16:46:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-648fcb4b1d79",
       "idea_version": "IDEAV-16e41ce4dab10d91",
       "idea_version_started_at": "2026-12-08T10:34:53Z",
@@ -295891,77 +295891,6 @@
       "surfaced_at": "2026-12-08T07:50:33Z",
       "updated_at": "2026-12-08T07:50:33Z",
       "decay_at": "2026-12-09T17:21:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-b610d37d0ed1",
-      "idea_version": "IDEAV-e14fd308033033d6",
-      "idea_version_started_at": "2026-12-07T05:15:42Z",
-      "ticker": "JHS",
-      "company": "JHS Svendgaard Laboratories",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Failure to submit standalone and consolidated limited review reports for the September 2026 quarter risks regulatory sanctions, trading suspension, and accounting restatements.",
-      "why_now": "Exchange clarification request issued on December 7, 2026, after missing mandatory financial filing submissions.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4ff5d9ac8a83"
-      ],
-      "primary_source_event_id": "EVT-4ff5d9ac8a83",
-      "source_headlines": [
-        "JHS Svendgaard Laboratories Limited: The Exchange has sought clarification from JHS Svendgaard Laboratories Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company is required to clarify the following: -1. Standalone limited review report not submitted -2. Consolidated limited review report not submitted The response of the Company is awaited."
-      ],
-      "source_headline": "JHS Svendgaard Laboratories Limited: The Exchange has sought clarification from JHS Svendgaard Laboratories Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company is required to clarify the following: -1. Standalone limited review report not submitted -2. Consolidated limited review report not submitted The response of the Company is awaited.",
-      "source_url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=JHS&seq=106879958",
-      "source_name": "BSE / NSE Exchange Filing",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-07T04:51:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T05:15:42Z",
-      "updated_at": "2026-12-07T05:15:42Z",
-      "decay_at": "2026-12-08T16:51:36Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -296123,9 +296052,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 535,
+    "total_count": 533,
     "shown_count": 498,
-    "hidden_count": 37,
+    "hidden_count": 35,
     "side_counts": {
       "long": {
         "total_count": 267,
@@ -296133,23 +296062,23 @@
         "hidden_count": 17
       },
       "short": {
-        "total_count": 270,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 18
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2490,
-      "oldest_retained_at": "2026-11-14T22:29:09Z",
+      "evicted_count": 2492,
+      "oldest_retained_at": "2026-11-14T23:06:11Z",
       "side_counts": {
         "long": {
           "evicted_count": 1566,
           "oldest_retained_at": "2026-11-22T09:01:52Z"
         },
         "short": {
-          "evicted_count": 926,
-          "oldest_retained_at": "2026-11-14T22:29:09Z"
+          "evicted_count": 928,
+          "oldest_retained_at": "2026-11-14T23:06:11Z"
         }
       }
     },
@@ -298828,8 +298757,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-08T16:51:36Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-10T05:13:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -298903,8 +298832,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-08T16:46:37Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-10T05:13:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -333248,8 +333177,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3088,
-    "live_count": 62,
+    "surfaced_total": 3089,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
