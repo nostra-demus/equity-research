@@ -165,3 +165,20 @@ test('historical run keeps its own native memo when other private dates exist', 
   await expect(page.locator('.reportpop__item')).toHaveCount(3)
   await expect(page.locator('.reportpop')).not.toContainText('Private')
 })
+
+test('a private lookup outage leaves the regular completion plan accessible', async ({ page }) => {
+  await page.route('**/api/private-memos/**', route => route.fulfill({ status: 503, json: {} }))
+  await page.route('**/api/output/thesis?**', route => route.fulfill({ status: 404, json: {} }))
+  await page.goto('/e2e/workspace.html')
+  await expect(page.locator('.topbar')).toBeVisible()
+  await page.evaluate(async () => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ activeSwarm: 'research', constellationSwarm: 'research', dataLoading: false,
+      reports: { memo: false, thesis: false, dossier: false }, runRoot: null, decision: null,
+      openThesisPlan: async () => { document.documentElement.dataset.planRequested = 'true' } })
+  })
+  await page.getByRole('button', { name: 'Memo', exact: true }).click()
+  await expect(page.getByRole('button', { name: /Couldn’t check for a private memo/ })).toBeVisible()
+  await page.getByRole('button', { name: 'View the completion plan' }).click()
+  await expect(page.locator('html')).toHaveAttribute('data-plan-requested', 'true')
+})

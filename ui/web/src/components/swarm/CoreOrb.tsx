@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useStore } from '../../lib/store'
 import { resolveVerdict } from '../../lib/format'
@@ -65,15 +65,15 @@ function RunCore({ x, y, r, decision, bloom, armed, onClick, onHover, ticker }: 
 
   // A historical selection belongs to exactly one run. The regular memo wins for an identical
   // run, while a different dated private memo remains available on the default company view.
-  const eligible = (dates ?? []).filter(date => {
+  const eligible = useMemo(() => (dates ?? []).filter(date => {
     const root = `analyses/${ticker}_${date}`
     return (!exactRun || root === exactRun) && !(reports.memo && root === runRoot)
-  })
-  const openPrivate = (date: string) => {
+  }), [dates, ticker, exactRun, reports.memo, runRoot])
+  const openPrivate = useCallback((date: string) => {
     if (!ticker) return
     setAnchor(null)
     useStore.setState({ openOutput: { title: `Memo — ${ticker}`, privateMemo: { ticker, date } }, workspaceView: 'report' })
-  }
+  }, [ticker])
 
   // A click during discovery waits for the owner-scoped answer before opening a completion plan.
   // Keeping that intent in the keyed orb also discards it when the operator changes companies.
@@ -81,7 +81,7 @@ function RunCore({ x, y, r, decision, bloom, armed, onClick, onHover, ticker }: 
     if (!anchor || hasReports || failed || (lookup && dates === null)) return
     if (eligible.length === 1) openPrivate(eligible[0])
     else if (!eligible.length) { setAnchor(null); onClick() }
-  }, [anchor, hasReports, lookup, dates, failed, exactRun, runRoot])
+  }, [anchor, hasReports, lookup, dates, failed, eligible, openPrivate, onClick])
   const onCoreClick = () => {
     if (!hasReports && !lookup) return onClick()
     if (anchor) return setAnchor(null)
