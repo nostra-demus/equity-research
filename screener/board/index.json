@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:31:06Z",
+  "generated_at": "2026-12-10T16:51:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-474",
@@ -694,6 +694,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-483",
+      "headline": "Bristol to buy Halia for $1.8B in bid for a better blood disease drug",
+      "headline_en": null,
+      "url": "https://www.biopharmadive.com/news/bristol-myers-halia-deal-acquire-myelodysplastic-syndromes-drug/876934/",
+      "source_name": "BioPharma Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T16:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Bristol Myers Squibb acquiring Halia Therapeutics for $1.8B cash to add blood-disease drugs to portfolio.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bristol Myers Squibb acquiring Halia Therapeutics for $1.8B cash to add blood-disease drugs to portfolio.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bristol Myers Squibb",
+          "ticker": "BMS",
+          "listing_country": "US"
+        },
+        {
+          "name": "Halia Therapeutics",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1960,55 +2014,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-122",
-      "headline": "Samsung’s $14.5 Billion Modexus Deal Signals a Push Into Integrated AI Infrastructure",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283381",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T04:43:11Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Samsung is acquiring Modexus for $14.5 billion to expand into AI infrastructure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung is acquiring Modexus for $14.5 billion to expand into AI infrastructure.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -291662,78 +291667,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5a869a148cbe",
-      "idea_version": "IDEAV-5518369df31a335b",
-      "idea_version_started_at": "2026-12-09T05:46:28Z",
-      "ticker": "ADANIPOWER",
-      "company": "Adani Power",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The sale of a ₹10,153 crore stake by a major institutional backer like GQG Partners signals a potential loss of confidence and creates significant technical selling pressure on the stock.",
-      "why_now": "The divestment was reported on 2026-12-09, indicating immediate institutional liquidation.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f5510d3fae45"
-      ],
-      "primary_source_event_id": "EVT-f5510d3fae45",
-      "source_headlines": [
-        "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?"
-      ],
-      "source_headline": "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?",
-      "source_url": "https://www.freepressjournal.in/business/gqg-partners-offloads-10153-crore-stake-in-adani-power-is-the-investment-giant-reversing-its-big-adani-bet",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T04:43:59Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T20:44:19Z",
-      "updated_at": "2026-12-09T05:46:28Z",
-      "decay_at": "2026-12-10T16:43:59Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -294134,6 +294067,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5a869a148cbe",
+      "idea_version": "IDEAV-5518369df31a335b",
+      "idea_version_started_at": "2026-12-09T05:46:28Z",
+      "ticker": "ADANIPOWER",
+      "company": "Adani Power",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The sale of a ₹10,153 crore stake by a major institutional backer like GQG Partners signals a potential loss of confidence and creates significant technical selling pressure on the stock.",
+      "why_now": "The divestment was reported on 2026-12-09, indicating immediate institutional liquidation.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f5510d3fae45"
+      ],
+      "primary_source_event_id": "EVT-f5510d3fae45",
+      "source_headlines": [
+        "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?"
+      ],
+      "source_headline": "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?",
+      "source_url": "https://www.freepressjournal.in/business/gqg-partners-offloads-10153-crore-stake-in-adani-power-is-the-investment-giant-reversing-its-big-adani-bet",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T04:43:59Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T20:44:19Z",
+      "updated_at": "2026-12-09T05:46:28Z",
+      "decay_at": "2026-12-10T16:43:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0a95f9cbd8ef",
       "idea_version": "IDEAV-081e015425882b9b",
       "idea_version_started_at": "2026-12-09T02:02:46Z",
@@ -296238,9 +296243,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 552,
+    "total_count": 553,
     "shown_count": 498,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -296248,9 +296253,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -296269,6 +296274,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5a869a148cbe",
+        "idea_version": "IDEAV-5518369df31a335b",
+        "idea_version_started_at": "2026-12-09T05:46:28Z",
+        "ticker": "ADANIPOWER",
+        "company": "Adani Power",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The sale of a ₹10,153 crore stake by a major institutional backer like GQG Partners signals a potential loss of confidence and creates significant technical selling pressure on the stock.",
+        "why_now": "The divestment was reported on 2026-12-09, indicating immediate institutional liquidation.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f5510d3fae45"
+        ],
+        "primary_source_event_id": "EVT-f5510d3fae45",
+        "source_headlines": [
+          "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?"
+        ],
+        "source_headline": "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?",
+        "source_url": "https://www.freepressjournal.in/business/gqg-partners-offloads-10153-crore-stake-in-adani-power-is-the-investment-giant-reversing-its-big-adani-bet",
+        "source_name": "Free Press Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T04:43:59Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T20:44:19Z",
+        "updated_at": "2026-12-09T05:46:28Z",
+        "decay_at": "2026-12-10T16:43:59Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-10T16:43:59Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6c35cc46cb13",
         "idea_version": "IDEAV-01b33c9339104461",
@@ -333270,86 +333350,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1f9eea8b1f45",
-        "idea_version": "IDEAV-ab24865293ff127a",
-        "idea_version_started_at": "2026-11-15T11:43:54Z",
-        "ticker": "1736",
-        "company": "Parenting Network",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The proposed capitalisation of loans and issuance of new shares under a specific mandate indicates significant dilution for existing equity holders.",
-        "why_now": "The filing was released on 2026-11-15, and the market typically reacts negatively to the immediate dilution impact of debt-to-equity swaps.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b4d26204cf18"
-        ],
-        "primary_source_event_id": "EVT-b4d26204cf18",
-        "source_headlines": [
-          "PARENTING NET (01736): (I) PROPOSED CAPITALISATION OF LOANS; (II) CONNECTED TRANSACTION; AND (III) ISSUE OF NEW SHARES UNDER SPECIFIC MANDATE"
-        ],
-        "source_headline": "PARENTING NET (01736): (I) PROPOSED CAPITALISATION OF LOANS; (II) CONNECTED TRANSACTION; AND (III) ISSUE OF NEW SHARES UNDER SPECIFIC MANDATE",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1115/2026111500057.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 97,
-        "newest_source_at": "2026-11-15T11:28:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T11:43:54Z",
-        "updated_at": "2026-11-15T11:43:54Z",
-        "decay_at": "2026-11-16T23:28:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3092,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -333368,9 +333374,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 382000,
-    "news_picked_today": 977,
-    "news_dropped_today": 11492
+    "news_seen_today": 397899,
+    "news_picked_today": 982,
+    "news_dropped_today": 11847
   },
   "book_momentum": {
     "live_count": 8,
