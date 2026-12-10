@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:12:01Z",
+  "generated_at": "2026-12-10T23:17:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-968",
@@ -895,6 +895,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-1046",
+      "headline": "Planet Labs Q3 Loss Narrows; Signs EUR 450 Mln European Defense Deal",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/planet-labs-q3-loss-narrows-signs-eur-450-mln-european-defense-deal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T22:21:10Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Planet Labs secured a significant EUR 450 million European defense contract, providing a substantial revenue boost.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Planet Labs secured a significant EUR 450 million European defense contract, providing a substantial revenue boost.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Planet Labs",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-991",
       "headline": "RH Stock Falls Further After Q3 Results, Slashed Guidance Disappoint",
       "headline_en": null,
@@ -1141,6 +1191,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-1065",
+      "headline": "Satellite Firm Planet Labs Plunges After Trimming Sales Outlook",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-10/satellite-firm-planet-labs-plunges-after-trimming-sales-outlook",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T21:19:38Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Planet Labs lowered its sales outlook, causing a significant stock price decline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Planet Labs lowered its sales outlook, causing a significant stock price decline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Planet Labs",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1886,109 +1985,6 @@
           "name": "Hitachi Construction Machinery",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-820",
-      "headline": "South African regulator approves MTN Group's $2.2bn IHS Towers deal",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/south-african-regulator-approves-mtn-groups-22bn-ihs-towers-deal/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T16:19:54Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "MTN Group received regulatory approval for a $2.2 billion acquisition of IHS Towers assets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "MTN Group received regulatory approval for a $2.2 billion acquisition of IHS Towers assets.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MTN Group",
-          "ticker": null,
-          "listing_country": "ZA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-829",
-      "headline": "Carborundum Universal, Infineon to set up $114 million silicon carbide fab in India",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/carborundum-universal-to-invest-141-millionto-build-silicon-carbide-fabrication-in-india/article71800933.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T16:17:44Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Carborundum Universal and Infineon are investing $114 million to set up a silicon carbide fab in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Carborundum Universal and Infineon are investing $114 million to set up a silicon carbide fab in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 1,
-        "recency": 3,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Carborundum Universal",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Infineon",
-          "ticker": null,
-          "listing_country": "DE"
         }
       ],
       "size_bucket": "mid",
@@ -333136,9 +333132,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 615563,
-    "news_picked_today": 2207,
-    "news_dropped_today": 18625
+    "news_seen_today": 615921,
+    "news_picked_today": 2232,
+    "news_dropped_today": 18696
   },
   "book_momentum": {
     "live_count": 8,
