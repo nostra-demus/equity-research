@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-10T14:02:59Z",
+  "generated_at": "2026-12-10T14:24:03Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261210-472",
+      "headline": "SCIENTECH (02291): COMPLETION OF MAJOR AND CONNECTED TRANSACTION ACQUISITION OF 54.2384% EQUITY INTEREST IN SHANGHAI MINWEI BIOTECHNOLOGY CO., LTD.",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121001429.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-10T13:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Scientech completed acquisition of 54.24% equity stake in Shanghai Minwei Biotechnology, labeled major and connected transaction; acquisition alters capital structure and control.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Scientech completed acquisition of 54.24% equity stake in Shanghai Minwei Biotechnology, labeled major and connected transaction; acquisition alters capital structure and control.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Scientech",
+          "ticker": "02291",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261210-450",
       "headline": "RITAMIX (01936): JOINT ANNOUNCEMENT - (1) CLOSE OF UNCONDITIONAL MANDATORY GENERAL CASH OFFER BY SHANGGU SECURITIES LIMITED FOR AND ON BEHALF OF INNOVATION FORGE HOLDINGS LIMITED TO ACQUIRE ALL THE ISSUED VOTING SHARES IN RITAMIX GLOBAL LIMITED; (2) RESULTS AND SETTLEMENT OF THE OFFER; (3) PUBLIC FLOAT OF THE COMPANY; (4) CHANGE OF DIRECTORS AND CHAIRMAN OF THE BOARD; AND (5) CHANGES IN THE COMPOSITION OF BOARD COMMITTEES AND AUTHORISED REPRESENTATIVE",
@@ -1951,56 +2000,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-183",
-      "headline": "Nvidia slashes Huang's salary to $1 as chipmaker details mounting legal woes",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/nvidia-slashes-huangs-salary-to-1-as-chipmaker-details-mounting-legal-woes-20051845.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T02:21:38Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Nvidia CEO salary cut to $1 amid mounting legal woes is a significant signal of management and legal risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia CEO salary cut to $1 amid mounting legal woes is a significant signal of management and legal risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -289226,77 +289225,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4ba039a627fc",
-      "idea_version": "IDEAV-7242c63bb8cac752",
-      "idea_version_started_at": "2026-12-09T03:25:21Z",
-      "ticker": "SSNLF",
-      "company": "Samsung",
-      "exchange": "OTC Markets",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Samsung is acquiring Modexus for $14.5 billion to expand its data center operations.",
-      "why_now": "The acquisition was announced on December 9, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 74,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3d0495a3cfaf",
-        "EVT-2b47612d0a32"
-      ],
-      "primary_source_event_id": "EVT-3d0495a3cfaf",
-      "source_headlines": [
-        "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
-        "Samsung takes over US data centre cooling group in record $14.5bn swoop"
-      ],
-      "source_headline": "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
-      "source_url": "https://www.ndtvprofit.com/business/samsung-to-buy-modexus-for-14-5-billion-dollar-in-data-center-push-12437250#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T02:18:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T03:25:21Z",
-      "updated_at": "2026-12-09T03:25:21Z",
-      "decay_at": "2026-12-10T14:18:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c1a1a479f11f",
       "idea_version": "IDEAV-c61fb98ae682f37a",
       "idea_version_started_at": "2026-12-10T06:18:17Z",
@@ -292716,6 +292644,77 @@
       "surfaced_at": "2026-12-07T21:09:10Z",
       "updated_at": "2026-12-07T21:09:10Z",
       "decay_at": "2026-12-09T05:21:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-4ba039a627fc",
+      "idea_version": "IDEAV-7242c63bb8cac752",
+      "idea_version_started_at": "2026-12-09T03:25:21Z",
+      "ticker": "SSNLF",
+      "company": "Samsung",
+      "exchange": "OTC Markets",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Samsung is acquiring Modexus for $14.5 billion to expand its data center operations.",
+      "why_now": "The acquisition was announced on December 9, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3d0495a3cfaf",
+        "EVT-2b47612d0a32"
+      ],
+      "primary_source_event_id": "EVT-3d0495a3cfaf",
+      "source_headlines": [
+        "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
+        "Samsung takes over US data centre cooling group in record $14.5bn swoop"
+      ],
+      "source_headline": "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
+      "source_url": "https://www.ndtvprofit.com/business/samsung-to-buy-modexus-for-14-5-billion-dollar-in-data-center-push-12437250#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T02:18:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T03:25:21Z",
+      "updated_at": "2026-12-09T03:25:21Z",
+      "decay_at": "2026-12-10T14:18:51Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -296230,14 +296229,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       },
       "short": {
         "total_count": 276,
@@ -296261,6 +296260,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4ba039a627fc",
+        "idea_version": "IDEAV-7242c63bb8cac752",
+        "idea_version_started_at": "2026-12-09T03:25:21Z",
+        "ticker": "SSNLF",
+        "company": "Samsung",
+        "exchange": "OTC Markets",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Samsung is acquiring Modexus for $14.5 billion to expand its data center operations.",
+        "why_now": "The acquisition was announced on December 9, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 74,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3d0495a3cfaf",
+          "EVT-2b47612d0a32"
+        ],
+        "primary_source_event_id": "EVT-3d0495a3cfaf",
+        "source_headlines": [
+          "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
+          "Samsung takes over US data centre cooling group in record $14.5bn swoop"
+        ],
+        "source_headline": "Samsung To Buy Modexus For $14.5 Billion In Data Center Push",
+        "source_url": "https://www.ndtvprofit.com/business/samsung-to-buy-modexus-for-14-5-billion-dollar-in-data-center-push-12437250#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T02:18:51Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T03:25:21Z",
+        "updated_at": "2026-12-09T03:25:21Z",
+        "decay_at": "2026-12-10T14:18:51Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-10T14:18:51Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-83400333f146",
         "idea_version": "IDEAV-4dccc8375f321566",
@@ -330377,81 +330450,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-61b285ce08af",
-        "idea_version": "IDEAV-6fb601e8ce8442ed",
-        "idea_version_started_at": "2026-11-22T07:48:17Z",
-        "ticker": "BPT",
-        "company": "Beach Energy",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is finalizing a strategic deal in the Taroom Trough, which will likely enhance its gas reserves and production profile.",
-        "why_now": "The report of the deal being in the final stages on November 22, 2026, suggests an imminent announcement.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-fe870d71742b"
-        ],
-        "primary_source_event_id": "EVT-fe870d71742b",
-        "source_headlines": [
-          "Beach, Santos put finishing touches to stealth Taroom Trough deal"
-        ],
-        "source_headline": "Beach, Santos put finishing touches to stealth Taroom Trough deal",
-        "source_url": "https://www.afr.com/street-talk/beach-santos-put-finishing-touches-to-stealth-taroom-trough-deal-20261122-p61g96?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 96,
-        "newest_source_at": "2026-11-22T07:13:46Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T07:48:17Z",
-        "updated_at": "2026-11-22T07:48:17Z",
-        "decay_at": "2026-11-23T19:13:46Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T07:21:09Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-16a841936d98",
         "idea_version": "IDEAV-b82fb3bcef943d86",
         "idea_version_started_at": "2026-11-22T06:59:44Z",
@@ -333347,7 +333345,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3092,
-    "live_count": 49,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -333366,9 +333364,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 201984,
-    "news_picked_today": 886,
-    "news_dropped_today": 9687
+    "news_seen_today": 218364,
+    "news_picked_today": 904,
+    "news_dropped_today": 9885
   },
   "book_momentum": {
     "live_count": 8,
