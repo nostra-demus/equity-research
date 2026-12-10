@@ -1,6 +1,57 @@
 {
-  "generated_at": "2026-12-10T14:45:22Z",
+  "generated_at": "2026-12-10T15:01:31Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261210-474",
+      "headline": "TA YANG GROUP (01991): INSIDE INFORMATION (1) UPDATE ON THE WINDING-UP PETITION AND THE SETTLEMENT AGREEMENT; (2) REVISED RIGHTS ISSUE TIMETABLE; AND (3) POTENTIAL PLACING OF UNSUBSCRIBED RIGHTS SHARES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121001559.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-10T14:36:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Winding-up petition with settlement agreement, revised rights-issue timetable, and fallback unsubscribed share placement indicate insolvency risk and capital distress requiring restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Winding-up petition with settlement agreement, revised rights-issue timetable, and fallback unsubscribed share placement indicate insolvency risk and capital distress requiring restructuring.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress",
+        "capital_actions",
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TA YANG GROUP",
+          "ticker": "01991",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261210-472",
       "headline": "SCIENTECH (02291): COMPLETION OF MAJOR AND CONNECTED TRANSACTION ACQUISITION OF 54.2384% EQUITY INTEREST IN SHANGHAI MINWEI BIOTECHNOLOGY CO., LTD.",
@@ -594,6 +645,114 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-475",
+      "headline": "Pioneer Bancorp Agrees To Acquire Champlain National Bank For $63 Mln Cash",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/pioneer-bancorp-agrees-acquire-champlain-national-bank-63-mln-cash",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T14:22:53Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Pioneer Bancorp agrees to acquire Champlain National Bank for $63 million cash, a confirmed deal with named price.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pioneer Bancorp agrees to acquire Champlain National Bank for $63 million cash, a confirmed deal with named price.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pioneer Bancorp",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Champlain National Bank",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-478",
+      "headline": "Bausch Health Proposes Acquisition Of Vanda Pharma For $7/Shr In All-Cash Deal",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bausch-health-proposes-acquisition-vanda-pharma-7-shr-all-cash-deal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T13:55:14Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Bausch Health announces acquisition of Vanda Pharma at $7 per share all-cash; confirmed M&A deal with named deal price, decision-moving for both companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bausch Health announces acquisition of Vanda Pharma at $7 per share all-cash; confirmed M&A deal with named deal price, decision-moving for both companies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 74,
+      "rank_factors": {
+        "materiality": 74,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bausch Health Companies Inc.",
+          "ticker": "BHC",
+          "listing_country": "US"
+        },
+        {
+          "name": "Vanda Pharmaceuticals Inc.",
+          "ticker": "VNDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1852,154 +2011,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-236",
-      "headline": "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21592129/Kingdom-Holding-sells-4-stake-in-Four-Seasons-for-SAR-1-7bn",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T03:30:54Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Kingdom Holding is selling a 4% stake in Four Seasons for SAR 1.7bn, representing a significant asset disposal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Kingdom Holding is selling a 4% stake in Four Seasons for SAR 1.7bn, representing a significant asset disposal.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kingdom Holding",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-201",
-      "headline": "Honda's EV plans take a U-turn after $2.6 billion loss; CEO steps aside",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/hondas-ev-plans-take-a-u-turn-after-2-6-billion-loss-ceo-steps-aside-20051885.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T03:20:37Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Honda reported a $2.6 billion loss and the CEO is stepping down, signaling a major operational and leadership crisis.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Honda reported a $2.6 billion loss and the CEO is stepping down, signaling a major operational and leadership crisis.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Honda",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-202",
-      "headline": "Billionaire Villar’s Vista Land Faces Default Contagion Threat",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-10/billionaire-villar-s-vista-land-faces-default-contagion-threat",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T03:18:19Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Vista Land faces a potential default contagion threat, posing a significant risk to its capital structure and market stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vista Land faces a potential default contagion threat, posing a significant risk to its capital structure and market stability.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vista Land",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -289156,75 +289167,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-398688e43bd3",
-      "idea_version": "IDEAV-1c7e72b01bed883f",
-      "idea_version_started_at": "2026-12-09T03:25:21Z",
-      "ticker": "MCY.NZ",
-      "company": "Mercury NZ",
-      "exchange": "New Zealand",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Mercury NZ is selling its Bridgeport assets, which is expected to be a positive event for the company.",
-      "why_now": "A sale notice was issued on December 9, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 75,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-296b65981981"
-      ],
-      "primary_source_event_id": "EVT-296b65981981",
-      "source_headlines": [
-        "MEL: Bridgeport Sale Notice [price-sensitive]"
-      ],
-      "source_headline": "MEL: Bridgeport Sale Notice [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEL?key=2924-03172851-2A1716185",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-09T02:56:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T03:25:21Z",
-      "updated_at": "2026-12-09T03:25:21Z",
-      "decay_at": "2026-12-10T14:56:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c1a1a479f11f",
       "idea_version": "IDEAV-c61fb98ae682f37a",
       "idea_version_started_at": "2026-12-10T06:18:17Z",
@@ -292644,6 +292586,75 @@
       "surfaced_at": "2026-12-07T21:09:10Z",
       "updated_at": "2026-12-07T21:09:10Z",
       "decay_at": "2026-12-09T05:21:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-398688e43bd3",
+      "idea_version": "IDEAV-1c7e72b01bed883f",
+      "idea_version_started_at": "2026-12-09T03:25:21Z",
+      "ticker": "MCY.NZ",
+      "company": "Mercury NZ",
+      "exchange": "New Zealand",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Mercury NZ is selling its Bridgeport assets, which is expected to be a positive event for the company.",
+      "why_now": "A sale notice was issued on December 9, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 75,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-296b65981981"
+      ],
+      "primary_source_event_id": "EVT-296b65981981",
+      "source_headlines": [
+        "MEL: Bridgeport Sale Notice [price-sensitive]"
+      ],
+      "source_headline": "MEL: Bridgeport Sale Notice [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEL?key=2924-03172851-2A1716185",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-09T02:56:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T03:25:21Z",
+      "updated_at": "2026-12-09T03:25:21Z",
+      "decay_at": "2026-12-10T14:56:21Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -296229,14 +296240,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 498,
-    "hidden_count": 52,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       },
       "short": {
         "total_count": 276,
@@ -296260,6 +296271,78 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-398688e43bd3",
+        "idea_version": "IDEAV-1c7e72b01bed883f",
+        "idea_version_started_at": "2026-12-09T03:25:21Z",
+        "ticker": "MCY.NZ",
+        "company": "Mercury NZ",
+        "exchange": "New Zealand",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Mercury NZ is selling its Bridgeport assets, which is expected to be a positive event for the company.",
+        "why_now": "A sale notice was issued on December 9, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 75,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-296b65981981"
+        ],
+        "primary_source_event_id": "EVT-296b65981981",
+        "source_headlines": [
+          "MEL: Bridgeport Sale Notice [price-sensitive]"
+        ],
+        "source_headline": "MEL: Bridgeport Sale Notice [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEL?key=2924-03172851-2A1716185",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-09T02:56:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T03:25:21Z",
+        "updated_at": "2026-12-09T03:25:21Z",
+        "decay_at": "2026-12-10T14:56:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-10T14:56:21Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4ba039a627fc",
         "idea_version": "IDEAV-7242c63bb8cac752",
@@ -330299,81 +330382,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7d8dd4e4e001",
-        "idea_version": "IDEAV-df42eceb3296f4bc",
-        "idea_version_started_at": "2026-11-22T08:28:34Z",
-        "ticker": "SHCEMENT",
-        "company": "Shree Cement",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is significantly expanding its capacity, signaling strong growth expectations and market confidence.",
-        "why_now": "Shree Cement has set an ambitious target of 100 MT capacity in 3-4 years, driven by a bet on India's growth.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1611108a4d8b"
-        ],
-        "primary_source_event_id": "EVT-1611108a4d8b",
-        "source_headlines": [
-          "Shree Cement targets 100 MT capacity in 3-4 years on India growth bet"
-        ],
-        "source_headline": "Shree Cement targets 100 MT capacity in 3-4 years on India growth bet",
-        "source_url": "https://economictimes.indiatimes.com/industry/indl-goods/svs/cement/shree-cement-targets-100-mt-capacity-in-3-4-years-on-india-growth-bet/articleshow/136069892.cms",
-        "source_name": "The Economic Times",
-        "materiality_max": 89,
-        "newest_source_at": "2026-11-22T07:53:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T08:28:34Z",
-        "updated_at": "2026-11-22T08:28:34Z",
-        "decay_at": "2026-11-23T19:53:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T21:50:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0bef1911dcca",
         "idea_version": "IDEAV-3eb549114909b7c8",
         "idea_version_started_at": "2026-11-22T08:08:35Z",
@@ -333345,7 +333353,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3092,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -333364,9 +333372,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 242566,
-    "news_picked_today": 920,
-    "news_dropped_today": 10037
+    "news_seen_today": 270207,
+    "news_picked_today": 927,
+    "news_dropped_today": 10126
   },
   "book_momentum": {
     "live_count": 8,
