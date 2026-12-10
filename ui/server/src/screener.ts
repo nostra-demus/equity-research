@@ -1,4 +1,5 @@
 import fs from 'node:fs'
+import { moduleWorker } from './module-worker'
 import path from 'node:path'
 import { DATA_DIR, NEWS, REPO_ROOT, STATE_DIR } from './config'
 import { IN_FLIGHT_STATUSES, listRuns } from './registry'
@@ -32,7 +33,7 @@ function readJson(absOrRel: string): any {
 
 // The board: the canonical index file + live in-flight screener runs merged in, so the cockpit
 // shows a signal as "in gauntlet" the moment it launches (the index only updates on module ends).
-export function screenerBoard() {
+export function readScreenerBoardFiles() {
   const m = manifest()
   let index: any = { generated_at: null, inbox: [], signals: [], theses: [], handoffs: [], counts: {} }
   try {
@@ -40,13 +41,6 @@ export function screenerBoard() {
   } catch {
     /* missing board index = empty board, not an error */
   }
-  const live = listRuns()
-    .filter((r) => r.swarmId === 'screener' && (r.status === 'starting' || r.status === 'running'))
-    .map((r) => ({ runId: r.runId, kind: r.kind, subjectId: r.subjectId, runRoot: r.runRoot, startedAt: r.startedAt }))
-  // interrupted runs the cockpit can auto-resume (a partial gauntlet broken by a closed laptop /
-  // dropped connection). Computed fresh from disk every fetch — the in-memory registry is wiped on
-  // an engine restart, so the run folders are the only surviving truth.
-  const resumable = listResumableSignals(new Set(live.map((r) => r.subjectId)))
   const liveIdeas = projectLiveIdeas(REPO_ROOT, index)
   // Runtime projections override any older generated-index copy. `ideas: []` alone cannot say whether
   // the news-lead pass succeeded, never ran, or failed; qualified_ideas is a separate full-research gate.
@@ -67,9 +61,32 @@ export function screenerBoard() {
     // exports in each standing run's pool. Deterministic and free — no provider call, no ledger — so it
     // is recomputed here for the same reason qualified_ideas is, rather than cached into the index.
     supply_chain: buildSupplyChainBoard(REPO_ROOT),
-    live,
-    resumable,
   }
+}
+
+function withScreenerRuns(board: ReturnType<typeof readScreenerBoardFiles>) {
+  const live = listRuns()
+    .filter((r) => r.swarmId === 'screener' && (r.status === 'starting' || r.status === 'running'))
+    .map((r) => ({ runId: r.runId, kind: r.kind, subjectId: r.subjectId, runRoot: r.runRoot, startedAt: r.startedAt }))
+  // interrupted runs the cockpit can auto-resume (a partial gauntlet broken by a closed laptop /
+  // dropped connection). Computed fresh from disk every fetch — the in-memory registry is wiped on
+  // an engine restart, so the run folders are the only surviving truth.
+  const resumable = listResumableSignals(new Set(live.map((r) => r.subjectId)))
+  return { ...board, live, resumable }
+}
+
+export function screenerBoard() {
+  return withScreenerRuns(readScreenerBoardFiles())
+}
+
+const boardWorker = moduleWorker(new URL('./screener.ts', import.meta.url))
+let pendingBoard: Promise<ReturnType<typeof readScreenerBoardFiles>> | null = null
+export async function readScreenerBoardAsync() {
+  // Disk projections share one in-flight scan. In-process run ownership and resumability are
+  // always read by the serving engine after that scan, including runs started in the meantime.
+  pendingBoard ??= boardWorker<ReturnType<typeof readScreenerBoardFiles>>('readScreenerBoardFiles', [])
+    .finally(() => { pendingBoard = null })
+  return withScreenerRuns(await pendingBoard)
 }
 
 // A screener signal run is RESUMABLE when its folder shows a partial gauntlet that neither finished

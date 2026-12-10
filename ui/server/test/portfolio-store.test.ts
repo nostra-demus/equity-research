@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'fundbook-state-'))
 process.env.ENGINE_STATE_DIR = TMP
+process.env.ENGINE_REPO_ROOT = TMP
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const xml = fs.readFileSync(path.join(here, 'fixtures', 'flex-sample.xml'), 'utf8')
@@ -43,6 +44,17 @@ check('a saved statement is listed with the facts the operator needs', () => {
   assert.equal(statement.trades, 11)
   assert.equal(store.listStatements().length, 1)
 })
+
+// A private benchmark calculation uses the same inputs as the synchronous reader, while
+// freeing the request thread to answer the next navigation. Two open tabs share an active scan.
+const expectedRead = store.readPortfolio()
+let ticked = false
+const tick = setImmediate(() => { ticked = true })
+const [firstRead, secondRead] = await Promise.all([store.readPortfolioAsync(), store.readPortfolioAsync()])
+clearImmediate(tick)
+assert.equal(ticked, true)
+assert.deepEqual(firstRead, expectedRead)
+assert.deepEqual(secondRead, expectedRead)
 
 check('the book is REBUILT from the stored statement, not stored as a derived blob', () => {
   const { book } = store.readPortfolio()

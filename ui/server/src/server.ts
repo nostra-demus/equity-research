@@ -54,7 +54,7 @@ import { memberMatchesCommodity } from './news/themes/commodity-index'
 import { createThemesIndexReader } from './news/themes/api-index'
 import {
   assignHoldingIdea, assignTradeIdea, BENCHMARK_SYMBOL, clearSupersededManual, declareCashEquivalent,
-  declareIdea, deleteStatement, logManualTrade, readPortfolio, readPortfolioMembership, removeDeclaredIdea, removeManualTrade,
+  declareIdea, deleteStatement, logManualTrade, readPortfolio, readPortfolioAsync, readStatementBook, readPortfolioMembership, removeDeclaredIdea, removeManualTrade,
   renameDeclaredIdea, saveStatement, STATEMENT_MAX_BYTES,
 } from './portfolio-store'
 import { marketFeedHealth } from './market-feed-health'
@@ -112,7 +112,7 @@ import { computePlan, computedContextBlock, detectWhatIf, isNumberlessTargetFoll
 import { ChatTurnReservationError, deleteConversation, findCompletedTurnForUser, getConversation, isValidConversationId, isValidTurnId, listConversations, recordAssistantMessageForPending, recordPendingUserMessage, rollbackUserMessage, searchConversationMemory, type UserMessageRollback } from './chat-store'
 import { askMemoryMeta, compactNewsEvidence, routeAskMemory, type AskMemoryPromptContext } from './ask-memory'
 import { selectCallMemories } from './call-learning'
-import { dataPoolPresent, deriveSignalState, readCandidates, readConviction, readConvictionCalibration, readHandoffs, readScreenerMarkdown, readThesis, screenerBoard, screenerRunManifest, screenerSubjectLabels } from './screener'
+import { dataPoolPresent, deriveSignalState, readCandidates, readConviction, readConvictionCalibration, readHandoffs, readScreenerMarkdown, readThesis, screenerBoard, readScreenerBoardAsync, screenerRunManifest, screenerSubjectLabels } from './screener'
 import { listSwarms, RESEARCH_SWARM_ID, swarmById } from './swarms'
 import { getNewsDiagnostics, getNewsStatus, newsProviderSpendingAllowed, startNewsIngester } from './news/scheduler'
 import { parseTrendRange, readPipelineTrend, readPipelineTrendEvents } from './news/provider-routing'
@@ -4548,7 +4548,7 @@ app.get('/api/portfolio', async (req, reply) => {
   // reason.
   reply.header('cache-control', 'private, no-store')
   try {
-    return readPortfolio()
+    return await readPortfolioAsync()
   } catch (e: any) {
     // Generic and path-free: the thrown message can carry absolute STATE_DIR paths, and this is the
     // one fund-book route that answers before any authentication of intent.
@@ -4652,7 +4652,7 @@ app.get('/api/portfolio/live', async (req, reply) => {
   if (!originAllowed(req)) return reply.code(403).send({ error: 'cross-origin request rejected' })
   reply.header('cache-control', 'private, no-store') // same private book, marked to market
   try {
-    return await liveMark(readPortfolio().book)
+    return await liveMark(readStatementBook().book)
   } catch (e: any) {
     req.log.error({ err: e }, 'live mark failed')
     return reply.code(500).send({ error: 'the live mark could not be computed' })
@@ -6872,7 +6872,7 @@ registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: 
 
 app.get('/api/screener/board', async (_req, reply) => {
   try {
-    return screenerBoard()
+    return await readScreenerBoardAsync()
   } catch (e: any) {
     return reply.code(e?.statusCode || 500).send({ error: String(e?.message || e) })
   }

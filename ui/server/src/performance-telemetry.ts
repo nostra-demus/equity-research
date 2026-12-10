@@ -6,6 +6,7 @@ export const PERFORMANCE_SAMPLE_NAMES = [
   'server.api_latency',
   'browser.api_latency',
   'browser.core_ready',
+  'browser.document_first_byte',
   'browser.screener_content',
   'browser.portfolio_ready',
   'browser.first_contentful_paint',
@@ -86,6 +87,7 @@ interface Budget {
 // freeze is exactly what makes a single-operator control surface feel unreliable even when its average is
 // fast. API budgets apply only to the small control-plane reads that should never include model work.
 const BUDGETS: Partial<Record<PerformanceSampleName, Budget>> = {
+  'browser.document_first_byte': { label: 'Dashboard first response byte', value: 800, percentile: 95, minSamples: 10, unit: 'ms' },
   'browser.screener_content': { label: 'First screener content', value: 1_000, percentile: 95, minSamples: 10, unit: 'ms' },
   'browser.portfolio_ready': { label: 'Portfolio screener interactive', value: 1_000, percentile: 95, minSamples: 10, unit: 'ms' },
   'browser.core_ready': { label: 'Cockpit ready', value: 1_500, percentile: 95, minSamples: 10, unit: 'ms' },
