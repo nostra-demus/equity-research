@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T04:25:40Z",
+  "generated_at": "2026-12-10T04:32:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-241",
@@ -343,6 +343,57 @@
           "name": "Samsung Electronics",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-265",
+      "headline": "Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T03:59:52Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Nvidia slashed CEO Jensen Huang's pay to $1 and warned of potential fines following an alleged China spy scandal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia slashed CEO Jensen Huang's pay to $1 and warned of potential fines following an alleged China spy scandal.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management",
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NVIDIA Corporation",
+          "ticker": "NVDA",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1380,6 +1431,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-271",
+      "headline": "MPP: Offer Declared Unconditional",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MPP?key=2924-03173365-2A1716408",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-10T04:19:56Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "A takeover offer for Metro Mining has been declared unconditional, a major step toward deal completion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A takeover offer for Metro Mining has been declared unconditional, a major step toward deal completion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Metro Mining Limited",
+          "ticker": "MPP",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-246",
       "headline": "Quadrant set to buy stake in Nearmap ahead of its $5b-plus ASX return",
       "headline_en": null,
@@ -1473,6 +1573,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-274",
+      "headline": "Prince Alwaleed sells $470m Four Seasons stake to Bill Gates-linked investment firm",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/abnews/prince-alwaleed-sells-470m-four-seasons-stake-to-bill-gates-linked-investment-firm",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T04:16:40Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Named $470m ownership transaction (Alwaleed exit, Cascade entry), confirmed, but no listed public issuer or equity directly named in headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Named $470m ownership transaction (Alwaleed exit, Cascade entry), confirmed, but no listed public issuer or equity directly named in headline.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 61,
+      "rank_factors": {
+        "materiality": 61,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 9,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "Four Seasons Hotels and Resorts",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1817,155 +1966,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-247",
-      "headline": "Nvidia Cuts Jensen Huang's Annual Pay To $1, Warns Of More Fines Amid China Export Probe",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/tech/nvidia-cuts-jensen-huangs-annual-pay-to-1-warns-of-more-fines-amid-china-export-probe",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T03:52:08Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Nvidia CEO pay cut and warnings of fines related to China export probes represent significant management and regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Nvidia CEO pay cut and warnings of fines related to China export probes represent significant management and regulatory risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-066",
-      "headline": "Nvidia just issued a slew of new warnings about problems with its business",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T00:38:14Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Nvidia issued warnings regarding business challenges, which could impact revenue and analyst expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Nvidia issued warnings regarding business challenges, which could impact revenue and analyst expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-052",
-      "headline": "Mark Walter’s Delaware Life Downgraded by Fitch Amid DOJ Probe",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-10/mark-walter-s-delaware-life-downgraded-by-fitch-amid-doj-probe",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T00:03:59Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Delaware Life was downgraded by Fitch following a DOJ investigation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Delaware Life was downgraded by Fitch following a DOJ investigation.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "credit_rating_downgrade",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Delaware Life",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333193,9 +333193,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1820,
-    "news_picked_today": 401,
-    "news_dropped_today": 1324
+    "news_seen_today": 1884,
+    "news_picked_today": 411,
+    "news_dropped_today": 1378
   },
   "book_momentum": {
     "live_count": 8,
