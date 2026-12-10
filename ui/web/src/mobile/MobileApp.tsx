@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, ensureMode } from '../lib/api'
 import type { ChatConversationDetail, ChatScope, SwarmMeta } from '../lib/types'
+import { PrivateMemos } from '../components/PrivateMemos'
 import { Composer } from './chat/Composer'
 import { Thread } from './chat/Thread'
 import { useMobileChat, type ChatTarget } from './chat/useMobileChat'
@@ -212,6 +213,7 @@ export function MobileApp() {
       ) : (
         <>
           <SnapshotHeader snap={snap} onTap={() => setSheet('subject')} />
+          {target?.swarm === 'research' && <PrivateMemos ticker={target.subject} />}
           {target && !present ? (
             <RunFirst swarm={target.swarm} subject={target.subject} scope={target.scope === 'wire' ? 'run' : target.scope} module={target.module} isFlow={swarm?.layout === 'flow'} staticMode={staticMode} provider={provider} providerStatus={providers[provider]} providerCatalogState={providers.catalogState} />
           ) : (

@@ -148,6 +148,22 @@ when its required upstream outputs already exist in the latest run folder (deep 
 each module as Sufficient / Partial / Insufficient. A ticker with no data shows an upload prompt with the
 Drive path and a live "watching for files" indicator that flips to ready the moment Drive syncs.
 
+## Private completed memos
+
+In the live Research workspace, select the company to see the completed memos that your
+signed-in account may open. Each entry opens the full memo in the dashboard. A private memo
+does not enter the public Calls ledger, a static build, or a new research run.
+
+The live server reads these files under its own home directory, outside the Git checkout.
+Use `~/.config/nostra-engine/private-memos/access.json` for the Cloudflare Access team
+`issuer` and the dashboard application's `audience`. Each
+`<TICKER>/<YYYY-MM-DD>/` directory holds only `memo.md` and `receipt.json`. The receipt
+records `schema_version` (1), `ticker`, `date`, the one authorized `owner` email, the
+original memo's `sha256`, and its length in `bytes`. Only enroll a completed run after
+checking the memo against its sealed delivery manifest. Install the pair together in an
+owner-only directory (0700) with owner-only regular files (0400 or 0600). Keep input files,
+audit dossiers and other licensed artifacts in their original private storage.
+
 ## Notes
 
 - The server reads the repo (`.claude/agents`, `data/`, `analyses/`) and writes nothing itself — the

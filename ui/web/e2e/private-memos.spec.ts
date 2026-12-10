@@ -1,0 +1,61 @@
+import { expect, test } from '@playwright/test'
+
+test('private memo follows selected research company and opens only the full authorized body', async ({ page }) => {
+  await page.addInitScript(() => { Object.assign(window, { __ENGINE_LIVE__: true }) })
+  let release!: () => void, announce!: () => void
+  const delayed = new Promise<void>(r => { release = r })
+  const started = new Promise<void>(r => { announce = r })
+  let reads = 0, externalRequests = 0
+  await page.route('https://example.invalid/**', route => { externalRequests++; return route.abort() })
+  await page.route('**/api/**', async route => {
+    const path = new URL(route.request().url()).pathname
+    if (path === '/api/private-memos/DEMO') {
+      announce(); await delayed
+      return route.fulfill({ json: { memos: [{ date: '2024-10-07' }] } }).catch(() => {})
+    }
+    if (path === '/api/private-memos/TEST') return route.fulfill({ json: { memos: [{ date: '2025-04-01' }] } })
+    if (path === '/api/private-memos/TEST/2025-04-01') {
+      reads++
+      return route.fulfill({ json: { markdown: '# Fixture research\n\nA synthetic final paragraph.\n\n[Reference](https://example.invalid/ref)\n\n![tracking image](https://example.invalid/img.png)' } })
+    }
+    return route.fulfill({ status: 404, json: {} })
+  })
+  await page.goto('/e2e/workspace.html')
+  await started
+  await page.evaluate(async () => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ selectedTicker: 'TEST', decision: null, reports: { memo: false, thesis: false, dossier: false } })
+  })
+  await expect(page.getByRole('link', { name: 'Read full memo · 2025-04-01' })).toBeVisible()
+  release()
+  await expect(page.getByRole('link', { name: 'Read full memo · 2024-10-07' })).toHaveCount(0)
+  expect(reads).toBe(0)
+  await page.getByRole('link', { name: 'Read full memo · 2025-04-01' }).click()
+  await expect(page).toHaveURL(/privateMemo=TEST\/2025-04-01$/)
+  const article = page.getByRole('article', { name: 'Full memo' })
+  await expect(article.getByText('A synthetic final paragraph.')).toBeVisible()
+  await expect(article.locator('a,img')).toHaveCount(0)
+  expect(externalRequests).toBe(0)
+  expect(await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(' '))).not.toContain('synthetic final paragraph')
+})
+
+test('mobile private reader handles an unavailable memo and a successful retry', async ({ page }) => {
+  await page.addInitScript(() => { Object.assign(window, { __ENGINE_LIVE__: true }) })
+  await page.setViewportSize({ width: 390, height: 844 })
+  let allow = false
+  await page.route('**/api/**', route => route.fulfill(allow
+    ? { json: { markdown: 'Fixture recovered on the phone.' } } : { status: 403, json: {} }))
+  await page.goto('/m/?privateMemo=TEST/2025-04-01')
+  await expect(page.getByRole('alert')).toBeVisible()
+  allow = true
+  await page.getByRole('button', { name: 'try again' }).click()
+  await expect(page.getByRole('article', { name: 'Full memo' })).toHaveText('Fixture recovered on the phone.')
+})
+
+test('a static bookmark never asks for a memo or a snapshot', async ({ page }) => {
+  const reads: string[] = []
+  await page.route(/\/(api|data)\//, route => { reads.push(new URL(route.request().url()).pathname); return route.abort() })
+  await page.goto('/?privateMemo=TEST/2025-04-01')
+  await expect(page.getByRole('status')).toContainText('live dashboard')
+  expect(reads).toEqual([])
+})
