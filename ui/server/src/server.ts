@@ -1,5 +1,6 @@
 import { registerIdeasWorkspace } from './news/ideas/ideas-workspace'
 import { registerUniverseModel } from './universe-model'
+import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -4399,6 +4400,8 @@ app.get('/api/runs', async (req) => {
 })
 
 // ---------- outputs (path-sandboxed) ----------
+registerPrivateMemoRoutes(app)
+
 app.get('/api/output', async (req, reply) => {
   const p = (req.query as any)?.path as string
   // analyses/ (research) or any discovered swarm's runsRoot (e.g. commodity/runs/); resolveInsideRuns

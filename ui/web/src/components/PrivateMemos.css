@@ -1,0 +1,13 @@
+.privatememos { position: relative; z-index: 3; padding: 10px 14px; display: grid; gap: 5px; max-height: 24vh; overflow: auto; background: var(--surface-1); color: var(--text); border: 1px solid var(--hairline-strong); border-radius: 10px; font: 13px/1.5 system-ui,sans-serif; }
+.privatememos strong { font-size: 12px; }
+.privatememos a, .privatememos button, .privatememo-reader :is(a,button) { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.privatememos button, .privatememo-reader button { font: inherit; width: fit-content; padding: 0; background: none; border: none; cursor: pointer; }
+.privatememo-reader { width: 100%; height: 100dvh; overflow: auto; box-sizing: border-box; padding: clamp(16px,4vw,48px); font: 16px/1.65 system-ui,sans-serif; background: var(--bg,#121318); color: var(--text,#f1f1f2); }
+.privatememo-reader > * { max-width: 78ch; margin-inline: auto; }
+.privatememo-reader header { margin-bottom: 1.5rem; border-bottom: 1px solid var(--hairline-strong); }
+.privatememo-reader h1, .privatememo-reader h2, .privatememo-reader h3 { line-height: 1.25; margin-block: 1.2em .5em; }
+.privatememo-reader article { overflow-wrap: anywhere; }
+.privatememo-reader :is(p,ul,ol,table,pre,blockquote) { margin-block: 1em; }
+.privatememo-reader article :is(ul,ol) { padding-inline-start: 1.5em; }
+.privatememo-reader table, .privatememo-reader pre { display: block; overflow-x: auto; }
+.privatememo-reader :is(th,td) { padding: .35em .6em; text-align: left; border-bottom: 1px solid var(--hairline-strong); }
