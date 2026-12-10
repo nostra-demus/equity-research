@@ -21,10 +21,14 @@ test('private memo follows selected research company and opens only the full aut
     return route.fulfill({ status: 404, json: {} })
   })
   await page.goto('/e2e/workspace.html')
+  await page.evaluate(async () => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ activeSwarm: 'research', constellationSwarm: 'research', selectedTicker: 'DEMO' })
+  })
   await started
   await page.evaluate(async () => {
     const { useStore } = await import('/src/lib/store.ts')
-    useStore.setState({ selectedTicker: 'TEST', decision: null, reports: { memo: false, thesis: false, dossier: false } })
+    useStore.setState({ selectedTicker: 'TEST', decision: null, dataLoading: true, reports: { memo: false, thesis: false, dossier: false } })
   })
   await expect(page.getByRole('link', { name: 'Read full memo · 2025-04-01' })).toBeVisible()
   release()
