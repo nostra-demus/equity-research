@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:51:01Z",
+  "generated_at": "2026-12-10T17:08:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-474",
@@ -694,6 +694,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-490",
+      "headline": "NCLT Admits Insolvency Plea Against Poddar Housing Over ₹550.66 Crore Debenture Default",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/nclt-admits-insolvency-plea-against-poddar-housing-over-55066-crore-debenture-default",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T16:10:32Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "NCLT admits insolvency plea against Poddar Housing over ₹550.66 crore debenture default, constituting a going-concern event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "NCLT admits insolvency plea against Poddar Housing over ₹550.66 crore debenture default, constituting a going-concern event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poddar Housing",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1928,55 +1977,6 @@
       "source_name": "The Hindu BusinessLine",
       "input_nature": "news_headline",
       "found_at": "2026-12-10T04:51:33Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "BSE suspended trading in SpiceJet shares due to financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BSE suspended trading in SpiceJet shares due to financial distress.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-291",
-      "headline": "SpiceJet Shares Trading Suspended On BSE As Crisis Deepens",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/spicejet-shares-trading-suspended-on-bse-as-crisis-deepens-12442870#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T04:43:56Z",
       "sweep_file": "screener/inbox/2026-12-10_sweep.json",
       "prelim_note": "BSE suspended trading in SpiceJet shares due to financial distress.",
       "dedup_status": "new",
@@ -333374,9 +333374,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 397899,
-    "news_picked_today": 982,
-    "news_dropped_today": 11847
+    "news_seen_today": 434132,
+    "news_picked_today": 996,
+    "news_dropped_today": 12049
   },
   "book_momentum": {
     "live_count": 8,
