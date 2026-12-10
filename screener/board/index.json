@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T12:33:18Z",
+  "generated_at": "2026-12-10T12:44:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-450",
@@ -545,6 +545,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-456",
+      "headline": "Bristol Myers to buy blood disorder biotech Halia for $1.8B",
+      "headline_en": null,
+      "url": "https://endpoints.news/bristol-myers-to-buy-blood-disorder-biotech-halia-for-1-8b/",
+      "source_name": "Endpoints News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T11:19:13Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Bristol Myers Squibb acquires Halia Therapeutics for $1.8 billion in blood-disorder biotech, a material capital deployment and revenue expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bristol Myers Squibb acquires Halia Therapeutics for $1.8 billion in blood-disorder biotech, a material capital deployment and revenue expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bristol Myers Squibb",
+          "ticker": "BMY",
+          "listing_country": "US"
+        },
+        {
+          "name": "Halia Therapeutics",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1939,56 +1993,6 @@
           "name": "Hyundai Motor Group",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-198",
-      "headline": "Honda replaces CEO following $2.6 billion loss on electric cars",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/10/companies/honda-ceo-replace/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T01:48:00Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Honda replaced its CEO following a $2.6 billion loss attributed to electric vehicle operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Honda replaced its CEO following a $2.6 billion loss attributed to electric vehicle operations.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Honda",
-          "ticker": null,
-          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -333358,9 +333362,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 133632,
-    "news_picked_today": 801,
-    "news_dropped_today": 9292
+    "news_seen_today": 138696,
+    "news_picked_today": 809,
+    "news_dropped_today": 9308
   },
   "book_momentum": {
     "live_count": 8,
