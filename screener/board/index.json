@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T07:35:26Z",
+  "generated_at": "2026-12-10T07:43:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-392",
@@ -396,6 +396,110 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-406",
+      "headline": "Nvidia warns of ‘material’ fines tied to Taiwan chip flows",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/10/tech/nvidia-material-fines-taiwan-chip/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T07:12:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Nvidia faces potential material fines related to Taiwan delivery compliance, posing a regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia faces potential material fines related to Taiwan delivery compliance, posing a regulatory risk.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-415",
+      "headline": "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake",
+      "headline_en": null,
+      "url": "https://technode.com/2026/12/10/tencent-signs-e448-million-ubisoft-investment-deal-increasing-vantage-studios-stake/",
+      "source_name": "TechNode",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T07:09:18Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Tencent is investing €448 million to increase its stake in Ubisoft's Vantage Studios.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tencent is investing €448 million to increase its stake in Ubisoft's Vantage Studios.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tencent",
+          "ticker": null,
+          "listing_country": "CN"
+        },
+        {
+          "name": "Ubisoft",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1882,104 +1986,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-367",
-      "headline": "SpiceJet shares suspended from trading on BSE over penal reasons",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/spicejet-shares-suspended-from-trading-on-bse-over-penal-reasons-11796881530923.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T05:53:32Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "SpiceJet shares have been suspended from trading on the BSE due to penal reasons.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "SpiceJet shares have been suspended from trading on the BSE due to penal reasons.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-307",
-      "headline": "BSE suspends trading in SpiceJet stock",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/bse-suspends-trading-in-spicejet-stock/article71798349.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T05:19:18Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "BSE has suspended trading in SpiceJet, which is a critical liquidity and operational event for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "BSE has suspended trading in SpiceJet, which is a critical liquidity and operational event for the company.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333277,9 +333283,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 16088,
-    "news_picked_today": 644,
-    "news_dropped_today": 4865
+    "news_seen_today": 18003,
+    "news_picked_today": 665,
+    "news_dropped_today": 4988
   },
   "book_momentum": {
     "live_count": 8,
