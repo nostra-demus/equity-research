@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-19T15:14:32Z",
+  "archived_at": "2026-12-10T01:28:38Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-0da9d633736d",
-    "idea_version": "IDEAV-c7c59bcc0153da62",
-    "idea_version_started_at": "2026-11-13T22:25:38Z",
-    "ticker": "2682",
-    "company": "Yun Lee Marine",
-    "exchange": "HKEX",
+    "idea_id": "IDEA-b9747270de6a",
+    "idea_version": "IDEAV-ea2b89e53d5518ba",
+    "idea_version_started_at": "2026-12-07T02:43:43Z",
+    "ticker": "066570",
+    "company": "LG Energy Solution",
+    "exchange": "KRX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "A critical profit warning from the primary issuer indicates a material downside surprise in earnings that typically leads to immediate valuation de-rating in small-cap marine services.",
-    "why_now": "The profit warning was filed on November 13, 2026.",
-    "conviction": 50,
+    "reason": "A critical cyberattack has forced a global halt to production, which will directly impact quarterly revenue and increase operational costs due to downtime and remediation.",
+    "why_now": "The production halt was announced today, December 7, 2026, creating an immediate supply chain disruption.",
+    "conviction": 85,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
-      "impact": 20,
+      "evidence": 14,
+      "impact": 23,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -52,26 +53,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-4f9245a4b232"
+      "EVT-b73d1bd9ffd8"
     ],
-    "primary_source_event_id": "EVT-4f9245a4b232",
+    "primary_source_event_id": "EVT-b73d1bd9ffd8",
     "source_headlines": [
-      "YUN LEE MARINE (02682): PROFIT WARNING"
+      "LG Energy Halts Global Production After Cyberattack; Shares Drop"
     ],
-    "source_headline": "YUN LEE MARINE (02682): PROFIT WARNING",
-    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111300797.pdf",
-    "source_name": "HKEXnews (HK Exchange Filing)",
+    "source_headline": "LG Energy Halts Global Production After Cyberattack; Shares Drop",
+    "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/lg-energy-halts-all-global-output-after-cyberattack-shares-drop",
+    "source_name": "Bloomberg",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-13T09:55:00Z",
+    "newest_source_at": "2026-12-07T01:27:38Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-13T22:25:38Z",
-    "updated_at": "2026-11-13T22:25:38Z",
-    "decay_at": "2026-11-14T21:55:00Z",
+    "surfaced_at": "2026-12-07T02:43:43Z",
+    "updated_at": "2026-12-07T02:43:43Z",
+    "decay_at": "2026-12-08T13:27:38Z",
     "status": "live",
     "promoted_signal_id": null
   }

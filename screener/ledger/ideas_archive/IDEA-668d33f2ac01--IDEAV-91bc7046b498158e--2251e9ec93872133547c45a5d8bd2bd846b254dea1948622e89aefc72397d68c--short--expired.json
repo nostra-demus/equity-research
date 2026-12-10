@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-19T15:14:32Z",
+  "archived_at": "2026-12-10T01:28:38Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-c888c8854826",
-    "idea_version": "IDEAV-3fe200bc605efdd8",
-    "idea_version_started_at": "2026-11-13T13:41:15Z",
-    "ticker": "02682",
-    "company": "Yun Lee Marine",
-    "exchange": "HKEX",
+    "idea_id": "IDEA-668d33f2ac01",
+    "idea_version": "IDEAV-91bc7046b498158e",
+    "idea_version_started_at": "2026-12-07T02:03:44Z",
+    "ticker": "LEND",
+    "company": "Lendlease Group",
+    "exchange": "ASX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "A formal profit warning indicates significant earnings pressure, likely driven by operational or market-specific headwinds.",
-    "why_now": "The filing was released today, November 13, 2026.",
-    "conviction": 65,
+    "reason": "Lendlease bonds are slumping due to the company's debt burden, indicating financial distress.",
+    "why_now": "Bonds are experiencing a sharp decline today, signaling immediate pressure.",
+    "conviction": 60,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
-      "impact": 20,
+      "evidence": 14,
+      "impact": 19,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -48,30 +49,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "company_specific",
+    "thesis_type": "balance_sheet_survival",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-4f9245a4b232"
+      "EVT-d000003a42cb"
     ],
-    "primary_source_event_id": "EVT-4f9245a4b232",
+    "primary_source_event_id": "EVT-d000003a42cb",
     "source_headlines": [
-      "YUN LEE MARINE (02682): PROFIT WARNING"
+      "Lendlease bonds slump hard as debts drag down development giant"
     ],
-    "source_headline": "YUN LEE MARINE (02682): PROFIT WARNING",
-    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1113/2026111300797.pdf",
-    "source_name": "HKEXnews (HK Exchange Filing)",
-    "materiality_max": 100,
-    "newest_source_at": "2026-11-13T09:55:00Z",
+    "source_headline": "Lendlease bonds slump hard as debts drag down development giant",
+    "source_url": "https://www.afr.com/property/commercial/lendlease-bonds-slump-hard-as-debts-drag-down-development-giant-20261207-p61kc4?ref=rss&utm_medium=rss&utm_source=rss_feed",
+    "source_name": "Australian Financial Review",
+    "materiality_max": 95,
+    "newest_source_at": "2026-12-07T01:00:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-13T13:41:15Z",
-    "updated_at": "2026-11-13T13:41:15Z",
-    "decay_at": "2026-11-14T21:55:00Z",
+    "surfaced_at": "2026-12-07T02:03:44Z",
+    "updated_at": "2026-12-07T02:03:44Z",
+    "decay_at": "2026-12-08T13:00:00Z",
     "status": "live",
     "promoted_signal_id": null
   }
