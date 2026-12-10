@@ -6,7 +6,6 @@ import { useStore } from '../lib/store'
 import { api } from '../lib/api'
 import { captureAskOpener } from '../lib/askFocus'
 import { buildReportHtml, parseMeta, safeName } from '../lib/export'
-import { buildDocxBlob } from '../lib/docx'
 import { fmtClock } from '../lib/eta'
 import { CONSTITUTION_PATH, moduleOfNodeKey, moduleRulesPath, promptFileName, promptPathForNodeKey, splitFrontmatter } from '../lib/prompts'
 import { reportIntegrityView, reportStatus } from '../lib/reportIntegrity'
@@ -168,6 +167,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
     if (!md) return
     setMenu(false)
     try {
+      const { buildDocxBlob } = await import('../lib/docx')
       const blob = await buildDocxBlob(md, meta) // real Office Open XML (.docx)
       saveBlob(blob, `${safeName(meta)}.docx`)
     } catch {

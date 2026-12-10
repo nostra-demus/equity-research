@@ -93,7 +93,16 @@ interface PersonalScopeState {
 }
 type Lane = Exclude<PersonalScope, 'universe'>
 const pending = new Map<Lane, Promise<void>>()
-const resolvedMembers = new Map<string, PersonalMember>()
+const generation = { portfolio: 0, watchlist: 0 }
+const resolvedMembers = new Map<string, { member: PersonalMember; at: number }>()
+const directoryReads = new Map<string, Promise<SymbolGroup[]>>()
+function directoryGroups(q: string) {
+  const pending = directoryReads.get(q)
+  if (pending) return pending
+  const read = api.symbolSearch(q).catch(() => []).finally(() => directoryReads.delete(q))
+  directoryReads.set(q, read)
+  return read
+}
 export const usePersonalScopeStore = create<PersonalScopeState>((set) => ({
   scope: readPersonalScope(), portfolio: emptyMembership(), watchlist: emptyMembership(),
   setScope: (scope) => { set({ scope }); try { localStorage.setItem(STORAGE_KEY, scope) } catch { /* private browsing */ } },
@@ -101,6 +110,7 @@ export const usePersonalScopeStore = create<PersonalScopeState>((set) => ({
     if (kind === 'universe') return Promise.resolve()
     const running = pending.get(kind)
     if (running) return running
+    const version = ++generation[kind]
     set((s) => ({ [kind]: { ...s[kind], status: 'loading' } }))
     const load = async () => {
       try {
@@ -112,29 +122,34 @@ export const usePersonalScopeStore = create<PersonalScopeState>((set) => ({
         const members = 'positions' in read ? portfolioMembers(read.positions) : watchlistMembers(read)
         const asOf = 'positions' in read ? read.asOf : read.as_of
         const key = (m: PersonalMember) => JSON.stringify([kind, m.ticker, m.listingCountry, m.name])
-        const known = members.map(m => resolvedMembers.get(key(m)) || m)
+        const cached = members.map(m => resolvedMembers.get(key(m)))
+        const known = members.map((m, i) => cached[i]?.member || m)
+        const todo = members.map((_, i) => i).filter(i => !cached[i] || Date.now() - cached[i]!.at > 600_000)
+        // The next authoritative read may proceed even if today's directory lookup is still slow.
+        pending.delete(kind)
         const base = { status: 'ready', error: null, warning, asOf, unresolved: 0 } as const
-        set({ [kind]: { ...base, members: [...known], resolving: members.length > 0 } })
+        set({ [kind]: { ...base, members: [...known], resolving: todo.length > 0 } })
         // Exact, market-qualified members are usable immediately. Limit background directory traffic
         // so a large portfolio cannot monopolize the browser's connections during startup.
         let next = 0, unresolved = 0
         const enrich = async () => {
-          while (next < members.length) {
-            const i = next++, member = members[i]
-            let groups: SymbolGroup[] = []
-            try { groups = await api.symbolSearch(member.ticker || member.name) } catch { /* exact match survives */ }
+          while (version === generation[kind] && next < todo.length) {
+            const i = todo[next++], member = members[i]
+            const groups = await directoryGroups(member.ticker || member.name)
+            if (version !== generation[kind]) return
             const enriched = enrichMember(member, groups)
-            if (enriched !== member) { resolvedMembers.set(key(member), enriched); known[i] = enriched }
+            if (enriched !== member) { resolvedMembers.set(key(member), { member: enriched, at: Date.now() }); known[i] = enriched }
             else unresolved++
           }
         }
-        await Promise.all(Array.from({ length: Math.min(3, members.length) }, enrich))
-        set({ [kind]: { ...base, members: [...known], unresolved, resolving: false } })
+        await Promise.all(Array.from({ length: Math.min(3, todo.length) }, enrich))
+        if (version === generation[kind] && todo.length) set({ [kind]: { ...base, members: [...known], unresolved, resolving: false } })
       } catch (error) {
+        if (version !== generation[kind]) return
         set({ [kind]: { members: [], status: 'error', error: error instanceof Error ? error.message : 'Could not load companies.', asOf: null, unresolved: 0 } })
       }
     }
-    const promise = load().finally(() => pending.delete(kind))
+    const promise = load().finally(() => { if (pending.get(kind) === promise) pending.delete(kind) })
     pending.set(kind, promise)
     return promise
   },

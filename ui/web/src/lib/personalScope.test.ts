@@ -64,8 +64,13 @@ await new Promise<void>(done => setTimeout(done, 0))
 assert.equal(usePersonalScopeStore.getState().portfolio.members.length, 4, 'confirmed positions arrive before any directory reply')
 assert.equal(usePersonalScopeStore.getState().portfolio.resolving, true)
 assert.equal(usePersonalScopeStore.getState().watchlist.status, 'idle', 'the other lane is not on the startup path')
+api.portfolioMembership = async () => ({ asOf: membership.asOf, positions: [] })
+await usePersonalScopeStore.getState().refresh('portfolio')
+assert.deepEqual(usePersonalScopeStore.getState().portfolio.members, [], 'a fresh statement wins while the directory is still delayed')
 releaseDirectory()
 await pendingRoster
+assert.deepEqual(usePersonalScopeStore.getState().portfolio.members, [], 'late names cannot resurrect a closed position')
+api.portfolioMembership = async () => membership
 api.symbolSearch = async (q) => q === 'AMZN' ? [{ symbol: 'AMZN', name: 'Amazon.com Inc.', exchange: 'NASDAQ', aliases: [] }] : []
 await usePersonalScopeStore.getState().refresh('portfolio')
 assert.equal(usePersonalScopeStore.getState().portfolio.status, 'ready')

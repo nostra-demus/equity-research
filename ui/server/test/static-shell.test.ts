@@ -29,7 +29,7 @@ check('global events are readable without JS, untrusted text stays inert, and a 
   const card = { key: 'event-' + 'a'.repeat(24), kind: 'event', aliases: ['family:id'], sides: [], listings: { long: null, short: null },
     updated_at: at, priority: 1, payload: {}, expired: false, archive_reason: null, archived_at: null, action_revision: null,
     event: { title, latest_change: title, implications: [], summary_status: 'reports_only', regions: [], topics: [], independent_stories: 1,
-      reports: [{ event_id: 'event', family: 'id', headline: title, at, time_basis: 'source', publisher: 'Wire', url: 'https://example.com/report', stance: 'reported' }] } } 
+      reports: [{ event_id: 'event', family: 'id', headline: title, at, time_basis: 'source', publisher: 'Wire', url: 'https://example.com/report', stance: 'reported' }] } }
   const page = { schema_version: 'ideas-workspace/v1', rows: [structuredClone(card)], total: 1, hidden: 0, next_cursor: null, notices: [], projected_at: at }
   const out = liveDesktopShell(html, page as import('../../shared/ideas-workspace').DiscoveryPage)
   assert.match(out, /Read Wire/)

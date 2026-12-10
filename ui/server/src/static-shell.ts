@@ -29,7 +29,7 @@ export function liveDesktopShell(html: string, landing: DiscoveryPage | null): s
     const e = row.event!, source = e.reports[0]
     return `<article style="margin:1.2rem 0"><strong elementtiming="screener-content">${escapeHtml(e.title)}</strong><p>${escapeHtml(e.latest_change)}</p><a style="color:inherit" href="${escapeHtml(source.url)}" rel="noreferrer" target="_blank">Read ${escapeHtml(source.publisher)}</a></article>`
   }).join('')
-  const preview = `<main aria-label="Developing events" style="min-height:100vh;padding:2rem clamp(1rem,5vw,5rem);font:16px/1.5 system-ui;background:#111317;color:#f4f5f6"><small>Nostra · Screener</small><h1>Developing events</h1><small>Global events · Checked ${escapeHtml(landing.projected_at)}</small>${titles || '<p elementtiming="screener-content">No developing events are available yet.</p>'}</main>`
+  const preview = `<main aria-label="Developing events" style="min-height:100vh;padding:2rem clamp(1rem,5vw,5rem);font:16px/1.5 system-ui;background:#111317;color:#f4f5f6"><small>Nostra · Screener</small><h1>Developing events</h1><small>Global events · Checked ${escapeHtml(landing.projected_at)}</small>${titles || '<p elementtiming="screener-content">No developing events are available yet.</p>'}<p style="font-size:.85em">If the controls do not appear, <a style="color:inherit" href="">reload the dashboard</a>.</p></main>`
   // Use callback replacements: dollar sequences in a source headline must stay literal.
   return html.replace(/<link rel="stylesheet"(?=[\s>])/g,
       '<link rel="stylesheet" media="print" data-screener-style onload="this.media=\'all\'" onerror="this.media=\'all\'"')
