@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:44:11Z",
+  "generated_at": "2026-12-10T23:47:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-968",
@@ -846,6 +846,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-1081",
+      "headline": "K-beauty mall chain seeks Chapter 15 protection after rapid U.S. expansion",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/k-beauty-mall-chain-sukoshi-seeks-chapter-15-protection-after-rapid-us-expansion",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T23:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "A K-beauty chain is filing for Chapter 15 bankruptcy protection following rapid expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A K-beauty chain is filing for Chapter 15 bankruptcy protection following rapid expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-1041",
       "headline": "Humana expects 2027 earnings to top estimates, projects growth into 2028 and beyond",
       "headline_en": null,
@@ -939,6 +982,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-1095",
+      "headline": "RH Swings To Loss In Q3",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/rh-swings-loss-q3",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T22:36:15Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "RH reported a net loss for Q3, which is a material negative earnings event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "RH reported a net loss for Q3, which is a material negative earnings event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RH",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1870,110 +1962,6 @@
           "name": "Tourmaline",
           "ticker": null,
           "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-712",
-      "headline": "Nscale Is Pausing Construction of a Data Center That Anthropic Had Committed $45 Billion to Rent Compute From. Is This the First Major Crack in the AI Trade?",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/10/nscale-is-pausing-construction-of-a-data-center-that-anthropic-had-committed-usd45-billion-to-rent-compute-from-is-this-the-first-major-crack-in-the-ai-trade/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T17:30:29Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Nscale is pausing a data center project involving a $45 billion commitment from Anthropic, signaling a potential major shift in AI infrastructure demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nscale is pausing a data center project involving a $45 billion commitment from Anthropic, signaling a potential major shift in AI infrastructure demand.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nscale",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Anthropic",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-706",
-      "headline": "EDF Approves $79 Billion French Reactors in Boon for Builders",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-10/edf-approves-79-billion-french-reactors-in-boon-for-builders",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T17:19:41Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "EDF has approved a $79 billion investment for new French reactors, a massive capital expenditure project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "EDF has approved a $79 billion investment for new French reactors, a massive capital expenditure project.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EDF",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -333121,9 +333109,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 617382,
-    "news_picked_today": 2283,
-    "news_dropped_today": 18909
+    "news_seen_today": 617605,
+    "news_picked_today": 2300,
+    "news_dropped_today": 18940
   },
   "book_momentum": {
     "live_count": 8,
