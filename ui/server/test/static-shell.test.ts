@@ -36,6 +36,10 @@ check('global events are readable without JS, untrusted text stays inert, and a 
   assert.match(out, /&lt;script&gt;alert/)
   assert.doesNotMatch(out, /<script>alert|Dashboard startup/)
   assert.equal(JSON.parse(out.match(/id="screener-first-page">([^<]+)<\/script>/)![1]).rows[0].event.title, title)
+  for (const event of [undefined, { ...card.event, reports: [] }]) {
+    const malformed = { ...page, rows: [{ ...card, event }] } as unknown as import('../../shared/ideas-workspace').DiscoveryPage
+    assert.match(liveDesktopShell(html, malformed), /Dashboard startup/, 'no verified source means no partial or misleading preview')
+  }
   assert.match(liveDesktopShell(html, null), /Dashboard startup/)
   assert.doesNotMatch(liveDesktopShell(html, null), /No developing events|data-screener-style/)
 })

@@ -24,7 +24,15 @@ function mount() {
 // the application can replace it with a styled interactive view (also recover on a stylesheet error).
 const styles = [...document.querySelectorAll<HTMLLinkElement>('link[data-screener-style]')].filter(link => link.media !== 'all' && !link.sheet)
 if (!styles.length) mount()
-else Promise.all(styles.map(link => new Promise<void>(done => {
-  link.addEventListener('load', () => done(), { once: true })
-  link.addEventListener('error', () => done(), { once: true })
-}))).then(mount)
+else {
+  // A blocked inline handler or a lost CSS response must never strand the reader in the preview.
+  let remaining = styles.length
+  const finish = () => {
+    clearTimeout(deadline)
+    for (const link of styles) { link.removeEventListener('load', settled); link.removeEventListener('error', settled) }
+    mount()
+  }
+  const settled = () => { if (--remaining === 0) finish() }
+  const deadline = setTimeout(finish, 500)
+  for (const link of styles) { link.addEventListener('load', settled); link.addEventListener('error', settled) }
+}
