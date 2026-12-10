@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-10T09:06:24Z",
+  "generated_at": "2026-12-10T09:11:20Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261210-417",
+      "headline": "LEADING HLDGS (06999): A. RESUMPTION GUIDANCE AND QUARTERLY UPDATE ON SUSPENSION OF TRADING B. QUARTERLY UPDATE ON PLANS AND MEASURES IN RESOLVING THE DISCLAIMER OF OPINION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000490.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-10T08:40:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Company under trading suspension with auditor disclaimer of opinion, indicating serious accounting or going-concern risk; ongoing quarterly updates on resolution efforts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company under trading suspension with auditor disclaimer of opinion, indicating serious accounting or going-concern risk; ongoing quarterly updates on resolution efforts.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leading Holdings",
+          "ticker": "06999",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261210-392",
       "headline": "[TSE]Decision on Delisting, etc.: Toubujyuhan Co.,Ltd.",
@@ -1932,60 +1982,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-029",
-      "headline": "French TV Group TF1 Is in Talks to Acquire Rival M6",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-09/french-tv-group-tf1-is-in-talks-to-merge-with-rival-m6",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-09T23:26:10Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "TF1 is in talks to acquire rival M6, representing a major consolidation in the French media market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TF1 is in talks to acquire rival M6, representing a major consolidation in the French media market.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TF1",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "M6",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333355,9 +333351,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 45622,
-    "news_picked_today": 689,
-    "news_dropped_today": 6692
+    "news_seen_today": 49858,
+    "news_picked_today": 698,
+    "news_dropped_today": 6731
   },
   "book_momentum": {
     "live_count": 8,
