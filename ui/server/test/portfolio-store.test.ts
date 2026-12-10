@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url'
 
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'fundbook-state-'))
 process.env.ENGINE_STATE_DIR = TMP
+process.env.ENGINE_REPO_ROOT = TMP
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const xml = fs.readFileSync(path.join(here, 'fixtures', 'flex-sample.xml'), 'utf8')
@@ -29,6 +30,7 @@ check('an empty store reports no book rather than an error', () => {
   const read = store.readPortfolio()
   assert.equal(read.statements.length, 0)
   assert.equal(read.book, null)
+  assert.deepEqual(store.readPortfolioMembership(), { asOf: null, positions: [] })
   assert.equal(read.error, null)
 })
 
@@ -43,11 +45,25 @@ check('a saved statement is listed with the facts the operator needs', () => {
   assert.equal(store.listStatements().length, 1)
 })
 
+// A private benchmark calculation uses the same inputs as the synchronous reader, while
+// freeing the request thread to answer the next navigation. Two open tabs share an active scan.
+const expectedRead = store.readPortfolio()
+let ticked = false
+const tick = setImmediate(() => { ticked = true })
+const [firstRead, secondRead] = await Promise.all([store.readPortfolioAsync(), store.readPortfolioAsync()])
+clearImmediate(tick)
+assert.equal(ticked, true)
+assert.deepEqual(firstRead, expectedRead)
+assert.deepEqual(secondRead, expectedRead)
+
 check('the book is REBUILT from the stored statement, not stored as a derived blob', () => {
   const { book } = store.readPortfolio()
   assert.ok(book, 'a stored statement must produce a book')
   assert.equal(book!.reconciliation.ok, true, 'the rebuilt book must reconcile')
   assert.equal(book!.positions.length, 4)
+  assert.deepEqual(store.readPortfolioMembership(), { asOf: book!.asOf, positions: book!.positions
+    .filter(p => p.symbol && p.quantity !== 0 && p.quantity !== null).map(p => ({ symbol: p.symbol, currency: p.currency })) },
+    'the filter gets no account, NAV, balances, trade history, or quantities')
   // Nothing derived is on disk — only the statement and its metadata.
   const files = fs.readdirSync(path.join(TMP, 'portfolio', 'statements')).sort()
   assert.deepEqual(files.map((f) => f.replace(/^[0-9a-f]{16}/, 'ID')), ['ID.json', 'ID.xml'])
@@ -86,6 +102,7 @@ check('two accounts are surfaced as an error, with the statements still listed',
   assert.equal(read.statements.length, 2)
   assert.equal(read.book, null)
   assert.match(read.error ?? '', /span 2 accounts/)
+  assert.throws(() => store.readPortfolioMembership(), /could not be reconciled/)
 })
 
 check('one unreadable statement refuses the whole book rather than building a partial one', () => {

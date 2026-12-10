@@ -6,11 +6,11 @@ import { useStore } from '../lib/store'
 import { api } from '../lib/api'
 import { captureAskOpener } from '../lib/askFocus'
 import { buildReportHtml, parseMeta, safeName } from '../lib/export'
-import { buildDocxBlob } from '../lib/docx'
 import { fmtClock } from '../lib/eta'
 import { CONSTITUTION_PATH, moduleOfNodeKey, moduleRulesPath, promptFileName, promptPathForNodeKey, splitFrontmatter } from '../lib/prompts'
 import { reportIntegrityView, reportStatus } from '../lib/reportIntegrity'
 import { Spin } from './Spin'
+import { PrivateMemoMarkdown, usePrivateMemoContent } from './PrivateMemoContent'
 
 const IMPROVE_EMAIL = 'ceekay@muns.io'
 const titleize = (s: string) => s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
@@ -26,7 +26,7 @@ function sigFromOutputPath(path?: string): string | undefined {
   return SIG_FROM_PATH_RE.exec(path || '')?.[1]
 }
 
-export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?: boolean; output: { path?: string; title: string; verdict?: string | null; nodeKey?: string; pending?: boolean; body?: string; embedUrl?: string; publishedCalls?: boolean } }) {
+export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?: boolean; output: NonNullable<ReturnType<typeof useStore.getState>['openOutput']> }) {
   const reduce = useReducedMotion()
   const close = useStore((s) => s.closeOutput)
   const activeSwarm = useStore((s) => s.activeSwarm)
@@ -57,7 +57,11 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   const [promptMd, setPromptMd] = useState<string | null>(null)
   const [promptLoading, setPromptLoading] = useState(false)
   const [promptSource, setPromptSource] = useState<PromptSource | null>(null)
-  const reportView = useMemo(() => reportIntegrityView(md), [md])
+  const privateRead = usePrivateMemoContent(output.privateMemo ?? null)
+  const privateDoc = !!output.privateMemo
+  const content = privateDoc ? privateRead.body ?? '' : md
+  const reportView = useMemo(() => reportIntegrityView(content), [content])
+  const Markdown = privateDoc ? PrivateMemoMarkdown : ReactMarkdown
 
   useEffect(() => {
     setLoadFailed(false)
@@ -113,7 +117,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
   const runStartedAt = targetKey ? nodeRuntime[targetKey]?.startedAt : undefined
   const runElapsed = tstatus === 'running' && runStartedAt ? fmtClock(Math.max(0, now - runStartedAt)) : null
   const status = reportStatus({ running: busy || pendingHere, queued: tstatus === 'queued' && !pendingHere,
-    pending: !!output.pending, loading, failed: loadFailed, warning: !!reportView.warning })
+    pending: !!output.pending, loading: privateDoc ? privateRead.body === null && !privateRead.failed : loading, failed: privateDoc ? privateRead.failed : loadFailed, warning: !!reportView.warning })
 
   // the prompt(s) reachable from this panel: the orb's own prompt, its module's shared rules (if any),
   // and the engine constitution. Derived purely from the node key (+ the active swarm's agents root,
@@ -168,6 +172,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
     if (!md) return
     setMenu(false)
     try {
+      const { buildDocxBlob } = await import('../lib/docx')
       const blob = await buildDocxBlob(md, meta) // real Office Open XML (.docx)
       saveBlob(blob, `${safeName(meta)}.docx`)
     } catch {
@@ -363,19 +368,19 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
             <span className={`reader__${status.tone}`}>{status.tone === 'done' ? '✓ ' : status.tone === 'running' ? '● ' : '○ '}{status.label}{status.tone === 'running' && runElapsed ? ` · ${runElapsed}` : ''}</span>{' '}
             <span className="reader__titletext" title={output.title}>{output.title}</span>
           </div>
-          {output.verdict ? <div className="reader__verdict">{output.verdict}</div> : output.path ? <div className="reader__path">{output.path}</div> : null}
+          {output.privateMemo ? <div className="reader__path">{privateRead.body !== null ? output.privateMemo.date + ' · ' : ''}Private</div> : output.verdict ? <div className="reader__verdict">{output.verdict}</div> : output.path ? <div className="reader__path">{output.path}</div> : null}
         </div>
         <button className="btn btn--ghost reader__close" style={{ height: 30 }} onClick={close} aria-label="Close report">Close ✕</button>
         <div className="reader__actions">
-          {runButton()}
-          {chatButton()}
-          {promptButton()}
+          {!privateDoc && runButton()}
+          {!privateDoc && chatButton()}
+          {!privateDoc && promptButton()}
           {/* An embedded document has no markdown behind it, so the four export items (all of which are
               built FROM the markdown and bail on an empty body) would be a menu where every click does
               nothing. Hand over the file itself instead — same origin, so `download` applies. */}
           {output.embedUrl ? (
             <a className="btn" style={{ height: 30, display: 'inline-flex', alignItems: 'center' }} href={output.embedUrl} download>Download</a>
-          ) : !output.pending && (
+          ) : !privateDoc && !output.pending && (
             <div style={{ position: 'relative' }}>
               <button className="btn" style={{ height: 30 }} aria-expanded={menu} onClick={() => { setMenu((o) => !o); setPromptMenu(false) }}>Download ▾</button>
               {menu && (
@@ -394,7 +399,9 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
         </div>
       </div>
       <div className="reader__body">
-        {promptView ? promptBody() : output.pending ? pendingBody() : loading ? (
+        {promptView ? promptBody() : output.pending ? pendingBody() : privateDoc && privateRead.failed ? (
+          <p role="alert">This memo couldn’t be opened. Check your sign-in or <button className="btn" onClick={privateRead.retry}>try again</button>.</p>
+        ) : (privateDoc ? privateRead.body === null : loading) ? (
           <div style={{ color: 'var(--text-faint)' }}>Loading…</div>
         ) : (
           <>
@@ -405,7 +412,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
                 <details>
                   <summary>Show what failed</summary>
                   <div className="reportcheck__details md">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{reportView.warning.details}</ReactMarkdown>
+                    <Markdown remarkPlugins={[remarkGfm]}>{reportView.warning.details}</Markdown>
                   </div>
                 </details>
               </section>
@@ -419,7 +426,7 @@ export function OutputReader({ output, escapeEnabled = true }: { escapeEnabled?:
               <iframe className="out__embed" src={output.embedUrl} title={output.title} />
             ) : (
               <div className="md">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>{reportView.body}</ReactMarkdown>
+                <Markdown remarkPlugins={[remarkGfm]}>{reportView.body}</Markdown>
               </div>
             )}
           </>

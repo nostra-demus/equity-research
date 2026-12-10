@@ -3,6 +3,9 @@ import { onCLS, onFCP, onINP, onLCP } from 'web-vitals'
 export const BROWSER_PERFORMANCE_NAMES = [
   'browser.api_latency',
   'browser.core_ready',
+  'browser.document_first_byte',
+  'browser.screener_content',
+  'browser.portfolio_ready',
   'browser.first_contentful_paint',
   'browser.largest_contentful_paint',
   'browser.interaction_latency',
@@ -310,6 +313,8 @@ export async function performanceFetch(url: string, init?: RequestInit): Promise
 export function startBrowserPerformanceMonitoring(): void {
   if (monitoringStarted || typeof window === 'undefined') return
   monitoringStarted = true
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined
+  if (nav && nav.responseStart > 0 && !document.hidden) recordBrowserPerformance('browser.document_first_byte', nav.responseStart)
   onFCP((metric) => recordBrowserPerformance('browser.first_contentful_paint', metric.value))
   onLCP((metric) => recordBrowserPerformance('browser.largest_contentful_paint', metric.value))
   onINP((metric) => recordBrowserPerformance('browser.interaction_latency', metric.value))
@@ -324,5 +329,19 @@ export function startBrowserPerformanceMonitoring(): void {
     } catch {}
   }
 
+  if (document.visibilityState === 'visible' && (window as Window & { __SCREENER_HOME__?: boolean }).__SCREENER_HOME__
+    && typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('element')) {
+    const observer = new PerformanceObserver(list => {
+      for (const entry of list.getEntries() as (PerformanceEntry & { identifier?: string; renderTime?: number })[]) {
+        if (entry.identifier === 'screener-content' && entry.renderTime && !document.hidden) {
+          recordBrowserPerformance('browser.screener_content', entry.renderTime)
+          observer.disconnect()
+          break
+        }
+      }
+    })
+    observer.observe({ type: 'element', buffered: true })
+    document.addEventListener('visibilitychange', () => { if (document.hidden) observer.disconnect() }, { once: true })
+  }
   window.addEventListener('pagehide', () => { void flushBrowserPerformance(true) }, { capture: true })
 }

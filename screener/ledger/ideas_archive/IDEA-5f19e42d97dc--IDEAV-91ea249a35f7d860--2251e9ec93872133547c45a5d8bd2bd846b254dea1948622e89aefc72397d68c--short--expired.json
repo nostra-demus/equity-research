@@ -1,0 +1,79 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-10T01:28:38Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-5f19e42d97dc",
+    "idea_version": "IDEAV-91ea249a35f7d860",
+    "idea_version_started_at": "2026-12-07T02:03:44Z",
+    "ticker": "GOOG",
+    "company": "Alphabet Inc.",
+    "exchange": "NASDAQ",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "Potential US government restrictions on AI-powered cryptography research could negatively impact companies heavily invested in AI development and related security technologies.",
+    "why_now": "Reports indicate the NSA is considering such restrictions now.",
+    "conviction": 45,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 68,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 15,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 7,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "price and market expectations",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "unknown",
+    "thesis_type": "policy_conditional",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-f5e8a1f42fa3",
+      "EVT-0063aba18096"
+    ],
+    "primary_source_event_id": "EVT-f5e8a1f42fa3",
+    "source_headlines": [
+      "NSA mulls restrictions on AI-powered cryptography research: Reuters",
+      "US NSA weighing restrictions on AI-powered cryptography work, says report"
+    ],
+    "source_headline": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
+    "source_url": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+    "source_name": "Cointelegraph",
+    "materiality_max": 81,
+    "newest_source_at": "2026-12-07T01:22:59Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-07T02:03:44Z",
+    "updated_at": "2026-12-07T02:03:44Z",
+    "decay_at": "2026-12-08T13:22:59Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

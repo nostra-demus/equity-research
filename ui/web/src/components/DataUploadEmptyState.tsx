@@ -128,7 +128,7 @@ export function DataUploadEmptyState() {
   }
 
   return (
-    <div className="empty">
+    <div className={reading || tickerNoData ? 'empty empty--pool-status' : 'empty'}>
       <motion.div className={`empty__card${invalid || scanFailed ? ' empty__card--warn' : ''}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3 }}>
         <div className={`empty__icon${invalid || scanFailed ? ' empty__icon--warn' : ''}`}>
           {icon === 'warn' ? (

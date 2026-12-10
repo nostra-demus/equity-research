@@ -12,6 +12,7 @@
 // work exactly as they would anywhere else.
 
 import crypto from 'node:crypto'
+import { moduleWorker } from './module-worker'
 import fs from 'node:fs'
 import path from 'node:path'
 import { STATE_DIR } from './config'
@@ -375,7 +376,8 @@ export interface PortfolioRead {
 
 /** Returns, risk and the benchmark comparison for a built book. Derived on read like the book itself —
  *  nothing here is persisted, so improving the maths improves every past figure. */
-export function performanceOf(book: Book): PortfolioPerformance {
+type PerformanceInputs = Pick<Book, 'flows' | 'navSeries' | 'twr'>
+export function performanceOf(book: PerformanceInputs): PortfolioPerformance {
   // THE SAME FUNCTION the book's own TWR uses, not a copy of it. A second implementation of the flow
   // alignment drifts from the first the moment either is corrected — and the copy that lived here had
   // already drifted, landing an unvaluable flow's raw local amount in the chain the original excludes.
@@ -526,37 +528,23 @@ export function clearSupersededManual(): number {
   return clearSuperseded(PORTFOLIO_DIR, coverageOf(listStatements()))
 }
 
-export function readPortfolio(): PortfolioRead {
+export function readStatementBook(): Pick<PortfolioRead, 'book' | 'error' | 'statements'> {
   const badSidecars: string[] = []
   const statements = listStatements(badSidecars)
   if (badSidecars.length > 0) {
     return {
-      statements, book: null, performance: null,
+      statements, book: null,
       error: `${badSidecars.length} statement record${badSidecars.length === 1 ? '' : 's'} could not be read (${badSidecars.join(', ')}) — the statement${badSidecars.length === 1 ? ' it names is' : 's they name are'} missing from the book, so no book is published until ${badSidecars.length === 1 ? 'it is' : 'they are'} repaired or removed`,
-      manual: manualRead(statements, null),
-      overrides: readOverrides(PORTFOLIO_DIR),
-    ideas: readIdeas(PORTFOLIO_DIR),
     }
   }
   if (statements.length === 0) {
     return {
-      statements, book: null, performance: null, error: null,
-      manual: manualRead(statements, null),
-      overrides: readOverrides(PORTFOLIO_DIR),
-    ideas: readIdeas(PORTFOLIO_DIR),
+      statements, book: null, error: null,
     }
   }
   const key = currentKey(statements)
   if (cache && cache.key === key) {
-    // The manual layer is NOT cached with the book: it changes on its own, and it is a file read plus a
-    // roll-up over at most a couple of hundred rows.
-    return {
-      statements, book: cache.book, error: cache.error,
-      performance: cache.book ? performanceOf(cache.book) : null,
-      manual: manualRead(statements, cache.book),
-      overrides: readOverrides(PORTFOLIO_DIR),
-    ideas: readIdeas(PORTFOLIO_DIR),
-    }
+    return { statements, book: cache.book, error: cache.error }
   }
 
   // EVERY listed statement must load, or there is no book. Skipping an unreadable one and building from
@@ -598,11 +586,45 @@ export function readPortfolio(): PortfolioRead {
   }
 
   cache = { key, book, error }
-  return {
-    statements, book, error,
-    performance: book ? performanceOf(book) : null,
-    manual: manualRead(statements, book),
-    overrides: readOverrides(PORTFOLIO_DIR),
-    ideas: readIdeas(PORTFOLIO_DIR),
+  return { statements, book, error }
+}
+
+/** The screener needs the statement-backed listing identities, never balances, quantities or trades. */
+export function readPortfolioMembership() {
+  const { book, error } = readStatementBook()
+  if (error) throw new Error('The portfolio statements could not be reconciled.')
+  return { asOf: book?.asOf ?? null, positions: (book?.positions ?? []).flatMap(p =>
+    p.symbol && p.quantity !== null && p.quantity !== 0 ? [{ symbol: p.symbol, currency: p.currency }] : []) }
+}
+
+// Only the return-series inputs cross this thread boundary. Reconciliation and the private
+// operator ledgers stay on the request thread. Concurrent readers of one book share the scan.
+// A subsequent read always checks the market feed again, including after an operator file drop.
+const performanceWorker = moduleWorker(new URL('./portfolio-store.ts', import.meta.url))
+const computing = new WeakMap<Book, Promise<PortfolioPerformance>>()
+function performanceOffThread(book: Book) {
+  let pending = computing.get(book)
+  if (!pending) {
+    const { flows, navSeries, twr } = book
+    pending = performanceWorker<PortfolioPerformance>('performanceOf', [{ flows, navSeries, twr }])
+      .finally(() => computing.delete(book))
+    computing.set(book, pending)
   }
+  return pending
+}
+
+function readPortfolioBase(): Omit<PortfolioRead, 'performance'> {
+  const { statements, book, error } = readStatementBook()
+  return { statements, book, error, manual: manualRead(statements, book),
+    overrides: readOverrides(PORTFOLIO_DIR), ideas: readIdeas(PORTFOLIO_DIR) }
+}
+
+export async function readPortfolioAsync(): Promise<PortfolioRead> {
+  const base = readPortfolioBase()
+  return { ...base, performance: base.book ? await performanceOffThread(base.book) : null }
+}
+
+export function readPortfolio(): PortfolioRead {
+  const base = readPortfolioBase()
+  return { ...base, performance: base.book ? performanceOf(base.book) : null }
 }

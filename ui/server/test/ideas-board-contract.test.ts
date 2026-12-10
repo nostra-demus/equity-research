@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 
 process.env.ENGINE_ACTIVITY_LOG_DISABLED = '1'
 
-const { screenerBoard } = await import('../src/screener')
-const board = screenerBoard() as any
+const { readScreenerBoardAsync } = await import('../src/screener')
+const board = await readScreenerBoardAsync() as any
 
 assert.ok(board && typeof board === 'object')
 assert.ok(Array.isArray(board.ideas), 'the deployed board always projects the news-lead lane explicitly')

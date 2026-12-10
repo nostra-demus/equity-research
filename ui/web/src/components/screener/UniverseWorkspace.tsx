@@ -1,9 +1,11 @@
-import { type ReactNode } from 'react'
+import { lazy, type ReactNode } from 'react'
 import { usePersonalScopeStore } from '../../lib/personalScope'
 import { PersonalScopeToggle } from './PersonalScopeToggle'
-import { ModelView } from './ModelView'
+import { DeferredPanel } from '../DeferredPanel'
 import { useStore } from '../../lib/store'
 import './model.css'
+
+const ModelView = lazy(() => import('./ModelView').then(m => ({ default: m.ModelView })))
 
 export function UniverseWorkspace({ events }: { events: ReactNode }) {
   const scope = usePersonalScopeStore((s) => s.scope)
@@ -16,6 +18,6 @@ export function UniverseWorkspace({ events }: { events: ReactNode }) {
         aria-pressed={tab === id} onClick={() => useStore.setState({ universeView: id })}>{id === 'events' ? 'Events' : 'Model'}</button>)}
     </nav>}
     <div className="universe-events" hidden={modelOpen}>{events}</div>
-    {modelOpen && <ModelView />}
+    {modelOpen && <DeferredPanel name="universe model"><ModelView /></DeferredPanel>}
   </div>
 }

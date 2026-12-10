@@ -1,5 +1,6 @@
 import { registerIdeasWorkspace } from './news/ideas/ideas-workspace'
 import { registerUniverseModel } from './universe-model'
+import { registerPrivateMemoRoutes } from './private-memos'
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -53,7 +54,7 @@ import { memberMatchesCommodity } from './news/themes/commodity-index'
 import { createThemesIndexReader } from './news/themes/api-index'
 import {
   assignHoldingIdea, assignTradeIdea, BENCHMARK_SYMBOL, clearSupersededManual, declareCashEquivalent,
-  declareIdea, deleteStatement, logManualTrade, readPortfolio, removeDeclaredIdea, removeManualTrade,
+  declareIdea, deleteStatement, logManualTrade, readPortfolio, readPortfolioAsync, readStatementBook, readPortfolioMembership, removeDeclaredIdea, removeManualTrade,
   renameDeclaredIdea, saveStatement, STATEMENT_MAX_BYTES,
 } from './portfolio-store'
 import { marketFeedHealth } from './market-feed-health'
@@ -111,7 +112,7 @@ import { computePlan, computedContextBlock, detectWhatIf, isNumberlessTargetFoll
 import { ChatTurnReservationError, deleteConversation, findCompletedTurnForUser, getConversation, isValidConversationId, isValidTurnId, listConversations, recordAssistantMessageForPending, recordPendingUserMessage, rollbackUserMessage, searchConversationMemory, type UserMessageRollback } from './chat-store'
 import { askMemoryMeta, compactNewsEvidence, routeAskMemory, type AskMemoryPromptContext } from './ask-memory'
 import { selectCallMemories } from './call-learning'
-import { dataPoolPresent, deriveSignalState, readCandidates, readConviction, readConvictionCalibration, readHandoffs, readScreenerMarkdown, readThesis, screenerBoard, screenerRunManifest, screenerSubjectLabels } from './screener'
+import { dataPoolPresent, deriveSignalState, readCandidates, readConviction, readConvictionCalibration, readHandoffs, readScreenerMarkdown, readThesis, screenerBoard, readScreenerBoardAsync, screenerRunManifest, screenerSubjectLabels } from './screener'
 import { listSwarms, RESEARCH_SWARM_ID, swarmById } from './swarms'
 import { getNewsDiagnostics, getNewsStatus, newsProviderSpendingAllowed, startNewsIngester } from './news/scheduler'
 import { parseTrendRange, readPipelineTrend, readPipelineTrendEvents } from './news/provider-routing'
@@ -184,7 +185,7 @@ import { startConnectorRepair } from './connector-repair'
 import { readPipelines } from './pipelines'
 import { SubjectBusyError, subjectMutationLockKey, withSubjectLock } from './subject-lock'
 import { acquireSingletonLock, releaseSingletonLock } from './singleton-lock'
-import { shellForUrl } from './static-shell'
+import { liveDesktopShell, shellForUrl } from './static-shell'
 import { AGENT_RE, EVENT_ID_RE, FEEDBACK_ID_RE, MODULE_RE, SIG_RE, THESIS_RE, TICKER_RE, isValidTicker, resolveInsideAnalyses, resolveInsideRuns, validateNewTicker, sanitizeUploadFilename } from './sandbox'
 import type { RunKind, RunStatus } from './types'
 import { MANIFEST_SUBJECT_RE, normalizeDataSubject } from './data-subject'
@@ -4399,6 +4400,8 @@ app.get('/api/runs', async (req) => {
 })
 
 // ---------- outputs (path-sandboxed) ----------
+registerPrivateMemoRoutes(app)
+
 app.get('/api/output', async (req, reply) => {
   const p = (req.query as any)?.path as string
   // analyses/ (research) or any discovered swarm's runsRoot (e.g. commodity/runs/); resolveInsideRuns
@@ -4532,6 +4535,12 @@ app.get('/api/quote', { config: { rateLimit: { max: 600, timeWindow: '1 minute' 
 // write a derived number anywhere. Everything lands under STATE_DIR, which is git-ignored: the book is
 // private financial data, not research output.
 
+app.get('/api/portfolio/membership', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (_req, reply) => {
+  reply.header('cache-control', 'private, no-store')
+  try { return readPortfolioMembership() }
+  catch { return reply.code(503).send({ error: 'Cannot read holdings from the portfolio statements.' }) }
+})
+
 app.get('/api/portfolio', async (req, reply) => {
   // The response carries the account identifier, exact NAV, every position and the trade history. Without
   // an explicit header it is heuristically cacheable, so a browser or an intermediary can re-serve the
@@ -4539,7 +4548,7 @@ app.get('/api/portfolio', async (req, reply) => {
   // reason.
   reply.header('cache-control', 'private, no-store')
   try {
-    return readPortfolio()
+    return await readPortfolioAsync()
   } catch (e: any) {
     // Generic and path-free: the thrown message can carry absolute STATE_DIR paths, and this is the
     // one fund-book route that answers before any authentication of intent.
@@ -4643,7 +4652,7 @@ app.get('/api/portfolio/live', async (req, reply) => {
   if (!originAllowed(req)) return reply.code(403).send({ error: 'cross-origin request rejected' })
   reply.header('cache-control', 'private, no-store') // same private book, marked to market
   try {
-    return await liveMark(readPortfolio().book)
+    return await liveMark(readStatementBook().book)
   } catch (e: any) {
     req.log.error({ err: e }, 'live mark failed')
     return reply.code(500).send({ error: 'the live mark could not be computed' })
@@ -6858,12 +6867,12 @@ app.get('/api/calls/artifact', async (req, reply) => {
 })
 
 // ---------- screener swarm (dedicated, sandboxed readers — /api/output stays locked to analyses/) ----------
-registerIdeasWorkspace(app, REPO_ROOT, NEWS.newsArchiveDir, () => markIdeasPublicationPending(STATE_DIR))
+const screenerLanding = registerIdeasWorkspace(app, REPO_ROOT, NEWS.newsArchiveDir, () => markIdeasPublicationPending(STATE_DIR))
 registerUniverseModel(app, STATE_DIR, REPO_ROOT, NEWS.newsArchiveDir, { canRun: originAllowed })
 
 app.get('/api/screener/board', async (_req, reply) => {
   try {
-    return screenerBoard()
+    return await readScreenerBoardAsync()
   } catch (e: any) {
     return reply.code(e?.statusCode || 500).send({ error: String(e?.message || e) })
   }
@@ -8146,7 +8155,7 @@ if (fs.existsSync(WEB_DIST)) {
   // Read index.html FRESH per request (it's ~0.5 KB) and inject the live marker. Reading it once at
   // startup desyncs the served HTML from the on-disk hashed assets the moment ui/dist is rebuilt
   // while the server is running — the browser then requests a stale hash that 404s and the app blanks.
-  const sendShell = (rel: string) => (_req: any, reply: any) => {
+  const sendShell = (rel: string) => (req: any, reply: any) => {
     let html = ''
     try { html = fs.readFileSync(`${WEB_DIST}/${rel}`, 'utf8') } catch {}
     // Deploy skew: a NEW engine in front of an OLD dist has no m/index.html yet. Serve the desktop
@@ -8155,8 +8164,19 @@ if (fs.existsSync(WEB_DIST)) {
     if (!html && rel !== 'index.html') {
       try { html = fs.readFileSync(`${WEB_DIST}/index.html`, 'utf8') } catch {}
     }
+    if (req.url === '/' && rel === 'index.html' && listSwarms().some(s => s.id === 'screener')) {
+      const shell = liveDesktopShell(html, screenerLanding.peek())
+      return reply.header('cache-control', 'private, no-store').type('text/html').send(shell)
+    }
     html = html.replace('</head>', '<script>window.__ENGINE_LIVE__=true</script></head>')
     return reply.header('cache-control', 'no-cache').type('text/html').send(html)
+  }
+  if (listSwarms().some(s => s.id === 'screener')) {
+    const warm = () => { void screenerLanding.warm().catch(() => { /* ordinary API owns the error/retry UI */ }) }
+    app.addHook('onListen', async () => { warm() })
+    const timer = setInterval(warm, 60_000)
+    timer.unref()
+    app.addHook('onClose', async () => { clearInterval(timer) })
   }
   const sendIndex = sendShell('index.html')
   const sendMobile = sendShell('m/index.html')

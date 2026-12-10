@@ -63,7 +63,7 @@ export function Workspace({ children }: { children: ReactNode }) {
       <div className={`main workspace__panes${stage ? ' workspace__panes--stage' : ''}`}>
         <div id="workspace-workspace" className="workspace__stage" hidden={!visible.workspace}>{children}</div>
         <div id="workspace-report" className="workspace__report" hidden={!visible.report}>
-          {output && <OutputReader key={output.path || output.nodeKey || 'panel'} output={output} escapeEnabled={visible.report && !visible.chat} />}
+          {output && (!output.privateMemo || visible.report) && <OutputReader key={output.privateMemo ? `private/${output.privateMemo.ticker}/${output.privateMemo.date}` : output.path || output.nodeKey || 'panel'} output={output} escapeEnabled={visible.report && !visible.chat} />}
         </div>
         <div id="workspace-chat" className="workspace__chat" hidden={!visible.chat}>{chat && <ChatPanel visible={visible.chat} focused={selected === 'chat'} />}</div>
         <div id="workspace-activity" className="workspace__activity" hidden={!visible.activity}><ActivityDock escapeEnabled={visible.activity && !visible.report && !visible.chat} /></div>
