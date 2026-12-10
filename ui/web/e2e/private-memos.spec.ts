@@ -63,3 +63,32 @@ test('a static bookmark never asks for a memo or a snapshot', async ({ page }) =
   await expect(page.getByRole('status')).toContainText('live dashboard')
   expect(reads).toEqual([])
 })
+
+test('a restored Research tab hides old memo dates and checks the current owner again', async ({ page }) => {
+  await page.addInitScript(() => { Object.assign(window, { __ENGINE_LIVE__: true }) })
+  let allowed = true
+  let deniedRead!: () => void
+  const denied = new Promise<void>(r => { deniedRead = r })
+  await page.route('**/api/**', route => {
+    if (new URL(route.request().url()).pathname === '/api/private-memos/DEMO') {
+      if (allowed) return route.fulfill({ json: { memos: [{ date: '2025-04-01' }] } })
+      deniedRead()
+      return route.fulfill({ status: 401, json: {} })
+    }
+    return route.fulfill({ status: 404, json: {} })
+  })
+  await page.goto('/e2e/workspace.html')
+  await page.evaluate(async () => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ activeSwarm: 'research', selectedTicker: 'DEMO' })
+  })
+  const oldLink = page.getByRole('link', { name: 'Read full memo · 2025-04-01' })
+  await expect(oldLink).toBeVisible()
+  // Dispatch the browser lifecycle events directly; Playwright network routing itself disables BFCache.
+  allowed = false
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })))
+  await expect(oldLink).toHaveCount(0)
+  await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
+  await denied
+  await expect(page.getByRole('region', { name: 'Private research memos' })).toHaveCount(0)
+})
