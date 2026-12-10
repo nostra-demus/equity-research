@@ -1,24 +1,24 @@
 {
-  "idea_id": "IDEA-568ff94c6eb6",
-  "idea_version": "IDEAV-cf2d2082403652eb",
-  "idea_version_started_at": "2026-12-07T21:09:10Z",
-  "ticker": "PLCE",
-  "company": "The Children's Place",
-  "exchange": "NASDAQ",
+  "idea_id": "IDEA-9c726bb36a99",
+  "idea_version": "IDEAV-bccd53c87c2e12de",
+  "idea_version_started_at": "2026-12-10T19:10:06Z",
+  "ticker": "ATA",
+  "company": "ATA",
+  "exchange": "ASX",
   "ticker_verified": false,
   "listing_verified": false,
   "liquidity_verified": false,
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "The company has entered bankruptcy proceedings, which typically results in equity holders being wiped out during the restructuring process.",
-  "why_now": "The bankruptcy status was confirmed on 2026-12-07.",
-  "conviction": 90,
+  "reason": "The company withdrew its FY27 guidance, signaling a collapse in earnings visibility and operational stability.",
+  "why_now": "The withdrawal was announced in a formal filing on 2026-12-10.",
+  "conviction": 80,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
-    "evidence": 14,
+    "evidence": 25,
     "impact": 21,
     "specificity": 7,
     "timing": 10,
@@ -32,8 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "priced-in risk",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -45,31 +43,31 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "priced",
-  "thesis_type": "balance_sheet_survival",
+  "priced_in": "room",
+  "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-83ac7f840043"
+    "EVT-0e26a76a6d59"
   ],
-  "primary_source_event_id": "EVT-83ac7f840043",
+  "primary_source_event_id": "EVT-0e26a76a6d59",
   "source_headlines": [
-    "The Children’s Place bankruptcy puts customers on a deadline"
+    "ATA: FY27 Trading Update and Withdrawal of Guidance [price-sensitive]"
   ],
-  "source_headline": "The Children’s Place bankruptcy puts customers on a deadline",
-  "source_url": "https://www.thestreet.com/retail/the-childrens-place-bankruptcy-gift-card-deadline-december-12",
-  "source_name": "TheStreet",
+  "source_headline": "ATA: FY27 Trading Update and Withdrawal of Guidance [price-sensitive]",
+  "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ATA?key=2924-03173324-2A1716386",
+  "source_name": "ASX (Australia Exchange Filing)",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-07T17:13:00Z",
+  "newest_source_at": "2026-12-10T03:15:46Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
     "latest_decision": null,
     "data_pool_present": false
   },
-  "surfaced_at": "2026-12-07T21:09:10Z",
-  "updated_at": "2026-12-07T21:09:10Z",
-  "decay_at": "2026-12-09T05:13:00Z",
+  "surfaced_at": "2026-12-10T19:10:06Z",
+  "updated_at": "2026-12-10T19:10:06Z",
+  "decay_at": "2026-12-11T15:15:46Z",
   "status": "live",
   "promoted_signal_id": null
 }
