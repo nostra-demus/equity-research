@@ -1290,7 +1290,12 @@ export const api = {
   // ---- fund book (the REAL portfolio, fed by IBKR Flex exports) ----
   portfolioMembership: async () => {
     if ((await ensureMode()) === 'static') return { asOf: null, positions: [] }
-    const result = await get<{ asOf: string | null; positions: { symbol: string; currency: string | null }[] }>('/api/portfolio/membership')
+    type Membership = { asOf: string | null; positions: { symbol: string; currency: string | null }[] }
+    const w = window as Window & { __portfolioBoot?: { at: number; read: Promise<Membership | null> } }
+    const boot = w.__portfolioBoot
+    delete w.__portfolioBoot
+    const result = (boot && Date.now() - boot.at < 15_000 ? await boot.read : null)
+      ?? await get<Membership>('/api/portfolio/membership')
     if (!result || (result.asOf !== null && typeof result.asOf !== 'string') || !Array.isArray(result.positions)
       || !result.positions.every(p => p && typeof p.symbol === 'string' && (p.currency === null || typeof p.currency === 'string'))) throw new Error('Could not verify portfolio membership.')
     return result

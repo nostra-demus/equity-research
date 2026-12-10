@@ -239,9 +239,11 @@ export function registerIdeasWorkspace(app: FastifyInstance, root: string, archi
   let cached: { until: number; value: ReturnType<typeof readDiscoveryCatalog> } | null = null
   let verified: { catalog: ReturnType<typeof readDiscoveryCatalog>; actions: FilingAction[]; at: string } | null = null
   let snapshotPending: ReturnType<typeof readDiscoverySnapshotSafely> | null = null
+  let firstEvents: DiscoveryPage | null = null
   let landing: DiscoveryPage | null = null
   let snapshotVersion = 0
   const invalidate = (keepVerified = false) => {
+    firstEvents = null
     landing = null
     snapshotVersion++
     snapshotPending = null
@@ -260,6 +262,7 @@ export function registerIdeasWorkspace(app: FastifyInstance, root: string, archi
           const rows = projectDiscovery(snapshot.catalog.cards.filter(c => c.kind === 'event'),
             snapshot.actions.filter(a => a.card.kind === 'event'))
           const page = discoveryPage(rows, 'events', [], 'all', 0, snapshot.catalog.notices)
+          firstEvents = { ...page, projected_at: snapshot.at }
           const first = page.rows.slice(0, 3)
           landing = { ...page, rows: first, next_cursor: first.length < page.total ? String(first.length) : null, projected_at: snapshot.at }
         }
@@ -307,7 +310,13 @@ export function registerIdeasWorkspace(app: FastifyInstance, root: string, archi
     }
     const { cards, notices } = snapshot.catalog
     reply.header('Cache-Control', 'no-store')
-    return discoveryPage(projectDiscovery(cards, snapshot.actions), lane, hide.split(',').filter((m) => m === 'HK' || m === 'IN'), kind, cursor,
+    // Filing identity is partitioned by kind. Events never depend on listing filters or
+    // archive-kind selection. Avoid re-projecting the entire universe for each home tab.
+    if (!busy && snapshot === verified && lane === 'events' && !cursor && firstEvents) return firstEvents
+    const projected = lane === 'events'
+      ? projectDiscovery(cards.filter(c => c.kind === 'event'), snapshot.actions.filter(a => a.card.kind === 'event'))
+      : projectDiscovery(cards, snapshot.actions)
+    return discoveryPage(projected, lane, hide.split(',').filter((m) => m === 'HK' || m === 'IN'), kind, cursor,
       busy ? [...notices, `A saved-data update is in progress. Showing the last verified cards from ${snapshot.at}; this view refreshes automatically.`] : notices)
   })
   app.post('/api/screener/idea-workspace/actions', { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } }, async (req, reply) => {

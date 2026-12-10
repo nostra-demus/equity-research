@@ -19,8 +19,15 @@ export function liveDesktopShell(html: string, landing: DiscoveryPage | null): s
   const marker = '<script>window.__ENGINE_LIVE__=true;window.__SCREENER_HOME__=true</script>'
   // Begin the private request only for a saved Portfolio selection. Nothing from the account book
   // goes in the document, intermediary caches, persistent browser storage, or the static build.
-  const preload = `<script>try{if(localStorage.getItem('nsw.personalScope')==='portfolio' && !(matchMedia('(pointer: coarse)').matches && matchMedia('(max-width: 820px)').matches && localStorage.getItem('nsw.forceDesktop')!=='1')){var l=document.createElement('link');l.rel='preload';l.as='fetch';l.crossOrigin='anonymous';l.href='/api/portfolio/membership';document.head.appendChild(l)}}catch(e){}</script>`
-  html = html.replace('</head>', marker + preload + '</head>')
+  const preload = `<script>try{
+    if(localStorage.getItem('nsw.personalScope')==='portfolio' && !(matchMedia('(pointer: coarse)').matches && matchMedia('(max-width: 820px)').matches && localStorage.getItem('nsw.forceDesktop')!=='1')){
+      const controller=new AbortController();
+      const deadline=setTimeout(()=>controller.abort(),15000);
+      window.__portfolioBoot={at:Date.now(),read:fetch('/api/portfolio/membership',{credentials:'same-origin',cache:'no-store',priority:'high',signal:controller.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(deadline))};
+      setTimeout(()=>delete window.__portfolioBoot,15000)
+    }
+  }catch(e){}</script>`
+  html = html.replace('<head>', '<head>' + marker + preload)
   if (!landing || !isDiscoveryPage(landing) || landing.rows.some(row => row.kind !== 'event' || row.archive_reason !== null)) return html
   const json = JSON.stringify(landing).replace(/</g, '\\u003c')
   // A very large report family should take the normal API path, never hold up the document.

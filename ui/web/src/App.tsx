@@ -1,3 +1,4 @@
+import { DeferredPanel } from './components/DeferredPanel'
 import { UniverseWorkspace } from './components/screener/UniverseWorkspace'
 import { lazy, Suspense, useEffect, useMemo } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -6,7 +7,6 @@ import { CommandBar } from './components/CommandBar'
 import { SwarmField } from './components/swarm/SwarmField'
 import { ViewToggle } from './components/swarm/ViewToggle'
 import { WatchlistStage } from './components/watchlist/WatchlistStage'
-import { PortfolioStage } from './components/portfolio/PortfolioStage'
 import { WatchComposer } from './components/watchlist/WatchComposer'
 import { effectiveResearchView } from './lib/researchView'
 import { GLOBE } from './components/swarm/globe/globe-consts'
@@ -24,11 +24,8 @@ import { Workspace } from './components/Workspace'
 import { ChatHistory } from './components/ChatHistory'
 import { NewsChatPanel } from './components/screener/NewsChatPanel'
 import { ScoringPanel } from './components/screener/ScoringPanel'
-import { ValuationPlayground } from './components/ValuationPlayground'
 import { ReviewPanel } from './components/screener/ReviewPanel'
 import { FeedbackPanel } from './components/FeedbackPanel'
-import { CallsTracker } from './components/CallsTracker'
-import { DataLibrary } from './components/datalibrary/DataLibrary'
 import { LaunchConfirm } from './components/LaunchConfirm'
 import { ResumeConfirm } from './components/ResumeConfirm'
 import { ThesisPlanPanel } from './components/ThesisPlanPanel'
@@ -44,9 +41,14 @@ import { PrivateMemos } from './components/PrivateMemos'
 import { DecisionBanner } from './components/DecisionBanner'
 import { OfflineBanner } from './components/EngineStatus'
 import { MemoryExplorer } from './components/memory/MemoryExplorer'
-import { ToolsWorkspace } from './components/tools/ToolsWorkspace'
 import { TasksStage } from './components/tasks/TasksStage'
 
+// Optional screens download when opened so the Events reader can start independently.
+const PortfolioStage = lazy(() => import('./components/portfolio/PortfolioStage').then(m => ({ default: m.PortfolioStage })))
+const CallsTracker = lazy(() => import('./components/CallsTracker').then(m => ({ default: m.CallsTracker })))
+const DataLibrary = lazy(() => import('./components/datalibrary/DataLibrary').then(m => ({ default: m.DataLibrary })))
+const ValuationPlayground = lazy(() => import('./components/ValuationPlayground').then(m => ({ default: m.ValuationPlayground })))
+const ToolsWorkspace = lazy(() => import('./components/tools/ToolsWorkspace').then(m => ({ default: m.ToolsWorkspace })))
 // The 3D globe view is lazy-loaded: this dynamic import is the chunk boundary that keeps three.js out of
 // the main bundle — it (and its three.js deps) only download when the user first opens the globe.
 const GlobeStage = lazy(() => import('./components/swarm/globe/GlobeStage'))
@@ -127,7 +129,7 @@ function ResearchStage() {
             animate={{ opacity: 1, transition: { duration: reduced ? 0 : 0.26, ease: [0.23, 1, 0.32, 1] } }}
             exit={{ opacity: 0, transition: { duration: reduced ? 0 : 0.18, ease } }}
           >
-            <PortfolioStage />
+            <DeferredPanel name="portfolio"><PortfolioStage /></DeferredPanel>
           </motion.div>
         ) : onWatchlist ? (
           // A plain fade, NOT the wrap/unwrap choreography: that timing exists because the constellation
@@ -300,15 +302,15 @@ export function App() {
         <AnimatePresence>{chatHistoryOpen && <ChatHistory />}</AnimatePresence>
         <AnimatePresence>{newsChatOpen && <NewsChatPanel />}</AnimatePresence>
         <AnimatePresence>{scoringOpen && <ScoringPanel />}</AnimatePresence>
-        <AnimatePresence>{valuationPlaygroundOpen && <ValuationPlayground />}</AnimatePresence>
+        <AnimatePresence>{valuationPlaygroundOpen && <DeferredPanel name="valuation playground"><ValuationPlayground /></DeferredPanel>}</AnimatePresence>
         <AnimatePresence>{reviewOpen && <ReviewPanel />}</AnimatePresence>
         <AnimatePresence>{cockpitFeedbackOpen && <FeedbackPanel />}</AnimatePresence>
         <AnimatePresence>{watchComposerOpen && <WatchComposer />}</AnimatePresence>
         <AnimatePresence>{dataPipelineOpen && <DataPipelinePanel />}</AnimatePresence>
-        <AnimatePresence>{callsOpen && <CallsTracker />}</AnimatePresence>
-        <AnimatePresence>{dataLibraryOpen && <DataLibrary />}</AnimatePresence>
+        <AnimatePresence>{callsOpen && <DeferredPanel name="calls tracker"><CallsTracker /></DeferredPanel>}</AnimatePresence>
+        <AnimatePresence>{dataLibraryOpen && <DeferredPanel name="data library"><DataLibrary /></DeferredPanel>}</AnimatePresence>
         <AnimatePresence>{memoryOpen && <MemoryExplorer />}</AnimatePresence>
-        <AnimatePresence>{toolsOpen && <ToolsWorkspace />}</AnimatePresence>
+        <AnimatePresence>{toolsOpen && <DeferredPanel name="tools"><ToolsWorkspace /></DeferredPanel>}</AnimatePresence>
         <AnimatePresence>{pipelineOpen && <PipelineBoard />}</AnimatePresence>
         {/* no exit animation by design: the wire re-renders on live news/status ticks, which can
             freeze a framer exit mid-slide — instant close is deterministic (and exits should be

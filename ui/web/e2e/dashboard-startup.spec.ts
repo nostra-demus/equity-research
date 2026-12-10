@@ -27,7 +27,7 @@ test('live Portfolio opens verified events while the app and company directory a
   let allowApp!: () => void, allowRefresh!: () => void
   const appHeld = new Promise<void>(done => { allowApp = done })
   const refreshHeld = new Promise<void>(done => { allowRefresh = done })
-  let bookReads = 0
+  let bookReads = 0, membershipReads = 0
   await page.addInitScript(() => localStorage.setItem('nsw.personalScope', 'portfolio'))
   await page.route(origin + '/', async route => {
     const response = await route.fetch()
@@ -37,18 +37,20 @@ test('live Portfolio opens verified events while the app and company directory a
   await page.route('**/api/screener/idea-workspace?*', async route => { await refreshHeld; await route.fulfill({ json: first }) })
   await page.route('**/api/news/symbols?*', async route => { await refreshHeld; await route.fulfill({ json: { groups: [] } }) })
   await page.route('**/api/portfolio', route => { bookReads++; return route.abort() })
-  await page.route('**/api/portfolio/membership', route => route.fulfill({ json: { asOf: '2026-10-05', positions: [{ symbol: 'ACME', currency: 'USD' }] } }))
+  await page.route('**/api/portfolio/membership', route => { membershipReads++; return route.fulfill({ json: { asOf: '2026-10-05', positions: [{ symbol: 'ACME', currency: 'USD' }] } }) })
   await page.route('**/api/swarms', route => route.fulfill({ json: [{ id: 'screener', label: 'Screener', layout: 'flow' }] }))
   try {
     await page.goto('/', { waitUntil: 'commit' })
     const preview = page.getByRole('main', { name: 'Developing events' })
     await expect(preview.getByRole('link', { name: 'Read Public wire' })).toBeVisible({ timeout: 1000 })
     await expect(preview.getByText('Shipping route reopened').first()).toBeVisible()
+    await expect.poll(() => membershipReads).toBe(1)
     allowApp()
     await expect(page.getByRole('button', { name: 'Portfolio 1' })).toHaveAttribute('aria-pressed', 'true')
     await expect(page.getByRole('tabpanel').getByText('Shipping route reopened').first()).toBeVisible()
     await expect(page.getByText(/holdings as of 2026-10-05/)).toBeVisible()
     expect(bookReads).toBe(0)
+    expect(membershipReads).toBe(1)
     allowRefresh()
     await expect(page.getByText('matching additional company names', { exact: false })).toHaveCount(0)
   } finally { allowApp(); allowRefresh() }
