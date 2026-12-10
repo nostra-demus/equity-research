@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { useMemo } from 'react'
 import { api, type CompanyFacet, type SymbolGroup } from './api'
 import { useStore } from './store'
-import type { PortfolioRead, WatchlistRead } from './types'
+import type { WatchlistRead } from './types'
 import { cleanTicker, coreCompanyName, groupListingCountry, normTicker, tickerHitAny } from './symbology'
 import { companyMatches, type Filterable, type CompanyPick } from '../components/screener/FeedFilters'
 import { mergeCompanyOptions } from '../components/screener/CompanyFilter'
@@ -25,11 +25,11 @@ export function readPersonalScope(): PersonalScope {
   return 'universe'
 }
 
-export function portfolioMembers(read: PortfolioRead): PersonalMember[] {
+export function portfolioMembers(positions: { symbol: string; currency: string | null }[]): PersonalMember[] {
   const members = new Map<string, PersonalMember>()
-  for (const position of read.book?.positions || []) {
+  for (const position of positions) {
     const ticker = cleanTicker(position.symbol)
-    if (!ticker || position.quantity === 0 || position.quantity === null) continue
+    if (!ticker) continue
     const listingCountry = memberCountry(ticker, '', position.currency || '')
     members.set(`${ticker}|${listingCountry || ''}`, { ticker, name: '', listingCountry })
   }
@@ -82,50 +82,61 @@ export function matchesPersonalScope(item: Filterable, scope: PersonalScope, mem
   })
 }
 
-type Membership = { members: PersonalMember[]; status: 'idle' | 'loading' | 'ready' | 'error'; error: string | null; asOf: string | null; unresolved: number; warning?: string | null }
+type Membership = { members: PersonalMember[]; status: 'idle' | 'loading' | 'ready' | 'error'; error: string | null; asOf: string | null; unresolved: number; warning?: string | null; resolving?: boolean }
 const emptyMembership = (): Membership => ({ members: [], status: 'idle', error: null, asOf: null, unresolved: 0 })
 interface PersonalScopeState {
   scope: PersonalScope
   portfolio: Membership
   watchlist: Membership
   setScope: (scope: PersonalScope) => void
-  refresh: () => Promise<void>
+  refresh: (scope: PersonalScope) => Promise<void>
 }
-let pending: Promise<void> | null = null
+type Lane = Exclude<PersonalScope, 'universe'>
+const pending = new Map<Lane, Promise<void>>()
 const resolvedMembers = new Map<string, PersonalMember>()
 export const usePersonalScopeStore = create<PersonalScopeState>((set) => ({
   scope: readPersonalScope(), portfolio: emptyMembership(), watchlist: emptyMembership(),
   setScope: (scope) => { set({ scope }); try { localStorage.setItem(STORAGE_KEY, scope) } catch { /* private browsing */ } },
-  refresh: () => {
-    if (pending) return pending
-    set((s) => ({ portfolio: { ...s.portfolio, status: 'loading' }, watchlist: { ...s.watchlist, status: 'loading' } }))
-    const load = async (kind: 'portfolio' | 'watchlist') => {
+  refresh: (kind) => {
+    if (kind === 'universe') return Promise.resolve()
+    const running = pending.get(kind)
+    if (running) return running
+    set((s) => ({ [kind]: { ...s[kind], status: 'loading' } }))
+    const load = async () => {
       try {
-        const read = kind === 'portfolio' ? await api.portfolio() : await api.watchlist()
-        if (!read) throw new Error(`Could not read your ${kind}: the engine returned an empty response.`)
-        if ('error' in read && read.error) throw new Error(read.error)
+        const read = kind === 'portfolio' ? await api.portfolioMembership() : await api.watchlist()
+        if (!read) throw new Error(`Could not read your ${kind}.`)
+        if ('error' in read && read.error) throw new Error(String(read.error))
         const warning = 'unreadable' in read && read.unreadable.length
           ? `${read.unreadable.length} watchlist entries could not be read; showing the readable companies.` : null
-        let members = kind === 'portfolio' ? portfolioMembers(read as PortfolioRead) : watchlistMembers(read as WatchlistRead)
-        let unresolved = 0
-        members = await Promise.all(members.map(async (member) => {
-          let groups: SymbolGroup[] = []
-          try { groups = await api.symbolSearch(member.ticker || member.name) } catch { /* membership survives lookup failure */ }
-          const key = `${kind}|${member.ticker}|${member.listingCountry || ''}|${member.name}`
-          const enriched = enrichMember(member, groups)
-          if (enriched !== member) { resolvedMembers.set(key, enriched); return enriched }
-          unresolved++
-          // Keep a known identity only for the same broker/watchlist listing. Removed holdings are
-          // never resurrected: this loop runs over the newly fetched authoritative membership only.
-          return resolvedMembers.get(key) || member
-        }))
-        set({ [kind]: { members, status: 'ready', error: null, warning, unresolved, asOf: kind === 'portfolio' ? (read as PortfolioRead).book?.asOf || null : (read as WatchlistRead).as_of } })
+        const members = 'positions' in read ? portfolioMembers(read.positions) : watchlistMembers(read)
+        const asOf = 'positions' in read ? read.asOf : read.as_of
+        const key = (m: PersonalMember) => JSON.stringify([kind, m.ticker, m.listingCountry, m.name])
+        const known = members.map(m => resolvedMembers.get(key(m)) || m)
+        const base = { status: 'ready', error: null, warning, asOf, unresolved: 0 } as const
+        set({ [kind]: { ...base, members: [...known], resolving: members.length > 0 } })
+        // Exact, market-qualified members are usable immediately. Limit background directory traffic
+        // so a large portfolio cannot monopolize the browser's connections during startup.
+        let next = 0, unresolved = 0
+        const enrich = async () => {
+          while (next < members.length) {
+            const i = next++, member = members[i]
+            let groups: SymbolGroup[] = []
+            try { groups = await api.symbolSearch(member.ticker || member.name) } catch { /* exact match survives */ }
+            const enriched = enrichMember(member, groups)
+            if (enriched !== member) { resolvedMembers.set(key(member), enriched); known[i] = enriched }
+            else unresolved++
+          }
+        }
+        await Promise.all(Array.from({ length: Math.min(3, members.length) }, enrich))
+        set({ [kind]: { ...base, members: [...known], unresolved, resolving: false } })
       } catch (error) {
         set({ [kind]: { members: [], status: 'error', error: error instanceof Error ? error.message : 'Could not load companies.', asOf: null, unresolved: 0 } })
       }
     }
-    pending = Promise.all([load('portfolio'), load('watchlist')]).then(() => {}).finally(() => { pending = null })
-    return pending
+    const promise = load().finally(() => pending.delete(kind))
+    pending.set(kind, promise)
+    return promise
   },
 }))
 

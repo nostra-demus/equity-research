@@ -169,7 +169,11 @@ try {
   assert.equal(new Set([...first.rows, ...second.rows].map((c) => c.key)).size, 60)
 
   const app = Fastify()
-  registerIdeasWorkspace(app, root)
+  const landing = registerIdeasWorkspace(app, root)
+  assert.equal(landing.peek(), null, 'an unverified snapshot cannot populate the home document')
+  await landing.warm()
+  assert.ok(landing.peek()?.rows.every(c => c.kind === 'event' && !c.archive_reason))
+  assert.ok(landing.peek()!.rows.length <= 3)
   assert.equal((await app.inject('/api/screener/idea-workspace?lane=events')).statusCode, 200)
   assert.equal((await app.inject('/api/screener/idea-workspace?cursor=-1')).statusCode, 400)
   assert.equal((await app.inject({ method: 'POST', url: '/api/screener/idea-workspace/actions', payload: { key: '../../outside', action: 'archive' } })).statusCode, 400)

@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { DiscoveryCard, DiscoveryPage, IdeaLane } from '../../../../shared/ideas-workspace'
+import { recordNextPaint } from '../../lib/performance'
+import { firstEventsPage, hasScreenerHome } from '../../lib/screenerLanding'
 import { api } from '../../lib/api'
 import { useStore } from '../../lib/store'
 import type { ArchivedBoardIdea, BoardIdea, SupplyChainLead } from '../../lib/types'
 import { NewsLeadCard } from './BestIdeasView'
 import { ChainCard } from './ChainLane'
-import { usePersonalScope } from '../../lib/personalScope'
+import { usePersonalScope, usePersonalScopeStore } from '../../lib/personalScope'
 import { ThemesReadingPanel } from './ThemesReadingPanel'
 import { ReadingAnchor } from '../../lib/ReadingAnchor'
 
@@ -26,11 +28,16 @@ export function readListingExclusions(storage?: Pick<Storage, 'getItem'>): strin
   return ['HK', 'IN']
 }
 
+// Count only a direct landing whose original Portfolio selection stayed on Events. Later manual opens
+// and hidden tabs cannot measure navigation-to-ready.
+let portfolioBoot = hasScreenerHome && usePersonalScopeStore.getState().scope === 'portfolio' && !document.hidden
+if (portfolioBoot) document.addEventListener('visibilitychange', () => { if (document.hidden) portfolioBoot = false }, { once: true })
+
 export function EventsCard({ card }: { card: DiscoveryCard }) {
   const event = card.event!
   const [reportsOpen, setReportsOpen] = useState(() => event.reports.length === 1)
   return <article className="bidea discovery-event">
-    <div className="bidea__head"><strong>{event.title}</strong></div>
+    <div className="bidea__head"><strong {...{ elementtiming: 'screener-content' }}>{event.title}</strong></div>
     <div className="bidea__tags">{[...event.regions, ...event.topics].map((tag) => <span className="bidea__tag" key={tag}>{tag.replace(/_/g, ' ')}</span>)}</div>
     <p><span className="discovery-label">Latest reported change</span>{event.latest_change}</p>
     {event.implications.length > 0 ? <div><span className="discovery-label">Why it could matter · inference</span>
@@ -59,7 +66,19 @@ export function IdeasWorkspace() {
   const setLane = useStore((s) => s.setIdeasLane)
   const [hidden, setHidden] = useState<string[]>(() => (() => { try { return readListingExclusions(window.localStorage) } catch { return ['HK', 'IN'] } })())
   const [kind, setKind] = useState('all')
-  const [page, setPage] = useState<DiscoveryPage | null>(null)
+  const [page, setPage] = useState<DiscoveryPage | null>(() => lane === 'events' ? firstEventsPage() : null)
+  // This document snapshot is only for the first mount. Later navigation and archive actions
+  // must never replay an event the reader has since filed.
+  useEffect(() => { document.getElementById('screener-first-page')?.remove() }, [])
+  const portfolioStatus = usePersonalScopeStore(s => s.scope === 'portfolio' ? s.portfolio.status : null)
+  useEffect(() => {
+    if (!portfolioBoot) return
+    if (lane !== 'events' || portfolioStatus === null) { portfolioBoot = false; return }
+    if (page && portfolioStatus === 'ready') {
+      portfolioBoot = false
+      recordNextPaint('browser.portfolio_ready', 0)
+    }
+  }, [page, lane, portfolioStatus])
   const [loading, setLoading] = useState(false)
   const [loadingMore, setLoadingMore] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -93,7 +112,8 @@ export function IdeasWorkspace() {
   }
 
   const load = useCallback(async (refresh = false, more = false, background = false) => {
-    if (lane === 'themes') return
+    if (lane === 'themes' || (personal.membership && !personal.membership.members.length
+      && (personal.membership.status === 'idle' || personal.membership.status === 'loading'))) return
     const seq = ++sequence.current
     pending.current = true
     setLoading(true)
@@ -139,7 +159,7 @@ export function IdeasWorkspace() {
     } finally {
       if (seq === sequence.current && mounted.current) { pending.current = false; setLoading(false); setLoadingMore(false) }
     }
-  }, [lane, hideKey, kind, matches])
+  }, [lane, hideKey, kind, matches, personal.membership])
 
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; sequence.current++ } }, [])
   useEffect(() => {
@@ -203,7 +223,7 @@ export function IdeasWorkspace() {
       {staticMode && <p className="discovery-muted">Saved snapshot · connect the engine for live Events and archive actions.</p>}
       {page?.notices.length ? <details className="discovery-health"><summary>Saved-data status</summary>{page.notices.map((notice) => <p key={notice}>{notice}</p>)}</details> : null}
       {!page && loading ? <div className="bideas__list"><div className="bidea bidea--skeleton" /><div className="bidea bidea--skeleton" /></div> : null}
-      {page && visibleRows.length === 0 && <p className="bideas__queueempty">{personal.scope !== 'universe' ? `No cards match your ${personal.label.toLowerCase()} and market filters. Choose Universe to see other companies.` : page.hidden ? 'No cards match these market filters.' : lane === 'archives' ? 'No archived cards yet.' : lane === 'events' ? 'No developing events are available yet.' : 'No ideas in this view yet.'}</p>}
+      {page && visibleRows.length === 0 && <p {...(lane === 'events' ? { elementtiming: 'screener-content' } : {})} className="bideas__queueempty">{personal.membership?.resolving ? 'No exact ticker matches yet. Checking additional company names.' : personal.membership?.status === 'error' ? 'Could not check company membership.' : personal.scope !== 'universe' ? `No cards match your ${personal.label.toLowerCase()} and market filters. Choose Universe to see other companies.` : page.hidden ? 'No cards match these market filters.' : lane === 'archives' ? 'No archived cards yet.' : lane === 'events' ? 'No developing events are available yet.' : 'No ideas in this view yet.'}</p>}
       <div className="bideas__list">{visibleRows.map((card) => {
         const side = lane === 'short' ? 'short' : lane === 'long' ? 'long' : card.sides.find((s) => !card.listings[s] || !hidden.includes(card.listings[s]!)) || 'long'
         const expired = card.expired || (card.kind === 'idea' && card.payload.status !== 'promoted'

@@ -17,7 +17,8 @@ const watchlist = { rows: [
   { ticker: 'RETURNED', company_name: 'Returned company', exchange: 'NASDAQ', currency: 'USD', resurfaced: true, archive: { at: '2026-09-01' } },
   { ticker: 'OLD', archive: { at: '2026-09-01' } },
 ], archived: [], unreadable: [], as_of: '2026-09-16' } as unknown as WatchlistRead
-const members = portfolioMembers(portfolio)
+const membership = { asOf: portfolio.book!.asOf, positions: portfolio.book!.positions.filter(p => p.symbol && p.quantity !== null && p.quantity !== 0).map(p => ({ symbol: p.symbol!, currency: p.currency })) }
+const members = portfolioMembers(membership.positions)
 assert.equal(members.length, 4, 'deduplicate the same listing, keep short holdings and distinct markets, drop closed/null symbols')
 assert.deepEqual(watchlistMembers(watchlist).map((m) => m.ticker), ['META', 'RETURNED'], 'a resurfaced Research watchlist entry remains active despite its older archive record')
 assert.equal(memberCountry('CAT', 'ASX'), 'AU')
@@ -53,27 +54,37 @@ assert.equal(matchesPersonalScope({ headline: 'A V shaped recovery' }, 'portfoli
 assert.equal(matchesPersonalScope({ headline: 'Anything' }, 'universe', []), true)
 assert.equal(matchesPersonalScope({ headline: 'Anything' }, 'portfolio', []), false, 'empty membership never falls through to Universe')
 
-api.portfolio = async () => portfolio
+api.portfolioMembership = async () => membership
 api.watchlist = async () => watchlist
+let releaseDirectory!: () => void
+const delayed = new Promise<void>(done => { releaseDirectory = done })
+api.symbolSearch = async () => { await delayed; return [] }
+const pendingRoster = usePersonalScopeStore.getState().refresh('portfolio')
+await new Promise<void>(done => setTimeout(done, 0))
+assert.equal(usePersonalScopeStore.getState().portfolio.members.length, 4, 'confirmed positions arrive before any directory reply')
+assert.equal(usePersonalScopeStore.getState().portfolio.resolving, true)
+assert.equal(usePersonalScopeStore.getState().watchlist.status, 'idle', 'the other lane is not on the startup path')
+releaseDirectory()
+await pendingRoster
 api.symbolSearch = async (q) => q === 'AMZN' ? [{ symbol: 'AMZN', name: 'Amazon.com Inc.', exchange: 'NASDAQ', aliases: [] }] : []
-await usePersonalScopeStore.getState().refresh()
+await usePersonalScopeStore.getState().refresh('portfolio')
 assert.equal(usePersonalScopeStore.getState().portfolio.status, 'ready')
 assert.equal(usePersonalScopeStore.getState().portfolio.members.find((m) => m.ticker === 'AMZN')?.name, 'Amazon.com Inc.')
 api.watchlist = async () => ({ ...watchlist, unreadable: ['broken.json'] } as WatchlistRead)
-await usePersonalScopeStore.getState().refresh()
+await usePersonalScopeStore.getState().refresh('watchlist')
 assert.equal(usePersonalScopeStore.getState().watchlist.status, 'ready')
 assert.equal(usePersonalScopeStore.getState().watchlist.members.length, 2, 'corrupt row does not discard readable entries')
 assert.match(usePersonalScopeStore.getState().watchlist.warning || '', /1 watchlist entries could not be read/)
 api.symbolSearch = async () => { throw new Error('directory offline') }
-await usePersonalScopeStore.getState().refresh()
+await usePersonalScopeStore.getState().refresh('portfolio')
 assert.equal(usePersonalScopeStore.getState().portfolio.members.length, 4, 'optional lookup failure preserves confirmed members')
 assert.equal(usePersonalScopeStore.getState().portfolio.members.find((m) => m.ticker === 'AMZN')?.name, 'Amazon.com Inc.', 'preserve prior names during outage')
 assert.ok(usePersonalScopeStore.getState().portfolio.unresolved > 0, 'partial lookup coverage is exposed')
-api.portfolio = async () => ({ ...portfolio, book: { ...portfolio.book!, positions: [] } })
-await usePersonalScopeStore.getState().refresh()
+api.portfolioMembership = async () => ({ ...membership, positions: [] })
+await usePersonalScopeStore.getState().refresh('portfolio')
 assert.deepEqual(usePersonalScopeStore.getState().portfolio.members, [], 'closed positions cannot be resurrected by cached aliases')
-api.portfolio = async () => { throw new Error('holdings unavailable') }
-await usePersonalScopeStore.getState().refresh()
+api.portfolioMembership = async () => { throw new Error('holdings unavailable') }
+await usePersonalScopeStore.getState().refresh('portfolio')
 assert.equal(usePersonalScopeStore.getState().portfolio.status, 'error')
 assert.deepEqual(usePersonalScopeStore.getState().portfolio.members, [])
 assert.equal(usePersonalScopeStore.getState().watchlist.status, 'ready', 'one membership source failing does not fail the other')
