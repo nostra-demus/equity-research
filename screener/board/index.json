@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T03:45:23Z",
+  "generated_at": "2026-12-10T03:51:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-199",
@@ -297,6 +297,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-236",
+      "headline": "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21592129/Kingdom-Holding-sells-4-stake-in-Four-Seasons-for-SAR-1-7bn",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T03:30:54Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Kingdom Holding is selling a 4% stake in Four Seasons for SAR 1.7bn, representing a significant asset disposal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kingdom Holding is selling a 4% stake in Four Seasons for SAR 1.7bn, representing a significant asset disposal.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingdom Holding",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1917,65 +1966,6 @@
           "name": "NextDC",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-024",
-      "headline": "ASX rises; NextDC soars after Goodman, Digital Realty raid",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-futures-modestly-higher-as-fed-rate-decision-awaited-20261210-p61l92?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T00:10:26Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "NextDC shares rose following a stake acquisition by Goodman and Digital Realty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "NextDC shares rose following a stake acquisition by Goodman and Digital Realty.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDC",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Goodman Group",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Digital Realty",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -333066,9 +333056,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1333,
-    "news_picked_today": 333,
-    "news_dropped_today": 927
+    "news_seen_today": 1394,
+    "news_picked_today": 359,
+    "news_dropped_today": 962
   },
   "book_momentum": {
     "live_count": 8,
