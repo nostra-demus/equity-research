@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T03:22:53Z",
+  "generated_at": "2026-12-10T03:29:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-199",
@@ -297,6 +297,105 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-201",
+      "headline": "Honda's EV plans take a U-turn after $2.6 billion loss; CEO steps aside",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/hondas-ev-plans-take-a-u-turn-after-2-6-billion-loss-ceo-steps-aside-20051885.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T03:20:37Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Honda reported a $2.6 billion loss and the CEO is stepping down, signaling a major operational and leadership crisis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Honda reported a $2.6 billion loss and the CEO is stepping down, signaling a major operational and leadership crisis.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Honda",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-202",
+      "headline": "Billionaire Villar’s Vista Land Faces Default Contagion Threat",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-10/billionaire-villar-s-vista-land-faces-default-contagion-threat",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T03:18:19Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Vista Land faces a potential default contagion threat, posing a significant risk to its capital structure and market stability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vista Land faces a potential default contagion threat, posing a significant risk to its capital structure and market stability.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vista Land",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1836,148 +1935,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261210-166",
-      "headline": "Business beneficiary of investments into Eskrid now facing liquidation application",
+      "inbox_id": "INB-20261210-204",
+      "headline": "Nvidia stock after delayed 10-Q filing: Shares down 39% since October; will shares bounce back or slide further?",
       "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/south-africa/business-beneficiary-of-investments-into-eskrid-now-facing-liquidation-application/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "url": "https://www.livemint.com/market/stock-market-news/nvidia-stock-after-delayed-10-q-filing-shares-down-39-since-october-will-shares-bounce-back-or-slide-further-11796871240246.html",
+      "source_name": "Mint",
       "input_nature": "news_headline",
-      "found_at": "2026-12-10T02:01:14Z",
+      "found_at": "2026-12-10T03:18:41Z",
       "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "A company beneficiary of investments into Eskrid is facing a liquidation application.",
+      "prelim_note": "Nvidia shares have declined 39% following a delayed 10-Q filing, highlighting significant investor concern regarding financial reporting.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 90,
-      "triage_reason": "A company beneficiary of investments into Eskrid is facing a liquidation application.",
-      "region": "OTHER",
+      "triage_reason": "Nvidia shares have declined 39% following a delayed 10-Q filing, highlighting significant investor concern regarding financial reporting.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 70,
         "source_tier": 0,
         "scope": 6,
-        "event": 9,
-        "size": 0,
+        "event": 7,
+        "size": 2,
         "recency": 5,
-        "materiality_label_floor": 20,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
+        "event_id": "accounting_restatement",
+        "size_bucket": "mega"
       },
       "event_types": [
-        "default_distress"
+        "accounting_restatement"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Eskrid",
+          "name": "Nvidia",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-150",
-      "headline": "Nice pipes! Quadrant hires RBC to sell $500m-plus TDG Environmental",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/nice-pipes-quadrant-hires-rbc-to-sell-500m-plustdg-environmental-20261210-p61l09?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T01:41:40Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Quadrant is hiring RBC to sell TDG Environmental for over $500 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Quadrant is hiring RBC to sell TDG Environmental for over $500 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TDG Environmental",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-092",
-      "headline": "PKF Littlejohn set to merge with US sister to create $700m accountancy business",
-      "headline_en": null,
-      "url": "https://www.cityam.com/pkf-littlejohn-set-to-merge-with-us-sister-to-create-700m-accountancy-business/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T01:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "A merger creating a $700m accountancy business is a significant consolidation in the professional services sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "A merger creating a $700m accountancy business is a significant consolidation in the professional services sector.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PKF Littlejohn",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mid",
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333065,9 +333066,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1246,
-    "news_picked_today": 307,
-    "news_dropped_today": 866
+    "news_seen_today": 1273,
+    "news_picked_today": 315,
+    "news_dropped_today": 885
   },
   "book_momentum": {
     "live_count": 8,
