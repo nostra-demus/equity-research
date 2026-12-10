@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:48:58Z",
+  "generated_at": "2026-12-10T22:57:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-968",
@@ -1048,6 +1048,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-1033",
+      "headline": "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/earnings/26/12/64062205/costco-posts-q1-double-beat-as-comparable-sales-jump-11",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T21:35:38Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Costco reported a double beat with comparable sales jumping 11%, exceeding analyst expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Costco reported a double beat with comparable sales jumping 11%, exceeding analyst expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Costco",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-512",
       "headline": "Nvidia Overhauls Overseas Business in Response to Alice Huang Scandal",
       "headline_en": null,
@@ -1948,55 +1997,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-490",
-      "headline": "NCLT Admits Insolvency Plea Against Poddar Housing Over ₹550.66 Crore Debenture Default",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/nclt-admits-insolvency-plea-against-poddar-housing-over-55066-crore-debenture-default",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T16:10:32Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "NCLT admits insolvency plea against Poddar Housing over ₹550.66 crore debenture default, constituting a going-concern event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "NCLT admits insolvency plea against Poddar Housing over ₹550.66 crore debenture default, constituting a going-concern event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Poddar Housing",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333141,9 +333141,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 613854,
-    "news_picked_today": 2124,
-    "news_dropped_today": 18252
+    "news_seen_today": 614367,
+    "news_picked_today": 2166,
+    "news_dropped_today": 18402
   },
   "book_momentum": {
     "live_count": 8,
