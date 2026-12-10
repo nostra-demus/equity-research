@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-10T20:26:38Z",
+  "generated_at": "2026-12-10T20:33:28Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261210-951",
+      "headline": "25-NSE - Synergy CHC Corp. (0001562733) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1562733/000135445726001171/0001354457-26-001171-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-10T20:09:05Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Synergy CHC Corp. is being delisted from the exchange, indicating a significant negative corporate event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Synergy CHC Corp. is being delisted from the exchange, indicating a significant negative corporate event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Synergy CHC Corp.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261210-899",
       "headline": "25-NSE - BX Liquidation, Inc. (0001720893) (Subject)",
@@ -1953,55 +2002,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-937",
-      "headline": "Milky Mist to invest ₹925 crore towards capacity expansions in Tamil Nadu and Maharashtra",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/milky-mist-to-invest-925-crore-towards-capacity-expansions-in-tamil-nadu-and-maharashtra/article71800706.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T15:26:28Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Milky Mist is investing 925 crore rupees in capacity expansion, a significant capital commitment for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Milky Mist is investing 925 crore rupees in capacity expansion, a significant capital commitment for the company.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 3,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Milky Mist",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333067,9 +333067,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 600624,
-    "news_picked_today": 1806,
-    "news_dropped_today": 16194
+    "news_seen_today": 601426,
+    "news_picked_today": 1820,
+    "news_dropped_today": 16252
   },
   "book_momentum": {
     "live_count": 8,
