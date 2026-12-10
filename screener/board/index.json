@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-10T11:19:52Z",
+  "generated_at": "2026-12-10T11:32:40Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261210-448",
+      "headline": "KSS Limited: The Exchange has sought clarification from KSS Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company is required to clarify the following: -1. Standalone Balance sheet statement not submitted -2. Consolidated Balance sheet statement not submitted -3. Standalone Statement of Cash Flow not submitted -4. Consolidated Statement of Cash Flow not submitted The r",
+      "headline_en": null,
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=KSERASERA&seq=106883820",
+      "source_name": "BSE / NSE Exchange Filing",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-10T10:44:46Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "KSS Limited failed to submit four mandatory quarterly financial statements (standalone and consolidated balance sheets, standalone and consolidated cash-flow statements) for Q2 FY27, and NSE/BSE formally sought clarification under SEBI LODR Regulation 33, triggering delisting and",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "KSS Limited failed to submit four mandatory quarterly financial statements (standalone and consolidated balance sheets, standalone and consolidated cash-flow statements) for Q2 FY27, and NSE/BSE formally sought clarification under SEBI LODR Regulation 33, triggering delisting and",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "accounting_restatement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KSS Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261210-420",
       "headline": "DATANG RENEW (01798): Major Transaction, Very Substantial Acquisition, Very Substantial Disposal and Continuing Connected Transaction",
@@ -1941,55 +1991,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-119",
-      "headline": "Samsung bets $14.5 billion on the next big AI opportunity",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/investing/stocks/samsung-bets-14-5-billion-on-the-next-big-ai-opportunity",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T01:17:00Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Samsung announced a $14.5 billion investment in AI-related opportunities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung announced a $14.5 billion investment in AI-related opportunities.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333356,9 +333357,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 97799,
-    "news_picked_today": 765,
-    "news_dropped_today": 8824
+    "news_seen_today": 99470,
+    "news_picked_today": 778,
+    "news_dropped_today": 9003
   },
   "book_momentum": {
     "live_count": 8,
