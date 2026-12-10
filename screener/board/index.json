@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:21:42Z",
+  "generated_at": "2026-12-10T23:34:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-968",
@@ -1196,6 +1196,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-1076",
+      "headline": "Africa’s richest man unveils $68 billion expansion plan",
+      "headline_en": null,
+      "url": "https://www.qatar-tribune.com/article/269150/business/africas-richest-man-unveils-68-billion-expansion-plan",
+      "source_name": "Qatar Tribune — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T21:27:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "A major $68 billion expansion plan represents a significant capital investment that will shift regional supply and demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A major $68 billion expansion plan represents a significant capital investment that will shift regional supply and demand.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-1065",
       "headline": "Satellite Firm Planet Labs Plunges After Trimming Sales Outlook",
       "headline_en": null,
@@ -1934,60 +1977,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-813",
-      "headline": "A closer look at Troilus and Hitachi’s C$455 million deal",
-      "headline_en": null,
-      "url": "https://www.mining.com/a-closer-look-at-troilus-and-hitachis-c455m-deal/",
-      "source_name": "Mining.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T16:23:31Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Troilus Gold and Hitachi Construction Machinery announced a C$455 million deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Troilus Gold and Hitachi Construction Machinery announced a C$455 million deal.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Troilus Gold",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Hitachi Construction Machinery",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333132,9 +333121,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 616353,
-    "news_picked_today": 2241,
-    "news_dropped_today": 18711
+    "news_seen_today": 616816,
+    "news_picked_today": 2264,
+    "news_dropped_today": 18832
   },
   "book_momentum": {
     "live_count": 8,
