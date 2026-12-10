@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:14:28Z",
+  "generated_at": "2026-12-10T05:18:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-241",
@@ -297,6 +297,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-298",
+      "headline": "Australian-run Nscale halts $68b data centre build as cash runs out",
+      "headline_en": null,
+      "url": "https://www.afr.com/world/north-america/australian-run-nscale-halts-68b-data-centre-build-as-cash-runs-out-20261210-p61lg5?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T05:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Nscale has halted a $68 billion data center project due to a lack of cash, signaling a major financial distress event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nscale has halted a $68 billion data center project due to a lack of cash, signaling a major financial distress event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nscale",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1240,6 +1290,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-293",
+      "headline": "SpiceJet Probed by Regulator, Asked to Refrain From New Bookings",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-10/spicejet-probed-by-regulator-asked-to-refrain-from-new-bookings",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T04:58:53Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Regulator has probed SpiceJet and ordered a halt to new bookings, posing a significant operational and financial risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Regulator has probed SpiceJet and ordered a halt to new bookings, posing a significant operational and financial risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-288",
       "headline": "SpiceJet shares suspended from trading on BSE - What happens to 4.3 lakh retail shareholders?",
       "headline_en": null,
@@ -1872,104 +1972,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-141",
-      "headline": "Blackstone to divest 9% in Mphasis for Rs 4.2k crore",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/blackstone-to-divest-9-in-mphasis-for-rs-4-2k-crore/articleshow/136608536.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T01:41:31Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Blackstone is divesting a 9% stake in Mphasis for Rs 4.2 billion crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Blackstone is divesting a 9% stake in Mphasis for Rs 4.2 billion crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mphasis",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-036",
-      "headline": "휴니드, 美 무인기 MQ-9B 핵심 부품 초도 출하…1031억 계약 두 달 만의 성과",
-      "headline_en": "Huneed Technologies ships first batch of key components for US MQ-9B drone, achieving milestone two months after 103.1 billion KRW contract",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283358",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T00:07:06Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Huneed Technologies announced the first shipment of key components for the MQ-9B drone, fulfilling a 103.1 billion KRW contract signed two months ago.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Huneed Technologies announced the first shipment of key components for the MQ-9B drone, fulfilling a 103.1 billion KRW contract signed two months ago.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Huneed Technologies",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333197,9 +333199,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3086,
-    "news_picked_today": 460,
-    "news_dropped_today": 2112
+    "news_seen_today": 3133,
+    "news_picked_today": 468,
+    "news_dropped_today": 2128
   },
   "book_momentum": {
     "live_count": 8,
