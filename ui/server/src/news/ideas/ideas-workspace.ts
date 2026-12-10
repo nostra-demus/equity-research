@@ -13,7 +13,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import type { FastifyInstance } from 'fastify'
 import { z } from 'zod'
-import type { DiscoveryCard, EventReport, FilingAction } from '../../../../shared/ideas-workspace'
+import type { DiscoveryCard, DiscoveryPage, EventReport, FilingAction } from '../../../../shared/ideas-workspace'
 import { discoveryListing } from '../../../../shared/listing-market'
 export { discoveryListing } from '../../../../shared/listing-market'
 import { readFeed } from '../feed'
@@ -235,12 +235,14 @@ export async function readDiscoverySnapshotSafely(root: string, archiveDir = '',
     actions: await readFilingActions(root), at: new Date().toISOString() }), 'shared')
 }
 
-export function registerIdeasWorkspace(app: FastifyInstance, root: string, archiveDir = '', onMutation: () => void = () => {}): void {
+export function registerIdeasWorkspace(app: FastifyInstance, root: string, archiveDir = '', onMutation: () => void = () => {}) {
   let cached: { until: number; value: ReturnType<typeof readDiscoveryCatalog> } | null = null
   let verified: { catalog: ReturnType<typeof readDiscoveryCatalog>; actions: FilingAction[]; at: string } | null = null
   let snapshotPending: ReturnType<typeof readDiscoverySnapshotSafely> | null = null
+  let landing: DiscoveryPage | null = null
   let snapshotVersion = 0
   const invalidate = (keepVerified = false) => {
+    landing = null
     snapshotVersion++
     snapshotPending = null
     cached = null
@@ -248,7 +250,24 @@ export function registerIdeasWorkspace(app: FastifyInstance, root: string, archi
   }
   const snapshotRead = () => {
     if (!snapshotPending) {
-      const pending = readDiscoverySnapshotSafely(root, archiveDir).finally(() => {
+      const version = snapshotVersion
+      const pending = readDiscoverySnapshotSafely(root, archiveDir).then(snapshot => {
+        if (version === snapshotVersion) {
+          verified = snapshot
+          cached = { until: Date.parse(snapshot.at) + 30_000, value: snapshot.catalog }
+          // Events never depend on portfolio or listing filters. Only project this kind for the
+          // initial document. Filing actions still determine which global events remain visible.
+          const rows = projectDiscovery(snapshot.catalog.cards.filter(c => c.kind === 'event'),
+            snapshot.actions.filter(a => a.card.kind === 'event'))
+          const page = discoveryPage(rows, 'events', [], 'all', 0, snapshot.catalog.notices)
+          const first = page.rows.slice(0, 3)
+          landing = { ...page, rows: first, next_cursor: first.length < page.total ? String(first.length) : null, projected_at: snapshot.at }
+        }
+        return snapshot
+      }).catch(error => {
+        if (error?.code !== 'EBUSY') invalidate()
+        throw error
+      }).finally(() => {
         if (snapshotPending === pending) snapshotPending = null
       })
       snapshotPending = pending
@@ -268,7 +287,6 @@ export function registerIdeasWorkspace(app: FastifyInstance, root: string, archi
     const parsed = query.safeParse(req.query)
     if (!parsed.success) return reply.code(400).send({ error: 'Invalid Ideas filters.' })
     if (parsed.data.refresh === '1') invalidate(true)
-    const version = snapshotVersion
     const { lane, hide, kind, cursor } = parsed.data
     let snapshot: NonNullable<typeof verified>
     let busy = false
@@ -277,11 +295,6 @@ export function registerIdeasWorkspace(app: FastifyInstance, root: string, archi
       // Keep the cache scoped to this route/root and coalesce concurrent refreshes into one worker read.
       snapshot = parsed.data.refresh === '0' && verified && Date.parse(verified.at) + 30_000 > Date.now()
         ? verified : await snapshotRead()
-      // An older read may finish after an explicit refresh; it must not replace the newer cache.
-      if (version === snapshotVersion) {
-        verified = snapshot
-        cached = { until: Date.parse(snapshot.at) + 30_000, value: snapshot.catalog }
-      }
     } catch (error: any) {
       // Publication/deploy leases are temporary unavailability, not corruption. Only a previously
       // verified catalog AND filing ledger may be served; never invent an empty archive on a cold read.
@@ -314,5 +327,13 @@ export function registerIdeasWorkspace(app: FastifyInstance, root: string, archi
       invalidate()
     }
   })
+  return {
+    // Never block the HTML response on disk or a repository lease. After two missed refreshes the
+    // normal loading/retry UI takes over. Every preview is dated and the full view revalidates.
+    peek: () => landing && Date.now() - Date.parse(landing.projected_at) < 120_000 ? landing : null,
+    warm: async () => {
+      if (!landing || Date.now() - Date.parse(landing.projected_at) >= 30_000) await snapshotRead()
+    },
+  }
 }
 export { readUniverseEvents } from '../../universe-events'

@@ -1288,6 +1288,13 @@ export const api = {
   paperOrderCancel: async (orderId: number): Promise<PaperExecutionResult> => paperCommand(`/api/calls/paper-orders/${encodeURIComponent(orderId)}/cancel`, 'CANCEL PAPER', 'cancel'),
   paperPositionClose: async (contractId: number): Promise<PaperExecutionResult> => paperCommand(`/api/calls/paper-positions/${encodeURIComponent(contractId)}/close`, 'CLOSE PAPER', 'close'),
   // ---- fund book (the REAL portfolio, fed by IBKR Flex exports) ----
+  portfolioMembership: async () => {
+    if ((await ensureMode()) === 'static') return { asOf: null, positions: [] }
+    const result = await get<{ asOf: string | null; positions: { symbol: string; currency: string | null }[] }>('/api/portfolio/membership')
+    if (!result || (result.asOf !== null && typeof result.asOf !== 'string') || !Array.isArray(result.positions)
+      || !result.positions.every(p => p && typeof p.symbol === 'string' && (p.currency === null || typeof p.currency === 'string'))) throw new Error('Could not verify portfolio membership.')
+    return result
+  },
   portfolio: async (): Promise<PortfolioRead> => {
     if ((await ensureMode()) === 'static') {
       return { statements: [], book: null, performance: null, manual: EMPTY_MANUAL, overrides: EMPTY_OVERRIDES, error: null }

@@ -526,37 +526,23 @@ export function clearSupersededManual(): number {
   return clearSuperseded(PORTFOLIO_DIR, coverageOf(listStatements()))
 }
 
-export function readPortfolio(): PortfolioRead {
+function readStatementBook(): Pick<PortfolioRead, 'book' | 'error' | 'statements'> {
   const badSidecars: string[] = []
   const statements = listStatements(badSidecars)
   if (badSidecars.length > 0) {
     return {
-      statements, book: null, performance: null,
+      statements, book: null,
       error: `${badSidecars.length} statement record${badSidecars.length === 1 ? '' : 's'} could not be read (${badSidecars.join(', ')}) — the statement${badSidecars.length === 1 ? ' it names is' : 's they name are'} missing from the book, so no book is published until ${badSidecars.length === 1 ? 'it is' : 'they are'} repaired or removed`,
-      manual: manualRead(statements, null),
-      overrides: readOverrides(PORTFOLIO_DIR),
-    ideas: readIdeas(PORTFOLIO_DIR),
     }
   }
   if (statements.length === 0) {
     return {
-      statements, book: null, performance: null, error: null,
-      manual: manualRead(statements, null),
-      overrides: readOverrides(PORTFOLIO_DIR),
-    ideas: readIdeas(PORTFOLIO_DIR),
+      statements, book: null, error: null,
     }
   }
   const key = currentKey(statements)
   if (cache && cache.key === key) {
-    // The manual layer is NOT cached with the book: it changes on its own, and it is a file read plus a
-    // roll-up over at most a couple of hundred rows.
-    return {
-      statements, book: cache.book, error: cache.error,
-      performance: cache.book ? performanceOf(cache.book) : null,
-      manual: manualRead(statements, cache.book),
-      overrides: readOverrides(PORTFOLIO_DIR),
-    ideas: readIdeas(PORTFOLIO_DIR),
-    }
+    return { statements, book: cache.book, error: cache.error }
   }
 
   // EVERY listed statement must load, or there is no book. Skipping an unreadable one and building from
@@ -598,6 +584,19 @@ export function readPortfolio(): PortfolioRead {
   }
 
   cache = { key, book, error }
+  return { statements, book, error }
+}
+
+/** The screener needs the statement-backed listing identities, never balances, quantities or trades. */
+export function readPortfolioMembership() {
+  const { book, error } = readStatementBook()
+  if (error) throw new Error('The portfolio statements could not be reconciled.')
+  return { asOf: book?.asOf ?? null, positions: (book?.positions ?? []).flatMap(p =>
+    p.symbol && p.quantity !== null && p.quantity !== 0 ? [{ symbol: p.symbol, currency: p.currency }] : []) }
+}
+
+export function readPortfolio(): PortfolioRead {
+  const { statements, book, error } = readStatementBook()
   return {
     statements, book, error,
     performance: book ? performanceOf(book) : null,

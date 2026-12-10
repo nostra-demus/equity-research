@@ -3,6 +3,8 @@ import { onCLS, onFCP, onINP, onLCP } from 'web-vitals'
 export const BROWSER_PERFORMANCE_NAMES = [
   'browser.api_latency',
   'browser.core_ready',
+  'browser.screener_content',
+  'browser.portfolio_ready',
   'browser.first_contentful_paint',
   'browser.largest_contentful_paint',
   'browser.interaction_latency',
@@ -324,5 +326,19 @@ export function startBrowserPerformanceMonitoring(): void {
     } catch {}
   }
 
+  if (document.visibilityState === 'visible' && (window as Window & { __SCREENER_HOME__?: boolean }).__SCREENER_HOME__
+    && typeof PerformanceObserver !== 'undefined' && PerformanceObserver.supportedEntryTypes?.includes('element')) {
+    const observer = new PerformanceObserver(list => {
+      for (const entry of list.getEntries() as (PerformanceEntry & { identifier?: string; renderTime?: number })[]) {
+        if (entry.identifier === 'screener-content' && entry.renderTime && !document.hidden) {
+          recordBrowserPerformance('browser.screener_content', entry.renderTime)
+          observer.disconnect()
+          break
+        }
+      }
+    })
+    observer.observe({ type: 'element', buffered: true })
+    document.addEventListener('visibilitychange', () => { if (document.hidden) observer.disconnect() }, { once: true })
+  }
   window.addEventListener('pagehide', () => { void flushBrowserPerformance(true) }, { capture: true })
 }

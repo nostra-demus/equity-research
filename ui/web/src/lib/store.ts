@@ -1,3 +1,4 @@
+import { hasScreenerHome } from './screenerLanding'
 import type { IdeaLane } from '../../../shared/ideas-workspace'
 import { create } from 'zustand'
 import { api, ensureMode, EXACT_DECISION_LAUNCH_CONTRACT, isQueuedLaunchResponse, isStatic, snapshotGeneratedAt } from './api'
@@ -1925,8 +1926,8 @@ export const useStore = create<State>((set, get) => ({
   themeFormationQueue: null,
   themeCompilerHealth: null,
   themesView: null,
-  ideasOpen: false,
-  scIdeasLandingSet: false,
+  ideasOpen: hasScreenerHome,
+  scIdeasLandingSet: hasScreenerHome,
   ideasLane: 'events',
   universeView: 'events',
   setIdeasLane: (ideasLane) => set({ ideasLane }),

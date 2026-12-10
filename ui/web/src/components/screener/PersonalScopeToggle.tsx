@@ -6,12 +6,12 @@ import './personal-scope.css'
 export function PersonalScopeToggle() {
   const state = usePersonalScopeStore()
   useEffect(() => {
-    void state.refresh()
-    const refresh = () => { if (document.visibilityState === 'visible') void state.refresh() }
+    void state.refresh(state.scope)
+    const refresh = () => { if (document.visibilityState === 'visible') void state.refresh(state.scope) }
     const timer = setInterval(refresh, 60_000)
     window.addEventListener('focus', refresh)
     return () => { clearInterval(timer); window.removeEventListener('focus', refresh) }
-  }, [state.refresh])
+  }, [state.refresh, state.scope])
   const membership = state.scope === 'watchlist' ? state.watchlist : state.portfolio
   const choose = (scope: PersonalScope) => {
     state.setScope(scope)
@@ -30,9 +30,10 @@ export function PersonalScopeToggle() {
         : membership.status === 'idle' || (membership.status === 'loading' && !membership.members.length) ? `Loading your ${SCOPE_LABELS[state.scope].toLowerCase()}…`
         : !membership.members.length ? `No companies in your ${SCOPE_LABELS[state.scope].toLowerCase()}. Add them in Research or choose Universe.`
         : `${SCOPE_LABELS[state.scope]} companies across all views${state.scope === 'portfolio' && membership.asOf ? ` · holdings as of ${membership.asOf}` : ''}`}
+      {state.scope !== 'universe' && membership.resolving && <span> · matching additional company names</span>}
       {state.scope !== 'universe' && membership.warning && <span> · {membership.warning}</span>}
       {state.scope !== 'universe' && membership.status === 'ready' && membership.unresolved > 0 && <span> · {membership.unresolved} company lookup{membership.unresolved === 1 ? '' : 's'} unavailable; using known names and tickers</span>}
-      {state.scope !== 'universe' && membership.status === 'error' && <button type="button" onClick={() => void state.refresh()}>Retry</button>}
+      {state.scope !== 'universe' && membership.status === 'error' && <button type="button" onClick={() => void state.refresh(state.scope)}>Retry</button>}
     </div>
   </section>
 }
