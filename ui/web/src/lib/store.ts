@@ -1,3 +1,4 @@
+import type { PrivateMemoTarget } from './privateMemos'
 import { hasScreenerHome } from './screenerLanding'
 import type { IdeaLane } from '../../../shared/ideas-workspace'
 import { create } from 'zustand'
@@ -748,6 +749,8 @@ interface State {
   resumableRuns: ResumableRunInfo[] // disk-truth set of interrupted runs the cockpit can resume (all swarms)
   activeRunsByTicker: Set<string> // live subject labels in activeSwarm only; globalActive remains unfiltered
   chainTickers: Set<string> // swarm\0subject keys whose full run is a per-module CHAIN
+  /** Only an explicitly selected historical run restricts the private memo to that date. */
+  requestedResearchRun: string | null
   selectToken: number
   runStream: StreamRow[]
   coreBloom: boolean
@@ -766,7 +769,7 @@ interface State {
    *  opening them" setting turns any inline PDF into a download no header can override — whereas an
    *  embedded frame still renders. So a PDF thesis opens in the cockpit rather than depending on how the
    *  reader's browser happens to be configured. */
-  openOutput: { path?: string; title: string; verdict?: string | null; nodeKey?: string; pending?: boolean; body?: string; embedUrl?: string; publishedCalls?: boolean } | null
+  openOutput: { privateMemo?: PrivateMemoTarget; path?: string; title: string; verdict?: string | null; nodeKey?: string; pending?: boolean; body?: string; embedUrl?: string; publishedCalls?: boolean } | null
   // ---- chat with your data (closed-book Q&A over a scope's synthesized output) ----
   chatOpen: boolean
   chatScope: ChatScope
@@ -1756,6 +1759,7 @@ export const useStore = create<State>((set, get) => ({
   activeRunsByTicker: new Set(),
   chainTickers: new Set(),
   selectToken: 0,
+  requestedResearchRun: null,
   runStream: [],
   coreBloom: false,
   decision: null,
@@ -2054,7 +2058,7 @@ export const useStore = create<State>((set, get) => ({
     chatPendingBaseline = null
     chatAbort?.abort(); chatAbort = null // a new subject → drop any in-flight chat + its thread
     // the completion plan is per-subject disk truth — never let a previous subject's plan survive a switch
-    set({ selectToken: token, selectedTicker: t, constellationSwarm: sw, dataStatus: null, dataLoading: isResearch, dataScan: null, nodeRuntime: {}, decision: null, runRoot: null, reports: { memo: false, thesis: false, dossier: false }, moduleReports: {}, coreBloom: false, selectedNodeKey: null, runStream: [], activeRuns, openOutput: null, thesisPlan: null, thesisPlanExecution: null, thesisPlanOpen: false, thesisPlanError: null, intake: null, dataNeeds: null, whatChanged: null, whatChangedOpen: false, intakeFocusKeys: new Set(), intakePlanKeys: new Set(), intakeAnalyzing: false, runActivity: {}, thesisPlanIntake: null, liveQuote: null, liveQuoteAt: null, launchConfirm: null, launchPending: get().launchPending?.selection ? null : get().launchPending, readinessGate: null, readinessGateQueue: [], readinessRecovery: {}, ...CHAT_RESET })
+    set({ selectToken: token, requestedResearchRun: isResearch ? runRoot ?? null : null, selectedTicker: t, constellationSwarm: sw, dataStatus: null, dataLoading: isResearch, dataScan: null, nodeRuntime: {}, decision: null, runRoot: null, reports: { memo: false, thesis: false, dossier: false }, moduleReports: {}, coreBloom: false, selectedNodeKey: null, runStream: [], activeRuns, openOutput: null, thesisPlan: null, thesisPlanExecution: null, thesisPlanOpen: false, thesisPlanError: null, intake: null, dataNeeds: null, whatChanged: null, whatChangedOpen: false, intakeFocusKeys: new Set(), intakePlanKeys: new Set(), intakeAnalyzing: false, runActivity: {}, thesisPlanIntake: null, liveQuote: null, liveQuoteAt: null, launchConfirm: null, launchPending: get().launchPending?.selection ? null : get().launchPending, readinessGate: null, readinessGateQueue: [], readinessRecovery: {}, ...CHAT_RESET })
     let graph: SwarmGraph
     try {
       graph = isResearch ? await api.swarm(t) : await api.swarmGraph(sw, t)

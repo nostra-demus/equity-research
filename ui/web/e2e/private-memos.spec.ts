@@ -5,7 +5,9 @@ test('private memo follows selected research company and opens only the full aut
   let release!: () => void, announce!: () => void
   const delayed = new Promise<void>(r => { release = r })
   const started = new Promise<void>(r => { announce = r })
-  let reads = 0, externalRequests = 0
+  let releaseTest!: () => void
+  const testDates = new Promise<void>(r => { releaseTest = r })
+  let reads = 0, externalRequests = 0, allowed = true
   await page.route('https://example.invalid/**', route => { externalRequests++; return route.abort() })
   await page.route('**/api/**', async route => {
     const path = new URL(route.request().url()).pathname
@@ -13,14 +15,16 @@ test('private memo follows selected research company and opens only the full aut
       announce(); await delayed
       return route.fulfill({ json: { memos: [{ date: '2024-10-07' }] } }).catch(() => {})
     }
-    if (path === '/api/private-memos/TEST') return route.fulfill({ json: { memos: [{ date: '2025-04-01' }] } })
+    if (path === '/api/private-memos/TEST') { await testDates; return route.fulfill({ json: { memos: [{ date: '2025-04-01' }] } }) }
     if (path === '/api/private-memos/TEST/2025-04-01') {
       reads++
-      return route.fulfill({ json: { markdown: '# Fixture research\n\nA synthetic final paragraph.\n\n[Reference](https://example.invalid/ref)\n\n![tracking image](https://example.invalid/img.png)' } })
+      if (!allowed) return route.fulfill({ status: 403, json: {} })
+      return route.fulfill({ json: { markdown: '# Fixture research\n\n| Case | Value |\n| --- | --- |\n| Base | 5 |\n\nA synthetic final paragraph.\n\n[Reference](https://example.invalid/ref)\n\n![tracking image](https://example.invalid/img.png)' } })
     }
     return route.fulfill({ status: 404, json: {} })
   })
   await page.goto('/e2e/workspace.html')
+  await expect(page.locator('.topbar')).toBeVisible()
   await page.evaluate(async () => {
     const { useStore } = await import('/src/lib/store.ts')
     useStore.setState({ activeSwarm: 'research', constellationSwarm: 'research', selectedTicker: 'DEMO' })
@@ -28,19 +32,38 @@ test('private memo follows selected research company and opens only the full aut
   await started
   await page.evaluate(async () => {
     const { useStore } = await import('/src/lib/store.ts')
-    useStore.setState({ selectedTicker: 'TEST', decision: null, dataLoading: true, reports: { memo: false, thesis: false, dossier: false } })
+    useStore.setState({ selectedTicker: 'TEST', decision: null, dataLoading: false, reports: { memo: false, thesis: false, dossier: false } })
   })
-  await expect(page.getByRole('link', { name: 'Read full memo · 2025-04-01' })).toBeVisible()
+  const orb = page.getByRole('button', { name: 'Memo', exact: true })
+  await orb.click()
+  await expect(page.getByRole('status').filter({ hasText: 'Checking for a saved memo' })).toBeVisible()
+  releaseTest()
   release()
   await expect(page.getByRole('link', { name: 'Read full memo · 2024-10-07' })).toHaveCount(0)
-  expect(reads).toBe(0)
-  await page.getByRole('link', { name: 'Read full memo · 2025-04-01' }).click()
-  await expect(page).toHaveURL(/privateMemo=TEST\/2025-04-01$/)
-  const article = page.getByRole('article', { name: 'Full memo' })
+  const article = page.locator('#workspace-report .reader')
+  await expect(article.getByText('Memo — TEST')).toBeVisible()
   await expect(article.getByText('A synthetic final paragraph.')).toBeVisible()
-  await expect(article.locator('a,img')).toHaveCount(0)
+  await expect(article.getByRole('cell', { name: 'Base' })).toBeVisible()
+  expect(reads).toBe(1)
+  await expect(page).toHaveURL(/\/e2e\/workspace.html$/)
+  await expect(page.getByText('Completed research · Private')).toHaveCount(0)
+  await expect(article.locator('.md a,.md img')).toHaveCount(0)
+  await expect(article.getByRole('button', { name: /download|ask|chat/i })).toHaveCount(0)
+  expect(await page.evaluate(async () => (await import('/src/lib/store.ts')).useStore.getState().openOutput)).toEqual({
+    title: 'Memo — TEST', privateMemo: { ticker: 'TEST', date: '2025-04-01' },
+  })
   expect(externalRequests).toBe(0)
   expect(await page.evaluate(() => [...Object.values(localStorage), ...Object.values(sessionStorage)].join(' '))).not.toContain('synthetic final paragraph')
+  await page.getByRole('navigation', { name: 'Workspace panels' }).getByRole('button', { name: 'Workspace', exact: true }).click()
+  await expect(page.getByText('A synthetic final paragraph.')).toHaveCount(0)
+  allowed = false
+  await page.getByRole('navigation', { name: 'Workspace panels' }).getByRole('button', { name: 'Report', exact: true }).click()
+  await expect(article.getByRole('alert')).toBeVisible()
+  await expect(article.getByText('A synthetic final paragraph.')).toHaveCount(0)
+  await expect(article.getByText('2025-04-01 · Private')).toHaveCount(0)
+  await page.keyboard.press('Escape')
+  await expect(article).toHaveCount(0)
+
 })
 
 test('mobile private reader handles an unavailable memo and a successful retry', async ({ page }) => {
@@ -78,19 +101,22 @@ test('a restored Research tab hides old memo dates and checks the current owner 
     return route.fulfill({ status: 404, json: {} })
   })
   await page.goto('/e2e/workspace.html')
+  await expect(page.locator('.topbar')).toBeVisible()
   await page.evaluate(async () => {
     const { useStore } = await import('/src/lib/store.ts')
     useStore.setState({ activeSwarm: 'research', selectedTicker: 'DEMO' })
   })
-  const oldLink = page.getByRole('link', { name: 'Read full memo · 2025-04-01' })
-  await expect(oldLink).toBeVisible()
-  // Dispatch the browser lifecycle events directly; Playwright network routing itself disables BFCache.
+  const orb = page.getByRole('button', { name: 'Memo', exact: true })
+  await expect(orb).toHaveAttribute('title', 'Open the completed research memo')
+  // Dispatch the browser lifecycle events directly; Playwright routing disables BFCache.
   allowed = false
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })))
-  await expect(oldLink).toHaveCount(0)
+  await expect(orb).not.toHaveAttribute('title', 'Open the completed research memo')
   await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })))
   await denied
-  await expect(page.getByRole('region', { name: 'Private research memos' })).toHaveCount(0)
+  await orb.click()
+  await expect(page.getByRole('button', { name: /Investment Thesis/ })).toBeVisible()
+  await expect(page.getByText('2025-04-01 · Private')).toHaveCount(0)
 })
 
 test('background memo waits until visible and rechecks revoked access when returning to the tab', async ({ page }) => {
@@ -121,4 +147,21 @@ test('background memo waits until visible and rechecks revoked access when retur
   await expect(page.getByRole('alert')).toBeVisible()
   await expect(page.getByRole('article')).toHaveCount(0)
   expect(reads).toBe(2)
+})
+
+test('historical run keeps its own native memo when other private dates exist', async ({ page }) => {
+  await page.route('**/api/private-memos/DEMO', route => route.fulfill({ json: {
+    memos: [{ date: '2026-09-24' }, { date: '2025-04-01' }],
+  } }))
+  await page.goto('/e2e/workspace.html')
+  await expect(page.locator('.topbar')).toBeVisible()
+  await page.evaluate(async () => {
+    const { useStore } = await import('/src/lib/store.ts')
+    useStore.setState({ activeSwarm: 'research', constellationSwarm: 'research', requestedResearchRun: 'analyses/DEMO_2026-09-24' })
+  })
+  await page.getByRole('button', { name: 'Memo', exact: true }).click()
+  await expect(page.getByRole('button', { name: /the ~10-page plain-English read/ })).toBeVisible()
+  await expect(page.getByRole('status').filter({ hasText: 'Checking for a saved memo' })).toHaveCount(0)
+  await expect(page.locator('.reportpop__item')).toHaveCount(3)
+  await expect(page.locator('.reportpop')).not.toContainText('Private')
 })
