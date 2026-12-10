@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T03:56:24Z",
+  "generated_at": "2026-12-10T04:11:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-199",
@@ -1724,6 +1724,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-239",
+      "headline": "[TSE]Matching Mechanism for the First Day of Listing: Beyont Ltd.",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/news/1031/20261210_01.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-10T04:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Beyont Ltd confirmed listing on TSE (first-day matching procedure), raising capital and entering public markets—affects capital structure and analyst universe.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Beyont Ltd confirmed listing on TSE (first-day matching procedure), raising capital and entering public markets—affects capital structure and analyst universe.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Beyont Ltd",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-140",
       "headline": "CG1: Major Shareholder Exercises Options Early at a 92% Premium",
       "headline_en": null,
@@ -1920,55 +1969,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-047",
-      "headline": "NextDC hunts for rival suitors after Goodman secures 19.9pc",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/infrastructure/nextdc-hunts-for-rival-suitors-after-goodman-secures-19-9pc-20261210-p61lbb?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T00:22:51Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "NextDC is seeking alternative suitors after Goodman Group acquired a 19.9% stake, signaling potential M&A activity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "NextDC is seeking alternative suitors after Goodman Group acquired a 19.9% stake, signaling potential M&A activity.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDC",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -289755,76 +289755,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5a342996f1e2",
-      "idea_version": "IDEAV-44c918409cfb446f",
-      "idea_version_started_at": "2026-12-08T21:49:58Z",
-      "ticker": "TOL",
-      "company": "Toll Brothers",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued guidance projecting a 19% decline in home sales for the upcoming year, signaling a significant contraction in demand for luxury housing.",
-      "why_now": "The guidance was released on 2026-12-08, providing an immediate catalyst for a downward re-rating of the stock.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a17983f0f64f"
-      ],
-      "primary_source_event_id": "EVT-a17983f0f64f",
-      "source_headlines": [
-        "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year"
-      ],
-      "source_headline": "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year",
-      "source_url": "https://247wallst.com/investing/2026/12/08/toll-brothers-stock-tanks-nearly-10-as-it-sees-up-to-19-fewer-home-sales-next-year/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T16:07:17Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T21:49:58Z",
-      "updated_at": "2026-12-08T21:49:58Z",
-      "decay_at": "2026-12-10T04:07:17Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-49a2653dd307",
       "idea_version": "IDEAV-242be114c8f313ef",
       "idea_version_started_at": "2026-12-08T20:44:19Z",
@@ -293320,6 +293250,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5a342996f1e2",
+      "idea_version": "IDEAV-44c918409cfb446f",
+      "idea_version_started_at": "2026-12-08T21:49:58Z",
+      "ticker": "TOL",
+      "company": "Toll Brothers",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued guidance projecting a 19% decline in home sales for the upcoming year, signaling a significant contraction in demand for luxury housing.",
+      "why_now": "The guidance was released on 2026-12-08, providing an immediate catalyst for a downward re-rating of the stock.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a17983f0f64f"
+      ],
+      "primary_source_event_id": "EVT-a17983f0f64f",
+      "source_headlines": [
+        "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year"
+      ],
+      "source_headline": "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year",
+      "source_url": "https://247wallst.com/investing/2026/12/08/toll-brothers-stock-tanks-nearly-10-as-it-sees-up-to-19-fewer-home-sales-next-year/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-08T16:07:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-08T21:49:58Z",
+      "updated_at": "2026-12-08T21:49:58Z",
+      "decay_at": "2026-12-10T04:07:17Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b5da682bfe06",
       "idea_version": "IDEAV-f16e6f101f5a82f7",
       "idea_version_started_at": "2026-12-08T12:46:12Z",
@@ -295910,9 +295910,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 536,
+    "total_count": 537,
     "shown_count": 498,
-    "hidden_count": 38,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
         "total_count": 268,
@@ -295920,9 +295920,9 @@
         "hidden_count": 18
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -295941,6 +295941,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5a342996f1e2",
+        "idea_version": "IDEAV-44c918409cfb446f",
+        "idea_version_started_at": "2026-12-08T21:49:58Z",
+        "ticker": "TOL",
+        "company": "Toll Brothers",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued guidance projecting a 19% decline in home sales for the upcoming year, signaling a significant contraction in demand for luxury housing.",
+        "why_now": "The guidance was released on 2026-12-08, providing an immediate catalyst for a downward re-rating of the stock.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a17983f0f64f"
+        ],
+        "primary_source_event_id": "EVT-a17983f0f64f",
+        "source_headlines": [
+          "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year"
+        ],
+        "source_headline": "Toll Brothers Stock Tanks Nearly 10% as It Sees Up to 19% Fewer Home Sales Next Year",
+        "source_url": "https://247wallst.com/investing/2026/12/08/toll-brothers-stock-tanks-nearly-10-as-it-sees-up-to-19-fewer-home-sales-next-year/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-08T16:07:17Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-08T21:49:58Z",
+        "updated_at": "2026-12-08T21:49:58Z",
+        "decay_at": "2026-12-10T04:07:17Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-10T04:07:17Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a2d0ba3edba2",
         "idea_version": "IDEAV-daefa632d3c586d3",
@@ -332958,86 +333031,12 @@
         "archived_at": "2026-11-19T15:14:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2a5cf4e11dba",
-        "idea_version": "IDEAV-1534e9ef0fa12133",
-        "idea_version_started_at": "2026-11-15T03:29:20Z",
-        "ticker": "HSBC",
-        "company": "HSBC Holdings plc",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "HSBC is attempting to sell a $20 billion deposit book in a challenging market, indicating potential balance sheet stress or strategic repositioning under pressure.",
-        "why_now": "The sale of a large deposit book is a significant and current strategic review event.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-86e3cdf26fe4"
-        ],
-        "primary_source_event_id": "EVT-86e3cdf26fe4",
-        "source_headlines": [
-          "HSBC’s uphill battle to sell $20b deposit book in a precarious market"
-        ],
-        "source_headline": "HSBC’s uphill battle to sell $20b deposit book in a precarious market",
-        "source_url": "https://www.afr.com/street-talk/hsbc-s-uphill-battle-to-sell-20b-deposit-book-in-a-precarious-market-20261115-p61e9c?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 88,
-        "newest_source_at": "2026-11-15T03:21:12Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-15T03:29:20Z",
-        "updated_at": "2026-11-15T03:29:20Z",
-        "decay_at": "2026-11-16T15:21:12Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-19T15:14:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3083,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -333056,9 +333055,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1409,
-    "news_picked_today": 365,
-    "news_dropped_today": 971
+    "news_seen_today": 1719,
+    "news_picked_today": 369,
+    "news_dropped_today": 1255
   },
   "book_momentum": {
     "live_count": 8,
