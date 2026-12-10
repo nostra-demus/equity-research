@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:20:02Z",
+  "generated_at": "2026-12-10T05:28:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-241",
@@ -302,6 +302,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-308",
+      "headline": "VECV eyes ₹6,000 crore investment over FY27-FY30, targets MaaS expansion",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/vecv-eyes-6000-crore-investment-over-fy27-fy30-targets-maas-expansion/article71795323.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T05:15:59Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "VECV announced a significant ₹6,000 crore investment plan for FY27-FY30.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "VECV announced a significant ₹6,000 crore investment plan for FY27-FY30.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "VECV",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-298",
       "headline": "Australian-run Nscale halts $68b data centre build as cash runs out",
       "headline_en": null,
@@ -347,6 +396,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-300",
+      "headline": "SpiceJet Shares Suspended From Trading On BSE Over Failure To Submit June Quarter Results",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/spicejet-shares-suspended-from-trading-on-bse-over-failure-to-submit-june-quarter-results",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T04:57:33Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "SpiceJet shares suspended from trading due to failure to file financial results.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet shares suspended from trading due to failure to file financial results.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1290,6 +1389,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-307",
+      "headline": "BSE suspends trading in SpiceJet stock",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/bse-suspends-trading-in-spicejet-stock/article71798349.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T05:19:18Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "BSE has suspended trading in SpiceJet, which is a critical liquidity and operational event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "BSE has suspended trading in SpiceJet, which is a critical liquidity and operational event for the company.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-293",
       "headline": "SpiceJet Probed by Regulator, Asked to Refrain From New Bookings",
       "headline_en": null,
@@ -1825,153 +1973,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-246",
-      "headline": "Quadrant set to buy stake in Nearmap ahead of its $5b-plus ASX return",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/quadrant-set-to-buy-stake-in-nearmap-ahead-of-its-5b-plus-asx-return-20261210-p61lfh?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T04:11:12Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Quadrant is acquiring a stake in Nearmap, signaling institutional interest ahead of a potential return to the ASX.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Quadrant is acquiring a stake in Nearmap, signaling institutional interest ahead of a potential return to the ASX.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nearmap",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-012",
-      "headline": "HONGHUA GROUP (00196): DISCLOSEABLE TRANSACTION - DISPOSAL OF AN OFFSHORE PLATFORM SUPPLY VESSEL",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1210/2026121000069.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-09T22:59:00Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Honghua Group announced the disposal of an offshore platform supply vessel.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Honghua Group announced the disposal of an offshore platform supply vessel.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HONGHUA GROUP",
-          "ticker": "00196",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-274",
-      "headline": "Prince Alwaleed sells $470m Four Seasons stake to Bill Gates-linked investment firm",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/abnews/prince-alwaleed-sells-470m-four-seasons-stake-to-bill-gates-linked-investment-firm",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T04:16:40Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Named $470m ownership transaction (Alwaleed exit, Cascade entry), confirmed, but no listed public issuer or equity directly named in headline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Named $470m ownership transaction (Alwaleed exit, Cascade entry), confirmed, but no listed public issuer or equity directly named in headline.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 61,
-      "rank_factors": {
-        "materiality": 61,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 9,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Four Seasons Hotels and Resorts",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333199,9 +333200,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3156,
-    "news_picked_today": 471,
-    "news_dropped_today": 2148
+    "news_seen_today": 3221,
+    "news_picked_today": 495,
+    "news_dropped_today": 2189
   },
   "book_momentum": {
     "live_count": 8,
