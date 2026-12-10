@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T05:57:50Z",
+  "generated_at": "2026-12-10T05:59:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-241",
@@ -290955,6 +290955,82 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-28f21df811b9a3dd",
+      "idea_version_started_at": "2026-12-10T05:58:24Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "BSE suspended trading for failure to submit June quarter results while the regulator probed the airline and asked it to refrain from new bookings, directly cutting revenue visibility and raising distress risk.",
+      "why_now": "Suspension and probe reported 2026-12-10, a live dislocation on resumption of trading.",
+      "conviction": 58,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0c7656ed9a64",
+        "EVT-01590df65239",
+        "EVT-93a9098151f2"
+      ],
+      "primary_source_event_id": "EVT-0c7656ed9a64",
+      "source_headlines": [
+        "SpiceJet Shares Suspended From Trading On BSE Over Failure To Submit June Quarter Results",
+        "SpiceJet Probed by Regulator, Asked to Refrain From New Bookings",
+        "BSE suspends trading in SpiceJet stock"
+      ],
+      "source_headline": "SpiceJet Shares Suspended From Trading On BSE Over Failure To Submit June Quarter Results",
+      "source_url": "https://www.freepressjournal.in/business/spicejet-shares-suspended-from-trading-on-bse-over-failure-to-submit-june-quarter-results",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T05:19:18Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T14:09:21Z",
+      "updated_at": "2026-12-10T05:58:24Z",
+      "decay_at": "2026-12-11T17:19:18Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-fe0a4c2c5819",
       "idea_version": "IDEAV-b25cde5e6157d995",
       "idea_version_started_at": "2026-12-10T04:44:23Z",
@@ -292174,78 +292250,6 @@
       "surfaced_at": "2026-12-08T20:44:19Z",
       "updated_at": "2026-12-09T05:46:28Z",
       "decay_at": "2026-12-10T16:43:59Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-cd4a106c4f9f42ea",
-      "idea_version_started_at": "2026-12-09T04:22:04Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet Limited",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is facing a severe liquidity crisis characterized by unpaid salaries and missing statutory deposits, indicating imminent insolvency risk.",
-      "why_now": "The report of the Rs 450 crore dues crisis was published on December 9, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-34d34972d544"
-      ],
-      "primary_source_event_id": "EVT-34d34972d544",
-      "source_headlines": [
-        "Salary unpaid, PF missing, TDS not deposited: Inside SpiceJet's Rs 450 crore employee dues crisis"
-      ],
-      "source_headline": "Salary unpaid, PF missing, TDS not deposited: Inside SpiceJet's Rs 450 crore employee dues crisis",
-      "source_url": "https://www.businesstoday.in/latest/corporate/story/salary-unpaid-pf-missing-tds-not-deposited-inside-spicejets-rs-450-crore-employee-dues-crisis-572044-2026-12-09?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T03:30:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T14:09:21Z",
-      "updated_at": "2026-12-09T04:22:04Z",
-      "decay_at": "2026-12-10T15:30:09Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
