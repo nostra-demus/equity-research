@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-10T20:07:05Z",
+  "generated_at": "2026-12-10T20:17:15Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261210-899",
+      "headline": "25-NSE - BX Liquidation, Inc. (0001720893) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1720893/000135445726001170/0001354457-26-001170-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-10T19:38:52Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "BX Liquidation, Inc. is undergoing a delisting process, indicating a terminal event for the entity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BX Liquidation, Inc. is undergoing a delisting process, indicating a terminal event for the entity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BX Liquidation, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261210-474",
       "headline": "TA YANG GROUP (01991): INSIDE INFORMATION (1) UPDATE ON THE WINDING-UP PETITION AND THE SETTLEMENT AGREEMENT; (2) REVISED RIGHTS ISSUE TIMETABLE; AND (3) POTENTIAL PLACING OF UNSUBSCRIBED RIGHTS SHARES",
@@ -945,6 +994,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-930",
+      "headline": "125-year-old company that kept Chipotle fresh files Chapter 11",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/restaurants/125-year-old-foster-caviness-files-chapter-11-after-83-million-chipotle-dispute",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T18:16:37Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "A 125-year-old supplier to Chipotle filed for Chapter 11 bankruptcy, indicating a supply chain disruption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A 125-year-old supplier to Chipotle filed for Chapter 11 bankruptcy, indicating a supply chain disruption.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Chipotle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-630",
       "headline": "125-year-old brand files Chapter 11 after $83 million Chipotle dispute",
       "headline_en": null,
@@ -1860,158 +1958,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261210-475",
-      "headline": "Pioneer Bancorp Agrees To Acquire Champlain National Bank For $63 Mln Cash",
+      "inbox_id": "INB-20261210-937",
+      "headline": "Milky Mist to invest ₹925 crore towards capacity expansions in Tamil Nadu and Maharashtra",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/pioneer-bancorp-agrees-acquire-champlain-national-bank-63-mln-cash",
-      "source_name": "Nasdaq",
+      "url": "https://www.thehindubusinessline.com/companies/milky-mist-to-invest-925-crore-towards-capacity-expansions-in-tamil-nadu-and-maharashtra/article71800706.ece",
+      "source_name": "The Hindu BusinessLine",
       "input_nature": "news_headline",
-      "found_at": "2026-12-10T14:22:53Z",
+      "found_at": "2026-12-10T15:26:28Z",
       "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Pioneer Bancorp agrees to acquire Champlain National Bank for $63 million cash, a confirmed deal with named price.",
+      "prelim_note": "Milky Mist is investing 925 crore rupees in capacity expansion, a significant capital commitment for the company.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Pioneer Bancorp agrees to acquire Champlain National Bank for $63 million cash, a confirmed deal with named price.",
-      "region": "US",
+      "triage_reason": "Milky Mist is investing 925 crore rupees in capacity expansion, a significant capital commitment for the company.",
+      "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pioneer Bancorp",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Champlain National Bank",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-478",
-      "headline": "Bausch Health Proposes Acquisition Of Vanda Pharma For $7/Shr In All-Cash Deal",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bausch-health-proposes-acquisition-vanda-pharma-7-shr-all-cash-deal",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T13:55:14Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Bausch Health announces acquisition of Vanda Pharma at $7 per share all-cash; confirmed M&A deal with named deal price, decision-moving for both companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bausch Health announces acquisition of Vanda Pharma at $7 per share all-cash; confirmed M&A deal with named deal price, decision-moving for both companies.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 74,
-      "rank_factors": {
-        "materiality": 74,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bausch Health Companies Inc.",
-          "ticker": "BHC",
-          "listing_country": "US"
-        },
-        {
-          "name": "Vanda Pharmaceuticals Inc.",
-          "ticker": "VNDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-467",
-      "headline": "Harley-Davidson motorcycle spinoff files Chapter 11 bankruptcy",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/retail/harley-davidson-motorcycle-spinoff-livewire-files-chapter-11-bankruptcy",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T12:52:00Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Harley-Davidson motorcycle spinoff files Chapter 11 bankruptcy, restructuring debt and affecting creditors, suppliers, and stakeholder value.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Harley-Davidson motorcycle spinoff files Chapter 11 bankruptcy, restructuring debt and affecting creditors, suppliers, and stakeholder value.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
+        "materiality": 70,
         "source_tier": 0,
         "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 9,
-        "quantified": 0,
+        "event": 6,
+        "size": 1,
+        "recency": 3,
+        "materiality_label_floor": 15,
+        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
+        "event_id": "capex",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "default_distress"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Harley-Davidson",
+          "name": "Milky Mist",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -291309,78 +291299,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d12fbea60f39",
-      "idea_version": "IDEAV-41080be77b0d5d64",
-      "idea_version_started_at": "2026-12-09T13:46:17Z",
-      "ticker": "BKG",
-      "company": "Berkeley Group",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company reported a 30% decline in profits, signaling significant margin pressure in the current UK housing market environment.",
-      "why_now": "The earnings release occurred on 2026-12-09, confirming the negative trend.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-88e7e2f3adc3"
-      ],
-      "primary_source_event_id": "EVT-88e7e2f3adc3",
-      "source_headlines": [
-        "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market"
-      ],
-      "source_headline": "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market",
-      "source_url": "https://www.standard.co.uk/business/business-news/berkeley-group-london-berkeley-south-east-government-b1308274.html",
-      "source_name": "The Standard (Evening Standard) — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T08:11:11Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T13:46:17Z",
-      "updated_at": "2026-12-09T13:46:17Z",
-      "decay_at": "2026-12-10T20:11:11Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -293924,6 +293842,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d12fbea60f39",
+      "idea_version": "IDEAV-41080be77b0d5d64",
+      "idea_version_started_at": "2026-12-09T13:46:17Z",
+      "ticker": "BKG",
+      "company": "Berkeley Group",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company reported a 30% decline in profits, signaling significant margin pressure in the current UK housing market environment.",
+      "why_now": "The earnings release occurred on 2026-12-09, confirming the negative trend.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-88e7e2f3adc3"
+      ],
+      "primary_source_event_id": "EVT-88e7e2f3adc3",
+      "source_headlines": [
+        "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market"
+      ],
+      "source_headline": "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market",
+      "source_url": "https://www.standard.co.uk/business/business-news/berkeley-group-london-berkeley-south-east-government-b1308274.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T08:11:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T13:46:17Z",
+      "updated_at": "2026-12-09T13:46:17Z",
+      "decay_at": "2026-12-10T20:11:11Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c89495927383",
       "idea_version": "IDEAV-10d9af02ae180afb",
       "idea_version_started_at": "2026-12-09T11:52:34Z",
@@ -295954,9 +295944,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 554,
     "shown_count": 498,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
         "total_count": 280,
@@ -295964,9 +295954,9 @@
         "hidden_count": 30
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -295985,6 +295975,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d12fbea60f39",
+        "idea_version": "IDEAV-41080be77b0d5d64",
+        "idea_version_started_at": "2026-12-09T13:46:17Z",
+        "ticker": "BKG",
+        "company": "Berkeley Group",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company reported a 30% decline in profits, signaling significant margin pressure in the current UK housing market environment.",
+        "why_now": "The earnings release occurred on 2026-12-09, confirming the negative trend.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-88e7e2f3adc3"
+        ],
+        "primary_source_event_id": "EVT-88e7e2f3adc3",
+        "source_headlines": [
+          "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market"
+        ],
+        "source_headline": "Berkeley reveals 30% profits tumble in ‘exceptionally’ tough market",
+        "source_url": "https://www.standard.co.uk/business/business-news/berkeley-group-london-berkeley-south-east-government-b1308274.html",
+        "source_name": "The Standard (Evening Standard) — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T08:11:11Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T13:46:17Z",
+        "updated_at": "2026-12-09T13:46:17Z",
+        "decay_at": "2026-12-10T20:11:11Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-10T20:11:11Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-76905c2eec7f",
         "idea_version": "IDEAV-864ce38d39b59dd9",
@@ -332978,87 +333043,12 @@
         "archived_at": "2026-11-22T18:58:57Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-0dbc9847aa0d",
-        "idea_version": "IDEAV-2da277d31b7d0b6c",
-        "idea_version_started_at": "2026-11-20T10:55:45Z",
-        "ticker": "UBI",
-        "company": "Ubisoft",
-        "exchange": "EPA",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A 26% drop in holiday quarter bookings indicates weakening demand for the company's core gaming titles, directly impacting revenue and cash flow projections.",
-        "why_now": "The news of the booking decline was reported on 2026-11-19.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7efef3becb89"
-        ],
-        "primary_source_event_id": "EVT-7efef3becb89",
-        "source_headlines": [
-          "Assassin’s Creed Owner Sees 26% Drop in Holiday Quarter Bookings"
-        ],
-        "source_headline": "Assassin’s Creed Owner Sees 26% Drop in Holiday Quarter Bookings",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-19/assassin-s-creed-owner-sees-26-drop-in-holiday-quarter-bookings",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T18:33:35Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T10:55:45Z",
-        "updated_at": "2026-11-20T10:55:45Z",
-        "decay_at": "2026-11-21T06:33:35Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T18:58:57Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3097,
-    "live_count": 41,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -333077,9 +333067,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 596749,
-    "news_picked_today": 1251,
-    "news_dropped_today": 14613
+    "news_seen_today": 599515,
+    "news_picked_today": 1692,
+    "news_dropped_today": 15924
   },
   "book_momentum": {
     "live_count": 8,
