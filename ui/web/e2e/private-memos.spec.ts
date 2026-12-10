@@ -32,7 +32,7 @@ test('private memo follows selected research company and opens only the full aut
   await started
   await page.evaluate(async () => {
     const { useStore } = await import('/src/lib/store.ts')
-    useStore.setState({ selectedTicker: 'TEST', decision: null, dataLoading: false, reports: { memo: false, thesis: false, dossier: false } })
+    useStore.setState({ selectedTicker: 'TEST', decision: null, dataLoading: true, reports: { memo: false, thesis: false, dossier: false } })
   })
   const orb = page.getByRole('button', { name: 'Memo', exact: true })
   await orb.click()

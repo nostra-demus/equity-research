@@ -121,6 +121,7 @@ function RunCore({ x, y, r, decision, bloom, armed, onClick, onHover, ticker }: 
               <b>Memo</b><span>{date} · Private</span>
             </button>)}
             {lookup && dates === null && !failed && <div className="reportpop__hint" role="status">Checking for a saved memo…</div>}
+            {failed && !hasReports && <button className="reportpop__item" onClick={() => { setAnchor(null); onClick() }}>View the completion plan</button>}
             {failed && <button className="reportpop__item" onClick={() => { setFailed(false); setAttempt(n => n + 1) }}>Couldn’t check for a private memo. Retry</button>}
           </div>
         </>,
