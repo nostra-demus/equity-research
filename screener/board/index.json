@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T06:19:30Z",
+  "generated_at": "2026-12-10T06:26:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-241",
@@ -1635,6 +1635,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-367",
+      "headline": "SpiceJet shares suspended from trading on BSE over penal reasons",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/spicejet-shares-suspended-from-trading-on-bse-over-penal-reasons-11796881530923.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T05:53:32Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "SpiceJet shares have been suspended from trading on the BSE due to penal reasons.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "SpiceJet shares have been suspended from trading on the BSE due to penal reasons.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-307",
       "headline": "BSE suspends trading in SpiceJet stock",
       "headline_en": null,
@@ -1889,55 +1938,6 @@
       "launched_signal_id": null,
       "triage_score": 98,
       "triage_reason": "AEM has entered a trading halt pending a price-sensitive announcement.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AEM",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-156",
-      "headline": "AEM: Pause in Trading [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AEM?key=2924-03173292-6A1359946",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-10T01:48:55Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "AEM has entered a trading halt due to price-sensitive information, which is a significant event for investors.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "AEM has entered a trading halt due to price-sensitive information, which is a significant event for investors.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -333268,9 +333268,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7667,
-    "news_picked_today": 548,
-    "news_dropped_today": 3840
+    "news_seen_today": 7813,
+    "news_picked_today": 567,
+    "news_dropped_today": 3917
   },
   "book_momentum": {
     "live_count": 8,
