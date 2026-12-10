@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T00:15:54Z",
+  "generated_at": "2026-12-10T00:23:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-001",
@@ -155,6 +155,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-033",
+      "headline": "Broadcom sales forecast tops estimates in sign of AI inroads",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/broadcom-sales-forecast-tops-estimates-sign-ai-inroads",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T00:13:13Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Broadcom sales forecast beats estimates, signaling strong AI demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Broadcom sales forecast beats estimates, signaling strong AI demand.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Broadcom",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-025",
       "headline": "Nvidia says it may owe large fines related to Taiwan deliveries as it reviews export compliance",
       "headline_en": null,
@@ -254,6 +304,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-029",
+      "headline": "French TV Group TF1 Is in Talks to Acquire Rival M6",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-09/french-tv-group-tf1-is-in-talks-to-merge-with-rival-m6",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-09T23:26:10Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "TF1 is in talks to acquire rival M6, representing a major consolidation in the French media market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TF1 is in talks to acquire rival M6, representing a major consolidation in the French media market.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TF1",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "M6",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-012",
       "headline": "HONGHUA GROUP (00196): DISCLOSEABLE TRANSACTION - DISPOSAL OF AN OFFSHORE PLATFORM SUPPLY VESSEL",
       "headline_en": null,
@@ -298,6 +402,98 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-036",
+      "headline": "휴니드, 美 무인기 MQ-9B 핵심 부품 초도 출하…1031억 계약 두 달 만의 성과",
+      "headline_en": "Huneed Technologies ships first batch of key components for US MQ-9B drone, achieving milestone two months after 103.1 billion KRW contract",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283358",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T00:07:06Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Huneed Technologies announced the first shipment of key components for the MQ-9B drone, fulfilling a 103.1 billion KRW contract signed two months ago.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Huneed Technologies announced the first shipment of key components for the MQ-9B drone, fulfilling a 103.1 billion KRW contract signed two months ago.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Huneed Technologies",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-034",
+      "headline": "Federal Reserve lifts key interest rate, signals more hikes to come, despite Trump's pressure",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261210/p2g/00m/0bu/012000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T00:15:07Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Federal Reserve interest rate hike and hawkish outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Federal Reserve interest rate hike and hawkish outlook.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -560,6 +756,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-032",
+      "headline": "AI chip export controls added to defense bill with days before possible shutdown; lawmakers whack Trump equity deals",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/09/chip-export-controls-defense-bill-congress.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T00:19:35Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "New AI chip export controls impact semiconductor sector and trade policy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "New AI chip export controls impact semiconductor sector and trade policy.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-020",
       "headline": "Chevron Plans to Hold Its Permian Output Flat Through the 2030s",
       "headline_en": null,
@@ -738,6 +978,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-030",
+      "headline": "ALD: Becoming a substantial holder",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ALD?key=2924-03173256-2A1716358",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-10T00:17:30Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Company filing indicates a change in substantial shareholding.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 75,
+      "triage_reason": "Company filing indicates a change in substantial shareholding.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ALD",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1032,6 +1321,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-035",
+      "headline": "HL만도, 대한민국 기술대상 산업통상부 장관상",
+      "headline_en": "HL Mando receives Minister of Trade, Industry and Energy Award at the Korea Technology Awards",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283359",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T00:08:44Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "HL Mando receives government technology award.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "HL Mando receives government technology award.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HL Mando",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-026",
       "headline": "Labour housing crisis deepens as builder's profits crumble and prices sink at fastest pace for three years",
       "headline_en": null,
@@ -1255,6 +1593,109 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-031",
+      "headline": "Ribo Reaches Strategic Collaboration with Sobi for siRNA Therapeutics Targeting Rare Haematology, Nephrology and Cardiometabolic Diseases",
+      "headline_en": null,
+      "url": "https://www.prnewswire.com/news-releases/ribo-reaches-strategic-collaboration-with-sobi-for-sirna-therapeutics-targeting-rare-haematology-nephrology-and-cardiometabolic-diseases-302962621.html",
+      "source_name": "PR Newswire — General Business",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-10T00:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Strategic collaboration for siRNA therapeutics development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 44,
+      "triage_reason": "Strategic collaboration for siRNA therapeutics development.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ribo",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Sobi",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-028",
+      "headline": "Immutep Announces Final Overall Survival Results Reinforcing the Potential of Chemo-Free Therapy in First-Line PD-L1 Negative Head and Neck Cancer",
+      "headline_en": null,
+      "url": "https://www.globenewswire.com/news-release/2026/12/10/3418796/0/en/immutep-announces-final-overall-survival-results-reinforcing-the-potential-of-chemo-free-therapy-in-first-line-pd-l1-negative-head-and-neck-cancer.html",
+      "source_name": "GlobeNewswire — News about Public Companies",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-10T00:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Immutep reported positive final overall survival results for its chemo-free therapy in head and neck cancer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 44,
+      "triage_reason": "Immutep reported positive final overall survival results for its chemo-free therapy in head and neck cancer.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Immutep",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -332608,7 +333049,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5874,
+    "inbox_unconsumed": 5883,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -332617,9 +333058,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 148,
-    "news_picked_today": 27,
-    "news_dropped_today": 121
+    "news_seen_today": 201,
+    "news_picked_today": 36,
+    "news_dropped_today": 165
   },
   "book_momentum": {
     "live_count": 8,
