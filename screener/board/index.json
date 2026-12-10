@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:25:06Z",
+  "generated_at": "2026-12-10T22:36:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-968",
@@ -841,6 +841,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-991",
+      "headline": "RH Stock Falls Further After Q3 Results, Slashed Guidance Disappoint",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/earnings/26/12/64062722/rh-stock-falls-further-after-q3-results-slashed-guidance-disappoint",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T22:01:31Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "RH reported Q3 results and slashed guidance, causing a stock decline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "RH reported Q3 results and slashed guidance, causing a stock decline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RH",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1948,60 +1998,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-872",
-      "headline": "Carborundum Universal, Infenion to set up $114 million silicon carbide fab in India",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/carborundum-universal-to-invest-141-millionto-build-silicon-carbide-fabrication-in-india/article71800933.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T15:54:12Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Carborundum Universal and Infenion are investing $114 million to build a silicon carbide fab in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Carborundum Universal and Infenion are investing $114 million to build a silicon carbide fab in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 1,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Carborundum Universal",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Infenion",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -291226,80 +291222,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-14e8a146693a",
-      "idea_version": "IDEAV-d9f12cfaaa667d89",
-      "idea_version_started_at": "2026-12-09T15:13:56Z",
-      "ticker": "005930",
-      "company": "Samsung Electronics",
-      "exchange": "KRX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Samsung committed $14.5 billion to acquire cooling vendor Modexus, introducing significant capital outflow and integration execution risk for its data center cooling initiative.",
-      "why_now": "The record-breaking $14.5 billion acquisition agreement was disclosed on December 9, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-87671e5146d7",
-        "EVT-d6b5597fccb2"
-      ],
-      "primary_source_event_id": "EVT-87671e5146d7",
-      "source_headlines": [
-        "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
-        "Samsung to buy Modexus in record $14.5 billion deal, its latest bet on data centre cooling"
-      ],
-      "source_headline": "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
-      "source_url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
-      "source_name": "DataCenterDynamics",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T10:35:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T15:13:56Z",
-      "updated_at": "2026-12-09T15:13:56Z",
-      "decay_at": "2026-12-10T22:35:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b9a9e6885046",
       "idea_version": "IDEAV-82c91348a5a05734",
       "idea_version_started_at": "2026-12-09T15:13:56Z",
@@ -293844,6 +293766,80 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-14e8a146693a",
+      "idea_version": "IDEAV-d9f12cfaaa667d89",
+      "idea_version_started_at": "2026-12-09T15:13:56Z",
+      "ticker": "005930",
+      "company": "Samsung Electronics",
+      "exchange": "KRX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Samsung committed $14.5 billion to acquire cooling vendor Modexus, introducing significant capital outflow and integration execution risk for its data center cooling initiative.",
+      "why_now": "The record-breaking $14.5 billion acquisition agreement was disclosed on December 9, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-87671e5146d7",
+        "EVT-d6b5597fccb2"
+      ],
+      "primary_source_event_id": "EVT-87671e5146d7",
+      "source_headlines": [
+        "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
+        "Samsung to buy Modexus in record $14.5 billion deal, its latest bet on data centre cooling"
+      ],
+      "source_headline": "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
+      "source_url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
+      "source_name": "DataCenterDynamics",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T10:35:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T15:13:56Z",
+      "updated_at": "2026-12-09T15:13:56Z",
+      "decay_at": "2026-12-10T22:35:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-2d1a25035096",
       "idea_version": "IDEAV-bd68c7b6ecf1f423",
       "idea_version_started_at": "2026-12-09T13:46:17Z",
@@ -296018,9 +296014,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 498,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 279,
@@ -296028,9 +296024,9 @@
         "hidden_count": 29
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -296049,6 +296045,83 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-14e8a146693a",
+        "idea_version": "IDEAV-d9f12cfaaa667d89",
+        "idea_version_started_at": "2026-12-09T15:13:56Z",
+        "ticker": "005930",
+        "company": "Samsung Electronics",
+        "exchange": "KRX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Samsung committed $14.5 billion to acquire cooling vendor Modexus, introducing significant capital outflow and integration execution risk for its data center cooling initiative.",
+        "why_now": "The record-breaking $14.5 billion acquisition agreement was disclosed on December 9, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-87671e5146d7",
+          "EVT-d6b5597fccb2"
+        ],
+        "primary_source_event_id": "EVT-87671e5146d7",
+        "source_headlines": [
+          "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
+          "Samsung to buy Modexus in record $14.5 billion deal, its latest bet on data centre cooling"
+        ],
+        "source_headline": "Samsung to pay record-breaking $14.5bn for cooling vendor Modexus",
+        "source_url": "https://www.datacenterdynamics.com/en/news/samsung-to-pay-record-breaking-145bn-for-cooling-vendor-modexus/",
+        "source_name": "DataCenterDynamics",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T10:35:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T15:13:56Z",
+        "updated_at": "2026-12-09T15:13:56Z",
+        "decay_at": "2026-12-10T22:35:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-10T22:35:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2d1a25035096",
         "idea_version": "IDEAV-bd68c7b6ecf1f423",
@@ -333045,86 +333118,12 @@
         "archived_at": "2026-11-22T21:59:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-05fbb0b04f21",
-        "idea_version": "IDEAV-7222c7cfd38dd39f",
-        "idea_version_started_at": "2026-11-20T14:40:23Z",
-        "ticker": "OPEN",
-        "company": "Opendoor Technologies Inc.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has received a delisting notification from the Nasdaq, signaling severe financial distress and potential loss of liquidity.",
-        "why_now": "The 25-NSE filing was issued on 2026-11-19.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 77,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3831cd64a604",
-          "EVT-99160a3ec4b6"
-        ],
-        "primary_source_event_id": "EVT-3831cd64a604",
-        "source_headlines": [
-          "25-NSE - Opendoor Technologies Inc. (0001801169) (Subject)",
-          "25-NSE - Nasdaq Stock Market LLC (0001354457) (Filed by)"
-        ],
-        "source_headline": "25-NSE - Opendoor Technologies Inc. (0001801169) (Subject)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1801169/000135445726001093/0001354457-26-001093-index.htm",
-        "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T21:09:40Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T14:40:23Z",
-        "updated_at": "2026-11-20T14:40:23Z",
-        "decay_at": "2026-11-21T09:09:40Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T21:34:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3099,
-    "live_count": 41,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -333143,9 +333142,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 612012,
-    "news_picked_today": 2057,
-    "news_dropped_today": 17791
+    "news_seen_today": 613053,
+    "news_picked_today": 2106,
+    "news_dropped_today": 17982
   },
   "book_momentum": {
     "live_count": 8,
