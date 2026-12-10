@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:03:04Z",
+  "generated_at": "2026-12-10T23:12:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-968",
@@ -841,6 +841,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-1041",
+      "headline": "Humana expects 2027 earnings to top estimates, projects growth into 2028 and beyond",
+      "headline_en": null,
+      "url": "https://www.fiercehealthcare.com/payers/humana-expects-2027-earnings-top-estimates-projects-growth-2028-and-beyond",
+      "source_name": "Fierce Healthcare",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T22:58:23Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Humana issued long-term earnings guidance projecting growth through 2028.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Humana issued long-term earnings guidance projecting growth through 2028.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Humana",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1943,60 +1992,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-846",
-      "headline": "Bristol Myers Squibb Is Going Shopping Again: A $2 Billion-Plus Halia Therapeutics Deal Could Land Thursday",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/10/bristol-myers-squibb-is-going-shopping-again-a-2-billion-plus-halia-therapeutics-deal-could-land-thursday/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T16:12:49Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Bristol Myers Squibb is reportedly pursuing a $2 billion-plus acquisition of Halia Therapeutics.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bristol Myers Squibb is reportedly pursuing a $2 billion-plus acquisition of Halia Therapeutics.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bristol Myers Squibb",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Halia Therapeutics",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333141,9 +333136,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 614989,
-    "news_picked_today": 2182,
-    "news_dropped_today": 18434
+    "news_seen_today": 615563,
+    "news_picked_today": 2207,
+    "news_dropped_today": 18625
   },
   "book_momentum": {
     "live_count": 8,
