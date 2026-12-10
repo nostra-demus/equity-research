@@ -75,6 +75,9 @@ try {
   await seed('2026-02-31')
   await symlink(dir('2026-03-01'), dir('2026-03-16'))
   await symlink(tickerDir, path.join(store, 'ALIAS'))
+  // A matching filesystem name alone is insufficient: both levels must be actual directories.
+  await writeFile(dir('2026-03-17'), 'fixture', { mode: 0o600 })
+  await writeFile(path.join(store, 'PLAIN'), 'fixture', { mode: 0o600 })
   // An owned receipt can advertise a date when file type, size and permissions match.
   // Opening still refuses same-size tampering (05) and hash-valid invalid UTF-8 (08).
   const dates = { memos: ['2026-03-08', '2026-03-05', '2026-03-01', '2026-01-01'].map(date => ({ date })) }
@@ -82,10 +85,10 @@ try {
   assert.deepEqual(await get(prefix, 200), dates)
   assert.deepEqual(await get(prefix + '/2026-03-01', 200), { markdown: memo })
   assert.deepEqual(await get(prefix + '/2026-03-01?file=receipt.json', 200), { markdown: memo })
-  for (const date of ['2026-02-01', '2026-02-31', 'receipt.json', ...Array.from({ length: 15 }, (_, i) => '2026-03-' + String(i + 2).padStart(2, '0'))]) {
+  for (const date of ['2026-02-01', '2026-02-31', 'receipt.json', ...Array.from({ length: 16 }, (_, i) => '2026-03-' + String(i + 2).padStart(2, '0'))]) {
     assert.deepEqual(await get(prefix + '/' + date, 404), missing)
   }
-  for (const name of ['ALIAS', 'UNKNOWN', 'BAD%2FSYMBOL', 'lowercase']) {
+  for (const name of ['ALIAS', 'PLAIN', 'UNKNOWN', 'BAD%2FSYMBOL', 'lowercase']) {
     assert.deepEqual(await get('/api/private-memos/' + name, 200), { memos: [] })
     assert.deepEqual(await get('/api/private-memos/' + name + '/2026-03-01', 404), missing)
   }

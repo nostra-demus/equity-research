@@ -1,12 +1,12 @@
 import { webcrypto } from 'node:crypto'
-import { constants, type Stats } from 'node:fs'
+import { constants, type Dirent, type Stats } from 'node:fs'
 import { lstat, open, readdir, realpath } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { isValidCalendarISODate } from './outputs'
 import { privateMemoReader } from './private-memo-access'
-import { safeSubjectSegment } from './sandbox'
+import { isValidTicker } from './sandbox'
 
 const store = path.join(os.homedir(), '.config', 'nostra-engine', 'private-memos')
 const maxMemoBytes = 8 * 1024 * 1024
@@ -50,12 +50,15 @@ async function readFile(file: string, maxBytes: number, exactBytes?: number) {
   }
 }
 
-async function ownedMemo(tickerDir: string, ticker: string, date: string, owner: string): Promise<{ file: string; bytes: number; sha256: string } | null> {
+async function dateDirectories(tickerDir: string) {
+  return (await readdir(tickerDir, { withFileTypes: true })).filter(e => e.isDirectory() && isValidCalendarISODate(e.name))
+}
+
+async function ownedMemo(tickerDir: string, ticker: string, entry: Dirent, owner: string): Promise<{ file: string; bytes: number; sha256: string } | null> {
   try {
-    if (!isValidCalendarISODate(date)) return null
-    const dir = await directory(path.join(tickerDir, date))
+    const dir = await directory(path.join(tickerDir, entry.name))
     const receipt = JSON.parse((await readFile(path.join(dir, 'receipt.json'), 4096)).toString('utf8'))
-    if (receipt?.schema_version !== 1 || receipt.ticker !== ticker || receipt.date !== date || receipt.owner !== owner
+    if (receipt?.schema_version !== 1 || receipt.ticker !== ticker || receipt.date !== entry.name || receipt.owner !== owner
         || !Number.isSafeInteger(receipt.bytes) || receipt.bytes < 1 || receipt.bytes > maxMemoBytes
         || typeof receipt.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(receipt.sha256)) return null
     // Discovery reads receipts and metadata only. The detail request verifies the bytes on its own handle.
@@ -83,8 +86,11 @@ export function registerPrivateMemoRoutes(app: FastifyInstance, root = store, re
   }
 
   async function tickerDirectory(ticker: string): Promise<string> {
-    const symbol = safeSubjectSegment(ticker)
-    return directory(path.join(await directory(root), symbol))
+    if (!isValidTicker(ticker)) throw new Error('unavailable')
+    const base = await directory(root)
+    const entry = (await readdir(base, { withFileTypes: true })).find(e => e.isDirectory() && e.name === ticker)
+    if (!entry) throw new Error('unavailable')
+    return directory(path.join(base, entry.name))
   }
 
   app.get<{ Params: { ticker: string } }>('/api/private-memos/:ticker', route, async (req, reply) => {
@@ -94,10 +100,9 @@ export function registerPrivateMemoRoutes(app: FastifyInstance, root = store, re
     const memos: { date: string }[] = []
     try {
       const dir = await tickerDirectory(ticker)
-      const dates = (await readdir(dir, { withFileTypes: true })).filter(e => e.isDirectory() && isValidCalendarISODate(e.name))
-        .map(e => e.name).sort().reverse()
-      for (const date of dates) {
-        if (await ownedMemo(dir, ticker, date, owner)) memos.push({ date })
+      const dates = (await dateDirectories(dir)).sort((a, b) => b.name.localeCompare(a.name))
+      for (const entry of dates) {
+        if (await ownedMemo(dir, ticker, entry, owner)) memos.push({ date: entry.name })
       }
     } catch { /* Missing, invalid and inaccessible tickers disclose no entries. */ }
     return { memos }
@@ -108,7 +113,10 @@ export function registerPrivateMemoRoutes(app: FastifyInstance, root = store, re
     if (!owner) return reply.code(401).send({ error: 'unauthorized' })
     const { ticker, date } = req.params
     try {
-      const memo = await ownedMemo(await tickerDirectory(ticker), ticker, date, owner)
+      const dir = await tickerDirectory(ticker)
+      // Only directory entries enumerated from the store ever supply path segments.
+      const entry = (await dateDirectories(dir)).find(e => e.name === date)
+      const memo = entry && await ownedMemo(dir, ticker, entry, owner)
       if (memo) {
         const bytes = await readFile(memo.file, maxMemoBytes, memo.bytes)
         const hash = await webcrypto.subtle.digest('SHA-256', bytes)
