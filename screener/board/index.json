@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-10T21:36:56Z",
+  "generated_at": "2026-12-10T21:48:45Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261210-968",
+      "headline": "25-NSE - FIDELITY COVINGTON TRUST (0000945908) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/945908/000135445726001173/0001354457-26-001173-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-10T21:14:32Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Fidelity Covington Trust delisted from Nasdaq — loss of exchange listing signals compliance failure, capital structure distress, or going-concern issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Fidelity Covington Trust delisted from Nasdaq — loss of exchange listing signals compliance failure, capital structure distress, or going-concern issues.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fidelity Covington Trust",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261210-951",
       "headline": "25-NSE - Synergy CHC Corp. (0001562733) (Subject)",
@@ -1934,55 +1983,6 @@
         "size": 0,
         "recency": 3,
         "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PwC",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-898",
-      "headline": "PwC: 130 Millionen Euro Bußgeld und Ermittlungen gegen drei Beschuldigte",
-      "headline_en": "PwC: 130 million euro fine and investigations against three accused",
-      "url": "https://www.handelsblatt.com/unternehmen/dienstleister/pwc-130-millionen-euro-bussgeld-und-ermittlungen-gegen-drei-beschuldigte/100276757.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T15:38:15Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "PwC faces a 130 million euro fine and investigations against three individuals.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "PwC faces a 130 million euro fine and investigations against three individuals.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 3,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -291371,78 +291371,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-2d1a25035096",
-      "idea_version": "IDEAV-bd68c7b6ecf1f423",
-      "idea_version_started_at": "2026-12-09T13:46:17Z",
-      "ticker": "NEX",
-      "company": "Nexans",
-      "exchange": "EPA",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The market is reacting negatively to the $4.4 billion acquisition of Viakable, likely due to concerns over dilution or the premium paid for the asset.",
-      "why_now": "The deal was announced and market reaction is live as of 2026-12-09.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9763fdc54cce"
-      ],
-      "primary_source_event_id": "EVT-9763fdc54cce",
-      "source_headlines": [
-        "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable"
-      ],
-      "source_headline": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable",
-      "source_url": "https://www.wsj.com/business/earnings/nexans-to-buy-cable-maker-viakable-in-4-4-billion-deal-365c306a?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T09:41:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T13:46:17Z",
-      "updated_at": "2026-12-09T13:46:17Z",
-      "decay_at": "2026-12-10T21:41:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -293986,6 +293914,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-2d1a25035096",
+      "idea_version": "IDEAV-bd68c7b6ecf1f423",
+      "idea_version_started_at": "2026-12-09T13:46:17Z",
+      "ticker": "NEX",
+      "company": "Nexans",
+      "exchange": "EPA",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The market is reacting negatively to the $4.4 billion acquisition of Viakable, likely due to concerns over dilution or the premium paid for the asset.",
+      "why_now": "The deal was announced and market reaction is live as of 2026-12-09.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9763fdc54cce"
+      ],
+      "primary_source_event_id": "EVT-9763fdc54cce",
+      "source_headlines": [
+        "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable"
+      ],
+      "source_headline": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable",
+      "source_url": "https://www.wsj.com/business/earnings/nexans-to-buy-cable-maker-viakable-in-4-4-billion-deal-365c306a?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T09:41:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T13:46:17Z",
+      "updated_at": "2026-12-09T13:46:17Z",
+      "decay_at": "2026-12-10T21:41:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-d12fbea60f39",
       "idea_version": "IDEAV-41080be77b0d5d64",
       "idea_version_started_at": "2026-12-09T13:46:17Z",
@@ -296088,9 +296088,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 498,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 280,
@@ -296098,9 +296098,9 @@
         "hidden_count": 30
       },
       "short": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       }
     },
     "retention": {
@@ -296119,6 +296119,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-2d1a25035096",
+        "idea_version": "IDEAV-bd68c7b6ecf1f423",
+        "idea_version_started_at": "2026-12-09T13:46:17Z",
+        "ticker": "NEX",
+        "company": "Nexans",
+        "exchange": "EPA",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The market is reacting negatively to the $4.4 billion acquisition of Viakable, likely due to concerns over dilution or the premium paid for the asset.",
+        "why_now": "The deal was announced and market reaction is live as of 2026-12-09.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9763fdc54cce"
+        ],
+        "primary_source_event_id": "EVT-9763fdc54cce",
+        "source_headlines": [
+          "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable"
+        ],
+        "source_headline": "Nexans Shares Fall After $4.4 Billion Deal to Buy Cable Maker Viakable",
+        "source_url": "https://www.wsj.com/business/earnings/nexans-to-buy-cable-maker-viakable-in-4-4-billion-deal-365c306a?mod=pls_whats_news_us_business_f",
+        "source_name": "The Wall Street Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T09:41:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T13:46:17Z",
+        "updated_at": "2026-12-09T13:46:17Z",
+        "decay_at": "2026-12-10T21:41:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-10T21:41:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d12fbea60f39",
         "idea_version": "IDEAV-41080be77b0d5d64",
@@ -333114,85 +333189,12 @@
         "archived_at": "2026-11-22T21:34:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2326f7dbcde3",
-        "idea_version": "IDEAV-43598f023ca713ab",
-        "idea_version_started_at": "2026-11-20T11:56:26Z",
-        "ticker": "UBSFY",
-        "company": "Ubisoft",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a 26% drop in holiday quarter bookings, signaling weak demand for its core gaming portfolio.",
-        "why_now": "The earnings update was released on 2026-11-19.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7efef3becb89"
-        ],
-        "primary_source_event_id": "EVT-7efef3becb89",
-        "source_headlines": [
-          "Assassin’s Creed Owner Sees 26% Drop in Holiday Quarter Bookings"
-        ],
-        "source_headline": "Assassin’s Creed Owner Sees 26% Drop in Holiday Quarter Bookings",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-19/assassin-s-creed-owner-sees-26-drop-in-holiday-quarter-bookings",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T18:33:35Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T11:56:26Z",
-        "updated_at": "2026-11-20T11:56:26Z",
-        "decay_at": "2026-11-21T06:33:35Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T18:58:57Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3099,
-    "live_count": 42,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -333211,9 +333213,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 607120,
-    "news_picked_today": 1959,
-    "news_dropped_today": 16953
+    "news_seen_today": 608006,
+    "news_picked_today": 1977,
+    "news_dropped_today": 17271
   },
   "book_momentum": {
     "live_count": 8,
