@@ -1313,6 +1313,9 @@ a { color: inherit; }
 .empty {
   position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; padding: 24px;
 }
+/* A source-pool status is informational. Its transparent surround must not cover the Memo orb. */
+.empty--pool-status { pointer-events: none; }
+.empty--pool-status > .empty__card { pointer-events: auto; }
 .empty__card {
   width: 520px; max-width: 92%; text-align: center;
   background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--r-lg);

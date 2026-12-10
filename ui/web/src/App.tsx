@@ -37,7 +37,6 @@ import { DataFilesPanel } from './components/DataFilesPanel'
 import { IntakeDock } from './components/intake/IntakeDock'
 import { DataNeedsDock } from './components/dataneeds/DataNeedsDock'
 import { DataPipelinePanel } from './components/pipeline/DataPipelinePanel'
-import { PrivateMemos } from './components/PrivateMemos'
 import { DecisionBanner } from './components/DecisionBanner'
 import { OfflineBanner } from './components/EngineStatus'
 import { MemoryExplorer } from './components/memory/MemoryExplorer'
@@ -82,7 +81,6 @@ function useActiveWireConfig() {
 }
 
 function ResearchStage() {
-  const ticker = useStore((s) => s.selectedTicker)
   const view = useStore((s) => s.researchView)
   const webglOK = useStore((s) => s.webglOK)
   const isResearch = useStore((s) => s.constellationSwarm === 'research')
@@ -188,7 +186,6 @@ function ResearchStage() {
           top (it is the transient, "look at this now" surface); the pool keeps its bottom anchor. */}
       {!onCrossCompany && (
         <div className="stagerail">
-          {isResearch && ticker && <PrivateMemos ticker={ticker} />}
           <IntakeDock />
           <DataFilesPanel />
         </div>
