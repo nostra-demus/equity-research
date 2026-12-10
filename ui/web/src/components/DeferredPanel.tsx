@@ -6,7 +6,7 @@ export class DeferredPanel extends Component<{ name: string; children: ReactNode
   state = { failed: false }
   static getDerivedStateFromError() { return { failed: true } }
   render() {
-    if (this.state.failed) return <div role="alert">{this.props.name} could not open. <a href="">Reload the dashboard</a> to try again.</div>
+    if (this.state.failed) return <section aria-label={this.props.name}><p role="alert">{this.props.name} could not open.</p><button type="button" onClick={() => window.location.reload()}>Reload the dashboard</button></section>
     return <Suspense fallback={<p role="status">Opening {this.props.name}…</p>}>{this.props.children}</Suspense>
   }
 }

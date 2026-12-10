@@ -15,7 +15,14 @@ export function moduleWorker(module: URL) {
         const operations = require(workerData.module);
         parentPort.on('message', async ({ id, method, args }) => {
           try { parentPort.postMessage({ id, value: await operations[method](...args) }); }
-          catch (error) { parentPort.postMessage({ id, error: { message: error.message, code: error.code, statusCode: error.statusCode } }); }
+          catch (error) {
+            // Do not serialize arbitrary thrown objects: readers can hold private source data.
+            const message = typeof error === 'string' ? error :
+              typeof error?.message === 'string' ? error.message : 'Background read failed. Please retry.';
+            parentPort.postMessage({ id, error: { message,
+              code: typeof error?.code === 'string' ? error.code : undefined,
+              statusCode: Number.isInteger(error?.statusCode) ? error.statusCode : undefined } });
+          }
         });
       `, { eval: true, workerData: {
         loader: createRequire(import.meta.url).resolve('tsx/cjs'),

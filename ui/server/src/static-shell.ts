@@ -21,7 +21,9 @@ export function liveDesktopShell(html: string, landing: DiscoveryPage | null): s
   // goes in the document, intermediary caches, persistent browser storage, or the static build.
   const preload = `<script>try{
     if(localStorage.getItem('nsw.personalScope')==='portfolio' && !(matchMedia('(pointer: coarse)').matches && matchMedia('(max-width: 820px)').matches && localStorage.getItem('nsw.forceDesktop')!=='1')){
-      window.__portfolioBoot={at:Date.now(),read:fetch('/api/portfolio/membership',{credentials:'same-origin',cache:'no-store',priority:'high',signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():null).catch(()=>null)};
+      const controller=new AbortController();
+      const deadline=setTimeout(()=>controller.abort(),15000);
+      window.__portfolioBoot={at:Date.now(),read:fetch('/api/portfolio/membership',{credentials:'same-origin',cache:'no-store',priority:'high',signal:controller.signal}).then(r=>r.ok?r.json():null).catch(()=>null).finally(()=>clearTimeout(deadline))};
       setTimeout(()=>delete window.__portfolioBoot,15000)
     }
   }catch(e){}</script>`
