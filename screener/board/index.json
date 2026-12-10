@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T03:30:39Z",
+  "generated_at": "2026-12-10T03:39:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-199",
@@ -1724,6 +1724,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261210-215",
+      "headline": "GQG could face years of ‘severe outflows’ after $62b exodus",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/gqg-clients-pull-12b-from-funds-as-faith-in-rajiv-jain-erodes-20261210-p61kxd?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T03:36:29Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "GQG Partners faces severe outflows of $62 billion, threatening its assets under management and revenue model.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "GQG Partners faces severe outflows of $62 billion, threatening its assets under management and revenue model.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GQG Partners",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261210-165",
       "headline": "Germany’s Siemens pays $665-million for Manitoba Hydro’s software business",
       "headline_en": null,
@@ -1930,55 +1979,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-204",
-      "headline": "Nvidia stock after delayed 10-Q filing: Shares down 39% since October; will shares bounce back or slide further?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/nvidia-stock-after-delayed-10-q-filing-shares-down-39-since-october-will-shares-bounce-back-or-slide-further-11796871240246.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T03:18:41Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Nvidia shares have declined 39% following a delayed 10-Q filing, highlighting significant investor concern regarding financial reporting.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Nvidia shares have declined 39% following a delayed 10-Q filing, highlighting significant investor concern regarding financial reporting.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333066,9 +333066,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1273,
-    "news_picked_today": 315,
-    "news_dropped_today": 885
+    "news_seen_today": 1313,
+    "news_picked_today": 328,
+    "news_dropped_today": 912
   },
   "book_momentum": {
     "live_count": 8,
