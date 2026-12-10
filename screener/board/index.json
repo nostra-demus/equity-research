@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:08:53Z",
+  "generated_at": "2026-12-10T22:17:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-968",
@@ -841,6 +841,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-977",
+      "headline": "Drahi’s Optimum Eyes Possible Bankruptcy as Soon as Next Week",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-10/drahi-s-optimum-eyes-possible-bankruptcy-as-soon-as-next-week",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T21:36:23Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Optimum is facing potential bankruptcy as soon as next week.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Optimum is facing potential bankruptcy as soon as next week.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Altice USA",
+          "ticker": "ATUS",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1953,55 +2002,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-893",
-      "headline": "Beratungsunternehmen: 130 Millionen Euro Bußgeld für PwC und Ermittlungen gegen drei Beschuldigte",
-      "headline_en": "Consulting firm: 130 million euro fine for PwC and investigations against three suspects",
-      "url": "https://www.handelsblatt.com/unternehmen/dienstleister/pwc-130-millionen-euro-bussgeld-und-ermittlungen-gegen-drei-beschuldigte/100276757.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T15:38:15Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "PwC faces a 130 million Euro fine and investigations into three individuals.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "PwC faces a 130 million Euro fine and investigations into three individuals.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 3,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PwC",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -333213,9 +333213,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 610270,
-    "news_picked_today": 2029,
-    "news_dropped_today": 17459
+    "news_seen_today": 611079,
+    "news_picked_today": 2052,
+    "news_dropped_today": 17772
   },
   "book_momentum": {
     "live_count": 8,
