@@ -1,0 +1,73 @@
+{
+  "idea_id": "IDEA-67189c69221a",
+  "idea_version": "IDEAV-f30b6b6c362366a2",
+  "idea_version_started_at": "2026-12-10T19:46:32Z",
+  "ticker": "HOG",
+  "company": "Harley-Davidson, Inc.",
+  "exchange": "NYSE",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "The bankruptcy filing of its electric vehicle subsidiary, LiveWire, signals a significant impairment of capital and a failure of the company's electrification strategy, likely forcing a write-down and negative sentiment on the parent's core business.",
+  "why_now": "The Chapter 11 filing was reported today, December 10, 2026.",
+  "conviction": 75,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 72,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 19,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 7,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-fa0dfe1942af",
+    "EVT-abf1fd080279"
+  ],
+  "primary_source_event_id": "EVT-fa0dfe1942af",
+  "source_headlines": [
+    "Harley’s Electric Bike Business LiveWire Files for Bankruptcy",
+    "Harley-Davidson motorcycle spinoff files Chapter 11 bankruptcy"
+  ],
+  "source_headline": "Harley’s Electric Bike Business LiveWire Files for Bankruptcy",
+  "source_url": "https://www.bloomberg.com/news/articles/2026-12-10/harley-s-electric-bike-business-livewire-files-for-bankruptcy",
+  "source_name": "Bloomberg",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-10T12:52:00Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-10T19:46:32Z",
+  "updated_at": "2026-12-10T19:46:32Z",
+  "decay_at": "2026-12-12T00:52:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
