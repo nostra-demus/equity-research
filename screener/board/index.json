@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T06:45:49Z",
+  "generated_at": "2026-12-10T06:51:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261210-241",
@@ -347,6 +347,61 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261210-391",
+      "headline": "Japan industrial gas supplier Air Water to get $620m investment from Itochu",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/business-deals/japan-industrial-gas-supplier-air-water-to-get-620m-investment-from-itochu",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T06:39:54Z",
+      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
+      "prelim_note": "Itochu to invest $620 million in Japan industrial gas supplier Air Water.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Itochu to invest $620 million in Japan industrial gas supplier Air Water.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Air Water Inc.",
+          "ticker": "4088",
+          "listing_country": "JP"
+        },
+        {
+          "name": "Itochu Corp.",
+          "ticker": "8001",
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1896,55 +1951,6 @@
       "launched_signal_id": null,
       "triage_score": 99,
       "triage_reason": "Trading suspension of a listed company is a critical event for shareholders.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261210-287",
-      "headline": "BSE suspends trading in SpiceJet shares citing ‘penal reasons’",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/bse-suspends-trading-in-spicejet-shares-citing-penal-reasons/articleshow/136610817.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T04:37:04Z",
-      "sweep_file": "screener/inbox/2026-12-10_sweep.json",
-      "prelim_note": "Suspension of trading due to penal reasons is a severe regulatory action impacting liquidity and investor access.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Suspension of trading due to penal reasons is a severe regulatory action impacting liquidity and investor access.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 70,
@@ -333272,9 +333278,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8096,
-    "news_picked_today": 587,
-    "news_dropped_today": 4043
+    "news_seen_today": 8231,
+    "news_picked_today": 615,
+    "news_dropped_today": 4135
   },
   "book_momentum": {
     "live_count": 8,
