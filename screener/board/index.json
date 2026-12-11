@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:34:55Z",
+  "generated_at": "2026-12-11T15:51:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -537,6 +537,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-683",
+      "headline": "Lukoil says it has sold Iraq's West Qurna 2 stake to Chevron",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/energy/2026/12/11/lukoil-says-it-has-sold-iraqs-west-qurna-2-stake-to-chevron/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T13:36:06Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Lukoil is divesting its stake in the West Qurna 2 oil field to Chevron.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lukoil is divesting its stake in the West Qurna 2 oil field to Chevron.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lukoil",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Chevron",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1924,55 +1978,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-225",
-      "headline": "DeepSeek reportedly targets $250 billion valuation in IPO planned for mid-2027",
-      "headline_en": null,
-      "url": "https://technode.com/2026/12/11/deepseek-reportedly-targets-250-billion-valuation-in-ipo-planned-for-mid-2027/",
-      "source_name": "TechNode",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:55:26Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "DeepSeek is targeting a $250 billion IPO valuation by mid-2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "DeepSeek is targeting a $250 billion IPO valuation by mid-2027.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DeepSeek",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -293881,78 +293886,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6dedf05fd8fd",
-      "idea_version": "IDEAV-45ecb74c9cdc0f0b",
-      "idea_version_started_at": "2026-12-10T04:44:23Z",
-      "ticker": "COALINDIA",
-      "company": "Coal India",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a significant Rs 8,000-crore solar-plus-storage project, diversifying its revenue stream away from pure coal dependency.",
-      "why_now": "The contract award was announced today, December 10, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-70bed6c14366"
-      ],
-      "primary_source_event_id": "EVT-70bed6c14366",
-      "source_headlines": [
-        "Coal India shares in focus as it bags Rs 8,000-cr solar-plus-storage project in Rajasthan"
-      ],
-      "source_headline": "Coal India shares in focus as it bags Rs 8,000-cr solar-plus-storage project in Rajasthan",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/coal-india-shares-in-focus-as-it-bags-rs-8000-cr-solar-plus-storage-project-in-rajasthan/articleshow/136610044.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-10T03:39:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T04:44:23Z",
-      "updated_at": "2026-12-10T04:44:23Z",
-      "decay_at": "2026-12-11T15:39:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-233cdad20081",
       "idea_version": "IDEAV-cdf3a3267fa40443",
       "idea_version_started_at": "2026-12-11T01:32:48Z",
@@ -298081,6 +298014,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6dedf05fd8fd",
+      "idea_version": "IDEAV-45ecb74c9cdc0f0b",
+      "idea_version_started_at": "2026-12-10T04:44:23Z",
+      "ticker": "COALINDIA",
+      "company": "Coal India",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a significant Rs 8,000-crore solar-plus-storage project, diversifying its revenue stream away from pure coal dependency.",
+      "why_now": "The contract award was announced today, December 10, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-70bed6c14366"
+      ],
+      "primary_source_event_id": "EVT-70bed6c14366",
+      "source_headlines": [
+        "Coal India shares in focus as it bags Rs 8,000-cr solar-plus-storage project in Rajasthan"
+      ],
+      "source_headline": "Coal India shares in focus as it bags Rs 8,000-cr solar-plus-storage project in Rajasthan",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/coal-india-shares-in-focus-as-it-bags-rs-8000-cr-solar-plus-storage-project-in-rajasthan/articleshow/136610044.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-10T03:39:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T04:44:23Z",
+      "updated_at": "2026-12-10T04:44:23Z",
+      "decay_at": "2026-12-11T15:39:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1fab37e5db24",
       "idea_version": "IDEAV-56452abf5712fff9",
       "idea_version_started_at": "2026-12-10T03:21:31Z",
@@ -298596,14 +298601,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 498,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       },
       "short": {
         "total_count": 279,
@@ -298627,6 +298632,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6dedf05fd8fd",
+        "idea_version": "IDEAV-45ecb74c9cdc0f0b",
+        "idea_version_started_at": "2026-12-10T04:44:23Z",
+        "ticker": "COALINDIA",
+        "company": "Coal India",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a significant Rs 8,000-crore solar-plus-storage project, diversifying its revenue stream away from pure coal dependency.",
+        "why_now": "The contract award was announced today, December 10, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-70bed6c14366"
+        ],
+        "primary_source_event_id": "EVT-70bed6c14366",
+        "source_headlines": [
+          "Coal India shares in focus as it bags Rs 8,000-cr solar-plus-storage project in Rajasthan"
+        ],
+        "source_headline": "Coal India shares in focus as it bags Rs 8,000-cr solar-plus-storage project in Rajasthan",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/coal-india-shares-in-focus-as-it-bags-rs-8000-cr-solar-plus-storage-project-in-rajasthan/articleshow/136610044.cms",
+        "source_name": "The Economic Times",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-10T03:39:54Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T04:44:23Z",
+        "updated_at": "2026-12-10T04:44:23Z",
+        "decay_at": "2026-12-11T15:39:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T15:39:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a05f7ca52713",
         "idea_version": "IDEAV-00aa93e001c7dafa",
@@ -332812,80 +332892,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-d73c75409b01",
-        "idea_version": "IDEAV-63e04ef806c322bc",
-        "idea_version_started_at": "2026-11-23T00:49:02Z",
-        "ticker": "02525",
-        "company": "Hesai Technology Group",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Inclusion as a constituent stock of the Hang Seng Tech Index will likely lead to increased demand for the company's shares from index-tracking funds.",
-        "why_now": "The Hang Seng Tech Index inclusion is effective immediately.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e38a30e97f33"
-        ],
-        "primary_source_event_id": "EVT-e38a30e97f33",
-        "source_headlines": [
-          "HESAI-W (02525): VOLUNTARY ANNOUNCEMENT INCLUSION OF THE COMPANY AS A CONSTITUENT STOCK OF THE HANG SENG TECH INDEX"
-        ],
-        "source_headline": "HESAI-W (02525): VOLUNTARY ANNOUNCEMENT INCLUSION OF THE COMPANY AS A CONSTITUENT STOCK OF THE HANG SENG TECH INDEX",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300117.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 79,
-        "newest_source_at": "2026-11-23T00:06:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T00:49:02Z",
-        "updated_at": "2026-11-23T00:49:02Z",
-        "decay_at": "2026-11-24T12:06:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T00:10:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-380e22d36d53",
         "idea_version": "IDEAV-8df049924daf4765",
         "idea_version_started_at": "2026-11-22T21:58:56Z",
@@ -335706,7 +335712,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3127,
-    "live_count": 44,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335725,9 +335731,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 141267,
-    "news_picked_today": 1496,
-    "news_dropped_today": 13908
+    "news_seen_today": 141737,
+    "news_picked_today": 1522,
+    "news_dropped_today": 13976
   },
   "book_momentum": {
     "live_count": 8,
