@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-11T05:29:40Z",
+  "generated_at": "2026-12-11T05:36:02Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261211-309",
+      "headline": "THL: thl receives revised proposal from Indie Campers [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.THL?key=2924-03173848-2A1716610",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T05:21:11Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Tourism Holdings Limited received a revised acquisition proposal, which is a significant corporate event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tourism Holdings Limited received a revised acquisition proposal, which is a significant corporate event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tourism Holdings Limited",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261211-196",
       "headline": "WHC: Acquisition of 7.5% Interest in Narrabri Mine",
@@ -1907,61 +1956,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-257",
-      "headline": "Emart to Raise 1 Trillion Won Through Samsung Life Share Trust, Acquire 1.06 Trillion Won in Assets",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283517",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T07:18:02Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Emart to raise 1 trillion won through Samsung Life share trust and acquire 1.06 trillion won in assets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Emart to raise 1 trillion won through Samsung Life share trust and acquire 1.06 trillion won in assets.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Emart",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Samsung Life",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335628,9 +335622,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3543,
-    "news_picked_today": 452,
-    "news_dropped_today": 2484
+    "news_seen_today": 3622,
+    "news_picked_today": 463,
+    "news_dropped_today": 2521
   },
   "book_momentum": {
     "live_count": 8,
