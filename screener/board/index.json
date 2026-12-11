@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:19:41Z",
+  "generated_at": "2026-12-11T15:26:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -386,6 +386,55 @@
           "name": "New World Development",
           "ticker": "00017",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-656",
+      "headline": "Nissan Motor Invests $1.4 Bln In US Manufacturing Operations",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/nissan-motor-invests-14-bln-us-manufacturing-operations",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T14:31:40Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Nissan announces $1.4 billion capital investment in US manufacturing operations, confirming production expansion commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nissan announces $1.4 billion capital investment in US manufacturing operations, confirming production expansion commitment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nissan Motor",
+          "ticker": null,
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -1924,55 +1973,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-188",
-      "headline": "This Condom Maker's Shares Surge 21,652% In 5 Years. Fourth FY27 Guidance Hike, F&O Entry: What's Next?",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/cupid-share-price-today-this-condom-makers-shares-surge-21-652-percent-in-5-years-fourth-fy27-guidance-hike-f-o-entry-whats-next-bse-nse-sensex-today-12447965#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:13:07Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "The company announced its fourth guidance hike for FY27, indicating strong operational momentum.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The company announced its fourth guidance hike for FY27, indicating strong operational momentum.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Manforce Condoms",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -293519,79 +293519,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fbd2ba9846b5",
-      "idea_version": "IDEAV-e8833d1e2e07ebb8",
-      "idea_version_started_at": "2026-12-10T04:24:24Z",
-      "ticker": "7267",
-      "company": "Honda Motor Co.",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A $2.6 billion loss on electric vehicles damages operating income and forces a leadership shakeup.",
-      "why_now": "Announced on December 10, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d7865d31ad3d",
-        "EVT-ee61ca46c4b8"
-      ],
-      "primary_source_event_id": "EVT-d7865d31ad3d",
-      "source_headlines": [
-        "Honda replaces CEO following $2.6 billion loss on electric cars",
-        "Honda's EV plans take a U-turn after $2.6 billion loss; CEO steps aside"
-      ],
-      "source_headline": "Honda replaces CEO following $2.6 billion loss on electric cars",
-      "source_url": "https://www.japantimes.co.jp/business/2026/12/10/companies/honda-ceo-replace/",
-      "source_name": "The Japan Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T03:20:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T04:24:24Z",
-      "updated_at": "2026-12-10T04:24:24Z",
-      "decay_at": "2026-12-11T15:20:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-08de7f688d2b",
       "idea_version": "IDEAV-02290525e5febf1c",
       "idea_version_started_at": "2026-12-11T05:55:23Z",
@@ -296426,6 +296353,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-fbd2ba9846b5",
+      "idea_version": "IDEAV-e8833d1e2e07ebb8",
+      "idea_version_started_at": "2026-12-10T04:24:24Z",
+      "ticker": "7267",
+      "company": "Honda Motor Co.",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A $2.6 billion loss on electric vehicles damages operating income and forces a leadership shakeup.",
+      "why_now": "Announced on December 10, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d7865d31ad3d",
+        "EVT-ee61ca46c4b8"
+      ],
+      "primary_source_event_id": "EVT-d7865d31ad3d",
+      "source_headlines": [
+        "Honda replaces CEO following $2.6 billion loss on electric cars",
+        "Honda's EV plans take a U-turn after $2.6 billion loss; CEO steps aside"
+      ],
+      "source_headline": "Honda replaces CEO following $2.6 billion loss on electric cars",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/10/companies/honda-ceo-replace/",
+      "source_name": "The Japan Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T03:20:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T04:24:24Z",
+      "updated_at": "2026-12-10T04:24:24Z",
+      "decay_at": "2026-12-11T15:20:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6c904385ab89",
       "idea_version": "IDEAV-9eae8a015383b110",
       "idea_version_started_at": "2026-12-09T22:28:34Z",
@@ -298596,9 +298596,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 498,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -298606,9 +298606,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       }
     },
     "retention": {
@@ -298627,6 +298627,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-fbd2ba9846b5",
+        "idea_version": "IDEAV-e8833d1e2e07ebb8",
+        "idea_version_started_at": "2026-12-10T04:24:24Z",
+        "ticker": "7267",
+        "company": "Honda Motor Co.",
+        "exchange": "TSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A $2.6 billion loss on electric vehicles damages operating income and forces a leadership shakeup.",
+        "why_now": "Announced on December 10, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d7865d31ad3d",
+          "EVT-ee61ca46c4b8"
+        ],
+        "primary_source_event_id": "EVT-d7865d31ad3d",
+        "source_headlines": [
+          "Honda replaces CEO following $2.6 billion loss on electric cars",
+          "Honda's EV plans take a U-turn after $2.6 billion loss; CEO steps aside"
+        ],
+        "source_headline": "Honda replaces CEO following $2.6 billion loss on electric cars",
+        "source_url": "https://www.japantimes.co.jp/business/2026/12/10/companies/honda-ceo-replace/",
+        "source_name": "The Japan Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T03:20:37Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T04:24:24Z",
+        "updated_at": "2026-12-10T04:24:24Z",
+        "decay_at": "2026-12-11T15:20:37Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T15:20:37Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-9c726bb36a99",
         "idea_version": "IDEAV-bccd53c87c2e12de",
@@ -335624,86 +335700,12 @@
         "archived_at": "2026-11-24T19:36:18Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ed75dcadb8f8",
-        "idea_version": "IDEAV-859e40f360f4a873",
-        "idea_version_started_at": "2026-11-20T20:38:19Z",
-        "ticker": "00037",
-        "company": "FE HOTELS",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit alert indicating a significant decline in earnings, which typically leads to downward revisions in valuation multiples.",
-        "why_now": "The profit alert was filed on 2026-11-20.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-954d660bffdc"
-        ],
-        "primary_source_event_id": "EVT-954d660bffdc",
-        "source_headlines": [
-          "FE HOTELS (00037): PROFIT ALERT"
-        ],
-        "source_headline": "FE HOTELS (00037): PROFIT ALERT",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112001621.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-20T12:56:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T20:38:19Z",
-        "updated_at": "2026-11-20T20:38:19Z",
-        "decay_at": "2026-11-22T00:56:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3127,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335722,9 +335724,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 140769,
-    "news_picked_today": 1461,
-    "news_dropped_today": 13775
+    "news_seen_today": 141031,
+    "news_picked_today": 1484,
+    "news_dropped_today": 13872
   },
   "book_momentum": {
     "live_count": 8,
