@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:10:24Z",
+  "generated_at": "2026-12-11T04:18:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -242,6 +242,57 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-255",
+      "headline": "Harley-Davidson’s LiveWire files for bankruptcy, puts electric motorcycle business up for sale",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/auto/harley-davidsons-livewire-files-for-bankruptcy-puts-electric-motorcycle-business-up-for-sale-20052694.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T04:05:12Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Harley-Davidson's LiveWire filed for bankruptcy and put its electric motorcycle business up for sale.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Harley-Davidson's LiveWire filed for bankruptcy and put its electric motorcycle business up for sale.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress",
+        "strategic_review",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Harley-Davidson",
+          "ticker": "HOG",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -977,6 +1028,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-253",
+      "headline": "REALWAY CAPITAL (01835): JOINT ANNOUNCEMENT DESPATCH OF COMPOSITE DOCUMENT RELATING TO THE UNCONDITIONAL MANDATORY CASH OFFER BY ALLIANCE CAPITAL PARTNERS LIMITED FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED H SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100267.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T04:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Unconditional mandatory cash offer composite document despatched for all issued H shares not already owned by offeror.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Unconditional mandatory cash offer composite document despatched for all issued H shares not already owned by offeror.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "REALWAY CAPITAL",
+          "ticker": "01835",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-252",
       "headline": "CIXI SO B2912-R (85536): PUBLICATION OF OFFERING CIRCULAR ON THE STOCK EXCHANGE OF HONG KONG LIMITED - CNY1,072,000,000 2.40 PER CENT. SUSTAINABLE BONDS DUE 2029 ISSUED BY CIXI STATE-OWNED ASSETS INVESTMENT HOLDING CO., LTD.",
       "headline_en": null,
@@ -1370,6 +1470,61 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-257",
+      "headline": "Emart to Raise 1 Trillion Won Through Samsung Life Share Trust, Acquire 1.06 Trillion Won in Assets",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283517",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T07:18:02Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Emart to raise 1 trillion won through Samsung Life share trust and acquire 1.06 trillion won in assets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Emart to raise 1 trillion won through Samsung Life share trust and acquire 1.06 trillion won in assets.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Emart",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Samsung Life",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1816,153 +1971,6 @@
           "name": "Dixon Technologies",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-228",
-      "headline": "IAMGOLD ANNOUNCES RESULTS OF CÔTÉ GOLD TECHNICAL REPORT: MINERAL RESERVES UP 93% TO 13.6 MOZ, MINE LIFE EXTENDED TO 35 YEARS",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/iamgold-announces-results-cote-gold-technical-report-mineral-reserves-93-136-moz-mine-life",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:38:42Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "The company reported a 93% increase in mineral reserves to 13.6 Moz and extended mine life to 35 years.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The company reported a 93% increase in mineral reserves to 13.6 Moz and extended mine life to 35 years.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IAMGOLD",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-217",
-      "headline": "UMH Properties, Inc. Amends Unsecured Revolving Credit Agreement, Expanding Its Lending Group and Increasing Capacity",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/umh-properties-inc-amends-unsecured-revolving-credit-agreement-expanding-its-lending-group",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:28:36Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "UMH Properties expanded its revolving credit facility and increased borrowing capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "UMH Properties expanded its revolving credit facility and increased borrowing capacity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UMH Properties",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-151",
-      "headline": "DOJ charges UFC fighters with rigging fights for bribes",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/sports-gaming/6273621-doj-charges-ufc-fighters-bribery/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:27:20Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "DOJ charges UFC fighters with rigging fights, creating legal and reputational risk for the organization.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "DOJ charges UFC fighters with rigging fights, creating legal and reputational risk for the organization.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UFC",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -335421,9 +335429,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1836,
-    "news_picked_today": 346,
-    "news_dropped_today": 1344
+    "news_seen_today": 2093,
+    "news_picked_today": 351,
+    "news_dropped_today": 1363
   },
   "book_momentum": {
     "live_count": 8,
