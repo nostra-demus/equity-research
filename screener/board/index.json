@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T20:25:23Z",
+  "generated_at": "2026-12-11T20:35:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -591,6 +591,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-823",
+      "headline": "Netflix strikes deal worth at least $3.5bn to stream World Cup in US",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/aa84551f-9f1e-4d7e-a935-8587b83798c6?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T20:23:49Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Netflix has secured a major sports broadcasting deal worth at least $3.5 billion to stream the World Cup in the US.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Netflix has secured a major sports broadcasting deal worth at least $3.5 billion to stream the World Cup in the US.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Netflix",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1940,55 +1990,6 @@
           "name": "Gatwick Airport",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-567",
-      "headline": "Reliance Agrees $1.77B Gas Dispute Settlement",
-      "headline_en": null,
-      "url": "https://www.rigzone.com/news/wire/reliance_agrees_177b_gas_dispute_settlement-11-dec-2026-185289-article/?rss=true",
-      "source_name": "Rigzone",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T10:02:37Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Reliance Industries reached a $1.77 billion settlement regarding a gas dispute.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reliance Industries reached a $1.77 billion settlement regarding a gas dispute.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reliance Industries",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -335530,9 +335531,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 147386,
-    "news_picked_today": 1954,
-    "news_dropped_today": 17119
+    "news_seen_today": 147454,
+    "news_picked_today": 1960,
+    "news_dropped_today": 17181
   },
   "book_momentum": {
     "live_count": 8,
