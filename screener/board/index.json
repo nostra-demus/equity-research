@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-11T17:12:23Z",
+  "generated_at": "2026-12-11T17:22:00Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261211-757",
+      "headline": "15-12G - Personalis, Inc. (0001527753) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1527753/000119312526494100/0001193125-26-494100-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-11T17:08:14Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Personalis, Inc. filed SEC Form 15-12G notifying removal from exchange listing, affecting tradability, analyst coverage, and equity-holder liquidity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Personalis, Inc. filed SEC Form 15-12G notifying removal from exchange listing, affecting tradability, analyst coverage, and equity-holder liquidity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Personalis, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261211-601",
       "headline": "JIAHUA STORES H (00602): VERY SUBSTANTIAL ACQUISITIONS AND CONNECTED TRANSACTIONS IN RELATION TO THE LONG TERM LEASE AGREEMENTS",
@@ -1938,56 +1987,6 @@
           "name": "Carborundum Universal",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-355",
-      "headline": "Chartwell To Acquire 27 Retirement Residences For $2.55 Bln, Launches $750 Mln Offering; Shares Fall",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/chartwell-acquire-27-retirement-residences-255-bln-launches-750-mln-offering-shares-fall",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:38:40Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Chartwell announced a large $2.55 billion acquisition and a $750 million offering; shares fell on the news.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Chartwell announced a large $2.55 billion acquisition and a $750 million offering; shares fell on the news.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 3,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Chartwell Retirement Residences",
-          "ticker": "CSH.UN",
-          "listing_country": "CA"
         }
       ],
       "size_bucket": "mid",
@@ -335534,9 +335533,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 144180,
-    "news_picked_today": 1688,
-    "news_dropped_today": 14871
+    "news_seen_today": 144362,
+    "news_picked_today": 1709,
+    "news_dropped_today": 15018
   },
   "book_momentum": {
     "live_count": 8,
