@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T16:52:23Z",
+  "generated_at": "2026-12-11T16:55:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -590,6 +590,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-734",
+      "headline": "SEALSQ Corp Expects FY2026 Revenue of At Least $28.5 Million and Announces FY2027 Guidance of $45 Million to $55 Million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sealsq-corp-expects-fy2026-revenue-least-285-million-and-announces-fy2027-guidance-45",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T15:58:39Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "SEALSQ Corp provided specific FY2026 revenue guidance of at least $28.5 million and FY2027 guidance of $45 million to $55 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEALSQ Corp provided specific FY2026 revenue guidance of at least $28.5 million and FY2027 guidance of $45 million to $55 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SEALSQ Corp",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1937,55 +1986,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-294",
-      "headline": "BofA downgrades PI Industries to ‘Underperform’, cuts target price by 37%. Here’s why",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/bofa-downgrades-pi-industries-to-underperform-cuts-target-price-by-37-heres-why/articleshow/136643099.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T04:53:26Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "BofA downgraded PI Industries to Underperform and cut the target price by 37%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BofA downgraded PI Industries to Underperform and cut the target price by 37%.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "credit_rating_downgrade"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PI Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335459,9 +335459,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 143871,
-    "news_picked_today": 1631,
-    "news_dropped_today": 14664
+    "news_seen_today": 143970,
+    "news_picked_today": 1658,
+    "news_dropped_today": 14736
   },
   "book_momentum": {
     "live_count": 8,
