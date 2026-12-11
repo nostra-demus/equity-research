@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:03:43Z",
+  "generated_at": "2026-12-11T15:12:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -389,6 +389,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-639",
+      "headline": "‘We Knew There Were Problems,’ Says Larry Ellison of the $27 Billion VA Health Records Deal. Oracle Is Down 50% in 2026 Ahead of Earnings",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/11/we-knew-there-were-problems-says-larry-ellison-of-the-27-billion-va-health-records-deal-oracle-is-down-50-in-2026-ahead-of-earnings/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T14:13:07Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Oracle faces a 50% stock decline in 2026 and significant operational challenges regarding a $27 billion contract.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Oracle faces a 50% stock decline in 2026 and significant operational challenges regarding a $27 billion contract.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1923,55 +1973,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-175",
-      "headline": "Hyundai Motor Group to invest 8.5 tln won in future mobility ecosystem",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261211002400320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:00:01Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Hyundai Motor Group is committing 8.5 trillion won to future mobility, representing a significant capital expenditure for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hyundai Motor Group is committing 8.5 trillion won to future mobility, representing a significant capital expenditure for the company.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor Group",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335721,9 +335722,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 139837,
-    "news_picked_today": 1408,
-    "news_dropped_today": 13516
+    "news_seen_today": 140411,
+    "news_picked_today": 1445,
+    "news_dropped_today": 13695
   },
   "book_momentum": {
     "live_count": 8,
