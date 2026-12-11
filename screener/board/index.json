@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T16:28:36Z",
+  "generated_at": "2026-12-11T16:38:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -394,25 +394,74 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261211-687",
-      "headline": "Sun Pharma completes $11.75 b acquisition of Organon, catapults combined entity into top 25 global pharma league",
+      "inbox_id": "INB-20261211-704",
+      "headline": "RH Stock Plunges 12% as Gary Friedman Warns of a “Sharp and Sudden Downturn”",
       "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/sun-pharma-completes-1175-b-acquisition-of-organon-catapults-combined-entity-into-top-25-global-pharma-league/article71805143.ece",
-      "source_name": "The Hindu BusinessLine",
+      "url": "https://247wallst.com/investing/2026/12/11/rh-stock-plunges-12-as-gary-friedman-warns-of-a-sharp-and-sudden-downturn/",
+      "source_name": "24/7 Wall St.",
       "input_nature": "news_headline",
-      "found_at": "2026-12-11T15:26:57Z",
+      "found_at": "2026-12-11T16:12:27Z",
       "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Confirmed completion of $11.75 billion pharma acquisition catapulting Sun Pharma into top 25 global league — a major capital deployment and strategic repositioning.",
+      "prelim_note": "RH stock fell 12% following management's warning of a sharp and sudden downturn.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Confirmed completion of $11.75 billion pharma acquisition catapulting Sun Pharma into top 25 global league — a major capital deployment and strategic repositioning.",
-      "region": "IN",
+      "triage_reason": "RH stock fell 12% following management's warning of a sharp and sudden downturn.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 78,
+      "materiality_pre_score": 80,
       "rank_factors": {
-        "materiality": 78,
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RH",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-702",
+      "headline": "Sun Pharma completes $11.75 b acquisition of Organon, catapults combined entity into top 25 global pharma league",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/sun-pharma-completes-1175-b-acquisition-of-organon-catapults-combined-entity-into-top-25-global-pharma-league/article71805143.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T16:07:13Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Sun Pharma completed an $11.75 billion acquisition of Organon.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sun Pharma completed an $11.75 billion acquisition of Organon.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
         "source_tier": 0,
         "scope": 5,
         "event": 9,
@@ -432,9 +481,63 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Sun Pharmaceutical Industries",
-          "ticker": "SUNPHARMA",
+          "name": "Sun Pharma",
+          "ticker": null,
           "listing_country": "IN"
+        },
+        {
+          "name": "Organon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-700",
+      "headline": "Flex Ltd. Announces High Court of Singapore Approval and Record Date for the Spin-Off and Distribution of Axiom Solutions International, Inc.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/flex-ltd-announces-high-court-singapore-approval-and-record-date-spin-and-distribution",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T15:39:15Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Flex Ltd. received court approval for the spin-off of Axiom Solutions International, Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Flex Ltd. received court approval for the spin-off of Axiom Solutions International, Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Flex Ltd.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1886,99 +1989,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-245",
-      "headline": "Vista Land on Brink of Default Spotlights Its $2.4 Billion Debt",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-11/vista-land-on-brink-of-default-spotlights-its-2-4-billion-debt",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T03:48:03Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Vista Land is facing a potential default on $2.4 billion in debt, posing a severe liquidity risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vista Land is facing a potential default on $2.4 billion in debt, posing a severe liquidity risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vista Land",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-243",
-      "headline": "A $12 Billion Manufacturing Plant Faces Delay After Texas Audit",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-11/a-12-billion-manufacturing-plant-faces-delay-after-texas-audit",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T03:39:39Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "A $12 billion manufacturing project is facing delays following a state audit, impacting capital expenditure timelines.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A $12 billion manufacturing project is facing delays following a state audit, impacting capital expenditure timelines.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335450,9 +335460,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 143282,
-    "news_picked_today": 1569,
-    "news_dropped_today": 14361
+    "news_seen_today": 143527,
+    "news_picked_today": 1583,
+    "news_dropped_today": 14467
   },
   "book_momentum": {
     "live_count": 8,
