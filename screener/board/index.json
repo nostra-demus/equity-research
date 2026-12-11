@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:20:24Z",
+  "generated_at": "2026-12-11T02:32:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-064",
@@ -1645,6 +1645,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-187",
+      "headline": "Rapid Micro Biosystems, Inc. Announces Leadership and Board Changes and Restated Corporate Documents",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/rapid-micro-biosystems-inc-announces-leadership-and-board-changes-and-restated-corporate",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T01:58:49Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Company announced leadership changes and restated corporate documents, which often signals governance or accounting issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Company announced leadership changes and restated corporate documents, which often signals governance or accounting issues.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rapid Micro Biosystems, Inc.",
+          "ticker": "RPID",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-165",
       "headline": "Revealed: Woolworths cyber-attack far greater than reported, with CCTV and hot chicken checks hit",
       "headline_en": null,
@@ -1934,55 +1984,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-005",
-      "headline": "IndiGo Sets Sights On Over 1,000 LEAP-1A Engines, Ambitious Fleet Expansion To Deepen India-US Aviation Ties",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/indigo-sets-sights-on-over-1000-leap-1a-engines-ambitious-fleet-expansion-to-deepen-india-us-aviation-ties",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T07:09:55Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "IndiGo announces capex plan for 1,000+ LEAP-1A engines, signaling major fleet expansion and future capacity growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "IndiGo announces capex plan for 1,000+ LEAP-1A engines, signaling major fleet expansion and future capacity growth.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IndiGo",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335155,9 +335156,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 997,
-    "news_picked_today": 205,
-    "news_dropped_today": 708
+    "news_seen_today": 1067,
+    "news_picked_today": 223,
+    "news_dropped_today": 760
   },
   "book_momentum": {
     "live_count": 8,
