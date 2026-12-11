@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T20:35:27Z",
+  "generated_at": "2026-12-11T20:45:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -591,6 +591,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-825",
+      "headline": "Boeing begins sweeping layoffs, hundreds to stop working before Christmas",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/employment/boeing-begins-sweeping-layoffs-hundreds-to-stop-working-before-christmas",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T20:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Boeing has initiated significant layoffs, impacting hundreds of employees before the end of the year.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Boeing has initiated significant layoffs, impacting hundreds of employees before the end of the year.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Boeing",
+          "ticker": "BA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1941,55 +1990,6 @@
           "name": "SpiceJet",
           "ticker": "SPICEJET",
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-559",
-      "headline": "Gatwick to open second runway by 2035 in £7bn expansion plan",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/business/aviation/2026/12/11/gatwick-to-open-second-runway-by-2035-in-7bn-expansion-plan/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T10:06:35Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Gatwick Airport announced a £7 billion expansion plan to open a second runway by 2035.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Gatwick Airport announced a £7 billion expansion plan to open a second runway by 2035.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gatwick Airport",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -335531,9 +335531,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 147454,
-    "news_picked_today": 1960,
-    "news_dropped_today": 17181
+    "news_seen_today": 147519,
+    "news_picked_today": 1968,
+    "news_dropped_today": 17238
   },
   "book_momentum": {
     "live_count": 8,
