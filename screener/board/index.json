@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:56:56Z",
+  "generated_at": "2026-12-11T16:06:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -386,6 +386,55 @@
           "name": "New World Development",
           "ticker": "00017",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-687",
+      "headline": "Sun Pharma completes $11.75 b acquisition of Organon, catapults combined entity into top 25 global pharma league",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/sun-pharma-completes-1175-b-acquisition-of-organon-catapults-combined-entity-into-top-25-global-pharma-league/article71805143.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T15:26:57Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Confirmed completion of $11.75 billion pharma acquisition catapulting Sun Pharma into top 25 global league — a major capital deployment and strategic repositioning.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Confirmed completion of $11.75 billion pharma acquisition catapulting Sun Pharma into top 25 global league — a major capital deployment and strategic repositioning.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sun Pharmaceutical Industries",
+          "ticker": "SUNPHARMA",
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1935,49 +1984,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-251",
-      "headline": "Who Is Gadi Eisenkot? Former IDF Chief Ousts Benjamin Netanyahu To Become Israel’s New Prime Minister",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/who-is-gadi-eisenkot-former-idf-chief-ousts-benjamin-netanyahu-to-become-israels-new-prime-minister",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T03:20:18Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "The ousting of a sitting Prime Minister by a former military chief represents a major geopolitical shift.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The ousting of a sitting Prime Minister by a former military chief represents a major geopolitical shift.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335731,9 +335737,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 142170,
-    "news_picked_today": 1522,
-    "news_dropped_today": 13976
+    "news_seen_today": 142603,
+    "news_picked_today": 1531,
+    "news_dropped_today": 14159
   },
   "book_momentum": {
     "live_count": 8,
