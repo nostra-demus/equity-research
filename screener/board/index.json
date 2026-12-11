@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:58:37Z",
+  "generated_at": "2026-12-11T04:10:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -977,6 +977,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-252",
+      "headline": "CIXI SO B2912-R (85536): PUBLICATION OF OFFERING CIRCULAR ON THE STOCK EXCHANGE OF HONG KONG LIMITED - CNY1,072,000,000 2.40 PER CENT. SUSTAINABLE BONDS DUE 2029 ISSUED BY CIXI STATE-OWNED ASSETS INVESTMENT HOLDING CO., LTD.",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100249.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T04:01:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Cixi State-Owned Assets Investment Holding Co. issued CNY 1.072 billion in sustainable bonds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Cixi State-Owned Assets Investment Holding Co. issued CNY 1.072 billion in sustainable bonds.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cixi State-Owned Assets Investment Holding Co., Ltd.",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-129",
       "headline": "Bank of America warns Nike stock has 30% more downside",
       "headline_en": null,
@@ -1913,55 +1962,6 @@
         {
           "name": "UFC",
           "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-066",
-      "headline": "GameStop Corp. Files Prospectus Supplement for At-The-Market Offering of Up to 600,000,000 Shares",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/gamestop-corp-files-prospectus-supplement-market-offering-600000000-shares",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T23:49:19Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "GameStop files prospectus supplement for ATM offering of 600M shares; quantified capital action enabling massive future dilution and altering capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "GameStop files prospectus supplement for ATM offering of 600M shares; quantified capital action enabling massive future dilution and altering capital structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GameStop Corp.",
-          "ticker": "GME",
           "listing_country": "US"
         }
       ],
@@ -335421,9 +335421,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1479,
-    "news_picked_today": 340,
-    "news_dropped_today": 1055
+    "news_seen_today": 1836,
+    "news_picked_today": 346,
+    "news_dropped_today": 1344
   },
   "book_momentum": {
     "live_count": 8,
