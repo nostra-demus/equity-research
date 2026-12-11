@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:18:25Z",
+  "generated_at": "2026-12-11T00:21:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-030",
@@ -307,6 +307,57 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-055",
+      "headline": "From 100 aircraft to just three: How SpiceJet's aviation empire shrank in six years",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/from-100-aircraft-to-just-three-how-spicejets-aviation-empire-shrank-in-six-years-572478-2026-12-11?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T23:35:02Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Fleet contraction from 100 to 3 aircraft signals severe financial distress, potential insolvency, or forced restructuring; directly threatens equity and debt holders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Fleet contraction from 100 to 3 aircraft signals severe financial distress, potential insolvency, or forced restructuring; directly threatens equity and debt holders.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 73,
+      "rank_factors": {
+        "materiality": 73,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": "SPICEJET",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-042",
       "headline": "BETTERLIFE HLDG (06909): (A) MAJOR AND CONNECTED TRANSACTIONS IN RELATION TO THE PROPERTY LEASE AGREEMENTS; (B) CONTINUING CONNECTED TRANSACTIONS IN RELATION TO THE (I) RENEWAL OF THE EXISTING AGREEMENTS AND (II) ENTERING INTO THE 2027 FRAMEWORK PREMIUM GOODS SALE AND PURCHASE AGREEMENT; AND (C) NOTICE OF EXTRAORDINARY GENERAL MEETING",
       "headline_en": null,
@@ -352,6 +403,110 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-051",
+      "headline": "BAE wins 10-year, £3.85 billion contract to sustain UK’s Typhoon fleet",
+      "headline_en": null,
+      "url": "https://www.defensenews.com/global/europe/2026/12/10/bae-wins-10-year-3-85-billion-contract-to-sustain-uks-typhoon-fleet/",
+      "source_name": "Defense News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T00:01:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "BAE Systems wins confirmed 10-year, £3.85 billion contract to sustain UK Typhoon fleet, directly boosting revenue, backlog, and cash flow.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "BAE Systems wins confirmed 10-year, £3.85 billion contract to sustain UK Typhoon fleet, directly boosting revenue, backlog, and cash flow.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BAE Systems",
+          "ticker": "BAE",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-057",
+      "headline": "한수원, 체코 두코바니 원전 시공사 선정 착수",
+      "headline_en": "Korea Hydro & Nuclear Power selected as contractor for Czech Dukovany nuclear plant expansion project.",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283369",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T23:43:35Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Korea Hydro & Nuclear Power selected as contractor for Czech Dukovany nuclear plant expansion; confirmed capex/revenue award in major European infrastructure project, deal value not disclosed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Korea Hydro & Nuclear Power selected as contractor for Czech Dukovany nuclear plant expansion; confirmed capex/revenue award in major European infrastructure project, deal value not disclosed.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Korea Hydro & Nuclear Power",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Korea Electric Power Corporation",
+          "ticker": "015760",
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1014,6 +1169,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-058",
+      "headline": "Texas Delays 18 AI Projects, Fueling Data Center Worry",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-10/texas-grid-postpones-18-ai-projects-in-abbott-mandated-audit",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T23:11:03Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "The delay of 18 AI-related projects in Texas signals potential regulatory or infrastructure headwinds for the data center and AI hardware sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "The delay of 18 AI-related projects in Texas signals potential regulatory or infrastructure headwinds for the data center and AI hardware sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-050",
       "headline": "Australian attorney general’s department hit by cyber-attack as Woolworths remains offline",
       "headline_en": null,
@@ -1195,6 +1394,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-054",
+      "headline": "Jensen Huang Ends Closed Door Testimony",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-10/balance-of-power-late-edition-12-10-2026-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T23:44:30Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "CEO testimony to Capitol Hill, likely on AI regulation or antitrust matters; regulatory or legal implications for NVIDIA uncertain from headline alone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 75,
+      "triage_reason": "CEO testimony to Capitol Hill, likely on AI regulation or antitrust matters; regulatory or legal implications for NVIDIA uncertain from headline alone.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NVIDIA",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1544,6 +1793,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-053",
+      "headline": "TikTok face likely Texas ban on promoting app for 13 year olds",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/tiktok-face-likely-texas-ban-promoting-app-13-year-olds",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-10T23:52:11Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "State-level regulation restricting app promotion to minors; real headwind to user acquisition and engagement in that demographic, though geographically limited to one state.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 69,
+      "triage_reason": "State-level regulation restricting app promotion to minors; real headwind to user acquisition and engagement in that demographic, though geographically limited to one state.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 52,
+      "rank_factors": {
+        "materiality": 52,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok (ByteDance)",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-014",
       "headline": "Valor Equity Backs Drone Startup Auterion at $1.8 Billion Value",
       "headline_en": null,
@@ -1686,301 +1985,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-036",
-      "headline": "Lebanese-founded Burger Index raises $4 million in seed funding",
-      "headline_en": null,
-      "url": "https://www.wamda.com/2026/12/lebanese-founded-burger-index-raises-4-million-seed-funding",
-      "source_name": "Wamda",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:08:11Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Burger Index raised $4 million in seed funding.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "Burger Index raised $4 million in seed funding.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Burger Index",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-038",
-      "headline": "4 - BlackRock TCP Capital Corp. (0001370755) (Issuer)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1370755/000151028126000530/0001510281-26-000530-index.htm",
-      "source_name": "SEC EDGAR — Latest Form 4 (Insider Transactions)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-10T23:49:59Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Saba Capital Management filed a Form 4 regarding BlackRock TCP Capital Corp, indicating a change in ownership stake.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Saba Capital Management filed a Form 4 regarding BlackRock TCP Capital Corp, indicating a change in ownership stake.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 2,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "insider_transaction",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "insider_transaction"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BlackRock TCP Capital Corp.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-044",
-      "headline": "SHENZHEN INVEST (00604): CONNECTED TRANSACTIONS IN RELATION TO THE PROVISION OF CLOUD PLATFORM COMPUTING RESOURCE SERVICES AND 2026 DIGITALIZATION DEVELOPMENT SERVICES",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100005.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-10T22:05:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "The company entered into connected transactions for cloud computing and digitalization services.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "The company entered into connected transactions for cloud computing and digitalization services.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shenzhen Investment",
-          "ticker": "00604",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-012",
-      "headline": "Fibe app IPO: What makes Social Worth Technologies different from other digital lenders?",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/videos/market/fibe-app-ipo-what-makes-social-worth-technologies-different-from-other-digital-lenders-20052067.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T07:00:30Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Social Worth Technologies (Fibe) is preparing for an IPO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Social Worth Technologies (Fibe) is preparing for an IPO.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Social Worth Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-034",
-      "headline": "Adamas Trust, Inc. Appoints Adam Howse as Chief Operating Officer, Effective January 1, 2027, and Declares Dividends",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/adamas-trust-inc-appoints-adam-howse-chief-operating-officer-effective-january-1-2027-and",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T23:18:59Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Adamas Trust appointed a new COO and declared dividends.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 64,
-      "triage_reason": "Adamas Trust appointed a new COO and declared dividends.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "management",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adamas Trust, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-015",
-      "headline": "Honda appoints executive Shikama as new president, effective April 1",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261210/p2g/00m/0bu/040000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T07:00:08Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Honda has appointed a new president, effective April 1.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "Honda has appointed a new president, effective April 1.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Honda",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335018,9 +335022,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 300,
-    "news_picked_today": 50,
-    "news_dropped_today": 166
+    "news_seen_today": 327,
+    "news_picked_today": 58,
+    "news_dropped_today": 185
   },
   "book_momentum": {
     "live_count": 8,
