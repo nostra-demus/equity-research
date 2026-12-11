@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T01:32:09Z",
+  "generated_at": "2026-12-11T01:34:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-064",
@@ -291111,6 +291111,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-7b8fdba65d04",
+      "idea_version": "IDEAV-59e6b30e1996c4a0",
+      "idea_version_started_at": "2026-12-11T01:32:48Z",
+      "ticker": "BA.L",
+      "company": "BAE Systems",
+      "exchange": "London",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a 10-year, £3.85 billion ($5 billion) support contract for the UK's Typhoon fighter fleet provides multi-year high-margin revenue visibility for defense operations.",
+      "why_now": "Contract award announced on December 11, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 73,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-471eff04f15d",
+        "EVT-90184fe4a95f"
+      ],
+      "primary_source_event_id": "EVT-471eff04f15d",
+      "source_headlines": [
+        "BAE Lands $5 Billion Contract to Support UK Typhoon Fighters",
+        "BAE wins 10-year, £3.85 billion contract to sustain UK’s Typhoon fleet"
+      ],
+      "source_headline": "BAE Lands $5 Billion Contract to Support UK Typhoon Fighters",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/bae-lands-3-85-billion-contract-to-support-uk-typhoon-fighters",
+      "source_name": "Bloomberg",
+      "materiality_max": 91,
+      "newest_source_at": "2026-12-11T00:01:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T01:32:48Z",
+      "updated_at": "2026-12-11T01:32:48Z",
+      "decay_at": "2026-12-12T12:01:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-67189c69221a",
       "idea_version": "IDEAV-f30b6b6c362366a2",
       "idea_version_started_at": "2026-12-10T19:46:32Z",
@@ -292016,6 +292087,76 @@
       "surfaced_at": "2026-12-02T05:07:43Z",
       "updated_at": "2026-12-09T23:42:03Z",
       "decay_at": "2026-12-11T10:27:34Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-36577a47b94e",
+      "idea_version": "IDEAV-6f5dee148a9884e8",
+      "idea_version_started_at": "2026-12-11T01:32:48Z",
+      "ticker": "GME",
+      "company": "GameStop",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The filing of an at-the-market prospectus supplement to issue up to 600 million new shares introduces massive potential equity dilution for existing shareholders.",
+      "why_now": "Prospectus supplement filed on December 10, 2026.",
+      "conviction": 72,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-54fbcfb7c2bb"
+      ],
+      "primary_source_event_id": "EVT-54fbcfb7c2bb",
+      "source_headlines": [
+        "GameStop Corp. Files Prospectus Supplement for At-The-Market Offering of Up to 600,000,000 Shares"
+      ],
+      "source_headline": "GameStop Corp. Files Prospectus Supplement for At-The-Market Offering of Up to 600,000,000 Shares",
+      "source_url": "https://www.nasdaq.com/articles/gamestop-corp-files-prospectus-supplement-market-offering-600000000-shares",
+      "source_name": "Nasdaq",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-10T23:49:19Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T01:32:48Z",
+      "updated_at": "2026-12-11T01:32:48Z",
+      "decay_at": "2026-12-12T11:49:19Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -293888,6 +294029,78 @@
       "surfaced_at": "2026-12-10T03:21:31Z",
       "updated_at": "2026-12-10T03:21:31Z",
       "decay_at": "2026-12-11T13:07:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-233cdad20081",
+      "idea_version": "IDEAV-cdf3a3267fa40443",
+      "idea_version_started_at": "2026-12-11T01:32:48Z",
+      "ticker": "WOW",
+      "company": "Woolworths Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A ongoing cyberattack forcing system disruptions and keeping retail operations offline creates immediate revenue loss and operational remediation expenses.",
+      "why_now": "Outage actively ongoing as reported on December 11, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-22eb4b13a792"
+      ],
+      "primary_source_event_id": "EVT-22eb4b13a792",
+      "source_headlines": [
+        "Attorney-General’s department hit with cyberattack; Woolworths remains offline"
+      ],
+      "source_headline": "Attorney-General’s department hit with cyberattack; Woolworths remains offline",
+      "source_url": "https://www.afr.com/politics/federal/australia-news-live-updates-spy-agency-warns-of-fake-it-calls-trump-to-extend-china-tariff-truce-20261211-p61ljs?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-11T00:29:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T00:23:46Z",
+      "updated_at": "2026-12-11T01:32:48Z",
+      "decay_at": "2026-12-12T12:29:25Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -296949,150 +297162,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3979fcdfe648",
-      "idea_version": "IDEAV-567953dd3e0f58a3",
-      "idea_version_started_at": "2026-12-08T01:44:00Z",
-      "ticker": "CHEMPLAST",
-      "company": "Chemplast Sanmar",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Exiting the volatile commodity chemicals business in favor of higher-margin segments should improve the company's overall return on capital and reduce earnings cyclicality.",
-      "why_now": "The strategic restructuring plan was announced on December 8, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d75ad81d9163"
-      ],
-      "primary_source_event_id": "EVT-d75ad81d9163",
-      "source_headlines": [
-        "Chemplast to exit commodity chemicals in 1,600 crore rejig"
-      ],
-      "source_headline": "Chemplast to exit commodity chemicals in 1,600 crore rejig",
-      "source_url": "https://timesofindia.indiatimes.com/business/india-business/chemplast-to-exit-commodity-chemicals-in-1600-crore-rejig/articleshow/136545330.cms",
-      "source_name": "The Times of India (Business)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T01:31:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T01:44:00Z",
-      "updated_at": "2026-12-08T01:44:00Z",
-      "decay_at": "2026-12-09T13:31:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-7137e0cf25b2",
-      "idea_version": "IDEAV-cdf71ce7235fb4bd",
-      "idea_version_started_at": "2026-12-08T01:24:46Z",
-      "ticker": "NST",
-      "company": "Northern Star Resources",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The rejection of a $39 billion takeover bid indicates the board believes the company's intrinsic value and future cash flows significantly exceed the offer price.",
-      "why_now": "The bid rejection was announced on 2026-12-08, signaling an immediate shift in the company's valuation floor.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2efa19a54969"
-      ],
-      "primary_source_event_id": "EVT-2efa19a54969",
-      "source_headlines": [
-        "Australian held on suspicion of spying for China; Northern Star rejects $39b bid; MA Financial to develop luxury Bondi apartments"
-      ],
-      "source_headline": "Australian held on suspicion of spying for China; Northern Star rejects $39b bid; MA Financial to develop luxury Bondi apartments",
-      "source_url": "https://www.afr.com/markets/equity-markets/australian-held-on-suspicion-of-spying-for-china-northern-star-rejects-39b-bid-ma-financial-to-develop-luxury-bondi-apartments-20261208-p61kpg?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T01:05:11Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T01:24:46Z",
-      "updated_at": "2026-12-08T01:24:46Z",
-      "decay_at": "2026-12-09T13:05:11Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-83400333f146",
       "idea_version": "IDEAV-4dccc8375f321566",
       "idea_version_started_at": "2026-12-09T02:20:27Z",
@@ -297305,79 +297374,6 @@
       "surfaced_at": "2026-12-08T07:50:33Z",
       "updated_at": "2026-12-08T07:50:33Z",
       "decay_at": "2026-12-09T17:21:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-233cdad20081",
-      "idea_version": "IDEAV-c8f7fc1518e125f6",
-      "idea_version_started_at": "2026-12-08T07:50:33Z",
-      "ticker": "WOW",
-      "company": "Woolworths Group Ltd",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Repeated cybersecurity incidents and the resulting shutdown of online shopping operations will likely lead to immediate revenue loss and significant remediation costs.",
-      "why_now": "The company confirmed a second cyberattack and subsequent online platform shutdown on 2026-12-08.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-140166212239",
-        "EVT-1ed666d7e782"
-      ],
-      "primary_source_event_id": "EVT-140166212239",
-      "source_headlines": [
-        "WOW: Woolworths investigating further cyber security incident [price-sensitive]",
-        "Woolworths Shuts Online Shopping After Second Cyberattack"
-      ],
-      "source_headline": "WOW: Woolworths investigating further cyber security incident [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WOW?key=2924-03172292-2A1715955",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-08T03:58:32Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T00:23:46Z",
-      "updated_at": "2026-12-08T07:50:33Z",
-      "decay_at": "2026-12-09T15:58:32Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -297683,29 +297679,29 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 545,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 22
       },
       "short": {
-        "total_count": 276,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 25
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2511,
+      "evicted_count": 2513,
       "oldest_retained_at": "2026-11-15T23:34:01Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1575,
-          "oldest_retained_at": "2026-11-22T15:49:00Z"
+          "evicted_count": 1577,
+          "oldest_retained_at": "2026-11-22T19:42:12Z"
         },
         "short": {
           "evicted_count": 938,
@@ -301130,82 +301126,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-233cdad20081",
-        "idea_version": "IDEAV-c8f7fc1518e125f6",
-        "idea_version_started_at": "2026-12-08T07:50:33Z",
-        "ticker": "WOW",
-        "company": "Woolworths Group Ltd",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Repeated cybersecurity incidents and the resulting shutdown of online shopping operations will likely lead to immediate revenue loss and significant remediation costs.",
-        "why_now": "The company confirmed a second cyberattack and subsequent online platform shutdown on 2026-12-08.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-140166212239",
-          "EVT-1ed666d7e782"
-        ],
-        "primary_source_event_id": "EVT-140166212239",
-        "source_headlines": [
-          "WOW: Woolworths investigating further cyber security incident [price-sensitive]",
-          "Woolworths Shuts Online Shopping After Second Cyberattack"
-        ],
-        "source_headline": "WOW: Woolworths investigating further cyber security incident [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.WOW?key=2924-03172292-2A1715955",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-08T03:58:32Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T00:23:46Z",
-        "updated_at": "2026-12-08T07:50:33Z",
-        "decay_at": "2026-12-09T15:58:32Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T15:58:32Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-46c3f797929b",
         "idea_version": "IDEAV-7f43669b9cc9ec7d",
         "idea_version_started_at": "2026-12-08T02:11:39Z",
@@ -301349,8 +301269,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-09T13:31:41Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-11T01:33:26Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -301424,8 +301344,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-09T13:05:11Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-11T01:33:26Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -334788,12 +334708,85 @@
         "archived_at": "2026-11-22T22:20:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-9cc12e17f41c",
+        "idea_version": "IDEAV-20fa7469878a06c5",
+        "idea_version_started_at": "2026-11-20T17:10:35Z",
+        "ticker": "ROST",
+        "company": "Ross Stores",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company reported a revenue miss in its Q3 results, indicating potential weakness in consumer discretionary spending or inventory management issues.",
+        "why_now": "The earnings miss was reported on November 19, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9196e6797c1b"
+        ],
+        "primary_source_event_id": "EVT-9196e6797c1b",
+        "source_headlines": [
+          "Ross Shares Sink After Q3 Revenue Miss: Details"
+        ],
+        "source_headline": "Ross Shares Sink After Q3 Revenue Miss: Details",
+        "source_url": "https://www.benzinga.com/markets/earnings/26/11/63461051/ross-shares-sink-after-q3-revenue-miss-details",
+        "source_name": "Benzinga",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-19T21:38:41Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-20T17:10:35Z",
+        "updated_at": "2026-11-20T17:10:35Z",
+        "decay_at": "2026-11-21T09:38:41Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-22T21:59:01Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3103,
-    "live_count": 43,
+    "surfaced_total": 3105,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
