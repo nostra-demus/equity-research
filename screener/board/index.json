@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:37:30Z",
+  "generated_at": "2026-12-11T00:51:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-064",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-079",
+      "headline": "Verizon confirms billion-dollar takeover of rival",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/verizon-fidium-acquisition-array-spectrum-deal",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T00:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Verizon confirmed a billion-dollar acquisition of a rival company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Verizon confirmed a billion-dollar acquisition of a rival company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Verizon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -356,6 +405,153 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-086",
+      "headline": "SCHEDULE 13D - abrdn Income Credit Strategies Fund (0001503290) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1503290/000106299326006484/0001062993-26-006484-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-11T00:45:56Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Saba Capital Management filed a 13D indicating an activist stake in abrdn Income Credit Strategies Fund.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Saba Capital Management filed a 13D indicating an activist stake in abrdn Income Credit Strategies Fund.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "abrdn Income Credit Strategies Fund",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-085",
+      "headline": "SCHEDULE 13D - Saba Capital Management, L.P. (0001510281) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006484/0001062993-26-006484-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-11T00:45:56Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Saba Capital Management filed a 13D indicating an activist stake in abrdn Income Credit Strategies Fund.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Saba Capital Management filed a 13D indicating an activist stake in abrdn Income Credit Strategies Fund.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "abrdn Income Credit Strategies Fund",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-080",
+      "headline": "Ingenia Shares Plunge After Second Suitor Withdraws Takeover Bid",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-11/ingenia-shares-plunge-after-second-suitor-withdraws-takeover-bid",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T00:23:23Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Ingenia shares fell after a second suitor withdrew a takeover bid, removing potential acquisition premium.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Ingenia shares fell after a second suitor withdrew a takeover bid, removing potential acquisition premium.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ingenia",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-003",
       "headline": "Discovery brings in Rothschild to lob $1b bid for Ingenia’s holiday parks",
       "headline_en": null,
@@ -405,6 +601,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-093",
+      "headline": "OML: Removal from Official List",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.OML?key=2924-03173753-2A1716581",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T00:32:25Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Removal from the official list indicates a delisting event, which is a significant liquidity and status change for shareholders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Removal from the official list indicates a delisting event, which is a significant liquidity and status change for shareholders.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OML",
+          "ticker": "OML",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -757,6 +1002,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-100",
+      "headline": "Microsoft issues emergency fix for critical flaw under active attack",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/business/companies/microsoft-issues-emergency-fix-for-critical-flaw-under-active-attack-4250144",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T00:41:32Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Microsoft issued an emergency fix for a critical security flaw that is currently being exploited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Microsoft issued an emergency fix for a critical security flaw that is currently being exploited.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1700,285 +1994,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-050",
-      "headline": "Australian attorney general’s department hit by cyber-attack as Woolworths remains offline",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/technology/2026/dec/11/australia-cyber-attacks-attorney-general-department-hack-woolworths-offline",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T23:56:09Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Woolworths (Australian retailer) offline due to cyber-attack; material operational disruption affecting revenue and risk, but headline does not state duration, % of stores/revenue impacted, or recovery status.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "Woolworths (Australian retailer) offline due to cyber-attack; material operational disruption affecting revenue and risk, but headline does not state duration, % of stores/revenue impacted, or recovery status.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths Group Limited",
-          "ticker": "WOW",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-020",
-      "headline": "India-EU Free Trade Agreement Gets EU Council Approval, Signing Scheduled For Dec 16 In Brussels",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/india-eu-free-trade-agreement-gets-eu-council-approval-signing-scheduled-for-dec-16-in-brussels",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T06:58:49Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "EU Council approved India-EU FTA with signing scheduled Dec 16, 2026; tariff reductions and regulatory alignment will materially shift competitive and margin profiles across Indian export and import-competing sectors.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 79,
-      "triage_reason": "EU Council approved India-EU FTA with signing scheduled Dec 16, 2026; tariff reductions and regulatory alignment will materially shift competitive and margin profiles across Indian export and import-competing sectors.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector",
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-063",
-      "headline": "Seoul stocks open sharply lower on AI funding, rate hike fears",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261211001500320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:04:15Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Seoul stocks opened lower due to broader market concerns regarding AI funding and interest rate hikes.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "Seoul stocks opened lower due to broader market concerns regarding AI funding and interest rate hikes.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-028",
-      "headline": "European Lawmakers Reach Key Breakthrough on Digital Euro",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-10/european-lawmakers-reach-key-breakthrough-on-the-digital-euro",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T06:18:35Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "European lawmakers reached a breakthrough on the digital euro, a significant regulatory step for regional financial infrastructure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "European lawmakers reached a breakthrough on the digital euro, a significant regulatory step for regional financial infrastructure.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 1,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-029",
-      "headline": "Brokers rattle the tin for $485m gold player Black Cat",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/brokers-rattle-the-tin-for-485m-gold-hopeful-black-cat-20261210-p61lf1?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T06:14:58Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Black Cat Syndicate is raising $485 million in capital.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 76,
-      "triage_reason": "Black Cat Syndicate is raising $485 million in capital.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 1,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Black Cat Syndicate",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-054",
-      "headline": "Jensen Huang Ends Closed Door Testimony",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-10/balance-of-power-late-edition-12-10-2026-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T23:44:30Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "CEO testimony to Capitol Hill, likely on AI regulation or antitrust matters; regulatory or legal implications for NVIDIA uncertain from headline alone.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "CEO testimony to Capitol Hill, likely on AI regulation or antitrust matters; regulatory or legal implications for NVIDIA uncertain from headline alone.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 58,
-      "rank_factors": {
-        "materiality": 58,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NVIDIA",
-          "ticker": "NVDA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -293453,77 +293468,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b9a9e6885046",
-      "idea_version": "IDEAV-82c91348a5a05734",
-      "idea_version_started_at": "2026-12-09T15:13:56Z",
-      "ticker": "1818",
-      "company": "Zhaojin Mining",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Zhaojin Mining announced proposed registrations to issue up to RMB 12.0 billion in total corporate and renewable bonds, significantly increasing leverage and potential cost-of-capital risks.",
-      "why_now": "Official HKEX regulatory filing was posted on December 9, 2026, outlining the bond issuances and extraordinary general meeting.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c1f792e5adcc"
-      ],
-      "primary_source_event_id": "EVT-c1f792e5adcc",
-      "source_headlines": [
-        "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING"
-      ],
-      "source_headline": "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901213.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T12:43:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T15:13:56Z",
-      "updated_at": "2026-12-09T15:13:56Z",
-      "decay_at": "2026-12-11T00:43:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -295931,6 +295875,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-b9a9e6885046",
+      "idea_version": "IDEAV-82c91348a5a05734",
+      "idea_version_started_at": "2026-12-09T15:13:56Z",
+      "ticker": "1818",
+      "company": "Zhaojin Mining",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Zhaojin Mining announced proposed registrations to issue up to RMB 12.0 billion in total corporate and renewable bonds, significantly increasing leverage and potential cost-of-capital risks.",
+      "why_now": "Official HKEX regulatory filing was posted on December 9, 2026, outlining the bond issuances and extraordinary general meeting.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c1f792e5adcc"
+      ],
+      "primary_source_event_id": "EVT-c1f792e5adcc",
+      "source_headlines": [
+        "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING"
+      ],
+      "source_headline": "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901213.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T12:43:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T15:13:56Z",
+      "updated_at": "2026-12-09T15:13:56Z",
+      "decay_at": "2026-12-11T00:43:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-2d1a25035096",
       "idea_version": "IDEAV-bd68c7b6ecf1f423",
       "idea_version_started_at": "2026-12-09T13:46:17Z",
@@ -297888,9 +297903,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 498,
-    "hidden_count": 52,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 277,
@@ -297898,9 +297913,9 @@
         "hidden_count": 27
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -297919,6 +297934,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b9a9e6885046",
+        "idea_version": "IDEAV-82c91348a5a05734",
+        "idea_version_started_at": "2026-12-09T15:13:56Z",
+        "ticker": "1818",
+        "company": "Zhaojin Mining",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Zhaojin Mining announced proposed registrations to issue up to RMB 12.0 billion in total corporate and renewable bonds, significantly increasing leverage and potential cost-of-capital risks.",
+        "why_now": "Official HKEX regulatory filing was posted on December 9, 2026, outlining the bond issuances and extraordinary general meeting.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c1f792e5adcc"
+        ],
+        "primary_source_event_id": "EVT-c1f792e5adcc",
+        "source_headlines": [
+          "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING"
+        ],
+        "source_headline": "ZHAOJIN MINING (01818): PROPOSED APPOINTMENT OF EXECUTIVE DIRECTOR AND MAJOR TRANSACTIONS AND CONTINUING CONNECTED TRANSACTIONS RENEWAL OF FINANCIAL SERVICES AGREEMENTS AND PROPOSED REGISTRATION AND ISSUANCE OF CORPORATE BONDS OF NOT MORE THAN RMB7.0 BILLION IN THE PRC AND PROPOSED REGISTRATION AND ISSUANCE OF RENEWABLE CORPORATE BONDS OF NOT MORE THAN RMB5.0 BILLION IN THE PRC AND NOTICE OF 2026 THIRD EXTRAORDINARY GENERAL MEETING",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901213.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T12:43:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T15:13:56Z",
+        "updated_at": "2026-12-09T15:13:56Z",
+        "decay_at": "2026-12-11T00:43:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T00:43:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-14e8a146693a",
         "idea_version": "IDEAV-d9f12cfaaa667d89",
@@ -334919,85 +335008,12 @@
         "archived_at": "2026-11-22T22:20:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-9cc12e17f41c",
-        "idea_version": "IDEAV-20fa7469878a06c5",
-        "idea_version_started_at": "2026-11-20T17:10:35Z",
-        "ticker": "ROST",
-        "company": "Ross Stores",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a revenue miss in its Q3 results, indicating potential weakness in consumer discretionary spending or inventory management issues.",
-        "why_now": "The earnings miss was reported on November 19, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9196e6797c1b"
-        ],
-        "primary_source_event_id": "EVT-9196e6797c1b",
-        "source_headlines": [
-          "Ross Shares Sink After Q3 Revenue Miss: Details"
-        ],
-        "source_headline": "Ross Shares Sink After Q3 Revenue Miss: Details",
-        "source_url": "https://www.benzinga.com/markets/earnings/26/11/63461051/ross-shares-sink-after-q3-revenue-miss-details",
-        "source_name": "Benzinga",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T21:38:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T17:10:35Z",
-        "updated_at": "2026-11-20T17:10:35Z",
-        "decay_at": "2026-11-21T09:38:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T21:59:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3103,
-    "live_count": 44,
+    "live_count": 43,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335016,9 +335032,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 473,
-    "news_picked_today": 81,
-    "news_dropped_today": 308
+    "news_seen_today": 545,
+    "news_picked_today": 106,
+    "news_dropped_today": 355
   },
   "book_momentum": {
     "live_count": 8,
