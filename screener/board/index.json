@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T14:51:19Z",
+  "generated_at": "2026-12-11T14:57:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -1102,6 +1102,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-621",
+      "headline": "Reliance to Pay India $1.77 Billion to Settle Gas Dispute",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-11/reliance-to-pay-india-govt-1-77b-to-settle-kg-basin-case",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T06:40:47Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Reliance Industries will pay $1.77 billion to settle a long-standing gas dispute with the Indian government.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reliance Industries will pay $1.77 billion to settle a long-standing gas dispute with the Indian government.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 2,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reliance Industries",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-394",
       "headline": "Reliance and Centre settle KG basin gas migration case for ₹16,371 crore",
       "headline_en": null,
@@ -1923,55 +1972,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-152",
-      "headline": "Global-E Online Ltd. Announces Agreement to Acquire Starlinks Global for £52.7 million",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/global-e-online-ltd-announces-agreement-acquire-starlinks-global-ps527-million",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:38:39Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Global-E Online Ltd. is acquiring Starlinks Global for £52.7 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Global-E Online Ltd. is acquiring Starlinks Global for £52.7 million.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Global-E Online Ltd.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -336004,9 +336004,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 139294,
-    "news_picked_today": 1383,
-    "news_dropped_today": 13445
+    "news_seen_today": 139837,
+    "news_picked_today": 1408,
+    "news_dropped_today": 13516
   },
   "book_momentum": {
     "live_count": 8,
