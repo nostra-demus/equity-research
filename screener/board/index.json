@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T14:16:16Z",
+  "generated_at": "2026-12-11T14:22:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-403",
@@ -836,6 +836,115 @@
           "name": "Hyundai Motor Group",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-598",
+      "headline": "ADNOC Joins Saudi Aramco In Race For Stake In BPCL's ₹1.27 Lakh Crore Andhra Pradesh Refinery Project",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/adnoc-joins-saudi-aramco-in-race-for-stake-in-bpcls-127-lakh-crore-andhra-pradesh-refinery-project",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T07:47:25Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "ADNOC and Saudi Aramco are competing for a stake in BPCL's ₹1.27 lakh crore refinery project, a major capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ADNOC and Saudi Aramco are competing for a stake in BPCL's ₹1.27 lakh crore refinery project, a major capital investment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 2,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BPCL",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "ADNOC",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Saudi Aramco",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-599",
+      "headline": "Reliance Settles KG-D6 Gas Migration Dispute, To Pay Centre ₹16,371 Crore",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/reliance-settles-kg-d6-gas-migration-dispute-to-pay-centre-16371-crore",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T07:45:14Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Reliance Industries agreed to pay the government ₹16,371 crore to settle a long-standing gas migration dispute.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reliance Industries agreed to pay the government ₹16,371 crore to settle a long-standing gas migration dispute.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 2,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reliance Industries",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "mega",
@@ -1863,104 +1972,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-127",
-      "headline": "Ashford Hospitality Trust, Inc. Received NYSE Delisting Determination Notice and Transferred to OTC Market",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/ashford-hospitality-trust-inc-received-nyse-delisting-determination-notice-and-transferred",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:08:40Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Ashford Hospitality Trust received a delisting notice from the NYSE and is moving to the OTC market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ashford Hospitality Trust received a delisting notice from the NYSE and is moving to the OTC market.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ashford Hospitality Trust, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-079",
-      "headline": "Verizon confirms billion-dollar takeover of rival",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/retail/verizon-fidium-acquisition-array-spectrum-deal",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Verizon confirmed a billion-dollar acquisition of a rival company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Verizon confirmed a billion-dollar acquisition of a rival company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Verizon",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335993,9 +336004,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 136836,
-    "news_picked_today": 1291,
-    "news_dropped_today": 13009
+    "news_seen_today": 137534,
+    "news_picked_today": 1311,
+    "news_dropped_today": 13061
   },
   "book_momentum": {
     "live_count": 8,
