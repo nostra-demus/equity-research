@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-11T14:22:20Z",
+  "generated_at": "2026-12-11T14:29:23Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261211-601",
+      "headline": "JIAHUA STORES H (00602): VERY SUBSTANTIAL ACQUISITIONS AND CONNECTED TRANSACTIONS IN RELATION TO THE LONG TERM LEASE AGREEMENTS",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121101663.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T13:51:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Company announced very substantial acquisitions via long-term lease agreements.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company announced very substantial acquisitions via long-term lease agreements.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jiahua Stores",
+          "ticker": "00602",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261211-403",
       "headline": "WINOX (06838): Profit Warning",
@@ -1923,55 +1972,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-156",
-      "headline": "OceanPal Inc. Announces Non-Reliance on Prior Financial Statements and Restatement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/oceanpal-inc-announces-non-reliance-prior-financial-statements-and-restatement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:28:37Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "OceanPal Inc. announced non-reliance on prior financial statements and a restatement, indicating significant accounting risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "OceanPal Inc. announced non-reliance on prior financial statements and a restatement, indicating significant accounting risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OceanPal Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -336004,9 +336004,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 137534,
-    "news_picked_today": 1311,
-    "news_dropped_today": 13061
+    "news_seen_today": 138160,
+    "news_picked_today": 1325,
+    "news_dropped_today": 13143
   },
   "book_momentum": {
     "live_count": 8,
