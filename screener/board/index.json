@@ -1,6 +1,61 @@
 {
-  "generated_at": "2026-12-11T18:12:02Z",
+  "generated_at": "2026-12-11T18:18:12Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261211-767",
+      "headline": "ECA2026-932 - Information Regarding the Business Combination, Change of Control, Special Cash Dividend and Reverse Split of Fulcrum Therapeutics, Inc. (FULC) & Slate Medicines, Inc.",
+      "headline_en": null,
+      "url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-932",
+      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T23:00:10Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Fulcrum Therapeutics announced a business combination, special cash dividend, and reverse stock split.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Fulcrum Therapeutics announced a business combination, special cash dividend, and reverse stock split.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fulcrum Therapeutics, Inc.",
+          "ticker": "FULC",
+          "listing_country": "US"
+        },
+        {
+          "name": "Slate Medicines, Inc.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261211-757",
       "headline": "15-12G - Personalis, Inc. (0001527753) (Filer)",
@@ -1923,55 +1978,6 @@
         "recency": 4,
         "materiality_label_floor": 5,
         "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reliance",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-387",
-      "headline": "Reliance, Centre end KG-D6 gas dispute with ₹16,371 crore settlement",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/ril-centre-settle-2-8-billion-kg-d6-gas-migration-dispute-through-mediation-11796968315135.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:59:36Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Reliance and the Centre settle a KG-D6 gas dispute for ₹16,371 crore, resolving a significant financial and legal issue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reliance and the Centre settle a KG-D6 gas dispute for ₹16,371 crore, resolving a significant financial and legal issue.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -335601,9 +335607,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 144859,
-    "news_picked_today": 1785,
-    "news_dropped_today": 15439
+    "news_seen_today": 144976,
+    "news_picked_today": 1797,
+    "news_dropped_today": 15544
   },
   "book_momentum": {
     "live_count": 8,
