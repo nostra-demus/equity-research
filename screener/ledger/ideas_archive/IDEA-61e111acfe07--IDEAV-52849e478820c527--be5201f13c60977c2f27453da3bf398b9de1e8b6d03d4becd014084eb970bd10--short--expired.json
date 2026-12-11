@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-19T15:14:32Z",
+  "archived_at": "2026-12-11T00:17:27Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-0e86fc174ccf",
-    "idea_version": "IDEAV-11825d05875dbe11",
-    "idea_version_started_at": "2026-11-14T11:25:40Z",
-    "ticker": "PATANJALI",
-    "company": "Patanjali Foods",
-    "exchange": "NSE",
+    "idea_id": "IDEA-61e111acfe07",
+    "idea_version": "IDEAV-52849e478820c527",
+    "idea_version_started_at": "2026-12-08T00:08:53Z",
+    "ticker": "VTLE",
+    "company": "Vital Energy",
+    "exchange": "NYSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The company reported a 19% decline in quarterly profit despite revenue growth, indicating significant margin compression and operational inefficiency.",
-    "why_now": "The Q2 earnings results were released on November 14, 2026, highlighting immediate pressure on profitability.",
-    "conviction": 65,
+    "reason": "The market reacted negatively to the $2 billion shale asset acquisition, likely due to concerns over dilution, leverage, or the valuation of the acquired assets.",
+    "why_now": "The 36% price drop occurred on December 7, 2026, following the deal announcement.",
+    "conviction": 70,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 20,
+      "impact": 21,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -48,31 +49,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "room",
+    "priced_in": "priced",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-753d4e631f22"
+      "EVT-5977248b91db"
     ],
-    "primary_source_event_id": "EVT-753d4e631f22",
+    "primary_source_event_id": "EVT-5977248b91db",
     "source_headlines": [
-      "Patanjali Foods Q2 Results: Profit Falls 19% To Rs 420 Crore Despite 16% Revenue Growth"
+      "Stock Crash: Texas-based driller sinks 36% after $2 billion shale assets deal"
     ],
-    "source_headline": "Patanjali Foods Q2 Results: Profit Falls 19% To Rs 420 Crore Despite 16% Revenue Growth",
-    "source_url": "https://www.ndtvprofit.com/markets/patanjali-foods-q2-results-profit-falls-19-to-rs-420-crore-despite-16-revenue-growth-12326157#publisher=newsstand",
-    "source_name": "NDTV Profit",
+    "source_headline": "Stock Crash: Texas-based driller sinks 36% after $2 billion shale assets deal",
+    "source_url": "https://www.cnbctv18.com/market/stock-crash-2-billion-dollar-deal-sinks-texas-based-driller-stock-by-36-percent-in-a-session-20050099.htm",
+    "source_name": "CNBC-TV18",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-14T09:57:19Z",
+    "newest_source_at": "2026-12-07T23:52:02Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-14T11:25:40Z",
-    "updated_at": "2026-11-14T11:25:40Z",
-    "decay_at": "2026-11-15T21:57:19Z",
+    "surfaced_at": "2026-12-08T00:08:53Z",
+    "updated_at": "2026-12-08T00:08:53Z",
+    "decay_at": "2026-12-09T11:52:02Z",
     "status": "live",
     "promoted_signal_id": null
   }
