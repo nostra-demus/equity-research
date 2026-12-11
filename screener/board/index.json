@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:20:32Z",
+  "generated_at": "2026-12-11T04:26:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -1077,6 +1077,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-279",
+      "headline": "OYO IPO Allotment Live Updates: OYO's Rs 3,350 crore IPO set to hit D-Street. Check price band, valuation and other key details",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/live-blog/oyo-ipo-allotment-status-live-updates-prism-oyo-ipo-subscription-price-band-listing-date-etmarkets-latest-news/liveblog/136641894.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T03:23:22Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "OYO is launching a 3,350 crore INR IPO, a major liquidity event for the Indian hospitality sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "OYO is launching a 3,350 crore INR IPO, a major liquidity event for the Indian hospitality sector.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OYO",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-252",
       "headline": "CIXI SO B2912-R (85536): PUBLICATION OF OFFERING CIRCULAR ON THE STOCK EXCHANGE OF HONG KONG LIMITED - CNY1,072,000,000 2.40 PER CENT. SUSTAINABLE BONDS DUE 2029 ISSUED BY CIXI STATE-OWNED ASSETS INVESTMENT HOLDING CO., LTD.",
       "headline_en": null,
@@ -1273,6 +1322,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-261",
+      "headline": "KINTOR PHARMA-B (09939): VOLUNTARY ANNOUNCEMENT - THE COMPANY HAS BEEN GRANTED THE DRUG MANUFACTURING LICENSE BY THE JIANGSU MEDICAL PRODUCTS ADMINISTRATION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100275.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T04:07:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Kintor Pharma has been granted a drug manufacturing license by the Jiangsu Medical Products Administration, a key step toward commercialization.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Kintor Pharma has been granted a drug manufacturing license by the Jiangsu Medical Products Administration, a key step toward commercialization.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kintor Pharmaceutical Ltd",
+          "ticker": "09939",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1876,104 +1975,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-071",
-      "headline": "BAE Lands $5 Billion Contract to Support UK Typhoon Fighters",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-11/bae-lands-3-85-billion-contract-to-support-uk-typhoon-fighters",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:01:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "BAE Systems wins $5 billion UK Ministry of Defence contract to support Typhoon fighter fleet, material to order book and forward revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "BAE Systems wins $5 billion UK Ministry of Defence contract to support Typhoon fighter fleet, material to order book and forward revenue.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BAE Systems",
-          "ticker": "BA",
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-189",
-      "headline": "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/dixon-technologies-stock-in-focus-macquarie-cuts-target-amid-lower-smartphone-volume-vivo-production-delay-12447963#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:10:17Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Macquarie cut the price target for Dixon Technologies due to production delays and lower volumes.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Macquarie cut the price target for Dixon Technologies due to production delays and lower volumes.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dixon Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335428,9 +335429,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2093,
-    "news_picked_today": 351,
-    "news_dropped_today": 1363
+    "news_seen_today": 2326,
+    "news_picked_today": 373,
+    "news_dropped_today": 1574
   },
   "book_momentum": {
     "live_count": 8,
