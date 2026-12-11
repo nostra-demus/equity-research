@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T01:03:05Z",
+  "generated_at": "2026-12-11T01:10:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-064",
@@ -1154,6 +1154,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-126",
+      "headline": "Huang vows to tighten control of Nvidia chips to fight smuggling",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/11/companies/nvidia-chip-curbs-smuggling/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T00:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Nvidia is tightening export controls to prevent chip smuggling, impacting supply chain compliance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Nvidia is tightening export controls to prevent chip smuggling, impacting supply chain compliance.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-100",
       "headline": "Microsoft issues emergency fix for critical flaw under active attack",
       "headline_en": null,
@@ -1939,60 +1988,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-013",
-      "headline": "Chemist Warehouse takes website down, Bunnings breached",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/retail/chemist-warehouse-takes-website-down-to-beef-up-security-20261210-p61lio?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T07:00:58Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Chemist Warehouse and Bunnings have suffered a cybersecurity breach, forcing website takedowns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Chemist Warehouse and Bunnings have suffered a cybersecurity breach, forcing website takedowns.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Chemist Warehouse",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Bunnings",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -334818,9 +334813,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 601,
-    "news_picked_today": 118,
-    "news_dropped_today": 399
+    "news_seen_today": 692,
+    "news_picked_today": 138,
+    "news_dropped_today": 470
   },
   "book_momentum": {
     "live_count": 8,
