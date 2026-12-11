@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:05:48Z",
+  "generated_at": "2026-12-11T08:13:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-358",
@@ -291,6 +291,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-383",
+      "headline": "Reliance to pay ₹16,371 cr to settle KG-D6 gas migration dispute with Govt",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/variety/reliance-to-pay-rs-16371-cr-to-settle-kg-d6-gas-migration-dispute-with-govt/article71803051.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T07:25:01Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Reliance Industries will pay ₹16,371 crore to settle a long-standing gas migration dispute with the Indian government.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Reliance Industries will pay ₹16,371 crore to settle a long-standing gas migration dispute with the Indian government.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reliance Industries",
+          "ticker": "RELIANCE",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1472,6 +1522,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-384",
+      "headline": "Carborundum Universal, Infineon to set up $141 million silicon carbide fab in India",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/carborundum-universal-to-invest-141-millionto-build-silicon-carbide-fabrication-in-india/article71800933.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T07:40:18Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Carborundum Universal and Infineon are partnering to establish a $141 million silicon carbide fab in India.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Carborundum Universal and Infineon are partnering to establish a $141 million silicon carbide fab in India.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Carborundum Universal",
+          "ticker": "CARBORUNIV",
+          "listing_country": "IN"
+        },
+        {
+          "name": "Infineon Technologies",
+          "ticker": "IFX",
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-293",
       "headline": "US House votes again to end war on Iran, with support of four Republicans",
       "headline_en": null,
@@ -1662,6 +1767,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-370",
+      "headline": "CWY: Becoming a substantial holder from MUFG",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CWY?key=2924-03173966-3A708868",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T07:42:56Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "MUFG has disclosed a substantial shareholding in Cleanaway Waste Management, indicating institutional interest.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "MUFG has disclosed a substantial shareholding in Cleanaway Waste Management, indicating institutional interest.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cleanaway Waste Management",
+          "ticker": "CWY",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-304",
       "headline": "I-CONTROL (01402): TRADING HALT",
       "headline_en": null,
@@ -1804,153 +1958,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-252",
-      "headline": "CIXI SO B2912-R (85536): PUBLICATION OF OFFERING CIRCULAR ON THE STOCK EXCHANGE OF HONG KONG LIMITED - CNY1,072,000,000 2.40 PER CENT. SUSTAINABLE BONDS DUE 2029 ISSUED BY CIXI STATE-OWNED ASSETS INVESTMENT HOLDING CO., LTD.",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100249.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-11T04:01:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Cixi State-Owned Assets Investment Holding Co. issued CNY 1.072 billion in sustainable bonds.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Cixi State-Owned Assets Investment Holding Co. issued CNY 1.072 billion in sustainable bonds.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cixi State-Owned Assets Investment Holding Co., Ltd.",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-329",
-      "headline": "Ananya Birla-Led Svatantra Microfin Eyes ₹2,115 Crore IPO, Public Issue Opens December 16 At ₹104-110 Per Share",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/ananya-birla-led-svatantra-microfin-eyes-2115-crore-ipo-public-issue-opens-december-16-at-104-110-per-share",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:25:18Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Svatantra Microfin is launching an IPO to raise Rs 2,115 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Svatantra Microfin is launching an IPO to raise Rs 2,115 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Svatantra Microfin",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-330",
-      "headline": "Silverton Industries Sets Stage For ₹425 Crore IPO, Public Issue Opens On December 16 At ₹68-72 Per Share",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/silverton-industries-sets-stage-for-425-crore-ipo-public-issue-opens-on-december-16-at-68-72-per-share",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:19:13Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Silverton Industries is launching an IPO to raise Rs 425 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Silverton Industries is launching an IPO to raise Rs 425 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Silverton Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335980,9 +335987,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 19577,
-    "news_picked_today": 585,
-    "news_dropped_today": 6155
+    "news_seen_today": 20077,
+    "news_picked_today": 619,
+    "news_dropped_today": 6481
   },
   "book_momentum": {
     "live_count": 8,
