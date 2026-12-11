@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:14:52Z",
+  "generated_at": "2026-12-11T03:24:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -1589,6 +1589,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-228",
+      "headline": "IAMGOLD ANNOUNCES RESULTS OF CÔTÉ GOLD TECHNICAL REPORT: MINERAL RESERVES UP 93% TO 13.6 MOZ, MINE LIFE EXTENDED TO 35 YEARS",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/iamgold-announces-results-cote-gold-technical-report-mineral-reserves-93-136-moz-mine-life",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T02:38:42Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "The company reported a 93% increase in mineral reserves to 13.6 Moz and extended mine life to 35 years.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "The company reported a 93% increase in mineral reserves to 13.6 Moz and extended mine life to 35 years.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IAMGOLD",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-217",
       "headline": "UMH Properties, Inc. Amends Unsecured Revolving Credit Agreement, Expanding Its Lending Group and Increasing Capacity",
       "headline_en": null,
@@ -1928,55 +1977,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-051",
-      "headline": "BAE wins 10-year, £3.85 billion contract to sustain UK’s Typhoon fleet",
-      "headline_en": null,
-      "url": "https://www.defensenews.com/global/europe/2026/12/10/bae-wins-10-year-3-85-billion-contract-to-sustain-uks-typhoon-fleet/",
-      "source_name": "Defense News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:01:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "BAE Systems wins confirmed 10-year, £3.85 billion contract to sustain UK Typhoon fleet, directly boosting revenue, backlog, and cash flow.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "BAE Systems wins confirmed 10-year, £3.85 billion contract to sustain UK Typhoon fleet, directly boosting revenue, backlog, and cash flow.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BAE Systems",
-          "ticker": "BAE",
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335292,9 +335292,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1306,
-    "news_picked_today": 281,
-    "news_dropped_today": 941
+    "news_seen_today": 1341,
+    "news_picked_today": 298,
+    "news_dropped_today": 959
   },
   "book_momentum": {
     "live_count": 8,
