@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:53:40Z",
+  "generated_at": "2026-12-11T18:12:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-757",
@@ -438,6 +438,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-766",
+      "headline": "$477M Stellantis deal buys time for Brampton, Ont., plant — but no guarantee of new vehicles",
+      "headline_en": null,
+      "url": "https://www.cbc.ca/news/business/stellantis-brampton-deal-reaction-9.7457676?cmp=rss",
+      "source_name": "CBC — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T17:57:27Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Stellantis is investing $477 million in its Brampton plant to secure its future operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Stellantis is investing $477 million in its Brampton plant to secure its future operations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Stellantis",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1941,55 +1990,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-322",
-      "headline": "Carborundum Universal shares soar 15% on ₹1,200-cr Infineon deal, high volume: Should you buy Murugappa Group stock?",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/carborundum-universal-shares-soar-15-on-rs-1-200-cr-infineon-deal-high-volume-should-you-buy-murugappa-group-stock-11796966949346.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:43:18Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Carborundum Universal secured a major contract worth ₹1,200 crore with Infineon, significantly impacting revenue expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Carborundum Universal secured a major contract worth ₹1,200 crore with Infineon, significantly impacting revenue expectations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Carborundum Universal",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335601,9 +335601,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 144667,
-    "news_picked_today": 1770,
-    "news_dropped_today": 15262
+    "news_seen_today": 144859,
+    "news_picked_today": 1785,
+    "news_dropped_today": 15439
   },
   "book_momentum": {
     "live_count": 8,
