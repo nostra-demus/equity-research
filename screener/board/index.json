@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T15:26:32Z",
+  "generated_at": "2026-12-11T15:34:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -389,6 +389,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-657",
+      "headline": "O2 owner eyes $20bn stock market flotation",
+      "headline_en": null,
+      "url": "https://www.cityam.com/o2-owner-eyes-20bn-stock-market-flotation/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T15:03:17Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Telefonica is reportedly planning a $20 billion IPO for its O2 unit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Telefonica is reportedly planning a $20 billion IPO for its O2 unit.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Telefonica",
+          "ticker": null,
+          "listing_country": "ES"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1924,55 +1973,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-207",
-      "headline": "SK hynix to build memory chip packaging plant in Malaysia",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10966733",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:36:08Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "SK hynix announced a new memory chip packaging plant in Malaysia, representing a major capital investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SK hynix announced a new memory chip packaging plant in Malaysia, representing a major capital investment.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -293447,78 +293447,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a05f7ca52713",
-      "idea_version": "IDEAV-00aa93e001c7dafa",
-      "idea_version_started_at": "2026-12-10T04:24:24Z",
-      "ticker": "4280",
-      "company": "Kingdom Holding Co.",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Asset sale of a 4% stake in Four Seasons for SAR 1.7bn generates substantial cash liquidity.",
-      "why_now": "Announced on December 10, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e306056e64da"
-      ],
-      "primary_source_event_id": "EVT-e306056e64da",
-      "source_headlines": [
-        "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn"
-      ],
-      "source_headline": "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn",
-      "source_url": "https://english.mubasher.info/news/21592129/Kingdom-Holding-sells-4-stake-in-Four-Seasons-for-SAR-1-7bn",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T03:30:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T04:24:24Z",
-      "updated_at": "2026-12-10T04:24:24Z",
-      "decay_at": "2026-12-11T15:30:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-08de7f688d2b",
       "idea_version": "IDEAV-02290525e5febf1c",
       "idea_version_started_at": "2026-12-11T05:55:23Z",
@@ -296353,6 +296281,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-a05f7ca52713",
+      "idea_version": "IDEAV-00aa93e001c7dafa",
+      "idea_version_started_at": "2026-12-10T04:24:24Z",
+      "ticker": "4280",
+      "company": "Kingdom Holding Co.",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Asset sale of a 4% stake in Four Seasons for SAR 1.7bn generates substantial cash liquidity.",
+      "why_now": "Announced on December 10, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e306056e64da"
+      ],
+      "primary_source_event_id": "EVT-e306056e64da",
+      "source_headlines": [
+        "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn"
+      ],
+      "source_headline": "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn",
+      "source_url": "https://english.mubasher.info/news/21592129/Kingdom-Holding-sells-4-stake-in-Four-Seasons-for-SAR-1-7bn",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T03:30:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T04:24:24Z",
+      "updated_at": "2026-12-10T04:24:24Z",
+      "decay_at": "2026-12-11T15:30:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-fbd2ba9846b5",
       "idea_version": "IDEAV-e8833d1e2e07ebb8",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -298596,14 +298596,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 498,
-    "hidden_count": 61,
+    "hidden_count": 62,
     "side_counts": {
       "long": {
-        "total_count": 282,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 33
       },
       "short": {
         "total_count": 279,
@@ -298627,6 +298627,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a05f7ca52713",
+        "idea_version": "IDEAV-00aa93e001c7dafa",
+        "idea_version_started_at": "2026-12-10T04:24:24Z",
+        "ticker": "4280",
+        "company": "Kingdom Holding Co.",
+        "exchange": null,
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Asset sale of a 4% stake in Four Seasons for SAR 1.7bn generates substantial cash liquidity.",
+        "why_now": "Announced on December 10, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e306056e64da"
+        ],
+        "primary_source_event_id": "EVT-e306056e64da",
+        "source_headlines": [
+          "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn"
+        ],
+        "source_headline": "Kingdom Holding sells 4% stake in Four Seasons for SAR 1.7bn",
+        "source_url": "https://english.mubasher.info/news/21592129/Kingdom-Holding-sells-4-stake-in-Four-Seasons-for-SAR-1-7bn",
+        "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T03:30:54Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T04:24:24Z",
+        "updated_at": "2026-12-10T04:24:24Z",
+        "decay_at": "2026-12-11T15:30:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T15:30:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fbd2ba9846b5",
         "idea_version": "IDEAV-e8833d1e2e07ebb8",
@@ -332811,80 +332886,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-52c1133413b1",
-        "idea_version": "IDEAV-3bfb2c9af42fec34",
-        "idea_version_started_at": "2026-11-23T01:16:13Z",
-        "ticker": "00013",
-        "company": "HUTCHMED",
-        "exchange": null,
-        "direction": "long",
-        "pair_with": null,
-        "reason": "HUTCHMED has initiated a Phase III trial for Ranosidenib (HMPL-306) in China, which could significantly increase its addressable market and potential revenue if successful.",
-        "why_now": "The Phase III trial initiation was announced on November 23, 2026, marking a key development milestone.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1919dc7cdb3a"
-        ],
-        "primary_source_event_id": "EVT-1919dc7cdb3a",
-        "source_headlines": [
-          "HUTCHMED (00013): VOLUNTARY ANNOUNCEMENT - HUTCHMED Initiates RANOVA Phase III Trial of Ranosidenib (HMPL-306) in Patients with IDH-Mutated Glioma in China"
-        ],
-        "source_headline": "HUTCHMED (00013): VOLUNTARY ANNOUNCEMENT - HUTCHMED Initiates RANOVA Phase III Trial of Ranosidenib (HMPL-306) in Patients with IDH-Mutated Glioma in China",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300113.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 91,
-        "newest_source_at": "2026-11-23T00:01:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T01:16:13Z",
-        "updated_at": "2026-11-23T01:16:13Z",
-        "decay_at": "2026-11-24T12:01:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T00:10:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-380e22d36d53",
         "idea_version": "IDEAV-8df049924daf4765",
         "idea_version_started_at": "2026-11-22T21:58:56Z",
@@ -335705,7 +335706,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3127,
-    "live_count": 45,
+    "live_count": 44,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335724,9 +335725,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 141031,
-    "news_picked_today": 1484,
-    "news_dropped_today": 13872
+    "news_seen_today": 141267,
+    "news_picked_today": 1496,
+    "news_dropped_today": 13908
   },
   "book_momentum": {
     "live_count": 8,
