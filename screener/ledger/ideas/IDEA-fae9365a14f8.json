@@ -1,25 +1,25 @@
 {
   "idea_id": "IDEA-fae9365a14f8",
-  "idea_version": "IDEAV-28f21df811b9a3dd",
-  "idea_version_started_at": "2026-12-10T05:58:24Z",
+  "idea_version": "IDEAV-573faf0c8e916942",
+  "idea_version_started_at": "2026-12-11T14:58:01Z",
   "ticker": "SPICEJET",
   "company": "SpiceJet",
-  "exchange": "NSE",
+  "exchange": "BSE",
   "ticker_verified": false,
   "listing_verified": false,
   "liquidity_verified": false,
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "BSE suspended trading for failure to submit June quarter results while the regulator probed the airline and asked it to refrain from new bookings, directly cutting revenue visibility and raising distress risk.",
-  "why_now": "Suspension and probe reported 2026-12-10, a live dislocation on resumption of trading.",
-  "conviction": 58,
+  "reason": "The airline faces severe liquidity constraints and potential trading suspension, which threatens its ability to raise the 55 billion rupees required for operational survival.",
+  "why_now": "The company is currently in a legal battle with the SAT regarding a BSE trading suspension that it claims would be a death knell for its capital infusion plans.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 21,
+    "impact": 19,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "price and market expectations",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -44,26 +43,26 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "unknown",
-  "thesis_type": "company_specific",
+  "priced_in": "room",
+  "thesis_type": "balance_sheet_survival",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-0c7656ed9a64",
-    "EVT-01590df65239",
-    "EVT-93a9098151f2"
+    "EVT-a09045745ee8",
+    "EVT-7b8654643a53",
+    "EVT-3cf8ad4f1964"
   ],
-  "primary_source_event_id": "EVT-0c7656ed9a64",
+  "primary_source_event_id": "EVT-a09045745ee8",
   "source_headlines": [
-    "SpiceJet Shares Suspended From Trading On BSE Over Failure To Submit June Quarter Results",
-    "SpiceJet Probed by Regulator, Asked to Refrain From New Bookings",
-    "BSE suspends trading in SpiceJet stock"
+    "Sebi investigating SpiceJet over disclosure violations; airline says 'revival depends on' raising Rs 55 billion",
+    "SpiceJet Warns BSE Trading Suspension Could Jeopardise ₹2,000 Crore Capital Infusion In SAT Hearing",
+    "SpiceJet calls BSE trading suspension a ‘death knell’, moves SAT"
   ],
-  "source_headline": "SpiceJet Shares Suspended From Trading On BSE Over Failure To Submit June Quarter Results",
-  "source_url": "https://www.freepressjournal.in/business/spicejet-shares-suspended-from-trading-on-bse-over-failure-to-submit-june-quarter-results",
-  "source_name": "Free Press Journal",
+  "source_headline": "Sebi investigating SpiceJet over disclosure violations; airline says 'revival depends on' raising Rs 55 billion",
+  "source_url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/sebi-investigating-spicejet-over-disclosure-violations-airline-says-revival-depends-on-raising-rs-55-billion/articleshow/136645877.cms",
+  "source_name": "The Economic Times",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-10T05:19:18Z",
+  "newest_source_at": "2026-12-11T12:30:21Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -71,8 +70,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-04T14:09:21Z",
-  "updated_at": "2026-12-10T05:58:24Z",
-  "decay_at": "2026-12-11T17:19:18Z",
+  "updated_at": "2026-12-11T14:58:01Z",
+  "decay_at": "2026-12-13T00:30:21Z",
   "status": "live",
   "promoted_signal_id": null
 }
