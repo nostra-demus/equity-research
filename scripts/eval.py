@@ -342,6 +342,10 @@ from verify_evidence_checks import AZ_DATE, eval_az_contradiction_sweep
 # Check BM (verify-evidence verdict floor) lives in the same module, for the same two callers (this
 # harness + the live /research:full Step 10B.2 F30 stamp). See the BM_DATE comment block there.
 from verify_evidence_checks import BM_DATE, eval_bm_verdict_floor
+# Check BS (verify-evidence Section C2 claim-fidelity-sweep presence gate) is AZ's exact sibling in the same
+# module, for the same two callers. AZ gates contradiction_checks[]; BS gates fidelity_checks[]. See the
+# BS_DATE comment block there for the full rationale and why BM's severity-floor does NOT already cover it.
+from verify_evidence_checks import BS_DATE, eval_bs_fidelity_sweep
 
 # ── Check Y (§11 data-sufficiency cap) — module-level so `eval.py selftest` can drive it ──
 # CLAUDE.md §11 / synthesizer.md Rating Cap Rules: data_sufficiency_score < 30 → the decision MUST be the
@@ -865,6 +869,26 @@ if scope=="selftest":
         got=AZ(dt_,rep_); ok=(got==exp)
         if not ok: bad+=1
         print(f"  [{'ok' if ok else 'XX'}] AZ({dt_!r},{rep_!r}) -> {got}"+("" if ok else f"  EXPECTED {exp}"))
+    # check BS — verify-evidence Section C2 schema-presence gate (AZ's sibling); drive the date gate + the
+    # report-shape branches exactly as AZ, but on fidelity_checks[] instead of contradiction_checks[].
+    BS=eval_bs_fidelity_sweep
+    bscases=[  # (decision_date, verification_report-or-None, expect: "pass"|"fail"|"na")
+        ("2026-12-11",{"fidelity_checks":[]},"pass"),
+        ("2026-12-11",{"fidelity_checks":[{"break_type":"qualifier_dropped","severity":"high"}]},"pass"),
+        ("2026-12-11",{"verdict":"Clean","contradiction_checks":[]},"fail"),  # C3 present but C2 omitted — the exact hole BS closes
+        ("2026-12-12",{"verdict":"Clean"},"fail"),            # report exists but omits fidelity_checks
+        ("2026-12-11",None,"na"),                             # no report — existence itself gated by check O
+        ("2026-12-10",{"fidelity_checks":[]},"na"),           # predates BS_DATE
+        ("not-a-date",{"fidelity_checks":[]},"na"),
+        (None,{"fidelity_checks":[]},"na"),
+        ("2026-12-11",[],"fail"),                             # non-dict report (list) — must fail gracefully, not crash
+        ("2026-12-11","not-a-dict","fail"),                   # non-dict report (string) — must fail gracefully, not crash
+        ("2026-12-11",False,"fail"),                          # caller's "exists but is not readable JSON" sentinel — never N/A
+    ]
+    for dt_,rep_,exp in bscases:
+        got=BS(dt_,rep_); ok=(got==exp)
+        if not ok: bad+=1
+        print(f"  [{'ok' if ok else 'XX'}] BS({dt_!r},{rep_!r}) -> {got}"+("" if ok else f"  EXPECTED {exp}"))
     # check BM — verify-evidence verdict floor (verify-evidence.md §5). Expected values pinned to §5's own
     # wording ("Material issues — a high flag"; "Clean — ... math ties, anchors agree"), not to code output.
     BM=eval_bm_verdict_floor
@@ -4440,7 +4464,7 @@ if scope=="selftest":
         _ok = _got == _want
         print(f"  [{'ok' if _ok else 'XX'}] {_nm}")
         if not _ok: bad += 1
-    print(("SELFTEST PASS" if not bad else f"SELFTEST FAIL ({bad} case(s))")+f" — {len(cases)} check-W + {len(xcases)} check-X + {len(aycases)} check-AY + {len(azcases)} check-AZ + {len(bmcases)} check-BM + {len(ycases)} check-Y + {len(zcases)} check-Z + {len(t2cases)} check-T2 + {len(t3cases)} check-T3 + {len(t4cases)} check-T4 + {len(aacases)} check-AA + {len(evcases)} AA-extractor + {len(abcases)} check-AB + {len(accases)} check-AC + {len(adcases)} check-AD + {len(aecases)} check-AE + {len(afcases)} check-AF + {len(aqcases)} check-AQ + {len(agcases)+len(agci_cases)} check-AG + {len(ahcases)} check-AH + {len(aicases)} check-AI + {len(ajcases)} check-AJ + {len(akcases)} check-AK + {len(ancases)+len(angatecases)} check-AN + {len(amcases)} check-AM + {len(arcases)} check-AR + {len(aocases)} check-AO + {len(ascases)} check-AS + {len(awcases)} check-AW + {len(bacases)} check-BA + {len(bbcases)} check-BB + {len(becases)} check-BE + {len(atcases)} check-AT + {len(aucases)} check-AU + {len(avcases)} check-AV + {len(bccases)} check-BC + {len(bdcases)} check-BD + {len(axcases)} check-AX cases + AP lever-sidecar (module selftest)")
+    print(("SELFTEST PASS" if not bad else f"SELFTEST FAIL ({bad} case(s))")+f" — {len(cases)} check-W + {len(xcases)} check-X + {len(aycases)} check-AY + {len(azcases)} check-AZ + {len(bscases)} check-BS + {len(bmcases)} check-BM + {len(ycases)} check-Y + {len(zcases)} check-Z + {len(t2cases)} check-T2 + {len(t3cases)} check-T3 + {len(t4cases)} check-T4 + {len(aacases)} check-AA + {len(evcases)} AA-extractor + {len(abcases)} check-AB + {len(accases)} check-AC + {len(adcases)} check-AD + {len(aecases)} check-AE + {len(afcases)} check-AF + {len(aqcases)} check-AQ + {len(agcases)+len(agci_cases)} check-AG + {len(ahcases)} check-AH + {len(aicases)} check-AI + {len(ajcases)} check-AJ + {len(akcases)} check-AK + {len(ancases)+len(angatecases)} check-AN + {len(amcases)} check-AM + {len(arcases)} check-AR + {len(aocases)} check-AO + {len(ascases)} check-AS + {len(awcases)} check-AW + {len(bacases)} check-BA + {len(bbcases)} check-BB + {len(becases)} check-BE + {len(atcases)} check-AT + {len(aucases)} check-AU + {len(avcases)} check-AV + {len(bccases)} check-BC + {len(bdcases)} check-BD + {len(axcases)} check-AX cases + AP lever-sidecar (module selftest)")
     sys.exit(0 if not bad else 1)
 
 runs=sorted(glob.glob("analyses/*/decision_record.json"))
@@ -4991,6 +5015,22 @@ for drp in runs:
     else:
         add("BM_verify_verdict_floor", True, f"N/A (decision_date {ddte!r} predates BM_DATE {BM_DATE!r}, or no readable verification_report.json)", na=True)
         bmresult = None if isinstance(_az_report, dict) and isdate(ddte) else "na"
+    # BS verify-evidence Section C2 schema presence (forward-looking; landing 2026-12-11) — AZ's exact sibling:
+    # any run whose verification_report.json exists must carry fidelity_checks[] (the §3 claim-fidelity sweep),
+    # so a future verify-evidence run cannot silently omit it. Reuses AZ's parse of the latest report. BM reads
+    # fidelity_checks[] for the verdict floor but tolerates its absence, so without this gate an omitted (not
+    # failed) Section C2 shipped a "Clean" conviction thesis unflagged. See the BS_DATE / eval_bs_fidelity_sweep
+    # comment block in scripts/verify_evidence_checks.py for the full rationale.
+    _bsresult = eval_bs_fidelity_sweep(ddte, _az_report)
+    if _bsresult=="fail":
+        add("BS_fidelity_sweep", False,
+            f"{os.path.basename(_az_vp)} is not readable JSON — Section C2 (the §3 claim-fidelity sweep) cannot be verified"
+            if _az_unreadable else
+            f"{os.path.basename(_az_vp)} has no 'fidelity_checks' array — Section C2 (the §3 claim-fidelity sweep) was not run or was omitted")
+    elif _bsresult=="pass":
+        add("BS_fidelity_sweep", True, f"fidelity_checks present ({len(_az_report.get('fidelity_checks') or [])} finding(s)) in {os.path.basename(_az_vp)}")
+    else:
+        add("BS_fidelity_sweep", True, f"N/A (decision_date {ddte!r} predates BS_DATE {BS_DATE!r}, or no verification_report.json)", na=True)
     # BA HARD GATE 11 kill-criteria trigger-test schema presence (forward-looking; landing 2026-08-22).
     # See the BA_DATE / eval_ba_kill_criteria_trigger_test comment block near AW_kill_criteria_overdue
     # for the full rationale. Basket-independent, like AY/AZ: any run whose kill_criteria[] is non-empty
@@ -5883,6 +5923,8 @@ FRAMEWORK_CONTRACTS["scripts/eval.py"] += [
     # suite would still report PASS — the exact hole this self-anchor exists to close.
     "check_az_governance_flag_cap_correspondence", "_az_slice", "_az_table_keys", "_az_row_first_cell", "azfails",
     "eval_bm_verdict_floor", "BM_verify_verdict_floor", "BM_DATE", "bmcases",
+    # BS — verify-evidence Section C2 fidelity-sweep presence gate (AZ's sibling); detector + selftest + live wiring.
+    "eval_bs_fidelity_sweep", "BS_fidelity_sweep", "BS_DATE", "bscases",
     # BK — HARD GATE 11 on numeric forecast_ledger rows; detector + live wiring + authoring contract.
     "BK_forecast_trigger_test", "eval_bk_forecast_trigger_test", "bkcases",
     # BP — forecast confirmation/falsification bars must meet (no dead zone); detector + live wiring + authoring contract.
@@ -5896,6 +5938,12 @@ FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bm_verdict_fl
 FRAMEWORK_CONTRACTS.setdefault("scripts/verify_evidence_checks.py", []).extend(
     ["BM_DATE", "bm_verdict_floor_violations", "eval_bm_verdict_floor", "_BM_SEVERITY_ARRAYS"])
 FRAMEWORK_CONTRACTS.setdefault(".claude/commands/research/verify-evidence.md", []).append("check BM")
+# Check BS's live wiring (the Step 10B.2 stamp) + its detection module + its doctrine source (verify-evidence.md
+# Section C2) — deleting any one would leave the eval row green while the pre-publish gate silently stopped
+# confirming the §3 claim-fidelity sweep was run.
+FRAMEWORK_CONTRACTS[".claude/commands/research/full.md"] += ["eval_bs_fidelity_sweep(_live_date", "bs_reason"]
+FRAMEWORK_CONTRACTS["scripts/verify_evidence_checks.py"] += ["BS_DATE", "eval_bs_fidelity_sweep"]
+FRAMEWORK_CONTRACTS[".claude/commands/research/verify-evidence.md"].append("check BS")
 FRAMEWORK_CONTRACTS["scripts/scenario_integrity_checks.py"] = [
     "BK_DATE", "eval_bk_forecast_trigger_test", "_BK_FORM_NAMES", "_BK_QTR_YEAR", "_BK_NL_DATE", "_BK_NUM_DATE", "_BK_REFERENCE", "_BK_COMPACT_PERIOD", "_BK_THRESHOLD_NUMBER", "_bk_pins_a_threshold", "eval_ba_kill_criteria_trigger_test",
     "BP_DATE", "eval_bp_forecast_outcome_partition", "_bp_bars", "_bp_single_bar_by_measure", "_BP_NEGATED",

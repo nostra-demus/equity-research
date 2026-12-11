@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""The §3 named-metric contradiction-sweep schema-presence gate (check AZ) — CLAUDE.md §3.
+"""§3 verify-evidence presence/floor gates — the Section C3 named-metric contradiction-sweep presence
+gate (check AZ), the Section C2 claim-fidelity-sweep presence gate (check BS, AZ's exact sibling), and
+the verdict floor (check BM). CLAUDE.md §3.
 
 Side-effect-free, importable, doctrine logic — extracted verbatim from `scripts/eval.py`
 (check AZ) so the SAME detection function can run in TWO places instead of one:
@@ -80,6 +82,39 @@ def eval_az_contradiction_sweep(decision_date, verification_report):
     if not isinstance(verification_report, dict):
         return "fail"  # a report that parses to a non-dict JSON type can't carry contradiction_checks[] — fail, don't crash
     return "pass" if isinstance(verification_report.get("contradiction_checks"), list) else "fail"
+
+
+# ── Check BS (verify-evidence Section C2 — claim-fidelity-on-the-way-up sweep, CLAUDE.md §3) ──
+# Landing date: 2026-12-11 (forward-looking; pre-gate runs are N/A so the golden suite stays green).
+# AZ's exact sibling. verify-evidence.md writes TWO §3 arrays into verification_report.json: Section C3's
+# `contradiction_checks[]` (gated by AZ above) AND Section C2's `fidelity_checks[]` — the "a claim keeps its
+# qualifier at every layer it travels" sweep (break_type one of qualifier_dropped / basis_dropped /
+# build_dropped / verdict_hardened / policy_status_stale). AZ confirmed the C3 sweep was performed; nothing
+# confirmed the C2 one was. Check BM (below) reads `fidelity_checks[]` for the verdict floor but TOLERATES
+# its absence — a missing array is read as "no findings", so it imposes no floor. The hole that leaves open
+# is the exact one AZ's own docstring describes, for the sibling array: a `verification_report.json` produced
+# under an older template, or by a verify-evidence pass that silently dropped Section C2, reads
+# `verdict: "Clean"`, passes AZ (which inspects only `contradiction_checks[]`) and BM (no findings → no
+# floor), prints `GATE-VERIFY: PASS`, and commits a conviction thesis straight to `main` (§25/§28) with zero
+# evidence the §3 qualifier/basis/build-drop sweep was ever run — and §3 claim-fidelity (a hedged read
+# hardening into an absolute, an estimate becoming a fact, an aggregate arriving without its build) is the
+# single most-emphasized recurring failure in the doctrine (§3 itself, and restated in §22). This gate closes
+# that hole the same way, and basket-independent like AY/AZ: any run whose verification_report.json exists
+# must carry `fidelity_checks[]`, so a future verify-evidence run cannot silently omit the §3 fidelity sweep.
+BS_DATE = "2026-12-11"
+
+
+def eval_bs_fidelity_sweep(decision_date, verification_report):
+    """Core of check BS. Same input contract as `eval_az_contradiction_sweep` (`None` = no report, `False` =
+    the caller's "exists but is not readable JSON" sentinel). Returns 'pass' | 'fail' | 'na'. Side-effect-free
+    + module-level so the selftest can drive the date gate without a run fixture."""
+    if not (isdate(decision_date) and decision_date >= BS_DATE):
+        return "na"
+    if verification_report is None:
+        return "na"  # report existence itself is gated by check O for conviction runs; not re-litigated here
+    if not isinstance(verification_report, dict):
+        return "fail"  # a report that parses to a non-dict JSON type can't carry fidelity_checks[] — fail, don't crash
+    return "pass" if isinstance(verification_report.get("fidelity_checks"), list) else "fail"
 
 
 # ── Check BM (verify-evidence verdict floor — the verdict may not be softer than its own findings) ──
