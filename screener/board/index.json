@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:29:39Z",
+  "generated_at": "2026-12-11T18:30:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -292025,6 +292025,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-c3228a35f8cd",
+      "idea_version": "IDEAV-db56b6c7a25f2509",
+      "idea_version_started_at": "2026-12-11T18:29:42Z",
+      "ticker": "AFRM",
+      "company": "Affirm Holdings",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "FDIC approval for a bank charter allows Affirm to hold deposits, significantly lowering its cost of capital and reducing reliance on expensive warehouse funding facilities.",
+      "why_now": "The regulatory approval was announced on 2026-12-11, providing an immediate catalyst for margin expansion.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-26378fa2c450"
+      ],
+      "primary_source_event_id": "EVT-26378fa2c450",
+      "source_headlines": [
+        "Affirm’s charter application gets FDIC approval"
+      ],
+      "source_headline": "Affirm’s charter application gets FDIC approval",
+      "source_url": "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/",
+      "source_name": "Banking Dive",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-11T15:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T18:29:42Z",
+      "updated_at": "2026-12-11T18:29:42Z",
+      "decay_at": "2026-12-13T03:30:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-6f55bf31e25a",
       "idea_version": "IDEAV-fc6ec1e2386fc81b",
       "idea_version_started_at": "2026-12-11T02:38:26Z",
@@ -294608,76 +294678,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-49a2653dd307",
-      "idea_version": "IDEAV-242be114c8f313ef",
-      "idea_version_started_at": "2026-12-08T20:44:19Z",
-      "ticker": "VWAGY",
-      "company": "Volkswagen AG",
-      "exchange": "OTC Markets",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is cutting 7,500 jobs and simultaneously lowering its 2026 revenue forecast, signaling structural margin compression and weakening demand.",
-      "why_now": "The guidance cut and restructuring announcement were released on December 8, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-536d6344588f"
-      ],
-      "primary_source_event_id": "EVT-536d6344588f",
-      "source_headlines": [
-        "Auto industry: Volkswagen plans to cut around 7500 jobs in the short term and lowers revenue forecast for 2026"
-      ],
-      "source_headline": "Autoindustrie: Volkswagen will kurzfristig rund 7500 Stellen abbauen und senkt Umsatzprognose für 2026",
-      "source_url": "https://www.handelsblatt.com/unternehmen/dienstleister/auto-volkswagen-will-kurzfristig-7500-jobs-abbauen-umsatzprognose-sinkt/100276145.html",
-      "source_name": "Handelsblatt",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T17:54:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T20:44:19Z",
-      "updated_at": "2026-12-08T20:44:19Z",
-      "decay_at": "2026-12-10T05:54:36Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-f60d317b461b",
       "idea_version": "IDEAV-4bbbb768cdcbfc13",
       "idea_version_started_at": "2026-12-09T20:46:20Z",
@@ -295727,77 +295727,6 @@
       "surfaced_at": "2026-12-08T22:53:58Z",
       "updated_at": "2026-12-08T22:53:58Z",
       "decay_at": "2026-12-10T10:10:31Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-81356534dbab",
-      "idea_version": "IDEAV-7adfe5ece856377a",
-      "idea_version_started_at": "2026-12-08T22:16:12Z",
-      "ticker": "ALB",
-      "company": "Albemarle",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A $2.6 billion impairment charge highlights the ongoing collapse in lithium pricing and the resulting impact on the company's balance sheet and earnings power.",
-      "why_now": "The $2.6 billion hit was disclosed on 2026-12-08, confirming the severity of the commodity price cycle impact.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "commodity_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8ffb45afa266"
-      ],
-      "primary_source_event_id": "EVT-8ffb45afa266",
-      "source_headlines": [
-        "Albemarle Stock Is Already Down 62% From Its High. Now Comes a $2.6 Billion Lithium Hit"
-      ],
-      "source_headline": "Albemarle Stock Is Already Down 62% From Its High. Now Comes a $2.6 Billion Lithium Hit",
-      "source_url": "https://247wallst.com/investing/2026/12/08/albemarle-stock-is-already-down-62-from-its-high-now-comes-a-2-6-billion-lithium-hit/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T18:02:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T09:35:22Z",
-      "updated_at": "2026-12-08T22:16:12Z",
-      "decay_at": "2026-12-10T06:02:12Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -297457,78 +297386,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-027063182384",
-      "idea_version": "IDEAV-a160d3be5386fb85",
-      "idea_version_started_at": "2026-12-08T20:44:19Z",
-      "ticker": "GOLD",
-      "company": "Barrick Gold",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A deadly attack at the Reko Diq mine creates immediate operational risk and potential long-term production disruption in a key growth asset.",
-      "why_now": "The attack was reported on December 8, 2026, with immediate operational uncertainty.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-234ad64b4699"
-      ],
-      "primary_source_event_id": "EVT-234ad64b4699",
-      "source_headlines": [
-        "Deadly attack on Reko Diq copper-gold mine in Pakistan: 5 things to know"
-      ],
-      "source_headline": "Deadly attack on Reko Diq copper-gold mine in Pakistan: 5 things to know",
-      "source_url": "https://asia.nikkei.com/business/materials/deadly-attack-on-reko-diq-copper-gold-mine-in-pakistan-5-things-to-know",
-      "source_name": "Nikkei Asia",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-08T18:18:26Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-05T03:32:31Z",
-      "updated_at": "2026-12-08T20:44:19Z",
-      "decay_at": "2026-12-10T06:18:26Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -298476,9 +298333,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 563,
+    "total_count": 560,
     "shown_count": 498,
-    "hidden_count": 65,
+    "hidden_count": 62,
     "side_counts": {
       "long": {
         "total_count": 285,
@@ -298486,23 +298343,23 @@
         "hidden_count": 35
       },
       "short": {
-        "total_count": 280,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 27
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2526,
-      "oldest_retained_at": "2026-11-16T15:21:12Z",
+      "evicted_count": 2529,
+      "oldest_retained_at": "2026-11-16T17:30:41Z",
       "side_counts": {
         "long": {
           "evicted_count": 1583,
           "oldest_retained_at": "2026-11-23T14:07:02Z"
         },
         "short": {
-          "evicted_count": 945,
-          "oldest_retained_at": "2026-11-16T15:21:12Z"
+          "evicted_count": 948,
+          "oldest_retained_at": "2026-11-16T17:30:41Z"
         }
       }
     },
@@ -303184,8 +303041,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T06:18:26Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-11T18:30:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -303258,8 +303115,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T06:02:12Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-11T18:30:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -303331,8 +303188,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T05:54:36Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-11T18:30:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -335585,8 +335442,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3129,
-    "live_count": 39,
+    "surfaced_total": 3130,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
