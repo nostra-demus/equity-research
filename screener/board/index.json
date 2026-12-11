@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:55:58Z",
+  "generated_at": "2026-12-11T03:58:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -247,6 +247,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-245",
+      "headline": "Vista Land on Brink of Default Spotlights Its $2.4 Billion Debt",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-11/vista-land-on-brink-of-default-spotlights-its-2-4-billion-debt",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T03:48:03Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Vista Land is facing a potential default on $2.4 billion in debt, posing a severe liquidity risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vista Land is facing a potential default on $2.4 billion in debt, posing a severe liquidity risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vista Land",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-243",
       "headline": "A $12 Billion Manufacturing Plant Faces Delay After Texas Audit",
       "headline_en": null,
@@ -282,6 +331,49 @@
       "event_types": [
         "capex",
         "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-251",
+      "headline": "Who Is Gadi Eisenkot? Former IDF Chief Ousts Benjamin Netanyahu To Become Israel’s New Prime Minister",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/who-is-gadi-eisenkot-former-idf-chief-ousts-benjamin-netanyahu-to-become-israels-new-prime-minister",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T03:20:18Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "The ousting of a sitting Prime Minister by a former military chief represents a major geopolitical shift.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The ousting of a sitting Prime Minister by a former military chief represents a major geopolitical shift.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
       ],
       "issuer_linkage": "primary",
       "companies": [],
@@ -1871,105 +1963,6 @@
           "name": "GameStop Corp.",
           "ticker": "GME",
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-221",
-      "headline": "Nvidia-backed Nscale weighs data centre sale as $45bn Anthropic deal faces funding risks",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/nvidiabacked-nscale-weighs-data-centre-sale-as-45bn-anthropic-deal-faces-funding-risks-11796955447669.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:49:33Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Nscale is weighing a data center sale amid funding risks for a $45bn Anthropic deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Nscale is weighing a data center sale amid funding risks for a $45bn Anthropic deal.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "strategic_review",
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nscale",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-140",
-      "headline": "OYO parent PRISM IPO opens today: Should you subscribe to the ₹3,350 crore issue?",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/oyo-parent-prism-ipo-subscription-opens-today-should-you-bid-gmp-price-band-issue-lot-size-20052597.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:24:54Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "OYO parent Oravel Stays (PRISM) has opened its IPO for subscription with a target of ₹3,350 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "OYO parent Oravel Stays (PRISM) has opened its IPO for subscription with a target of ₹3,350 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oravel Stays",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -335428,9 +335421,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1456,
-    "news_picked_today": 330,
-    "news_dropped_today": 1042
+    "news_seen_today": 1479,
+    "news_picked_today": 340,
+    "news_dropped_today": 1055
   },
   "book_momentum": {
     "live_count": 8,
