@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:24:42Z",
+  "generated_at": "2026-12-11T17:31:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-757",
@@ -786,6 +786,55 @@
       "companies": [
         {
           "name": "Flex Ltd.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-762",
+      "headline": "Affirm’s charter application gets FDIC approval",
+      "headline_en": null,
+      "url": "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/",
+      "source_name": "Banking Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T15:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "FDIC approval of a bank charter application is a major regulatory milestone that significantly alters the company's operational and capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "FDIC approval of a bank charter application is a major regulatory milestone that significantly alters the company's operational and capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Affirm",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1931,55 +1980,6 @@
       },
       "event_types": [
         "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Carborundum Universal",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-326",
-      "headline": "Murugappa Group's Carborundum Universal shares surge 15% as it enters semiconductor manufacturing with Rs 1,307 crore plant",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/murugappa-groups-carborundum-universal-shares-surge-15-as-it-enters-semiconductor-manufacturing-with-rs-1307-crore-plant/articleshow/136644147.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:40:36Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Carborundum Universal is investing Rs 1,307 crore in a new semiconductor manufacturing plant.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Carborundum Universal is investing Rs 1,307 crore in a new semiconductor manufacturing plant.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -292370,77 +292370,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-97f956c61b2d",
-      "idea_version": "IDEAV-c2d555502ee2a782",
-      "idea_version_started_at": "2026-12-10T06:18:17Z",
-      "ticker": "IVA",
-      "company": "Inventiva SA",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The failure of the MASH drug trial removes the primary value driver for the company, likely necessitating significant equity dilution or a pivot to preserve cash.",
-      "why_now": "The stock crashed on 2026-12-10 following the trial results, and the market is currently repricing the company's long-term viability.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a997833be1f3"
-      ],
-      "primary_source_event_id": "EVT-a997833be1f3",
-      "source_headlines": [
-        "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
-      ],
-      "source_headline": "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
-      "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/news/inventiva-stock-crashes-84-what-went-wrong-with-its-mash-drug-trial/slideshow/136612062.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T05:24:55Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T06:18:17Z",
-      "updated_at": "2026-12-10T06:18:17Z",
-      "decay_at": "2026-12-11T17:24:55Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-520be705f9e6",
       "idea_version": "IDEAV-ce5ab60533087378",
       "idea_version_started_at": "2026-12-11T14:58:01Z",
@@ -295513,6 +295442,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-97f956c61b2d",
+      "idea_version": "IDEAV-c2d555502ee2a782",
+      "idea_version_started_at": "2026-12-10T06:18:17Z",
+      "ticker": "IVA",
+      "company": "Inventiva SA",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The failure of the MASH drug trial removes the primary value driver for the company, likely necessitating significant equity dilution or a pivot to preserve cash.",
+      "why_now": "The stock crashed on 2026-12-10 following the trial results, and the market is currently repricing the company's long-term viability.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a997833be1f3"
+      ],
+      "primary_source_event_id": "EVT-a997833be1f3",
+      "source_headlines": [
+        "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
+      ],
+      "source_headline": "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
+      "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/news/inventiva-stock-crashes-84-what-went-wrong-with-its-mash-drug-trial/slideshow/136612062.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T05:24:55Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T06:18:17Z",
+      "updated_at": "2026-12-10T06:18:17Z",
+      "decay_at": "2026-12-11T17:24:55Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4ecf8bb31ab3",
       "idea_version": "IDEAV-5c98d4a7a60f2db7",
       "idea_version_started_at": "2026-12-09T21:07:50Z",
@@ -298470,9 +298470,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 498,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
         "total_count": 285,
@@ -298480,9 +298480,9 @@
         "hidden_count": 35
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -298501,6 +298501,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-97f956c61b2d",
+        "idea_version": "IDEAV-c2d555502ee2a782",
+        "idea_version_started_at": "2026-12-10T06:18:17Z",
+        "ticker": "IVA",
+        "company": "Inventiva SA",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The failure of the MASH drug trial removes the primary value driver for the company, likely necessitating significant equity dilution or a pivot to preserve cash.",
+        "why_now": "The stock crashed on 2026-12-10 following the trial results, and the market is currently repricing the company's long-term viability.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a997833be1f3"
+        ],
+        "primary_source_event_id": "EVT-a997833be1f3",
+        "source_headlines": [
+          "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?"
+        ],
+        "source_headline": "Inventiva stock crashes 84%: What went wrong with its MASH drug trial?",
+        "source_url": "https://economictimes.indiatimes.com/markets/us-stocks/news/inventiva-stock-crashes-84-what-went-wrong-with-its-mash-drug-trial/slideshow/136612062.cms",
+        "source_name": "The Economic Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T05:24:55Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T06:18:17Z",
+        "updated_at": "2026-12-10T06:18:17Z",
+        "decay_at": "2026-12-11T17:24:55Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T17:24:55Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-6579afc7683a",
         "idea_version": "IDEAV-4541eec58c18c6c2",
@@ -335504,86 +335578,12 @@
         "archived_at": "2026-11-24T19:36:18Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5ffbf597b4e9",
-        "idea_version": "IDEAV-a9277708ec2dcb67",
-        "idea_version_started_at": "2026-11-22T00:03:10Z",
-        "ticker": "02001.HK",
-        "company": "NEW HIGHER EDU",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, signaling deteriorating earnings performance that will likely lead to downward revisions in analyst estimates.",
-        "why_now": "The profit warning was filed on November 20, 2026, and the market has not yet fully adjusted to the negative guidance.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 6,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2a43fd59d93a"
-        ],
-        "primary_source_event_id": "EVT-2a43fd59d93a",
-        "source_headlines": [
-          "NEW HIGHER EDU (02001): INSIDE INFORMATION - PROFIT WARNING"
-        ],
-        "source_headline": "NEW HIGHER EDU (02001): INSIDE INFORMATION - PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112001653.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-20T13:05:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T00:03:10Z",
-        "updated_at": "2026-11-22T00:03:10Z",
-        "decay_at": "2026-11-22T01:05:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3129,
-    "live_count": 42,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335602,9 +335602,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 144362,
-    "news_picked_today": 1709,
-    "news_dropped_today": 15018
+    "news_seen_today": 144376,
+    "news_picked_today": 1714,
+    "news_dropped_today": 15027
   },
   "book_momentum": {
     "live_count": 8,
