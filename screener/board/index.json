@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T18:30:58Z",
+  "generated_at": "2026-12-11T18:33:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -490,6 +490,55 @@
           "name": "New World Development",
           "ticker": "00017",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-772",
+      "headline": "Nissan invests $1.4B in U.S.-made hybrids, next-gen SUVs",
+      "headline_en": null,
+      "url": "https://www.wardsauto.com/news/nissan-invests-14b-in-us-made-hybrids-next-gen-suvs/877095/",
+      "source_name": "WardsAuto (Automotive Dive)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T18:10:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Company announced a $1.4 billion investment in US manufacturing capacity for hybrids and SUVs.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company announced a $1.4 billion investment in US manufacturing capacity for hybrids and SUVs.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nissan",
+          "ticker": null,
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -1942,55 +1991,6 @@
       "companies": [
         {
           "name": "Reliance Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-394",
-      "headline": "Reliance and Centre settle KG basin gas migration case for ₹16,371 crore",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/reliance-and-centre-settle-kg-basin-gas-migration-case-for-rs16371-crore-572550-2026-12-11?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T06:05:06Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Reliance and the Centre settle a KG basin gas migration case for ₹16,371 crore, resolving a significant financial and legal issue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reliance and the Centre settle a KG basin gas migration case for ₹16,371 crore, resolving a significant financial and legal issue.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reliance",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -335462,9 +335462,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 145103,
-    "news_picked_today": 1807,
-    "news_dropped_today": 15630
+    "news_seen_today": 145134,
+    "news_picked_today": 1817,
+    "news_dropped_today": 15651
   },
   "book_momentum": {
     "live_count": 8,
