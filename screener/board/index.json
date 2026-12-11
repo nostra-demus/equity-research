@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-11T09:30:13Z",
+  "generated_at": "2026-12-11T09:39:44Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261211-403",
+      "headline": "WINOX (06838): Profit Warning",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100624.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T09:09:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "WINOX (HK 06838) issued a profit warning, signaling earnings deterioration and reduced near-term guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "WINOX (HK 06838) issued a profit warning, signaling earnings deterioration and reduced near-term guidance.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "WINOX",
+          "ticker": "06838",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261211-358",
       "headline": "[TSE]Decision on Delisting, etc.: baudroie,inc.",
@@ -1905,55 +1954,6 @@
         {
           "name": "Ocean One Holdings",
           "ticker": "09876",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-398",
-      "headline": "ALLI INTL ED LE (01563): DELAY IN DESPATCH OF CIRCULAR MAJOR AND CONNECTED TRANSACTION DISPOSAL OF ENTIRE ISSUED SHARES OF THE TARGET COMPANY",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100442.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-11T08:39:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Company announcing disposal of entire subsidiary stake to a connected party, classified as major transaction under Hong Kong Listing Rules; delay in shareholder circular despatch signals regulatory or approval complexity that may alter capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Company announcing disposal of entire subsidiary stake to a connected party, classified as major transaction under Hong Kong Listing Rules; delay in shareholder circular despatch signals regulatory or approval complexity that may alter capital structure.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 68,
-      "rank_factors": {
-        "materiality": 68,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 2,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ALLI INTL ED LE",
-          "ticker": "01563",
           "listing_country": "HK"
         }
       ],
@@ -335983,9 +335983,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 31904,
-    "news_picked_today": 681,
-    "news_dropped_today": 7379
+    "news_seen_today": 33648,
+    "news_picked_today": 693,
+    "news_dropped_today": 7439
   },
   "book_momentum": {
     "live_count": 8,
