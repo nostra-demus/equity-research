@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T20:45:13Z",
+  "generated_at": "2026-12-11T20:47:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -291182,6 +291182,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-d3c6ea0e98c8",
+      "idea_version": "IDEAV-228ff12a65154d31",
+      "idea_version_started_at": "2026-12-11T20:45:48Z",
+      "ticker": "HOG",
+      "company": "Harley-Davidson",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Harley-Davidson stops funding cash losses from its electric motorcycle spin-off LiveWire following its bankruptcy filing, removing an ongoing margin drain.",
+      "why_now": "LiveWire filed for bankruptcy on December 11, 2026, immediately cutting off Harley-Davidson's cash burn obligations.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-354f921c6273"
+      ],
+      "primary_source_event_id": "EVT-354f921c6273",
+      "source_headlines": [
+        "Harley-Davidson’s electric motorcycle spin-off LiveWire filed for bankruptcy"
+      ],
+      "source_headline": "Harley-Davidson’s electric motorcycle spin-off LiveWire filed for bankruptcy",
+      "source_url": "https://www.theverge.com/transportation/1055143/harley-davidson-livewire-bankruptcy",
+      "source_name": "The Verge",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-11T19:55:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T20:45:48Z",
+      "updated_at": "2026-12-11T20:45:48Z",
+      "decay_at": "2026-12-13T07:55:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-b49875024913",
       "idea_version": "IDEAV-9821b8dc1e7af0b2",
       "idea_version_started_at": "2026-12-10T20:59:32Z",
@@ -291526,6 +291596,76 @@
       "surfaced_at": "2026-12-11T00:16:49Z",
       "updated_at": "2026-12-11T00:16:49Z",
       "decay_at": "2026-12-12T09:35:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-5c1710a1bc45",
+      "idea_version": "IDEAV-bd8e125e9fb3fba5",
+      "idea_version_started_at": "2026-12-11T20:45:48Z",
+      "ticker": "C",
+      "company": "Citigroup",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A 10% hit to Q4 earnings directly impairs net income margins and returns on equity ahead of quarterly results.",
+      "why_now": "Banks signaled the Q4 earnings hit on December 11, 2026, ahead of the upcoming Q4 earnings reporting season.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-79c417d25e2a"
+      ],
+      "primary_source_event_id": "EVT-79c417d25e2a",
+      "source_headlines": [
+        "Bank of America, Citi brace for 10% hit to their Q4"
+      ],
+      "source_headline": "Bank of America, Citi brace for 10% hit to their Q4",
+      "source_url": "https://www.thestreet.com/investing/bofa-citi-q4-investment-banking-fees",
+      "source_name": "TheStreet",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-11T20:17:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T20:45:48Z",
+      "updated_at": "2026-12-11T20:45:48Z",
+      "decay_at": "2026-12-13T08:17:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -293242,78 +293382,6 @@
       "surfaced_at": "2026-12-10T20:59:32Z",
       "updated_at": "2026-12-10T20:59:32Z",
       "decay_at": "2026-12-12T04:17:44Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-13e29c026907",
-      "idea_version": "IDEAV-ad70bf21708c5e47",
-      "idea_version_started_at": "2026-12-10T19:10:06Z",
-      "ticker": "ACWA",
-      "company": "Acwa Power",
-      "exchange": "TADAWUL",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing SAR 13.74 billion in project financing provides the capital necessary to execute a major power project in Kuwait, de-risking the growth pipeline.",
-      "why_now": "The funding announcement was made on 2026-12-10.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4f88803c98a7"
-      ],
-      "primary_source_event_id": "EVT-4f88803c98a7",
-      "source_headlines": [
-        "‎Acwa secures SAR13.74B funding for Kuwait’s power project"
-      ],
-      "source_headline": "‎Acwa secures SAR13.74B funding for Kuwait’s power project",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1960077",
-      "source_name": "Argaam — Main News (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T08:47:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T19:10:06Z",
-      "updated_at": "2026-12-10T19:10:06Z",
-      "decay_at": "2026-12-11T20:47:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -295723,6 +295791,78 @@
       "surfaced_at": "2026-12-09T00:46:59Z",
       "updated_at": "2026-12-09T00:46:59Z",
       "decay_at": "2026-12-10T12:03:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-13e29c026907",
+      "idea_version": "IDEAV-ad70bf21708c5e47",
+      "idea_version_started_at": "2026-12-10T19:10:06Z",
+      "ticker": "ACWA",
+      "company": "Acwa Power",
+      "exchange": "TADAWUL",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing SAR 13.74 billion in project financing provides the capital necessary to execute a major power project in Kuwait, de-risking the growth pipeline.",
+      "why_now": "The funding announcement was made on 2026-12-10.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4f88803c98a7"
+      ],
+      "primary_source_event_id": "EVT-4f88803c98a7",
+      "source_headlines": [
+        "‎Acwa secures SAR13.74B funding for Kuwait’s power project"
+      ],
+      "source_headline": "‎Acwa secures SAR13.74B funding for Kuwait’s power project",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1960077",
+      "source_name": "Argaam — Main News (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T08:47:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T19:10:06Z",
+      "updated_at": "2026-12-10T19:10:06Z",
+      "decay_at": "2026-12-11T20:47:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -298402,14 +298542,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 561,
+    "total_count": 562,
     "shown_count": 498,
-    "hidden_count": 63,
+    "hidden_count": 64,
     "side_counts": {
       "long": {
-        "total_count": 287,
+        "total_count": 288,
         "shown_count": 250,
-        "hidden_count": 37
+        "hidden_count": 38
       },
       "short": {
         "total_count": 276,
@@ -298433,6 +298573,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-13e29c026907",
+        "idea_version": "IDEAV-ad70bf21708c5e47",
+        "idea_version_started_at": "2026-12-10T19:10:06Z",
+        "ticker": "ACWA",
+        "company": "Acwa Power",
+        "exchange": "TADAWUL",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Securing SAR 13.74 billion in project financing provides the capital necessary to execute a major power project in Kuwait, de-risking the growth pipeline.",
+        "why_now": "The funding announcement was made on 2026-12-10.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4f88803c98a7"
+        ],
+        "primary_source_event_id": "EVT-4f88803c98a7",
+        "source_headlines": [
+          "‎Acwa secures SAR13.74B funding for Kuwait’s power project"
+        ],
+        "source_headline": "‎Acwa secures SAR13.74B funding for Kuwait’s power project",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1960077",
+        "source_name": "Argaam — Main News (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T08:47:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T19:10:06Z",
+        "updated_at": "2026-12-10T19:10:06Z",
+        "decay_at": "2026-12-11T20:47:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T20:47:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3a2763f52dd1",
         "idea_version": "IDEAV-5cb00454fdcbabf5",
@@ -332685,84 +332900,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-03fabaf447e1",
-        "idea_version": "IDEAV-1806c89ab615ebbf",
-        "idea_version_started_at": "2026-11-23T03:25:41Z",
-        "ticker": "TATACONSUM",
-        "company": "Tata Consumer Products",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Tensions ahead of the scheduled November 26, 2026 Tata Sons board meeting regarding a potential mandatory RBI IPO listing bring valuation unlocked attention to Tata Group holding structure beneficiaries.",
-        "why_now": "Noel Tata formally requested a deferral ahead of the critical November 26, 2026 board meeting.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 17,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "governance_turnaround",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-69ededabab8a",
-          "EVT-dcd9c3d2818b"
-        ],
-        "primary_source_event_id": "EVT-69ededabab8a",
-        "source_headlines": [
-          "Showdown ahead of Nov 26 meet: Chandrasekaran backs Tata Sons IPO, Noel Tata flags conflict",
-          "Noel Tata seeks deferral of November 26 Tata Sons board meeting amid listing face-off"
-        ],
-        "source_headline": "Showdown ahead of Nov 26 meet: Chandrasekaran backs Tata Sons IPO, Noel Tata flags conflict",
-        "source_url": "https://www.businesstoday.in/latest/corporate/story/showdown-ahead-of-november-26-meet-chandrasekaran-backs-tata-sons-ipo-noel-tata-flags-conflict-568968-2026-11-23?utm_source=rssfeed",
-        "source_name": "Business Today",
-        "materiality_max": 89,
-        "newest_source_at": "2026-11-23T02:42:24Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T03:25:41Z",
-        "updated_at": "2026-11-23T03:25:41Z",
-        "decay_at": "2026-11-24T14:42:24Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-81e5f73ffc97",
         "idea_version": "IDEAV-5e2a77c820fc4b00",
         "idea_version_started_at": "2026-11-23T02:59:23Z",
@@ -335511,8 +335648,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3132,
-    "live_count": 40,
+    "surfaced_total": 3134,
+    "live_count": 41,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
