@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:39:44Z",
+  "generated_at": "2026-12-11T03:54:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -242,6 +242,50 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-243",
+      "headline": "A $12 Billion Manufacturing Plant Faces Delay After Texas Audit",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-11/a-12-billion-manufacturing-plant-faces-delay-after-texas-audit",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T03:39:39Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "A $12 billion manufacturing project is facing delays following a state audit, impacting capital expenditure timelines.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A $12 billion manufacturing project is facing delays following a state audit, impacting capital expenditure timelines.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1924,55 +1968,6 @@
       "companies": [
         {
           "name": "Oravel Stays",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-168",
-      "headline": "Deal with MUFG to fuel 2 lakh crore lending expansion at Shriram",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/india-business/deal-with-mufg-to-fuel-2-lakh-crore-lending-expansion-at-shriram/articleshow/136639870.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:23:03Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Shriram Finance has secured a deal with MUFG to support a ₹2 lakh crore lending expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Shriram Finance has secured a deal with MUFG to support a ₹2 lakh crore lending expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shriram Finance",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -293728,151 +293723,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cab6eabb2c08",
-      "idea_version": "IDEAV-e773bf33c63d8d5e",
-      "idea_version_started_at": "2026-12-09T22:28:34Z",
-      "ticker": "MRO",
-      "company": "Melrose Industries",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has received an £8.8 billion private equity takeover offer, which typically sets a floor near the offer price and triggers a re-rating of the stock.",
-      "why_now": "The news broke on 2026-12-09, and the stock is currently reacting to the premium implied by the bid.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-663140b5e60b"
-      ],
-      "primary_source_event_id": "EVT-663140b5e60b",
-      "source_headlines": [
-        "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened"
-      ],
-      "source_headline": "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened",
-      "source_url": "https://www.theguardian.com/business/live/2026/dec/09/spotify-cut-400-jobs-asian-markets-slide-worries-nvidia-ai-boom-jcb-federal-reserve-rate-hike-live-updates",
-      "source_name": "The Guardian — Stock markets",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T15:54:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T13:46:17Z",
-      "updated_at": "2026-12-09T22:28:34Z",
-      "decay_at": "2026-12-11T03:54:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-448c18421be3",
-      "idea_version": "IDEAV-d5e13765cafa397e",
-      "idea_version_started_at": "2026-12-09T21:59:30Z",
-      "ticker": "MLRO",
-      "company": "Melrose Industries",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is in active takeover talks for an 8.8 billion pound bid, which typically forces a premium to the current trading price.",
-      "why_now": "The news of the takeover talks was reported on 2026-12-09.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-caa0034b4f89"
-      ],
-      "primary_source_event_id": "EVT-caa0034b4f89",
-      "source_headlines": [
-        "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid"
-      ],
-      "source_headline": "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid",
-      "source_url": "https://www.independent.co.uk/news/business/melrose-london-stock-exchange-apollo-swedish-b3099585.html",
-      "source_name": "The Independent — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T15:47:56Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T21:59:30Z",
-      "updated_at": "2026-12-09T21:59:30Z",
-      "decay_at": "2026-12-11T03:47:56Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -296423,6 +296273,151 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-cab6eabb2c08",
+      "idea_version": "IDEAV-e773bf33c63d8d5e",
+      "idea_version_started_at": "2026-12-09T22:28:34Z",
+      "ticker": "MRO",
+      "company": "Melrose Industries",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has received an £8.8 billion private equity takeover offer, which typically sets a floor near the offer price and triggers a re-rating of the stock.",
+      "why_now": "The news broke on 2026-12-09, and the stock is currently reacting to the premium implied by the bid.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-663140b5e60b"
+      ],
+      "primary_source_event_id": "EVT-663140b5e60b",
+      "source_headlines": [
+        "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened"
+      ],
+      "source_headline": "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened",
+      "source_url": "https://www.theguardian.com/business/live/2026/dec/09/spotify-cut-400-jobs-asian-markets-slide-worries-nvidia-ai-boom-jcb-federal-reserve-rate-hike-live-updates",
+      "source_name": "The Guardian — Stock markets",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T15:54:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T13:46:17Z",
+      "updated_at": "2026-12-09T22:28:34Z",
+      "decay_at": "2026-12-11T03:54:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-448c18421be3",
+      "idea_version": "IDEAV-d5e13765cafa397e",
+      "idea_version_started_at": "2026-12-09T21:59:30Z",
+      "ticker": "MLRO",
+      "company": "Melrose Industries",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is in active takeover talks for an 8.8 billion pound bid, which typically forces a premium to the current trading price.",
+      "why_now": "The news of the takeover talks was reported on 2026-12-09.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-caa0034b4f89"
+      ],
+      "primary_source_event_id": "EVT-caa0034b4f89",
+      "source_headlines": [
+        "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid"
+      ],
+      "source_headline": "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid",
+      "source_url": "https://www.independent.co.uk/news/business/melrose-london-stock-exchange-apollo-swedish-b3099585.html",
+      "source_name": "The Independent — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T15:47:56Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T21:59:30Z",
+      "updated_at": "2026-12-09T21:59:30Z",
+      "decay_at": "2026-12-11T03:47:56Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-dbcd29e8ecf7",
       "idea_version": "IDEAV-c09eab9bcc974d02",
       "idea_version_started_at": "2026-12-09T20:46:20Z",
@@ -298308,14 +298303,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 550,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 27
       },
       "short": {
         "total_count": 275,
@@ -298339,6 +298334,157 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cab6eabb2c08",
+        "idea_version": "IDEAV-e773bf33c63d8d5e",
+        "idea_version_started_at": "2026-12-09T22:28:34Z",
+        "ticker": "MRO",
+        "company": "Melrose Industries",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has received an £8.8 billion private equity takeover offer, which typically sets a floor near the offer price and triggers a re-rating of the stock.",
+        "why_now": "The news broke on 2026-12-09, and the stock is currently reacting to the premium implied by the bid.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-663140b5e60b"
+        ],
+        "primary_source_event_id": "EVT-663140b5e60b",
+        "source_headlines": [
+          "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened"
+        ],
+        "source_headline": "Melrose shares jump after FTSE 100 aerospace group receives £8.8bn private equity takeover offer – as it happened",
+        "source_url": "https://www.theguardian.com/business/live/2026/dec/09/spotify-cut-400-jobs-asian-markets-slide-worries-nvidia-ai-boom-jcb-federal-reserve-rate-hike-live-updates",
+        "source_name": "The Guardian — Stock markets",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T15:54:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T13:46:17Z",
+        "updated_at": "2026-12-09T22:28:34Z",
+        "decay_at": "2026-12-11T03:54:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T03:54:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-448c18421be3",
+        "idea_version": "IDEAV-d5e13765cafa397e",
+        "idea_version_started_at": "2026-12-09T21:59:30Z",
+        "ticker": "MLRO",
+        "company": "Melrose Industries",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is in active takeover talks for an 8.8 billion pound bid, which typically forces a premium to the current trading price.",
+        "why_now": "The news of the takeover talks was reported on 2026-12-09.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-caa0034b4f89"
+        ],
+        "primary_source_event_id": "EVT-caa0034b4f89",
+        "source_headlines": [
+          "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid"
+        ],
+        "source_headline": "Aerospace firm Melrose in talks over £8.8bn private equity takeover bid",
+        "source_url": "https://www.independent.co.uk/news/business/melrose-london-stock-exchange-apollo-swedish-b3099585.html",
+        "source_name": "The Independent — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T15:47:56Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T21:59:30Z",
+        "updated_at": "2026-12-09T21:59:30Z",
+        "decay_at": "2026-12-11T03:47:56Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T03:47:56Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f60d317b461b",
         "idea_version": "IDEAV-4bbbb768cdcbfc13",
@@ -332141,81 +332287,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f33196d04c4f",
-        "idea_version": "IDEAV-c25648f6b131ea6d",
-        "idea_version_started_at": "2026-11-22T16:36:20Z",
-        "ticker": "JLR",
-        "company": "Jaguar Land Rover",
-        "exchange": "LSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The EU court injunction against BYD's SUV model removes a direct, lower-priced competitor to Jaguar Land Rover's Defender, protecting their market share and pricing power in the European luxury SUV segment.",
-        "why_now": "The court ruling was issued on 2026-11-22, creating an immediate barrier to entry for the competing product.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-095d469798b5"
-        ],
-        "primary_source_event_id": "EVT-095d469798b5",
-        "source_headlines": [
-          "Court bans China’s BYD from selling ‘Defender clone’ SUV in EU"
-        ],
-        "source_headline": "Court bans China’s BYD from selling ‘Defender clone’ SUV in EU",
-        "source_url": "https://www.theguardian.com/business/2026/nov/22/court-bans-china-byd-selling-defender-clone-suv-in-eu",
-        "source_name": "The Guardian — Business",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-22T15:43:47Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T16:36:20Z",
-        "updated_at": "2026-11-22T16:36:20Z",
-        "decay_at": "2026-11-24T03:43:47Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T21:50:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-d5fc92047527",
         "idea_version": "IDEAV-a8cf64629cc99704",
         "idea_version_started_at": "2026-11-22T15:29:26Z",
@@ -332279,81 +332350,6 @@
         },
         "surfaced_at": "2026-11-22T15:29:26Z",
         "updated_at": "2026-11-22T15:29:26Z",
-        "decay_at": "2026-11-24T02:33:23Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T21:50:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ec4a46ff2026",
-        "idea_version": "IDEAV-03de9e84474cf7fe",
-        "idea_version_started_at": "2026-11-22T15:11:05Z",
-        "ticker": "QTNT",
-        "company": "Quotient",
-        "exchange": "LSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The announced $1.1 billion acquisition will increase Quotient's value and earnings, causing its share price to rise.",
-        "why_now": "The acquisition was announced on 2026-11-22, creating a live catalyst.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6413c71524d5"
-        ],
-        "primary_source_event_id": "EVT-6413c71524d5",
-        "source_headlines": [
-          "IQVIA Closes In on $1.1 Billion Takeover of UK Drug Services Group Quotient"
-        ],
-        "source_headline": "IQVIA Closes In on $1.1 Billion Takeover of UK Drug Services Group Quotient",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-22/iqvia-closes-in-on-1-1-billion-takeover-of-uk-drug-services-group-quotient",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-22T14:33:23Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T15:11:05Z",
-        "updated_at": "2026-11-22T15:11:05Z",
         "decay_at": "2026-11-24T02:33:23Z",
         "status": "expired",
         "promoted_signal_id": null,
@@ -335413,7 +335409,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3115,
-    "live_count": 52,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335432,9 +335428,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1416,
-    "news_picked_today": 316,
-    "news_dropped_today": 1016
+    "news_seen_today": 1456,
+    "news_picked_today": 330,
+    "news_dropped_today": 1042
   },
   "book_momentum": {
     "live_count": 8,
