@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:33:01Z",
+  "generated_at": "2026-12-11T02:37:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-064",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-188",
+      "headline": "This Condom Maker's Shares Surge 21,652% In 5 Years. Fourth FY27 Guidance Hike, F&O Entry: What's Next?",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/cupid-share-price-today-this-condom-makers-shares-surge-21-652-percent-in-5-years-fourth-fy27-guidance-hike-f-o-entry-whats-next-bse-nse-sensex-today-12447965#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T02:13:07Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "The company announced its fourth guidance hike for FY27, indicating strong operational momentum.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company announced its fourth guidance hike for FY27, indicating strong operational momentum.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Manforce Condoms",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1246,6 +1295,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-189",
+      "headline": "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/dixon-technologies-stock-in-focus-macquarie-cuts-target-amid-lower-smartphone-volume-vivo-production-delay-12447963#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T02:10:17Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Macquarie cut the price target for Dixon Technologies due to production delays and lower volumes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Macquarie cut the price target for Dixon Technologies due to production delays and lower volumes.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dixon Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-151",
       "headline": "DOJ charges UFC fighters with rigging fights for bribes",
       "headline_en": null,
@@ -1645,6 +1743,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-191",
+      "headline": "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/boeing-lays-off-hundreds-of-washington-workers-will-it-impact-737-max-production-what-us-planemaker-said-amid-concerns-11796955905377.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T02:30:41Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Boeing is laying off hundreds of workers, signaling ongoing operational and production challenges.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Boeing is laying off hundreds of workers, signaling ongoing operational and production challenges.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Boeing",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-187",
       "headline": "Rapid Micro Biosystems, Inc. Announces Leadership and Board Changes and Restated Corporate Documents",
       "headline_en": null,
@@ -1744,119 +1891,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261211-150",
-      "headline": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
+      "inbox_id": "INB-20261211-195",
+      "headline": "Microsoft Issues Emergency Security Update For Internet Information Services After Confirming Active Exploitation",
       "headline_en": null,
-      "url": "https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-11T01:34:40Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Nvidia is implementing new safeguards to comply with export restrictions on chips to China.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Nvidia is implementing new safeguards to comply with export restrictions on chips to China.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-130",
-      "headline": "US lawmakers slam Nvidia CEO Jensen Huang after closed-door hearing: 'I don’t think he should be CEO'",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/us-lawmakers-slam-nvidia-ceo-jensen-huang-after-closed-door-hearing-i-don-t-think-he-should-be-ceo-11796951776675.html",
-      "source_name": "Mint",
+      "url": "https://www.ndtvprofit.com/business/microsoft-issues-emergency-security-update-for-internet-information-services-after-confirming-active-exploitation-12447918#publisher=newsstand",
+      "source_name": "NDTV Profit",
       "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:23:36Z",
+      "found_at": "2026-12-11T01:47:48Z",
       "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "US lawmakers publicly criticized Nvidia CEO Jensen Huang, raising concerns about management credibility.",
+      "prelim_note": "Microsoft confirmed active exploitation of a vulnerability in its Internet Information Services, necessitating an emergency security update.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 87,
-      "triage_reason": "US lawmakers publicly criticized Nvidia CEO Jensen Huang, raising concerns about management credibility.",
+      "triage_reason": "Microsoft confirmed active exploitation of a vulnerability in its Internet Information Services, necessitating an emergency security update.",
       "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-145",
-      "headline": "Microsoft issues emergency fix for critical flaw under active attack",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/microsoft-issues-emergency-fix-for-critical-flaw-under-active-attack-20052594.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T01:20:43Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Microsoft has issued an emergency fix for a critical vulnerability currently under active exploitation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Microsoft has issued an emergency fix for a critical vulnerability currently under active exploitation.",
-      "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 65,
       "rank_factors": {
@@ -1891,80 +1940,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261211-126",
-      "headline": "Huang vows to tighten control of Nvidia chips to fight smuggling",
+      "inbox_id": "INB-20261211-150",
+      "headline": "Nvidia’s Huang announces new safeguards to prevent chip transfers to China",
       "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/11/companies/nvidia-chip-curbs-smuggling/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:57:00Z",
+      "url": "https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-11T01:34:40Z",
       "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Nvidia is tightening export controls to prevent chip smuggling, impacting supply chain compliance.",
+      "prelim_note": "Nvidia is implementing new safeguards to comply with export restrictions on chips to China.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 87,
-      "triage_reason": "Nvidia is tightening export controls to prevent chip smuggling, impacting supply chain compliance.",
-      "region": "GLOBAL",
+      "triage_reason": "Nvidia is implementing new safeguards to comply with export restrictions on chips to China.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 70,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 70,
         "source_tier": 0,
         "scope": 6,
         "event": 4,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-062",
-      "headline": "Closed-door Nvidia CEO hearing exposes ‘counterintelligence catastrophe’, lawmaker says",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/closed-door-nvidia-ceo-hearing-exposes-counterintelligence-catastrophe-lawmaker-says",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:10:59Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Lawmaker comments regarding a closed-door hearing on Nvidia suggest potential regulatory or operational scrutiny.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Lawmaker comments regarding a closed-door hearing on Nvidia suggest potential regulatory or operational scrutiny.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -335156,9 +335156,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1067,
-    "news_picked_today": 223,
-    "news_dropped_today": 760
+    "news_seen_today": 1130,
+    "news_picked_today": 232,
+    "news_dropped_today": 814
   },
   "book_momentum": {
     "live_count": 8,
