@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:01:28Z",
+  "generated_at": "2026-12-11T19:15:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -49,6 +49,55 @@
           "name": "Slate Medicines, Inc.",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-782",
+      "headline": "25-NSE - Leslie's, Inc. (0001821806) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1821806/000135445726001180/0001354457-26-001180-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-11T19:00:02Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Leslie's, Inc. filed a Form 25-NSE indicating a delisting notification, which is a significant negative event regarding its public listing status.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Leslie's, Inc. filed a Form 25-NSE indicating a delisting notification, which is a significant negative event regarding its public listing status.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leslie's, Inc.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -490,6 +539,55 @@
           "name": "New World Development",
           "ticker": "00017",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-781",
+      "headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T18:18:07Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Puma warned of a steeper loss due to issues with a licensing partner.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Puma warned of a steeper loss due to issues with a licensing partner.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Puma",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -1896,106 +1994,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-383",
-      "headline": "Reliance to pay ₹16,371 cr to settle KG-D6 gas migration dispute with Govt",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/variety/reliance-to-pay-rs-16371-cr-to-settle-kg-d6-gas-migration-dispute-with-govt/article71803051.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T07:25:01Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Reliance Industries will pay ₹16,371 crore to settle a long-standing gas migration dispute with the Indian government.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Reliance Industries will pay ₹16,371 crore to settle a long-standing gas migration dispute with the Indian government.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Reliance Industries",
-          "ticker": "RELIANCE",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-366",
-      "headline": "Sebi investigating SpiceJet over disclosure violations; airline says 'revival depends on' raising Rs 55 billion",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/sebi-investigating-spicejet-over-disclosure-violations-airline-says-revival-depends-on-raising-rs-55-billion/articleshow/136645877.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T06:51:36Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "SpiceJet is under investigation and explicitly states its survival depends on raising Rs 55 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet is under investigation and explicitly states its survival depends on raising Rs 55 billion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -293251,78 +293249,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3a2763f52dd1",
-      "idea_version": "IDEAV-5cb00454fdcbabf5",
-      "idea_version_started_at": "2026-12-10T08:17:42Z",
-      "ticker": "UBI",
-      "company": "Ubisoft",
-      "exchange": "EPA",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Tencent's €448 million investment provides a liquidity infusion and validates the company's strategic roadmap for Vantage Studios.",
-      "why_now": "The deal was signed and announced on 2026-12-10.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ff3de2e05a86"
-      ],
-      "primary_source_event_id": "EVT-ff3de2e05a86",
-      "source_headlines": [
-        "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake"
-      ],
-      "source_headline": "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake",
-      "source_url": "https://technode.com/2026/12/10/tencent-signs-e448-million-ubisoft-investment-deal-increasing-vantage-studios-stake/",
-      "source_name": "TechNode",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T07:09:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T08:17:42Z",
-      "updated_at": "2026-12-10T08:17:42Z",
-      "decay_at": "2026-12-11T19:09:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-08de7f688d2b",
       "idea_version": "IDEAV-02290525e5febf1c",
       "idea_version_started_at": "2026-12-11T05:55:23Z",
@@ -295874,6 +295800,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3a2763f52dd1",
+      "idea_version": "IDEAV-5cb00454fdcbabf5",
+      "idea_version_started_at": "2026-12-10T08:17:42Z",
+      "ticker": "UBI",
+      "company": "Ubisoft",
+      "exchange": "EPA",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Tencent's €448 million investment provides a liquidity infusion and validates the company's strategic roadmap for Vantage Studios.",
+      "why_now": "The deal was signed and announced on 2026-12-10.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ff3de2e05a86"
+      ],
+      "primary_source_event_id": "EVT-ff3de2e05a86",
+      "source_headlines": [
+        "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake"
+      ],
+      "source_headline": "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake",
+      "source_url": "https://technode.com/2026/12/10/tencent-signs-e448-million-ubisoft-investment-deal-increasing-vantage-studios-stake/",
+      "source_name": "TechNode",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T07:09:18Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T08:17:42Z",
+      "updated_at": "2026-12-10T08:17:42Z",
+      "decay_at": "2026-12-11T19:09:18Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5d87cda9e1be",
       "idea_version": "IDEAV-329119dca9508d9c",
       "idea_version_started_at": "2026-12-10T08:17:42Z",
@@ -298333,14 +298331,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 498,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 37
       },
       "short": {
         "total_count": 276,
@@ -298364,6 +298362,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3a2763f52dd1",
+        "idea_version": "IDEAV-5cb00454fdcbabf5",
+        "idea_version_started_at": "2026-12-10T08:17:42Z",
+        "ticker": "UBI",
+        "company": "Ubisoft",
+        "exchange": "EPA",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Tencent's €448 million investment provides a liquidity infusion and validates the company's strategic roadmap for Vantage Studios.",
+        "why_now": "The deal was signed and announced on 2026-12-10.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ff3de2e05a86"
+        ],
+        "primary_source_event_id": "EVT-ff3de2e05a86",
+        "source_headlines": [
+          "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake"
+        ],
+        "source_headline": "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake",
+        "source_url": "https://technode.com/2026/12/10/tencent-signs-e448-million-ubisoft-investment-deal-increasing-vantage-studios-stake/",
+        "source_name": "TechNode",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T07:09:18Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T08:17:42Z",
+        "updated_at": "2026-12-10T08:17:42Z",
+        "decay_at": "2026-12-11T19:09:18Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T19:09:18Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5d87cda9e1be",
         "idea_version": "IDEAV-329119dca9508d9c",
@@ -332694,81 +332767,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-08fcf828dde7",
-        "idea_version": "IDEAV-34edd410db8e6872",
-        "idea_version_started_at": "2026-11-23T03:25:41Z",
-        "ticker": "068760",
-        "company": "Celltrion Pharm",
-        "exchange": "KRX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Achieving 90% antibody-drug conjugate manufacturing efficiency improves yield margins and unit economics for its biopharmaceutical pipeline.",
-        "why_now": "The tech breakthrough achievement was reported on November 23, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-62707c18e3a8"
-        ],
-        "primary_source_event_id": "EVT-62707c18e3a8",
-        "source_headlines": [
-          "Celltrion Pharm achieves 90% ADC manufacturing efficiency"
-        ],
-        "source_headline": "셀트리온제약, ADC 제조효율 90% 달성",
-        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=281909",
-        "source_name": "Business Korea — All Articles (CDN)",
-        "materiality_max": 82,
-        "newest_source_at": "2026-11-23T02:12:01Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T03:25:41Z",
-        "updated_at": "2026-11-23T03:25:41Z",
-        "decay_at": "2026-11-24T14:12:01Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-592b06bbc851",
         "idea_version": "IDEAV-2b8c460d291af6be",
         "idea_version_started_at": "2026-11-23T02:39:11Z",
@@ -335443,7 +335441,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3131,
-    "live_count": 40,
+    "live_count": 39,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335462,9 +335460,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 146649,
-    "news_picked_today": 1829,
-    "news_dropped_today": 16544
+    "news_seen_today": 146861,
+    "news_picked_today": 1851,
+    "news_dropped_today": 16710
   },
   "book_momentum": {
     "live_count": 8,
