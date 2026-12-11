@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:38:21Z",
+  "generated_at": "2026-12-11T19:39:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -291522,6 +291522,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-9b0b11cfb258",
+      "idea_version": "IDEAV-f239768501129765",
+      "idea_version_started_at": "2026-12-11T19:38:48Z",
+      "ticker": "PUMSY",
+      "company": "Puma SE",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Puma is projecting steeper losses due to a critical licensing partner's inability to meet payment obligations, signaling a direct hit to revenue and cash flow.",
+      "why_now": "The warning was issued on 2026-12-11, indicating immediate downward pressure on earnings expectations.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-596c03fe8016",
+        "EVT-b0377e0103f9"
+      ],
+      "primary_source_event_id": "EVT-596c03fe8016",
+      "source_headlines": [
+        "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
+        "Puma Projects Steeper Losses as Licensing Partner Unable to Pay"
+      ],
+      "source_headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-11T18:18:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T19:38:48Z",
+      "updated_at": "2026-12-11T19:38:48Z",
+      "decay_at": "2026-12-13T06:18:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-d1fa2d7388b9",
       "idea_version": "IDEAV-3caca620daeec6a2",
       "idea_version_started_at": "2026-12-11T18:46:46Z",
@@ -335429,8 +335501,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3131,
-    "live_count": 39,
+    "surfaced_total": 3132,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
