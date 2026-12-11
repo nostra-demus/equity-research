@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T19:29:46Z",
+  "generated_at": "2026-12-11T19:37:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-767",
@@ -588,6 +588,55 @@
           "name": "New World Development",
           "ticker": "00017",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-809",
+      "headline": "Nissan to Invest $1.4 Billion in US Plants",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-11/nissan-to-invest-1-4-billion-in-us-plants-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T19:25:04Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Nissan announces $1.4 billion capital investment in US manufacturing plants, a major capacity-expansion commitment affecting production scale and capital allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nissan announces $1.4 billion capital investment in US manufacturing plants, a major capacity-expansion commitment affecting production scale and capital allocation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nissan Motor Co., Ltd.",
+          "ticker": "7201.T",
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -1934,66 +1983,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-598",
-      "headline": "ADNOC Joins Saudi Aramco In Race For Stake In BPCL's ₹1.27 Lakh Crore Andhra Pradesh Refinery Project",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/adnoc-joins-saudi-aramco-in-race-for-stake-in-bpcls-127-lakh-crore-andhra-pradesh-refinery-project",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T07:47:25Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "ADNOC and Saudi Aramco are competing for a stake in BPCL's ₹1.27 lakh crore refinery project, a major capital investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ADNOC and Saudi Aramco are competing for a stake in BPCL's ₹1.27 lakh crore refinery project, a major capital investment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 2,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BPCL",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "ADNOC",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Saudi Aramco",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335460,9 +335449,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 146983,
-    "news_picked_today": 1877,
-    "news_dropped_today": 16793
+    "news_seen_today": 147062,
+    "news_picked_today": 1898,
+    "news_dropped_today": 16851
   },
   "book_momentum": {
     "live_count": 8,
