@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T08:55:49Z",
+  "generated_at": "2026-12-11T09:08:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-358",
@@ -1865,6 +1865,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-398",
+      "headline": "ALLI INTL ED LE (01563): DELAY IN DESPATCH OF CIRCULAR MAJOR AND CONNECTED TRANSACTION DISPOSAL OF ENTIRE ISSUED SHARES OF THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100442.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T08:39:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Company announcing disposal of entire subsidiary stake to a connected party, classified as major transaction under Hong Kong Listing Rules; delay in shareholder circular despatch signals regulatory or approval complexity that may alter capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Company announcing disposal of entire subsidiary stake to a connected party, classified as major transaction under Hong Kong Listing Rules; delay in shareholder circular despatch signals regulatory or approval complexity that may alter capital structure.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 68,
+      "rank_factors": {
+        "materiality": 68,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 2,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ALLI INTL ED LE",
+          "ticker": "01563",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-370",
       "headline": "CWY: Becoming a substantial holder from MUFG",
       "headline_en": null,
@@ -1909,55 +1958,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-304",
-      "headline": "I-CONTROL (01402): TRADING HALT",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100317.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-11T05:05:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Trading halt often precedes significant corporate announcements or material news.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Trading halt often precedes significant corporate announcements or material news.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "I-CONTROL",
-          "ticker": "01402",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335987,9 +335987,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 23998,
-    "news_picked_today": 657,
-    "news_dropped_today": 7187
+    "news_seen_today": 27024,
+    "news_picked_today": 665,
+    "news_dropped_today": 7275
   },
   "book_momentum": {
     "live_count": 8,
