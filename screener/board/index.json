@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T01:11:36Z",
+  "generated_at": "2026-12-11T01:32:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-064",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-127",
+      "headline": "Ashford Hospitality Trust, Inc. Received NYSE Delisting Determination Notice and Transferred to OTC Market",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ashford-hospitality-trust-inc-received-nyse-delisting-determination-notice-and-transferred",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T01:08:40Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Ashford Hospitality Trust received a delisting notice from the NYSE and is moving to the OTC market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ashford Hospitality Trust received a delisting notice from the NYSE and is moving to the OTC market.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ashford Hospitality Trust, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -400,6 +449,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-129",
+      "headline": "Bank of America warns Nike stock has 30% more downside",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/stocks/bank-of-america-warns-nike-stock-has-30-more-downside",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T01:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Bank of America analyst report suggests 30% downside for Nike stock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Bank of America analyst report suggests 30% downside for Nike stock.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nike",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-031",
       "headline": "ECA2026-931 - (UPDATED: Closed) Information Regarding the Business Combination of Calisa Acquisition Corp (ALIS/R/U) and GoodVision AI Inc.",
       "headline_en": null,
@@ -449,6 +547,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-131",
+      "headline": "Eye on Rs 25,000-cr liquidity: Tata Sons' Chandrasekaran, SP Group's Shapoor Mistry discuss share buyback proposal",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/eye-on-rs-25000-cr-liquidity-tata-sons-chandrasekaran-sp-groups-shapoor-mistry-discuss-share-buyback-proposal/articleshow/136639791.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Tata Sons and SP Group are discussing a share buyback proposal involving Rs 25,000 crore in liquidity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Tata Sons and SP Group are discussing a share buyback proposal involving Rs 25,000 crore in liquidity.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Sons",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1001,6 +1148,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-140",
+      "headline": "OYO parent PRISM IPO opens today: Should you subscribe to the ₹3,350 crore issue?",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/oyo-parent-prism-ipo-subscription-opens-today-should-you-bid-gmp-price-band-issue-lot-size-20052597.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T01:24:54Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "OYO parent Oravel Stays (PRISM) has opened its IPO for subscription with a target of ₹3,350 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "OYO parent Oravel Stays (PRISM) has opened its IPO for subscription with a target of ₹3,350 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oravel Stays",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-109",
       "headline": "Flora Growth Corp. Reports ZeroStack Corp. Completed Sale of Phatebo GmbH for €2,150,000",
       "headline_en": null,
@@ -1154,6 +1350,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-130",
+      "headline": "US lawmakers slam Nvidia CEO Jensen Huang after closed-door hearing: 'I don’t think he should be CEO'",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/us-lawmakers-slam-nvidia-ceo-jensen-huang-after-closed-door-hearing-i-don-t-think-he-should-be-ceo-11796951776675.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T01:23:36Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "US lawmakers publicly criticized Nvidia CEO Jensen Huang, raising concerns about management credibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "US lawmakers publicly criticized Nvidia CEO Jensen Huang, raising concerns about management credibility.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-145",
+      "headline": "Microsoft issues emergency fix for critical flaw under active attack",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/world/microsoft-issues-emergency-fix-for-critical-flaw-under-active-attack-20052594.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T01:20:43Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Microsoft has issued an emergency fix for a critical vulnerability currently under active exploitation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Microsoft has issued an emergency fix for a critical vulnerability currently under active exploitation.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-126",
       "headline": "Huang vows to tighten control of Nvidia chips to fight smuggling",
       "headline_en": null,
@@ -1193,55 +1487,6 @@
       "companies": [
         {
           "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-100",
-      "headline": "Microsoft issues emergency fix for critical flaw under active attack",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/companies/microsoft-issues-emergency-fix-for-critical-flaw-under-active-attack-4250144",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:41:32Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Microsoft issued an emergency fix for a critical security flaw that is currently being exploited.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Microsoft issued an emergency fix for a critical security flaw that is currently being exploited.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microsoft",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1742,252 +1987,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-027",
-      "headline": "Law firm flags class action over Woolworths breach as hacking crisis expands – as it happened",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/live/2026/dec/10/woolworths-outage-live-updates-albanese-says-no-indication-foreign-actor-behind-hacks-as-burke-says-australians-in-new-era-of-cyber-attacks",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T06:18:46Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Woolworths is facing a potential class action lawsuit following a data breach.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Woolworths is facing a potential class action lawsuit following a data breach.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-065",
-      "headline": "Fintech Company Plaid Plans Long-Awaited IPO Next Year",
-      "headline_en": null,
-      "url": "https://www.wsj.com/finance/fintech-company-plaid-plans-long-awaited-ipo-next-year-a2a6040e?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:03:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Plaid, a major US fintech payments company, announces IPO planned for 2027, shifting investor expectations for fintech valuations, capital-market appetite, and competitive positioning in payment processing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Plaid, a major US fintech payments company, announces IPO planned for 2027, shifting investor expectations for fintech valuations, capital-market appetite, and competitive positioning in payment processing.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Plaid",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-004",
-      "headline": "Rocked by cyberattack, Woolworths says recovery is under way",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/retail/woolworths-reassures-suppliers-on-payment-online-shopping-still-down-20261210-p61lao?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T07:07:19Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Woolworths experiencing active cyberattack with recovery under way; operational and revenue disruption risk is material but quantified impact not yet disclosed.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Woolworths experiencing active cyberattack with recovery under way; operational and revenue disruption risk is material but quantified impact not yet disclosed.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 62,
-      "rank_factors": {
-        "materiality": 62,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 1,
-        "materiality_label_floor": 8,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-078",
-      "headline": "Korea’s LS to Supply Rare Earths to US as Defense Demand Surges",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-11/korea-s-ls-to-supply-rare-earths-to-us-as-defense-demand-surges",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:17:31Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "LS Corp will supply rare earths to the US to meet defense demand, representing a significant new commercial contract.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "LS Corp will supply rare earths to the US to meet defense demand, representing a significant new commercial contract.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LS Corp",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-009",
-      "headline": "PTC Industries expands titanium, superalloy manufacturing to tap global defence demand",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/videos/business/ptc-industries-sachin-agarwal-10x-revenue-growth-capex-defence-expansion-20052073.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T07:03:11Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "PTC Industries is expanding manufacturing capacity for titanium and superalloys to meet global defense demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "PTC Industries is expanding manufacturing capacity for titanium and superalloys to meet global defense demand.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 1,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PTC Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -334813,9 +334812,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 692,
-    "news_picked_today": 138,
-    "news_dropped_today": 470
+    "news_seen_today": 773,
+    "news_picked_today": 161,
+    "news_dropped_today": 528
   },
   "book_momentum": {
     "live_count": 8,
