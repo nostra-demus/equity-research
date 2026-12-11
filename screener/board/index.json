@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T02:46:34Z",
+  "generated_at": "2026-12-11T03:05:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -193,6 +193,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-223",
+      "headline": "DeepSeek eyes Shanghai IPO at $250 billion valuation, potentially overtaking Alibaba",
+      "headline_en": null,
+      "url": "http://www.ecns.cn/cns-wire/2026-12-11/detail-ihfnvnhe3784209.shtml",
+      "source_name": "ECNS (China News Service, English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T05:13:21Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "DeepSeek is reportedly targeting a $250 billion IPO valuation, which would be a major market event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "DeepSeek is reportedly targeting a $250 billion IPO valuation, which would be a major market event.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DeepSeek",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-225",
+      "headline": "DeepSeek reportedly targets $250 billion valuation in IPO planned for mid-2027",
+      "headline_en": null,
+      "url": "https://technode.com/2026/12/11/deepseek-reportedly-targets-250-billion-valuation-in-ipo-planned-for-mid-2027/",
+      "source_name": "TechNode",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T02:55:26Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "DeepSeek is targeting a $250 billion IPO valuation by mid-2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "DeepSeek is targeting a $250 billion IPO valuation by mid-2027.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DeepSeek",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1491,6 +1589,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-217",
+      "headline": "UMH Properties, Inc. Amends Unsecured Revolving Credit Agreement, Expanding Its Lending Group and Increasing Capacity",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/umh-properties-inc-amends-unsecured-revolving-credit-agreement-expanding-its-lending-group",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T02:28:36Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "UMH Properties expanded its revolving credit facility and increased borrowing capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "UMH Properties expanded its revolving credit facility and increased borrowing capacity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UMH Properties",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-151",
       "headline": "DOJ charges UFC fighters with rigging fights for bribes",
       "headline_en": null,
@@ -1584,6 +1731,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-221",
+      "headline": "Nvidia-backed Nscale weighs data centre sale as $45bn Anthropic deal faces funding risks",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/nvidiabacked-nscale-weighs-data-centre-sale-as-45bn-anthropic-deal-faces-funding-risks-11796955447669.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T02:49:33Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Nscale is weighing a data center sale amid funding risks for a $45bn Anthropic deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Nscale is weighing a data center sale amid funding risks for a $45bn Anthropic deal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "strategic_review",
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nscale",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1777,209 +1974,6 @@
           "name": "BAE Systems",
           "ticker": "BAE",
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-057",
-      "headline": "한수원, 체코 두코바니 원전 시공사 선정 착수",
-      "headline_en": "Korea Hydro & Nuclear Power selected as contractor for Czech Dukovany nuclear plant expansion project.",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283369",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T23:43:35Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Korea Hydro & Nuclear Power selected as contractor for Czech Dukovany nuclear plant expansion; confirmed capex/revenue award in major European infrastructure project, deal value not disclosed.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Korea Hydro & Nuclear Power selected as contractor for Czech Dukovany nuclear plant expansion; confirmed capex/revenue award in major European infrastructure project, deal value not disclosed.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Korea Hydro & Nuclear Power",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Korea Electric Power Corporation",
-          "ticker": "015760",
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-209",
-      "headline": "Nvidia to Retain Ownership of AI Systems in New China Diversion Safeguard",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283503",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:47:01Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Nvidia faces new restrictions on AI system ownership in China, impacting operational strategy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Nvidia faces new restrictions on AI system ownership in China, impacting operational strategy.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-148",
-      "headline": "South Korea Probes LG Cybersecurity Incidents",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283488",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T04:36:58Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "South Korean authorities are investigating LG regarding cybersecurity incidents.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "South Korean authorities are investigating LG regarding cybersecurity incidents.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LG",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-191",
-      "headline": "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/boeing-lays-off-hundreds-of-washington-workers-will-it-impact-737-max-production-what-us-planemaker-said-amid-concerns-11796955905377.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T02:30:41Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Boeing is laying off hundreds of workers, signaling ongoing operational and production challenges.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Boeing is laying off hundreds of workers, signaling ongoing operational and production challenges.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Boeing",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -293662,77 +293656,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6c904385ab89",
-      "idea_version": "IDEAV-9eae8a015383b110",
-      "idea_version_started_at": "2026-12-09T22:28:34Z",
-      "ticker": "02459",
-      "company": "Sanergy Group",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is executing a major acquisition of a 51% equity interest alongside a share subscription, signaling a strategic expansion and capital injection.",
-      "why_now": "The clarification announcement was filed on 2026-12-09, confirming the terms of the transaction.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-72e723bab160"
-      ],
-      "primary_source_event_id": "EVT-72e723bab160",
-      "source_headlines": [
-        "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY"
-      ],
-      "source_headline": "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901458.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T14:58:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T22:28:34Z",
-      "updated_at": "2026-12-09T22:28:34Z",
-      "decay_at": "2026-12-11T02:58:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-cab6eabb2c08",
       "idea_version": "IDEAV-e773bf33c63d8d5e",
       "idea_version_started_at": "2026-12-09T22:28:34Z",
@@ -293872,78 +293795,6 @@
       "surfaced_at": "2026-12-09T21:59:30Z",
       "updated_at": "2026-12-09T21:59:30Z",
       "decay_at": "2026-12-11T03:47:56Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-dbcd29e8ecf7",
-      "idea_version": "IDEAV-c09eab9bcc974d02",
-      "idea_version_started_at": "2026-12-09T20:46:20Z",
-      "ticker": "03738",
-      "company": "Vobile Group",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The issuance of HK$180 million in convertible bonds at a 1% coupon creates significant potential equity dilution for existing shareholders upon conversion.",
-      "why_now": "The proposal was filed on 2026-12-09, and the market typically discounts equity value immediately upon the announcement of dilutive financing.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ed25a956eafa"
-      ],
-      "primary_source_event_id": "EVT-ed25a956eafa",
-      "source_headlines": [
-        "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE"
-      ],
-      "source_headline": "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901456.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T14:55:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T20:46:20Z",
-      "updated_at": "2026-12-09T20:46:20Z",
-      "decay_at": "2026-12-11T02:55:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -296288,6 +296139,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6c904385ab89",
+      "idea_version": "IDEAV-9eae8a015383b110",
+      "idea_version_started_at": "2026-12-09T22:28:34Z",
+      "ticker": "02459",
+      "company": "Sanergy Group",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is executing a major acquisition of a 51% equity interest alongside a share subscription, signaling a strategic expansion and capital injection.",
+      "why_now": "The clarification announcement was filed on 2026-12-09, confirming the terms of the transaction.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-72e723bab160"
+      ],
+      "primary_source_event_id": "EVT-72e723bab160",
+      "source_headlines": [
+        "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY"
+      ],
+      "source_headline": "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901458.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T14:58:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T22:28:34Z",
+      "updated_at": "2026-12-09T22:28:34Z",
+      "decay_at": "2026-12-11T02:58:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-9005a0ae351c",
       "idea_version": "IDEAV-31c74f6ff024e260",
       "idea_version_started_at": "2026-12-09T22:28:34Z",
@@ -296353,6 +296275,78 @@
       "surfaced_at": "2026-12-09T22:28:34Z",
       "updated_at": "2026-12-09T22:28:34Z",
       "decay_at": "2026-12-11T01:50:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-dbcd29e8ecf7",
+      "idea_version": "IDEAV-c09eab9bcc974d02",
+      "idea_version_started_at": "2026-12-09T20:46:20Z",
+      "ticker": "03738",
+      "company": "Vobile Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The issuance of HK$180 million in convertible bonds at a 1% coupon creates significant potential equity dilution for existing shareholders upon conversion.",
+      "why_now": "The proposal was filed on 2026-12-09, and the market typically discounts equity value immediately upon the announcement of dilutive financing.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ed25a956eafa"
+      ],
+      "primary_source_event_id": "EVT-ed25a956eafa",
+      "source_headlines": [
+        "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE"
+      ],
+      "source_headline": "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901456.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-09T14:55:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-09T20:46:20Z",
+      "updated_at": "2026-12-09T20:46:20Z",
+      "decay_at": "2026-12-11T02:55:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -298172,19 +298166,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 547,
     "shown_count": 498,
-    "hidden_count": 47,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
-        "total_count": 273,
-        "shown_count": 250,
-        "hidden_count": 23
-      },
-      "short": {
         "total_count": 274,
         "shown_count": 250,
         "hidden_count": 24
+      },
+      "short": {
+        "total_count": 275,
+        "shown_count": 250,
+        "hidden_count": 25
       }
     },
     "retention": {
@@ -298203,6 +298197,155 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6c904385ab89",
+        "idea_version": "IDEAV-9eae8a015383b110",
+        "idea_version_started_at": "2026-12-09T22:28:34Z",
+        "ticker": "02459",
+        "company": "Sanergy Group",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is executing a major acquisition of a 51% equity interest alongside a share subscription, signaling a strategic expansion and capital injection.",
+        "why_now": "The clarification announcement was filed on 2026-12-09, confirming the terms of the transaction.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-72e723bab160"
+        ],
+        "primary_source_event_id": "EVT-72e723bab160",
+        "source_headlines": [
+          "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY"
+        ],
+        "source_headline": "SANERGY GROUP (02459): CLARIFICATION ANNOUNCEMENT IN RELATION TO (1) CONNECTED TRANSACTION - SUBSCRIPTION OF NEW SHARES UNDER SPECIFIC MANDATE; (2) APPLICATION FOR WHITEWASH WAIVER; AND (3) MAJOR TRANSACTION - ACQUISITION OF 51% EQUITY INTEREST IN THE TARGET COMPANY",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901458.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T14:58:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T22:28:34Z",
+        "updated_at": "2026-12-09T22:28:34Z",
+        "decay_at": "2026-12-11T02:58:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T02:58:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-dbcd29e8ecf7",
+        "idea_version": "IDEAV-c09eab9bcc974d02",
+        "idea_version_started_at": "2026-12-09T20:46:20Z",
+        "ticker": "03738",
+        "company": "Vobile Group",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The issuance of HK$180 million in convertible bonds at a 1% coupon creates significant potential equity dilution for existing shareholders upon conversion.",
+        "why_now": "The proposal was filed on 2026-12-09, and the market typically discounts equity value immediately upon the announcement of dilutive financing.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ed25a956eafa"
+        ],
+        "primary_source_event_id": "EVT-ed25a956eafa",
+        "source_headlines": [
+          "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE"
+        ],
+        "source_headline": "VOBILE GROUP (03738): PROPOSED ISSUE OF HK$180,000,000 1% CONVERTIBLE BONDS DUE 2028 UNDER GENERAL MANDATE",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1209/2026120901456.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-09T14:55:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-09T20:46:20Z",
+        "updated_at": "2026-12-09T20:46:20Z",
+        "decay_at": "2026-12-11T02:55:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T02:55:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-9005a0ae351c",
         "idea_version": "IDEAV-31c74f6ff024e260",
@@ -332528,81 +332671,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-23807c7274c6",
-        "idea_version": "IDEAV-254a05ad9d3d8030",
-        "idea_version_started_at": "2026-11-22T09:13:53Z",
-        "ticker": "2283.SR",
-        "company": "Arabian Drilling Co",
-        "exchange": "Tadawul",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Arabian Drilling has secured a SAR 1.5 billion contract with KJO, which will directly boost its revenue and order backlog.",
-        "why_now": "The contract signing was announced today, providing a fresh catalyst for the company's financial outlook.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f5bfefa3a73d"
-        ],
-        "primary_source_event_id": "EVT-f5bfefa3a73d",
-        "source_headlines": [
-          "‎Arabian Drilling signs SAR 1.5B contract with KJO"
-        ],
-        "source_headline": "‎Arabian Drilling signs SAR 1.5B contract with KJO",
-        "source_url": "https://www.argaam.com/en/article/articledetail/id/1955547",
-        "source_name": "Argaam — Main News (English)",
-        "materiality_max": 97,
-        "newest_source_at": "2026-11-22T08:47:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T09:13:53Z",
-        "updated_at": "2026-11-22T09:13:53Z",
-        "decay_at": "2026-11-23T20:47:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T21:50:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-56e1e8c7da6e",
         "idea_version": "IDEAV-547be5af984b5c36",
         "idea_version_started_at": "2026-11-22T08:50:30Z",
@@ -335200,85 +335268,12 @@
         "archived_at": "2026-11-22T22:20:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-9cc12e17f41c",
-        "idea_version": "IDEAV-20fa7469878a06c5",
-        "idea_version_started_at": "2026-11-20T17:10:35Z",
-        "ticker": "ROST",
-        "company": "Ross Stores",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company reported a revenue miss in its Q3 results, indicating potential weakness in consumer discretionary spending or inventory management issues.",
-        "why_now": "The earnings miss was reported on November 19, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9196e6797c1b"
-        ],
-        "primary_source_event_id": "EVT-9196e6797c1b",
-        "source_headlines": [
-          "Ross Shares Sink After Q3 Revenue Miss: Details"
-        ],
-        "source_headline": "Ross Shares Sink After Q3 Revenue Miss: Details",
-        "source_url": "https://www.benzinga.com/markets/earnings/26/11/63461051/ross-shares-sink-after-q3-revenue-miss-details",
-        "source_name": "Benzinga",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-19T21:38:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T17:10:35Z",
-        "updated_at": "2026-11-20T17:10:35Z",
-        "decay_at": "2026-11-21T09:38:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-22T21:59:01Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3113,
-    "live_count": 53,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335297,9 +335292,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1180,
-    "news_picked_today": 250,
-    "news_dropped_today": 846
+    "news_seen_today": 1246,
+    "news_picked_today": 269,
+    "news_dropped_today": 893
   },
   "book_momentum": {
     "live_count": 8,
