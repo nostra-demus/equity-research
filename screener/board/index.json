@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:22:50Z",
+  "generated_at": "2026-12-11T17:24:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-757",
@@ -291039,6 +291039,75 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-74f9aa4f341b",
+      "idea_version": "IDEAV-06d0546fa70ff1b2",
+      "idea_version_started_at": "2026-12-11T17:23:17Z",
+      "ticker": "PSNL",
+      "company": "Personalis, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The filing of a 15-12G indicates the company is terminating its registration of securities, signaling a likely delisting or severe financial distress that impairs equity value.",
+      "why_now": "The filing was submitted on 2026-12-11, making the distress signal immediate.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 75,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1bd02e0a9c73"
+      ],
+      "primary_source_event_id": "EVT-1bd02e0a9c73",
+      "source_headlines": [
+        "15-12G - Personalis, Inc. (0001527753) (Filer)"
+      ],
+      "source_headline": "15-12G - Personalis, Inc. (0001527753) (Filer)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1527753/000119312526494100/0001193125-26-494100-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-11T17:08:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T17:23:17Z",
+      "updated_at": "2026-12-11T17:23:17Z",
+      "decay_at": "2026-12-13T05:08:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-7b8fdba65d04",
       "idea_version": "IDEAV-59e6b30e1996c4a0",
       "idea_version_started_at": "2026-12-11T01:32:48Z",
@@ -335513,8 +335582,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3128,
-    "live_count": 41,
+    "surfaced_total": 3129,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
