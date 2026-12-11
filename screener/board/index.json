@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T17:08:01Z",
+  "generated_at": "2026-12-11T17:12:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-601",
@@ -639,6 +639,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-748",
+      "headline": "Estate agent Leaders Romans eyes £500m bid for rival Dexters",
+      "headline_en": null,
+      "url": "https://news.sky.com/story/estate-agent-leaders-romans-eyes-500m-bid-for-rival-dexters-13622721",
+      "source_name": "Sky News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T15:55:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Leaders Romans is planning a £500m bid for Dexters, representing a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Leaders Romans is planning a £500m bid for Dexters, representing a significant M&A event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leaders Romans",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Dexters",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1937,55 +1991,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-223",
-      "headline": "DeepSeek eyes Shanghai IPO at $250 billion valuation, potentially overtaking Alibaba",
-      "headline_en": null,
-      "url": "http://www.ecns.cn/cns-wire/2026-12-11/detail-ihfnvnhe3784209.shtml",
-      "source_name": "ECNS (China News Service, English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T05:13:21Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "DeepSeek is reportedly targeting a $250 billion IPO valuation, which would be a major market event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "DeepSeek is reportedly targeting a $250 billion IPO valuation, which would be a major market event.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DeepSeek",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335529,9 +335534,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 144135,
-    "news_picked_today": 1674,
-    "news_dropped_today": 14840
+    "news_seen_today": 144180,
+    "news_picked_today": 1688,
+    "news_dropped_today": 14871
   },
   "book_momentum": {
     "live_count": 8,
