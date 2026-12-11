@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T04:26:24Z",
+  "generated_at": "2026-12-11T04:30:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -293,6 +293,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-284",
+      "headline": "MTAR Technologies shares in focus as it signs MoU with Telangana govt to secure 60 acres land, plans Rs 1,000-cr investment",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/mtar-technologies-shares-in-focus-as-it-signs-mou-with-telangana-govt-to-secure-60-acres-land-plans-rs-1000-cr-investment/articleshow/136642163.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T04:04:47Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "MTAR Technologies signed an MoU with the Telangana government for 60 acres of land and announced a Rs 1,000-cr investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MTAR Technologies signed an MoU with the Telangana government for 60 acres of land and announced a Rs 1,000-cr investment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MTAR Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1023,6 +1073,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-281",
+      "headline": "CINDA20 N2912-R (85533): Publication of Offering Circular and Pricing Supplements - Issue of CNY1,500,000,000 2.35 per cent. Guaranteed Notes due 2029 under the U.S.$8,900,000,000 Medium Term Note Programme of China Cinda (2020) I Management Limited, unconditionally and irrevocably guaranteed by China Cinda (HK) Holdings Company Limited",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100291.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T04:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "China Cinda issued CNY 1,500,000,000 in guaranteed notes due 2029 under its medium-term note programme.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "China Cinda issued CNY 1,500,000,000 in guaranteed notes due 2029 under its medium-term note programme.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "China Cinda (2020) I Management Limited",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1874,107 +1973,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-055",
-      "headline": "From 100 aircraft to just three: How SpiceJet's aviation empire shrank in six years",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/from-100-aircraft-to-just-three-how-spicejets-aviation-empire-shrank-in-six-years-572478-2026-12-11?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-10T23:35:02Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Fleet contraction from 100 to 3 aircraft signals severe financial distress, potential insolvency, or forced restructuring; directly threatens equity and debt holders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Fleet contraction from 100 to 3 aircraft signals severe financial distress, potential insolvency, or forced restructuring; directly threatens equity and debt holders.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 73,
-      "rank_factors": {
-        "materiality": 73,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "restructuring_layoffs",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": "SPICEJET",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-042",
-      "headline": "BETTERLIFE HLDG (06909): (A) MAJOR AND CONNECTED TRANSACTIONS IN RELATION TO THE PROPERTY LEASE AGREEMENTS; (B) CONTINUING CONNECTED TRANSACTIONS IN RELATION TO THE (I) RENEWAL OF THE EXISTING AGREEMENTS AND (II) ENTERING INTO THE 2027 FRAMEWORK PREMIUM GOODS SALE AND PURCHASE AGREEMENT; AND (C) NOTICE OF EXTRAORDINARY GENERAL MEETING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100093.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-10T23:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "The company announced major connected transactions involving property leases and supply agreements, requiring shareholder approval.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "The company announced major connected transactions involving property leases and supply agreements, requiring shareholder approval.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BetterLife Holding",
-          "ticker": "06909",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335429,9 +335427,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2326,
-    "news_picked_today": 373,
-    "news_dropped_today": 1574
+    "news_seen_today": 2371,
+    "news_picked_today": 383,
+    "news_dropped_today": 1609
   },
   "book_momentum": {
     "live_count": 8,
