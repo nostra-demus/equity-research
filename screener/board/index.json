@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T09:14:18Z",
+  "generated_at": "2026-12-11T09:30:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-358",
@@ -1865,6 +1865,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-400",
+      "headline": "OCEAN ONE HLDG (09876): FURTHER DELAY IN DESPATCH OF CIRCULAR FOR MAJOR TRANSACTION IN RELATION TO ACQUISITION OF PROPERTY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1211/2026121100578.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T09:04:00Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Shareholder circular dispatch for a confirmed major acquisition is experiencing further delays, signaling execution risk or regulatory hold-up that could impair deal completion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Shareholder circular dispatch for a confirmed major acquisition is experiencing further delays, signaling execution risk or regulatory hold-up that could impair deal completion.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ocean One Holdings",
+          "ticker": "09876",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-398",
       "headline": "ALLI INTL ED LE (01563): DELAY IN DESPATCH OF CIRCULAR MAJOR AND CONNECTED TRANSACTION DISPOSAL OF ENTIRE ISSUED SHARES OF THE TARGET COMPANY",
       "headline_en": null,
@@ -1909,55 +1958,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-370",
-      "headline": "CWY: Becoming a substantial holder from MUFG",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CWY?key=2924-03173966-3A708868",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-11T07:42:56Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "MUFG has disclosed a substantial shareholding in Cleanaway Waste Management, indicating institutional interest.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "MUFG has disclosed a substantial shareholding in Cleanaway Waste Management, indicating institutional interest.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cleanaway Waste Management",
-          "ticker": "CWY",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335983,9 +335983,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 28617,
-    "news_picked_today": 667,
-    "news_dropped_today": 7297
+    "news_seen_today": 31904,
+    "news_picked_today": 681,
+    "news_dropped_today": 7379
   },
   "book_momentum": {
     "live_count": 8,
