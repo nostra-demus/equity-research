@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T03:26:58Z",
+  "generated_at": "2026-12-11T03:35:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-196",
@@ -993,6 +993,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261211-232",
+      "headline": "INN: Innovaero Awarded UAS Test Facility Grant & UAS Sales Update",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.INN?key=2924-03173810-6A1360171",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-11T03:20:16Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "Innovaero received a government grant for a test facility and provided a sales update, indicating operational growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Innovaero received a government grant for a test facility and provided a sales update, indicating operational growth.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Innovaero",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261211-086",
       "headline": "SCHEDULE 13D - abrdn Income Credit Strategies Fund (0001503290) (Subject)",
       "headline_en": null,
@@ -1928,55 +1978,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-109",
-      "headline": "Flora Growth Corp. Reports ZeroStack Corp. Completed Sale of Phatebo GmbH for €2,150,000",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/flora-growth-corp-reports-zerostack-corp-completed-sale-phatebo-gmbh-eu2150000",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T00:50:28Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "Flora Growth subsidiary ZeroStack completed the sale of Phatebo GmbH for 2,150,000 EUR.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Flora Growth subsidiary ZeroStack completed the sale of Phatebo GmbH for 2,150,000 EUR.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Flora Growth Corp.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335433,9 +335434,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1341,
-    "news_picked_today": 298,
-    "news_dropped_today": 959
+    "news_seen_today": 1397,
+    "news_picked_today": 314,
+    "news_dropped_today": 999
   },
   "book_momentum": {
     "live_count": 8,
