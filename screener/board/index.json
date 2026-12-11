@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T13:05:17Z",
+  "generated_at": "2026-12-11T13:09:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261211-403",
@@ -337,6 +337,55 @@
           "name": "New World Development",
           "ticker": "00017",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261211-438",
+      "headline": "Family behind Lego to take full ownership of Legoland, Madame Tussauds owner Merlin",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/entertainment/family-behind-lego-to-take-full-ownership-of-legoland-madame-tussauds-owner-merlin-20053043.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T12:21:08Z",
+      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
+      "prelim_note": "The family behind Lego is taking full ownership of Merlin Entertainments, a major M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The family behind Lego is taking full ownership of Merlin Entertainments, a major M&A event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Merlin Entertainments",
+          "ticker": null,
+          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -1913,55 +1962,6 @@
           "name": "China Cinda (2020) I Management Limited",
           "ticker": null,
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261211-357",
-      "headline": "AD Ports board to consider delisting from ADX next week",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/ad-ports-board-to-consider-delisting-from-adx-next-week",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-11T06:42:00Z",
-      "sweep_file": "screener/inbox/2026-12-11_sweep.json",
-      "prelim_note": "AD Ports board is considering a delisting from the Abu Dhabi Securities Exchange, which is a major capital structure event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "AD Ports board is considering a delisting from the Abu Dhabi Securities Exchange, which is a major capital structure event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AD Ports",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -294157,79 +294157,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1fab37e5db24",
-      "idea_version": "IDEAV-56452abf5712fff9",
-      "idea_version_started_at": "2026-12-10T03:21:31Z",
-      "ticker": "EVN",
-      "company": "Eaton Vance Senior Income Trust",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Saba Capital Management filed a Schedule 13D indicating activist involvement to push for value-unlocking initiatives or closing the fund's net asset value discount.",
-      "why_now": "Schedule 13D primary filings published on December 10, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8bb7a42b47d0",
-        "EVT-bba082a51d00"
-      ],
-      "primary_source_event_id": "EVT-8bb7a42b47d0",
-      "source_headlines": [
-        "SCHEDULE 13D - Eaton Vance Senior Income Trust (0001070732) (Subject)",
-        "SCHEDULE 13D - Saba Capital Management, L.P. (0001510281) (Filed by)"
-      ],
-      "source_headline": "SCHEDULE 13D - Eaton Vance Senior Income Trust (0001070732) (Subject)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1070732/000106299326006464/0001062993-26-006464-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-10T01:07:59Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T03:21:31Z",
-      "updated_at": "2026-12-10T03:21:31Z",
-      "decay_at": "2026-12-11T13:07:59Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-233cdad20081",
       "idea_version": "IDEAV-cdf3a3267fa40443",
       "idea_version_started_at": "2026-12-11T01:32:48Z",
@@ -298429,6 +298356,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-1fab37e5db24",
+      "idea_version": "IDEAV-56452abf5712fff9",
+      "idea_version_started_at": "2026-12-10T03:21:31Z",
+      "ticker": "EVN",
+      "company": "Eaton Vance Senior Income Trust",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Saba Capital Management filed a Schedule 13D indicating activist involvement to push for value-unlocking initiatives or closing the fund's net asset value discount.",
+      "why_now": "Schedule 13D primary filings published on December 10, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "governance_turnaround",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8bb7a42b47d0",
+        "EVT-bba082a51d00"
+      ],
+      "primary_source_event_id": "EVT-8bb7a42b47d0",
+      "source_headlines": [
+        "SCHEDULE 13D - Eaton Vance Senior Income Trust (0001070732) (Subject)",
+        "SCHEDULE 13D - Saba Capital Management, L.P. (0001510281) (Filed by)"
+      ],
+      "source_headline": "SCHEDULE 13D - Eaton Vance Senior Income Trust (0001070732) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1070732/000106299326006464/0001062993-26-006464-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-10T01:07:59Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T03:21:31Z",
+      "updated_at": "2026-12-10T03:21:31Z",
+      "decay_at": "2026-12-11T13:07:59Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-566c30d89fda",
       "idea_version": "IDEAV-bb8f6ef6973ff064",
       "idea_version_started_at": "2026-12-10T03:21:31Z",
@@ -298871,14 +298871,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 498,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
-        "total_count": 284,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 34
+        "hidden_count": 35
       },
       "short": {
         "total_count": 278,
@@ -298902,6 +298902,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1fab37e5db24",
+        "idea_version": "IDEAV-56452abf5712fff9",
+        "idea_version_started_at": "2026-12-10T03:21:31Z",
+        "ticker": "EVN",
+        "company": "Eaton Vance Senior Income Trust",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Saba Capital Management filed a Schedule 13D indicating activist involvement to push for value-unlocking initiatives or closing the fund's net asset value discount.",
+        "why_now": "Schedule 13D primary filings published on December 10, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "governance_turnaround",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8bb7a42b47d0",
+          "EVT-bba082a51d00"
+        ],
+        "primary_source_event_id": "EVT-8bb7a42b47d0",
+        "source_headlines": [
+          "SCHEDULE 13D - Eaton Vance Senior Income Trust (0001070732) (Subject)",
+          "SCHEDULE 13D - Saba Capital Management, L.P. (0001510281) (Filed by)"
+        ],
+        "source_headline": "SCHEDULE 13D - Eaton Vance Senior Income Trust (0001070732) (Subject)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1070732/000106299326006464/0001062993-26-006464-index.htm",
+        "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-10T01:07:59Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T03:21:31Z",
+        "updated_at": "2026-12-10T03:21:31Z",
+        "decay_at": "2026-12-11T13:07:59Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-11T13:07:59Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-566c30d89fda",
         "idea_version": "IDEAV-bb8f6ef6973ff064",
@@ -332784,80 +332860,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-94173dc5d7be",
-        "idea_version": "IDEAV-d2dacc5a2ee0e1a3",
-        "idea_version_started_at": "2026-11-23T00:28:58Z",
-        "ticker": "02659",
-        "company": "Bao Pharma",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "FDA orphan drug designation for KJ103 provides potential for market exclusivity and expedited regulatory pathways for the treatment of Guillain-Barre syndrome.",
-        "why_now": "The announcement was made on 2026-11-23, providing an immediate catalyst for valuation adjustment based on improved pipeline prospects.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5706b29bf0ff"
-        ],
-        "primary_source_event_id": "EVT-5706b29bf0ff",
-        "source_headlines": [
-          "BAO PHARMA-B (02659): VOLUNTARY ANNOUNCEMENT - KJ103 FOR INJECTION GRANTED ORPHAN DRUG DESIGNATION BY THE U.S. FDA FOR THE TREATMENT OF GUILLAIN-BARRE SYNDROME"
-        ],
-        "source_headline": "BAO PHARMA-B (02659): VOLUNTARY ANNOUNCEMENT - KJ103 FOR INJECTION GRANTED ORPHAN DRUG DESIGNATION BY THE U.S. FDA FOR THE TREATMENT OF GUILLAIN-BARRE SYNDROME",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112300109.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 92,
-        "newest_source_at": "2026-11-23T00:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T00:28:58Z",
-        "updated_at": "2026-11-23T00:28:58Z",
-        "decay_at": "2026-11-24T12:00:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T00:10:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-380e22d36d53",
         "idea_version": "IDEAV-8df049924daf4765",
         "idea_version_started_at": "2026-11-22T21:58:56Z",
@@ -335974,7 +335976,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3125,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -335993,9 +335995,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 128228,
-    "news_picked_today": 892,
-    "news_dropped_today": 11680
+    "news_seen_today": 130280,
+    "news_picked_today": 953,
+    "news_dropped_today": 11811
   },
   "book_momentum": {
     "live_count": 8,
