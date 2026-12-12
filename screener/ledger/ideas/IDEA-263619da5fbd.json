@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-263619da5fbd",
-  "idea_version": "IDEAV-8cd8d4c1b4a76363",
-  "idea_version_started_at": "2026-12-12T00:59:52Z",
+  "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
+  "idea_version_started_at": "2026-12-12T07:52:43Z",
   "ticker": "RYAAY",
-  "company": "Ryanair",
+  "company": "Ryanair Holdings",
   "exchange": "NASDAQ",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "Ryanair was hit by a data breach, which could lead to regulatory fines, reputational damage, and costs associated with remediation.",
-  "why_now": "The data breach was reported on December 12, 2026.",
+  "reason": "A confirmed data breach involving over 575,000 passengers exposes the company to GDPR-related regulatory penalties and increased cybersecurity compliance costs.",
+  "why_now": "The breach was confirmed on 2026-12-12, and the scale of the stolen data suggests significant potential liability.",
   "conviction": 55,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 60,
+  "trade_score": 62,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 14,
+    "impact": 16,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,7 +30,6 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "price and market expectations",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -43,22 +42,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "unknown",
+  "priced_in": "room",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-0cd5022c8bc6"
+    "EVT-2208b0ceeb7e"
   ],
-  "primary_source_event_id": "EVT-0cd5022c8bc6",
+  "primary_source_event_id": "EVT-2208b0ceeb7e",
   "source_headlines": [
-    "Ryanair, Jet2 and Wizz Air hit by data breaches"
+    "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen"
   ],
-  "source_headline": "Ryanair, Jet2 and Wizz Air hit by data breaches",
-  "source_url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
-  "source_name": "Financial Times",
+  "source_headline": "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen",
+  "source_url": "https://www.khaleejtimes.com/business/tech/ryanair-wizz-air-jet2-apexx-data-breach-details-over-575000-passengers-stolen",
+  "source_name": "Khaleej Times — Business",
   "materiality_max": 86,
-  "newest_source_at": "2026-12-12T00:28:21Z",
+  "newest_source_at": "2026-12-12T07:41:07Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-12T00:59:52Z",
-  "updated_at": "2026-12-12T00:59:52Z",
-  "decay_at": "2026-12-13T12:28:21Z",
+  "updated_at": "2026-12-12T07:52:43Z",
+  "decay_at": "2026-12-13T19:41:07Z",
   "status": "live",
   "promoted_signal_id": null
 }

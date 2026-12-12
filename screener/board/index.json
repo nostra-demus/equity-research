@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T07:52:17Z",
+  "generated_at": "2026-12-12T07:54:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-164",
@@ -294852,6 +294852,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-263619da5fbd",
+      "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
+      "idea_version_started_at": "2026-12-12T07:52:43Z",
+      "ticker": "RYAAY",
+      "company": "Ryanair Holdings",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A confirmed data breach involving over 575,000 passengers exposes the company to GDPR-related regulatory penalties and increased cybersecurity compliance costs.",
+      "why_now": "The breach was confirmed on 2026-12-12, and the scale of the stolen data suggests significant potential liability.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2208b0ceeb7e"
+      ],
+      "primary_source_event_id": "EVT-2208b0ceeb7e",
+      "source_headlines": [
+        "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen"
+      ],
+      "source_headline": "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen",
+      "source_url": "https://www.khaleejtimes.com/business/tech/ryanair-wizz-air-jet2-apexx-data-breach-details-over-575000-passengers-stolen",
+      "source_name": "Khaleej Times — Business",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-12T07:41:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:59:52Z",
+      "updated_at": "2026-12-12T07:52:43Z",
+      "decay_at": "2026-12-13T19:41:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-ca989993ea27",
       "idea_version": "IDEAV-af17c6f1d8e85f5c",
       "idea_version_started_at": "2026-12-12T03:45:19Z",
@@ -295343,6 +295413,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-39c2134450af",
+      "idea_version": "IDEAV-cc54a99f3fde002e",
+      "idea_version_started_at": "2026-12-12T07:52:43Z",
+      "ticker": "CS.PA",
+      "company": "AXA SA",
+      "exchange": "Paris",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The unauthorized access to client data in Hong Kong and Macau will likely trigger regulatory fines, remediation costs, and potential reputational damage impacting near-term margins.",
+      "why_now": "The breach was publicly identified on 2026-12-12, creating immediate uncertainty regarding the scope of the data loss.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1c1322051035"
+      ],
+      "primary_source_event_id": "EVT-1c1322051035",
+      "source_headlines": [
+        "AXA Identifies Unauthorized Access to Some HK, Macau Client Data"
+      ],
+      "source_headline": "AXA Identifies Unauthorized Access to Some HK, Macau Client Data",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/axa-identifies-unauthorized-access-to-some-hk-macau-client-data",
+      "source_name": "Bloomberg",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-12T07:09:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T07:52:43Z",
+      "updated_at": "2026-12-12T07:52:43Z",
+      "decay_at": "2026-12-13T19:09:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-99a574f2e453",
       "idea_version": "IDEAV-b13afe3163a9757b",
       "idea_version_started_at": "2026-12-12T03:30:05Z",
@@ -295478,77 +295618,6 @@
       "surfaced_at": "2026-12-12T04:26:21Z",
       "updated_at": "2026-12-12T04:26:21Z",
       "decay_at": "2026-12-13T16:18:28Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-263619da5fbd",
-      "idea_version": "IDEAV-8cd8d4c1b4a76363",
-      "idea_version_started_at": "2026-12-12T00:59:52Z",
-      "ticker": "RYAAY",
-      "company": "Ryanair",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Ryanair was hit by a data breach, which could lead to regulatory fines, reputational damage, and costs associated with remediation.",
-      "why_now": "The data breach was reported on December 12, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0cd5022c8bc6"
-      ],
-      "primary_source_event_id": "EVT-0cd5022c8bc6",
-      "source_headlines": [
-        "Ryanair, Jet2 and Wizz Air hit by data breaches"
-      ],
-      "source_headline": "Ryanair, Jet2 and Wizz Air hit by data breaches",
-      "source_url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-12T00:28:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T00:59:52Z",
-      "updated_at": "2026-12-12T00:59:52Z",
-      "decay_at": "2026-12-13T12:28:21Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -337765,8 +337834,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3161,
-    "live_count": 66,
+    "surfaced_total": 3162,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
