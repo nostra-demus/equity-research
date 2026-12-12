@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T00:59:14Z",
+  "generated_at": "2026-12-12T01:01:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-004",
@@ -294296,6 +294296,148 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-263619da5fbd",
+      "idea_version": "IDEAV-8cd8d4c1b4a76363",
+      "idea_version_started_at": "2026-12-12T00:59:52Z",
+      "ticker": "RYAAY",
+      "company": "Ryanair",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Ryanair was hit by a data breach, which could lead to regulatory fines, reputational damage, and costs associated with remediation.",
+      "why_now": "The data breach was reported on December 12, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0cd5022c8bc6"
+      ],
+      "primary_source_event_id": "EVT-0cd5022c8bc6",
+      "source_headlines": [
+        "Ryanair, Jet2 and Wizz Air hit by data breaches"
+      ],
+      "source_headline": "Ryanair, Jet2 and Wizz Air hit by data breaches",
+      "source_url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-12T00:28:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:59:52Z",
+      "updated_at": "2026-12-12T00:59:52Z",
+      "decay_at": "2026-12-13T12:28:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d0ba20afb28f",
+      "idea_version": "IDEAV-dcf82bf9bdea7ba0",
+      "idea_version_started_at": "2026-12-12T00:59:52Z",
+      "ticker": "PG",
+      "company": "Procter & Gamble",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Philips is suing Gillette (a P&G subsidiary) in the US over lime-green razors, which could lead to legal costs and potential damages.",
+      "why_now": "The lawsuit was reported on December 12, 2026.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 56,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 10,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c30698fc522b"
+      ],
+      "primary_source_event_id": "EVT-c30698fc522b",
+      "source_headlines": [
+        "Procter & Gamble: Philips sues Gillette in the US over lime-green razors"
+      ],
+      "source_headline": "Procter & Gamble: Philips verklagt Gillette in den USA wegen limettengrüner Rasierer",
+      "source_url": "https://www.handelsblatt.com/unternehmen/handel-konsumgueter/procter-gamble-philips-verklagt-gillette-in-den-usa-wegen-limettengruener-rasierer/100277219.html",
+      "source_name": "Handelsblatt",
+      "materiality_max": 63,
+      "newest_source_at": "2026-12-12T00:22:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:59:52Z",
+      "updated_at": "2026-12-12T00:59:52Z",
+      "decay_at": "2026-12-13T12:22:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-520be705f9e6",
       "idea_version": "IDEAV-ce5ab60533087378",
       "idea_version_started_at": "2026-12-11T14:58:01Z",
@@ -295677,6 +295819,224 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-6940e0e9fad4",
+      "idea_version": "IDEAV-41d0f1afee28030b",
+      "idea_version_started_at": "2026-12-12T00:59:52Z",
+      "ticker": "WIZZ",
+      "company": "Wizz Air",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Wizz Air was hit by a data breach, which could lead to regulatory fines, reputational damage, and costs associated with remediation.",
+      "why_now": "The data breach was reported on December 12, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0cd5022c8bc6"
+      ],
+      "primary_source_event_id": "EVT-0cd5022c8bc6",
+      "source_headlines": [
+        "Ryanair, Jet2 and Wizz Air hit by data breaches"
+      ],
+      "source_headline": "Ryanair, Jet2 and Wizz Air hit by data breaches",
+      "source_url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-12T00:28:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:59:52Z",
+      "updated_at": "2026-12-12T00:59:52Z",
+      "decay_at": "2026-12-13T12:28:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-b25341bf09d1",
+      "idea_version": "IDEAV-2a5b9c3f321ffddb",
+      "idea_version_started_at": "2026-12-12T00:59:52Z",
+      "ticker": "JETSY",
+      "company": "Jet2",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Jet2 was hit by a data breach, which could lead to regulatory fines, reputational damage, and costs associated with remediation.",
+      "why_now": "The data breach was reported on December 12, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-0cd5022c8bc6"
+      ],
+      "primary_source_event_id": "EVT-0cd5022c8bc6",
+      "source_headlines": [
+        "Ryanair, Jet2 and Wizz Air hit by data breaches"
+      ],
+      "source_headline": "Ryanair, Jet2 and Wizz Air hit by data breaches",
+      "source_url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-12T00:28:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:59:52Z",
+      "updated_at": "2026-12-12T00:59:52Z",
+      "decay_at": "2026-12-13T12:28:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-007d7974ac2c",
+      "idea_version": "IDEAV-6d80241129cd5b6a",
+      "idea_version_started_at": "2026-12-12T00:59:52Z",
+      "ticker": "AURA",
+      "company": "Aura Minerals Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "An insider transaction filing indicates a proposed sale of stock by an insider.",
+      "why_now": "The Form 144 filing was made on December 12, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 9,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-19161dc99fc4"
+      ],
+      "primary_source_event_id": "EVT-19161dc99fc4",
+      "source_headlines": [
+        "144 - Aura Minerals Inc. (0001468642) (Subject)"
+      ],
+      "source_headline": "144 - Aura Minerals Inc. (0001468642) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1468642/000212675226000040/0002126752-26-000040-index.htm",
+      "source_name": "SEC EDGAR — Latest Form 144 (Proposed Insider Sale)",
+      "materiality_max": 57,
+      "newest_source_at": "2026-12-12T00:12:48Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:59:52Z",
+      "updated_at": "2026-12-12T00:59:52Z",
+      "decay_at": "2026-12-13T12:12:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-398688e43bd3",
       "idea_version": "IDEAV-1c7e72b01bed883f",
       "idea_version_started_at": "2026-12-09T03:25:21Z",
@@ -296581,76 +296941,6 @@
       "surfaced_at": "2026-12-09T06:52:00Z",
       "updated_at": "2026-12-09T06:52:00Z",
       "decay_at": "2026-12-10T17:17:22Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-32233d4bb430",
-      "idea_version": "IDEAV-7d7d7359ca532c73",
-      "idea_version_started_at": "2026-12-09T02:20:27Z",
-      "ticker": "BR",
-      "company": "Broadridge Financial Solutions",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Higher multi-year financial guidance directly lifts projected earnings and cash flows for its investor communication and technology services.",
-      "why_now": "The targets and raised fiscal year 2027 guidance were published on December 9, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f5db5c055f10"
-      ],
-      "primary_source_event_id": "EVT-f5db5c055f10",
-      "source_headlines": [
-        "Broadridge Financial Solutions, Inc. Targets Fiscal Year 2027-2029 Growth and Raises Fiscal Year 2027 Guidance"
-      ],
-      "source_headline": "Broadridge Financial Solutions, Inc. Targets Fiscal Year 2027-2029 Growth and Raises Fiscal Year 2027 Guidance",
-      "source_url": "https://www.nasdaq.com/articles/broadridge-financial-solutions-inc-targets-fiscal-year-2027-2029-growth-and-raises-fiscal",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T00:58:56Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T02:20:27Z",
-      "updated_at": "2026-12-09T02:20:27Z",
-      "decay_at": "2026-12-10T12:58:56Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -298664,78 +298954,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-0a95f9cbd8ef",
-      "idea_version": "IDEAV-081e015425882b9b",
-      "idea_version_started_at": "2026-12-09T02:02:46Z",
-      "ticker": "VLL",
-      "company": "Vista Land & Lifescapes",
-      "exchange": "PSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Vista Land bonds have been halted pending disclosure on payments, indicating potential default distress.",
-      "why_now": "The halt was reported on December 9, 2026, making this an immediate concern.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1c3eea28da98"
-      ],
-      "primary_source_event_id": "EVT-1c3eea28da98",
-      "source_headlines": [
-        "Philippines’ Vista Land Bonds Halted Pending Payment Disclosure"
-      ],
-      "source_headline": "Philippines’ Vista Land Bonds Halted Pending Payment Disclosure",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-09/philippines-vista-land-bonds-halted-pending-payment-disclosure",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T00:48:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T02:02:46Z",
-      "updated_at": "2026-12-09T02:02:46Z",
-      "decay_at": "2026-12-10T12:48:57Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -299466,33 +299684,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 549,
     "shown_count": 498,
-    "hidden_count": 53,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 281,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 30
       },
       "short": {
-        "total_count": 272,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 21
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2540,
-      "oldest_retained_at": "2026-11-16T20:58:45Z",
+      "evicted_count": 2542,
+      "oldest_retained_at": "2026-11-16T22:58:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1589,
-          "oldest_retained_at": "2026-11-23T18:49:22Z"
+          "evicted_count": 1590,
+          "oldest_retained_at": "2026-11-23T18:52:09Z"
         },
         "short": {
-          "evicted_count": 953,
-          "oldest_retained_at": "2026-11-16T20:58:45Z"
+          "evicted_count": 954,
+          "oldest_retained_at": "2026-11-16T22:58:00Z"
         }
       }
     },
@@ -303356,8 +303574,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T12:58:56Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-12T01:00:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -303431,8 +303649,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T12:48:57Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-12T01:00:39Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -336572,8 +336790,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3135,
-    "live_count": 43,
+    "surfaced_total": 3140,
+    "live_count": 48,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
