@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T01:21:29Z",
+  "generated_at": "2026-12-12T01:29:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-004",
@@ -144,6 +144,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-046",
+      "headline": "International Paper Announces Completion of DS Smith plc Spin-Off",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/international-paper-announces-completion-ds-smith-plc-spin",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:39:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "International Paper completed the spin-off of DS Smith, a major corporate restructuring event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "International Paper completed the spin-off of DS Smith, a major corporate restructuring event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "International Paper",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "DS Smith plc",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -448,6 +502,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-049",
+      "headline": "Teads Holding Co. Receives Nasdaq Notice of Non-Compliance With Market Value of Publicly Held Shares Requirement",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/teads-holding-co-receives-nasdaq-notice-non-compliance-market-value-publicly-held-shares",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:49:04Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Teads Holding received a Nasdaq non-compliance notice regarding market value, which poses a delisting risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Teads Holding received a Nasdaq non-compliance notice regarding market value, which poses a delisting risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Teads Holding Co.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1072,6 +1175,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-047",
+      "headline": "Brightstar Global Solutions Corporation Signs Contract for Texas Lottery Operational Services",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/brightstar-global-solutions-corporation-signs-contract-texas-lottery-operational-services",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:58:33Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Brightstar Global Solutions secured a contract for Texas Lottery operational services.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "Brightstar Global Solutions secured a contract for Texas Lottery operational services.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brightstar Global Solutions Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-038",
       "headline": "Vail Is Hurtling Toward a Make-or-Break Winter",
       "headline_en": null,
@@ -1116,6 +1268,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-045",
+      "headline": "Tenaya Therapeutics, Inc. Reports Voting Results from Special Meeting and Reverse Stock Split Plans",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tenaya-therapeutics-inc-reports-voting-results-special-meeting-and-reverse-stock-split",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:49:03Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Tenaya Therapeutics announced a reverse stock split, which is a significant capital structure change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "Tenaya Therapeutics announced a reverse stock split, which is a significant capital structure change.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tenaya Therapeutics, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1703,222 +1904,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261212-043",
-      "headline": "Gold Reserve anuncia acciones legales contra una empresa propiedad de los Emiratos Árabes Unidos, International Resources, para defender su participación en Siembra Minera",
-      "headline_en": "Gold Reserve announces legal action against a UAE-owned company, International Resources, to defend its stake in Siembra Minera",
-      "url": "http://www.businesswire.com/news/home/20261211518838/es/?feedref=JjAwJuNHiystnCoBq_hl-adS5VAKkf1zsgyV8tTPInVcgiwDl5F89IquLVWUqfRVgLxDkSKfgoruKb9yWl5as-PbWreMWuYBefATrZ0EPTVXw2Oldt-3VQjUwU4Zj5HZBSvR87oUDgbHejiywQBpbg==",
-      "source_name": "Business Wire — Lawsuit News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-12T01:11:00Z",
+      "inbox_id": "INB-20261212-048",
+      "headline": "Integra LifeSciences Holdings Corporation Adopts Change in Control Severance Program",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/integra-lifesciences-holdings-corporation-adopts-change-control-severance-program",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:58:32Z",
       "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Gold Reserve is initiating legal action against a UAE-owned entity to protect its interest in the Siembra Minera project.",
+      "prelim_note": "Adoption of a change in control severance program is a standard governance update.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 50,
-      "triage_reason": "Gold Reserve is initiating legal action against a UAE-owned entity to protect its interest in the Siembra Minera project.",
+      "triage_score": 51,
+      "triage_reason": "Adoption of a change in control severance program is a standard governance update.",
       "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
       "rank_factors": {
-        "materiality": 55,
-        "source_tier": -36,
+        "materiality": 35,
+        "source_tier": 0,
         "scope": 6,
-        "event": 6,
-        "size": -1,
+        "event": 4,
+        "size": 1,
         "recency": 5,
-        "materiality_label_floor": 15,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
-        "source_tier_id": "company",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "litigation_enforcement"
+        "management"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Gold Reserve Inc.",
+          "name": "Integra LifeSciences Holdings Corporation",
           "ticker": null,
           "listing_country": "US"
         }
       ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-040",
-      "headline": "Japan's next 5-year defense spending to rise by 50% to 66.3 trillion yen",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261212/p2g/00m/0na/002000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T01:06:02Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Japan plans to increase 5-year defense spending by 50% to 66.3 trillion yen.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Japan plans to increase 5-year defense spending by 50% to 66.3 trillion yen.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-033",
-      "headline": "Tanker struck by unknown projectile near Strait of Hormuz, UKMTO says",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/tanker-struck-unknown-projectile-near-strait-hormuz-ukmto-says",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:45:45Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "A tanker strike near the Strait of Hormuz represents a significant geopolitical escalation and potential supply chain disruption for energy markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "A tanker strike near the Strait of Hormuz represents a significant geopolitical escalation and potential supply chain disruption for energy markets.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-017",
-      "headline": "Saudi-led coalition intercepts two Houthi missiles fired at Riyadh",
-      "headline_en": null,
-      "url": "https://www.al-monitor.com/originals/2026/12/saudi-led-coalition-intercepts-two-houthi-missiles-fired-riyadh",
-      "source_name": "Al-Monitor",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:30:24Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Military escalation in the Saudi capital poses a significant geopolitical risk to regional stability and global energy supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Military escalation in the Saudi capital poses a significant geopolitical risk to regional stability and global energy supply chains.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-006",
-      "headline": "Centcom claims 170 vessels redirected during Iran naval blockade",
-      "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/centcom-claims-170-vessels-redirected-during-iran-naval-blockade",
-      "source_name": "Middle East Eye",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:01:18Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "The redirection of 170 vessels due to an Iran naval blockade constitutes a major supply chain and commodity logistics shock.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "The redirection of 170 vessels due to an Iran naval blockade constitutes a major supply chain and commodity logistics shock.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337154,9 +337183,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 269,
-    "news_picked_today": 44,
-    "news_dropped_today": 225
+    "news_seen_today": 290,
+    "news_picked_today": 50,
+    "news_dropped_today": 240
   },
   "book_momentum": {
     "live_count": 8,
