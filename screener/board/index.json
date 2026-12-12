@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T22:37:04Z",
+  "generated_at": "2026-12-12T22:50:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -51,6 +51,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-303",
+      "headline": "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-12/pepsico-s-board-considering-ousting-ceo-laguarta-wsj-reports",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T22:25:13Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "The potential ousting of a CEO at a major company like PepsiCo is a significant governance event that impacts management credibility and strategic direction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The potential ousting of a CEO at a major company like PepsiCo is a significant governance event that impacts management credibility and strategic direction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PepsiCo",
+          "ticker": "PEP",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1865,49 +1914,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-246",
-      "headline": "Explosion: Serbien: 1.000 Verletzte bei Explosion in Munitionsfabrik",
-      "headline_en": "Explosion: Serbia: 1,000 injured in explosion at ammunition factory",
-      "url": "https://www.handelsblatt.com/politik/international/explosion-serbien-ueber-1000-verletzte-bei-explosion-in-munitionsfabrik/100277264.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T11:56:18Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Explosion at a munitions factory in Serbia with 1,000 reported injuries is a major operational and safety event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Explosion at a munitions factory in Serbia with 1,000 reported injuries is a major operational and safety event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -337792,9 +337798,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3685,
-    "news_picked_today": 716,
-    "news_dropped_today": 2969
+    "news_seen_today": 3702,
+    "news_picked_today": 721,
+    "news_dropped_today": 2981
   },
   "book_momentum": {
     "live_count": 8,
