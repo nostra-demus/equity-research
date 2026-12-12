@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-12T06:37:17Z",
+  "generated_at": "2026-12-12T06:51:42Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261212-157",
+      "headline": "Nestlé confirms cyberattack exposing employee, consumer data as hackers reportedly demand $80 million ransom",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/nestle-confirms-cyberattack-exposing-employee-consumer-data-as-hackers-reportedly-demand-80-million-ransom-20053274.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T06:39:06Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Nestlé confirmed a cyberattack involving an $80 million ransom demand, posing significant operational and data security risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nestlé confirmed a cyberattack involving an $80 million ransom demand, posing significant operational and data security risks.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nestlé",
+          "ticker": null,
+          "listing_country": "CH"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261212-146",
       "headline": "OpenAI Faces Revenue Reality Check, 42% Enterprise Sales Shortfall Clouds 2027 IPO Prospects",
@@ -834,6 +883,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-158",
+      "headline": "Deloitte Confirms Data Breach After Hackers Access US Employees' Social Security Numbers, Bank Details: Report",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/deloitte-confirms-data-breach-after-hackers-access-us-employees-social-security-numbers-bank-details-report",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T06:25:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Deloitte confirmed a data breach involving sensitive employee information, creating potential legal and reputational risks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Deloitte confirmed a data breach involving sensitive employee information, creating potential legal and reputational risks.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Deloitte",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1906,114 +2004,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-016",
-      "headline": "Ryanair, Jet2 and Wizz Air hit by data breaches",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:28:21Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Data breaches represent a material operational and reputational risk for airlines, potentially leading to regulatory fines and customer churn.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Data breaches represent a material operational and reputational risk for airlines, potentially leading to regulatory fines and customer churn.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Ryanair",
-          "ticker": null,
-          "listing_country": "IE"
-        },
-        {
-          "name": "Jet2",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Wizz Air",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-012",
-      "headline": "Burnham stockpiling dog food, water; fresh hack hits David Jones",
-      "headline_en": null,
-      "url": "https://www.afr.com/politics/federal/australia-news-live-updates-tech-selloff-eases-david-jones-struck-by-cyberattack-20261212-p61lw3?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:12:00Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Cybersecurity breach reported at David Jones.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Cybersecurity breach reported at David Jones.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 25,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "David Jones",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337665,9 +337655,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 967,
-    "news_picked_today": 205,
-    "news_dropped_today": 762
+    "news_seen_today": 1008,
+    "news_picked_today": 209,
+    "news_dropped_today": 799
   },
   "book_momentum": {
     "live_count": 8,
