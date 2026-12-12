@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T05:27:03Z",
+  "generated_at": "2026-12-12T05:30:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-130",
@@ -834,6 +834,55 @@
           "name": "Trump Media",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-140",
+      "headline": "Baazar Style Retail subsidiary gets 18.29 acres in West Bengal for warehousing hub",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/baazar-style-retail-share-price-subsidiary-gets-land-west-bengal-warehousing-hub-20053233.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T05:19:45Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Baazar Style Retail's subsidiary acquired 18.29 acres of land for a new warehousing hub.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Baazar Style Retail's subsidiary acquired 18.29 acres of land for a new warehousing hub.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baazar Style Retail",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -1954,55 +2003,6 @@
       "companies": [
         {
           "name": "Celularity Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-114",
-      "headline": "My Size, Inc. Receives Nasdaq Notice Regarding Minimum Bid Price Deficiencies and Requests Hearing",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/my-size-inc-receives-nasdaq-notice-regarding-minimum-bid-price-deficiencies-and-requests",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T03:08:40Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Receipt of Nasdaq deficiency notice for minimum bid price indicates potential delisting risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Receipt of Nasdaq deficiency notice for minimum bid price indicates potential delisting risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "My Size, Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -338085,9 +338085,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 810,
-    "news_picked_today": 174,
-    "news_dropped_today": 636
+    "news_seen_today": 834,
+    "news_picked_today": 176,
+    "news_dropped_today": 658
   },
   "book_momentum": {
     "live_count": 8,
