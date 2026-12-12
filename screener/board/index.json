@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T21:19:52Z",
+  "generated_at": "2026-12-12T21:32:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -46,6 +46,55 @@
         },
         {
           "name": "Norfolk Southern Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-299",
+      "headline": "Adobe's New CEO Just Forecast the Company's Slowest Growth in Years. Here's What I Think of the Stock Now.",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/12/adobe-s-new-ceo-just-forecast-the-company-s-slowest-growth-in-years-here-s-what-i-think-of-the-stock-now/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T21:23:02Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "The CEO has issued a guidance update indicating the slowest growth in years, which directly impacts revenue expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The CEO has issued a guidance update indicating the slowest growth in years, which directly impacts revenue expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adobe",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1874,60 +1923,6 @@
           "name": "SAIC Motor",
           "ticker": null,
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-181",
-      "headline": "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/hdfc-life-share-price-irdai-approval-icici-prudential-mutual-fund-to-acquire-up-to-stake-20053290.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T08:28:16Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "HDFC Life received regulatory approval for ICICI Prudential Mutual Fund to acquire a stake of up to 9.95%.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "HDFC Life received regulatory approval for ICICI Prudential Mutual Fund to acquire a stake of up to 9.95%.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HDFC Life Insurance",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "ICICI Prudential Mutual Fund",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -337942,9 +337937,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3582,
-    "news_picked_today": 692,
-    "news_dropped_today": 2890
+    "news_seen_today": 3594,
+    "news_picked_today": 696,
+    "news_dropped_today": 2898
   },
   "book_momentum": {
     "live_count": 8,
