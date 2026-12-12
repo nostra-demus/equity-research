@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:53:17Z",
+  "generated_at": "2026-12-12T11:55:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -56,6 +56,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-242",
+      "headline": "Marriott among investors in OYO parent PRISM's ₹3,350-crore IPO: Sources",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/marriott-among-investors-in-oyo-parent-prism-rs-3350-crore-ipo-sources-20053339.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T11:45:20Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Marriott is reported to be an anchor investor in OYO's parent company PRISM's upcoming ₹3,350-crore IPO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Marriott is reported to be an anchor investor in OYO's parent company PRISM's upcoming ₹3,350-crore IPO.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Marriott International",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "OYO",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-240",
       "headline": "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule",
       "headline_en": null,
@@ -100,60 +154,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-239",
-      "headline": "Marriott among investors in OYO parent PRISM's ₹3,350-crore IPO: Sources",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/marriott-among-investors-in-oyo-parent-prisms-3350-crore-ipo-sources/article71807477.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T10:57:17Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "OYO parent PRISM is planning a ₹3,350-crore IPO with major institutional backing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "OYO parent PRISM is planning a ₹3,350-crore IPO with major institutional backing.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Marriott",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "OYO",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337911,9 +337911,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1877,
-    "news_picked_today": 392,
-    "news_dropped_today": 1485
+    "news_seen_today": 1888,
+    "news_picked_today": 394,
+    "news_dropped_today": 1494
   },
   "book_momentum": {
     "live_count": 8,
