@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:53:53Z",
+  "generated_at": "2026-12-12T16:57:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -1060,6 +1060,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-284",
+      "headline": "Gaza baby saved by C-section after Israeli airstrike kills mother",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/world/2026/dec/12/gaza-baby-saved-by-c-section-after-israeli-airstrike-kills-mother",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T16:35:24Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "The escalation of military conflict in the Middle East is a significant geopolitical event affecting global market sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The escalation of military conflict in the Middle East is a significant geopolitical event affecting global market sentiment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-275",
       "headline": "Loud Explosions Rock Yemen's Aden Amid Suspected Houthi Attack, Reported Saudi Airstrike On Saada Prison Kills 55",
       "headline_en": null,
@@ -1889,55 +1932,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-257",
-      "headline": "Titan Company to raise Rs 2,500 crore through NCDs",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/bonds/titan-company-to-raise-rs-2500-crore-through-ncds/articleshow/136680354.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T12:13:14Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Titan Company plans to raise Rs 2,500 crore through non-convertible debentures.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Titan Company plans to raise Rs 2,500 crore through non-convertible debentures.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Titan Company",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337794,9 +337788,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3129,
-    "news_picked_today": 597,
-    "news_dropped_today": 2532
+    "news_seen_today": 3141,
+    "news_picked_today": 599,
+    "news_dropped_today": 2542
   },
   "book_momentum": {
     "live_count": 8,
