@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T07:21:00Z",
+  "generated_at": "2026-12-12T07:37:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-164",
@@ -1887,6 +1887,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-165",
+      "headline": "Ryanair and Jet2 hit by data breach on 575,000 passengers",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T07:26:40Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Ryanair and Jet2 experienced a data breach affecting 575,000 passengers, posing operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Ryanair and Jet2 experienced a data breach affecting 575,000 passengers, posing operational and reputational risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ryanair",
+          "ticker": null,
+          "listing_country": "IE"
+        },
+        {
+          "name": "Jet2",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-151",
       "headline": "US to impose export curbs on technology in quantum computing",
       "headline_en": null,
@@ -1925,65 +1979,6 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-148",
-      "headline": "Ryanair, Wizz Air, and Jet2 confirm data breach linked to third-party payment",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/europe/ryanair-wizz-air-and-jet2-confirm-data-breach-linked-to-third-party-payment-1.500781020",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T05:20:59Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Ryanair, Wizz Air, and Jet2 confirmed a data breach, creating operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Ryanair, Wizz Air, and Jet2 confirmed a data breach, creating operational and reputational risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ryanair",
-          "ticker": null,
-          "listing_country": "IE"
-        },
-        {
-          "name": "Wizz Air",
-          "ticker": null,
-          "listing_country": "HU"
-        },
-        {
-          "name": "Jet2",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337779,9 +337774,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1068,
-    "news_picked_today": 226,
-    "news_dropped_today": 842
+    "news_seen_today": 1091,
+    "news_picked_today": 231,
+    "news_dropped_today": 860
   },
   "book_momentum": {
     "live_count": 8,
