@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T01:01:41Z",
+  "generated_at": "2026-12-12T01:10:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-004",
@@ -883,6 +883,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-042",
+      "headline": "Iran war live: Oil prices plunge more than 6% to lowest levels since August",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/abnews/iran-us-israel-war-live-latest-updates",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:56:42Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Oil prices plunged more than 6% due to geopolitical tensions in Iran.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "Oil prices plunged more than 6% due to geopolitical tensions in Iran.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-019",
       "headline": "Oil falls on US House vote to curb Iran war, Netanyahu departure",
       "headline_en": null,
@@ -1029,44 +1072,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261212-018",
-      "headline": "UN extends Darfur arms embargo as US pushes to expand it",
+      "inbox_id": "INB-20261212-038",
+      "headline": "Vail Is Hurtling Toward a Make-or-Break Winter",
       "headline_en": null,
-      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/un-extends-darfur-arms-embargo-us-pushes-expand-it",
-      "source_name": "Middle East Eye",
+      "url": "https://www.wsj.com/business/vail-ski-activist-investor-oasis-5cf189cc?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
       "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:28:15Z",
+      "found_at": "2026-12-12T01:00:00Z",
       "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "The extension of an arms embargo reflects ongoing geopolitical instability in the region, impacting international trade and regulatory environments.",
+      "prelim_note": "Vail Resorts faces significant operational pressure heading into a critical winter season.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "The extension of an arms embargo reflects ongoing geopolitical instability in the region, impacting international trade and regulatory environments.",
-      "region": "OTHER",
+      "triage_score": 60,
+      "triage_reason": "Vail Resorts faces significant operational pressure heading into a critical winter season.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 50,
+      "materiality_pre_score": 45,
       "rank_factors": {
-        "materiality": 50,
+        "materiality": 45,
         "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "policy",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
+        "event_id": "operations",
+        "size_bucket": "large"
       },
       "event_types": [
-        "regulatory"
+        "operations"
       ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vail Resorts",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1121,6 +1170,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-041",
+      "headline": "These Xiaomi glasses can count calories by looking at food: Here's what they cost",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/technology/photo/these-xiaomi-glasses-can-count-calories-by-looking-at-food-heres-what-they-cost-572653-2026-12-12?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:45:03Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Xiaomi is launching new smart glasses with calorie-counting technology.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 58,
+      "triage_reason": "Xiaomi is launching new smart glasses with calorie-counting technology.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Xiaomi",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-008",
       "headline": "144 - Aura Minerals Inc. (0001468642) (Subject)",
       "headline_en": null,
@@ -1170,6 +1268,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-034",
+      "headline": "Linea Energy Closes $350 Million Corporate Credit Facility to Support Growth of its Renewables Platform",
+      "headline_en": null,
+      "url": "https://www.prnewswire.com/news-releases/linea-energy-closes-350-million-corporate-credit-facility-to-support-growth-of-its-renewables-platform-302964951.html",
+      "source_name": "PR Newswire — All News Releases",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-12T00:58:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Linea Energy secured a $350 million corporate credit facility to fund renewable platform growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "Linea Energy secured a $350 million corporate credit facility to fund renewable platform growth.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Linea Energy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-013",
       "headline": "Lululemon’s new CEO has big changes planned for shoppers in 2027",
       "headline_en": null,
@@ -1214,6 +1361,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-039",
+      "headline": "US to Open Texas Port for Mexican Cattle Despite Screwworm Cases",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-12/us-to-open-texas-port-for-mexican-cattle-despite-screwworm-cases",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:48:35Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "US government is opening a Texas port for Mexican cattle imports, easing trade restrictions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "US government is opening a Texas port for Mexican cattle imports, easing trade restrictions.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1311,6 +1501,196 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-035",
+      "headline": "Fuse Battery Proposes Shares-for-Debt Transactions | FSBMF Stock News",
+      "headline_en": null,
+      "url": "https://www.stocktitan.net/news/FSBMF/fuse-battery-proposes-shares-for-debt-21gb1soi94b0.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-12T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Fuse Battery is proposing a shares-for-debt transaction, indicating potential liquidity constraints or balance sheet restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Fuse Battery is proposing a shares-for-debt transaction, indicating potential liquidity constraints or balance sheet restructuring.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fuse Battery",
+          "ticker": "FSBMF",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-036",
+      "headline": "ZincFive verstärkt strategische Investitionen in Europa und beschleunigt globale Expansion",
+      "headline_en": "ZincFive strengthens strategic investments in Europe and accelerates global expansion",
+      "url": "http://www.businesswire.com/news/home/20261210322613/de/?feedref=JjAwJuNHiystnCoBq_hl-fqXyBvmekC3Xq1G1wQ7hjMFbZM1ntlKeK-8bUzJqFSVSfe41V1BKA-b6v2ZVrSSNs-dUYKiDvY7XniNSqv88QcY1Ge_vf9QIMZ4alzIf_0HlyE0C4hZhHVlTvKnn0d0vQ==",
+      "source_name": "Business Wire — Product/Service News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-12T00:59:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "ZincFive is increasing strategic investment in Europe to accelerate global expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "ZincFive is increasing strategic investment in Europe to accelerate global expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ZincFive",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-037",
+      "headline": "ZincFive تعمّق استثمارها الاستراتيجي في أوروبا، مسرّعةً توسعها العالمي",
+      "headline_en": "ZincFive deepens its strategic investment in Europe, accelerating its global expansion",
+      "url": "http://www.businesswire.com/news/home/20261210203925/ar/?feedref=JjAwJuNHiystnCoBq_hl-fqXyBvmekC3Xq1G1wQ7hjMFbZM1ntlKeK-8bUzJqFSVSfe41V1BKA-b6v2ZVrSSNs-dUYKiDvY7XniNSqv88QcY1Ge_vf9QIMZ4alzIf_0HlyE0C4hZhHVlTvKnn0d0vQ==",
+      "source_name": "Business Wire — Product/Service News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-12T00:54:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "ZincFive is increasing strategic investment in Europe to accelerate global expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "ZincFive is increasing strategic investment in Europe to accelerate global expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ZincFive",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-040",
+      "headline": "Japan's next 5-year defense spending to rise by 50% to 66.3 trillion yen",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261212/p2g/00m/0na/002000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T01:06:02Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Japan plans to increase 5-year defense spending by 50% to 66.3 trillion yen.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Japan plans to increase 5-year defense spending by 50% to 66.3 trillion yen.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1532,49 +1912,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-028",
-      "headline": "Wheat Falls on Friday as Ceasefire News Weighed on Futures",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/wheat-falls-friday-ceasefire-news-weighed-futures",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:43:22Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Wheat futures declined due to geopolitical ceasefire news, indicating a shift in supply risk premiums.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 43,
-      "triage_reason": "Wheat futures declined due to geopolitical ceasefire news, indicating a shift in supply risk premiums.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -336801,7 +337138,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5960,
+    "inbox_unconsumed": 5967,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -336810,9 +337147,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 187,
-    "news_picked_today": 33,
-    "news_dropped_today": 154
+    "news_seen_today": 250,
+    "news_picked_today": 42,
+    "news_dropped_today": 208
   },
   "book_momentum": {
     "live_count": 8,
