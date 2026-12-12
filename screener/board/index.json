@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:26:08Z",
+  "generated_at": "2026-12-12T14:33:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -1060,6 +1060,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-275",
+      "headline": "Loud Explosions Rock Yemen's Aden Amid Suspected Houthi Attack, Reported Saudi Airstrike On Saada Prison Kills 55",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/world/loud-explosions-rock-yemens-aden-amid-suspected-houthi-attack-reported-saudi-airstrike-on-saada-prison-kills-55",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T14:04:41Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Escalation of military conflict in Yemen involving airstrikes and casualties.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Escalation of military conflict in Yemen involving airstrikes and casualties.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-271",
       "headline": "11 people killed in air strikes on Sanaa’s Artel neighbourhood, Houthis say",
       "headline_en": null,
@@ -1871,55 +1914,6 @@
       "launched_signal_id": null,
       "triage_score": 94,
       "triage_reason": "Saba Capital Management filed a 13D/A, indicating an active stake in a fund.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BNY Mellon High Yield Strategies Fund",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-010",
-      "headline": "SCHEDULE 13D/A - BNY MELLON HIGH YIELD STRATEGIES FUND (0001057861) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1057861/000106299326006497/0001062993-26-006497-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-12T00:11:28Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Subject of a 13D/A activist filing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Subject of a 13D/A activist filing.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 55,
@@ -294531,76 +294525,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-6f55bf31e25a",
-      "idea_version": "IDEAV-fc6ec1e2386fc81b",
-      "idea_version_started_at": "2026-12-11T02:38:26Z",
-      "ticker": "BA",
-      "company": "Boeing",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Large-scale layoffs in Washington raise significant concerns about production stability and the ability to meet 737 MAX delivery targets, which are critical to the company's cash flow recovery.",
-      "why_now": "The news of layoffs broke on 2026-12-11, creating immediate concern over operational continuity.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d402ced01af2"
-      ],
-      "primary_source_event_id": "EVT-d402ced01af2",
-      "source_headlines": [
-        "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns"
-      ],
-      "source_headline": "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns",
-      "source_url": "https://www.livemint.com/companies/news/boeing-lays-off-hundreds-of-washington-workers-will-it-impact-737-max-production-what-us-planemaker-said-amid-concerns-11796955905377.html",
-      "source_name": "Mint",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-11T02:30:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T02:38:26Z",
-      "updated_at": "2026-12-11T02:38:26Z",
-      "decay_at": "2026-12-12T14:30:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-263619da5fbd",
       "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
       "idea_version_started_at": "2026-12-12T07:52:43Z",
@@ -298668,6 +298592,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-6f55bf31e25a",
+      "idea_version": "IDEAV-fc6ec1e2386fc81b",
+      "idea_version_started_at": "2026-12-11T02:38:26Z",
+      "ticker": "BA",
+      "company": "Boeing",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Large-scale layoffs in Washington raise significant concerns about production stability and the ability to meet 737 MAX delivery targets, which are critical to the company's cash flow recovery.",
+      "why_now": "The news of layoffs broke on 2026-12-11, creating immediate concern over operational continuity.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d402ced01af2"
+      ],
+      "primary_source_event_id": "EVT-d402ced01af2",
+      "source_headlines": [
+        "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns"
+      ],
+      "source_headline": "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns",
+      "source_url": "https://www.livemint.com/companies/news/boeing-lays-off-hundreds-of-washington-workers-will-it-impact-737-max-production-what-us-planemaker-said-amid-concerns-11796955905377.html",
+      "source_name": "Mint",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-11T02:30:41Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T02:38:26Z",
+      "updated_at": "2026-12-11T02:38:26Z",
+      "decay_at": "2026-12-12T14:30:41Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1ce33e97dd06",
       "idea_version": "IDEAV-86c0b64bb703c972",
       "idea_version_started_at": "2026-12-11T01:58:50Z",
@@ -300905,9 +300899,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 499,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -300915,9 +300909,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -300936,6 +300930,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-6f55bf31e25a",
+        "idea_version": "IDEAV-fc6ec1e2386fc81b",
+        "idea_version_started_at": "2026-12-11T02:38:26Z",
+        "ticker": "BA",
+        "company": "Boeing",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Large-scale layoffs in Washington raise significant concerns about production stability and the ability to meet 737 MAX delivery targets, which are critical to the company's cash flow recovery.",
+        "why_now": "The news of layoffs broke on 2026-12-11, creating immediate concern over operational continuity.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d402ced01af2"
+        ],
+        "primary_source_event_id": "EVT-d402ced01af2",
+        "source_headlines": [
+          "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns"
+        ],
+        "source_headline": "Boeing lays off hundreds of Washington workers: Will it impact 737 MAX production? What US planemaker said amid concerns",
+        "source_url": "https://www.livemint.com/companies/news/boeing-lays-off-hundreds-of-washington-workers-will-it-impact-737-max-production-what-us-planemaker-said-amid-concerns-11796955905377.html",
+        "source_name": "Mint",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-11T02:30:41Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-11T02:38:26Z",
+        "updated_at": "2026-12-11T02:38:26Z",
+        "decay_at": "2026-12-12T14:30:41Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-12T14:30:41Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a715901dbcb3",
         "idea_version": "IDEAV-13fcc3e8bde8812f",
@@ -338000,85 +338067,12 @@
         "archived_at": "2026-11-24T19:36:18Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3bb4c249dc6a",
-        "idea_version": "IDEAV-80cfd2a9f479994d",
-        "idea_version_started_at": "2026-11-21T12:06:31Z",
-        "ticker": "GOOGL",
-        "company": "Alphabet Inc",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A potential $3 billion payout to US schools for mental health litigation creates a direct, unprovisioned hit to cash reserves and earnings.",
-        "why_now": "The news of the $3 billion claim surfaced on 2026-11-21, creating immediate legal overhang.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2b3802f95364"
-        ],
-        "primary_source_event_id": "EVT-2b3802f95364",
-        "source_headlines": [
-          "YouTube faces $3 billion payout to US schools over claims of harming students' mental health"
-        ],
-        "source_headline": "YouTube faces $3 billion payout to US schools over claims of harming students' mental health",
-        "source_url": "https://www.livemint.com/companies/news/youtube-faces-3-billion-payout-to-us-schools-over-claims-of-harming-students-mental-health-11795258515140.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-21T11:38:42Z",
-        "prior_coverage": {
-          "has_run": true,
-          "latest_run": "analyses/GOOGL_2026-11-03",
-          "latest_decision": "Watchlist",
-          "data_pool_present": true
-        },
-        "surfaced_at": "2026-11-21T12:06:31Z",
-        "updated_at": "2026-11-21T12:06:31Z",
-        "decay_at": "2026-11-22T23:38:42Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3171,
-    "live_count": 63,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -338097,9 +338091,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2686,
-    "news_picked_today": 508,
-    "news_dropped_today": 2178
+    "news_seen_today": 2725,
+    "news_picked_today": 514,
+    "news_dropped_today": 2211
   },
   "book_momentum": {
     "live_count": 8,
