@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T08:43:41Z",
+  "generated_at": "2026-12-12T08:51:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-180",
@@ -847,6 +847,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-192",
+      "headline": "US Tightens Global Export Controls on Quantum Computing, Semiconductor Technologies",
+      "headline_en": null,
+      "url": "https://www.arabtimesonline.com/news/us-tightens-global-export-controls-on-quantum-computing-semiconductor-technologies/",
+      "source_name": "Arab Times Kuwait — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T08:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "The US government is tightening global export controls on quantum computing and semiconductor technologies, impacting supply chains and revenue for the tech sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The US government is tightening global export controls on quantum computing and semiconductor technologies, impacting supply chains and revenue for the tech sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1892,99 +1935,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261212-176",
-      "headline": "From record IPO to Nasdaq 100: Anthropic to join tech heavy index on December 21",
+      "inbox_id": "INB-20261212-186",
+      "headline": "Amazon-backed X-energy is eager to build its first next-gen nuclear plant—and it would go next to a Texas petrochemical complex",
       "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/business/international-business/from-record-ipo-to-nasdaq-100-anthropic-to-join-tech-heavy-index-on-december-21/articleshow/136675546.cms",
-      "source_name": "The Times of India (Business)",
+      "url": "https://fortune.com/2026/12/12/amazon-x-energy-eager-build-next-gen-nuclear-texas-petrochemical/",
+      "source_name": "Fortune",
       "input_nature": "news_headline",
-      "found_at": "2026-12-12T08:05:45Z",
+      "found_at": "2026-12-12T08:07:00Z",
       "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Anthropic is being added to the Nasdaq 100 index on December 21, which will trigger mandatory buying from index-tracking funds.",
+      "prelim_note": "X-energy is planning a new next-gen nuclear plant, representing a significant capital investment project.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 87,
-      "triage_reason": "Anthropic is being added to the Nasdaq 100 index on December 21, which will trigger mandatory buying from index-tracking funds.",
+      "triage_reason": "X-energy is planning a new next-gen nuclear plant, representing a significant capital investment project.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 6,
-        "event": 4,
-        "size": 2,
+        "event": 6,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "index_rebalance",
-        "size_bucket": "large"
+        "event_id": "capex",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "index_rebalance"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Anthropic",
+          "name": "X-energy",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": null
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-178",
-      "headline": "Ananya Birla's Svatantra Microfin's Dec 16 IPO: Company Sets Rs 104-110 Price Band; All You Need To Know",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/ananya-birlas-svatantra-microfins-dec-16-ipo-company-sets-rs-104-110-price-band-all-you-need-to-know-12453616#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T07:51:29Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Svatantra Microfin has set a price band of Rs 104-110 for its upcoming IPO, marking a significant capital market event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Svatantra Microfin has set a price band of Rs 104-110 for its upcoming IPO, marking a significant capital market event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Svatantra Microfin",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337852,9 +337846,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1293,
-    "news_picked_today": 260,
-    "news_dropped_today": 1033
+    "news_seen_today": 1322,
+    "news_picked_today": 272,
+    "news_dropped_today": 1050
   },
   "book_momentum": {
     "live_count": 8,
