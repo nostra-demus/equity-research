@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T22:24:49Z",
+  "generated_at": "2026-12-12T22:34:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -47,6 +47,55 @@
         {
           "name": "Norfolk Southern Corporation",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-302",
+      "headline": "Motorola Solutions Sees $14.25 Billion in 2027 Revenue as Drone Demand Grows",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/motorola-solutions-sees-1425-billion-2027-revenue-drone-demand-grows",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T22:12:12Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Motorola Solutions provided a specific 2027 revenue target of $14.25 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Motorola Solutions provided a specific 2027 revenue target of $14.25 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Motorola Solutions",
+          "ticker": "MSI",
           "listing_country": "US"
         }
       ],
@@ -1872,60 +1921,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-256",
-      "headline": "JSW Group raises stake in MG Motor India to 47.5%, dilutes Chinese partner SAIC’s holding",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/jsw-group-raises-stake-in-mg-motor-india-to-47-5-dilutes-chinese-partner-saic-s-holding-11797072782115.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T12:27:32Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "JSW Group increased its stake in MG Motor India to 47.5%, reducing SAIC's holding.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "JSW Group increased its stake in MG Motor India to 47.5%, reducing SAIC's holding.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JSW Group",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "SAIC Motor",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -338008,9 +338003,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3677,
-    "news_picked_today": 712,
-    "news_dropped_today": 2965
+    "news_seen_today": 3685,
+    "news_picked_today": 716,
+    "news_dropped_today": 2969
   },
   "book_momentum": {
     "live_count": 8,
