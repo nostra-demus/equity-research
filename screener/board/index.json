@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:43:52Z",
+  "generated_at": "2026-12-12T13:55:53Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -1189,6 +1189,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-264",
+      "headline": "Explosion: Serbien: 1300 Verletzte und 7 Tote bei Explosion in Munitionsfabrik",
+      "headline_en": "Explosion: Serbia: 1300 injured and 7 dead in explosion at ammunition factory",
+      "url": "https://www.handelsblatt.com/politik/international/explosion-serbien-1300-verletzte-und-7-tote-bei-explosion-in-munitionsfabrik/100277264.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T13:07:51Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Explosion at a munitions factory in Serbia resulted in 7 deaths and 1300 injuries, indicating a major industrial disaster.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Explosion at a munitions factory in Serbia resulted in 7 deaths and 1300 injuries, indicating a major industrial disaster.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-251",
       "headline": "Hundreds injured as Serbian arms factory rocked by explosions",
       "headline_en": "SPD: After nomination: Schwesig to make proposal for her co-chair",
@@ -1914,56 +1957,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-255",
-      "headline": "Apollo Global Management Ties Executive Pay to $220 Share Price, Revamps Earnings Reporting",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/apollo-global-management-ties-executive-pay-220-share-price-revamps-earnings-reporting",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T12:12:13Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Apollo Global Management is tying executive compensation to a specific $220 share price target and changing its earnings reporting structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Apollo Global Management is tying executive compensation to a specific $220 share price target and changing its earnings reporting structure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Apollo Global Management",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
