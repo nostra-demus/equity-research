@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:29:31Z",
+  "generated_at": "2026-12-12T09:46:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-196",
@@ -1591,6 +1591,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-199",
+      "headline": "Spicejet's Dues: What Does Airline Owe To Its Staff? Unpaid Salaries And A Rs 30 Crore Gratuity In Focus",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/spicejets-dues-what-does-airline-owe-to-its-staff-unpaid-salaries-and-a-rs-30-crore-gratuity-in-focus-12453855#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T08:57:59Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "SpiceJet faces scrutiny over Rs 30 crore in unpaid gratuity and salary obligations, highlighting liquidity stress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SpiceJet faces scrutiny over Rs 30 crore in unpaid gratuity and salary obligations, highlighting liquidity stress.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-174",
       "headline": "Hong Kong activist investor files $2.7bn suit against ex-Nidec executives",
       "headline_en": null,
@@ -1925,55 +1974,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-140",
-      "headline": "Baazar Style Retail subsidiary gets 18.29 acres in West Bengal for warehousing hub",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/baazar-style-retail-share-price-subsidiary-gets-land-west-bengal-warehousing-hub-20053233.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T05:19:45Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Baazar Style Retail's subsidiary acquired 18.29 acres of land for a new warehousing hub.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Baazar Style Retail's subsidiary acquired 18.29 acres of land for a new warehousing hub.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Baazar Style Retail",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -293572,76 +293572,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-45dfc648cb37",
-      "idea_version": "IDEAV-b744f6647fb58cb0",
-      "idea_version_started_at": "2026-12-11T00:16:49Z",
-      "ticker": "COST",
-      "company": "Costco Wholesale",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Costco reported an 11% jump in comparable sales, signaling strong consumer demand and effective membership-based retail execution.",
-      "why_now": "The Q1 earnings results were released on December 10, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a20f2c845911"
-      ],
-      "primary_source_event_id": "EVT-a20f2c845911",
-      "source_headlines": [
-        "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%"
-      ],
-      "source_headline": "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%",
-      "source_url": "https://www.benzinga.com/markets/earnings/26/12/64062205/costco-posts-q1-double-beat-as-comparable-sales-jump-11",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T21:35:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T00:16:49Z",
-      "updated_at": "2026-12-11T00:16:49Z",
-      "decay_at": "2026-12-12T09:35:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-2bb195a65ac7",
       "idea_version": "IDEAV-ac328703c63604ed",
       "idea_version_started_at": "2026-12-12T09:27:44Z",
@@ -298344,6 +298274,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-45dfc648cb37",
+      "idea_version": "IDEAV-b744f6647fb58cb0",
+      "idea_version_started_at": "2026-12-11T00:16:49Z",
+      "ticker": "COST",
+      "company": "Costco Wholesale",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Costco reported an 11% jump in comparable sales, signaling strong consumer demand and effective membership-based retail execution.",
+      "why_now": "The Q1 earnings results were released on December 10, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a20f2c845911"
+      ],
+      "primary_source_event_id": "EVT-a20f2c845911",
+      "source_headlines": [
+        "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%"
+      ],
+      "source_headline": "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%",
+      "source_url": "https://www.benzinga.com/markets/earnings/26/12/64062205/costco-posts-q1-double-beat-as-comparable-sales-jump-11",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T21:35:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T00:16:49Z",
+      "updated_at": "2026-12-11T00:16:49Z",
+      "decay_at": "2026-12-12T09:35:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-f60d317b461b",
       "idea_version": "IDEAV-4bbbb768cdcbfc13",
       "idea_version_started_at": "2026-12-09T20:46:20Z",
@@ -300790,14 +300790,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 537,
+    "total_count": 538,
     "shown_count": 498,
-    "hidden_count": 39,
+    "hidden_count": 40,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       },
       "short": {
         "total_count": 266,
@@ -300821,6 +300821,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-45dfc648cb37",
+        "idea_version": "IDEAV-b744f6647fb58cb0",
+        "idea_version_started_at": "2026-12-11T00:16:49Z",
+        "ticker": "COST",
+        "company": "Costco Wholesale",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Costco reported an 11% jump in comparable sales, signaling strong consumer demand and effective membership-based retail execution.",
+        "why_now": "The Q1 earnings results were released on December 10, 2026.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a20f2c845911"
+        ],
+        "primary_source_event_id": "EVT-a20f2c845911",
+        "source_headlines": [
+          "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%"
+        ],
+        "source_headline": "Costco Posts Q1 Double Beat as Comparable Sales Jump 11%",
+        "source_url": "https://www.benzinga.com/markets/earnings/26/12/64062205/costco-posts-q1-double-beat-as-comparable-sales-jump-11",
+        "source_name": "Benzinga",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T21:35:38Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-11T00:16:49Z",
+        "updated_at": "2026-12-11T00:16:49Z",
+        "decay_at": "2026-12-12T09:35:38Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-12T09:35:38Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b49875024913",
         "idea_version": "IDEAV-9821b8dc1e7af0b2",
@@ -334769,81 +334842,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-45be7ab74aa4",
-        "idea_version": "IDEAV-6e17cbfbbedc10a3",
-        "idea_version_started_at": "2026-11-23T04:03:56Z",
-        "ticker": "ADANIENSOL",
-        "company": "Adani Energy Solutions",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of Vikramshila Power expands the company's transmission and distribution footprint, directly increasing its regulated asset base and long-term revenue potential.",
-        "why_now": "The deal was announced today, November 23, 2026, and is expected to drive immediate investor focus on the company's growth trajectory.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-57f3248e6357"
-        ],
-        "primary_source_event_id": "EVT-57f3248e6357",
-        "source_headlines": [
-          "Adani Energy Solutions stock to be in focus after signing deal to acquire Vikramshila Power"
-        ],
-        "source_headline": "Adani Energy Solutions stock to be in focus after signing deal to acquire Vikramshila Power",
-        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/adani-energy-solutions-stock-to-be-in-focus-after-signing-deal-to-acquire-vikramshila-power/articleshow/136088334.cms",
-        "source_name": "The Economic Times",
-        "materiality_max": 96,
-        "newest_source_at": "2026-11-23T03:39:01Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T08:55:04Z",
-        "updated_at": "2026-11-23T04:03:56Z",
-        "decay_at": "2026-11-24T15:39:01Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-9ee16cbb53b7",
         "idea_version": "IDEAV-63413b177f54fbc7",
         "idea_version_started_at": "2026-11-23T03:45:00Z",
@@ -337892,7 +337890,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3165,
-    "live_count": 70,
+    "live_count": 69,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -337911,9 +337909,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1389,
-    "news_picked_today": 286,
-    "news_dropped_today": 1103
+    "news_seen_today": 1437,
+    "news_picked_today": 294,
+    "news_dropped_today": 1143
   },
   "book_momentum": {
     "live_count": 8,
