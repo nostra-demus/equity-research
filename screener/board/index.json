@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:33:57Z",
+  "generated_at": "2026-12-12T18:44:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -1109,6 +1109,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-291",
+      "headline": "Palestinian killed by Israeli shelling in Gaza",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-killed-israeli-shelling-gaza",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T18:38:28Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Ongoing military conflict escalation in the Middle East poses risks to regional stability and global energy markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Ongoing military conflict escalation in the Middle East poses risks to regional stability and global energy markets.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-284",
       "headline": "Gaza baby saved by C-section after Israeli airstrike kills mother",
       "headline_en": null,
@@ -1880,55 +1923,6 @@
           "name": "M&T Bank",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-053",
-      "headline": "N Chandrasekaran, Shapoor Mistry discuss buyback of SP Group’s 18.37% stake in Tata Sons: Report",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/n-chandrasekaran-shapoor-mistry-discuss-buyback-of-sp-group-s-18-37-stake-in-tata-sons-report-11797039153452.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T01:35:04Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Tata Sons is reportedly in discussions to buy back an 18.37% stake from SP Group.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Tata Sons is reportedly in discussions to buy back an 18.37% stake from SP Group.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tata Sons",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -337726,9 +337720,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3328,
-    "news_picked_today": 637,
-    "news_dropped_today": 2691
+    "news_seen_today": 3340,
+    "news_picked_today": 641,
+    "news_dropped_today": 2699
   },
   "book_momentum": {
     "live_count": 8,
