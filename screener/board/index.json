@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:57:48Z",
+  "generated_at": "2026-12-12T15:08:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -1189,6 +1189,92 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-281",
+      "headline": "Eleven people killed and hundreds injured in explosives factory blast in Serbia",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/news/2026/12/12/powerful-blast-at-explosives-factory-injures-hundreds-in-serbia/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T14:58:31Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Major industrial accident involving an explosion at a munitions factory with significant casualties.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Major industrial accident involving an explosion at a munitions factory with significant casualties.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-279",
+      "headline": "Explosion: Serbien: 1600 Verletzte und 11 Tote bei Explosion in Munitionsfabrik",
+      "headline_en": "Explosion: Serbia: 1600 injured and 11 dead in explosion at munitions factory",
+      "url": "https://www.handelsblatt.com/politik/international/explosion-serbien-1600-verletzte-und-11-tote-bei-explosion-in-munitionsfabrik/100277264.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T14:49:56Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Major industrial accident involving an explosion at a munitions factory with significant casualties.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Major industrial accident involving an explosion at a munitions factory with significant casualties.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-276",
       "headline": "Nu Unveils $2 Billion Buyback as It Maps U.S. Expansion and 2031 Goals",
       "headline_en": null,
@@ -1295,49 +1381,6 @@
       "launched_signal_id": null,
       "triage_score": 98,
       "triage_reason": "A major industrial explosion at an explosives factory resulted in 11 deaths and over 1,600 injuries, indicating a significant operational and safety failure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-264",
-      "headline": "Explosion: Serbien: 1300 Verletzte und 7 Tote bei Explosion in Munitionsfabrik",
-      "headline_en": "Explosion: Serbia: 1300 injured and 7 dead in explosion at ammunition factory",
-      "url": "https://www.handelsblatt.com/politik/international/explosion-serbien-1300-verletzte-und-7-tote-bei-explosion-in-munitionsfabrik/100277264.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T13:07:51Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Explosion at a munitions factory in Serbia resulted in 7 deaths and 1300 injuries, indicating a major industrial disaster.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Explosion at a munitions factory in Serbia resulted in 7 deaths and 1300 injuries, indicating a major industrial disaster.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1892,55 +1935,6 @@
           "name": "Titan Company",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-241",
-      "headline": "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/huntington-bancshares-reaffirms-2027-eps-outlook-sees-growth-despite-competition",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T11:12:10Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Huntington Bancshares reaffirmed its 2027 EPS outlook, providing clarity on future earnings expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Huntington Bancshares reaffirmed its 2027 EPS outlook, providing clarity on future earnings expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Huntington Bancshares",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -338157,9 +338151,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2826,
-    "news_picked_today": 531,
-    "news_dropped_today": 2295
+    "news_seen_today": 2852,
+    "news_picked_today": 538,
+    "news_dropped_today": 2314
   },
   "book_momentum": {
     "live_count": 8,
