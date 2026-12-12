@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T06:02:33Z",
+  "generated_at": "2026-12-12T06:05:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-146",
@@ -888,6 +888,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-149",
+      "headline": "Nvidia scandal: How Alice Huang and Megaspeed stayed off the US blacklist despite red flags",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/nvidia-scandal-how-alice-huang-and-megaspeed-stayed-off-the-us-blacklist-despite-red-flags-11797047803532.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T05:54:14Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "The report highlights potential regulatory and compliance failures regarding US blacklist evasion involving Nvidia and associated entities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "The report highlights potential regulatory and compliance failures regarding US blacklist evasion involving Nvidia and associated entities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1971,55 +2021,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-049",
-      "headline": "Teads Holding Co. Receives Nasdaq Notice of Non-Compliance With Market Value of Publicly Held Shares Requirement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/teads-holding-co-receives-nasdaq-notice-non-compliance-market-value-publicly-held-shares",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:49:04Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Teads Holding received a Nasdaq non-compliance notice regarding market value, which poses a delisting risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Teads Holding received a Nasdaq non-compliance notice regarding market value, which poses a delisting risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Teads Holding Co.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337955,9 +337956,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 895,
-    "news_picked_today": 189,
-    "news_dropped_today": 706
+    "news_seen_today": 916,
+    "news_picked_today": 191,
+    "news_dropped_today": 725
   },
   "book_momentum": {
     "live_count": 8,
