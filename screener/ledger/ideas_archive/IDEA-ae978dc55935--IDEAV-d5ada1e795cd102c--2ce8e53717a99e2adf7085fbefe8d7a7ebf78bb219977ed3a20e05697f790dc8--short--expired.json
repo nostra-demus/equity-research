@@ -1,0 +1,79 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-12T06:27:23Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-ae978dc55935",
+    "idea_version": "IDEAV-d5ada1e795cd102c",
+    "idea_version_started_at": "2026-12-09T07:46:40Z",
+    "ticker": "TZL",
+    "company": "TZL",
+    "exchange": "ASX",
+    "ticker_verified": false,
+    "listing_verified": false,
+    "liquidity_verified": false,
+    "listing_verification_source": null,
+    "direction": "short",
+    "pair_with": null,
+    "reason": "The company has issued a price-sensitive update regarding its administration status, indicating severe liquidity distress and potential equity wipeout.",
+    "why_now": "The administration update was filed today, December 9, 2026.",
+    "conviction": 85,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 45,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 25,
+      "impact": 21,
+      "specificity": 7,
+      "timing": 10,
+      "expression": 0,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "watch_only",
+    "missing_checks": [
+      "verified listed ticker",
+      "verified listing",
+      "live liquidity",
+      "dated catalyst",
+      "priced-in risk",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "priced",
+    "thesis_type": "balance_sheet_survival",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-485761cfb7bf"
+    ],
+    "primary_source_event_id": "EVT-485761cfb7bf",
+    "source_headlines": [
+      "TZL: Administration Update [price-sensitive]"
+    ],
+    "source_headline": "TZL: Administration Update [price-sensitive]",
+    "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.TZL?key=2924-03172944-2A1716233",
+    "source_name": "ASX (Australia Exchange Filing)",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-09T06:23:02Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-09T07:46:40Z",
+    "updated_at": "2026-12-09T07:46:40Z",
+    "decay_at": "2026-12-10T18:23:02Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
