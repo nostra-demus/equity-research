@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T04:10:37Z",
+  "generated_at": "2026-12-12T04:20:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-118",
@@ -744,6 +744,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-123",
+      "headline": "Deloitte Says Cybersecurity Incident Hits US Employee Payroll",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/deloitte-says-cybersecurity-incident-hits-us-employee-payroll-12453010#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T04:03:32Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Deloitte reported a cybersecurity incident affecting US employee payroll, posing operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Deloitte reported a cybersecurity incident affecting US employee payroll, posing operational and reputational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Deloitte",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1909,63 +1958,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261212-098",
-      "headline": "USA: US-Kongress beschließt Haushalt – Kurz vor Ablauf der Frist",
-      "headline_en": "USA: US Congress passes budget – shortly before the deadline",
-      "url": "https://www.handelsblatt.com/politik/international/usa-us-kongress-beschliesst-haushalt-kurz-vor-ablauf-der-frist/100277226.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T02:55:11Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "The US Congress passed a budget bill to avoid a government shutdown.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "The US Congress passed a budget bill to avoid a government shutdown.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-079",
-      "headline": "U.S. Congress passes funding bill to avert Christmas shutdown",
+      "inbox_id": "INB-20261212-125",
+      "headline": "US Congress passes funding bill to avert Christmas shutdown",
       "headline_en": null,
-      "url": "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/",
-      "source_name": "The Japan Times",
+      "url": "https://www.khaleejtimes.com/world/americas/us-congress-passes-funding-bill-to-avert-christmas-shutdown-2",
+      "source_name": "Khaleej Times — Top / General",
       "input_nature": "news_headline",
-      "found_at": "2026-12-12T02:15:00Z",
+      "found_at": "2026-12-12T03:39:57Z",
       "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "The passage of a US federal funding bill removes the risk of a government shutdown, stabilizing the macroeconomic environment.",
+      "prelim_note": "The US Congress passed a funding bill to avert a government shutdown, removing a significant near-term macro risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 82,
-      "triage_reason": "The passage of a US federal funding bill removes the risk of a government shutdown, stabilizing the macroeconomic environment.",
+      "triage_reason": "The US Congress passed a funding bill to avert a government shutdown, removing a significant near-term macro risk.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -296288,80 +296294,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a8226eb0028c",
-      "idea_version": "IDEAV-4be60b5c6383fd71",
-      "idea_version_started_at": "2026-12-10T20:59:32Z",
-      "ticker": "CARBORUNIV",
-      "company": "Carborundum Universal",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is entering a $114 million joint venture to establish a silicon carbide fabrication facility in India, which expands its high-growth semiconductor materials footprint.",
-      "why_now": "The joint venture agreement was announced on 2026-12-10.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5f27f6f83370",
-        "EVT-7669bbdbe63d"
-      ],
-      "primary_source_event_id": "EVT-5f27f6f83370",
-      "source_headlines": [
-        "Carborundum Universal, Infenion to set up $114 million silicon carbide fab in India",
-        "Carborundum Universal, Infineon to set up $114 million silicon carbide fab in India"
-      ],
-      "source_headline": "Carborundum Universal, Infenion to set up $114 million silicon carbide fab in India",
-      "source_url": "https://www.thehindubusinessline.com/info-tech/carborundum-universal-to-invest-141-millionto-build-silicon-carbide-fabrication-in-india/article71800933.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T16:17:44Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T20:59:32Z",
-      "updated_at": "2026-12-10T20:59:32Z",
-      "decay_at": "2026-12-12T04:17:44Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-08de7f688d2b",
       "idea_version": "IDEAV-02290525e5febf1c",
       "idea_version_started_at": "2026-12-11T05:55:23Z",
@@ -298346,6 +298278,80 @@
       "surfaced_at": "2026-12-09T11:52:34Z",
       "updated_at": "2026-12-09T11:52:34Z",
       "decay_at": "2026-12-10T20:01:49Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-a8226eb0028c",
+      "idea_version": "IDEAV-4be60b5c6383fd71",
+      "idea_version_started_at": "2026-12-10T20:59:32Z",
+      "ticker": "CARBORUNIV",
+      "company": "Carborundum Universal",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is entering a $114 million joint venture to establish a silicon carbide fabrication facility in India, which expands its high-growth semiconductor materials footprint.",
+      "why_now": "The joint venture agreement was announced on 2026-12-10.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5f27f6f83370",
+        "EVT-7669bbdbe63d"
+      ],
+      "primary_source_event_id": "EVT-5f27f6f83370",
+      "source_headlines": [
+        "Carborundum Universal, Infenion to set up $114 million silicon carbide fab in India",
+        "Carborundum Universal, Infineon to set up $114 million silicon carbide fab in India"
+      ],
+      "source_headline": "Carborundum Universal, Infenion to set up $114 million silicon carbide fab in India",
+      "source_url": "https://www.thehindubusinessline.com/info-tech/carborundum-universal-to-invest-141-millionto-build-silicon-carbide-fabrication-in-india/article71800933.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T16:17:44Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T20:59:32Z",
+      "updated_at": "2026-12-10T20:59:32Z",
+      "decay_at": "2026-12-12T04:17:44Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -300593,14 +300599,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 498,
-    "hidden_count": 48,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       },
       "short": {
         "total_count": 271,
@@ -300624,6 +300630,83 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a8226eb0028c",
+        "idea_version": "IDEAV-4be60b5c6383fd71",
+        "idea_version_started_at": "2026-12-10T20:59:32Z",
+        "ticker": "CARBORUNIV",
+        "company": "Carborundum Universal",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is entering a $114 million joint venture to establish a silicon carbide fabrication facility in India, which expands its high-growth semiconductor materials footprint.",
+        "why_now": "The joint venture agreement was announced on 2026-12-10.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5f27f6f83370",
+          "EVT-7669bbdbe63d"
+        ],
+        "primary_source_event_id": "EVT-5f27f6f83370",
+        "source_headlines": [
+          "Carborundum Universal, Infenion to set up $114 million silicon carbide fab in India",
+          "Carborundum Universal, Infineon to set up $114 million silicon carbide fab in India"
+        ],
+        "source_headline": "Carborundum Universal, Infenion to set up $114 million silicon carbide fab in India",
+        "source_url": "https://www.thehindubusinessline.com/info-tech/carborundum-universal-to-invest-141-millionto-build-silicon-carbide-fabrication-in-india/article71800933.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T16:17:44Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T20:59:32Z",
+        "updated_at": "2026-12-10T20:59:32Z",
+        "decay_at": "2026-12-12T04:17:44Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-12T04:17:44Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-405479a8e2c7",
         "idea_version": "IDEAV-ab65b38a5d56b6bc",
@@ -334497,82 +334580,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8509ac2c8601",
-        "idea_version": "IDEAV-c6a0a7d5492d6185",
-        "idea_version_started_at": "2026-11-23T03:45:00Z",
-        "ticker": "APLAPOLLO",
-        "company": "APL Apollo Tubes",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Tata Steel has signed a $1.7 billion (₹32,266 crore) share purchase agreement to acquire a controlling stake in APL Apollo Tubes, driving significant strategic consolidation and potential synergy premium for the target.",
-        "why_now": "The transaction was formally executed via a share purchase agreement announced on November 23, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f32c2d5917db",
-          "EVT-ca9e31925ea3"
-        ],
-        "primary_source_event_id": "EVT-f32c2d5917db",
-        "source_headlines": [
-          "Tata Steel to acquire majority control of APL Apollo Tubes in mega ₹32,266 crore deal",
-          "Tata Steel signs $1.7 billion share purchase agreement to acquire 26.4% stake in APL Apollo Tubes — All we know"
-        ],
-        "source_headline": "Tata Steel to acquire majority control of APL Apollo Tubes in mega ₹32,266 crore deal",
-        "source_url": "https://www.cnbctv18.com/market/tata-steel-share-price-to-acquire-controlling-stake-in-apl-apollo-tubes-32266-crore-open-offer-timeline-block-deals-20039528.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 85,
-        "newest_source_at": "2026-11-23T03:23:28Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T03:25:41Z",
-        "updated_at": "2026-11-23T03:45:00Z",
-        "decay_at": "2026-11-24T15:23:28Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-9ee16cbb53b7",
         "idea_version": "IDEAV-63413b177f54fbc7",
         "idea_version_started_at": "2026-11-23T03:45:00Z",
@@ -337695,7 +337702,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3151,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
