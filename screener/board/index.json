@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T04:25:48Z",
+  "generated_at": "2026-12-12T04:28:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-118",
@@ -293752,6 +293752,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-5bc0f9b99961",
+      "idea_version": "IDEAV-1a6db159590be781",
+      "idea_version_started_at": "2026-12-12T04:26:21Z",
+      "ticker": "WOLWF",
+      "company": "Woolworths Group",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Woolworths Group's stores are experiencing empty shelves due to a cyberattack, directly impacting operations and sales.",
+      "why_now": "Cyberattack impact on store shelves is a current operational crisis reported on December 12, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-258288f4ffba"
+      ],
+      "primary_source_event_id": "EVT-258288f4ffba",
+      "source_headlines": [
+        "Woolworths Shelves Empty as Stores Feel Cyberattack Impact"
+      ],
+      "source_headline": "Woolworths Shelves Empty as Stores Feel Cyberattack Impact",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/woolworths-shelves-thin-out-as-stores-feel-cyberattack-effects",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-12T02:44:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T04:26:21Z",
+      "updated_at": "2026-12-12T04:26:21Z",
+      "decay_at": "2026-12-13T14:44:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5c1710a1bc45",
       "idea_version": "IDEAV-bd8e125e9fb3fba5",
       "idea_version_started_at": "2026-12-11T20:45:48Z",
@@ -294448,6 +294519,77 @@
       "surfaced_at": "2026-12-12T00:34:44Z",
       "updated_at": "2026-12-12T00:34:44Z",
       "decay_at": "2026-12-13T11:59:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-ebfbd0cbbc7c",
+      "idea_version": "IDEAV-b910026f1411ab49",
+      "idea_version_started_at": "2026-12-12T04:26:21Z",
+      "ticker": "MSFT",
+      "company": "Microsoft",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "OpenAI, a key AI partner, missed its product revenue targets by a significant margin, suggesting potential headwinds for its major investors and collaborators.",
+      "why_now": "Report indicates OpenAI missed product revenue goals, with the news surfacing on December 12, 2026.",
+      "conviction": 45,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e84a7df8fa7a"
+      ],
+      "primary_source_event_id": "EVT-e84a7df8fa7a",
+      "source_headlines": [
+        "OpenAI Misses Product Revenue Goal By 42%, Report Says"
+      ],
+      "source_headline": "OpenAI Misses Product Revenue Goal By 42%, Report Says",
+      "source_url": "https://www.ndtvprofit.com/business/openai-misses-product-revenue-goal-by-42-report-says-12452815#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-12T02:44:52Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T04:26:21Z",
+      "updated_at": "2026-12-12T04:26:21Z",
+      "decay_at": "2026-12-13T14:44:52Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -295290,6 +295432,76 @@
       "surfaced_at": "2026-12-12T03:30:05Z",
       "updated_at": "2026-12-12T03:30:05Z",
       "decay_at": "2026-12-13T15:26:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-8a21897ae097",
+      "idea_version": "IDEAV-2b59bcb77fbe5d64",
+      "idea_version_started_at": "2026-12-12T04:26:21Z",
+      "ticker": "PFG",
+      "company": "Principal Financial Group",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Principal Financial Group experienced an outage that disrupted 401(k) access for employees at major companies, indicating operational and service reliability issues.",
+      "why_now": "The operational outage affecting 401(k) access was reported on December 12, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-494be5034d3a"
+      ],
+      "primary_source_event_id": "EVT-494be5034d3a",
+      "source_headlines": [
+        "Principal Financial outage disrupts 401(k) access for employees at American Express, McCormick"
+      ],
+      "source_headline": "Principal Financial outage disrupts 401(k) access for employees at American Express, McCormick",
+      "source_url": "https://www.cnbctv18.com/business/principal-financial-outage-disrupts-401k-access-for-employees-at-american-express-mccormick-20053223.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 86,
+      "newest_source_at": "2026-12-12T04:18:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T04:26:21Z",
+      "updated_at": "2026-12-12T04:26:21Z",
+      "decay_at": "2026-12-13T16:18:28Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -297036,6 +297248,150 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-3334c12ee5a9",
+      "idea_version": "IDEAV-2bc97c074a211924",
+      "idea_version_started_at": "2026-12-12T04:26:21Z",
+      "ticker": "CLMT",
+      "company": "Celularity Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Celularity Inc. received Nasdaq deficiency notices for both bid price and market value of listed securities, raising concerns about its continued listing.",
+      "why_now": "Nasdaq deficiency notices were issued on December 12, 2026, creating immediate regulatory pressure.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c989b9d1ad81"
+      ],
+      "primary_source_event_id": "EVT-c989b9d1ad81",
+      "source_headlines": [
+        "Celularity Inc. Receives Nasdaq Deficiency Notices for Bid Price and Market Value of Listed Securities"
+      ],
+      "source_headline": "Celularity Inc. Receives Nasdaq Deficiency Notices for Bid Price and Market Value of Listed Securities",
+      "source_url": "https://www.nasdaq.com/articles/celularity-inc-receives-nasdaq-deficiency-notices-bid-price-and-market-value-listed",
+      "source_name": "Nasdaq",
+      "materiality_max": 84,
+      "newest_source_at": "2026-12-12T03:18:43Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T04:26:21Z",
+      "updated_at": "2026-12-12T04:26:21Z",
+      "decay_at": "2026-12-13T15:18:43Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-ea6cc705ed39",
+      "idea_version": "IDEAV-e12888f40b785db6",
+      "idea_version_started_at": "2026-12-12T04:26:21Z",
+      "ticker": "WTR",
+      "company": "Welltower Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Welltower Inc. entered into an equity distribution agreement to sell up to $7.5 billion in common stock, which could dilute existing shareholders.",
+      "why_now": "The equity distribution agreement was announced on December 12, 2026, signaling potential dilution.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-46a09e0b35e2"
+      ],
+      "primary_source_event_id": "EVT-46a09e0b35e2",
+      "source_headlines": [
+        "Welltower Inc. Enters Into Equity Distribution Agreement for Up to $7,500,000,000 in Common Stock"
+      ],
+      "source_headline": "Welltower Inc. Enters Into Equity Distribution Agreement for Up to $7,500,000,000 in Common Stock",
+      "source_url": "https://www.nasdaq.com/articles/welltower-inc-enters-equity-distribution-agreement-7500000000-common-stock",
+      "source_name": "Nasdaq",
+      "materiality_max": 83,
+      "newest_source_at": "2026-12-12T03:08:41Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T04:26:21Z",
+      "updated_at": "2026-12-12T04:26:21Z",
+      "decay_at": "2026-12-13T15:08:41Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-007d7974ac2c",
       "idea_version": "IDEAV-6d80241129cd5b6a",
       "idea_version_started_at": "2026-12-12T00:59:52Z",
@@ -297102,6 +297458,78 @@
       "surfaced_at": "2026-12-12T00:59:52Z",
       "updated_at": "2026-12-12T00:59:52Z",
       "decay_at": "2026-12-13T12:12:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-7383be176336",
+      "idea_version": "IDEAV-6106441b7cc66c03",
+      "idea_version_started_at": "2026-12-12T04:26:21Z",
+      "ticker": "MYSI",
+      "company": "My Size, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company received a Nasdaq notice regarding minimum bid price deficiencies, indicating a risk of delisting if not addressed.",
+      "why_now": "Nasdaq notice received on December 12, 2026, presents an immediate regulatory risk.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 44,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 13,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-200427a4e129"
+      ],
+      "primary_source_event_id": "EVT-200427a4e129",
+      "source_headlines": [
+        "My Size, Inc. Receives Nasdaq Notice Regarding Minimum Bid Price Deficiencies and Requests Hearing"
+      ],
+      "source_headline": "My Size, Inc. Receives Nasdaq Notice Regarding Minimum Bid Price Deficiencies and Requests Hearing",
+      "source_url": "https://www.nasdaq.com/articles/my-size-inc-receives-nasdaq-notice-regarding-minimum-bid-price-deficiencies-and-requests",
+      "source_name": "Nasdaq",
+      "materiality_max": 84,
+      "newest_source_at": "2026-12-12T03:08:40Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T04:26:21Z",
+      "updated_at": "2026-12-12T04:26:21Z",
+      "decay_at": "2026-12-13T15:08:40Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -337719,8 +338147,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3151,
-    "live_count": 57,
+    "surfaced_total": 3157,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

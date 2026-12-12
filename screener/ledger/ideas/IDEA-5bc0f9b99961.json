@@ -1,0 +1,73 @@
+{
+  "idea_id": "IDEA-5bc0f9b99961",
+  "idea_version": "IDEAV-1a6db159590be781",
+  "idea_version_started_at": "2026-12-12T04:26:21Z",
+  "ticker": "WOLWF",
+  "company": "Woolworths Group",
+  "exchange": "OTC Markets",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "Woolworths Group's stores are experiencing empty shelves due to a cyberattack, directly impacting operations and sales.",
+  "why_now": "Cyberattack impact on store shelves is a current operational crisis reported on December 12, 2026.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 65,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 19,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "price and market expectations",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "unknown",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-258288f4ffba"
+  ],
+  "primary_source_event_id": "EVT-258288f4ffba",
+  "source_headlines": [
+    "Woolworths Shelves Empty as Stores Feel Cyberattack Impact"
+  ],
+  "source_headline": "Woolworths Shelves Empty as Stores Feel Cyberattack Impact",
+  "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/woolworths-shelves-thin-out-as-stores-feel-cyberattack-effects",
+  "source_name": "Bloomberg",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-12T02:44:38Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-12T04:26:21Z",
+  "updated_at": "2026-12-12T04:26:21Z",
+  "decay_at": "2026-12-13T14:44:38Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
