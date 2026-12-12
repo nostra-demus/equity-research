@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T00:20:04Z",
+  "generated_at": "2026-12-12T00:28:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-004",
@@ -247,6 +247,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-014",
+      "headline": "PMV Pharmaceuticals, Inc. Files Prospectus Supplement for At-the-Market Offering of Up to $75,000,000 of Common Stock",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/pmv-pharmaceuticals-inc-files-prospectus-supplement-market-offering-75000000-common-stock",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-11T23:59:14Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Company announced an at-the-market offering of up to $75,000,000 of common stock, which is dilutive.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Company announced an at-the-market offering of up to $75,000,000 of common stock, which is dilutive.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PMV Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-007",
       "headline": "Trump holds up Saudi nuclear deal over Israel",
       "headline_en": null,
@@ -335,6 +384,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-015",
+      "headline": "Procter & Gamble: Philips verklagt Gillette in den USA wegen limettengrüner Rasierer",
+      "headline_en": "Procter & Gamble: Philips sues Gillette in the US over lime-green razors",
+      "url": "https://www.handelsblatt.com/unternehmen/handel-konsumgueter/procter-gamble-philips-verklagt-gillette-in-den-usa-wegen-limettengruener-rasierer/100277219.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:22:33Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Philips is suing Gillette regarding razor design, representing potential legal risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "Philips is suing Gillette regarding razor design, representing potential legal risk.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Procter & Gamble",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Philips",
+          "ticker": null,
+          "listing_country": "NL"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -433,6 +536,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-013",
+      "headline": "Lululemon’s new CEO has big changes planned for shoppers in 2027",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/lululemon-new-ceo-2027-changes",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T00:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Routine management commentary on future strategy without specific financial targets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "Routine management commentary on future strategy without specific financial targets.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lululemon Athletica",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -335576,7 +335728,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5939,
+    "inbox_unconsumed": 5942,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -335585,9 +335737,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 61,
-    "news_picked_today": 12,
-    "news_dropped_today": 49
+    "news_seen_today": 92,
+    "news_picked_today": 15,
+    "news_dropped_today": 77
   },
   "book_momentum": {
     "live_count": 8,
