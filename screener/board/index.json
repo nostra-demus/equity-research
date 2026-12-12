@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-12T04:28:58Z",
+  "generated_at": "2026-12-12T04:36:26Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261212-130",
+      "headline": "Humana Targets $42 in 2028 Earnings as Medicare Advantage Growth Boosts Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/humana-targets-42-2028-earnings-medicare-advantage-growth-boosts-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T04:12:05Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Humana provided a specific 2028 earnings target of $42 per share, significantly impacting analyst expectations and long-term valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Humana provided a specific 2028 earnings target of $42 per share, significantly impacting analyst expectations and long-term valuation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Humana",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261212-118",
       "headline": "OpenAI Misses Product Revenue Goal By 42%, Report Says",
@@ -298,6 +347,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-134",
+      "headline": "Israeli drone strike on tents sheltering people displaced in Gaza kills two",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/death-toll-israel-strike-tents-sheltering-gaza-displaced-people-rises",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T04:24:49Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "An escalation in the Gaza conflict involving drone strikes represents a significant geopolitical risk that can impact regional stability and global energy markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "An escalation in the Gaza conflict involving drone strikes represents a significant geopolitical risk that can impact regional stability and global energy markets.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1916,104 +2008,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-113",
-      "headline": "Welltower Inc. Enters Into Equity Distribution Agreement for Up to $7,500,000,000 in Common Stock",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/welltower-inc-enters-equity-distribution-agreement-7500000000-common-stock",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T03:08:41Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "The company entered an equity distribution agreement for up to $7,500,000,000, which is significantly dilutive.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "The company entered an equity distribution agreement for up to $7,500,000,000, which is significantly dilutive.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Welltower Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-103",
-      "headline": "Barrick Mining Corporation Announces Amendment No. 1 to Form S-1 Registration Statement for American Barrick Gold Corporation IPO",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/barrick-mining-corporation-announces-amendment-no-1-form-s-1-registration-statement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T02:48:36Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Barrick Mining is amending its registration statement for a subsidiary IPO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Barrick Mining is amending its registration statement for a subsidiary IPO.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Barrick Mining Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -338167,9 +338161,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 737,
-    "news_picked_today": 150,
-    "news_dropped_today": 587
+    "news_seen_today": 749,
+    "news_picked_today": 156,
+    "news_dropped_today": 593
   },
   "book_momentum": {
     "live_count": 8,
