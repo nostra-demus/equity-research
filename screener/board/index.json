@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T04:43:22Z",
+  "generated_at": "2026-12-12T04:52:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-130",
@@ -788,6 +788,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-136",
+      "headline": "SoftBank Sold Data-Center Startup Over Possible Alice Huang Link",
+      "headline_en": null,
+      "url": "https://www.wsj.com/tech/softbank-sold-data-center-startup-over-possible-alice-huang-link-17683e1e?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T04:39:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "SoftBank divested a data-center startup due to potential regulatory or reputational risks associated with Alice Huang.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "SoftBank divested a data-center startup due to potential regulatory or reputational risks associated with Alice Huang.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SoftBank Group",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1956,55 +2005,6 @@
         {
           "name": "Archer Aviation",
           "ticker": "ACHR",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-029",
-      "headline": "Biofrontera Inc. Received Nasdaq Notice Regarding Continued Listing Requirement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/biofrontera-inc-received-nasdaq-notice-regarding-continued-listing-requirement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:29:44Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Biofrontera received a Nasdaq deficiency notice regarding listing requirements, signaling potential delisting risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Biofrontera received a Nasdaq deficiency notice regarding listing requirements, signaling potential delisting risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Biofrontera Inc.",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -338162,9 +338162,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 758,
-    "news_picked_today": 159,
-    "news_dropped_today": 599
+    "news_seen_today": 778,
+    "news_picked_today": 166,
+    "news_dropped_today": 612
   },
   "book_momentum": {
     "live_count": 8,
