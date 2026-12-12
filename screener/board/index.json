@@ -1,6 +1,65 @@
 {
-  "generated_at": "2026-12-12T06:54:08Z",
+  "generated_at": "2026-12-12T07:00:24Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261212-159",
+      "headline": "Lego owner to buy Blackstone, CPPIB out of Legoland operator",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/lego-owner-buy-blackstone-cppib-out-legoland-operator",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T06:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Kirkbi, the owner of Lego, is acquiring the stakes held by Blackstone and CPPIB in Merlin Entertainments, the operator of Legoland.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kirkbi, the owner of Lego, is acquiring the stakes held by Blackstone and CPPIB in Merlin Entertainments, the operator of Legoland.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Merlin Entertainments",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Blackstone",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "CPPIB",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261212-157",
       "headline": "Nestlé confirms cyberattack exposing employee, consumer data as hackers reportedly demand $80 million ransom",
@@ -1040,6 +1099,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-161",
+      "headline": "PNB customers' banking alerts routed through Truecaller? Whistleblower flags data privacy risks in ₹176-crore SMS deal",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/pnb-customers-banking-alerts-routed-through-truecaller-whistleblower-flags-data-privacy-risks-in-176-crore-sms-deal-11797057074459.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T06:49:23Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Punjab National Bank faces data privacy concerns regarding a 1.76 billion rupee SMS contract involving Truecaller.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Punjab National Bank faces data privacy concerns regarding a 1.76 billion rupee SMS contract involving Truecaller.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Punjab National Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-149",
       "headline": "Nvidia scandal: How Alice Huang and Megaspeed stayed off the US blacklist despite red flags",
       "headline_en": null,
@@ -1886,124 +1995,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-097",
-      "headline": "European airlines, including Ryanair, Wizz Air, Jet2 hit by data breach; over 575,000 customers affected | What we know",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/world/european-airlines-including-ryanair-wizz-air-jet2-hit-by-data-breach-over-575-000-customers-affected-what-we-know-11797042932117.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T02:47:19Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "A data breach affecting over 575,000 customers across multiple European airlines poses operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "A data breach affecting over 575,000 customers across multiple European airlines poses operational and reputational risk.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [
-        {
-          "name": "Ryanair",
-          "ticker": null,
-          "listing_country": "IE"
-        },
-        {
-          "name": "Wizz Air",
-          "ticker": null,
-          "listing_country": "HU"
-        },
-        {
-          "name": "Jet2",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-062",
-      "headline": "Nasdaq Revamps Nasdaq-100 Index, Adds Anthropic, GM, Hilton, Kimberly-Clark, Medline",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/nasdaq-revamps-nasdaq-100-index-adds-anthropic-gm-hilton-kimberly-clark-medline",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T01:20:30Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Nasdaq-100 index rebalance adds Anthropic, GM, Hilton, Kimberly-Clark, and Medline, triggering mechanical buying.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Nasdaq-100 index rebalance adds Anthropic, GM, Hilton, Kimberly-Clark, and Medline, triggering mechanical buying.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "index_rebalance",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "index_rebalance"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "General Motors",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Hilton Worldwide",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Kimberly-Clark",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337655,9 +337646,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1008,
-    "news_picked_today": 209,
-    "news_dropped_today": 799
+    "news_seen_today": 1030,
+    "news_picked_today": 219,
+    "news_dropped_today": 811
   },
   "book_momentum": {
     "live_count": 8,
