@@ -92,6 +92,11 @@ EVAL_PY = os.path.join(SCRIPTS, "eval.py")
 # stale or unnecessary entry fails just as loudly as a missing wiring, so the allowlist cannot rot
 # into a place to hide a real gap.
 RETROSPECTIVE_ONLY = {
+    "eval_bs_banned_fluff":
+        "CLAUDE.md §21 writing-standard lint: a banned valuation/quality adjective with no number in its "
+        "sentence. Graded retrospectively (eval.py BS row) and deliberately NOT stamped PROVISIONAL by the live "
+        "10B gate — that banner would change every future thesis, and a prose defect is not a truth, solvency "
+        "or governance defect. Promote it to the live gate only by an owner decision.",
     "eval_an_supersession_integrity":
         "Live at the corrections-prewrite gate (scripts/corrections_prewrite_gate.py), a DIFFERENT "
         "publish path (ledger supersession, ui/server ledger-corrections.ts) from the thesis "

@@ -607,7 +607,7 @@ from headline_checks import BH_DATE, eval_bh_net_debt_basis_label
 # ── Check BI (FX-conversion consistency across the run, CLAUDE.md §27 / §15) ──
 # Same shared module: one detector for the retrospective eval and the live 10B.1 gate. It reads every
 # reader-facing markdown in the run (deterministic *dossier.md concatenations are skipped — they only repeat).
-from headline_checks import BI_DATE, eval_bi_fx_conversion_consistency
+from headline_checks import BI_DATE, BS_DATE, eval_bi_fx_conversion_consistency, eval_bs_banned_fluff
 
 
 def _bi_run_docs(run):
@@ -3088,6 +3088,38 @@ if scope=="selftest":
         if not ok: bibad+=1
         print(f"  [{'ok' if ok else 'XX'}] BI({dt_!r}) -> {got}"+("" if ok else f"  EXPECTED exp={exp}"))
     bad+=bibad
+    # BS — §21 banned adjectives need a number in their sentence. No committed run reaches BS_DATE, so drive every
+    # branch here. RED: the REAL DHER_2026-08-12 sentence and the REAL BG_2026-05-20 verdict. GREEN: the same word
+    # beside a figure, a table row carrying its figure, a quoted doctrine ban-list, a quoted management phrase, a
+    # longer word (robustness), a non-banned label (Strong buy).
+    BS=eval_bs_banned_fluff
+    bscases=[
+        ("2026-12-12",{"a.md":"DHER is a cheap, near-certain arbitrage."},None),                      # predates BS_DATE
+        ("2026-12-13",{"final_thesis.md":"DHER is a cheap, near-certain arbitrage into a confirmed Uber take-out."},
+         ["unpaired 'cheap'"]),                                                                          # REAL DHER
+        ("2026-12-13",{"final_thesis.md":"Worth deeper work only if valuation is cheap."},
+         ["unpaired 'cheap'"]),                                                                          # REAL BG verdict
+        ("2026-12-13",{"final_thesis.md":"Revenue is on track for the year."},["unpaired 'on track'"]),
+        ("2026-12-13",{"final_thesis.md":"Trades at 9.2x EV/EBITDA, cheap against a 14x peer median [Peer Export, 2026-12-10]."},[]),
+        ("2026-12-13",{"final_thesis.md":"| Valuation | cheap | P/E 9.2x vs 14x |"},[]),                # table row, figure present
+        ("2026-12-13",{"final_thesis.md":'Doctrine bans "cheap" and "expensive" unless paired with a number.'},[]),
+        ("2026-12-13",{"final_thesis.md":"Management calls demand \"robust\" in its prepared remarks."},[]),
+        ("2026-12-13",{"final_thesis.md":"Demand is robustness-tested across three cycles."},[]),        # 'robustness' ≠ 'robust'
+        ("2026-12-13",{"final_thesis.md":"Revenue is on track for 14% growth."},[]),
+        ("2026-12-13",{"final_thesis.md":"Strong buy — the decision label, not a fluff claim."},[]),
+        ("2026-12-13",{"valuation.md":"| Current Verdict | What Would Make It Cheaper | What Would Make It More Expensive |"},[]),  # sensitivity label
+        ("2026-12-13",{"final_thesis.md":"Cash is cheap.","memo.md":"Revenue is robust for 3 quarters."},
+         ["unpaired 'cheap'"]),                                                                          # one bad file among a clean one
+    ]
+    bsbad=0
+    for dt_,docs_,exp in bscases:
+        got=BS(dt_,docs_)
+        if exp is None: ok=(got is None)
+        elif not exp:   ok=(isinstance(got,list) and len(got)==0)
+        else:           ok=(isinstance(got,list) and len(got)>0 and all(any(x in v for v in got) for x in exp))
+        if not ok: bsbad+=1
+        print(f"  [{'ok' if ok else 'XX'}] BS({dt_!r}) -> {got}"+("" if ok else f"  EXPECTED exp={exp}"))
+    bad+=bsbad
     # BJ — §16 no double-charging a quality gap. No committed run reaches BJ_DATE, so drive every branch
     # here. RED: the REAL HAIER_2026-08-13 03 §5 line (the doctrine's own example) and its sidecar; the
     # pre-ledger ORCL/UBER/NHY shape (earnings-multiple haircut, no ledger). GREEN: the real look-alikes —
@@ -5566,6 +5598,15 @@ for drp in runs:
         add("BI_fx_conversion_consistency",False,"; ".join(biresult))
     else:
         add("BI_fx_conversion_consistency",True,"every currency conversion in the run implies a consistent rate per currency pair")
+    # BS §21 banned adjectives with no number in their sentence (forward-looking; landing BS_DATE). Retrospective
+    #   only — RETROSPECTIVE_ONLY in test_finish_gate_parity.py records why the live 10B gate does not call it.
+    bsresult=eval_bs_banned_fluff(ddte,bi_docs)
+    if bsresult is None:
+        add("BS_banned_fluff_unpaired",True,f"run predates the gate ({ddte}) — N/A",na=True)
+    elif bsresult:
+        add("BS_banned_fluff_unpaired",False,"; ".join(bsresult))
+    else:
+        add("BS_banned_fluff_unpaired",True,"every §21 banned adjective in the run sits in a sentence with a number, or is quoted as a term")
     # BJ §16 no double-charging a quality gap (forward-looking; landing BJ_DATE) — an earnings-multiple
     #   haircut sized as own margin ÷ peer margin, or recorded with no quality-adjustment ledger.
     bj_md,bj_pi=_bj_inputs(run)
@@ -5703,6 +5744,11 @@ for drp in runs:
         if r:
             retro.append({"check":"BI_fx_conversion_consistency","status":"FAIL","detail":"; ".join(r),
                           "note":f"retrospective — decision_date {ddte!r} predates BI_DATE ({BI_DATE}); informational only, does not affect pass/gate_eligible/suite_pass"})
+    if bsresult is None:
+        r=eval_bs_banned_fluff(BS_DATE,bi_docs)
+        if r:
+            retro.append({"check":"BS_banned_fluff_unpaired","status":"FAIL","detail":"; ".join(r),
+                          "note":f"retrospective — decision_date {ddte!r} predates BS_DATE ({BS_DATE}); informational only, does not affect pass/gate_eligible/suite_pass"})
     if blresult is None and bl_txt is not None:
         r=eval_bl_catalyst_timing_gate(dec,BL_DATE,bl_txt,d.get("confidence_inputs"))
         if r:
@@ -5848,7 +5894,7 @@ FRAMEWORK_CONTRACTS={
  ".claude/commands/research/full.md":["audit_dossier.md","memo.md","memo-writer","post_mortem_decision","RATING-CAP","TERMINAL","10B.3","GATE-EXPECTATIONS","expectations-gap.md","rating_caps","eval_ad_filter_4_6_cap","eval_ae_filter5_cap","eval_af_filter1_integrity_cap","eval_ac_turnaround_cap","eval_aq_forensic_mosaic_cap","headline_checks","eval_ai_headline_reconciliation","eval_ak_red_flag_severity_reconciliation","eval_bh_net_debt_basis_label","eval_bi_fx_conversion_consistency","eval_bj_quality_double_count","valuation_summary_checks","eval_ap_valuation_summary_integrity","--data-needs-prewrite","before 10B.3A","eval_bo_same_company_memory","find_prior_memory","eval_bn_reverse_dcf_base_rate_unit","eval_bl_catalyst_timing_gate(dec, _live_date,"],
  "scripts/calibration_gate_checks.py":["AG_DATE","eval_ag_calibration_feedback_gate","BO_DATE","BO_CONVICTION_CAP","BO_ALLOWED_WHEN_UNDEFENDED","find_prior_memory","eval_bo_same_company_memory","no defense evidence found"],
  "scripts/rating_caps.py":["AC_DATE","AD_DATE","AE_DATE","AF_DATE","AQ_DATE","eval_ac_turnaround_cap","eval_ad_filter_4_6_cap","eval_ae_filter5_cap","eval_af_filter1_integrity_cap","eval_aq_forensic_mosaic_cap","_tag_fired_standalone","HIGH_CONVICTION_DECISIONS","FORENSIC_TAGS","MOSAIC_MIN_DISTINCT_TAGS","MOSAIC_MIN_DISTINCT_MODULES","BL_DATE","TIMING_WEAK_MAX_BL","extract_catalyst_timing","eval_bl_catalyst_timing_gate"],
- "scripts/headline_checks.py":["AI_DATE","CONF_SPLIT_DATE","eval_ai_headline_reconciliation","_scorecard_section","_hs_cell","_metric_numbers","_reconciles","AK_DATE","eval_ak_red_flag_severity_reconciliation","_module_critical_count","_AK_CRITICAL_PATTERNS","_AK_DENIAL","_AK_AFFIRM","BG_DATE","eval_bg_tradable_line_and_yield","BH_DATE","eval_bh_net_debt_basis_label","_BH_BASIS","_part_one","BI_DATE","eval_bi_fx_conversion_consistency","_BI_PAIR"],
+ "scripts/headline_checks.py":["AI_DATE","CONF_SPLIT_DATE","eval_ai_headline_reconciliation","_scorecard_section","_hs_cell","_metric_numbers","_reconciles","AK_DATE","eval_ak_red_flag_severity_reconciliation","_module_critical_count","_AK_CRITICAL_PATTERNS","_AK_DENIAL","_AK_AFFIRM","BG_DATE","eval_bg_tradable_line_and_yield","BH_DATE","eval_bh_net_debt_basis_label","_BH_BASIS","_part_one","BI_DATE","eval_bi_fx_conversion_consistency","_BI_PAIR","BS_DATE","eval_bs_banned_fluff"],
  "scripts/sector_valuation_checks.py":["SECTOR_DATE","eval_w_sector_valuation","BJ_DATE","eval_bj_quality_double_count","_BJ_FORMULA","_bj_ledger_rows","BN_DATE","eval_bn_reverse_dcf_base_rate_unit","_bn_rows"],
  "scripts/valuation_summary_checks.py":["eval_ap_valuation_summary_integrity","scan_committed","_selftest","_REQUIRED","level_from_multiple"],
  # BF — without this row the whole basis-check module could be deleted and the suite would still

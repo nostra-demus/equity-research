@@ -3,7 +3,8 @@
 §10/§21), the Decision Audit Trail structural check (check AJ, CLAUDE.md §8/§22), and
 red-flag severity reconciliation (check AK, CLAUDE.md §13/§18), and the tradable-line / dividend-yield
 availability check (check BG, CLAUDE.md §16), the net-cash basis label (check BH, §15), and run-wide
-FX-conversion consistency (check BI, §27).
+FX-conversion consistency (check BI, §27), and the unpaired banned-adjective lint (check BS, §21 —
+retrospective only, see `test_finish_gate_parity.RETROSPECTIVE_ONLY`).
 
 Side-effect-free, importable, doctrine logic — extracted from `scripts/eval.py` (checks AI,
 AJ, and AK) so the SAME detection functions can run in TWO places instead of one, mirroring
@@ -1847,3 +1848,63 @@ def eval_bi_fx_conversion_consistency(decision_date, docs):
                    "home-currency figure, or convert at the period-appropriate rate for THAT currency and state it "
                    "(CLAUDE.md §27)")
     return det
+
+
+# ── Check BS (§21 banned adjectives must sit beside a number) ──
+# CLAUDE.md §21 bans the valuation and quality adjectives below UNLESS the same sentence carries specific,
+# cited evidence — "no adjective without a cited number". Nothing enforced it. Measured on the committed runs:
+# 301 unpaired hits across 139 of 2,370 run files, e.g. DHER_2026-08-12 "a cheap, near-certain arbitrage into
+# a confirmed Uber take-out" and the BG_2026-05-20 verdict "worth deeper work only if valuation is cheap" —
+# a judgment that reaches the reader with no number under it.
+# Retrospective only: a prose defect does not stamp the live thesis PROVISIONAL (that would change every
+# future banner), so the live 10B gate does not call this and the parity guard allowlists it with that reason.
+BS_DATE = "2026-12-13"  # forward-looking; committed runs predate it → N/A (retrospective advisory in eval.py)
+_BS_BANNED = (r"robust", r"strong fundamentals", r"well[- ]positioned", r"attractive opportunit(?:y|ies)",
+              r"best[- ]in[- ]class", r"cheap(?:er|est)?", r"expensive(?:r|st)?", r"adequate liquidity",
+              r"manageable leverage", r"aligned with shareholders", r"disciplined capital allocation", r"on track")
+_BS_WORD = re.compile(r"(?<![A-Za-z])(" + "|".join(_BS_BANNED) + r")(?![A-Za-z])", re.I)
+# A banned word quoted as a term (the doctrine's own ban-lists, a quoted management phrase) is a reference,
+# not a claim. Single quotes need a non-letter edge so an apostrophe is never taken for one.
+_BS_QUOTED = re.compile(r"\"[^\"\n]*\"|“[^”\n]*”|`[^`\n]*`|(?<![A-Za-z])'[^'\n]{1,60}'(?![A-Za-z])")
+_BS_SENT = re.compile(r"(?<=[.!?;])\s+")
+# A sensitivity question label — "What Would Make It Cheaper", "would make it more expensive" — names which way a
+# test moves the price; it asserts nothing about the price, so it is not a claim (the template column in every
+# valuation synthesis). A verdict that rests on the word ("worth deeper work only if valuation is cheap") is one.
+_BS_LABEL = re.compile(r"(?i)\bmake\s+(?:it|this|them|the\s+(?:stock|shares|price))\s+(?:(?:more|less)\s+)?$")
+_BS_MAX = 12  # violations shown per run; the rest are counted, not listed
+
+
+def _bs_unpaired(text):
+    """(word, sentence) for each banned word whose sentence has no digit and is not quoted as a term.
+    A markdown table row counts as one sentence. The digit test is deliberately a presence test — it proves
+    a number sits beside the word, not that the number is cited; citation is CLAUDE.md §5 / check BM's job."""
+    out = []
+    for line in text.split("\n"):
+        for sent in ([line] if "|" in line else _BS_SENT.split(line)):
+            bare = _BS_QUOTED.sub(" ", sent)
+            if re.search(r"\d", bare):
+                continue
+            for m in _BS_WORD.finditer(bare):
+                if _BS_LABEL.search(bare[:m.start()]):
+                    continue
+                out.append((m.group(1).lower(), sent.strip()))
+    return out
+
+
+def eval_bs_banned_fluff(decision_date, docs):
+    """Core of check BS. `docs` maps a run-relative file name → markdown text (the same reader-facing set check BI
+    reads). Returns None (N/A — pre-gate) or a list of violation strings (empty = pass). Pure; no I/O."""
+    if not (isdate(decision_date) and decision_date >= BS_DATE):
+        return None
+    if not isinstance(docs, dict):
+        return []
+    hits = []
+    for name in sorted(docs):
+        txt = docs[name]
+        if isinstance(txt, str) and txt:
+            for word, sent in _bs_unpaired(txt):
+                hits.append(f"§21 unpaired '{word}' [{name}]: {sent[:140]!r} — put the number in the same "
+                            "sentence with its citation, or drop the adjective (CLAUDE.md §21)")
+    if len(hits) > _BS_MAX:
+        hits = hits[:_BS_MAX] + [f"(+{len(hits) - _BS_MAX} more unpaired §21 adjectives)"]
+    return hits
