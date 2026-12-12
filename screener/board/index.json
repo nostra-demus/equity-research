@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:01:02Z",
+  "generated_at": "2026-12-12T09:10:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-180",
@@ -1340,6 +1340,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-194",
+      "headline": "Hubtown raises ₹600 crore via QIP issue to retire debt, fund realty project",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/hubtown-raises-%25e2%2582%25b9600-crore-via-qip-issue-to-retire-debt-fund-realty-project-20053311.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T09:01:57Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Hubtown raised 600 crore rupees via QIP to reduce debt and fund projects.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Hubtown raised 600 crore rupees via QIP to reduce debt and fund projects.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hubtown",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-102",
       "headline": "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement",
       "headline_en": null,
@@ -1924,55 +1973,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-022",
-      "headline": "Kaixin Holdings Announces Acquisition of Shizong County Yida Natural Gas Co., Ltd.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/kaixin-holdings-announces-acquisition-shizong-county-yida-natural-gas-co-ltd",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:19:42Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Kaixin Holdings announced the acquisition of Shizong County Yida Natural Gas Co., Ltd.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Kaixin Holdings announced the acquisition of Shizong County Yida Natural Gas Co., Ltd.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kaixin Holdings",
-          "ticker": "KXIN",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
