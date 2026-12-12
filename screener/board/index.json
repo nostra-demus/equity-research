@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T05:11:59Z",
+  "generated_at": "2026-12-12T05:26:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-130",
@@ -542,6 +542,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-139",
+      "headline": "Trading ban may derail Rs 2,000-crore fundraise, SpiceJet tells SAT",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/trading-ban-may-derail-2000-cr-fundraise-spicejet-tells-regulator/articleshow/136672077.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T04:21:50Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "SpiceJet faces a potential derailment of a Rs 2,000-crore fundraise due to a trading ban, which threatens its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "SpiceJet faces a potential derailment of a Rs 2,000-crore fundraise due to a trading ban, which threatens its capital structure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-138",
       "headline": "Huawei Says Ascend Shipments Topped 1 Million, Beat Expectations",
       "headline_en": null,
@@ -689,56 +739,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-135",
-      "headline": "Trading Ban may Derail 2,000-cr Fundraise, SpiceJet Tells Regulator",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/trading-ban-may-derail-2000-cr-fundraise-spicejet-tells-regulator/articleshow/136672077.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T04:21:50Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "SpiceJet reports that a trading ban threatens a 2,000 crore INR fundraising effort, impacting capital structure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "SpiceJet reports that a trading ban threatens a 2,000 crore INR fundraising effort, impacting capital structure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": "SPICEJET",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -293396,76 +293396,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b49875024913",
-      "idea_version": "IDEAV-9821b8dc1e7af0b2",
-      "idea_version_started_at": "2026-12-10T20:59:32Z",
-      "ticker": "OXM",
-      "company": "Oxford Industries",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a surprise loss forecast for the holiday quarter, indicating significant margin compression and weak consumer demand for its apparel brands.",
-      "why_now": "The guidance revision was released after market hours on 2026-12-10.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-681f11865220"
-      ],
-      "primary_source_event_id": "EVT-681f11865220",
-      "source_headlines": [
-        "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast"
-      ],
-      "source_headline": "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast",
-      "source_url": "https://247wallst.com/investing/2026/12/10/oxford-industries-stock-sinks-19-after-hours-on-a-surprise-holiday-quarter-loss-forecast/",
-      "source_name": "24/7 Wall St.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T17:13:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T20:59:32Z",
-      "updated_at": "2026-12-10T20:59:32Z",
-      "decay_at": "2026-12-12T05:13:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-67189c69221a",
       "idea_version": "IDEAV-cb8731a22603867c",
       "idea_version_started_at": "2026-12-11T22:48:59Z",
@@ -297527,6 +297457,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b49875024913",
+      "idea_version": "IDEAV-9821b8dc1e7af0b2",
+      "idea_version_started_at": "2026-12-10T20:59:32Z",
+      "ticker": "OXM",
+      "company": "Oxford Industries",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a surprise loss forecast for the holiday quarter, indicating significant margin compression and weak consumer demand for its apparel brands.",
+      "why_now": "The guidance revision was released after market hours on 2026-12-10.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-681f11865220"
+      ],
+      "primary_source_event_id": "EVT-681f11865220",
+      "source_headlines": [
+        "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast"
+      ],
+      "source_headline": "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast",
+      "source_url": "https://247wallst.com/investing/2026/12/10/oxford-industries-stock-sinks-19-after-hours-on-a-surprise-holiday-quarter-loss-forecast/",
+      "source_name": "24/7 Wall St.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-10T17:13:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-10T20:59:32Z",
+      "updated_at": "2026-12-10T20:59:32Z",
+      "decay_at": "2026-12-12T05:13:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-173af2945d4d",
       "idea_version": "IDEAV-bff7ba3096d963e1",
       "idea_version_started_at": "2026-12-10T19:10:06Z",
@@ -300964,9 +300964,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 498,
-    "hidden_count": 48,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -300974,9 +300974,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -300995,6 +300995,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b49875024913",
+        "idea_version": "IDEAV-9821b8dc1e7af0b2",
+        "idea_version_started_at": "2026-12-10T20:59:32Z",
+        "ticker": "OXM",
+        "company": "Oxford Industries",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a surprise loss forecast for the holiday quarter, indicating significant margin compression and weak consumer demand for its apparel brands.",
+        "why_now": "The guidance revision was released after market hours on 2026-12-10.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-681f11865220"
+        ],
+        "primary_source_event_id": "EVT-681f11865220",
+        "source_headlines": [
+          "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast"
+        ],
+        "source_headline": "Oxford Industries Stock Sinks 19% After Hours on a Surprise Holiday-Quarter Loss Forecast",
+        "source_url": "https://247wallst.com/investing/2026/12/10/oxford-industries-stock-sinks-19-after-hours-on-a-surprise-holiday-quarter-loss-forecast/",
+        "source_name": "24/7 Wall St.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-10T17:13:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-10T20:59:32Z",
+        "updated_at": "2026-12-10T20:59:32Z",
+        "decay_at": "2026-12-12T05:13:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-12T05:13:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a8226eb0028c",
         "idea_version": "IDEAV-4be60b5c6383fd71",
@@ -337988,86 +338061,12 @@
         "archived_at": "2026-11-24T19:36:18Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-1b7dc9255e43",
-        "idea_version": "IDEAV-60f00ed73b861ceb",
-        "idea_version_started_at": "2026-11-21T00:24:13Z",
-        "ticker": "SHFS",
-        "company": "SHF Holdings, Inc.",
-        "exchange": "OID",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is facing immediate delisting from the Nasdaq and a transition to OTC markets, which typically triggers forced institutional selling and a significant loss of liquidity.",
-        "why_now": "The delisting announcement and conversion of Series B Preferred Stock are active catalysts as of November 20, 2024.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8aa9dada2ed1"
-        ],
-        "primary_source_event_id": "EVT-8aa9dada2ed1",
-        "source_headlines": [
-          "SHF Holdings, Inc. Announces Nasdaq Delisting, OTC Quotation, and Conversion of Series B Convertible Preferred Stock"
-        ],
-        "source_headline": "SHF Holdings, Inc. Announces Nasdaq Delisting, OTC Quotation, and Conversion of Series B Convertible Preferred Stock",
-        "source_url": "https://www.nasdaq.com/articles/shf-holdings-inc-announces-nasdaq-delisting-otc-quotation-and-conversion-series-b",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-20T23:49:04Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T00:24:13Z",
-        "updated_at": "2026-11-21T00:24:13Z",
-        "decay_at": "2026-11-22T11:49:04Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3157,
-    "live_count": 63,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -338086,9 +338085,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 790,
-    "news_picked_today": 171,
-    "news_dropped_today": 619
+    "news_seen_today": 810,
+    "news_picked_today": 174,
+    "news_dropped_today": 636
   },
   "book_momentum": {
     "live_count": 8,
