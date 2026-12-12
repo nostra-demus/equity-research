@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T12:01:41Z",
+  "generated_at": "2026-12-12T12:10:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -1054,6 +1054,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-246",
+      "headline": "Explosion: Serbien: 1.000 Verletzte bei Explosion in Munitionsfabrik",
+      "headline_en": "Explosion: Serbia: 1,000 injured in explosion at ammunition factory",
+      "url": "https://www.handelsblatt.com/politik/international/explosion-serbien-ueber-1000-verletzte-bei-explosion-in-munitionsfabrik/100277264.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T11:56:18Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Explosion at a munitions factory in Serbia with 1,000 reported injuries is a major operational and safety event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Explosion at a munitions factory in Serbia with 1,000 reported injuries is a major operational and safety event.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-181",
       "headline": "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake",
       "headline_en": null,
@@ -1836,6 +1879,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-245",
+      "headline": "Inside Quebecor’s play for Telus, and Ottawa’s shifting telecom policy",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-inside-quebecors-play-for-telus-and-ottawas-shifting-telecom-policy/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T12:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Quebecor's potential interest in Telus and shifting telecom policy are material to both companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Quebecor's potential interest in Telus and shifting telecom policy are material to both companies.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Quebecor",
+          "ticker": null,
+          "listing_country": "CA"
+        },
+        {
+          "name": "Telus",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-194",
       "headline": "Hubtown raises ₹600 crore via QIP issue to retire debt, fund realty project",
       "headline_en": null,
@@ -1880,109 +1978,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-102",
-      "headline": "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/vivid-seats-inc-receives-nasdaq-non-compliance-notice-over-150-million-market-value",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T02:48:37Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Vivid Seats received a non-compliance notice regarding market value requirements.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Vivid Seats received a non-compliance notice regarding market value requirements.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vivid Seats Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-046",
-      "headline": "International Paper Announces Completion of DS Smith plc Spin-Off",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/international-paper-announces-completion-ds-smith-plc-spin",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:39:00Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "International Paper completed the spin-off of DS Smith, a major corporate restructuring event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "International Paper completed the spin-off of DS Smith, a major corporate restructuring event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "International Paper",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "DS Smith plc",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337911,9 +337906,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1900,
-    "news_picked_today": 396,
-    "news_dropped_today": 1504
+    "news_seen_today": 1925,
+    "news_picked_today": 400,
+    "news_dropped_today": 1525
   },
   "book_momentum": {
     "live_count": 8,
