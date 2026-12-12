@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T02:13:32Z",
+  "generated_at": "2026-12-12T02:25:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-074",
@@ -909,6 +909,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-081",
+      "headline": "UAE air taxis: Archer secures first-of-its-kind GCAA approval",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/aviation/uae-air-taxis-archer-secures-first-of-its-kind-gcaa-approval-1.500780817",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T02:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Archer Aviation secured GCAA approval for air taxi operations in the UAE, a significant regulatory milestone for its commercialization strategy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Archer Aviation secured GCAA approval for air taxi operations in the UAE, a significant regulatory milestone for its commercialization strategy.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory",
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Archer Aviation",
+          "ticker": "ACHR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-029",
       "headline": "Biofrontera Inc. Received Nasdaq Notice Regarding Continued Listing Requirement",
       "headline_en": null,
@@ -1002,6 +1052,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-079",
+      "headline": "U.S. Congress passes funding bill to avert Christmas shutdown",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/news/2026/12/12/world/politics/us-congress-funding-bill-passes-shutdown/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T02:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "The passage of a US federal funding bill removes the risk of a government shutdown, stabilizing the macroeconomic environment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "The passage of a US federal funding bill removes the risk of a government shutdown, stabilizing the macroeconomic environment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1853,109 +1946,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-077",
-      "headline": "NYSE picks clear street to run Blockchain stock trading platform",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/international/nyse-picks-clear-street-to-run-blockchain-stock-trading-platform/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T02:00:04Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "NYSE selects Clear Street to operate a blockchain-based stock trading platform.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 62,
-      "triage_reason": "NYSE selects Clear Street to operate a blockchain-based stock trading platform.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NYSE",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Clear Street",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-047",
-      "headline": "Brightstar Global Solutions Corporation Signs Contract for Texas Lottery Operational Services",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/brightstar-global-solutions-corporation-signs-contract-texas-lottery-operational-services",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T00:58:33Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Brightstar Global Solutions secured a contract for Texas Lottery operational services.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Brightstar Global Solutions secured a contract for Texas Lottery operational services.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Brightstar Global Solutions Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337324,9 +337314,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 435,
-    "news_picked_today": 81,
-    "news_dropped_today": 354
+    "news_seen_today": 464,
+    "news_picked_today": 85,
+    "news_dropped_today": 379
   },
   "book_momentum": {
     "live_count": 8,
