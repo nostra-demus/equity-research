@@ -1,0 +1,80 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-10T19:10:44Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-e088f1069e09",
+    "idea_version": "IDEAV-73e309a126500626",
+    "idea_version_started_at": "2026-12-07T08:51:31Z",
+    "ticker": "373220",
+    "company": "LG Energy Solution",
+    "exchange": "KRX",
+    "ticker_verified": false,
+    "listing_verified": false,
+    "liquidity_verified": false,
+    "listing_verification_source": null,
+    "direction": "short",
+    "pair_with": null,
+    "reason": "A global cyberattack has forced a complete halt to battery production, which will lead to immediate revenue loss and potential contractual penalties from automotive clients.",
+    "why_now": "The production shutdown is active as of December 7, 2026, creating an immediate operational crisis.",
+    "conviction": 85,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 45,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 20,
+      "specificity": 7,
+      "timing": 10,
+      "expression": 0,
+      "corroboration": 7,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "watch_only",
+    "missing_checks": [
+      "verified listed ticker",
+      "verified listing",
+      "live liquidity",
+      "dated catalyst",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-45b30031ac52",
+      "EVT-78d94eb5ba61"
+    ],
+    "primary_source_event_id": "EVT-45b30031ac52",
+    "source_headlines": [
+      "Cyberattacks Cause LG Energy Shutdown, Derail Biggest Japan IPO",
+      "Cyberattack Forces LG Energy Solution to Halt Battery Production Worldwide"
+    ],
+    "source_headline": "Cyberattacks Cause LG Energy Shutdown, Derail Biggest Japan IPO",
+    "source_url": "https://www.bloomberg.com/news/articles/2026-12-07/cyberattacks-cause-lg-energy-shutdown-derail-biggest-japan-ipo",
+    "source_name": "Bloomberg",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-07T08:34:48Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-07T01:45:18Z",
+    "updated_at": "2026-12-07T08:51:31Z",
+    "decay_at": "2026-12-08T20:34:48Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

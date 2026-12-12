@@ -1,0 +1,74 @@
+{
+  "idea_id": "IDEA-007d7974ac2c",
+  "idea_version": "IDEAV-6d80241129cd5b6a",
+  "idea_version_started_at": "2026-12-12T00:59:52Z",
+  "ticker": "AURA",
+  "company": "Aura Minerals Inc.",
+  "exchange": "NYSE",
+  "ticker_verified": false,
+  "listing_verified": false,
+  "liquidity_verified": false,
+  "listing_verification_source": null,
+  "direction": "short",
+  "pair_with": null,
+  "reason": "An insider transaction filing indicates a proposed sale of stock by an insider.",
+  "why_now": "The Form 144 filing was made on December 12, 2026.",
+  "conviction": 50,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 45,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 25,
+    "impact": 9,
+    "specificity": 7,
+    "timing": 10,
+    "expression": 0,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "watch_only",
+  "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
+    "live liquidity",
+    "dated catalyst",
+    "price and market expectations",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "unknown",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-19161dc99fc4"
+  ],
+  "primary_source_event_id": "EVT-19161dc99fc4",
+  "source_headlines": [
+    "144 - Aura Minerals Inc. (0001468642) (Subject)"
+  ],
+  "source_headline": "144 - Aura Minerals Inc. (0001468642) (Subject)",
+  "source_url": "https://www.sec.gov/Archives/edgar/data/1468642/000212675226000040/0002126752-26-000040-index.htm",
+  "source_name": "SEC EDGAR — Latest Form 144 (Proposed Insider Sale)",
+  "materiality_max": 57,
+  "newest_source_at": "2026-12-12T00:12:48Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-12T00:59:52Z",
+  "updated_at": "2026-12-12T00:59:52Z",
+  "decay_at": "2026-12-13T12:12:48Z",
+  "status": "live",
+  "promoted_signal_id": null
+}

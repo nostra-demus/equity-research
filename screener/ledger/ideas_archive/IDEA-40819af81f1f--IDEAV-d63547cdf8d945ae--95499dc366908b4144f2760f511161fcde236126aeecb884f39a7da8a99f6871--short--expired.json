@@ -1,0 +1,78 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-12T00:19:08Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-40819af81f1f",
+    "idea_version": "IDEAV-d63547cdf8d945ae",
+    "idea_version_started_at": "2026-12-09T00:46:59Z",
+    "ticker": "F",
+    "company": "Ford Motor Company",
+    "exchange": "NYSE",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "short",
+    "pair_with": null,
+    "reason": "Persistent quality control issues and rising recall counts directly inflate warranty costs and erode operating margins.",
+    "why_now": "The CEO's public admission on 2026-12-09 confirms that operational fixes are not yet yielding the expected results.",
+    "conviction": 60,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 60,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 14,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "priced-in risk",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "priced",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-cabb4c34a032"
+    ],
+    "primary_source_event_id": "EVT-cabb4c34a032",
+    "source_headlines": [
+      "Ford CEO admitted quality isn't fixed, and recall count agrees"
+    ],
+    "source_headline": "Ford CEO admitted quality isn't fixed, and recall count agrees",
+    "source_url": "https://www.thestreet.com/automotive/ford-ceo-admitted-quality-isnt-fixed-and-recall-count-agrees",
+    "source_name": "TheStreet",
+    "materiality_max": 85,
+    "newest_source_at": "2026-12-09T00:03:00Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-09T00:46:59Z",
+    "updated_at": "2026-12-09T00:46:59Z",
+    "decay_at": "2026-12-10T12:03:00Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}

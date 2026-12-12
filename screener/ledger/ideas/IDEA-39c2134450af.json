@@ -1,0 +1,72 @@
+{
+  "idea_id": "IDEA-39c2134450af",
+  "idea_version": "IDEAV-cc54a99f3fde002e",
+  "idea_version_started_at": "2026-12-12T07:52:43Z",
+  "ticker": "CS.PA",
+  "company": "AXA SA",
+  "exchange": "Paris",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "The unauthorized access to client data in Hong Kong and Macau will likely trigger regulatory fines, remediation costs, and potential reputational damage impacting near-term margins.",
+  "why_now": "The breach was publicly identified on 2026-12-12, creating immediate uncertainty regarding the scope of the data loss.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 60,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 14,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-1c1322051035"
+  ],
+  "primary_source_event_id": "EVT-1c1322051035",
+  "source_headlines": [
+    "AXA Identifies Unauthorized Access to Some HK, Macau Client Data"
+  ],
+  "source_headline": "AXA Identifies Unauthorized Access to Some HK, Macau Client Data",
+  "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/axa-identifies-unauthorized-access-to-some-hk-macau-client-data",
+  "source_name": "Bloomberg",
+  "materiality_max": 87,
+  "newest_source_at": "2026-12-12T07:09:50Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-12T07:52:43Z",
+  "updated_at": "2026-12-12T07:52:43Z",
+  "decay_at": "2026-12-13T19:09:50Z",
+  "status": "live",
+  "promoted_signal_id": null
+}

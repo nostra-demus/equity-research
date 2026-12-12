@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-7c6921220f81",
-  "idea_version": "IDEAV-adc375cc9ebad580",
-  "idea_version_started_at": "2026-12-09T23:42:03Z",
+  "idea_version": "IDEAV-e2078f7babe215d2",
+  "idea_version_started_at": "2026-12-11T22:48:59Z",
   "ticker": "AVGO",
   "company": "Broadcom",
   "exchange": "NASDAQ",
@@ -11,11 +11,11 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "Broadcom reported a 245% surge in AI chip sales and authorized a $20 billion share buyback, signaling sustained demand and capital return.",
-  "why_now": "The earnings beat and buyback announcement occurred on 2026-12-09.",
+  "reason": "Broadcom reported fiscal Q4 results exceeding expectations and raised its AI-related revenue guidance, signaling sustained demand for its networking and custom silicon chips.",
+  "why_now": "The earnings release and guidance update occurred on December 11, 2026.",
   "conviction": 85,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 77,
+  "trade_score": 67,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
@@ -23,13 +23,14 @@
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 10,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -46,23 +47,17 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-262f95237c2b",
-    "EVT-38156260d5b4",
-    "EVT-92f8b2bbee88",
-    "EVT-0e48d5a320cc"
+    "EVT-055469adb17b"
   ],
-  "primary_source_event_id": "EVT-262f95237c2b",
+  "primary_source_event_id": "EVT-055469adb17b",
   "source_headlines": [
-    "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
-    "Broadcom beats on earnings and revenue, issues strong guidance",
-    "Broadcom’s Forecast Tops Estimates in Sign of Further AI Inroads",
-    "Broadcom Gets $20 Billion Buyback Authorization as AI Demand Boosts Revenue"
+    "Stock Market Today, Dec. 11: Broadcom Jumps on Better-Than-Expected Fiscal Q4 Results and Raised AI Guidance"
   ],
-  "source_headline": "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%",
-  "source_url": "https://www.cnbc.com/2026/12/09/broadcom-avgo-q4-2026-earnings-report.html",
-  "source_name": "CNBC",
+  "source_headline": "Stock Market Today, Dec. 11: Broadcom Jumps on Better-Than-Expected Fiscal Q4 Results and Raised AI Guidance",
+  "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/11/stock-market-today-dec-11-broadcom-jumps-on-better-than-expected-fiscal-q4-results-and-raised-ai-guidance/?source=iedfolrf0000001",
+  "source_name": "The Motley Fool",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-09T21:45:00Z",
+  "newest_source_at": "2026-12-11T22:30:02Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -70,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-09T23:42:03Z",
-  "updated_at": "2026-12-09T23:42:03Z",
-  "decay_at": "2026-12-11T09:45:00Z",
+  "updated_at": "2026-12-11T22:48:59Z",
+  "decay_at": "2026-12-13T10:30:02Z",
   "status": "live",
   "promoted_signal_id": null
 }
