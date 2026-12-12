@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T05:10:38Z",
+  "generated_at": "2026-12-12T05:11:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-130",
@@ -295938,81 +295938,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fae9365a14f8",
-      "idea_version": "IDEAV-573faf0c8e916942",
-      "idea_version_started_at": "2026-12-11T14:58:01Z",
-      "ticker": "SPICEJET",
-      "company": "SpiceJet",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The airline faces severe liquidity constraints and potential trading suspension, which threatens its ability to raise the 55 billion rupees required for operational survival.",
-      "why_now": "The company is currently in a legal battle with the SAT regarding a BSE trading suspension that it claims would be a death knell for its capital infusion plans.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a09045745ee8",
-        "EVT-7b8654643a53",
-        "EVT-3cf8ad4f1964"
-      ],
-      "primary_source_event_id": "EVT-a09045745ee8",
-      "source_headlines": [
-        "Sebi investigating SpiceJet over disclosure violations; airline says 'revival depends on' raising Rs 55 billion",
-        "SpiceJet Warns BSE Trading Suspension Could Jeopardise ₹2,000 Crore Capital Infusion In SAT Hearing",
-        "SpiceJet calls BSE trading suspension a ‘death knell’, moves SAT"
-      ],
-      "source_headline": "Sebi investigating SpiceJet over disclosure violations; airline says 'revival depends on' raising Rs 55 billion",
-      "source_url": "https://economictimes.indiatimes.com/industry/transportation/airlines-/-aviation/sebi-investigating-spicejet-over-disclosure-violations-airline-says-revival-depends-on-raising-rs-55-billion/articleshow/136645877.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-11T12:30:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-04T14:09:21Z",
-      "updated_at": "2026-12-11T14:58:01Z",
-      "decay_at": "2026-12-13T00:30:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-95cc13cc6be0",
       "idea_version": "IDEAV-70fcd7edcf366fe6",
       "idea_version_started_at": "2026-12-11T06:52:42Z",
@@ -296946,6 +296871,78 @@
       "surfaced_at": "2026-12-11T02:38:26Z",
       "updated_at": "2026-12-11T02:38:26Z",
       "decay_at": "2026-12-12T14:10:17Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-fae9365a14f8",
+      "idea_version": "IDEAV-4e105ffb390ec6ee",
+      "idea_version_started_at": "2026-12-12T05:10:50Z",
+      "ticker": "SPICEJET",
+      "company": "SpiceJet",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A potential regulatory trading ban threatens the company's ability to execute a critical 2,000-crore capital raise, increasing liquidity risk.",
+      "why_now": "The company disclosed this regulatory hurdle on 2026-12-12.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ed7dee268773"
+      ],
+      "primary_source_event_id": "EVT-ed7dee268773",
+      "source_headlines": [
+        "Trading Ban may Derail 2,000-cr Fundraise, SpiceJet Tells Regulator"
+      ],
+      "source_headline": "Trading Ban may Derail 2,000-cr Fundraise, SpiceJet Tells Regulator",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/trading-ban-may-derail-2000-cr-fundraise-spicejet-tells-regulator/articleshow/136672077.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-12T04:21:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-04T14:09:21Z",
+      "updated_at": "2026-12-12T05:10:50Z",
+      "decay_at": "2026-12-13T16:21:50Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -300309,78 +300306,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-5a869a148cbe",
-      "idea_version": "IDEAV-5518369df31a335b",
-      "idea_version_started_at": "2026-12-09T05:46:28Z",
-      "ticker": "ADANIPOWER",
-      "company": "Adani Power",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The sale of a ₹10,153 crore stake by a major institutional backer like GQG Partners signals a potential loss of confidence and creates significant technical selling pressure on the stock.",
-      "why_now": "The divestment was reported on 2026-12-09, indicating immediate institutional liquidation.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f5510d3fae45"
-      ],
-      "primary_source_event_id": "EVT-f5510d3fae45",
-      "source_headlines": [
-        "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?"
-      ],
-      "source_headline": "GQG Partners Offloads ₹10,153 Crore Stake In Adani Power, Is The Investment Giant Reversing Its Big Adani Bet?",
-      "source_url": "https://www.freepressjournal.in/business/gqg-partners-offloads-10153-crore-stake-in-adani-power-is-the-investment-giant-reversing-its-big-adani-bet",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-09T04:43:59Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-08T20:44:19Z",
-      "updated_at": "2026-12-09T05:46:28Z",
-      "decay_at": "2026-12-10T16:43:59Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-2e922cb72f4a",
       "idea_version": "IDEAV-6f836cf42d29b703",
       "idea_version_started_at": "2026-12-10T04:24:24Z",
@@ -301039,9 +300964,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 546,
     "shown_count": 498,
-    "hidden_count": 49,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -301049,23 +300974,23 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 271,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 20
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2546,
-      "oldest_retained_at": "2026-11-16T22:58:00Z",
+      "evicted_count": 2547,
+      "oldest_retained_at": "2026-11-16T23:28:00Z",
       "side_counts": {
         "long": {
           "evicted_count": 1594,
           "oldest_retained_at": "2026-11-23T20:24:49Z"
         },
         "short": {
-          "evicted_count": 954,
-          "oldest_retained_at": "2026-11-16T22:58:00Z"
+          "evicted_count": 955,
+          "oldest_retained_at": "2026-11-16T23:28:00Z"
         }
       }
     },
@@ -304712,8 +304637,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T16:43:59Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-12T05:11:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
