@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-12T08:28:06Z",
+  "generated_at": "2026-12-12T08:30:39Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261212-180",
+      "headline": "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks",
+      "headline_en": null,
+      "url": "https://www.thisismoney.co.uk/money/markets/article-16364351/Lego-lands-London-Eye-swoop-Merlin-Danish-family-takes-control-theme-parks.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+      "source_name": "This is Money (Daily Mail) — Markets",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T08:25:09Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Lego's parent company is taking control of Merlin Entertainments, a major M&A event involving theme park assets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lego's parent company is taking control of Merlin Entertainments, a major M&A event involving theme park assets.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Merlin Entertainments",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261212-173",
       "headline": "Anadrone Systems breaks ground on ₹275-crore ammunition plant in Nellore",
@@ -1838,6 +1887,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-178",
+      "headline": "Ananya Birla's Svatantra Microfin's Dec 16 IPO: Company Sets Rs 104-110 Price Band; All You Need To Know",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/ananya-birlas-svatantra-microfins-dec-16-ipo-company-sets-rs-104-110-price-band-all-you-need-to-know-12453616#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T07:51:29Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Svatantra Microfin has set a price band of Rs 104-110 for its upcoming IPO, marking a significant capital market event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Svatantra Microfin has set a price band of Rs 104-110 for its upcoming IPO, marking a significant capital market event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Svatantra Microfin",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-169",
       "headline": "AXA Identifies Unauthorized Access to Some HK, Macau Client Data",
       "headline_en": null,
@@ -1882,105 +1980,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-123",
-      "headline": "Deloitte Says Cybersecurity Incident Hits US Employee Payroll",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/deloitte-says-cybersecurity-incident-hits-us-employee-payroll-12453010#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T04:03:32Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Deloitte reported a cybersecurity incident affecting US employee payroll, posing operational and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Deloitte reported a cybersecurity incident affecting US employee payroll, posing operational and reputational risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Deloitte",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-108",
-      "headline": "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/eli-lilly-foundayo-us-fda-approval-type-2-diabetes-glp-1-pill-weightloss-drug-20053210.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T03:26:58Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Eli Lilly received FDA approval for a new type 2 diabetes treatment, expanding its product portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Eli Lilly received FDA approval for a new type 2 diabetes treatment, expanding its product portfolio.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Eli Lilly",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337702,9 +337701,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1264,
-    "news_picked_today": 250,
-    "news_dropped_today": 1014
+    "news_seen_today": 1274,
+    "news_picked_today": 255,
+    "news_dropped_today": 1019
   },
   "book_momentum": {
     "live_count": 8,
