@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T03:29:20Z",
+  "generated_at": "2026-12-12T03:31:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-099",
@@ -293150,6 +293150,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-c0fcfb802088",
+      "idea_version": "IDEAV-1ef76f4cbc219bc1",
+      "idea_version_started_at": "2026-12-12T03:30:05Z",
+      "ticker": "BURU",
+      "company": "Nuburu, Inc.",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has received a delisting notice from the NYSE American and faces an auditor resignation, signaling severe governance and going-concern risks.",
+      "why_now": "The delisting notice was issued on December 12, 2026, creating immediate liquidity and delisting pressure.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-70d4147ff0fe"
+      ],
+      "primary_source_event_id": "EVT-70d4147ff0fe",
+      "source_headlines": [
+        "Nuburu, Inc. Received NYSE American Delisting Notice and Auditor Resignation"
+      ],
+      "source_headline": "Nuburu, Inc. Received NYSE American Delisting Notice and Auditor Resignation",
+      "source_url": "https://www.nasdaq.com/articles/nuburu-inc-received-nyse-american-delisting-notice-and-auditor-resignation",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-12T02:28:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T03:30:05Z",
+      "updated_at": "2026-12-12T03:30:05Z",
+      "decay_at": "2026-12-13T14:28:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-7c6921220f81",
       "idea_version": "IDEAV-e2078f7babe215d2",
       "idea_version_started_at": "2026-12-11T22:48:59Z",
@@ -294412,6 +294482,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-7469f082114a",
+      "idea_version": "IDEAV-75e9be33417740b3",
+      "idea_version_started_at": "2026-12-12T03:30:05Z",
+      "ticker": "SEAT",
+      "company": "Vivid Seats Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is in non-compliance with Nasdaq's minimum market value requirement, which often precedes forced selling or restructuring.",
+      "why_now": "The notice was received on December 12, 2026, initiating a compliance clock that typically triggers institutional divestment.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-201b2c0e29f0"
+      ],
+      "primary_source_event_id": "EVT-201b2c0e29f0",
+      "source_headlines": [
+        "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement"
+      ],
+      "source_headline": "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement",
+      "source_url": "https://www.nasdaq.com/articles/vivid-seats-inc-receives-nasdaq-non-compliance-notice-over-150-million-market-value",
+      "source_name": "Nasdaq",
+      "materiality_max": 91,
+      "newest_source_at": "2026-12-12T02:48:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T03:30:05Z",
+      "updated_at": "2026-12-12T03:30:05Z",
+      "decay_at": "2026-12-13T14:48:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-e5b4e7f03739",
       "idea_version": "IDEAV-b1a4a15f4f43da30",
       "idea_version_started_at": "2026-12-12T02:51:43Z",
@@ -294967,6 +295107,77 @@
       "surfaced_at": "2026-12-11T01:58:50Z",
       "updated_at": "2026-12-11T01:58:50Z",
       "decay_at": "2026-12-12T13:08:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-99a574f2e453",
+      "idea_version": "IDEAV-b13afe3163a9757b",
+      "idea_version_started_at": "2026-12-12T03:30:05Z",
+      "ticker": "LLY",
+      "company": "Eli Lilly",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "FDA approval for a new type 2 diabetes treatment expands the company's addressable market and revenue potential in a high-growth therapeutic area.",
+      "why_now": "The FDA approval was announced on December 12, 2026, providing an immediate catalyst for revenue growth expectations.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-37cb55e155b2"
+      ],
+      "primary_source_event_id": "EVT-37cb55e155b2",
+      "source_headlines": [
+        "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed"
+      ],
+      "source_headline": "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed",
+      "source_url": "https://www.cnbctv18.com/market/eli-lilly-foundayo-us-fda-approval-type-2-diabetes-glp-1-pill-weightloss-drug-20053210.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-12T03:26:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T03:30:05Z",
+      "updated_at": "2026-12-12T03:30:05Z",
+      "decay_at": "2026-12-13T15:26:58Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -296859,75 +297070,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-398688e43bd3",
-      "idea_version": "IDEAV-1c7e72b01bed883f",
-      "idea_version_started_at": "2026-12-09T03:25:21Z",
-      "ticker": "MCY.NZ",
-      "company": "Mercury NZ",
-      "exchange": "New Zealand",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Mercury NZ is selling its Bridgeport assets, which is expected to be a positive event for the company.",
-      "why_now": "A sale notice was issued on December 9, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 75,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-296b65981981"
-      ],
-      "primary_source_event_id": "EVT-296b65981981",
-      "source_headlines": [
-        "MEL: Bridgeport Sale Notice [price-sensitive]"
-      ],
-      "source_headline": "MEL: Bridgeport Sale Notice [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEL?key=2924-03172851-2A1716185",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-09T02:56:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-09T03:25:21Z",
-      "updated_at": "2026-12-09T03:25:21Z",
-      "decay_at": "2026-12-10T14:56:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-173af2945d4d",
       "idea_version": "IDEAV-bff7ba3096d963e1",
       "idea_version_started_at": "2026-12-10T19:10:06Z",
@@ -297762,76 +297904,6 @@
       "surfaced_at": "2026-12-09T06:52:00Z",
       "updated_at": "2026-12-09T06:52:00Z",
       "decay_at": "2026-12-10T17:17:22Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-6c35cc46cb13",
-      "idea_version": "IDEAV-01b33c9339104461",
-      "idea_version_started_at": "2026-12-09T04:22:04Z",
-      "ticker": "NU",
-      "company": "Nu Holdings Ltd.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The authorization of a $2 billion share repurchase program provides a significant floor for the stock and signals management's confidence in capital allocation.",
-      "why_now": "The repurchase program was authorized and announced on December 9, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f56e2961f772"
-      ],
-      "primary_source_event_id": "EVT-f56e2961f772",
-      "source_headlines": [
-        "Nu Holdings Authorizes New Share Repurchase Program of up to US$2.0 Billion"
-      ],
-      "source_headline": "Nu Holdings Authorizes New Share Repurchase Program of up to US$2.0 Billion",
-      "source_url": "https://www.nasdaq.com/articles/nu-holdings-authorizes-new-share-repurchase-program-us-20-billion",
-      "source_name": "Nasdaq",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-09T03:18:31Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/NU_2026-09-06",
-        "latest_decision": null,
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-09T04:22:04Z",
-      "updated_at": "2026-12-09T04:22:04Z",
-      "decay_at": "2026-12-10T15:18:31Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -300433,14 +300505,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 546,
     "shown_count": 498,
-    "hidden_count": 50,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 279,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 27
       },
       "short": {
         "total_count": 271,
@@ -300450,12 +300522,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2544,
+      "evicted_count": 2546,
       "oldest_retained_at": "2026-11-16T22:58:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1592,
-          "oldest_retained_at": "2026-11-23T19:53:41Z"
+          "evicted_count": 1594,
+          "oldest_retained_at": "2026-11-23T20:24:49Z"
         },
         "short": {
           "evicted_count": 954,
@@ -304102,8 +304174,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T15:18:31Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-12T03:30:35Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -304174,8 +304246,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-10T14:56:21Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-12T03:30:35Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -337534,8 +337606,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3147,
-    "live_count": 54,
+    "surfaced_total": 3150,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
