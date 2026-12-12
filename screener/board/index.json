@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:03:53Z",
+  "generated_at": "2026-12-12T14:12:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -1060,6 +1060,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-271",
+      "headline": "11 people killed in air strikes on Sanaa’s Artel neighbourhood, Houthis say",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/11-people-killed-air-strikes-sanaas-artel-neighbourhood-houthis-say",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T14:03:52Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Escalation of military conflict in Yemen with 11 reported deaths increases regional geopolitical risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Escalation of military conflict in Yemen with 11 reported deaths increases regional geopolitical risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-134",
       "headline": "Israeli drone strike on tents sheltering people displaced in Gaza kills two",
       "headline_en": null,
@@ -1904,56 +1947,6 @@
           "name": "BNY Mellon High Yield Strategies Fund",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-141",
-      "headline": "‘Death knell’ for SpiceJet? SEBI deepens probe as airline fights for survival over ‘disclosure violation,’ says Report",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/death-knell-for-spicejet-sebi-deepens-probe-as-airline-fights-for-survival-over-disclosure-violation-says-report-11797052529318.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T05:42:58Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "SEBI is deepening its probe into SpiceJet regarding disclosure violations, adding to the airline's existing financial survival risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "SEBI is deepening its probe into SpiceJet regarding disclosure violations, adding to the airline's existing financial survival risks.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -296905,78 +296898,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a715901dbcb3",
-      "idea_version": "IDEAV-13fcc3e8bde8812f",
-      "idea_version_started_at": "2026-12-11T02:38:26Z",
-      "ticker": "DIXON",
-      "company": "Dixon Technologies",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Macquarie downgraded the stock due to lower smartphone volumes and production delays from key client Vivo, which directly threatens the company's revenue growth and margin expansion.",
-      "why_now": "The analyst action occurred on 2026-12-11, signaling a shift in market sentiment regarding the company's near-term production outlook.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d51d12e467bf"
-      ],
-      "primary_source_event_id": "EVT-d51d12e467bf",
-      "source_headlines": [
-        "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay"
-      ],
-      "source_headline": "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay",
-      "source_url": "https://www.ndtvprofit.com/markets/dixon-technologies-stock-in-focus-macquarie-cuts-target-amid-lower-smartphone-volume-vivo-production-delay-12447963#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-11T02:10:17Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T02:38:26Z",
-      "updated_at": "2026-12-11T02:38:26Z",
-      "decay_at": "2026-12-12T14:10:17Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-dc9bf3957802",
       "idea_version": "IDEAV-ceb3222a64379684",
       "idea_version_started_at": "2026-12-12T08:41:53Z",
@@ -300759,6 +300680,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-a715901dbcb3",
+      "idea_version": "IDEAV-13fcc3e8bde8812f",
+      "idea_version_started_at": "2026-12-11T02:38:26Z",
+      "ticker": "DIXON",
+      "company": "Dixon Technologies",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Macquarie downgraded the stock due to lower smartphone volumes and production delays from key client Vivo, which directly threatens the company's revenue growth and margin expansion.",
+      "why_now": "The analyst action occurred on 2026-12-11, signaling a shift in market sentiment regarding the company's near-term production outlook.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d51d12e467bf"
+      ],
+      "primary_source_event_id": "EVT-d51d12e467bf",
+      "source_headlines": [
+        "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay"
+      ],
+      "source_headline": "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay",
+      "source_url": "https://www.ndtvprofit.com/markets/dixon-technologies-stock-in-focus-macquarie-cuts-target-amid-lower-smartphone-volume-vivo-production-delay-12447963#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-11T02:10:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T02:38:26Z",
+      "updated_at": "2026-12-11T02:38:26Z",
+      "decay_at": "2026-12-12T14:10:17Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-aba1e604fd86",
       "idea_version": "IDEAV-c2dad7f5548c165c",
       "idea_version_started_at": "2026-12-11T02:18:58Z",
@@ -300912,9 +300905,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 545,
+    "total_count": 546,
     "shown_count": 499,
-    "hidden_count": 46,
+    "hidden_count": 47,
     "side_counts": {
       "long": {
         "total_count": 278,
@@ -300922,9 +300915,9 @@
         "hidden_count": 28
       },
       "short": {
-        "total_count": 269,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 20
       }
     },
     "retention": {
@@ -300943,6 +300936,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a715901dbcb3",
+        "idea_version": "IDEAV-13fcc3e8bde8812f",
+        "idea_version_started_at": "2026-12-11T02:38:26Z",
+        "ticker": "DIXON",
+        "company": "Dixon Technologies",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Macquarie downgraded the stock due to lower smartphone volumes and production delays from key client Vivo, which directly threatens the company's revenue growth and margin expansion.",
+        "why_now": "The analyst action occurred on 2026-12-11, signaling a shift in market sentiment regarding the company's near-term production outlook.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d51d12e467bf"
+        ],
+        "primary_source_event_id": "EVT-d51d12e467bf",
+        "source_headlines": [
+          "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay"
+        ],
+        "source_headline": "Macquarie Cuts Dixon Technologies Share Price Target Amid Lower Smartphone Volume, Vivo Production Delay",
+        "source_url": "https://www.ndtvprofit.com/markets/dixon-technologies-stock-in-focus-macquarie-cuts-target-amid-lower-smartphone-volume-vivo-production-delay-12447963#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-11T02:10:17Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-11T02:38:26Z",
+        "updated_at": "2026-12-11T02:38:26Z",
+        "decay_at": "2026-12-12T14:10:17Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-12T14:10:17Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b7142bbe0b30",
         "idea_version": "IDEAV-73b1115826e79eb2",
@@ -338005,85 +338073,12 @@
         "archived_at": "2026-11-24T19:36:18Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-c1a1a479f11f",
-        "idea_version": "IDEAV-448a2231571be149",
-        "idea_version_started_at": "2026-11-21T03:54:43Z",
-        "ticker": "HMC",
-        "company": "Honda Motor Co., Ltd.",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The recall of 810,000 vehicles creates significant warranty and remediation costs that will weigh on near-term operating margins.",
-        "why_now": "The recall was announced on 2026-11-21, and the financial impact of such a large-scale safety action is typically immediate.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9ef795229e97"
-        ],
-        "primary_source_event_id": "EVT-9ef795229e97",
-        "source_headlines": [
-          "Honda to recall 810,000 US vehicles over Takata air bag rupture risk"
-        ],
-        "source_headline": "Honda to recall 810,000 US vehicles over Takata air bag rupture risk",
-        "source_url": "https://www.businesstimes.com.sg/companies-markets/transport-logistics/honda-recall-810000-us-vehicles-over-takata-air-bag-rupture-risk",
-        "source_name": "The Business Times (Singapore)",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-21T01:46:45Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-21T03:54:43Z",
-        "updated_at": "2026-11-21T03:54:43Z",
-        "decay_at": "2026-11-22T13:46:45Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-24T19:36:18Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3171,
-    "live_count": 64,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -338102,9 +338097,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2607,
-    "news_picked_today": 489,
-    "news_dropped_today": 2118
+    "news_seen_today": 2647,
+    "news_picked_today": 496,
+    "news_dropped_today": 2151
   },
   "book_momentum": {
     "live_count": 8,
