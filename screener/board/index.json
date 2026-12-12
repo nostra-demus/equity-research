@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:41:18Z",
+  "generated_at": "2026-12-12T11:45:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-220",
@@ -48,6 +48,55 @@
           "name": "Norfolk Southern Corporation",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-240",
+      "headline": "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/sun-pharma-completes-1175-billion-organon-acquisition-ahead-of-schedule",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T11:05:50Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Sun Pharma completed a $11.75 billion acquisition of Organon.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sun Pharma completed a $11.75 billion acquisition of Organon.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sun Pharmaceutical Industries Ltd",
+          "ticker": "SUNPHARMA",
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1349,6 +1398,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-241",
+      "headline": "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/huntington-bancshares-reaffirms-2027-eps-outlook-sees-growth-despite-competition",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T11:12:10Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Huntington Bancshares reaffirmed its 2027 EPS outlook, providing clarity on future earnings expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Huntington Bancshares reaffirmed its 2027 EPS outlook, providing clarity on future earnings expectations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Huntington Bancshares",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-009",
       "headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
       "headline_en": null,
@@ -1885,98 +1983,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-202",
-      "headline": "After 58% wealth erosion in 2026 YTD: BofA Securities downgrades PI Industries | Check share price target, rationale",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/after-58-wealth-erosion-in-2026-ytd-bofa-securities-downgrades-pi-industries-check-share-price-target-rationale-11797065692369.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T10:10:04Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "BofA Securities downgraded PI Industries following a 58% decline in wealth, indicating a significant shift in analyst expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "BofA Securities downgraded PI Industries following a 58% decline in wealth, indicating a significant shift in analyst expectations.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "credit_rating_downgrade",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "credit_rating_downgrade"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PI Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-236",
-      "headline": "Truck Bed Covers From the People's Republic of China: Countervailing Duty Order",
-      "headline_en": null,
-      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25276/truck-bed-covers-from-the-peoples-republic-of-china-countervailing-duty-order",
-      "source_name": "Federal Register — Latest Documents",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-14T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "The imposition of a countervailing duty order on truck bed covers from China increases costs and regulatory barriers for importers and manufacturers in this sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "The imposition of a countervailing duty order on truck bed covers from China increases costs and regulatory barriers for importers and manufacturers in this sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337763,9 +337769,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1826,
-    "news_picked_today": 386,
-    "news_dropped_today": 1440
+    "news_seen_today": 1868,
+    "news_picked_today": 391,
+    "news_dropped_today": 1477
   },
   "book_momentum": {
     "live_count": 8,
