@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T04:20:28Z",
+  "generated_at": "2026-12-12T04:25:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261212-118",
@@ -1044,6 +1044,116 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261212-127",
+      "headline": "Principal Financial outage disrupts 401(k) access for employees at American Express, McCormick",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/principal-financial-outage-disrupts-401k-access-for-employees-at-american-express-mccormick-20053223.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T04:18:28Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "A technical outage at Principal Financial is disrupting 401(k) access for employees at major firms like American Express and McCormick.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "A technical outage at Principal Financial is disrupting 401(k) access for employees at major firms like American Express and McCormick.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Principal Financial Group",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "American Express",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "McCormick & Company",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261212-128",
+      "headline": "Navi’s ₹3,000 Crore IPO Under Spotlight, DRHP Flags Sachin Bansal’s Legal Battles & RBI Scrutiny",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/navis-3000-crore-ipo-under-spotlight-drhp-flags-sachin-bansals-legal-battles-rbi-scrutiny",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-12T03:53:45Z",
+      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
+      "prelim_note": "Navi's planned ₹3,000 crore IPO faces scrutiny due to legal battles involving its founder and RBI regulatory concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Navi's planned ₹3,000 crore IPO faces scrutiny due to legal battles involving its founder and RBI regulatory concerns.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Navi Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261212-097",
       "headline": "European airlines, including Ryanair, Wizz Air, Jet2 hit by data breach; over 575,000 customers affected | What we know",
       "headline_en": null,
@@ -1265,55 +1375,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-071",
-      "headline": "Principal 401(k) outage: Why American Express, McCormick employees can't access retirement savings",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/principal-401-k-outage-why-american-express-mccormick-employees-cant-access-retirement-savings-11797038540968.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T01:53:01Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "Operational outage at Principal Financial Group affecting 401(k) access for multiple corporate clients.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Operational outage at Principal Financial Group affecting 401(k) access for multiple corporate clients.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Principal Financial Group",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1953,49 +2014,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261212-125",
-      "headline": "US Congress passes funding bill to avert Christmas shutdown",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/world/americas/us-congress-passes-funding-bill-to-avert-christmas-shutdown-2",
-      "source_name": "Khaleej Times — Top / General",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-12T03:39:57Z",
-      "sweep_file": "screener/inbox/2026-12-12_sweep.json",
-      "prelim_note": "The US Congress passed a funding bill to avert a government shutdown, removing a significant near-term macro risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "The US Congress passed a funding bill to avert a government shutdown, removing a significant near-term macro risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -337721,9 +337739,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 704,
-    "news_picked_today": 141,
-    "news_dropped_today": 563
+    "news_seen_today": 737,
+    "news_picked_today": 150,
+    "news_dropped_today": 587
   },
   "book_momentum": {
     "live_count": 8,
