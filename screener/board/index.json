@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:46:38Z",
+  "generated_at": "2026-12-13T14:56:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1682,6 +1682,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-283",
+      "headline": "Dubai’s record AED 403.5 billion budget to boost economic growth and investment",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/business/dubais-record-aed-4035-billion-budget-to-boost-economic-growth-and-investment/8784",
+      "source_name": "Emirates 24|7 — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T14:40:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Dubai announced a record budget of AED 403.5 billion to stimulate economic growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Dubai announced a record budget of AED 403.5 billion to stimulate economic growth.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-271",
       "headline": "Sheikh Mohammed approves Dubai’s largest-ever budget as planned spending rises 33.3 percent to $109.85 billion for 2027–2029",
       "headline_en": null,
@@ -1904,49 +1947,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-213",
-      "headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/finance/economy/dubai-approves-record-budget",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T09:48:54Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Dubai approved a record $109.9 billion budget, signaling significant government spending on infrastructure and economic growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Dubai approved a record $109.9 billion budget, signaling significant government spending on infrastructure and economic growth.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -296387,76 +296387,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7469f082114a",
-      "idea_version": "IDEAV-75e9be33417740b3",
-      "idea_version_started_at": "2026-12-12T03:30:05Z",
-      "ticker": "SEAT",
-      "company": "Vivid Seats Inc.",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is in non-compliance with Nasdaq's minimum market value requirement, which often precedes forced selling or restructuring.",
-      "why_now": "The notice was received on December 12, 2026, initiating a compliance clock that typically triggers institutional divestment.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-201b2c0e29f0"
-      ],
-      "primary_source_event_id": "EVT-201b2c0e29f0",
-      "source_headlines": [
-        "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement"
-      ],
-      "source_headline": "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement",
-      "source_url": "https://www.nasdaq.com/articles/vivid-seats-inc-receives-nasdaq-non-compliance-notice-over-150-million-market-value",
-      "source_name": "Nasdaq",
-      "materiality_max": 91,
-      "newest_source_at": "2026-12-12T02:48:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T03:30:05Z",
-      "updated_at": "2026-12-12T03:30:05Z",
-      "decay_at": "2026-12-13T14:48:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3ca8f8fe21a8",
       "idea_version": "IDEAV-038373d80ee8169b",
       "idea_version_started_at": "2026-12-13T03:09:25Z",
@@ -301943,6 +301873,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-7469f082114a",
+      "idea_version": "IDEAV-75e9be33417740b3",
+      "idea_version_started_at": "2026-12-12T03:30:05Z",
+      "ticker": "SEAT",
+      "company": "Vivid Seats Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is in non-compliance with Nasdaq's minimum market value requirement, which often precedes forced selling or restructuring.",
+      "why_now": "The notice was received on December 12, 2026, initiating a compliance clock that typically triggers institutional divestment.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-201b2c0e29f0"
+      ],
+      "primary_source_event_id": "EVT-201b2c0e29f0",
+      "source_headlines": [
+        "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement"
+      ],
+      "source_headline": "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement",
+      "source_url": "https://www.nasdaq.com/articles/vivid-seats-inc-receives-nasdaq-non-compliance-notice-over-150-million-market-value",
+      "source_name": "Nasdaq",
+      "materiality_max": 91,
+      "newest_source_at": "2026-12-12T02:48:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T03:30:05Z",
+      "updated_at": "2026-12-12T03:30:05Z",
+      "decay_at": "2026-12-13T14:48:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e5b4e7f03739",
       "idea_version": "IDEAV-b1a4a15f4f43da30",
       "idea_version_started_at": "2026-12-12T02:51:43Z",
@@ -304109,9 +304109,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 499,
-    "hidden_count": 52,
+    "hidden_count": 53,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -304119,9 +304119,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 277,
+        "total_count": 278,
         "shown_count": 250,
-        "hidden_count": 27
+        "hidden_count": 28
       }
     },
     "retention": {
@@ -304140,6 +304140,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7469f082114a",
+        "idea_version": "IDEAV-75e9be33417740b3",
+        "idea_version_started_at": "2026-12-12T03:30:05Z",
+        "ticker": "SEAT",
+        "company": "Vivid Seats Inc.",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is in non-compliance with Nasdaq's minimum market value requirement, which often precedes forced selling or restructuring.",
+        "why_now": "The notice was received on December 12, 2026, initiating a compliance clock that typically triggers institutional divestment.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 64,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-201b2c0e29f0"
+        ],
+        "primary_source_event_id": "EVT-201b2c0e29f0",
+        "source_headlines": [
+          "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement"
+        ],
+        "source_headline": "Vivid Seats Inc. Receives Nasdaq Non-Compliance Notice Over $15.0 Million Market Value Requirement",
+        "source_url": "https://www.nasdaq.com/articles/vivid-seats-inc-receives-nasdaq-non-compliance-notice-over-150-million-market-value",
+        "source_name": "Nasdaq",
+        "materiality_max": 91,
+        "newest_source_at": "2026-12-12T02:48:37Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T03:30:05Z",
+        "updated_at": "2026-12-12T03:30:05Z",
+        "decay_at": "2026-12-13T14:48:37Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T14:48:37Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ebfbd0cbbc7c",
         "idea_version": "IDEAV-b910026f1411ab49",
@@ -341192,86 +341265,12 @@
         "archived_at": "2026-11-25T21:50:26Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-72b4719a8ae3",
-        "idea_version": "IDEAV-7602e089e2866121",
-        "idea_version_started_at": "2026-11-22T10:38:52Z",
-        "ticker": "07672",
-        "company": "Xinde Semi",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has disclosed formal litigation, which introduces significant uncertainty regarding potential financial liabilities and operational disruptions.",
-        "why_now": "The announcement was filed on 2026-11-22, and litigation news typically triggers a sell-off as investors price in legal costs and risk.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5b7fbaa79ecf"
-        ],
-        "primary_source_event_id": "EVT-5b7fbaa79ecf",
-        "source_headlines": [
-          "XINDE SEMI (07672): ANNOUNCEMENT ON LITIGATION"
-        ],
-        "source_headline": "XINDE SEMI (07672): ANNOUNCEMENT ON LITIGATION",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1122/2026112200031.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-22T10:22:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T10:38:52Z",
-        "updated_at": "2026-11-22T10:38:52Z",
-        "decay_at": "2026-11-23T22:22:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T21:50:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3221,
-    "live_count": 76,
+    "live_count": 75,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -341290,9 +341289,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1917,
-    "news_picked_today": 458,
-    "news_dropped_today": 1459
+    "news_seen_today": 1936,
+    "news_picked_today": 463,
+    "news_dropped_today": 1473
   },
   "book_momentum": {
     "live_count": 8,
