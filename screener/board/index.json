@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T12:09:15Z",
+  "generated_at": "2026-12-13T12:17:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -100,6 +100,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-253",
+      "headline": "Exxon to approve LNG plants in $45bn push to become global gas ‘powerhouse’",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/e44536f2-3a66-4dc3-8a68-210b30a03fdf?syn-25a6b1a6=1",
+      "source_name": "Financial Times — Middle East",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T12:00:08Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Exxon is set to approve $45 billion in LNG plant investments, a major capital expenditure announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Exxon is set to approve $45 billion in LNG plant investments, a major capital expenditure announcement.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Exxon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1897,55 +1946,6 @@
           "name": "Woolworths",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-127",
-      "headline": "CK Infra’s $2b-plus EDL Energy sale moves at glacial pace",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/ck-infra-s-2b-plus-edl-energy-sale-moves-at-glacial-pace-20261213-p61m1k?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:45:16Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "CK Infrastructure is attempting to sell its EDL Energy unit for over $2 billion, a significant divestment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "CK Infrastructure is attempting to sell its EDL Energy unit for over $2 billion, a significant divestment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CK Infrastructure",
-          "ticker": null,
-          "listing_country": "HK"
         }
       ],
       "size_bucket": "large",
@@ -300826,78 +300826,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-007d7974ac2c",
-      "idea_version": "IDEAV-6d80241129cd5b6a",
-      "idea_version_started_at": "2026-12-12T00:59:52Z",
-      "ticker": "AURA",
-      "company": "Aura Minerals Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "An insider transaction filing indicates a proposed sale of stock by an insider.",
-      "why_now": "The Form 144 filing was made on December 12, 2026.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 9,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-19161dc99fc4"
-      ],
-      "primary_source_event_id": "EVT-19161dc99fc4",
-      "source_headlines": [
-        "144 - Aura Minerals Inc. (0001468642) (Subject)"
-      ],
-      "source_headline": "144 - Aura Minerals Inc. (0001468642) (Subject)",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1468642/000212675226000040/0002126752-26-000040-index.htm",
-      "source_name": "SEC EDGAR — Latest Form 144 (Proposed Insider Sale)",
-      "materiality_max": 57,
-      "newest_source_at": "2026-12-12T00:12:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T00:59:52Z",
-      "updated_at": "2026-12-12T00:59:52Z",
-      "decay_at": "2026-12-13T12:12:48Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b0b475f9cb2a",
       "idea_version": "IDEAV-d34106519be782c7",
       "idea_version_started_at": "2026-12-13T05:46:14Z",
@@ -304101,6 +304029,78 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
+    },
+    {
+      "idea_id": "IDEA-007d7974ac2c",
+      "idea_version": "IDEAV-6d80241129cd5b6a",
+      "idea_version_started_at": "2026-12-12T00:59:52Z",
+      "ticker": "AURA",
+      "company": "Aura Minerals Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "An insider transaction filing indicates a proposed sale of stock by an insider.",
+      "why_now": "The Form 144 filing was made on December 12, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 9,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-19161dc99fc4"
+      ],
+      "primary_source_event_id": "EVT-19161dc99fc4",
+      "source_headlines": [
+        "144 - Aura Minerals Inc. (0001468642) (Subject)"
+      ],
+      "source_headline": "144 - Aura Minerals Inc. (0001468642) (Subject)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1468642/000212675226000040/0002126752-26-000040-index.htm",
+      "source_name": "SEC EDGAR — Latest Form 144 (Proposed Insider Sale)",
+      "materiality_max": 57,
+      "newest_source_at": "2026-12-12T00:12:48Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:59:52Z",
+      "updated_at": "2026-12-12T00:59:52Z",
+      "decay_at": "2026-12-13T12:12:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     }
   ],
   "ideas_archive": {
@@ -304113,9 +304113,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 538,
+    "total_count": 539,
     "shown_count": 499,
-    "hidden_count": 39,
+    "hidden_count": 40,
     "side_counts": {
       "long": {
         "total_count": 272,
@@ -304123,9 +304123,9 @@
         "hidden_count": 22
       },
       "short": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       }
     },
     "retention": {
@@ -304144,6 +304144,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-007d7974ac2c",
+        "idea_version": "IDEAV-6d80241129cd5b6a",
+        "idea_version_started_at": "2026-12-12T00:59:52Z",
+        "ticker": "AURA",
+        "company": "Aura Minerals Inc.",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "An insider transaction filing indicates a proposed sale of stock by an insider.",
+        "why_now": "The Form 144 filing was made on December 12, 2026.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 9,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-19161dc99fc4"
+        ],
+        "primary_source_event_id": "EVT-19161dc99fc4",
+        "source_headlines": [
+          "144 - Aura Minerals Inc. (0001468642) (Subject)"
+        ],
+        "source_headline": "144 - Aura Minerals Inc. (0001468642) (Subject)",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1468642/000212675226000040/0002126752-26-000040-index.htm",
+        "source_name": "SEC EDGAR — Latest Form 144 (Proposed Insider Sale)",
+        "materiality_max": 57,
+        "newest_source_at": "2026-12-12T00:12:48Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T00:59:52Z",
+        "updated_at": "2026-12-12T00:59:52Z",
+        "decay_at": "2026-12-13T12:12:48Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T12:12:48Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d687e214609b",
         "idea_version": "IDEAV-882b5ce9e94dfb02",
@@ -341209,87 +341284,12 @@
         "archived_at": "2026-11-25T05:25:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-14e8a146693a",
-        "idea_version": "IDEAV-c26db63734993b6e",
-        "idea_version_started_at": "2026-11-22T05:03:38Z",
-        "ticker": "005930",
-        "company": "Samsung Electronics",
-        "exchange": "KRX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Samsung Electronics and LG Electronics face the risk of higher costs due to proposed EU carbon levies on appliance imports, which could compress margins.",
-        "why_now": "EU appliance makers are actively seeking carbon levies on imports as of November 22, 2026, creating an immediate cost threat.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "pair_trade",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f1216cecf421"
-        ],
-        "primary_source_event_id": "EVT-f1216cecf421",
-        "source_headlines": [
-          "Samsung, LG face risk of higher costs as EU appliance makers seek carbon levies on imports"
-        ],
-        "source_headline": "Samsung, LG face risk of higher costs as EU appliance makers seek carbon levies on imports",
-        "source_url": "https://www.koreaherald.com/article/10945073",
-        "source_name": "The Korea Herald — Business",
-        "materiality_max": 83,
-        "newest_source_at": "2026-11-22T04:30:43Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T05:03:38Z",
-        "updated_at": "2026-11-22T05:03:38Z",
-        "decay_at": "2026-11-23T16:30:43Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T04:32:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3220,
-    "live_count": 89,
+    "live_count": 88,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -341308,9 +341308,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1447,
-    "news_picked_today": 377,
-    "news_dropped_today": 1070
+    "news_seen_today": 1463,
+    "news_picked_today": 383,
+    "news_dropped_today": 1080
   },
   "book_momentum": {
     "live_count": 8,
