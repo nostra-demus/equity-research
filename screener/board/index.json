@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:40:59Z",
+  "generated_at": "2026-12-13T06:50:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -977,31 +977,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261213-141",
-      "headline": "Maharashtra CM Fadnavis orders probe into Adani Green's Tarali project proposal, says company violated rules",
+      "inbox_id": "INB-20261213-146",
+      "headline": "CM Fadnavis orders probe into alleged Adani Green irregularities in Maharashtra's Tarali project",
       "headline_en": null,
-      "url": "https://www.deccanherald.com/india/maharashtra/maharashtra-cm-fadnavis-orders-probe-into-adani-greens-tarali-project-proposal-says-company-violated-rules-4252465",
-      "source_name": "Deccan Herald",
+      "url": "https://economictimes.indiatimes.com/industry/renewables/cm-fadnavis-orders-probe-into-alleged-adani-green-irregularities-in-maharashtras-tarali-project/articleshow/136695586.cms",
+      "source_name": "The Economic Times",
       "input_nature": "news_headline",
-      "found_at": "2026-12-13T06:18:16Z",
+      "found_at": "2026-12-13T06:35:48Z",
       "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "The Maharashtra government has ordered a probe into Adani Green's project proposal over alleged rule violations.",
+      "prelim_note": "A government-ordered probe into alleged irregularities at a project involving Adani Green Energy poses potential regulatory and reputational risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "The Maharashtra government has ordered a probe into Adani Green's project proposal over alleged rule violations.",
+      "triage_reason": "A government-ordered probe into alleged irregularities at a project involving Adani Green Energy poses potential regulatory and reputational risk.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 65,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1010,8 +1010,8 @@
         "size_bucket": "large"
       },
       "event_types": [
-        "regulatory",
-        "litigation_enforcement"
+        "litigation_enforcement",
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1539,6 +1539,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-149",
+      "headline": "Newcastle CSIRO spin-out gets $14m in ARENA funding",
+      "headline_en": null,
+      "url": "https://www.afr.com/street-talk/newcastle-csiro-spin-out-gets-14m-in-arena-funding-20261213-p61m3i?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T06:43:02Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A CSIRO spin-out secured $14 million in funding for capital development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "A CSIRO spin-out secured $14 million in funding for capital development.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-118",
       "headline": "Govt allows duty-free raw sugar imports without volume cap until July 2027",
       "headline_en": null,
@@ -1918,55 +1961,6 @@
           "name": "MBK Partners",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-070",
-      "headline": "Ally Financial CEO Sees Path to Mid-Teens Returns as Margins Expand",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/ally-financial-ceo-sees-path-mid-teens-returns-margins-expand",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T03:12:08Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "CEO guidance on mid-teens returns and margin expansion provides a clear forward-looking financial target.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "CEO guidance on mid-teens returns and margin expansion provides a clear forward-looking financial target.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ally Financial",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mid",
@@ -339898,9 +339892,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 704,
-    "news_picked_today": 173,
-    "news_dropped_today": 531
+    "news_seen_today": 721,
+    "news_picked_today": 179,
+    "news_dropped_today": 542
   },
   "book_momentum": {
     "live_count": 8,
