@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T23:01:01Z",
+  "generated_at": "2026-12-13T23:10:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-400",
@@ -293,6 +293,55 @@
           "name": "Cathay Pacific",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-421",
+      "headline": "Woolworths reveals $180m sales hit from cyberattack",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/retail/woolworths-reveals-180m-sales-hit-from-cyberattack-20261214-p61m6m?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T23:04:20Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Woolworths reported a quantified $180 million sales impact resulting from a cyberattack.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Woolworths reported a quantified $180 million sales impact resulting from a cyberattack.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -1947,55 +1996,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-365",
-      "headline": "Pipelines giant APA Group launches $1.1b cash call",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/pipelines-giant-apa-group-launches-1-1b-cash-call-20261214-p61m6d?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T22:00:07Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "APA Group is launching a $1.1 billion cash call, which is a significant capital raise impacting shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "APA Group is launching a $1.1 billion cash call, which is a significant capital raise impacting shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "APA Group",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -297927,78 +297927,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-092f52101f4d",
-      "idea_version": "IDEAV-6c9d03b4a746f2c0",
-      "idea_version_started_at": "2026-12-12T11:46:25Z",
-      "ticker": "SUNP.NS",
-      "company": "Sun Pharmaceutical Industries Ltd",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Sun Pharma has completed its acquisition of Organon ahead of schedule, which is expected to contribute positively to its financial performance.",
-      "why_now": "The acquisition was completed ahead of schedule, providing an immediate boost to the company's operations.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1947d629354d"
-      ],
-      "primary_source_event_id": "EVT-1947d629354d",
-      "source_headlines": [
-        "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule"
-      ],
-      "source_headline": "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule",
-      "source_url": "https://www.freepressjournal.in/business/sun-pharma-completes-1175-billion-organon-acquisition-ahead-of-schedule",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T11:05:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T11:46:25Z",
-      "updated_at": "2026-12-12T11:46:25Z",
-      "decay_at": "2026-12-13T23:05:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0f20f7e4dfe9",
       "idea_version": "IDEAV-070cfd09e0867360",
       "idea_version_started_at": "2026-12-13T08:01:04Z",
@@ -302398,6 +302326,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-092f52101f4d",
+      "idea_version": "IDEAV-6c9d03b4a746f2c0",
+      "idea_version_started_at": "2026-12-12T11:46:25Z",
+      "ticker": "SUNP.NS",
+      "company": "Sun Pharmaceutical Industries Ltd",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Sun Pharma has completed its acquisition of Organon ahead of schedule, which is expected to contribute positively to its financial performance.",
+      "why_now": "The acquisition was completed ahead of schedule, providing an immediate boost to the company's operations.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1947d629354d"
+      ],
+      "primary_source_event_id": "EVT-1947d629354d",
+      "source_headlines": [
+        "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule"
+      ],
+      "source_headline": "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule",
+      "source_url": "https://www.freepressjournal.in/business/sun-pharma-completes-1175-billion-organon-acquisition-ahead-of-schedule",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-12T11:05:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T11:46:25Z",
+      "updated_at": "2026-12-12T11:46:25Z",
+      "decay_at": "2026-12-13T23:05:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-da5f6eaf39f7",
       "idea_version": "IDEAV-87cb0c816b0243c8",
       "idea_version_started_at": "2026-12-12T08:41:53Z",
@@ -304581,14 +304581,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 565,
+    "total_count": 566,
     "shown_count": 500,
-    "hidden_count": 65,
+    "hidden_count": 66,
     "side_counts": {
       "long": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       },
       "short": {
         "total_count": 284,
@@ -304612,6 +304612,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-092f52101f4d",
+        "idea_version": "IDEAV-6c9d03b4a746f2c0",
+        "idea_version_started_at": "2026-12-12T11:46:25Z",
+        "ticker": "SUNP.NS",
+        "company": "Sun Pharmaceutical Industries Ltd",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Sun Pharma has completed its acquisition of Organon ahead of schedule, which is expected to contribute positively to its financial performance.",
+        "why_now": "The acquisition was completed ahead of schedule, providing an immediate boost to the company's operations.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-1947d629354d"
+        ],
+        "primary_source_event_id": "EVT-1947d629354d",
+        "source_headlines": [
+          "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule"
+        ],
+        "source_headline": "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule",
+        "source_url": "https://www.freepressjournal.in/business/sun-pharma-completes-1175-billion-organon-acquisition-ahead-of-schedule",
+        "source_name": "Free Press Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-12T11:05:50Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T11:46:25Z",
+        "updated_at": "2026-12-12T11:46:25Z",
+        "decay_at": "2026-12-13T23:05:50Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T23:05:50Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4538dfd050fb",
         "idea_version": "IDEAV-b60614f3ffd0dfd2",
@@ -337712,81 +337787,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8dadbfed5f8f",
-        "idea_version": "IDEAV-bef4689b0b2d5ae3",
-        "idea_version_started_at": "2026-11-27T17:45:35Z",
-        "ticker": "DB1",
-        "company": "Deutsche Boerse",
-        "exchange": "XETRA",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "EU regulatory approval removes the primary hurdle for the €5.3 billion acquisition of Allfunds, allowing Deutsche Boerse to proceed with its strategy to expand its fund distribution platform.",
-        "why_now": "The regulatory clearance was announced on 2026-11-27, removing the uncertainty that previously capped the stock's valuation regarding this deal.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-31d5f08cd7c3"
-        ],
-        "primary_source_event_id": "EVT-31d5f08cd7c3",
-        "source_headlines": [
-          "Deutsche Boerse’s €5.3 billion Allfunds Deal Gets EU Approval"
-        ],
-        "source_headline": "Deutsche Boerse’s €5.3 billion Allfunds Deal Gets EU Approval",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-27/deutsche-boerse-s-5-3-billion-allfunds-deal-gets-eu-approval",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T11:30:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T17:45:35Z",
-        "updated_at": "2026-11-27T17:45:35Z",
-        "decay_at": "2026-11-28T23:30:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T11:37:14Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1820b9b947cf",
         "idea_version": "IDEAV-eec8c58793c7a0c7",
         "idea_version_started_at": "2026-11-27T15:34:45Z",
@@ -341822,7 +341822,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3232,
-    "live_count": 68,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -341841,9 +341841,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3222,
-    "news_picked_today": 766,
-    "news_dropped_today": 2456
+    "news_seen_today": 3260,
+    "news_picked_today": 773,
+    "news_dropped_today": 2487
   },
   "book_momentum": {
     "live_count": 8,
