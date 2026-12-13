@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T11:13:15Z",
+  "generated_at": "2026-12-13T11:31:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -146,6 +146,55 @@
           "name": "AstraZeneca",
           "ticker": null,
           "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-238",
+      "headline": "Novo Nordisk’s $23 billion GLP-1 buildout could help tackle the leading cause of maternal death",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/13/glp-1-autoinjectors-tranexamic-acid-postpartum-hemorrhage/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T10:55:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Novo Nordisk is investing $23 billion in manufacturing capacity for its GLP-1 drugs.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Novo Nordisk is investing $23 billion in manufacturing capacity for its GLP-1 drugs.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Novo Nordisk",
+          "ticker": null,
+          "listing_country": "DK"
         }
       ],
       "size_bucket": "mega",
@@ -905,6 +954,49 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-240",
+      "headline": "Serbia seeks cause of arms factory explosions as death toll rises",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/5a81f058-c7b0-444c-86d3-c5d6a9ad548a?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T11:07:46Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Explosions at an arms factory resulting in fatalities represent a significant operational and safety incident.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Explosions at an arms factory resulting in fatalities represent a significant operational and safety incident.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1857,104 +1949,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-217",
-      "headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT U.S. FDA APPROVAL OF SUPPLEMENTAL NEW DRUG APPLICATION FOR ERZOFRI (PALIPERIDONE PALMITATE), EXPANDING MAINTENANCE DOSING OPTIONS WITH A SIX-WEEK REGIMEN FOR ADULTS WITH SCHIZOPHRENIA AND SCHIZOAFFECTIVE DISORDER",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300023.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-13T10:11:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "FDA approval for a supplemental drug application expands the company's product utility and market reach.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "FDA approval for a supplemental drug application expands the company's product utility and market reach.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LUYE PHARMA",
-          "ticker": "02186",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-226",
-      "headline": "Maruti Suzuki flags production hit at Haryana plants after fire at supplier’s facility amid 2.25 lakh vehicle backlog",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/maruti-suzuki-flags-production-hit-at-haryana-plants-after-fire-at-supplier-s-facility-amid-2-25-lakh-vehicle-backlog-11797155160039.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T10:17:43Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Maruti Suzuki reports a production hit at its Haryana plants due to a fire at a supplier's facility, impacting a 2.25 lakh vehicle backlog.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Maruti Suzuki reports a production hit at its Haryana plants due to a fire at a supplier's facility, impacting a 2.25 lakh vehicle backlog.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Maruti Suzuki",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -341102,9 +341096,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1319,
-    "news_picked_today": 343,
-    "news_dropped_today": 976
+    "news_seen_today": 1357,
+    "news_picked_today": 354,
+    "news_dropped_today": 1003
   },
   "book_momentum": {
     "live_count": 8,
