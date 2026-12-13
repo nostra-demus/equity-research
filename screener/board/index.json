@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:36:58Z",
+  "generated_at": "2026-12-13T20:39:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1882,6 +1882,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-342",
+      "headline": "Genuine Parts Targets Debt Reduction, 4%–6% Growth After Motion Spinoff",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/genuine-parts-targets-debt-reduction-4-6-growth-after-motion-spinoff",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T20:12:15Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Genuine Parts Company announced a 4%–6% growth target and a strategic spinoff of its Motion business to reduce debt.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Genuine Parts Company announced a 4%–6% growth target and a strategic spinoff of its Motion business to reduce debt.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Genuine Parts Company",
+          "ticker": "GPC",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-334",
       "headline": "Genuine Parts’ Motion Targets $10.9 Billion in Sales by 2029 Ahead of Separation",
       "headline_en": null,
@@ -1921,55 +1971,6 @@
       "companies": [
         {
           "name": "Genuine Parts",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-303",
-      "headline": "Regions Financial Sees 25% Jump in Loan Pipeline, Margin Tailwinds Into 2027",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/regions-financial-sees-25-jump-loan-pipeline-margin-tailwinds-2027",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T16:12:14Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Regions Financial projects a 25% increase in loan pipeline and margin improvements through 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Regions Financial projects a 25% increase in loan pipeline and margin improvements through 2027.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Regions Financial",
           "ticker": null,
           "listing_country": "US"
         }
@@ -341746,9 +341747,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2704,
-    "news_picked_today": 612,
-    "news_dropped_today": 2092
+    "news_seen_today": 2710,
+    "news_picked_today": 613,
+    "news_dropped_today": 2097
   },
   "book_momentum": {
     "live_count": 8,
