@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T15:22:59Z",
+  "generated_at": "2026-12-13T15:28:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -97,6 +97,60 @@
           "name": "Cathay Pacific",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-300",
+      "headline": "Kingdom Holding eyes SAR 14.2bn stake in Riyad Bank’s shares",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21592656/Kingdom-Holding-eyes-SAR-14-2bn-stake-in-Riyad-Bank-s-shares",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T14:39:07Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Kingdom Holding is targeting a SAR 14.2bn stake in Riyad Bank, a significant capital deployment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kingdom Holding is targeting a SAR 14.2bn stake in Riyad Bank, a significant capital deployment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingdom Holding",
+          "ticker": null,
+          "listing_country": "SA"
+        },
+        {
+          "name": "Riyad Bank",
+          "ticker": null,
+          "listing_country": "SA"
         }
       ],
       "size_bucket": "large",
@@ -1903,49 +1957,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-258",
-      "headline": "India-Canada massive US $50 bn trade deal: Jewellery, pharma among 6 sectors to benefit most | List, top stocks to watch",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/indiacanada-massive-us-50-bn-trade-deal-jewellery-pharma-among-6-sectors-to-benefit-most-list-top-stocks-to-watch-11797165236028.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T12:44:21Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "A proposed $50 billion trade deal between India and Canada would significantly impact multiple sectors including jewellery and pharma.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "A proposed $50 billion trade deal between India and Canada would significantly impact multiple sectors including jewellery and pharma.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -297018,77 +297029,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-99a574f2e453",
-      "idea_version": "IDEAV-b13afe3163a9757b",
-      "idea_version_started_at": "2026-12-12T03:30:05Z",
-      "ticker": "LLY",
-      "company": "Eli Lilly",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "FDA approval for a new type 2 diabetes treatment expands the company's addressable market and revenue potential in a high-growth therapeutic area.",
-      "why_now": "The FDA approval was announced on December 12, 2026, providing an immediate catalyst for revenue growth expectations.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-37cb55e155b2"
-      ],
-      "primary_source_event_id": "EVT-37cb55e155b2",
-      "source_headlines": [
-        "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed"
-      ],
-      "source_headline": "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed",
-      "source_url": "https://www.cnbctv18.com/market/eli-lilly-foundayo-us-fda-approval-type-2-diabetes-glp-1-pill-weightloss-drug-20053210.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-12T03:26:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T03:30:05Z",
-      "updated_at": "2026-12-12T03:30:05Z",
-      "decay_at": "2026-12-13T15:26:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-8a21897ae097",
       "idea_version": "IDEAV-2b59bcb77fbe5d64",
       "idea_version_started_at": "2026-12-12T04:26:21Z",
@@ -302358,6 +302298,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-99a574f2e453",
+      "idea_version": "IDEAV-b13afe3163a9757b",
+      "idea_version_started_at": "2026-12-12T03:30:05Z",
+      "ticker": "LLY",
+      "company": "Eli Lilly",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "FDA approval for a new type 2 diabetes treatment expands the company's addressable market and revenue potential in a high-growth therapeutic area.",
+      "why_now": "The FDA approval was announced on December 12, 2026, providing an immediate catalyst for revenue growth expectations.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-37cb55e155b2"
+      ],
+      "primary_source_event_id": "EVT-37cb55e155b2",
+      "source_headlines": [
+        "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed"
+      ],
+      "source_headline": "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed",
+      "source_url": "https://www.cnbctv18.com/market/eli-lilly-foundayo-us-fda-approval-type-2-diabetes-glp-1-pill-weightloss-drug-20053210.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-12T03:26:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T03:30:05Z",
+      "updated_at": "2026-12-12T03:30:05Z",
+      "decay_at": "2026-12-13T15:26:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-d0ba20afb28f",
       "idea_version": "IDEAV-dcf82bf9bdea7ba0",
       "idea_version_started_at": "2026-12-12T00:59:52Z",
@@ -304179,14 +304190,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 499,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 276,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 26
+        "hidden_count": 27
       },
       "short": {
         "total_count": 282,
@@ -304210,6 +304221,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-99a574f2e453",
+        "idea_version": "IDEAV-b13afe3163a9757b",
+        "idea_version_started_at": "2026-12-12T03:30:05Z",
+        "ticker": "LLY",
+        "company": "Eli Lilly",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "FDA approval for a new type 2 diabetes treatment expands the company's addressable market and revenue potential in a high-growth therapeutic area.",
+        "why_now": "The FDA approval was announced on December 12, 2026, providing an immediate catalyst for revenue growth expectations.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-37cb55e155b2"
+        ],
+        "primary_source_event_id": "EVT-37cb55e155b2",
+        "source_headlines": [
+          "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed"
+        ],
+        "source_headline": "Eli Lilly's Foundayo wins US FDA nod for type 2 diabetes; here's what the trials showed",
+        "source_url": "https://www.cnbctv18.com/market/eli-lilly-foundayo-us-fda-approval-type-2-diabetes-glp-1-pill-weightloss-drug-20053210.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-12T03:26:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T03:30:05Z",
+        "updated_at": "2026-12-12T03:30:05Z",
+        "decay_at": "2026-12-13T15:26:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T15:26:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3334c12ee5a9",
         "idea_version": "IDEAV-2bc97c074a211924",
@@ -337539,80 +337624,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-b91423024442",
-        "idea_version": "IDEAV-e03151c6fc0a83d8",
-        "idea_version_started_at": "2026-11-27T01:15:11Z",
-        "ticker": "HLN",
-        "company": "Haleon",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Haleon is reportedly pursuing a billion-dollar acquisition of Healthkart to aggressively expand its footprint in the high-growth Indian consumer health and nutrition market.",
-        "why_now": "Reported on November 27, 2026, as a live strategic expansion move into a key emerging market.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 64,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4ff7a5aeb295"
-        ],
-        "primary_source_event_id": "EVT-4ff7a5aeb295",
-        "source_headlines": [
-          "GSK spinoff Haleon eyes billion-dollar Healthkart bet"
-        ],
-        "source_headline": "GSK spinoff Haleon eyes billion-dollar Healthkart bet",
-        "source_url": "https://www.livemint.com/companies/gsk-consumer-healthkart-acquisition-deal-11795688783370.html",
-        "source_name": "Mint",
-        "materiality_max": 91,
-        "newest_source_at": "2026-11-27T00:30:31Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T01:15:11Z",
-        "updated_at": "2026-11-27T01:15:11Z",
-        "decay_at": "2026-11-28T12:30:31Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T00:36:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1c4bfe21ab2f",
         "idea_version": "IDEAV-d829e311121df716",
         "idea_version_started_at": "2026-11-27T01:15:11Z",
@@ -341340,7 +341351,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3222,
-    "live_count": 72,
+    "live_count": 71,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -341359,9 +341370,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2013,
-    "news_picked_today": 479,
-    "news_dropped_today": 1534
+    "news_seen_today": 2031,
+    "news_picked_today": 487,
+    "news_dropped_today": 1544
   },
   "book_momentum": {
     "live_count": 8,
