@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:19:48Z",
+  "generated_at": "2026-12-13T05:25:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-092",
@@ -1601,6 +1601,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-116",
+      "headline": "Modi, Carney hail ‘historic’ free trade pact, set C$70 billion trade goal",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/modi-carney-hail-historic-free-trade-pact-set-c70-billion-trade-goal/article71810051.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T05:21:21Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "The announcement of a free trade pact between India and Canada with a C$70 billion trade goal represents a significant shift in bilateral trade policy and economic cooperation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "The announcement of a free trade pact between India and Canada with a C$70 billion trade goal represents a significant shift in bilateral trade policy and economic cooperation.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-112",
       "headline": "Canada, India Seal Trade Deal Talks to Slash Tariffs on 95% of Bilateral Trade",
       "headline_en": null,
@@ -1841,49 +1884,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-033",
-      "headline": "Canada seals India trade deal after China outreach, as Trump tariff threat looms",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/world/article/3377858/canada-seals-india-trade-deal-after-china-outreach-trump-tariff-threat-looms",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T01:53:10Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Canada finalizing a trade deal with India amid geopolitical tensions with China marks a strategic shift in trade alliances.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "Canada finalizing a trade deal with India amid geopolitical tensions with China marks a strategic shift in trade alliances.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -339469,9 +339469,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 542,
-    "news_picked_today": 126,
-    "news_dropped_today": 416
+    "news_seen_today": 546,
+    "news_picked_today": 127,
+    "news_dropped_today": 419
   },
   "book_momentum": {
     "live_count": 8,
