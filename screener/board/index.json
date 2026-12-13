@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T01:20:10Z",
+  "generated_at": "2026-12-13T01:24:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-014",
@@ -334,6 +334,49 @@
           "listing_country": "KR"
         }
       ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-020",
+      "headline": "BOJ and Japan banks race to catch up on tokenized deposits",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/finance/boj-and-japan-banks-race-to-catch-up-on-tokenized-deposits",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:21:36Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Japanese banks are accelerating the adoption of tokenized deposits, representing a shift in financial infrastructure and digital asset strategy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "Japanese banks are accelerating the adoption of tokenized deposits, representing a shift in financial infrastructure and digital asset strategy.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -338344,7 +338387,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5984,
+    "inbox_unconsumed": 5985,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -338353,9 +338396,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 101,
-    "news_picked_today": 19,
-    "news_dropped_today": 82
+    "news_seen_today": 107,
+    "news_picked_today": 20,
+    "news_dropped_today": 87
   },
   "book_momentum": {
     "live_count": 8,
