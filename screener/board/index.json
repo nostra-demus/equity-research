@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-13T00:49:25Z",
+  "generated_at": "2026-12-13T00:54:29Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261213-013",
+      "headline": "오픈AI, 'GPT-6.3 아스트라' 공개... 오디오·영상 직접 인식",
+      "headline_en": "OpenAI unveils 'GPT-6.3 Astra'... direct audio and video recognition",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283574",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T00:06:51Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "OpenAI released 'GPT-6.3 Astra' with enhanced audio and video recognition capabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "OpenAI released 'GPT-6.3 Astra' with enhanced audio and video recognition capabilities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "OpenAI",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-010",
+      "headline": "NetApp Sees AI Storage Demand Climb as Novus Revenue Nears and Cloud Growth Holds Steady",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/netapp-sees-ai-storage-demand-climb-novus-revenue-nears-and-cloud-growth-holds-steady",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T00:12:02Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "NetApp reports rising AI storage demand and stable cloud growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "NetApp reports rising AI storage demand and stable cloud growth.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "NetApp",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261213-004",
       "headline": "Australia’s Albanese to Discuss Cyberattacks With AI Leaders",
@@ -40,6 +138,55 @@
       ],
       "issuer_linkage": "sector",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-011",
+      "headline": "인천항 외국적 선사 물동량 105만 TEU 돌파",
+      "headline_en": "Incheon Port foreign shipping line cargo volume exceeds 1.05 million TEU",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283578",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T00:28:17Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Incheon Port Authority reports cargo volume exceeding 1.05 million TEU for foreign shipping lines.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 58,
+      "triage_reason": "Incheon Port Authority reports cargo volume exceeding 1.05 million TEU for foreign shipping lines.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Incheon Port Authority",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -342,6 +489,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-012",
+      "headline": "SK하이닉스, GSA '우수 아태 반도체 기업상' 2년 연속 수상",
+      "headline_en": "SK Hynix wins GSA 'Outstanding Asia-Pacific Semiconductor Company Award' for 2 consecutive years",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283577",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T00:23:56Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "SK Hynix received an industry award for the second consecutive year.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 43,
+      "triage_reason": "SK Hynix received an industry award for the second consecutive year.",
+      "region": "KR",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 30,
+      "rank_factors": {
+        "materiality": 30,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -338060,7 +338256,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5975,
+    "inbox_unconsumed": 5979,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -338069,9 +338265,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 45,
-    "news_picked_today": 9,
-    "news_dropped_today": 36
+    "news_seen_today": 70,
+    "news_picked_today": 13,
+    "news_dropped_today": 57
   },
   "book_momentum": {
     "live_count": 8,
