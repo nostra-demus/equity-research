@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-13T01:25:03Z",
+  "generated_at": "2026-12-13T01:39:42Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261213-022",
+      "headline": "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/world/china-opposes-us-bill-to-ban-chinese-vehicles-through-at-least-2042-summons-gm-other-automakers-xi-in-miami-for-g20-11797123901164.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:29:30Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "China is summoning GM and other automakers in response to a US bill banning Chinese vehicles, creating significant regulatory and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "China is summoning GM and other automakers in response to a US bill banning Chinese vehicles, creating significant regulatory and operational risk.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "macro_sector"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "General Motors",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261213-014",
       "headline": "‘Sucker punch’ for fans as Netflix secures $6b World Cup deal",
@@ -46,6 +96,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-021",
+      "headline": "Fabric notches 6th acquisition, acquires virtual primary care provider PlushCare",
+      "headline_en": null,
+      "url": "https://www.fiercehealthcare.com/health-tech/fabric-notches-6th-acquisition-acquires-virtual-primary-care-provider-plushcare",
+      "source_name": "Fierce Healthcare",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:36:33Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Fabric acquired virtual primary care provider PlushCare, marking its 6th acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Fabric acquired virtual primary care provider PlushCare, marking its 6th acquisition.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fabric",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "PlushCare",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -100,6 +204,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-023",
+      "headline": "India, Canada Seal Landmark Trade Deal, Target $48 Billion In Trade By 2030",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/economy/india-canada-seal-mega-trade-pact-decide-expansion-of-strategic-ties-12456310#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T00:51:21Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "India and Canada have signed a trade deal targeting $48 billion in trade by 2030.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "India and Canada have signed a trade deal targeting $48 billion in trade by 2030.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-010",
       "headline": "NetApp Sees AI Storage Demand Climb as Novus Revenue Nears and Cloud Growth Holds Steady",
       "headline_en": null,
@@ -144,6 +291,148 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-024",
+      "headline": "Woolworth scrambles to keep shelves stocked; Greens claim surprise Labor stronghold win",
+      "headline_en": null,
+      "url": "https://www.afr.com/world/north-america/trump-and-xi-to-dine-after-g20-era-of-globalism-is-over-vance-tells-business-20261213-p61lzg?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:34:39Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Woolworths is facing supply chain issues, impacting inventory levels.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Woolworths is facing supply chain issues, impacting inventory levels.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-026",
+      "headline": "‘Boss Huang’: Alice Huang kept directing Megaspeed business via Shanghai firm after exit, Reuters finds",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/boss-huang-alice-huang-kept-directing-megaspeed-business-shanghai-firm-after-exit-reuters-finds",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:33:57Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Reports suggest a former executive continued to exert influence over business operations after their official exit, raising governance concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Reports suggest a former executive continued to exert influence over business operations after their official exit, raising governance concerns.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-025",
+      "headline": "US tech giants must help stop the cyberattacks, PM will tell AI bosses",
+      "headline_en": null,
+      "url": "https://www.afr.com/politics/federal/us-tech-giants-must-help-stop-the-cyber-hacks-pm-will-tell-ai-bosses-20261213-p61m0h?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:28:34Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "The Australian government is pressuring US tech giants to increase their role in preventing cyberattacks, indicating potential regulatory or operational cost increases.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "The Australian government is pressuring US tech giants to increase their role in preventing cyberattacks, indicating potential regulatory or operational cost increases.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -378,6 +667,55 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-027",
+      "headline": "Volkswagen's cheapest car gets a makeover: Virtus facelift could bring a big surprise",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/auto/photo/volkswagens-cheapest-car-gets-a-makeover-virtus-facelift-could-bring-a-big-surprise-572646-2026-12-13?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:00:04Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A product refresh for a specific vehicle model is routine operational news and unlikely to materially shift the company's overall financial performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "A product refresh for a specific vehicle model is routine operational news and unlikely to materially shift the company's overall financial performance.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volkswagen",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -338387,7 +338725,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5985,
+    "inbox_unconsumed": 5992,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -338396,9 +338734,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 107,
-    "news_picked_today": 20,
-    "news_dropped_today": 87
+    "news_seen_today": 133,
+    "news_picked_today": 27,
+    "news_dropped_today": 106
   },
   "book_momentum": {
     "live_count": 8,
