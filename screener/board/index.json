@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T11:32:02Z",
+  "generated_at": "2026-12-13T11:45:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1486,6 +1486,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-245",
+      "headline": "Hawaiian Electric Gets Up To $3B DOE Infrastructure Loan",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/hawaiian_electric_gets_up_to_3b_doe_infrastructure_loan-13-dec-2026-185294-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T11:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Hawaiian Electric secured a $3 billion DOE infrastructure loan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Hawaiian Electric secured a $3 billion DOE infrastructure loan.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hawaiian Electric",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-213",
       "headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
       "headline_en": null,
@@ -1897,55 +1946,6 @@
           "name": "Samsung",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-059",
-      "headline": "IFM Investors ‘well-placed’ to buy Rio’s Australian infrastructure",
-      "headline_en": null,
-      "url": "https://www.afr.com/street-talk/ifm-investors-well-placed-to-buy-rio-s-australian-infrastructure-20261213-p61m25?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T03:01:41Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "IFM Investors is reportedly well-positioned to acquire infrastructure assets from Rio Tinto.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "IFM Investors is reportedly well-positioned to acquire infrastructure assets from Rio Tinto.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rio Tinto",
-          "ticker": null,
-          "listing_country": "AU"
         }
       ],
       "size_bucket": "mega",
@@ -341096,9 +341096,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1357,
-    "news_picked_today": 354,
-    "news_dropped_today": 1003
+    "news_seen_today": 1388,
+    "news_picked_today": 362,
+    "news_dropped_today": 1026
   },
   "book_momentum": {
     "live_count": 8,
