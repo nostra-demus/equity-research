@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:35:59Z",
+  "generated_at": "2026-12-13T06:40:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -382,6 +382,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-145",
+      "headline": "Vedanta Iron and Steel Merger: A Step-By-Step Guide To The Share-Swap Terms",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/vedanta-iron-and-steel-merger-a-step-by-step-guide-to-the-share-swap-terms-12456811#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T05:39:23Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "The merger and share-swap terms for Vedanta's iron and steel business represent a significant corporate restructuring event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "The merger and share-swap terms for Vedanta's iron and steel business represent a significant corporate restructuring event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1921,49 +1970,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-125",
-      "headline": "Dubai court orders woman to pay Dh13.8 million over four bounced cheques",
-      "headline_en": null,
-      "url": "https://www.emirates247.com/uae/dubai-court-orders-woman-to-pay-dh138-million-over-four-bounced-cheques/8766",
-      "source_name": "Emirates 24|7 — UAE",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:24:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "A court order for a Dh13.8 million payment due to bounced cheques indicates significant individual financial distress or legal liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A court order for a Dh13.8 million payment due to bounced cheques indicates significant individual financial distress or legal liability.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 25,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339892,9 +339898,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 693,
-    "news_picked_today": 171,
-    "news_dropped_today": 522
+    "news_seen_today": 704,
+    "news_picked_today": 173,
+    "news_dropped_today": 531
   },
   "book_momentum": {
     "live_count": 8,
