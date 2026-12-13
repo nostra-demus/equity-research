@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:23:48Z",
+  "generated_at": "2026-12-13T06:31:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -99,6 +99,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-140",
+      "headline": "AstraZeneca nears deal to buy rare disease biotech Rhythm for US$10 billion: report",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/consumer-healthcare/astrazeneca-nears-deal-buy-rare-disease-biotech-rhythm-us10-billion-report",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T06:22:52Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "AstraZeneca is reportedly nearing a US$10 billion acquisition of Rhythm Pharmaceuticals.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca is reportedly nearing a US$10 billion acquisition of Rhythm Pharmaceuticals.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Rhythm Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-138",
       "headline": "PepsiCo aims to double India business in five years; commits ₹5,700 crore investment by 2030",
       "headline_en": null,
@@ -138,60 +192,6 @@
       "companies": [
         {
           "name": "PepsiCo",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-113",
-      "headline": "AstraZeneca nears $10bn deal to buy rare disease biotech Rhythm",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/fdf87dbc-c95a-4c37-a0b9-af5aee9ec22d?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:00:17Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "AstraZeneca is nearing a $10bn acquisition of Rhythm Pharmaceuticals.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is nearing a $10bn acquisition of Rhythm Pharmaceuticals.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
           "ticker": null,
           "listing_country": "US"
         }
@@ -879,31 +879,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261213-135",
-      "headline": "Fadnavis orders probe into Adani Green’s Tarali project proposal, says company violated rules",
+      "inbox_id": "INB-20261213-141",
+      "headline": "Maharashtra CM Fadnavis orders probe into Adani Green's Tarali project proposal, says company violated rules",
       "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/fadnavis-orders-probe-into-adani-greens-tarali-project-proposal-says-company-violated-rules/article71810113.ece",
-      "source_name": "The Hindu BusinessLine",
+      "url": "https://www.deccanherald.com/india/maharashtra/maharashtra-cm-fadnavis-orders-probe-into-adani-greens-tarali-project-proposal-says-company-violated-rules-4252465",
+      "source_name": "Deccan Herald",
       "input_nature": "news_headline",
-      "found_at": "2026-12-13T06:11:08Z",
+      "found_at": "2026-12-13T06:18:16Z",
       "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "A government-ordered probe into Adani Green's project proposal due to alleged rule violations creates regulatory and operational risk.",
+      "prelim_note": "The Maharashtra government has ordered a probe into Adani Green's project proposal over alleged rule violations.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "A government-ordered probe into Adani Green's project proposal due to alleged rule violations creates regulatory and operational risk.",
+      "triage_reason": "The Maharashtra government has ordered a probe into Adani Green's project proposal over alleged rule violations.",
       "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -339892,9 +339892,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 661,
-    "news_picked_today": 158,
-    "news_dropped_today": 503
+    "news_seen_today": 677,
+    "news_picked_today": 167,
+    "news_dropped_today": 510
   },
   "book_momentum": {
     "live_count": 8,
