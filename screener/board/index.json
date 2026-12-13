@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T09:29:01Z",
+  "generated_at": "2026-12-13T09:36:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-206",
@@ -1422,6 +1422,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-207",
+      "headline": "Maruti Suzuki warns of production disruption in Haryana after supplier facility fire",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/maruti-suzuki-warns-of-production-disruption-in-haryana-after-supplier-facility-fire-20053604.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T09:29:34Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A fire at a supplier facility threatens production for Maruti Suzuki, potentially impacting near-term output.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "A fire at a supplier facility threatens production for Maruti Suzuki, potentially impacting near-term output.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maruti Suzuki",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-144",
       "headline": "KLA Sees Chip Equipment Market Topping $200 Billion in 2027, Expects to Outgrow It",
       "headline_en": null,
@@ -1673,6 +1722,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-209",
+      "headline": "ANA sets up firm to train pilots amid shortage fears, rising travel demand",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261213/p2g/00m/0bu/020000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T09:30:09Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "ANA is establishing a new training firm to address pilot shortages and support growth, indicating a strategic investment in capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "ANA is establishing a new training firm to address pilot shortages and support growth, indicating a strategic investment in capacity.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ANA Holdings",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-190",
       "headline": "‎Almajed Oud’s bid for Al Safa Pharmaceuticals expires",
       "headline_en": null,
@@ -1863,105 +1962,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-146",
-      "headline": "CM Fadnavis orders probe into alleged Adani Green irregularities in Maharashtra's Tarali project",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/renewables/cm-fadnavis-orders-probe-into-alleged-adani-green-irregularities-in-maharashtras-tarali-project/articleshow/136695586.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T06:35:48Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "A government-ordered probe into alleged irregularities at a project involving Adani Green Energy poses potential regulatory and reputational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A government-ordered probe into alleged irregularities at a project involving Adani Green Energy poses potential regulatory and reputational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Green Energy",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-162",
-      "headline": "SAIC inks MoU to increase equity in Masar Alnumou Finance to 51%",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21592497/SAIC-inks-MoU-to-increase-equity-in-Masar-Alnumou-Finance-to-51",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T06:06:24Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "SAIC signed an MoU to increase its equity stake in Masar Alnumou Finance to 51%, signaling a move toward majority control.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "SAIC signed an MoU to increase its equity stake in Masar Alnumou Finance to 51%, signaling a move toward majority control.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SAIC",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -340539,9 +340539,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1035,
-    "news_picked_today": 266,
-    "news_dropped_today": 769
+    "news_seen_today": 1045,
+    "news_picked_today": 270,
+    "news_dropped_today": 775
   },
   "book_momentum": {
     "live_count": 8,
