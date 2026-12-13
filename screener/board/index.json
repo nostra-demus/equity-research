@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T08:00:41Z",
+  "generated_at": "2026-12-13T08:03:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -298344,6 +298344,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-0f20f7e4dfe9",
+      "idea_version": "IDEAV-070cfd09e0867360",
+      "idea_version_started_at": "2026-12-13T08:01:04Z",
+      "ticker": "HDFCE",
+      "company": "HDFC Ergo General Insurance",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company was fined ₹2 crore and ordered to refund excess premiums to loan customers by IRDAI, impacting its profitability.",
+      "why_now": "The fine and order were issued on December 13, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2cc25f9a899e"
+      ],
+      "primary_source_event_id": "EVT-2cc25f9a899e",
+      "source_headlines": [
+        "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers"
+      ],
+      "source_headline": "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers",
+      "source_url": "https://www.livemint.com/industry/irdai-fines-hdfc-ergo-2-crore-orders-refund-of-excess-premiums-to-loan-customers-11797144642379.html",
+      "source_name": "Mint",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-13T07:26:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:01:04Z",
+      "updated_at": "2026-12-13T08:01:04Z",
+      "decay_at": "2026-12-14T19:26:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-4538dfd050fb",
       "idea_version": "IDEAV-b60614f3ffd0dfd2",
       "idea_version_started_at": "2026-12-12T08:41:53Z",
@@ -298555,6 +298628,150 @@
       "surfaced_at": "2026-12-12T07:11:24Z",
       "updated_at": "2026-12-12T07:11:24Z",
       "decay_at": "2026-12-13T18:56:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-49eb90efa23e",
+      "idea_version": "IDEAV-3658f6368f905a47",
+      "idea_version_started_at": "2026-12-13T08:01:04Z",
+      "ticker": "ONGC",
+      "company": "Oil and Natural Gas Corporation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "ONGC will receive a settlement of Rs 16,371 crore from Reliance, resolving a 13-year gas migration dispute and boosting its cash position.",
+      "why_now": "The settlement was announced on December 13, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fb2b465bfd33"
+      ],
+      "primary_source_event_id": "EVT-fb2b465bfd33",
+      "source_headlines": [
+        "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement"
+      ],
+      "source_headline": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
+      "source_url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-13T07:13:36Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:01:04Z",
+      "updated_at": "2026-12-13T08:01:04Z",
+      "decay_at": "2026-12-14T19:13:36Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-bd91f1cc05c3",
+      "idea_version": "IDEAV-ad3fe1e830e8d13c",
+      "idea_version_started_at": "2026-12-13T08:01:04Z",
+      "ticker": "RELIANCE",
+      "company": "Reliance Industries",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Reliance Industries will pay Rs 16,371 crore to ONGC as part of a settlement for a gas migration dispute, negatively impacting its cash flow.",
+      "why_now": "The settlement was announced on December 13, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fb2b465bfd33"
+      ],
+      "primary_source_event_id": "EVT-fb2b465bfd33",
+      "source_headlines": [
+        "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement"
+      ],
+      "source_headline": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
+      "source_url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-13T07:13:36Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:01:04Z",
+      "updated_at": "2026-12-13T08:01:04Z",
+      "decay_at": "2026-12-14T19:13:36Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -302281,78 +302498,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3a2763f52dd1",
-      "idea_version": "IDEAV-5cb00454fdcbabf5",
-      "idea_version_started_at": "2026-12-10T08:17:42Z",
-      "ticker": "UBI",
-      "company": "Ubisoft",
-      "exchange": "EPA",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Tencent's €448 million investment provides a liquidity infusion and validates the company's strategic roadmap for Vantage Studios.",
-      "why_now": "The deal was signed and announced on 2026-12-10.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ff3de2e05a86"
-      ],
-      "primary_source_event_id": "EVT-ff3de2e05a86",
-      "source_headlines": [
-        "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake"
-      ],
-      "source_headline": "Tencent signs €448 million Ubisoft investment deal, increasing Vantage Studios stake",
-      "source_url": "https://technode.com/2026/12/10/tencent-signs-e448-million-ubisoft-investment-deal-increasing-vantage-studios-stake/",
-      "source_name": "TechNode",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T07:09:18Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-10T08:17:42Z",
-      "updated_at": "2026-12-10T08:17:42Z",
-      "decay_at": "2026-12-11T19:09:18Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-08de7f688d2b",
       "idea_version": "IDEAV-02290525e5febf1c",
       "idea_version_started_at": "2026-12-11T05:55:23Z",
@@ -302796,14 +302941,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 536,
+    "total_count": 535,
     "shown_count": 499,
-    "hidden_count": 37,
+    "hidden_count": 36,
     "side_counts": {
       "long": {
-        "total_count": 273,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 22
       },
       "short": {
         "total_count": 265,
@@ -302813,12 +302958,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2590,
+      "evicted_count": 2591,
       "oldest_retained_at": "2026-11-22T11:42:43Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1618,
-          "oldest_retained_at": "2026-11-24T13:00:11Z"
+          "evicted_count": 1619,
+          "oldest_retained_at": "2026-11-24T14:12:01Z"
         },
         "short": {
           "evicted_count": 974,
@@ -305645,8 +305790,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-11T19:09:18Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-13T08:01:35Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -339973,8 +340118,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3199,
-    "live_count": 72,
+    "surfaced_total": 3202,
+    "live_count": 75,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
