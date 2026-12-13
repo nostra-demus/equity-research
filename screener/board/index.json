@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T02:18:25Z",
+  "generated_at": "2026-12-13T02:27:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-022",
@@ -498,6 +498,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-052",
+      "headline": "Canada clinches India trade deal with farm tariff concessions, investment pledges",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/canada-clinches-india-trade-deal-farm-tariff-concessions-investment-pledges",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T02:26:07Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A trade deal involving tariff concessions and investment pledges between Canada and India is a significant cross-border economic development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "A trade deal involving tariff concessions and investment pledges between Canada and India is a significant cross-border economic development.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-033",
       "headline": "Canada seals India trade deal after China outreach, as Trump tariff threat looms",
       "headline_en": null,
@@ -757,6 +800,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-053",
+      "headline": "Hyundai, Kia's annual sales in India top 900,000 for 1st time",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10967775",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T02:23:19Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Hyundai and Kia reaching over 900,000 annual sales in India for the first time indicates strong growth in a key emerging market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "Hyundai and Kia reaching over 900,000 annual sales in India for the first time indicates strong growth in a key emerging market.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": -10,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "generic_media",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hyundai Motor",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "Kia Corporation",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1343,60 +1440,6 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261213-041",
-      "headline": "Hyundai, Kia's annual sales in India top 900,000 for 1st time",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261213000600320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T01:56:14Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Hyundai and Kia achieved a record sales milestone of 900,000 units in India, signaling strong market growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Hyundai and Kia achieved a record sales milestone of 900,000 units in India, signaling strong market growth.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": -10,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "generic_media",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Kia Corporation",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
       "inbox_id": "INB-20261213-020",
       "headline": "BOJ and Japan banks race to catch up on tokenized deposits",
       "headline_en": null,
@@ -1811,49 +1854,6 @@
       "triage_score": 47,
       "triage_reason": "The escalation of rhetoric from the Israeli Prime Minister regarding the ongoing conflict, combined with domestic civil unrest, signals heightened geopolitical and operational risk in the region.",
       "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-008",
-      "headline": "North Korea warns Japan's missile deployments will become targets for its strategic weapons",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10967710",
-      "source_name": "The Korea Herald — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T00:37:16Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "North Korea's explicit threat to target Japanese missile deployments represents a significant geopolitical escalation in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "North Korea's explicit threat to target Japanese missile deployments represents a significant geopolitical escalation in the region.",
-      "region": "KR",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
@@ -339385,9 +339385,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 212,
-    "news_picked_today": 51,
-    "news_dropped_today": 161
+    "news_seen_today": 222,
+    "news_picked_today": 53,
+    "news_dropped_today": 169
   },
   "book_momentum": {
     "live_count": 8,
