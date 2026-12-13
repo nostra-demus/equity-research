@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T10:54:10Z",
+  "generated_at": "2026-12-13T10:57:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -154,6 +154,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-231",
+      "headline": "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1960585",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T09:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Kingdom Holding is acquiring a 17% stake in Riyad Bank for SAR 14.3 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kingdom Holding is acquiring a 17% stake in Riyad Bank for SAR 14.3 billion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kingdom Holding",
+          "ticker": null,
+          "listing_country": "SA"
+        },
+        {
+          "name": "Riyad Bank",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-206",
       "headline": "ONGC’s 13-year gas migration battle ends with ₹16,371-crore Reliance settlement",
       "headline_en": null,
@@ -200,60 +254,6 @@
           "name": "Reliance Industries",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-203",
-      "headline": "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/business/banking/2026/12/13/saudis-kingdom-holding-signs-initial-pact-to-buy-17-of-riyad-bank-from-pif-for-38bn/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T09:12:32Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Kingdom Holding is acquiring a 17% stake in Riyad Bank for $3.8bn.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Kingdom Holding is acquiring a 17% stake in Riyad Bank for $3.8bn.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kingdom Holding",
-          "ticker": null,
-          "listing_country": "SA"
-        },
-        {
-          "name": "Riyad Bank",
-          "ticker": null,
-          "listing_country": "SA"
         }
       ],
       "size_bucket": "large",
@@ -341030,9 +341030,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1252,
-    "news_picked_today": 327,
-    "news_dropped_today": 925
+    "news_seen_today": 1258,
+    "news_picked_today": 330,
+    "news_dropped_today": 928
   },
   "book_momentum": {
     "live_count": 8,
