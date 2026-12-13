@@ -1,31 +1,31 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-24T19:36:18Z",
+  "archived_at": "2026-12-13T01:19:03Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-055791d9bcb5",
-    "idea_version": "IDEAV-2db6e59d47ca4c80",
-    "idea_version_started_at": "2026-11-21T21:20:01Z",
-    "ticker": "08619",
-    "company": "NIU HOLDINGS",
-    "exchange": "HKEX",
+    "idea_id": "IDEA-566c30d89fda",
+    "idea_version": "IDEAV-bb8f6ef6973ff064",
+    "idea_version_started_at": "2026-12-10T03:21:31Z",
+    "ticker": "BMY",
+    "company": "Bristol Myers Squibb",
+    "exchange": "NYSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The company issued a profit warning, suggesting operational headwinds.",
-    "why_now": "The profit warning was filed on 2026-11-20.",
-    "conviction": 65,
+    "reason": "Nearing a $2 billion acquisition of a blood cancer biotech risks near-term cash outlay and execution risk before commercial synergies materialize.",
+    "why_now": "Reported near completion on December 10, 2026.",
+    "conviction": 55,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
-      "impact": 19,
+      "evidence": 14,
+      "impact": 18,
       "specificity": 7,
-      "timing": 6,
+      "timing": 10,
       "expression": 0,
       "corroboration": 0,
       "learning_adjustment": 0
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -52,26 +53,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-43932d1a44a0"
+      "EVT-83b4e9035280"
     ],
-    "primary_source_event_id": "EVT-43932d1a44a0",
+    "primary_source_event_id": "EVT-83b4e9035280",
     "source_headlines": [
-      "NIU HOLDINGS (08619): PROFIT WARNING"
+      "Bristol Myers Squibb nears $2bn deal for blood cancer biotech"
     ],
-    "source_headline": "NIU HOLDINGS (08619): PROFIT WARNING",
-    "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1120/2026112001036.pdf",
-    "source_name": "HKEXnews (HK Exchange Filing)",
-    "materiality_max": 100,
-    "newest_source_at": "2026-11-20T10:17:00Z",
+    "source_headline": "Bristol Myers Squibb nears $2bn deal for blood cancer biotech",
+    "source_url": "https://www.ft.com/content/01f8637e-e2c2-489d-b184-bc0f3f7af974?syn-25a6b1a6=1",
+    "source_name": "Financial Times",
+    "materiality_max": 91,
+    "newest_source_at": "2026-12-10T01:00:01Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-21T19:49:13Z",
-    "updated_at": "2026-11-21T21:20:01Z",
-    "decay_at": "2026-11-21T22:17:00Z",
+    "surfaced_at": "2026-12-10T03:21:31Z",
+    "updated_at": "2026-12-10T03:21:31Z",
+    "decay_at": "2026-12-11T13:00:01Z",
     "status": "live",
     "promoted_signal_id": null
   }
