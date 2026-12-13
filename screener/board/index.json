@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T09:21:36Z",
+  "generated_at": "2026-12-13T09:25:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-203",
@@ -295001,6 +295001,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-3830e5036df7",
+      "idea_version": "IDEAV-9b868a1b5fce4d1c",
+      "idea_version_started_at": "2026-12-13T09:22:37Z",
+      "ticker": "AZN",
+      "company": "AstraZeneca",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AstraZeneca is preparing a multi-billion takeover of Rhythm Pharmaceuticals, which would expand its drug portfolio.",
+      "why_now": "The news indicates an imminent acquisition, with the deal size suggesting it is nearing completion.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3b8a0f97d85a"
+      ],
+      "primary_source_event_id": "EVT-3b8a0f97d85a",
+      "source_headlines": [
+        "Pharma: AstraZeneca prepares multi-billion takeover of Rhythm Pharmaceuticals"
+      ],
+      "source_headline": "Pharma: AstraZeneca bereitet Milliarden-Übernahme von Rhythm Pharmaceuticals vor",
+      "source_url": "https://www.handelsblatt.com/unternehmen/industrie/pharma-astrazeneca-bereitet-milliarden-uebernahme-von-rhythm-vor/100277361.html",
+      "source_name": "Handelsblatt",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T08:22:57Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T09:22:37Z",
+      "updated_at": "2026-12-13T09:22:37Z",
+      "decay_at": "2026-12-14T20:22:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-c0fcfb802088",
       "idea_version": "IDEAV-1ef76f4cbc219bc1",
       "idea_version_started_at": "2026-12-12T03:30:05Z",
@@ -297738,6 +297808,223 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-7aeecbf3f151",
+      "idea_version": "IDEAV-6e002f209076b63f",
+      "idea_version_started_at": "2026-12-13T09:22:37Z",
+      "ticker": "RYTH",
+      "company": "Rhythm Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Rhythm Pharmaceuticals is reportedly being prepared for a multi-billion takeover by AstraZeneca, which would provide a significant premium to current shareholders.",
+      "why_now": "The news indicates an imminent acquisition, with the deal size suggesting it is nearing completion.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3b8a0f97d85a"
+      ],
+      "primary_source_event_id": "EVT-3b8a0f97d85a",
+      "source_headlines": [
+        "Pharma: AstraZeneca prepares multi-billion takeover of Rhythm Pharmaceuticals"
+      ],
+      "source_headline": "Pharma: AstraZeneca bereitet Milliarden-Übernahme von Rhythm Pharmaceuticals vor",
+      "source_url": "https://www.handelsblatt.com/unternehmen/industrie/pharma-astrazeneca-bereitet-milliarden-uebernahme-von-rhythm-vor/100277361.html",
+      "source_name": "Handelsblatt",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T08:22:57Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T09:22:37Z",
+      "updated_at": "2026-12-13T09:22:37Z",
+      "decay_at": "2026-12-14T20:22:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-a9818ec50849",
+      "idea_version": "IDEAV-6ed42a01da02450a",
+      "idea_version_started_at": "2026-12-13T09:22:37Z",
+      "ticker": "SADIRAT.SA",
+      "company": "Sadirat",
+      "exchange": "Tadawul",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Sadirat is recommended to implement a recovery plan to address accumulated losses, indicating severe financial distress.",
+      "why_now": "The recommendation for a recovery plan highlights an immediate and critical financial situation.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-853de662ebd4"
+      ],
+      "primary_source_event_id": "EVT-853de662ebd4",
+      "source_headlines": [
+        "Sadirat recommends recovery plan to address accumulated losses"
+      ],
+      "source_headline": "Sadirat recommends recovery plan to address accumulated losses",
+      "source_url": "https://english.mubasher.info/news/21592517/Sadirat-recommends-recovery-plan-to-address-accumulated-losses",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T07:02:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T09:22:37Z",
+      "updated_at": "2026-12-13T09:22:37Z",
+      "decay_at": "2026-12-14T19:02:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d7401520fc77",
+      "idea_version": "IDEAV-5f8c44a4f3bde98f",
+      "idea_version_started_at": "2026-12-13T09:22:37Z",
+      "ticker": "4222.SR",
+      "company": "Riyad Bank",
+      "exchange": "Tadawul",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Kingdom Holding is signing an initial pact to buy a 17% stake in Riyad Bank for $3.8 billion, indicating strong investor interest and potential future strategic alignment.",
+      "why_now": "The pact was signed today, marking a significant development in the ownership structure of Riyad Bank.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bbd4ddb7eead"
+      ],
+      "primary_source_event_id": "EVT-bbd4ddb7eead",
+      "source_headlines": [
+        "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn"
+      ],
+      "source_headline": "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn",
+      "source_url": "https://www.thenationalnews.com/business/banking/2026/12/13/saudis-kingdom-holding-signs-initial-pact-to-buy-17-of-riyad-bank-from-pif-for-38bn/",
+      "source_name": "The National — All News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T09:12:32Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T09:22:37Z",
+      "updated_at": "2026-12-13T09:22:37Z",
+      "decay_at": "2026-12-14T21:12:32Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-34217d5fb6a3",
       "idea_version": "IDEAV-1578b100dcebe351",
       "idea_version_started_at": "2026-12-13T07:08:23Z",
@@ -298889,6 +299176,78 @@
       "surfaced_at": "2026-12-12T13:07:13Z",
       "updated_at": "2026-12-12T13:07:13Z",
       "decay_at": "2026-12-14T00:13:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-45bf21610355",
+      "idea_version": "IDEAV-42c48de34d3c8214",
+      "idea_version_started_at": "2026-12-13T09:22:37Z",
+      "ticker": "6758.T",
+      "company": "Nidec",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Nidec is facing a substantial lawsuit from an activist fund against its former executives, which could lead to significant legal costs and reputational damage.",
+      "why_now": "The lawsuit was filed today, representing a new and immediate legal threat.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b61008f2beb6"
+      ],
+      "primary_source_event_id": "EVT-b61008f2beb6",
+      "source_headlines": [
+        "HK activist fund files 441 bil. yen suit against former Nidec executives"
+      ],
+      "source_headline": "HK activist fund files 441 bil. yen suit against former Nidec executives",
+      "source_url": "https://mainichi.jp/english/articles/20261213/p2g/00m/0bu/025000c",
+      "source_name": "The Mainichi",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-13T08:30:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T09:22:37Z",
+      "updated_at": "2026-12-13T09:22:37Z",
+      "decay_at": "2026-12-14T20:30:07Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -340160,8 +340519,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3204,
-    "live_count": 76,
+    "surfaced_total": 3209,
+    "live_count": 81,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
