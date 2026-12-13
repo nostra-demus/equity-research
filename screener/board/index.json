@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T07:17:36Z",
+  "generated_at": "2026-12-13T07:21:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -785,6 +785,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-172",
+      "headline": "Cyberattacks spark run on cash, as Woolworths shortages spread",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/retail/cyberattacks-spark-run-on-cash-as-woolworths-shortages-continue-20261213-p61m2o?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T06:20:49Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Cyberattacks have caused a run on cash and supply shortages at Woolworths, indicating significant operational disruption.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Cyberattacks have caused a run on cash and supply shortages at Woolworths, indicating significant operational disruption.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-127",
       "headline": "CK Infra’s $2b-plus EDL Energy sale moves at glacial pace",
       "headline_en": null,
@@ -1488,56 +1538,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-139",
-      "headline": "Cyberattacks spark run on cash, as Woolworths shortages continue",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/retail/cyberattacks-spark-run-on-cash-as-woolworths-shortages-continue-20261213-p61m2o?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T06:17:03Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Cyberattacks causing operational disruptions and supply shortages at Woolworths represent a material risk to revenue and customer trust.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Cyberattacks causing operational disruptions and supply shortages at Woolworths represent a material risk to revenue and customer trust.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths Group",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339907,9 +339907,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 773,
-    "news_picked_today": 203,
-    "news_dropped_today": 570
+    "news_seen_today": 784,
+    "news_picked_today": 204,
+    "news_dropped_today": 580
   },
   "book_momentum": {
     "live_count": 8,
