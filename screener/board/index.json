@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T00:44:27Z",
+  "generated_at": "2026-12-13T00:49:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-004",
@@ -37,6 +37,49 @@
       "event_types": [
         "regulatory",
         "cybersecurity"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-009",
+      "headline": "Vance Urges AI Executives to Share Wealth With Workers",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/vance-urges-ai-executives-to-share-wealth-with-workers-25d29196?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T00:41:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Political commentary on AI wealth distribution is currently aspirational and lacks specific policy or legislative impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "Political commentary on AI wealth distribution is currently aspirational and lacks specific policy or legislative impact.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
       ],
       "issuer_linkage": "sector",
       "companies": [],
@@ -338017,7 +338060,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5974,
+    "inbox_unconsumed": 5975,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -338026,9 +338069,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 40,
-    "news_picked_today": 8,
-    "news_dropped_today": 32
+    "news_seen_today": 45,
+    "news_picked_today": 9,
+    "news_dropped_today": 36
   },
   "book_momentum": {
     "live_count": 8,
