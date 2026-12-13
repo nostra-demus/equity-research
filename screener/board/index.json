@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T11:50:46Z",
+  "generated_at": "2026-12-13T12:07:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1338,6 +1338,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-248",
+      "headline": "DTXS SILK ROAD (00620): BUSINESS UPDATE POSSIBLE CAPITAL REORGANISATION",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300067.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-13T11:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "DTXS Silk Road announced a business update regarding a possible capital reorganization.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "DTXS Silk Road announced a business update regarding a possible capital reorganization.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "DTXS Silk Road",
+          "ticker": "00620",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-215",
       "headline": "SANDMARTIN INTL (00482): RESIGNATION OF EXECUTIVE DIRECTOR",
       "headline_en": null,
@@ -1900,55 +1949,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-123",
-      "headline": "Samsung eyes more deals after W25tr M&A push",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10967850",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:23:19Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Samsung is actively pursuing further M&A opportunities following a significant W25 trillion investment push.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Samsung is actively pursuing further M&A opportunities following a significant W25 trillion investment push.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -296180,76 +296180,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d687e214609b",
-      "idea_version": "IDEAV-882b5ce9e94dfb02",
-      "idea_version_started_at": "2026-12-12T00:34:44Z",
-      "ticker": "PMVP",
-      "company": "PMV Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company filed a prospectus supplement for an At-The-Market offering of up to $75 million in common stock, which introduces direct equity dilution and immediate prospective selling pressure.",
-      "why_now": "The prospectus supplement was filed late on December 11, 2026, opening an active equity distribution window.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-469898c9929a"
-      ],
-      "primary_source_event_id": "EVT-469898c9929a",
-      "source_headlines": [
-        "PMV Pharmaceuticals, Inc. Files Prospectus Supplement for At-the-Market Offering of Up to $75,000,000 of Common Stock"
-      ],
-      "source_headline": "PMV Pharmaceuticals, Inc. Files Prospectus Supplement for At-the-Market Offering of Up to $75,000,000 of Common Stock",
-      "source_url": "https://www.nasdaq.com/articles/pmv-pharmaceuticals-inc-files-prospectus-supplement-market-offering-75000000-common-stock",
-      "source_name": "Nasdaq",
-      "materiality_max": 85,
-      "newest_source_at": "2026-12-11T23:59:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T00:34:44Z",
-      "updated_at": "2026-12-12T00:34:44Z",
-      "decay_at": "2026-12-13T11:59:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ebfbd0cbbc7c",
       "idea_version": "IDEAV-b910026f1411ab49",
       "idea_version_started_at": "2026-12-12T04:26:21Z",
@@ -302449,6 +302379,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d687e214609b",
+      "idea_version": "IDEAV-882b5ce9e94dfb02",
+      "idea_version_started_at": "2026-12-12T00:34:44Z",
+      "ticker": "PMVP",
+      "company": "PMV Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company filed a prospectus supplement for an At-The-Market offering of up to $75 million in common stock, which introduces direct equity dilution and immediate prospective selling pressure.",
+      "why_now": "The prospectus supplement was filed late on December 11, 2026, opening an active equity distribution window.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-469898c9929a"
+      ],
+      "primary_source_event_id": "EVT-469898c9929a",
+      "source_headlines": [
+        "PMV Pharmaceuticals, Inc. Files Prospectus Supplement for At-the-Market Offering of Up to $75,000,000 of Common Stock"
+      ],
+      "source_headline": "PMV Pharmaceuticals, Inc. Files Prospectus Supplement for At-the-Market Offering of Up to $75,000,000 of Common Stock",
+      "source_url": "https://www.nasdaq.com/articles/pmv-pharmaceuticals-inc-files-prospectus-supplement-market-offering-75000000-common-stock",
+      "source_name": "Nasdaq",
+      "materiality_max": 85,
+      "newest_source_at": "2026-12-11T23:59:14Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T00:34:44Z",
+      "updated_at": "2026-12-12T00:34:44Z",
+      "decay_at": "2026-12-13T11:59:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c3228a35f8cd",
       "idea_version": "IDEAV-db56b6c7a25f2509",
       "idea_version_started_at": "2026-12-11T18:29:42Z",
@@ -303901,9 +303901,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 537,
+    "total_count": 538,
     "shown_count": 499,
-    "hidden_count": 38,
+    "hidden_count": 39,
     "side_counts": {
       "long": {
         "total_count": 272,
@@ -303911,9 +303911,9 @@
         "hidden_count": 22
       },
       "short": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -303932,6 +303932,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d687e214609b",
+        "idea_version": "IDEAV-882b5ce9e94dfb02",
+        "idea_version_started_at": "2026-12-12T00:34:44Z",
+        "ticker": "PMVP",
+        "company": "PMV Pharmaceuticals",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company filed a prospectus supplement for an At-The-Market offering of up to $75 million in common stock, which introduces direct equity dilution and immediate prospective selling pressure.",
+        "why_now": "The prospectus supplement was filed late on December 11, 2026, opening an active equity distribution window.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-469898c9929a"
+        ],
+        "primary_source_event_id": "EVT-469898c9929a",
+        "source_headlines": [
+          "PMV Pharmaceuticals, Inc. Files Prospectus Supplement for At-the-Market Offering of Up to $75,000,000 of Common Stock"
+        ],
+        "source_headline": "PMV Pharmaceuticals, Inc. Files Prospectus Supplement for At-the-Market Offering of Up to $75,000,000 of Common Stock",
+        "source_url": "https://www.nasdaq.com/articles/pmv-pharmaceuticals-inc-files-prospectus-supplement-market-offering-75000000-common-stock",
+        "source_name": "Nasdaq",
+        "materiality_max": 85,
+        "newest_source_at": "2026-12-11T23:59:14Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T00:34:44Z",
+        "updated_at": "2026-12-12T00:34:44Z",
+        "decay_at": "2026-12-13T11:59:14Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T11:59:14Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7c6921220f81",
         "idea_version": "IDEAV-e2078f7babe215d2",
@@ -340999,85 +341072,12 @@
         "archived_at": "2026-11-25T04:32:41Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-50f379c78b21",
-        "idea_version": "IDEAV-a2200e0fa3ee4378",
-        "idea_version_started_at": "2026-11-22T20:03:56Z",
-        "ticker": "NVDA",
-        "company": "Nvidia",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A California subpoena regarding potential criminal law violations introduces significant regulatory and legal uncertainty that could weigh on the stock's valuation multiple.",
-        "why_now": "The report of the subpoena emerged on 2026-11-22, creating immediate headline risk.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-700eedbddb86"
-        ],
-        "primary_source_event_id": "EVT-700eedbddb86",
-        "source_headlines": [
-          "More trouble for Nvidia? California issues subpoena, probe to look at potential criminal law violations: What we know"
-        ],
-        "source_headline": "More trouble for Nvidia? California issues subpoena, probe to look at potential criminal law violations: What we know",
-        "source_url": "https://www.livemint.com/companies/news/more-trouble-for-nvidia-california-issues-subpoena-probe-to-look-at-potential-criminal-law-violations-what-we-know-11795314313192.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-22T02:39:32Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-20T20:38:19Z",
-        "updated_at": "2026-11-22T20:03:56Z",
-        "decay_at": "2026-11-23T14:39:32Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T04:32:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3217,
-    "live_count": 87,
+    "live_count": 86,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -341096,9 +341096,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1402,
-    "news_picked_today": 367,
-    "news_dropped_today": 1035
+    "news_seen_today": 1447,
+    "news_picked_today": 377,
+    "news_dropped_today": 1070
   },
   "book_momentum": {
     "live_count": 8,
