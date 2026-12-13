@@ -45,12 +45,14 @@ one more conflict and zero protection. The scarce resource is merge throughput, 
 
 - PR state is **not proven from available data**. Some of these branches may have PRs that were
   closed on purpose or have review findings; this run could not read them.
-- The cause of nothing merging is inference, not observed: the repo transfer may also have broken
-  the scheduled merge routine, or the PRs may simply be waiting on review.
+- Other code PRs ARE merging: `main` took #840–#847 between 2026-12-09 and 2026-12-12, and the last
+  routine branch to reach `main` was `claude/tender-ramanujan-9qg255` on 2026-12-03. So the merge
+  path works. Inference, not from PR data: the routine's branches since then most likely never got a
+  PR at all, because PR creation is refused under the old repo name — they were pushed and left.
 
 ## Action for the owner (ranked)
 
-1. Re-point this routine (and check the scheduled merge routine) at `nostra-demus/equity-research`,
+1. Re-point this routine at `nostra-demus/equity-research`,
    so sessions can read and open PRs again.
 2. Decide the backlog: merge or close `r3tbgr` first (it already stacks two), then have one run
    rebase the remaining four onto it with letters BU–BX. One consolidated PR is cheaper to review
