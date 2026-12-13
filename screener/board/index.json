@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T09:55:51Z",
+  "generated_at": "2026-12-13T10:00:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-206",
@@ -997,6 +997,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-213",
+      "headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/finance/economy/dubai-approves-record-budget",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T09:48:54Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Dubai approved a record $109.9 billion budget, signaling significant government spending on infrastructure and economic growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Dubai approved a record $109.9 billion budget, signaling significant government spending on infrastructure and economic growth.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-202",
       "headline": "Sheikh Mohammed approves Dubai’s largest-ever budget, with Dh403.5 billion in spending",
       "headline_en": null,
@@ -1722,6 +1765,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-212",
+      "headline": "Heathrow third runway risks being delayed until 2042 as Burnham withholds backing",
+      "headline_en": null,
+      "url": "https://www.cityam.com/heathrow-third-runway-risks-being-delayed-until-2042-as-burnham-withholds-backing/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T09:56:56Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Heathrow's third runway project faces potential delays until 2042 due to lack of political backing, impacting long-term infrastructure development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Heathrow's third runway project faces potential delays until 2042 due to lack of political backing, impacting long-term infrastructure development.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Heathrow Airport",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-209",
       "headline": "ANA sets up firm to train pilots amid shortage fears, rising travel demand",
       "headline_en": null,
@@ -1864,104 +1957,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-184",
-      "headline": "Can Hongkong Land’s US$1 billion Landmark overhaul defend its Central rental empire?",
-      "headline_en": null,
-      "url": "https://www.scmp.com/business/companies/article/3377816/can-hongkong-lands-us1-billion-landmark-overhaul-defend-its-central-rental-empire",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T08:00:11Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Hongkong Land is committing US$1 billion to a major property overhaul, representing a significant capital expenditure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Hongkong Land is committing US$1 billion to a major property overhaul, representing a significant capital expenditure.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hongkong Land",
-          "ticker": null,
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-176",
-      "headline": "Samsung Electronics weighs investment in fabless firm Rebellions: sources",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10967923",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T07:25:46Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Samsung Electronics is considering a strategic investment in fabless firm Rebellions, which would expand its semiconductor ecosystem.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Samsung Electronics is considering a strategic investment in fabless firm Rebellions, which would expand its semiconductor ecosystem.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -340681,9 +340676,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1081,
-    "news_picked_today": 279,
-    "news_dropped_today": 802
+    "news_seen_today": 1094,
+    "news_picked_today": 283,
+    "news_dropped_today": 811
   },
   "book_momentum": {
     "live_count": 8,
