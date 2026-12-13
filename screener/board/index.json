@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T21:33:24Z",
+  "generated_at": "2026-12-13T21:40:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1459,6 +1459,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-345",
+      "headline": "RWC: AUD denominated Scheme consideration",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RWC?key=2924-03174133-3A708893",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-13T21:32:46Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Reliance Worldwide Corporation confirmed the AUD denominated scheme consideration for its acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Reliance Worldwide Corporation confirmed the AUD denominated scheme consideration for its acquisition.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reliance Worldwide Corporation",
+          "ticker": "RWC",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-278",
       "headline": "Serbien: Serbien: 1800 Verletzte und 13 Tote bei Explosion in Munitionsfabrik",
       "headline_en": "Serbia: 1800 injured and 13 dead in explosion at munitions factory",
@@ -1686,6 +1735,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-352",
+      "headline": "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BUS?key=2924-03174121-6A1360326",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-13T21:26:06Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "CopperCorp shareholders approved the sale of the Skyline project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "CopperCorp shareholders approved the sale of the Skyline project.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CopperCorp",
+          "ticker": "CPV",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-336",
       "headline": "Saudi billionaire offers to buy wealth fund stake in Riyad Bank",
       "headline_en": null,
@@ -1877,105 +1975,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-342",
-      "headline": "Genuine Parts Targets Debt Reduction, 4%–6% Growth After Motion Spinoff",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/genuine-parts-targets-debt-reduction-4-6-growth-after-motion-spinoff",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T20:12:15Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Genuine Parts Company announced a 4%–6% growth target and a strategic spinoff of its Motion business to reduce debt.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Genuine Parts Company announced a 4%–6% growth target and a strategic spinoff of its Motion business to reduce debt.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Genuine Parts Company",
-          "ticker": "GPC",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-334",
-      "headline": "Genuine Parts’ Motion Targets $10.9 Billion in Sales by 2029 Ahead of Separation",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/genuine-parts-motion-targets-109-billion-sales-2029-ahead-separation",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T18:12:15Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Genuine Parts Company set a specific revenue target of $10.9 billion by 2029.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Genuine Parts Company set a specific revenue target of $10.9 billion by 2029.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Genuine Parts",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -341747,9 +341746,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2866,
-    "news_picked_today": 653,
-    "news_dropped_today": 2213
+    "news_seen_today": 2899,
+    "news_picked_today": 667,
+    "news_dropped_today": 2232
   },
   "book_momentum": {
     "live_count": 8,
