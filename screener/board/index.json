@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T16:23:21Z",
+  "generated_at": "2026-12-13T16:32:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1338,6 +1338,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-303",
+      "headline": "Regions Financial Sees 25% Jump in Loan Pipeline, Margin Tailwinds Into 2027",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/regions-financial-sees-25-jump-loan-pipeline-margin-tailwinds-2027",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T16:12:14Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Regions Financial projects a 25% increase in loan pipeline and margin improvements through 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Regions Financial projects a 25% increase in loan pipeline and margin improvements through 2027.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Regions Financial",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-255",
       "headline": "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027",
       "headline_en": null,
@@ -1908,55 +1957,6 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-263",
-      "headline": "MMRDA Puts 4 BKC Commercial Plots Worth ₹5,377 Crore On Auction To Fund Infrastructure Push",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/mmrda-puts-4-bkc-commercial-plots-worth-5377-crore-on-auction-to-fund-infrastructure-push",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T13:12:58Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "MMRDA is auctioning commercial plots worth Rs 5,377 crore to fund infrastructure development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "MMRDA is auctioning commercial plots worth Rs 5,377 crore to fund infrastructure development.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MMRDA",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -341443,9 +341443,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2155,
-    "news_picked_today": 507,
-    "news_dropped_today": 1648
+    "news_seen_today": 2172,
+    "news_picked_today": 512,
+    "news_dropped_today": 1660
   },
   "book_momentum": {
     "live_count": 8,
