@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:40:10Z",
+  "generated_at": "2026-12-13T13:42:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1633,6 +1633,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-263",
+      "headline": "MMRDA Puts 4 BKC Commercial Plots Worth ₹5,377 Crore On Auction To Fund Infrastructure Push",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/mmrda-puts-4-bkc-commercial-plots-worth-5377-crore-on-auction-to-fund-infrastructure-push",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T13:12:58Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "MMRDA is auctioning commercial plots worth Rs 5,377 crore to fund infrastructure development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "MMRDA is auctioning commercial plots worth Rs 5,377 crore to fund infrastructure development.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MMRDA",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-258",
       "headline": "India-Canada massive US $50 bn trade deal: Jewellery, pharma among 6 sectors to benefit most | List, top stocks to watch",
       "headline_en": null,
@@ -1899,49 +1948,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-107",
-      "headline": "ECB set to close tumultuous year with third rate hike",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/banking/ecb-set-to-close-tumultuous-year-with-third-rate-hike-1.500781829",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T04:46:51Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "The ECB is raising interest rates for the third time, which impacts borrowing costs and market liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The ECB is raising interest rates for the third time, which impacts borrowing costs and market liquidity.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -341360,9 +341366,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1698,
-    "news_picked_today": 421,
-    "news_dropped_today": 1277
+    "news_seen_today": 1729,
+    "news_picked_today": 429,
+    "news_dropped_today": 1300
   },
   "book_momentum": {
     "live_count": 8,
