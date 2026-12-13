@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T18:44:17Z",
+  "generated_at": "2026-12-13T18:53:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1730,6 +1730,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-334",
+      "headline": "Genuine Parts’ Motion Targets $10.9 Billion in Sales by 2029 Ahead of Separation",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/genuine-parts-motion-targets-109-billion-sales-2029-ahead-separation",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T18:12:15Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Genuine Parts Company set a specific revenue target of $10.9 billion by 2029.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Genuine Parts Company set a specific revenue target of $10.9 billion by 2029.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Genuine Parts",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-303",
       "headline": "Regions Financial Sees 25% Jump in Loan Pipeline, Margin Tailwinds Into 2027",
       "headline_en": null,
@@ -1921,55 +1970,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-307",
-      "headline": "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/verizon-digs-8-billion-strategy-fend-satellite-competition",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T16:35:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Verizon announced an $8 billion strategy to enhance infrastructure and compete against satellite providers.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Verizon announced an $8 billion strategy to enhance infrastructure and compete against satellite providers.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Verizon",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -341593,9 +341593,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2487,
-    "news_picked_today": 577,
-    "news_dropped_today": 1910
+    "news_seen_today": 2511,
+    "news_picked_today": 582,
+    "news_dropped_today": 1929
   },
   "book_momentum": {
     "live_count": 8,
