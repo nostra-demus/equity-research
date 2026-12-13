@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T19:12:14Z",
+  "generated_at": "2026-12-13T19:33:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1583,6 +1583,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-336",
+      "headline": "Saudi billionaire offers to buy wealth fund stake in Riyad Bank",
+      "headline_en": null,
+      "url": "http://thepeninsulaqatar.com/article/13/12/2026/saudi-billionaire-offers-to-buy-wealth-fund-stake-in-riyad-bank",
+      "source_name": "The Peninsula Qatar — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T19:04:08Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A Saudi billionaire is seeking to acquire a stake in Riyad Bank, indicating potential ownership changes.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A Saudi billionaire is seeking to acquire a stake in Riyad Bank, indicating potential ownership changes.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Riyad Bank",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-323",
       "headline": "BP close to offloading historic North Sea operations",
       "headline_en": null,
@@ -1918,55 +1967,6 @@
           "name": "KeyCorp",
           "ticker": "KEY",
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-145",
-      "headline": "Vedanta Iron and Steel Merger: A Step-By-Step Guide To The Share-Swap Terms",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/vedanta-iron-and-steel-merger-a-step-by-step-guide-to-the-share-swap-terms-12456811#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:39:23Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "The merger and share-swap terms for Vedanta's iron and steel business represent a significant corporate restructuring event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "The merger and share-swap terms for Vedanta's iron and steel business represent a significant corporate restructuring event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vedanta",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -341664,9 +341664,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2556,
+    "news_seen_today": 2562,
     "news_picked_today": 587,
-    "news_dropped_today": 1969
+    "news_dropped_today": 1975
   },
   "book_momentum": {
     "live_count": 8,
