@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T02:48:12Z",
+  "generated_at": "2026-12-13T02:50:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-022",
@@ -294926,6 +294926,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ff2e7f02b381",
+      "idea_version": "IDEAV-968d313810ae166b",
+      "idea_version_started_at": "2026-12-13T02:49:13Z",
+      "ticker": "NTR",
+      "company": "Nutrien Ltd.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The India-Canada trade pact (CEPA) eliminates tariffs and secures long-term potash supply agreements, directly benefiting Canada's largest potash producer through increased export volumes to the Indian agricultural sector.",
+      "why_now": "The formal agreement to slash or eliminate most tariffs was confirmed on December 13, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 68,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6051a795d220",
+        "EVT-ea2c6abddcc9"
+      ],
+      "primary_source_event_id": "EVT-ea2c6abddcc9",
+      "source_headlines": [
+        "Canada, India agree to slash or eliminate most tariffs: Carney",
+        "India-Canada trade pact to boost potash imports, ensure reliable supply for agri: Piyush Goyal"
+      ],
+      "source_headline": "Canada, India agree to slash or eliminate most tariffs: Carney",
+      "source_url": "https://gulfnews.com/world/asia/india/canada-india-agree-to-slash-or-eliminate-most-tariffs-carney-1.500781049",
+      "source_name": "Gulf News",
+      "materiality_max": 77,
+      "newest_source_at": "2026-12-13T02:28:40Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T02:49:13Z",
+      "updated_at": "2026-12-13T02:49:13Z",
+      "decay_at": "2026-12-14T14:28:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-c0fcfb802088",
       "idea_version": "IDEAV-1ef76f4cbc219bc1",
       "idea_version_started_at": "2026-12-12T03:30:05Z",
@@ -297586,6 +297657,77 @@
       "surfaced_at": "2026-12-12T04:26:21Z",
       "updated_at": "2026-12-12T04:26:21Z",
       "decay_at": "2026-12-13T16:18:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-12b52752f576",
+      "idea_version": "IDEAV-ddb7c144902be247",
+      "idea_version_started_at": "2026-12-13T02:49:13Z",
+      "ticker": "EQIX",
+      "company": "Equinix, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The launch of Fabric One specifically targets the high-growth AI networking market, expanding the company's addressable revenue in high-density interconnection services.",
+      "why_now": "Product launch announced on December 13, 2026, provides a fresh catalyst for AI-related infrastructure growth.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e9de07dc57d2"
+      ],
+      "primary_source_event_id": "EVT-e9de07dc57d2",
+      "source_headlines": [
+        "Equinix Targets AI Networking Growth With Fabric One Launch"
+      ],
+      "source_headline": "Equinix Targets AI Networking Growth With Fabric One Launch",
+      "source_url": "https://www.nasdaq.com/articles/equinix-targets-ai-networking-growth-fabric-one-launch",
+      "source_name": "Nasdaq",
+      "materiality_max": 68,
+      "newest_source_at": "2026-12-13T02:12:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T02:49:13Z",
+      "updated_at": "2026-12-13T02:49:13Z",
+      "decay_at": "2026-12-14T14:12:09Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -339449,8 +339591,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3182,
-    "live_count": 61,
+    "surfaced_total": 3184,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
