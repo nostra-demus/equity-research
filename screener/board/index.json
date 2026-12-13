@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T10:45:38Z",
+  "generated_at": "2026-12-13T10:53:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -100,6 +100,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-230",
+      "headline": "Astrazeneca closes in on $10bn pharma swoop",
+      "headline_en": null,
+      "url": "https://www.cityam.com/astrazeneca-closes-in-on-10bn-pharma-swoop/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T10:45:23Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Astrazeneca is reportedly nearing a $10 billion acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Astrazeneca is reportedly nearing a $10 billion acquisition.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Astrazeneca",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1906,60 +1955,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-108",
-      "headline": "Billionaire Stokes open to Santos asset deals through Beach Energy",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/energy/billionaire-stokes-open-to-santos-asset-deals-through-beach-energy-20261213-p61kzv?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Billionaire Kerry Stokes is signaling potential asset acquisitions for Beach Energy involving Santos.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Billionaire Kerry Stokes is signaling potential asset acquisitions for Beach Energy involving Santos.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Beach Energy",
-          "ticker": null,
-          "listing_country": "AU"
-        },
-        {
-          "name": "Santos",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -341035,9 +341030,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1229,
-    "news_picked_today": 322,
-    "news_dropped_today": 907
+    "news_seen_today": 1252,
+    "news_picked_today": 327,
+    "news_dropped_today": 925
   },
   "book_momentum": {
     "live_count": 8,
