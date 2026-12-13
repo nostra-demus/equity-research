@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T03:56:04Z",
+  "generated_at": "2026-12-13T03:58:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-022",
@@ -138,6 +138,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-077",
+      "headline": "[Country Report] S. Korea Pursues $1.5B Peru Submarine Deal in Latin America Push",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283584",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T07:22:30Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "South Korea is pursuing a $1.5 billion submarine deal in Peru, representing a significant potential export contract for the defense sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "South Korea is pursuing a $1.5 billion submarine deal in Peru, representing a significant potential export contract for the defense sector.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "South Korea Government",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1842,49 +1891,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-056",
-      "headline": "India to offer Canada quota-based yellow pea concession under CEPA",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/news/economy/agriculture/india-to-offer-canada-quota-based-yellow-pea-concession-under-cepa/articleshow/136692839.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T02:27:13Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "India is offering a quota-based concession on yellow peas to Canada, impacting agricultural trade flows.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "India is offering a quota-based concession on yellow peas to Canada, impacting agricultural trade flows.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339603,9 +339609,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 369,
-    "news_picked_today": 78,
-    "news_dropped_today": 291
+    "news_seen_today": 375,
+    "news_picked_today": 80,
+    "news_dropped_today": 295
   },
   "book_momentum": {
     "live_count": 8,
