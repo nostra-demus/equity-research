@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-13T10:21:40Z",
+  "generated_at": "2026-12-13T10:25:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261213-223",
+      "headline": "SICHUAN EXPRESS (00107): CONNECTED TRANSACTION IN RELATION TO THE ACQUISITION OF 15% EQUITY INTEREST IN THE TARGET COMPANY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300029.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-13T10:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Sichuan Express is acquiring a 15% equity interest in a target company via a connected transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sichuan Express is acquiring a 15% equity interest in a target company via a connected transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sichuan Express",
+          "ticker": "00107",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261213-214",
       "headline": "SWIRE PACIFIC A SWIRE PACIFIC B (00019 00087): MAJOR TRANSACTION - PLACING OF CERTAIN CATHAY PACIFIC SHARES HELD BY THE COMPANY",
@@ -1764,20 +1813,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261213-207",
-      "headline": "Maruti Suzuki warns of production disruption in Haryana after supplier facility fire",
+      "inbox_id": "INB-20261213-226",
+      "headline": "Maruti Suzuki flags production hit at Haryana plants after fire at supplier’s facility amid 2.25 lakh vehicle backlog",
       "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/maruti-suzuki-warns-of-production-disruption-in-haryana-after-supplier-facility-fire-20053604.htm",
-      "source_name": "CNBC-TV18",
+      "url": "https://www.livemint.com/companies/news/maruti-suzuki-flags-production-hit-at-haryana-plants-after-fire-at-supplier-s-facility-amid-2-25-lakh-vehicle-backlog-11797155160039.html",
+      "source_name": "Mint",
       "input_nature": "news_headline",
-      "found_at": "2026-12-13T09:29:34Z",
+      "found_at": "2026-12-13T10:17:43Z",
       "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "A fire at a supplier facility threatens production for Maruti Suzuki, potentially impacting near-term output.",
+      "prelim_note": "Maruti Suzuki reports a production hit at its Haryana plants due to a fire at a supplier's facility, impacting a 2.25 lakh vehicle backlog.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 90,
-      "triage_reason": "A fire at a supplier facility threatens production for Maruti Suzuki, potentially impacting near-term output.",
+      "triage_reason": "Maruti Suzuki reports a production hit at its Haryana plants due to a fire at a supplier's facility, impacting a 2.25 lakh vehicle backlog.",
       "region": "IN",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1907,55 +1956,6 @@
         {
           "name": "Santos",
           "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-037",
-      "headline": "Inside the ambitious $190m bid for G8 that is backed by Caledonia execs",
-      "headline_en": null,
-      "url": "https://www.afr.com/policy/health-and-education/inside-the-ambitious-190m-bid-for-g8-that-is-backed-by-caledonia-execs-20261213-p61iov?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T02:02:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "A $190 million bid for G8 Education indicates potential M&A activity and valuation interest in the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "A $190 million bid for G8 Education indicates potential M&A activity and valuation interest in the sector.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "G8 Education",
-          "ticker": "GEM",
           "listing_country": "AU"
         }
       ],
@@ -340965,9 +340965,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1161,
-    "news_picked_today": 304,
-    "news_dropped_today": 857
+    "news_seen_today": 1177,
+    "news_picked_today": 309,
+    "news_dropped_today": 868
   },
   "book_momentum": {
     "live_count": 8,
