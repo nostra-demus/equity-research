@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T17:40:21Z",
+  "generated_at": "2026-12-13T17:46:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -149,6 +149,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-314",
+      "headline": "Vietnam’s Sun PhuQuoc Airways Inks $19.5 Billion Boeing Jet Deal",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/vietnam-s-sun-phuquoc-airways-inks-19-5-billion-boeing-jet-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T17:27:13Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Sun PhuQuoc Airways signed a $19.5 billion aircraft order with Boeing, representing a major commercial contract for the manufacturer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sun PhuQuoc Airways signed a $19.5 billion aircraft order with Boeing, representing a major commercial contract for the manufacturer.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Boeing",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1931,56 +1980,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-106",
-      "headline": "PepsiCo's Board Considering Ousting CEO Laguarta, WSJ Reports",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/pepsicos-board-considering-ousting-ceo-laguarta-wsj-reports-12456720#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T04:41:18Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "A report that the board is considering ousting the CEO of a major company is a material event regarding leadership stability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "A report that the board is considering ousting the CEO of a major company is a material event regarding leadership stability.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management",
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PepsiCo",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -341604,9 +341603,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2351,
-    "news_picked_today": 547,
-    "news_dropped_today": 1804
+    "news_seen_today": 2359,
+    "news_picked_today": 550,
+    "news_dropped_today": 1809
   },
   "book_momentum": {
     "live_count": 8,
