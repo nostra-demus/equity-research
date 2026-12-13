@@ -1,31 +1,31 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-24T19:36:18Z",
+  "archived_at": "2026-12-13T01:58:38Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-3569a6de6321",
-    "idea_version": "IDEAV-bfdd49c9df03dd82",
-    "idea_version_started_at": "2026-11-21T21:20:01Z",
-    "ticker": "00223",
-    "company": "ELIFE HLDGS",
-    "exchange": "HKEX",
+    "idea_id": "IDEA-49ed13be8258",
+    "idea_version": "IDEAV-fc8dbcf59776a2d7",
+    "idea_version_started_at": "2026-12-10T03:21:31Z",
+    "ticker": "MPHASIS",
+    "company": "Mphasis",
+    "exchange": "NSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The company issued a profit warning, indicating negative financial momentum.",
-    "why_now": "The profit warning was filed on 2026-11-20.",
-    "conviction": 65,
+    "reason": "Blackstone's planned divestment of a 9% stake worth Rs 4,200 crore creates immediate secondary supply pressure on the stock.",
+    "why_now": "Block trade disclosure reported on December 10, 2026.",
+    "conviction": 70,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 25,
+      "evidence": 14,
       "impact": 19,
       "specificity": 7,
-      "timing": 6,
+      "timing": 10,
       "expression": 0,
       "corroboration": 0,
       "learning_adjustment": 0
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -48,30 +49,30 @@
       "evidenceIds": []
     },
     "priced_in": "room",
-    "thesis_type": "company_specific",
+    "thesis_type": "liquidity_positioning",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-2dd17d8b0604"
+      "EVT-de1ee1602d54"
     ],
-    "primary_source_event_id": "EVT-2dd17d8b0604",
+    "primary_source_event_id": "EVT-de1ee1602d54",
     "source_headlines": [
-      "ELIFE HLDGS (00223): PROFIT WARNING"
+      "Blackstone to divest 9% in Mphasis for Rs 4.2k crore"
     ],
-    "source_headline": "ELIFE HLDGS (00223): PROFIT WARNING",
-    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1120/2026112001367.pdf",
-    "source_name": "HKEXnews (HK Exchange Filing)",
-    "materiality_max": 100,
-    "newest_source_at": "2026-11-20T11:17:00Z",
+    "source_headline": "Blackstone to divest 9% in Mphasis for Rs 4.2k crore",
+    "source_url": "https://timesofindia.indiatimes.com/business/india-business/blackstone-to-divest-9-in-mphasis-for-rs-4-2k-crore/articleshow/136608536.cms",
+    "source_name": "The Times of India (Business)",
+    "materiality_max": 95,
+    "newest_source_at": "2026-12-10T01:41:31Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-21T19:49:13Z",
-    "updated_at": "2026-11-21T21:20:01Z",
-    "decay_at": "2026-11-21T23:17:00Z",
+    "surfaced_at": "2026-12-10T01:28:07Z",
+    "updated_at": "2026-12-10T03:21:31Z",
+    "decay_at": "2026-12-11T13:41:31Z",
     "status": "live",
     "promoted_signal_id": null
   }
