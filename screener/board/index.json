@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-13T09:25:34Z",
+  "generated_at": "2026-12-13T09:29:01Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261213-206",
+      "headline": "ONGC’s 13-year gas migration battle ends with ₹16,371-crore Reliance settlement",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/ongcs-13-year-gas-migration-battle-ends-with-16371-cr-reliance-settlement/article71810308.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T09:22:06Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "ONGC reached a settlement with Reliance for Rs 16,371 crore, resolving a long-standing gas migration dispute.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ONGC reached a settlement with Reliance for Rs 16,371 crore, resolving a long-standing gas migration dispute.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ONGC",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Reliance Industries",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261213-203",
       "headline": "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn",
@@ -692,52 +746,47 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261213-180",
-      "headline": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
+      "inbox_id": "INB-20261213-204",
+      "headline": "KeyCorp Raises 2027 Return Target as Deposits Exceed Expectations",
       "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
-      "source_name": "The Economic Times",
+      "url": "https://www.nasdaq.com/articles/keycorp-raises-2027-return-target-deposits-exceed-expectations",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-13T07:13:36Z",
+      "found_at": "2026-12-13T09:12:06Z",
       "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "ONGC received a 163.71 billion INR settlement from Reliance following a long-standing gas migration dispute.",
+      "prelim_note": "KeyCorp raised its 2027 return target, signaling improved financial outlook based on deposit performance.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 95,
-      "triage_reason": "ONGC received a 163.71 billion INR settlement from Reliance following a long-standing gas migration dispute.",
-      "region": "IN",
+      "triage_reason": "KeyCorp raised its 2027 return target, signaling improved financial outlook based on deposit performance.",
+      "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 80,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 80,
+        "materiality": 75,
         "source_tier": 0,
-        "scope": 2,
-        "event": 6,
+        "scope": 6,
+        "event": 7,
         "size": 2,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "policy",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
+        "event_id": "guidance_change",
         "size_bucket": "large"
       },
       "event_types": [
-        "litigation_enforcement"
+        "guidance_change"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "ONGC",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Reliance",
-          "ticker": null,
-          "listing_country": "IN"
+          "name": "KeyCorp",
+          "ticker": "KEY",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1913,55 +1962,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-134",
-      "headline": "Acwa reaches financial close for SAR 13.7bn project in Kuwait",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21592493/Acwa-reaches-financial-close-for-SAR-13-7bn-project-in-Kuwait",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:52:24Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Acwa Power reached financial close for a SAR 13.7 billion project in Kuwait.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Acwa Power reached financial close for a SAR 13.7 billion project in Kuwait.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Acwa Power",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -340539,9 +340539,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1018,
-    "news_picked_today": 262,
-    "news_dropped_today": 756
+    "news_seen_today": 1035,
+    "news_picked_today": 266,
+    "news_dropped_today": 769
   },
   "book_momentum": {
     "live_count": 8,
