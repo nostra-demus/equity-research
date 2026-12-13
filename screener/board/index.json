@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T08:52:12Z",
+  "generated_at": "2026-12-13T08:55:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -943,6 +943,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-198",
+      "headline": "Dubai Ruler approves largest budget in emirate's history; Dh403.5 billion over 3 years",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/uae/dubai-ruler-approves-largest-budget-dh4035-million-2027-to-2029",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T08:46:47Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Dubai has approved a record-breaking Dh403.5 billion budget over three years, signaling significant public spending and economic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Dubai has approved a record-breaking Dh403.5 billion budget over three years, signaling significant public spending and economic expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1930,55 +1973,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-143",
-      "headline": "‎Chemanol: Court to resume hearing in SAR73M acquisition-related lawsuit",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1960589",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T09:06:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Chemanol faces a court hearing regarding a SAR 73 million acquisition-related lawsuit, representing a potential financial liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Chemanol faces a court hearing regarding a SAR 73 million acquisition-related lawsuit, representing a potential financial liability.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Chemanol",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -340197,9 +340191,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 946,
-    "news_picked_today": 241,
-    "news_dropped_today": 705
+    "news_seen_today": 965,
+    "news_picked_today": 246,
+    "news_dropped_today": 719
   },
   "book_momentum": {
     "live_count": 8,
