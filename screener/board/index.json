@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:09:50Z",
+  "generated_at": "2026-12-13T14:22:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -1008,6 +1008,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-278",
+      "headline": "Serbien: Serbien: 1800 Verletzte und 13 Tote bei Explosion in Munitionsfabrik",
+      "headline_en": "Serbia: 1800 injured and 13 dead in explosion at munitions factory",
+      "url": "https://www.handelsblatt.com/politik/international/serbien-1800-verletzte-und-13-tote-bei-explosion-in-munitionsfabrik/100277264.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T14:16:49Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A major explosion at a munitions factory resulted in 13 deaths and 1800 injuries, representing a significant operational and safety disaster.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "A major explosion at a munitions factory resulted in 13 deaths and 1800 injuries, representing a significant operational and safety disaster.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Munitions Factory",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-240",
       "headline": "Serbia seeks cause of arms factory explosions as death toll rises",
       "headline_en": null,
@@ -1885,49 +1934,6 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-202",
-      "headline": "Sheikh Mohammed approves Dubai’s largest-ever budget, with Dh403.5 billion in spending",
-      "headline_en": null,
-      "url": "https://gulfnews.com/uae/government/sheikh-mohammed-approves-dubais-largest-ever-budget-with-dh4035-billion-in-spending-1.500782009",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T08:50:49Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Dubai approved a record Dh403.5 billion budget, signaling significant government spending and economic stimulus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Dubai approved a record Dh403.5 billion budget, signaling significant government spending and economic stimulus.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -296663,76 +296669,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e5b4e7f03739",
-      "idea_version": "IDEAV-b1a4a15f4f43da30",
-      "idea_version_started_at": "2026-12-12T02:51:43Z",
-      "ticker": "APPN",
-      "company": "Appian Corporation",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Appian's forecast of 20% revenue growth driven by accelerating cloud business AI demand provides direct positive operating leverage to forward earnings and recurring revenue metrics.",
-      "why_now": "The company issued updated revenue growth guidance on December 12, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d93785d0b14c"
-      ],
-      "primary_source_event_id": "EVT-d93785d0b14c",
-      "source_headlines": [
-        "Appian Forecasts 20% Revenue Growth as AI Demand Accelerates Cloud Business"
-      ],
-      "source_headline": "Appian Forecasts 20% Revenue Growth as AI Demand Accelerates Cloud Business",
-      "source_url": "https://www.nasdaq.com/articles/appian-forecasts-20-revenue-growth-ai-demand-accelerates-cloud-business",
-      "source_name": "Nasdaq",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-12T02:12:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T02:51:43Z",
-      "updated_at": "2026-12-12T02:51:43Z",
-      "decay_at": "2026-12-13T14:12:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3ca8f8fe21a8",
       "idea_version": "IDEAV-038373d80ee8169b",
       "idea_version_started_at": "2026-12-13T03:09:25Z",
@@ -302079,6 +302015,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e5b4e7f03739",
+      "idea_version": "IDEAV-b1a4a15f4f43da30",
+      "idea_version_started_at": "2026-12-12T02:51:43Z",
+      "ticker": "APPN",
+      "company": "Appian Corporation",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Appian's forecast of 20% revenue growth driven by accelerating cloud business AI demand provides direct positive operating leverage to forward earnings and recurring revenue metrics.",
+      "why_now": "The company issued updated revenue growth guidance on December 12, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d93785d0b14c"
+      ],
+      "primary_source_event_id": "EVT-d93785d0b14c",
+      "source_headlines": [
+        "Appian Forecasts 20% Revenue Growth as AI Demand Accelerates Cloud Business"
+      ],
+      "source_headline": "Appian Forecasts 20% Revenue Growth as AI Demand Accelerates Cloud Business",
+      "source_url": "https://www.nasdaq.com/articles/appian-forecasts-20-revenue-growth-ai-demand-accelerates-cloud-business",
+      "source_name": "Nasdaq",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-12T02:12:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T02:51:43Z",
+      "updated_at": "2026-12-12T02:51:43Z",
+      "decay_at": "2026-12-13T14:12:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6f55bf31e25a",
       "idea_version": "IDEAV-fc6ec1e2386fc81b",
       "idea_version_started_at": "2026-12-11T02:38:26Z",
@@ -304103,14 +304109,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 546,
+    "total_count": 547,
     "shown_count": 499,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       },
       "short": {
         "total_count": 273,
@@ -304134,6 +304140,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e5b4e7f03739",
+        "idea_version": "IDEAV-b1a4a15f4f43da30",
+        "idea_version_started_at": "2026-12-12T02:51:43Z",
+        "ticker": "APPN",
+        "company": "Appian Corporation",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Appian's forecast of 20% revenue growth driven by accelerating cloud business AI demand provides direct positive operating leverage to forward earnings and recurring revenue metrics.",
+        "why_now": "The company issued updated revenue growth guidance on December 12, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 64,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d93785d0b14c"
+        ],
+        "primary_source_event_id": "EVT-d93785d0b14c",
+        "source_headlines": [
+          "Appian Forecasts 20% Revenue Growth as AI Demand Accelerates Cloud Business"
+        ],
+        "source_headline": "Appian Forecasts 20% Revenue Growth as AI Demand Accelerates Cloud Business",
+        "source_url": "https://www.nasdaq.com/articles/appian-forecasts-20-revenue-growth-ai-demand-accelerates-cloud-business",
+        "source_name": "Nasdaq",
+        "materiality_max": 89,
+        "newest_source_at": "2026-12-12T02:12:06Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T02:51:43Z",
+        "updated_at": "2026-12-12T02:51:43Z",
+        "decay_at": "2026-12-13T14:12:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T14:12:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-46fbcfa778af",
         "idea_version": "IDEAV-68b8110280724141",
@@ -337021,81 +337100,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-e18a9798bd39",
-        "idea_version": "IDEAV-0ca670715647787d",
-        "idea_version_started_at": "2026-11-27T00:49:33Z",
-        "ticker": "PTX",
-        "company": "Prescient Therapeutics",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A webinar discussing a Phase 2a DOC review suggests progress in their product development pipeline, potentially leading to future revenue streams.",
-        "why_now": "The webinar is scheduled for today, providing a current catalyst for investor attention.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a568234d21c0"
-        ],
-        "primary_source_event_id": "EVT-a568234d21c0",
-        "source_headlines": [
-          "PTX: PTX webinar post PTX-100 Phase 2a DOC review"
-        ],
-        "source_headline": "PTX: PTX webinar post PTX-100 Phase 2a DOC review",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PTX?key=2924-03167727-3A707682",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 73,
-        "newest_source_at": "2026-11-27T00:12:31Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T00:49:33Z",
-        "updated_at": "2026-11-27T00:49:33Z",
-        "decay_at": "2026-11-28T12:12:31Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T00:36:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-2d93368aeb39",
         "idea_version": "IDEAV-5aa762719f2d6b61",
         "idea_version_started_at": "2026-11-27T00:24:37Z",
@@ -341270,7 +341274,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3221,
-    "live_count": 81,
+    "live_count": 80,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
