@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T01:41:22Z",
+  "generated_at": "2026-12-13T01:49:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-022",
@@ -96,6 +96,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-028",
+      "headline": "India-Canada trade agreement highlights: Tariff cuts, $100 billion investment plan and more",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-canada-trade-agreement-highlights-tariff-cuts-100-billion-investment-plan-and-more/articleshow/136692481.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:21:24Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "The announcement of a $100 billion investment plan between India and Canada represents a major cross-border economic agreement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The announcement of a $100 billion investment plan between India and Canada represents a major cross-border economic agreement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -199,6 +242,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-029",
+      "headline": "Trump to meet China's Xi Jinping, sign Vietnam trade deal during two-day G20 Leaders' Summit in Florida",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/us-news/trump-to-meet-chinas-xi-jinping-sign-vietnam-trade-deal-during-two-day-g20-leaders-summit-in-florida-11797124546868.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T01:37:50Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A high-level meeting between the US and China to sign a trade deal is a major geopolitical event affecting global trade policy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "A high-level meeting between the US and China to sign a trade deal is a major geopolitical event affecting global trade policy.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1090,6 +1176,49 @@
         "size": 0,
         "recency": 5,
         "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "macro",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-030",
+      "headline": "Presidential candidate’s convoy attacked in southern Nigeria",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/26fd3749-d068-4c38-be78-5c8fef95dcc6?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T00:26:53Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "An attack on a presidential candidate's convoy in Nigeria represents a significant escalation in political instability and security risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 46,
+      "triage_reason": "An attack on a presidential candidate's convoy in Nigeria represents a significant escalation in political instability and security risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": -43,
+        "event": 0,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -338795,7 +338924,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 5992,
+    "inbox_unconsumed": 5995,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -338804,9 +338933,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 133,
-    "news_picked_today": 27,
-    "news_dropped_today": 106
+    "news_seen_today": 142,
+    "news_picked_today": 30,
+    "news_dropped_today": 112
   },
   "book_momentum": {
     "live_count": 8,
