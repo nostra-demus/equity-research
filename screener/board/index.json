@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:16:39Z",
+  "generated_at": "2026-12-13T06:21:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -1140,6 +1140,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-139",
+      "headline": "Cyberattacks spark run on cash, as Woolworths shortages continue",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/retail/cyberattacks-spark-run-on-cash-as-woolworths-shortages-continue-20261213-p61m2o?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T06:17:03Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Cyberattacks causing operational disruptions and supply shortages at Woolworths represent a material risk to revenue and customer trust.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Cyberattacks causing operational disruptions and supply shortages at Woolworths represent a material risk to revenue and customer trust.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths Group",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-129",
       "headline": "Carlsberg India IPO timeline revealed: Tuborg maker gears up for D-Street debut next week - Check key dates, OFS details",
       "headline_en": null,
@@ -1914,49 +1964,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-103",
-      "headline": "India-Canada Trade Deal Talks Conclude, What Zero-Duty Access & $100 Billion Investment Push Mean For India",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/india-canada-trade-deal-talks-conclude-what-zero-duty-access-100-billion-investment-push-mean-for-india",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T04:10:54Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Conclusion of trade deal talks with zero-duty access and a $100 billion investment push represents a significant macro-economic development for India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Conclusion of trade deal talks with zero-duty access and a $100 billion investment push represents a significant macro-economic development for India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -296187,78 +296194,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-9b0b11cfb258",
-      "idea_version": "IDEAV-f239768501129765",
-      "idea_version_started_at": "2026-12-11T19:38:48Z",
-      "ticker": "PUMSY",
-      "company": "Puma SE",
-      "exchange": "OTC Markets",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Puma is projecting steeper losses due to a critical licensing partner's inability to meet payment obligations, signaling a direct hit to revenue and cash flow.",
-      "why_now": "The warning was issued on 2026-12-11, indicating immediate downward pressure on earnings expectations.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-596c03fe8016",
-        "EVT-b0377e0103f9"
-      ],
-      "primary_source_event_id": "EVT-596c03fe8016",
-      "source_headlines": [
-        "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-        "Puma Projects Steeper Losses as Licensing Partner Unable to Pay"
-      ],
-      "source_headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-11T18:18:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T19:38:48Z",
-      "updated_at": "2026-12-11T19:38:48Z",
-      "decay_at": "2026-12-13T06:18:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-418e444aa168",
       "idea_version": "IDEAV-8eb2bb260385b186",
       "idea_version_started_at": "2026-12-12T11:46:25Z",
@@ -300387,6 +300322,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-9b0b11cfb258",
+      "idea_version": "IDEAV-f239768501129765",
+      "idea_version_started_at": "2026-12-11T19:38:48Z",
+      "ticker": "PUMSY",
+      "company": "Puma SE",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Puma is projecting steeper losses due to a critical licensing partner's inability to meet payment obligations, signaling a direct hit to revenue and cash flow.",
+      "why_now": "The warning was issued on 2026-12-11, indicating immediate downward pressure on earnings expectations.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-596c03fe8016",
+        "EVT-b0377e0103f9"
+      ],
+      "primary_source_event_id": "EVT-596c03fe8016",
+      "source_headlines": [
+        "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
+        "Puma Projects Steeper Losses as Licensing Partner Unable to Pay"
+      ],
+      "source_headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-11T18:18:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T19:38:48Z",
+      "updated_at": "2026-12-11T19:38:48Z",
+      "decay_at": "2026-12-13T06:18:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-d1fa2d7388b9",
       "idea_version": "IDEAV-3caca620daeec6a2",
       "idea_version_started_at": "2026-12-11T18:46:46Z",
@@ -302615,9 +302622,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 536,
+    "total_count": 537,
     "shown_count": 499,
-    "hidden_count": 37,
+    "hidden_count": 38,
     "side_counts": {
       "long": {
         "total_count": 273,
@@ -302625,9 +302632,9 @@
         "hidden_count": 23
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -302646,6 +302653,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-9b0b11cfb258",
+        "idea_version": "IDEAV-f239768501129765",
+        "idea_version_started_at": "2026-12-11T19:38:48Z",
+        "ticker": "PUMSY",
+        "company": "Puma SE",
+        "exchange": "OTC Markets",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Puma is projecting steeper losses due to a critical licensing partner's inability to meet payment obligations, signaling a direct hit to revenue and cash flow.",
+        "why_now": "The warning was issued on 2026-12-11, indicating immediate downward pressure on earnings expectations.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-596c03fe8016",
+          "EVT-b0377e0103f9"
+        ],
+        "primary_source_event_id": "EVT-596c03fe8016",
+        "source_headlines": [
+          "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
+          "Puma Projects Steeper Losses as Licensing Partner Unable to Pay"
+        ],
+        "source_headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-11T18:18:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-11T19:38:48Z",
+        "updated_at": "2026-12-11T19:38:48Z",
+        "decay_at": "2026-12-13T06:18:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T06:18:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d1fa2d7388b9",
         "idea_version": "IDEAV-3caca620daeec6a2",
@@ -339714,87 +339796,12 @@
         "archived_at": "2026-11-25T02:12:16Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-0a07bc01952d",
-        "idea_version": "IDEAV-cb84f68ad012059b",
-        "idea_version_started_at": "2026-11-22T01:14:26Z",
-        "ticker": "1211",
-        "company": "BYD Company",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A Dutch court order blocking European sales of the BYD Ti7 due to design infringement directly stalls European export traction for a key vehicle model.",
-        "why_now": "Injunction issued and reported on November 22, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-685f9f8a6ba8"
-        ],
-        "primary_source_event_id": "EVT-685f9f8a6ba8",
-        "source_headlines": [
-          "Dutch court bars EU sales of BYD Ti7, citing infringement of Land Rover Defender design rights"
-        ],
-        "source_headline": "Dutch court bars EU sales of BYD Ti7, citing infringement of Land Rover Defender design rights",
-        "source_url": "https://cnevpost.com/2026/11/22/dutch-court-bars-eu-sales-byd-ti7-land-rover-defender-design/",
-        "source_name": "CnEVPost",
-        "materiality_max": 85,
-        "newest_source_at": "2026-11-22T01:07:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T01:14:26Z",
-        "updated_at": "2026-11-22T01:14:26Z",
-        "decay_at": "2026-11-23T13:07:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T01:23:09Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3195,
-    "live_count": 70,
+    "live_count": 69,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -339813,9 +339820,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 652,
-    "news_picked_today": 155,
-    "news_dropped_today": 497
+    "news_seen_today": 661,
+    "news_picked_today": 158,
+    "news_dropped_today": 503
   },
   "book_momentum": {
     "live_count": 8,
