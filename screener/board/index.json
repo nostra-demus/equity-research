@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T23:10:59Z",
+  "generated_at": "2026-12-13T23:13:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-400",
@@ -296507,76 +296507,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-418e444aa168",
-      "idea_version": "IDEAV-8eb2bb260385b186",
-      "idea_version_started_at": "2026-12-12T11:46:25Z",
-      "ticker": "HBAN",
-      "company": "Huntington Bancshares",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Huntington Bancshares reaffirmed its 2027 EPS outlook and anticipates growth despite competitive pressures, indicating confidence in its future performance.",
-      "why_now": "The reaffirmation of guidance provides current insight into the company's forward-looking financial expectations.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ac796ecd4960"
-      ],
-      "primary_source_event_id": "EVT-ac796ecd4960",
-      "source_headlines": [
-        "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition"
-      ],
-      "source_headline": "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition",
-      "source_url": "https://www.nasdaq.com/articles/huntington-bancshares-reaffirms-2027-eps-outlook-sees-growth-despite-competition",
-      "source_name": "Nasdaq",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-12T11:12:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T11:46:25Z",
-      "updated_at": "2026-12-12T11:46:25Z",
-      "decay_at": "2026-12-13T23:12:10Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e5f0079254ae",
       "idea_version": "IDEAV-ef55f24a38c193e7",
       "idea_version_started_at": "2026-12-13T17:12:49Z",
@@ -297273,6 +297203,297 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-233cdad20081",
+      "idea_version": "IDEAV-eeb708275caaaddb",
+      "idea_version_started_at": "2026-12-13T23:11:10Z",
+      "ticker": "WOW",
+      "company": "Woolworths Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major cyberattack has caused a direct $180 million loss in sales over just a five-day period, indicating significant operational disruption and immediate revenue leakage.",
+      "why_now": "The specific $180 million impact was just disclosed in the December 13 news cycle following the cyber event.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-61560b77fdfe",
+        "EVT-395f059c017a",
+        "EVT-5d8cc37e49e9"
+      ],
+      "primary_source_event_id": "EVT-61560b77fdfe",
+      "source_headlines": [
+        "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+        "Woolworths takes $180m hit; Wes Maas bids to buy back company",
+        "Woolworths reveals $180m sales hit from cyberattack"
+      ],
+      "source_headline": "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+      "source_url": "https://www.afr.com/markets/equity-markets/asx-set-to-bounce-woolworths-faces-market-test-after-cyber-attack-20261214-p61m2t?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T23:04:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T00:23:46Z",
+      "updated_at": "2026-12-13T23:11:10Z",
+      "decay_at": "2026-12-15T11:04:20Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-38dff341f1a4",
+      "idea_version": "IDEAV-4497641e3136bb44",
+      "idea_version_started_at": "2026-12-13T23:11:10Z",
+      "ticker": "SX2",
+      "company": "Southern Cross Gold",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is undertaking a significant US$150 million equity raising, which typically results in immediate share price dilution and downward pressure.",
+      "why_now": "The capital raising announcement was filed on December 13, usually coinciding with a trading halt or immediate price adjustment.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9875e43a307b"
+      ],
+      "primary_source_event_id": "EVT-9875e43a307b",
+      "source_headlines": [
+        "SX2: SX2 to Undertake a US$150m Equity Rasing [price-sensitive]"
+      ],
+      "source_headline": "SX2: SX2 to Undertake a US$150m Equity Rasing [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SX2?key=2924-03174216-3A708920",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T22:26:51Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T23:11:10Z",
+      "updated_at": "2026-12-13T23:11:10Z",
+      "decay_at": "2026-12-15T10:26:51Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-67191417519e",
+      "idea_version": "IDEAV-c6df2035f2077785",
+      "idea_version_started_at": "2026-12-13T23:11:10Z",
+      "ticker": "BFG",
+      "company": "Bell Financial Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Profit before tax has declined 18% for the 11 months ending November 2026, signaling a sharp deterioration in margins and earnings power.",
+      "why_now": "The negative earnings update covering the period through November was just released on December 13.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b2a5e378e1a8"
+      ],
+      "primary_source_event_id": "EVT-b2a5e378e1a8",
+      "source_headlines": [
+        "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]"
+      ],
+      "source_headline": "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BFG?key=2924-03174241-3A708933",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T22:42:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T23:11:10Z",
+      "updated_at": "2026-12-13T23:11:10Z",
+      "decay_at": "2026-12-15T10:42:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d38b8f11d860",
+      "idea_version": "IDEAV-d36461443e9a4c17",
+      "idea_version_started_at": "2026-12-13T23:11:10Z",
+      "ticker": "MGH",
+      "company": "Maas Group Holdings",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has received a non-binding indicative offer as founder Wes Maas moves to buy back the company and take it private.",
+      "why_now": "The receipt of the offer was officially filed on the ASX on December 13, creating an immediate M&A floor and premium potential.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ef4ff7ee2917",
+        "EVT-395f059c017a"
+      ],
+      "primary_source_event_id": "EVT-ef4ff7ee2917",
+      "source_headlines": [
+        "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
+        "Woolworths takes $180m hit; Wes Maas bids to buy back company"
+      ],
+      "source_headline": "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MGH?key=2924-03174246-2A1716769",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T22:52:32Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T23:11:10Z",
+      "updated_at": "2026-12-13T23:11:10Z",
+      "decay_at": "2026-12-15T10:52:32Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -300782,17 +301003,17 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-1be35230099d",
-      "idea_version": "IDEAV-1047ec2706f8af1d",
-      "idea_version_started_at": "2026-12-11T00:16:49Z",
-      "ticker": "HUM",
-      "company": "Humana",
-      "exchange": "NYSE",
+      "idea_id": "IDEA-418e444aa168",
+      "idea_version": "IDEAV-8eb2bb260385b186",
+      "idea_version_started_at": "2026-12-12T11:46:25Z",
+      "ticker": "HBAN",
+      "company": "Huntington Bancshares",
+      "exchange": "NASDAQ",
       "direction": "long",
       "pair_with": null,
-      "reason": "Humana provided positive forward-looking guidance, projecting earnings to exceed estimates for 2027 with sustained growth into 2028.",
-      "why_now": "The guidance update was issued on December 10, 2026.",
-      "conviction": 75,
+      "reason": "Huntington Bancshares reaffirmed its 2027 EPS outlook and anticipates growth despite competitive pressures, indicating confidence in its future performance.",
+      "why_now": "The reaffirmation of guidance provides current insight into the company's forward-looking financial expectations.",
+      "conviction": 55,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 65,
       "trade_score_basis": "event_driven_v3",
@@ -300826,26 +301047,26 @@
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-3f813cba85a9"
+        "EVT-ac796ecd4960"
       ],
-      "primary_source_event_id": "EVT-3f813cba85a9",
+      "primary_source_event_id": "EVT-ac796ecd4960",
       "source_headlines": [
-        "Humana expects 2027 earnings to top estimates, projects growth into 2028 and beyond"
+        "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition"
       ],
-      "source_headline": "Humana expects 2027 earnings to top estimates, projects growth into 2028 and beyond",
-      "source_url": "https://www.fiercehealthcare.com/payers/humana-expects-2027-earnings-top-estimates-projects-growth-2028-and-beyond",
-      "source_name": "Fierce Healthcare",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-10T22:58:23Z",
+      "source_headline": "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition",
+      "source_url": "https://www.nasdaq.com/articles/huntington-bancshares-reaffirms-2027-eps-outlook-sees-growth-despite-competition",
+      "source_name": "Nasdaq",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-12T11:12:10Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
         "latest_decision": null,
         "data_pool_present": false
       },
-      "surfaced_at": "2026-12-11T00:16:49Z",
-      "updated_at": "2026-12-11T00:16:49Z",
-      "decay_at": "2026-12-12T10:58:23Z",
+      "surfaced_at": "2026-12-12T11:46:25Z",
+      "updated_at": "2026-12-12T11:46:25Z",
+      "decay_at": "2026-12-13T23:12:10Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -302537,78 +302758,6 @@
       "surfaced_at": "2026-12-12T07:11:24Z",
       "updated_at": "2026-12-12T07:11:24Z",
       "decay_at": "2026-12-13T18:55:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-233cdad20081",
-      "idea_version": "IDEAV-428c7e49e2f322c8",
-      "idea_version_started_at": "2026-12-12T04:09:37Z",
-      "ticker": "WOW",
-      "company": "Woolworths Group",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A major cybersecurity incident is causing supply chain disruptions and empty shelves, which will directly impact quarterly revenue and operational margins.",
-      "why_now": "The operational impact is live as of 2026-12-12, with the full extent of the financial damage yet to be quantified.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-258288f4ffba"
-      ],
-      "primary_source_event_id": "EVT-258288f4ffba",
-      "source_headlines": [
-        "Woolworths Shelves Empty as Stores Feel Cyberattack Impact"
-      ],
-      "source_headline": "Woolworths Shelves Empty as Stores Feel Cyberattack Impact",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/woolworths-shelves-thin-out-as-stores-feel-cyberattack-effects",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T02:44:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T00:23:46Z",
-      "updated_at": "2026-12-12T04:09:37Z",
-      "decay_at": "2026-12-13T14:44:38Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304581,9 +304730,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
+    "total_count": 565,
     "shown_count": 500,
-    "hidden_count": 66,
+    "hidden_count": 65,
     "side_counts": {
       "long": {
         "total_count": 284,
@@ -304591,19 +304740,19 @@
         "hidden_count": 34
       },
       "short": {
-        "total_count": 284,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 34
+        "hidden_count": 33
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2598,
+      "evicted_count": 2599,
       "oldest_retained_at": "2026-11-22T11:49:13Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1623,
-          "oldest_retained_at": "2026-11-24T16:55:52Z"
+          "evicted_count": 1624,
+          "oldest_retained_at": "2026-11-24T22:13:00Z"
         },
         "short": {
           "evicted_count": 977,
@@ -304612,6 +304761,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-418e444aa168",
+        "idea_version": "IDEAV-8eb2bb260385b186",
+        "idea_version_started_at": "2026-12-12T11:46:25Z",
+        "ticker": "HBAN",
+        "company": "Huntington Bancshares",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Huntington Bancshares reaffirmed its 2027 EPS outlook and anticipates growth despite competitive pressures, indicating confidence in its future performance.",
+        "why_now": "The reaffirmation of guidance provides current insight into the company's forward-looking financial expectations.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ac796ecd4960"
+        ],
+        "primary_source_event_id": "EVT-ac796ecd4960",
+        "source_headlines": [
+          "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition"
+        ],
+        "source_headline": "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition",
+        "source_url": "https://www.nasdaq.com/articles/huntington-bancshares-reaffirms-2027-eps-outlook-sees-growth-despite-competition",
+        "source_name": "Nasdaq",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-12T11:12:10Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T11:46:25Z",
+        "updated_at": "2026-12-12T11:46:25Z",
+        "decay_at": "2026-12-13T23:12:10Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T23:12:10Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-092f52101f4d",
         "idea_version": "IDEAV-6c9d03b4a746f2c0",
@@ -306239,81 +306461,6 @@
         },
         "surfaced_at": "2026-12-12T04:26:21Z",
         "updated_at": "2026-12-12T04:26:21Z",
-        "decay_at": "2026-12-13T14:44:38Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T14:44:38Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-233cdad20081",
-        "idea_version": "IDEAV-428c7e49e2f322c8",
-        "idea_version_started_at": "2026-12-12T04:09:37Z",
-        "ticker": "WOW",
-        "company": "Woolworths Group",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A major cybersecurity incident is causing supply chain disruptions and empty shelves, which will directly impact quarterly revenue and operational margins.",
-        "why_now": "The operational impact is live as of 2026-12-12, with the full extent of the financial damage yet to be quantified.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-258288f4ffba"
-        ],
-        "primary_source_event_id": "EVT-258288f4ffba",
-        "source_headlines": [
-          "Woolworths Shelves Empty as Stores Feel Cyberattack Impact"
-        ],
-        "source_headline": "Woolworths Shelves Empty as Stores Feel Cyberattack Impact",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/woolworths-shelves-thin-out-as-stores-feel-cyberattack-effects",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-12T02:44:38Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-07T00:23:46Z",
-        "updated_at": "2026-12-12T04:09:37Z",
         "decay_at": "2026-12-13T14:44:38Z",
         "status": "expired",
         "promoted_signal_id": null,
@@ -309654,8 +309801,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-12T10:58:23Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-13T23:11:46Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -337714,79 +337861,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-6b2cd695b3aa",
-        "idea_version": "IDEAV-92552a171a6d3798",
-        "idea_version_started_at": "2026-11-27T18:07:52Z",
-        "ticker": "UBER",
-        "company": "Uber Technologies",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Securing an 87.13% stake in Delivery Hero consolidates Uber's dominance in the food delivery market, likely leading to improved unit economics through reduced competition and operational synergies.",
-        "why_now": "The stake acquisition was reported on 2026-11-27.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-99627eb60697"
-        ],
-        "primary_source_event_id": "EVT-99627eb60697",
-        "source_headlines": [
-          "Uber Secures 87.13% Stake In Delivery Hero"
-        ],
-        "source_headline": "Uber Secures 87.13% Stake In Delivery Hero",
-        "source_url": "https://www.nasdaq.com/articles/uber-secures-8713-stake-delivery-hero",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T12:10:20Z",
-        "prior_coverage": {
-          "has_run": true,
-          "latest_run": "analyses/UBER_2026-08-09",
-          "latest_decision": "Watchlist",
-          "data_pool_present": true
-        },
-        "surfaced_at": "2026-11-27T18:07:52Z",
-        "updated_at": "2026-11-27T18:07:52Z",
-        "decay_at": "2026-11-29T00:10:20Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T14:50:25Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1820b9b947cf",
         "idea_version": "IDEAV-eec8c58793c7a0c7",
         "idea_version_started_at": "2026-11-27T15:34:45Z",
@@ -341817,12 +341891,86 @@
         "archived_at": "2026-11-26T06:44:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-380e22d36d53",
+        "idea_version": "IDEAV-8df049924daf4765",
+        "idea_version_started_at": "2026-11-22T21:58:56Z",
+        "ticker": "IFN",
+        "company": "Infomedia Ltd",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a negative earnings guidance update, signaling a material deterioration in revenue or margin expectations compared to prior market consensus.",
+        "why_now": "The trading update was filed on 2026-11-22, making the impact immediate for the next trading session.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9e4da7a8ed0a"
+        ],
+        "primary_source_event_id": "EVT-9e4da7a8ed0a",
+        "source_headlines": [
+          "IFN: Trading Update and Earnings Guidance [price-sensitive]"
+        ],
+        "source_headline": "IFN: Trading Update and Earnings Guidance [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IFN?key=2924-03164878-2A1712061",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-11-22T21:48:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-22T21:58:56Z",
+        "updated_at": "2026-11-22T21:58:56Z",
+        "decay_at": "2026-11-24T09:48:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-25T21:50:26Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3232,
-    "live_count": 67,
+    "surfaced_total": 3235,
+    "live_count": 70,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

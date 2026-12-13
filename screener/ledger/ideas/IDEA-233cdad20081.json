@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-233cdad20081",
-  "idea_version": "IDEAV-428c7e49e2f322c8",
-  "idea_version_started_at": "2026-12-12T04:09:37Z",
+  "idea_version": "IDEAV-eeb708275caaaddb",
+  "idea_version_started_at": "2026-12-13T23:11:10Z",
   "ticker": "WOW",
   "company": "Woolworths Group",
   "exchange": "ASX",
@@ -11,9 +11,9 @@
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "A major cybersecurity incident is causing supply chain disruptions and empty shelves, which will directly impact quarterly revenue and operational margins.",
-  "why_now": "The operational impact is live as of 2026-12-12, with the full extent of the financial damage yet to be quantified.",
-  "conviction": 70,
+  "reason": "A major cyberattack has caused a direct $180 million loss in sales over just a five-day period, indicating significant operational disruption and immediate revenue leakage.",
+  "why_now": "The specific $180 million impact was just disclosed in the December 13 news cycle following the cyber event.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
@@ -49,17 +49,21 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-258288f4ffba"
+    "EVT-61560b77fdfe",
+    "EVT-395f059c017a",
+    "EVT-5d8cc37e49e9"
   ],
-  "primary_source_event_id": "EVT-258288f4ffba",
+  "primary_source_event_id": "EVT-61560b77fdfe",
   "source_headlines": [
-    "Woolworths Shelves Empty as Stores Feel Cyberattack Impact"
+    "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+    "Woolworths takes $180m hit; Wes Maas bids to buy back company",
+    "Woolworths reveals $180m sales hit from cyberattack"
   ],
-  "source_headline": "Woolworths Shelves Empty as Stores Feel Cyberattack Impact",
-  "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/woolworths-shelves-thin-out-as-stores-feel-cyberattack-effects",
-  "source_name": "Bloomberg",
+  "source_headline": "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+  "source_url": "https://www.afr.com/markets/equity-markets/asx-set-to-bounce-woolworths-faces-market-test-after-cyber-attack-20261214-p61m2t?ref=rss&utm_medium=rss&utm_source=rss_feed",
+  "source_name": "Australian Financial Review",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-12T02:44:38Z",
+  "newest_source_at": "2026-12-13T23:04:20Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +71,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-07T00:23:46Z",
-  "updated_at": "2026-12-12T04:09:37Z",
-  "decay_at": "2026-12-13T14:44:38Z",
+  "updated_at": "2026-12-13T23:11:10Z",
+  "decay_at": "2026-12-15T11:04:20Z",
   "status": "live",
   "promoted_signal_id": null
 }
