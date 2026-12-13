@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T04:37:30Z",
+  "generated_at": "2026-12-13T04:51:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-092",
@@ -873,6 +873,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-103",
+      "headline": "India-Canada Trade Deal Talks Conclude, What Zero-Duty Access & $100 Billion Investment Push Mean For India",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/india-canada-trade-deal-talks-conclude-what-zero-duty-access-100-billion-investment-push-mean-for-india",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T04:10:54Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Conclusion of trade deal talks with zero-duty access and a $100 billion investment push represents a significant macro-economic development for India.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Conclusion of trade deal talks with zero-duty access and a $100 billion investment push represents a significant macro-economic development for India.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-013",
       "headline": "오픈AI, 'GPT-6.3 아스트라' 공개... 오디오·영상 직접 인식",
       "headline_en": "OpenAI unveils 'GPT-6.3 Astra'... direct audio and video recognition",
@@ -1009,6 +1052,50 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-104",
+      "headline": "Korean retailers reel as hacks expose 11.8m records",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10967830",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T04:34:29Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "A major data breach exposing 11.8 million records in the Korean retail sector creates significant operational and regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "A major data breach exposing 11.8 million records in the Korean retail sector creates significant operational and regulatory risk.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity",
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1493,6 +1580,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-105",
+      "headline": "UAE housing in 2026: $25bn Abu Dhabi project pipeline, thousands of Dubai land plots and major financing reforms",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/real-estate/uae-housing-in-2026-25bn-abu-dhabi-project-pipeline-thousands-of-dubai-land-plots-and-major-financing-reforms",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T04:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "The announcement of a $25bn project pipeline in Abu Dhabi represents a significant capital investment in the UAE real estate sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "The announcement of a $25bn project pipeline in Abu Dhabi represents a significant capital investment in the UAE real estate sector.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-093",
       "headline": "Bank of New York Mellon Holds Outlook as CEO Sees More Room for Growth and Higher Margins",
       "headline_en": null,
@@ -1640,6 +1770,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-102",
+      "headline": "WiseTech’s White Says Plan in Place But He’s Not Retiring Soon",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/wisetechs-white-says-plan-in-place-but-he-s-not-retiring-soon-11797136454701.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T04:34:14Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "CEO confirms he is not retiring, providing stability to the management outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "CEO confirms he is not retiring, providing stability to the management outlook.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "WiseTech Global",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-094",
       "headline": "Google suspends work with $20 billion AI data labeler Mercor: What we know so far",
       "headline_en": null,
@@ -1684,201 +1863,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-091",
-      "headline": "Hyundai, Kia top 900,000 annual sales in India for 1st time",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10967818",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T04:10:15Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Hyundai and Kia achieved a record milestone of over 900,000 annual sales in the Indian market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "Hyundai and Kia achieved a record milestone of over 900,000 annual sales in the Indian market.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": -10,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "generic_media",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Kia Corporation",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-026",
-      "headline": "‘Boss Huang’: Alice Huang kept directing Megaspeed business via Shanghai firm after exit, Reuters finds",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/boss-huang-alice-huang-kept-directing-megaspeed-business-shanghai-firm-after-exit-reuters-finds",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T01:33:57Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Reports suggest a former executive continued to exert influence over business operations after their official exit, raising governance concerns.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 65,
-      "triage_reason": "Reports suggest a former executive continued to exert influence over business operations after their official exit, raising governance concerns.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-097",
-      "headline": "Naver readies Bird AI agent to defend its grip on Korean internet",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10967822",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T04:17:17Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Naver launches new AI agent to maintain market share in the Korean internet sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "Naver launches new AI agent to maintain market share in the Korean internet sector.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Naver",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-089",
-      "headline": "CII recommends fiscal deficit around 4%, capex at ₹12.7 lakh crore for FY28 Budget",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/cii-recommends-fiscal-deficit-around-4-capex-at-127-lakh-crore-for-fy28-budget/article71809952.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T04:11:41Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "CII recommends a fiscal deficit of 4% and capex of ₹12.7 lakh crore for the FY28 budget.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 63,
-      "triage_reason": "CII recommends a fiscal deficit of 4% and capex of ₹12.7 lakh crore for the FY28 budget.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339596,9 +339580,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 441,
-    "news_picked_today": 105,
-    "news_dropped_today": 336
+    "news_seen_today": 473,
+    "news_picked_today": 111,
+    "news_dropped_today": 362
   },
   "book_momentum": {
     "live_count": 8,
