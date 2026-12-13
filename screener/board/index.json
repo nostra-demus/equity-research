@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T03:10:32Z",
+  "generated_at": "2026-12-13T03:13:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-022",
@@ -684,6 +684,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-065",
+      "headline": "India concludes Canada trade pact talks, marks fastest FTA negotiations with a G7 country",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/economy/india-concludes-canada-trade-pact-talks-marks-fastest-fta-negotiations-with-a-g7-country-20053468.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T03:03:01Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Conclusion of FTA negotiations between India and Canada is a significant trade development for both economies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "Conclusion of FTA negotiations between India and Canada is a significant trade development for both economies.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1847,55 +1890,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-064",
-      "headline": "LG Display To Unveil Humanoid Robot Face Display At CES 2027",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/lg-display-unveil-humanoid-robot-face-display-ces-2027",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T01:30:17Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "LG Display is showcasing new technology at CES, which is a routine product development update.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "LG Display is showcasing new technology at CES, which is a routine product development update.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LG Display",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339688,9 +339682,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 298,
-    "news_picked_today": 64,
-    "news_dropped_today": 234
+    "news_seen_today": 308,
+    "news_picked_today": 66,
+    "news_dropped_today": 242
   },
   "book_momentum": {
     "live_count": 8,
