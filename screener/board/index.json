@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T03:45:03Z",
+  "generated_at": "2026-12-13T03:56:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-022",
@@ -1516,6 +1516,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-075",
+      "headline": "Medtronic Pulled Off the Largest Spin-Off in Medtech History. Here's What Comes Next",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/12/medtronic-pulled-off-the-largest-spin-off-in-medtech-history-heres-what-comes-next/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T03:45:02Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "The headline discusses a past spin-off event and future outlook for Medtronic, which is routine corporate analysis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "The headline discusses a past spin-off event and future outlook for Medtronic, which is routine corporate analysis.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "strategic_review",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Medtronic",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-066",
       "headline": "India offers Canada tariff cuts on 84% of goods, protects dairy and auto sectors",
       "headline_en": null,
@@ -1836,60 +1885,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-048",
-      "headline": "From JPMorgan to LG: Tracking cyberattacks and outages",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/international/from-jpmorgan-to-lg-tracking-cyberattacks-and-outages/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T02:00:12Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Increased tracking of cyberattacks and outages highlights systemic operational risks for major financial and tech firms.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Increased tracking of cyberattacks and outages highlights systemic operational risks for major financial and tech firms.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "JPMorgan",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "LG",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339608,9 +339603,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 355,
-    "news_picked_today": 77,
-    "news_dropped_today": 278
+    "news_seen_today": 369,
+    "news_picked_today": 78,
+    "news_dropped_today": 291
   },
   "book_momentum": {
     "live_count": 8,
