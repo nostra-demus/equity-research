@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T03:27:19Z",
+  "generated_at": "2026-12-13T03:34:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-022",
@@ -139,6 +139,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-071",
+      "headline": "Microsoft's Xbox reset rattles staff as employee confidence falls, 3,200 jobs face cuts | All you need to know",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/microsofts-xbox-reset-rattles-staff-as-employee-confidence-falls-3-200-jobs-face-cuts-all-you-need-to-know-11797131031196.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T03:27:46Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Microsoft is cutting 3,200 jobs, representing a significant operational restructuring and potential morale impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Microsoft is cutting 3,200 jobs, representing a significant operational restructuring and potential morale impact.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -586,6 +635,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-070",
+      "headline": "Ally Financial CEO Sees Path to Mid-Teens Returns as Margins Expand",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ally-financial-ceo-sees-path-mid-teens-returns-margins-expand",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T03:12:08Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "CEO guidance on mid-teens returns and margin expansion provides a clear forward-looking financial target.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "CEO guidance on mid-teens returns and margin expansion provides a clear forward-looking financial target.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ally Financial",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1798,104 +1896,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-015",
-      "headline": "Rupee to recover to Rs 90–92 against dollar by March 2027: What's driving SBI's optimism?",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/economy/story/rupee-to-recover-to-rs-90-92-against-dollar-by-march-2027-whats-driving-sbis-optimism-572927-2026-12-13?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T00:50:05Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "State Bank of India projects the Rupee to recover to 90-92 against the dollar by March 2027, reflecting institutional macroeconomic outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "State Bank of India projects the Rupee to recover to 90-92 against the dollar by March 2027, reflecting institutional macroeconomic outlook.",
-      "region": "IN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "State Bank of India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-011",
-      "headline": "인천항 외국적 선사 물동량 105만 TEU 돌파",
-      "headline_en": "Incheon Port foreign shipping line cargo volume exceeds 1.05 million TEU",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283578",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T00:28:17Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Incheon Port Authority reports cargo volume exceeding 1.05 million TEU for foreign shipping lines.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 58,
-      "triage_reason": "Incheon Port Authority reports cargo volume exceeding 1.05 million TEU for foreign shipping lines.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Incheon Port Authority",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -296618,76 +296618,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c3228a35f8cd",
-      "idea_version": "IDEAV-db56b6c7a25f2509",
-      "idea_version_started_at": "2026-12-11T18:29:42Z",
-      "ticker": "AFRM",
-      "company": "Affirm Holdings",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "FDIC approval for a bank charter allows Affirm to hold deposits, significantly lowering its cost of capital and reducing reliance on expensive warehouse funding facilities.",
-      "why_now": "The regulatory approval was announced on 2026-12-11, providing an immediate catalyst for margin expansion.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-26378fa2c450"
-      ],
-      "primary_source_event_id": "EVT-26378fa2c450",
-      "source_headlines": [
-        "Affirm’s charter application gets FDIC approval"
-      ],
-      "source_headline": "Affirm’s charter application gets FDIC approval",
-      "source_url": "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/",
-      "source_name": "Banking Dive",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-11T15:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T18:29:42Z",
-      "updated_at": "2026-12-11T18:29:42Z",
-      "decay_at": "2026-12-13T03:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d80e2af60ac5",
       "idea_version": "IDEAV-00f2b2c778d09540",
       "idea_version_started_at": "2026-12-12T05:51:42Z",
@@ -300382,6 +300312,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-c3228a35f8cd",
+      "idea_version": "IDEAV-db56b6c7a25f2509",
+      "idea_version_started_at": "2026-12-11T18:29:42Z",
+      "ticker": "AFRM",
+      "company": "Affirm Holdings",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "FDIC approval for a bank charter allows Affirm to hold deposits, significantly lowering its cost of capital and reducing reliance on expensive warehouse funding facilities.",
+      "why_now": "The regulatory approval was announced on 2026-12-11, providing an immediate catalyst for margin expansion.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-26378fa2c450"
+      ],
+      "primary_source_event_id": "EVT-26378fa2c450",
+      "source_headlines": [
+        "Affirm’s charter application gets FDIC approval"
+      ],
+      "source_headline": "Affirm’s charter application gets FDIC approval",
+      "source_url": "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/",
+      "source_name": "Banking Dive",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-11T15:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T18:29:42Z",
+      "updated_at": "2026-12-11T18:29:42Z",
+      "decay_at": "2026-12-13T03:30:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6f55bf31e25a",
       "idea_version": "IDEAV-fc6ec1e2386fc81b",
       "idea_version_started_at": "2026-12-11T02:38:26Z",
@@ -302410,14 +302410,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 539,
+    "total_count": 540,
     "shown_count": 499,
-    "hidden_count": 40,
+    "hidden_count": 41,
     "side_counts": {
       "long": {
-        "total_count": 274,
+        "total_count": 275,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 25
       },
       "short": {
         "total_count": 267,
@@ -302441,6 +302441,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c3228a35f8cd",
+        "idea_version": "IDEAV-db56b6c7a25f2509",
+        "idea_version_started_at": "2026-12-11T18:29:42Z",
+        "ticker": "AFRM",
+        "company": "Affirm Holdings",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "FDIC approval for a bank charter allows Affirm to hold deposits, significantly lowering its cost of capital and reducing reliance on expensive warehouse funding facilities.",
+        "why_now": "The regulatory approval was announced on 2026-12-11, providing an immediate catalyst for margin expansion.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 64,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-26378fa2c450"
+        ],
+        "primary_source_event_id": "EVT-26378fa2c450",
+        "source_headlines": [
+          "Affirm’s charter application gets FDIC approval"
+        ],
+        "source_headline": "Affirm’s charter application gets FDIC approval",
+        "source_url": "https://www.bankingdive.com/news/affirm-fdic-bank-charter-approval-nevada/877102/",
+        "source_name": "Banking Dive",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-11T15:30:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-11T18:29:42Z",
+        "updated_at": "2026-12-11T18:29:42Z",
+        "decay_at": "2026-12-13T03:30:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T03:30:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-960a78c2fa62",
         "idea_version": "IDEAV-c763a617e0b94b5f",
@@ -335580,79 +335653,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-11fd1de25c85",
-        "idea_version": "IDEAV-68c743a53f509a91",
-        "idea_version_started_at": "2026-11-26T11:29:32Z",
-        "ticker": "TRGP",
-        "company": "Targa Resources",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Acquiring Kinetik Holdings would expand Targa's midstream footprint in the Permian Basin, likely driving long-term synergies and scale.",
-        "why_now": "The news of active M&A talks broke on 2026-11-25, suggesting a potential deal announcement is imminent.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-91843679b795"
-        ],
-        "primary_source_event_id": "EVT-91843679b795",
-        "source_headlines": [
-          "Targa Is Said in Talks to Buy Kinetik in Major Pipeline Tie-Up"
-        ],
-        "source_headline": "Targa Is Said in Talks to Buy Kinetik in Major Pipeline Tie-Up",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-25/targa-is-said-in-talks-to-buy-kinetik-in-major-pipeline-tie-up",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-25T21:00:57Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-26T11:29:32Z",
-        "updated_at": "2026-11-26T11:29:32Z",
-        "decay_at": "2026-11-27T09:00:57Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-28T21:05:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-36fde71fdc50",
         "idea_version": "IDEAV-89f2a055fa6fa158",
         "idea_version_started_at": "2026-11-25T21:50:14Z",
@@ -339595,7 +339595,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3186,
-    "live_count": 65,
+    "live_count": 64,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -339614,9 +339614,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 327,
-    "news_picked_today": 71,
-    "news_dropped_today": 256
+    "news_seen_today": 343,
+    "news_picked_today": 74,
+    "news_dropped_today": 269
   },
   "book_momentum": {
     "live_count": 8,
