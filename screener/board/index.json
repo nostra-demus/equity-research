@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T16:56:54Z",
+  "generated_at": "2026-12-13T17:08:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -97,6 +97,55 @@
           "name": "Cathay Pacific",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-309",
+      "headline": "Vietnam Air Contracts to Lease 19 Boeing Planes at $3.3 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/vietnam-air-contracts-to-lease-19-boeing-planes-at-3-3-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T16:42:05Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Vietnam Air signed a $3.3 billion contract to lease 19 Boeing planes, representing a major capital commitment and revenue for Boeing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vietnam Air signed a $3.3 billion contract to lease 19 Boeing planes, representing a major capital commitment and revenue for Boeing.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Boeing",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1534,6 +1583,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-307",
+      "headline": "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/verizon-digs-8-billion-strategy-fend-satellite-competition",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T16:35:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Verizon announced an $8 billion strategy to enhance infrastructure and compete against satellite providers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Verizon announced an $8 billion strategy to enhance infrastructure and compete against satellite providers.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Verizon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-194",
       "headline": "HK activist fund files 441 bil. yen suit against former Nidec executives",
       "headline_en": null,
@@ -1883,92 +1981,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-283",
-      "headline": "Dubai’s record AED 403.5 billion budget to boost economic growth and investment",
-      "headline_en": null,
-      "url": "https://www.emirates247.com/business/dubais-record-aed-4035-billion-budget-to-boost-economic-growth-and-investment/8784",
-      "source_name": "Emirates 24|7 — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T14:40:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Dubai announced a record budget of AED 403.5 billion to stimulate economic growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Dubai announced a record budget of AED 403.5 billion to stimulate economic growth.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-271",
-      "headline": "Sheikh Mohammed approves Dubai’s largest-ever budget as planned spending rises 33.3 percent to $109.85 billion for 2027–2029",
-      "headline_en": null,
-      "url": "https://economymiddleeast.com/news/sheikh-mohammed-approves-dubais-largest-ever-budget-as-planned-spending-rises-33-3-percent-to-109-85-billion-for-2027-2029/?utm_source=rss&utm_medium=rss&utm_campaign=sheikh-mohammed-approves-dubais-largest-ever-budget-as-planned-spending-rises-33-3-percent-to-109-85-billion-for-2027-2029",
-      "source_name": "Economy Middle East",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T13:48:16Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Dubai approved a record budget of $109.85 billion for 2027-2029, representing a 33.3 percent increase in planned spending.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Dubai approved a record budget of $109.85 billion for 2027-2029, representing a 33.3 percent increase in planned spending.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -298191,78 +298203,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5cafd3edd0bd",
-      "idea_version": "IDEAV-8525b42b9a1095c2",
-      "idea_version_started_at": "2026-12-12T06:27:10Z",
-      "ticker": "VTY",
-      "company": "Vistry Group",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Shareholder opposition to a £500 million cash call indicates significant dilution concerns and potential governance friction regarding capital allocation.",
-      "why_now": "The shareholder pushback was reported on December 12, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9a15c912fdf2"
-      ],
-      "primary_source_event_id": "EVT-9a15c912fdf2",
-      "source_headlines": [
-        "Vistry shareholders balk at housebuilder’s £500mn cash call"
-      ],
-      "source_headline": "Vistry shareholders balk at housebuilder’s £500mn cash call",
-      "source_url": "https://www.ft.com/content/edff627c-f6c5-44bb-9bd1-9abda7748310?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-12T05:00:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T06:27:10Z",
-      "updated_at": "2026-12-12T06:27:10Z",
-      "decay_at": "2026-12-13T17:00:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-839f0c1525a6",
       "idea_version": "IDEAV-135aec1760b82e12",
       "idea_version_started_at": "2026-12-12T07:11:24Z",
@@ -303391,6 +303331,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-5cafd3edd0bd",
+      "idea_version": "IDEAV-8525b42b9a1095c2",
+      "idea_version_started_at": "2026-12-12T06:27:10Z",
+      "ticker": "VTY",
+      "company": "Vistry Group",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Shareholder opposition to a £500 million cash call indicates significant dilution concerns and potential governance friction regarding capital allocation.",
+      "why_now": "The shareholder pushback was reported on December 12, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9a15c912fdf2"
+      ],
+      "primary_source_event_id": "EVT-9a15c912fdf2",
+      "source_headlines": [
+        "Vistry shareholders balk at housebuilder’s £500mn cash call"
+      ],
+      "source_headline": "Vistry shareholders balk at housebuilder’s £500mn cash call",
+      "source_url": "https://www.ft.com/content/edff627c-f6c5-44bb-9bd1-9abda7748310?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-12T05:00:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T06:27:10Z",
+      "updated_at": "2026-12-12T06:27:10Z",
+      "decay_at": "2026-12-13T17:00:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-197f1769d28c",
       "idea_version": "IDEAV-38a3424ffeefb40d",
       "idea_version_started_at": "2026-12-11T05:55:23Z",
@@ -304268,9 +304280,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 499,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 276,
@@ -304278,9 +304290,9 @@
         "hidden_count": 26
       },
       "short": {
-        "total_count": 284,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 34
+        "hidden_count": 35
       }
     },
     "retention": {
@@ -304299,6 +304311,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-5cafd3edd0bd",
+        "idea_version": "IDEAV-8525b42b9a1095c2",
+        "idea_version_started_at": "2026-12-12T06:27:10Z",
+        "ticker": "VTY",
+        "company": "Vistry Group",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Shareholder opposition to a £500 million cash call indicates significant dilution concerns and potential governance friction regarding capital allocation.",
+        "why_now": "The shareholder pushback was reported on December 12, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9a15c912fdf2"
+        ],
+        "primary_source_event_id": "EVT-9a15c912fdf2",
+        "source_headlines": [
+          "Vistry shareholders balk at housebuilder’s £500mn cash call"
+        ],
+        "source_headline": "Vistry shareholders balk at housebuilder’s £500mn cash call",
+        "source_url": "https://www.ft.com/content/edff627c-f6c5-44bb-9bd1-9abda7748310?syn-25a6b1a6=1",
+        "source_name": "Financial Times",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-12T05:00:37Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T06:27:10Z",
+        "updated_at": "2026-12-12T06:27:10Z",
+        "decay_at": "2026-12-13T17:00:37Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T17:00:37Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fae9365a14f8",
         "idea_version": "IDEAV-6e5f35904605e2d1",
@@ -341353,85 +341440,12 @@
         "archived_at": "2026-11-25T21:50:26Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-cde852397b1c",
-        "idea_version": "IDEAV-9e43a468b29a2343",
-        "idea_version_started_at": "2026-11-22T18:10:17Z",
-        "ticker": "DAL",
-        "company": "Delta Air Lines",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A major technical outage at the Atlanta hub disrupts operations, leading to flight delays and cancellations that will negatively impact short-term revenue and increase operational costs.",
-        "why_now": "The outage was reported as active on 2026-11-22, creating an immediate operational bottleneck.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-aa0e26af30f9"
-        ],
-        "primary_source_event_id": "EVT-aa0e26af30f9",
-        "source_headlines": [
-          "Delta Tech Outage Triggers Delays and Halts at Atlanta Hub"
-        ],
-        "source_headline": "Delta Tech Outage Triggers Delays and Halts at Atlanta Hub",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-22/delta-tech-outage-triggers-delays-and-halts-at-atlanta-hub",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-22T17:50:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T18:10:17Z",
-        "updated_at": "2026-11-22T18:10:17Z",
-        "decay_at": "2026-11-24T05:50:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T21:50:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3224,
-    "live_count": 71,
+    "live_count": 70,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -341450,9 +341464,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2235,
-    "news_picked_today": 521,
-    "news_dropped_today": 1714
+    "news_seen_today": 2271,
+    "news_picked_today": 529,
+    "news_dropped_today": 1742
   },
   "book_momentum": {
     "live_count": 8,
