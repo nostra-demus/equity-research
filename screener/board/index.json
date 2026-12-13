@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T20:21:03Z",
+  "generated_at": "2026-12-13T20:35:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -100,6 +100,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-341",
+      "headline": "AstraZeneca Nears Rhythm Deal That Could Top $10.5 Billion",
+      "headline_en": null,
+      "url": "https://www.wsj.com/health/pharma/astrazeneca-nears-rhythm-deal-that-could-top-10-5-billion-29877e77?mod=rss_Technology",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T20:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "AstraZeneca is nearing a deal to acquire Rhythm Pharmaceuticals for over $10.5 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca is nearing a deal to acquire Rhythm Pharmaceuticals for over $10.5 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Rhythm Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1583,6 +1637,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-340",
+      "headline": "THL: thl enters exclusivity agreement with Indie Campers [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.THL?key=2924-03174013-2A1716690",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-13T20:30:21Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "The company entered an exclusivity agreement for a potential acquisition, which is a material precursor to M&A.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "The company entered an exclusivity agreement for a potential acquisition, which is a material precursor to M&A.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "thl",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-336",
       "headline": "Saudi billionaire offers to buy wealth fund stake in Riyad Bank",
       "headline_en": null,
@@ -1868,104 +1971,6 @@
         {
           "name": "Regions Financial",
           "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-255",
-      "headline": "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bce-targets-500-million-annual-ai-campus-revenue-lower-debt-2027",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T12:12:13Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "BCE has set a specific revenue target of $500 million for its AI campus and a debt reduction goal by 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "BCE has set a specific revenue target of $500 million for its AI campus and a debt reduction goal by 2027.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BCE",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-204",
-      "headline": "KeyCorp Raises 2027 Return Target as Deposits Exceed Expectations",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/keycorp-raises-2027-return-target-deposits-exceed-expectations",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T09:12:06Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "KeyCorp raised its 2027 return target, signaling improved financial outlook based on deposit performance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "KeyCorp raised its 2027 return target, signaling improved financial outlook based on deposit performance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KeyCorp",
-          "ticker": "KEY",
           "listing_country": "US"
         }
       ],
@@ -297903,79 +297908,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-da5f6eaf39f7",
-      "idea_version": "IDEAV-87cb0c816b0243c8",
-      "idea_version_started_at": "2026-12-12T08:41:53Z",
-      "ticker": "MERL",
-      "company": "Merlin Entertainments",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Lego's parent company is taking full control of Merlin Entertainments, which operates theme parks and attractions.",
-      "why_now": "Lego's parent company has announced its intention to take full control of Merlin Entertainments.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-28e15d9e10c8"
-      ],
-      "primary_source_event_id": "EVT-28e15d9e10c8",
-      "source_headlines": [
-        "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks"
-      ],
-      "source_headline": "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks",
-      "source_url": "https://www.thisismoney.co.uk/money/markets/article-16364351/Lego-lands-London-Eye-swoop-Merlin-Danish-family-takes-control-theme-parks.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-      "source_name": "This is Money (Daily Mail) — Markets",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T08:25:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T08:41:53Z",
-      "updated_at": "2026-12-12T08:41:53Z",
-      "decay_at": "2026-12-13T20:25:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0f20f7e4dfe9",
       "idea_version": "IDEAV-070cfd09e0867360",
       "idea_version_started_at": "2026-12-13T08:01:04Z",
@@ -298043,79 +297975,6 @@
       "surfaced_at": "2026-12-13T08:01:04Z",
       "updated_at": "2026-12-13T08:01:04Z",
       "decay_at": "2026-12-14T19:26:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-4538dfd050fb",
-      "idea_version": "IDEAV-b60614f3ffd0dfd2",
-      "idea_version_started_at": "2026-12-12T08:41:53Z",
-      "ticker": "HDFCLIFE",
-      "company": "HDFC Life Insurance",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "HDFC Life Insurance has received regulatory approval for ICICI Prudential Mutual Fund to acquire a stake of up to 9.95% in the company.",
-      "why_now": "The IRDAI has granted approval for the stake acquisition, making the event current.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2cb6df2f3bea"
-      ],
-      "primary_source_event_id": "EVT-2cb6df2f3bea",
-      "source_headlines": [
-        "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake"
-      ],
-      "source_headline": "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake",
-      "source_url": "https://www.cnbctv18.com/market/hdfc-life-share-price-irdai-approval-icici-prudential-mutual-fund-to-acquire-up-to-stake-20053290.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-12T08:28:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T08:41:53Z",
-      "updated_at": "2026-12-12T08:41:53Z",
-      "decay_at": "2026-12-13T20:28:16Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -302372,6 +302231,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-da5f6eaf39f7",
+      "idea_version": "IDEAV-87cb0c816b0243c8",
+      "idea_version_started_at": "2026-12-12T08:41:53Z",
+      "ticker": "MERL",
+      "company": "Merlin Entertainments",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Lego's parent company is taking full control of Merlin Entertainments, which operates theme parks and attractions.",
+      "why_now": "Lego's parent company has announced its intention to take full control of Merlin Entertainments.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-28e15d9e10c8"
+      ],
+      "primary_source_event_id": "EVT-28e15d9e10c8",
+      "source_headlines": [
+        "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks"
+      ],
+      "source_headline": "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks",
+      "source_url": "https://www.thisismoney.co.uk/money/markets/article-16364351/Lego-lands-London-Eye-swoop-Merlin-Danish-family-takes-control-theme-parks.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+      "source_name": "This is Money (Daily Mail) — Markets",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-12T08:25:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T08:41:53Z",
+      "updated_at": "2026-12-12T08:41:53Z",
+      "decay_at": "2026-12-13T20:25:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-17fd34c8a14c",
       "idea_version": "IDEAV-b947caf210cdf261",
       "idea_version_started_at": "2026-12-12T07:11:24Z",
@@ -303309,6 +303241,79 @@
       "surfaced_at": "2026-12-11T05:55:23Z",
       "updated_at": "2026-12-11T05:55:23Z",
       "decay_at": "2026-12-12T17:25:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-4538dfd050fb",
+      "idea_version": "IDEAV-b60614f3ffd0dfd2",
+      "idea_version_started_at": "2026-12-12T08:41:53Z",
+      "ticker": "HDFCLIFE",
+      "company": "HDFC Life Insurance",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "HDFC Life Insurance has received regulatory approval for ICICI Prudential Mutual Fund to acquire a stake of up to 9.95% in the company.",
+      "why_now": "The IRDAI has granted approval for the stake acquisition, making the event current.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2cb6df2f3bea"
+      ],
+      "primary_source_event_id": "EVT-2cb6df2f3bea",
+      "source_headlines": [
+        "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake"
+      ],
+      "source_headline": "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake",
+      "source_url": "https://www.cnbctv18.com/market/hdfc-life-share-price-irdai-approval-icici-prudential-mutual-fund-to-acquire-up-to-stake-20053290.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-12T08:28:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T08:41:53Z",
+      "updated_at": "2026-12-12T08:41:53Z",
+      "decay_at": "2026-12-13T20:28:16Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304481,14 +304486,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
-    "shown_count": 499,
-    "hidden_count": 67,
+    "total_count": 568,
+    "shown_count": 500,
+    "hidden_count": 68,
     "side_counts": {
       "long": {
-        "total_count": 282,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 34
       },
       "short": {
         "total_count": 286,
@@ -304512,6 +304517,158 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4538dfd050fb",
+        "idea_version": "IDEAV-b60614f3ffd0dfd2",
+        "idea_version_started_at": "2026-12-12T08:41:53Z",
+        "ticker": "HDFCLIFE",
+        "company": "HDFC Life Insurance",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "HDFC Life Insurance has received regulatory approval for ICICI Prudential Mutual Fund to acquire a stake of up to 9.95% in the company.",
+        "why_now": "The IRDAI has granted approval for the stake acquisition, making the event current.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2cb6df2f3bea"
+        ],
+        "primary_source_event_id": "EVT-2cb6df2f3bea",
+        "source_headlines": [
+          "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake"
+        ],
+        "source_headline": "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake",
+        "source_url": "https://www.cnbctv18.com/market/hdfc-life-share-price-irdai-approval-icici-prudential-mutual-fund-to-acquire-up-to-stake-20053290.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-12T08:28:16Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T08:41:53Z",
+        "updated_at": "2026-12-12T08:41:53Z",
+        "decay_at": "2026-12-13T20:28:16Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T20:28:16Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-da5f6eaf39f7",
+        "idea_version": "IDEAV-87cb0c816b0243c8",
+        "idea_version_started_at": "2026-12-12T08:41:53Z",
+        "ticker": "MERL",
+        "company": "Merlin Entertainments",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Lego's parent company is taking full control of Merlin Entertainments, which operates theme parks and attractions.",
+        "why_now": "Lego's parent company has announced its intention to take full control of Merlin Entertainments.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-28e15d9e10c8"
+        ],
+        "primary_source_event_id": "EVT-28e15d9e10c8",
+        "source_headlines": [
+          "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks"
+        ],
+        "source_headline": "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks",
+        "source_url": "https://www.thisismoney.co.uk/money/markets/article-16364351/Lego-lands-London-Eye-swoop-Merlin-Danish-family-takes-control-theme-parks.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+        "source_name": "This is Money (Daily Mail) — Markets",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-12T08:25:09Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T08:41:53Z",
+        "updated_at": "2026-12-12T08:41:53Z",
+        "decay_at": "2026-12-13T20:25:09Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-13T20:25:09Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2bb195a65ac7",
         "idea_version": "IDEAV-ac328703c63604ed",
@@ -337535,80 +337692,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-26fd0025147c",
-        "idea_version": "IDEAV-79393b7c9f178a06",
-        "idea_version_started_at": "2026-11-27T17:45:35Z",
-        "ticker": "EQT",
-        "company": "EQT Corp",
-        "exchange": "NYSE",
-        "direction": "pair",
-        "pair_with": "RRC",
-        "reason": "The filing of a 425 form indicates a formal business combination process between EQT and Range Resources, creating a classic merger arbitrage opportunity where the spread between the offer price and current market price is the primary driver.",
-        "why_now": "The SEC filing on 2026-11-27 confirms the initiation of formal merger communications, making the deal active and actionable.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 75,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 18,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "pair_trade",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7ca227b11f62",
-          "EVT-e6485f0cdc41"
-        ],
-        "primary_source_event_id": "EVT-7ca227b11f62",
-        "source_headlines": [
-          "425 - EQT Corp (0000033213) (Filed by)",
-          "425 - RANGE RESOURCES CORP (0000315852) (Subject)"
-        ],
-        "source_headline": "425 - EQT Corp (0000033213) (Filed by)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/33213/000121390026124284/0001213900-26-124284-index.htm",
-        "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T11:07:16Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T17:45:35Z",
-        "updated_at": "2026-11-27T17:45:35Z",
-        "decay_at": "2026-11-28T23:07:16Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T11:37:14Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1820b9b947cf",
         "idea_version": "IDEAV-eec8c58793c7a0c7",
         "idea_version_started_at": "2026-11-27T15:34:45Z",
@@ -337675,82 +337758,6 @@
         "surfaced_at": "2026-11-27T15:34:45Z",
         "updated_at": "2026-11-27T15:34:45Z",
         "decay_at": "2026-11-28T21:42:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T10:21:34Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-24315bb2ea5b",
-        "idea_version": "IDEAV-665fa92a04c70998",
-        "idea_version_started_at": "2026-11-27T12:31:02Z",
-        "ticker": "LBIRD",
-        "company": "Lumibird",
-        "exchange": "Euronext Paris",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Thales is targeting a majority stake in the company in a deal valued at $483 million, which typically provides a floor for the share price near the offer terms.",
-        "why_now": "The deal was reported on 2026-11-27.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f03a7bfbd40e"
-        ],
-        "primary_source_event_id": "EVT-f03a7bfbd40e",
-        "source_headlines": [
-          "Lumibird Shares Surge After Thales Targets Majority Stake in $483 Million Laser Deal"
-        ],
-        "source_headline": "Lumibird Shares Surge After Thales Targets Majority Stake in $483 Million Laser Deal",
-        "source_url": "https://www.wsj.com/business/deals/lumibird-shares-surge-after-thales-targets-majority-stake-in-483-million-laser-deal-48d6e693?mod=pls_whats_news_us_business_f",
-        "source_name": "The Wall Street Journal",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T08:52:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T12:31:02Z",
-        "updated_at": "2026-11-27T12:31:02Z",
-        "decay_at": "2026-11-28T20:52:00Z",
         "status": "expired",
         "promoted_signal_id": null,
         "feedback": null,
@@ -341640,12 +341647,87 @@
         "archived_at": "2026-11-26T06:44:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-79276c19db88",
+        "idea_version": "IDEAV-b2637ad816e13db4",
+        "idea_version_started_at": "2026-11-23T02:15:07Z",
+        "ticker": "LLC",
+        "company": "Lendlease Group",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Management ruled out an emergency equity raise despite ongoing balance sheet strain, leaving debt overhang and refinancing risks to weigh on margins and equity valuation.",
+        "why_now": "Public statement on November 23, 2026, directly highlights unresolved corporate balance sheet pressures.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-809d36314a09"
+        ],
+        "primary_source_event_id": "EVT-809d36314a09",
+        "source_headlines": [
+          "Lendlease rules out emergency capital raising but debt woes linger"
+        ],
+        "source_headline": "Lendlease rules out emergency capital raising but debt woes linger",
+        "source_url": "https://www.afr.com/property/commercial/lendlease-rules-out-emergency-capital-raising-but-debt-woes-linger-20261123-p61ges?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 82,
+        "newest_source_at": "2026-11-23T01:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-11-22T01:32:50Z",
+        "updated_at": "2026-11-23T02:15:07Z",
+        "decay_at": "2026-11-24T13:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-11-26T06:44:51Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3228,
-    "live_count": 66,
+    "live_count": 64,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
