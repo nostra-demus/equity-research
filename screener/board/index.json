@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T06:53:46Z",
+  "generated_at": "2026-12-13T07:07:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-128",
@@ -94,6 +94,109 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-160",
+      "headline": "Cenomi Centers obtains SAR 1.8bn financing for Westfield Jeddah Project",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21592515/Cenomi-Centers-obtains-SAR-1-8bn-financing-for-Westfield-Jeddah-Project",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T06:55:34Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Cenomi Centers secured SAR 1.8bn in financing to fund the Westfield Jeddah project, a significant capital commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cenomi Centers secured SAR 1.8bn in financing to fund the Westfield Jeddah project, a significant capital commitment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cenomi Centers",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-150",
+      "headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion, FT reports",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/astrazeneca-nears-deal-to-buy-obesity-drugmakerrhythm-for-10-billion-ft-reports/article71810143.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T06:49:19Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "AstraZeneca is reportedly in talks to acquire Rhythm Pharmaceuticals for $10 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca is reportedly in talks to acquire Rhythm Pharmaceuticals for $10 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Rhythm Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1027,6 +1130,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-162",
+      "headline": "SAIC inks MoU to increase equity in Masar Alnumou Finance to 51%",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21592497/SAIC-inks-MoU-to-increase-equity-in-Masar-Alnumou-Finance-to-51",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T06:06:24Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "SAIC signed an MoU to increase its equity stake in Masar Alnumou Finance to 51%, signaling a move toward majority control.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SAIC signed an MoU to increase its equity stake in Masar Alnumou Finance to 51%, signaling a move toward majority control.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SAIC",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-134",
       "headline": "Acwa reaches financial close for SAR 13.7bn project in Kuwait",
       "headline_en": null,
@@ -1768,118 +1920,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261213-055",
-      "headline": "CoreWeave's Nasdaq-100 exit, $65 billion market value wipeout: What's going wrong at the AI cloud firm?",
+      "inbox_id": "INB-20261213-153",
+      "headline": "BAAN Holding’s CEO resigns; Ebid named Acting Chief",
       "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/coreweaves-nasdaq-100-exit-65-billion-market-value-wipeout-whats-going-wrong-at-the-ai-cloud-firm-11797127318407.html",
-      "source_name": "Mint",
+      "url": "https://english.mubasher.info/news/21592495/BAAN-Holding-s-CEO-resigns-Ebid-named-Acting-Chief",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
       "input_nature": "news_headline",
-      "found_at": "2026-12-13T02:30:38Z",
+      "found_at": "2026-12-13T05:57:18Z",
       "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "CoreWeave is reportedly facing a significant valuation decline and removal from the Nasdaq-100 index.",
+      "prelim_note": "BAAN Holding's CEO has resigned, creating leadership uncertainty.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 85,
-      "triage_reason": "CoreWeave is reportedly facing a significant valuation decline and removal from the Nasdaq-100 index.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "index_rebalance",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "index_rebalance"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CoreWeave",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-047",
-      "headline": "Dangote’s diggers idle with land claims ensnaring Kenya refinery",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/africa/dangotes-diggers-idle-with-land-claims-ensnaring-kenya-refinery/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T02:00:14Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Land claims are causing operational delays at the Dangote refinery in Kenya.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Land claims are causing operational delays at the Dangote refinery in Kenya.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dangote",
-          "ticker": null,
-          "listing_country": "NG"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-044",
-      "headline": "Woolworths scrambles to keep shelves stocked; Greens claim surprise Labor stronghold win",
-      "headline_en": null,
-      "url": "https://www.afr.com/world/north-america/trump-and-xi-to-dine-after-g20-era-of-globalism-is-over-vance-tells-business-20261213-p61lzg?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T01:34:39Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Woolworths is facing supply chain disruptions, impacting inventory availability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Woolworths is facing supply chain disruptions, impacting inventory availability.",
+      "triage_reason": "BAAN Holding's CEO has resigned, creating leadership uncertainty.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 50,
@@ -1887,83 +1941,29 @@
         "materiality": 50,
         "source_tier": 0,
         "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
+        "event": 5,
+        "size": 0,
+        "recency": 4,
         "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
+        "event_id": "executive_exit",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "operations"
+        "executive_exit"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Woolworths",
+          "name": "BAAN Holding",
           "ticker": null,
-          "listing_country": "AU"
+          "listing_country": null
         }
       ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-132",
-      "headline": "영풍·MBK \"최윤범, 이그니오 구주에 4000억 지급…법정서 거짓 해명\"",
-      "headline_en": "Young Poong and MBK: 'Choi Yoon-beom paid 400 billion won for Igneo shares... false explanation in court'",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283587",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T05:54:57Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Ongoing legal dispute involving allegations of improper payments of 400 billion KRW.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Ongoing legal dispute involving allegations of improper payments of 400 billion KRW.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Young Poong",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "MBK Partners",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -339750,9 +339750,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 721,
-    "news_picked_today": 179,
-    "news_dropped_today": 542
+    "news_seen_today": 749,
+    "news_picked_today": 192,
+    "news_dropped_today": 557
   },
   "book_momentum": {
     "live_count": 8,
