@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T17:52:00Z",
+  "generated_at": "2026-12-13T18:13:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261213-223",
@@ -194,6 +194,61 @@
         {
           "name": "Boeing",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261213-326",
+      "headline": "Vietnam Air to Lease 19 Boeing Airplanes for $3.3 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-13/vietnam-air-contracts-to-lease-19-boeing-planes-at-3-3-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T16:42:05Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "Vietnam Airlines is leasing 19 Boeing aircraft in a deal valued at $3.3 billion, impacting both companies' order books and revenue outlooks.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vietnam Airlines is leasing 19 Boeing aircraft in a deal valued at $3.3 billion, impacting both companies' order books and revenue outlooks.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vietnam Airlines",
+          "ticker": null,
+          "listing_country": "VN"
+        },
+        {
+          "name": "Boeing",
+          "ticker": "BA",
           "listing_country": "US"
         }
       ],
@@ -1436,6 +1491,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261213-323",
+      "headline": "BP close to offloading historic North Sea operations",
+      "headline_en": null,
+      "url": "https://news.sky.com/story/bp-close-to-offloading-historic-north-sea-operations-13623442",
+      "source_name": "Sky News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-13T17:51:00Z",
+      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
+      "prelim_note": "BP is in advanced stages of divesting its historic North Sea operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "BP is in advanced stages of divesting its historic North Sea operations.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261213-220",
       "headline": "DAIDO GROUP (00544): (I) PROPOSED ISSUE OF CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; (II) CONNECTED TRANSACTIONS IN RELATION TO PROPOSED ISSUE OF CONVERTIBLE BONDS UNDER SPECIFIC MANDATES; AND (III) PROPOSED REFRESHMENT OF THE EXISTING GENERAL MANDATE",
       "headline_en": null,
@@ -1874,109 +1978,6 @@
           "name": "DTXS Silk Road",
           "ticker": "00620",
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-215",
-      "headline": "SANDMARTIN INTL (00482): RESIGNATION OF EXECUTIVE DIRECTOR",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300009.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-13T10:06:00Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "Resignation of an executive director is a material management change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Resignation of an executive director is a material management change.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SANDMARTIN INTL",
-          "ticker": "00482",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261213-305",
-      "headline": "DVS Advisory Group to invest ₹200 crore for 51% stake in Guru & Jana’s non-attest business",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/dvs-advisory-group-to-invest-200-crore-for-51-stake-in-guru-janas-non-attest-business/article71810949.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-13T15:15:13Z",
-      "sweep_file": "screener/inbox/2026-12-13_sweep.json",
-      "prelim_note": "DVS Advisory Group is investing ₹200 crore for a 51% stake in Guru & Jana's non-attest business.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "DVS Advisory Group is investing ₹200 crore for a 51% stake in Guru & Jana's non-attest business.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DVS Advisory Group",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Guru & Jana",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "small",
@@ -341603,9 +341604,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2365,
-    "news_picked_today": 551,
-    "news_dropped_today": 1814
+    "news_seen_today": 2419,
+    "news_picked_today": 563,
+    "news_dropped_today": 1856
   },
   "book_momentum": {
     "live_count": 8,
