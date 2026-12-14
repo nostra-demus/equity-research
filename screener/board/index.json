@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:07:22Z",
+  "generated_at": "2026-12-14T19:22:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-908",
@@ -586,6 +586,114 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-965",
+      "headline": "Trump Media Shareholders Approve Merger With Nuclear Fusion Company TAE Technologies",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/saradorn/2026/12/14/trump-media-shareholders-approve-merger-with-nuclear-fusion-company-tae-technologies/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T19:09:19Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Trump Media shareholders have approved a merger with TAE Technologies, a major corporate action.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trump Media shareholders have approved a merger with TAE Technologies, a major corporate action.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trump Media",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "TAE Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-964",
+      "headline": "Serica Energy To Acquire BP's UK North Sea Business For $3.6 Bln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/serica-energy-acquire-bps-uk-north-sea-business-36-bln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T18:32:08Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Serica Energy is acquiring BP's UK North Sea business for $3.6 billion, a significant M&A transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Serica Energy is acquiring BP's UK North Sea business for $3.6 billion, a significant M&A transaction.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Serica Energy",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1891,104 +1999,6 @@
           "name": "BP",
           "ticker": null,
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-714",
-      "headline": "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/terawulf-subsidiary-plans-implement-525-bln-private-offering-senior-secured-notes",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:55:34Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "TeraWulf subsidiary plans a $5.25 billion private offering of senior secured notes, representing a massive debt issuance.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TeraWulf subsidiary plans a $5.25 billion private offering of senior secured notes, representing a massive debt issuance.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TeraWulf",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-716",
-      "headline": "Netflix Reportedly Paid $3.5 Billion for the World Cup. Can It Turn The Stock Around?",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/14/netflix-reportedly-paid-3-5-billion-for-the-world-cup-can-it-turn-the-stock-around/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:47:58Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Netflix reportedly paid $3.5 billion for World Cup rights, a significant capital outlay impacting cash flow.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Netflix reportedly paid $3.5 billion for World Cup rights, a significant capital outlay impacting cash flow.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Netflix",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -298998,76 +299008,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-eeb179f6f2bd",
-      "idea_version": "IDEAV-278c05575c248870",
-      "idea_version_started_at": "2026-12-13T07:31:25Z",
-      "ticker": "KEYS",
-      "company": "Keysight Technologies",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Keysight is seeing a direct revenue tailwind from data center demand exceeding supply, which increases their order backlog and improves future revenue visibility.",
-      "why_now": "The company reported this backlog growth in a news update on 2026-12-13, signaling immediate momentum in their core testing and measurement segment.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-36e969677b4d"
-      ],
-      "primary_source_event_id": "EVT-36e969677b4d",
-      "source_headlines": [
-        "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply"
-      ],
-      "source_headline": "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply",
-      "source_url": "https://www.nasdaq.com/articles/keysight-technologies-sees-backlog-growing-data-center-demand-outpaces-supply",
-      "source_name": "Nasdaq",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-13T07:12:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T07:31:25Z",
-      "updated_at": "2026-12-13T07:31:25Z",
-      "decay_at": "2026-12-14T19:12:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c2db97ac8f36",
       "idea_version": "IDEAV-1515193ffe2f25bb",
       "idea_version_started_at": "2026-12-14T15:48:29Z",
@@ -301592,78 +301532,6 @@
       "surfaced_at": "2026-12-13T10:19:04Z",
       "updated_at": "2026-12-13T10:19:04Z",
       "decay_at": "2026-12-14T22:09:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-bd91f1cc05c3",
-      "idea_version": "IDEAV-ad3fe1e830e8d13c",
-      "idea_version_started_at": "2026-12-13T08:01:04Z",
-      "ticker": "RELIANCE",
-      "company": "Reliance Industries",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Reliance Industries will pay Rs 16,371 crore to ONGC as part of a settlement for a gas migration dispute, negatively impacting its cash flow.",
-      "why_now": "The settlement was announced on December 13, 2026.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fb2b465bfd33"
-      ],
-      "primary_source_event_id": "EVT-fb2b465bfd33",
-      "source_headlines": [
-        "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement"
-      ],
-      "source_headline": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
-      "source_url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-13T07:13:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:01:04Z",
-      "updated_at": "2026-12-13T08:01:04Z",
-      "decay_at": "2026-12-14T19:13:36Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304496,6 +304364,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-eeb179f6f2bd",
+      "idea_version": "IDEAV-278c05575c248870",
+      "idea_version_started_at": "2026-12-13T07:31:25Z",
+      "ticker": "KEYS",
+      "company": "Keysight Technologies",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Keysight is seeing a direct revenue tailwind from data center demand exceeding supply, which increases their order backlog and improves future revenue visibility.",
+      "why_now": "The company reported this backlog growth in a news update on 2026-12-13, signaling immediate momentum in their core testing and measurement segment.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-36e969677b4d"
+      ],
+      "primary_source_event_id": "EVT-36e969677b4d",
+      "source_headlines": [
+        "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply"
+      ],
+      "source_headline": "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply",
+      "source_url": "https://www.nasdaq.com/articles/keysight-technologies-sees-backlog-growing-data-center-demand-outpaces-supply",
+      "source_name": "Nasdaq",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-13T07:12:12Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T07:31:25Z",
+      "updated_at": "2026-12-13T07:31:25Z",
+      "decay_at": "2026-12-14T19:12:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c7c67a3816f9",
       "idea_version": "IDEAV-18df92b72f9a46b6",
       "idea_version_started_at": "2026-12-13T05:46:14Z",
@@ -306203,6 +306141,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-bd91f1cc05c3",
+      "idea_version": "IDEAV-ad3fe1e830e8d13c",
+      "idea_version_started_at": "2026-12-13T08:01:04Z",
+      "ticker": "RELIANCE",
+      "company": "Reliance Industries",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Reliance Industries will pay Rs 16,371 crore to ONGC as part of a settlement for a gas migration dispute, negatively impacting its cash flow.",
+      "why_now": "The settlement was announced on December 13, 2026.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fb2b465bfd33"
+      ],
+      "primary_source_event_id": "EVT-fb2b465bfd33",
+      "source_headlines": [
+        "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement"
+      ],
+      "source_headline": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
+      "source_url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-13T07:13:36Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:01:04Z",
+      "updated_at": "2026-12-13T08:01:04Z",
+      "decay_at": "2026-12-14T19:13:36Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-6a969ee0dd78",
       "idea_version": "IDEAV-053e35f8a9029365",
       "idea_version_started_at": "2026-12-12T13:41:57Z",
@@ -307658,19 +307668,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 569,
+    "total_count": 571,
     "shown_count": 500,
-    "hidden_count": 69,
+    "hidden_count": 71,
     "side_counts": {
       "long": {
-        "total_count": 290,
+        "total_count": 291,
         "shown_count": 250,
-        "hidden_count": 40
+        "hidden_count": 41
       },
       "short": {
-        "total_count": 280,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 31
       }
     },
     "retention": {
@@ -307689,6 +307699,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-bd91f1cc05c3",
+        "idea_version": "IDEAV-ad3fe1e830e8d13c",
+        "idea_version_started_at": "2026-12-13T08:01:04Z",
+        "ticker": "RELIANCE",
+        "company": "Reliance Industries",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Reliance Industries will pay Rs 16,371 crore to ONGC as part of a settlement for a gas migration dispute, negatively impacting its cash flow.",
+        "why_now": "The settlement was announced on December 13, 2026.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fb2b465bfd33"
+        ],
+        "primary_source_event_id": "EVT-fb2b465bfd33",
+        "source_headlines": [
+          "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement"
+        ],
+        "source_headline": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
+        "source_url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
+        "source_name": "The Economic Times",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-13T07:13:36Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T08:01:04Z",
+        "updated_at": "2026-12-13T08:01:04Z",
+        "decay_at": "2026-12-14T19:13:36Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T19:13:36Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-eeb179f6f2bd",
+        "idea_version": "IDEAV-278c05575c248870",
+        "idea_version_started_at": "2026-12-13T07:31:25Z",
+        "ticker": "KEYS",
+        "company": "Keysight Technologies",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Keysight is seeing a direct revenue tailwind from data center demand exceeding supply, which increases their order backlog and improves future revenue visibility.",
+        "why_now": "The company reported this backlog growth in a news update on 2026-12-13, signaling immediate momentum in their core testing and measurement segment.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-36e969677b4d"
+        ],
+        "primary_source_event_id": "EVT-36e969677b4d",
+        "source_headlines": [
+          "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply"
+        ],
+        "source_headline": "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply",
+        "source_url": "https://www.nasdaq.com/articles/keysight-technologies-sees-backlog-growing-data-center-demand-outpaces-supply",
+        "source_name": "Nasdaq",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-13T07:12:12Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T07:31:25Z",
+        "updated_at": "2026-12-13T07:31:25Z",
+        "decay_at": "2026-12-14T19:12:12Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T19:12:12Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a9818ec50849",
         "idea_version": "IDEAV-6ed42a01da02450a",
@@ -339751,81 +339909,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-552e75cc69f3",
-        "idea_version": "IDEAV-8aa26d1094eff619",
-        "idea_version_started_at": "2026-11-29T03:25:58Z",
-        "ticker": "MAF",
-        "company": "MA Financial Group",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "MA Financial Group has been appointed to advise Brand Influence Group on capital raising, which will generate advisory fee revenue for the firm.",
-        "why_now": "The appointment was announced on 2026-11-29.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-aafae6a98664"
-        ],
-        "primary_source_event_id": "EVT-aafae6a98664",
-        "source_headlines": [
-          "Think BIG! Brand Influence Group taps MA Moelis to find backers"
-        ],
-        "source_headline": "Think BIG! Brand Influence Group taps MA Moelis to find backers",
-        "source_url": "https://www.afr.com/street-talk/think-big-brand-influence-group-taps-ma-moelis-to-find-backers-20261129-p61i7b?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 64,
-        "newest_source_at": "2026-11-29T02:55:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T03:25:58Z",
-        "updated_at": "2026-11-29T03:25:58Z",
-        "decay_at": "2026-11-30T14:55:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-02T04:07:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-50f379c78b21",
         "idea_version": "IDEAV-8f51c2f13fab61a0",
         "idea_version_started_at": "2026-11-29T02:46:49Z",
@@ -344814,85 +344897,12 @@
         "archived_at": "2026-11-26T06:44:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-aad7fd245829",
-        "idea_version": "IDEAV-095bc5eaa3747455",
-        "idea_version_started_at": "2026-11-23T04:28:54Z",
-        "ticker": "BYDDY",
-        "company": "BYD",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A court-ordered ban on selling a key SUV model in the EU market directly threatens the company's revenue growth and margin profile in a critical expansion region.",
-        "why_now": "The regulatory ruling was reported on 2026-11-23, creating an immediate barrier to sales.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9b18b714fed7"
-        ],
-        "primary_source_event_id": "EVT-9b18b714fed7",
-        "source_headlines": [
-          "BYD hit after court bars SUV from EU over Land Rover design copy"
-        ],
-        "source_headline": "BYD hit after court bars SUV from EU over Land Rover design copy",
-        "source_url": "https://www.ft.com/content/aeb7d4c9-393f-4ea3-9465-0bbeb754c614?syn-25a6b1a6=1",
-        "source_name": "Financial Times",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-23T02:48:12Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T01:32:50Z",
-        "updated_at": "2026-11-23T04:28:54Z",
-        "decay_at": "2026-11-24T14:48:12Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3272,
-    "live_count": 80,
+    "live_count": 78,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -344911,9 +344921,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93006,
-    "news_picked_today": 1965,
-    "news_dropped_today": 15757
+    "news_seen_today": 93166,
+    "news_picked_today": 1985,
+    "news_dropped_today": 15873
   },
   "book_momentum": {
     "live_count": 8,
