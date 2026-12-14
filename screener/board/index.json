@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-14T04:06:13Z",
+  "generated_at": "2026-12-14T04:12:20Z",
   "inbox": [
     {
-      "inbox_id": "INB-20261214-185",
-      "headline": "VISTAR HOLDINGS (08535): COMPOSITE OFFER AND RESPONSE DOCUMENT IN RELATION TO THE UNCONDITIONAL MANDATORY CASH OFFER BY ADVENT SECURITIES (HONG KONG) LIMITED FOR AND ON BEHALF OF MR. ZENG KAI TO ACQUIRE ALL THE ISSUED SHARES IN VISTAR HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR'S CONCERT GROUP)",
+      "inbox_id": "INB-20261214-193",
+      "headline": "VISTAR HOLDINGS (08535): JOINT ANNOUNCEMENT - DESPATCH OF COMPOSITE DOCUMENT IN RELATION TO THE UNCONDITIONAL MANDATORY CASH OFFER BY ADVENT SECURITIES (HONG KONG) LIMITED FOR AND ON BEHALF OF MR. ZENG KAI TO ACQUIRE ALL THE ISSUED SHARES IN VISTAR HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR'S CONCERT GROUP)",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1214/2026121400179.pdf",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1214/2026121400185.pdf",
       "source_name": "HKEXnews (HK Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-14T04:00:00Z",
+      "found_at": "2026-12-14T04:03:00Z",
       "sweep_file": "screener/inbox/2026-12-14_sweep.json",
       "prelim_note": "Vistar Holdings is subject to an unconditional mandatory cash offer by Mr. Zeng Kai.",
       "dedup_status": "new",
@@ -1429,6 +1429,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-196",
+      "headline": "Woolworths suffers $180m hit after cyber-attack as Australia Post stolen customer offered for sale online",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T03:52:05Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-192",
       "headline": "India-Canada trade deal impact: 30 stocks from 6 sectors in focus as countries sign $70 billion deal",
       "headline_en": null,
@@ -1907,55 +1956,6 @@
           "name": "Alphabet Inc",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-147",
-      "headline": "Gov't, Hyundai sign MOU to support EV industry with production tax credits",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10968616",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:16:57Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Hyundai signed an MOU for government support in the EV industry, likely involving tax credits for production capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Hyundai signed an MOU for government support in the EV industry, likely involving tax credits for production capacity.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -343819,9 +343819,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 972,
-    "news_picked_today": 276,
-    "news_dropped_today": 696
+    "news_seen_today": 999,
+    "news_picked_today": 284,
+    "news_dropped_today": 715
   },
   "book_momentum": {
     "live_count": 8,
