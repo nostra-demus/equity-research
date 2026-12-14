@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T12:26:33Z",
+  "generated_at": "2026-12-14T12:30:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-588",
@@ -390,6 +390,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-601",
+      "headline": "Petronet LNG says force majeure continues as Qatar cuts 2027 gas supplies by one-third",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/stocks/petronet-lng-share-price-says-force-majeure-continues-as-qatar-cuts-2027-gas-supplies-by-one-third-20054288.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T12:05:37Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Petronet LNG faces a supply shock as Qatar cuts 2027 gas supplies by one-third.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Petronet LNG faces a supply shock as Qatar cuts 2027 gas supplies by one-third.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Petronet LNG",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1929,60 +1978,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-343",
-      "headline": "Sembcorp to acquire minority stake in Thai energy company B Grimm Power for $441 million",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/sembcorp-to-acquire-minority-stake-in-thai-energy-company-b-grimm-power-for-441-million",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T07:26:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Sembcorp to acquire a minority stake in B Grimm Power for 441 million dollars.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sembcorp to acquire a minority stake in B Grimm Power for 441 million dollars.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sembcorp",
-          "ticker": null,
-          "listing_country": "SG"
-        },
-        {
-          "name": "B Grimm Power",
-          "ticker": null,
-          "listing_country": "TH"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344406,9 +344401,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 47123,
-    "news_picked_today": 1110,
-    "news_dropped_today": 11425
+    "news_seen_today": 48233,
+    "news_picked_today": 1121,
+    "news_dropped_today": 11438
   },
   "book_momentum": {
     "live_count": 8,
