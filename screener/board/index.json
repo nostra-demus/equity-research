@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:40:18Z",
+  "generated_at": "2026-12-14T19:47:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-908",
@@ -586,6 +586,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-972",
+      "headline": "How Sanofi and Insmed negotiated their lightning-fast $41B deal",
+      "headline_en": null,
+      "url": "https://endpoints.news/how-sanofi-and-insmed-negotiated-their-lightning-fast-41-billion-deal/",
+      "source_name": "Endpoints News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T19:34:13Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Sanofi and Insmed announce negotiated $41B acquisition; material to both firms' earnings, capital structure, and strategic posture.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sanofi and Insmed announce negotiated $41B acquisition; material to both firms' earnings, capital structure, and strategic posture.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sanofi",
+          "ticker": "SNY",
+          "listing_country": "US"
+        },
+        {
+          "name": "Insmed",
+          "ticker": "INSM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1953,55 +2007,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-950",
-      "headline": "Bombay HC Rejects Skoda Volkswagen’s Plea Against ₹12,000 Crore Customs Demand, Grants Six Weeks To Approach Supreme Court",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/mumbai/bombay-hc-rejects-skoda-volkswagens-plea-against-12000-crore-customs-demand-grants-six-weeks-to-approach-supreme-court",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T13:02:04Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "The Bombay High Court rejected Skoda Volkswagen's plea against a ₹12,000 crore customs demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The Bombay High Court rejected Skoda Volkswagen's plea against a ₹12,000 crore customs demand.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Skoda Volkswagen",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344999,9 +345004,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93334,
-    "news_picked_today": 2009,
-    "news_dropped_today": 15981
+    "news_seen_today": 93450,
+    "news_picked_today": 2013,
+    "news_dropped_today": 16073
   },
   "book_momentum": {
     "live_count": 8,
