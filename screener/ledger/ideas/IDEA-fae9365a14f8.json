@@ -1,19 +1,19 @@
 {
   "idea_id": "IDEA-fae9365a14f8",
-  "idea_version": "IDEAV-6e5f35904605e2d1",
-  "idea_version_started_at": "2026-12-12T05:30:54Z",
+  "idea_version": "IDEAV-d981a20001c705cb",
+  "idea_version_started_at": "2026-12-14T00:57:54Z",
   "ticker": "SPICEJET",
   "company": "SpiceJet",
-  "exchange": "BSE",
+  "exchange": "NSE",
   "ticker_verified": false,
   "listing_verified": false,
   "liquidity_verified": false,
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "A potential trading ban threatens the company's ability to execute a Rs 2,000-crore capital raise, exacerbating existing liquidity and solvency risks.",
-  "why_now": "The company disclosed this risk to the Securities Appellate Tribunal on 2026-12-12.",
-  "conviction": 70,
+  "reason": "SpiceJet faces financial uncertainty with its ₹5,500 crore fundraising in doubt and has appointed a new auditor, suggesting potential accounting issues.",
+  "why_now": "The appointment of a new auditor and fundraising status were reported on December 14, 2026.",
+  "conviction": 60,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
@@ -23,7 +23,7 @@
     "specificity": 7,
     "timing": 10,
     "expression": 0,
-    "corroboration": 0,
+    "corroboration": 7,
     "learning_adjustment": 0
   },
   "trade_readiness": "watch_only",
@@ -32,7 +32,6 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -45,21 +44,23 @@
     "evidenceIds": []
   },
   "priced_in": "room",
-  "thesis_type": "balance_sheet_survival",
+  "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-a292bd4a0dd4"
+    "EVT-8970a87aee6e",
+    "EVT-ff21b7da97fd"
   ],
-  "primary_source_event_id": "EVT-a292bd4a0dd4",
+  "primary_source_event_id": "EVT-8970a87aee6e",
   "source_headlines": [
-    "Trading ban may derail Rs 2,000-crore fundraise, SpiceJet tells SAT"
+    "SpiceJet appoints new auditor as ₹5,500 crore fundraising hangs in balance",
+    "SpiceJet promoter's ₹200 crore came from travel tycoon"
   ],
-  "source_headline": "Trading ban may derail Rs 2,000-crore fundraise, SpiceJet tells SAT",
-  "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/trading-ban-may-derail-2000-cr-fundraise-spicejet-tells-regulator/articleshow/136672077.cms",
-  "source_name": "The Economic Times",
-  "materiality_max": 93,
-  "newest_source_at": "2026-12-12T04:21:50Z",
+  "source_headline": "SpiceJet appoints new auditor as ₹5,500 crore fundraising hangs in balance",
+  "source_url": "https://www.thehindubusinessline.com/economy/logistics/spicejet-appoints-new-auditor-as-5500-crore-fundraising-hangs-in-balance/article71812598.ece",
+  "source_name": "The Hindu BusinessLine",
+  "materiality_max": 92,
+  "newest_source_at": "2026-12-14T00:34:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +68,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-04T14:09:21Z",
-  "updated_at": "2026-12-12T05:30:54Z",
-  "decay_at": "2026-12-13T16:21:50Z",
+  "updated_at": "2026-12-14T00:57:54Z",
+  "decay_at": "2026-12-15T12:34:00Z",
   "status": "live",
   "promoted_signal_id": null
 }
