@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T03:48:59Z",
+  "generated_at": "2026-12-14T03:55:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-008",
@@ -199,6 +199,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-184",
+      "headline": "BP agrees $3.6bn deal to exit North Sea after 60 years",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T03:42:45Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "BP agreed to a $3.6 billion deal to exit its North Sea operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BP agreed to a $3.6 billion deal to exit its North Sea operations.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-179",
       "headline": "Microsoft Faces Global Azure Outage Across 37 Regions, 250+ Flights Cancelled: What Is Impacted In India?",
       "headline_en": null,
@@ -244,60 +293,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-158",
-      "headline": "Baker Hughes to Sell Subsea and Flexibles Business to Expro in $3.5 Billion Deal",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/energy-oil/baker-hughes-to-sell-subsea-and-flexibles-business-to-expro-in-3-5-billion-deal-ceb051a3?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:49:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Baker Hughes is selling its subsea and flexibles business to Expro for $3.5 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Baker Hughes is selling its subsea and flexibles business to Expro for $3.5 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Baker Hughes",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Expro",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1926,48 +1921,52 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261214-022",
-      "headline": "China’s Li Auto doubles down on in-house chip R&D as US curbs exports",
+      "inbox_id": "INB-20261214-183",
+      "headline": "Expro makes $3.5bn move for Baker Hughes subsea operations",
       "headline_en": null,
-      "url": "https://www.scmp.com/business/china-evs/article/3377815/chinas-li-auto-doubles-down-house-chip-rd-us-curbs-exports",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T00:00:17Z",
+      "url": "https://splash247.com/expro-makes-3-5bn-move-for-baker-hughes-subsea-operations/",
+      "source_name": "Splash247",
+      "input_nature": "shipping_rate_move",
+      "found_at": "2026-12-14T02:30:00Z",
       "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Li Auto doubles down on in-house chip R&D amid US export curbs.",
+      "prelim_note": "Expro announced a $3.5 billion acquisition of Baker Hughes' subsea operations.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Li Auto doubles down on in-house chip R&D amid US export curbs.",
-      "region": "CN",
+      "triage_score": 45,
+      "triage_reason": "Expro announced a $3.5 billion acquisition of Baker Hughes' subsea operations.",
+      "region": "GLOBAL",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 85,
       "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
+        "materiality": 85,
+        "source_tier": -33,
+        "scope": -22,
+        "event": 9,
         "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
+        "recency": 4,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
+        "scope_id": "commodity",
+        "source_tier_id": "official_data",
+        "event_id": "mna",
         "size_bucket": "large"
       },
       "event_types": [
-        "operations",
-        "capex"
+        "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Li Auto",
+          "name": "Expro",
           "ticker": null,
-          "listing_country": "CN"
+          "listing_country": "US"
+        },
+        {
+          "name": "Baker Hughes",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -343831,9 +343830,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 892,
-    "news_picked_today": 252,
-    "news_dropped_today": 640
+    "news_seen_today": 918,
+    "news_picked_today": 261,
+    "news_dropped_today": 657
   },
   "book_momentum": {
     "live_count": 8,
