@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T16:32:51Z",
+  "generated_at": "2026-12-14T16:38:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-685",
@@ -436,6 +436,55 @@
           "name": "First Capital Group",
           "ticker": "01269",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-796",
+      "headline": "TAT Technologies Ltd. Subsidiary Enters Agreement to Acquire TurbineAero's APU MRO Business for $264 million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tat-technologies-ltd-subsidiary-enters-agreement-acquire-turbineaeros-apu-mro-business-264",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T15:59:25Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "TAT Technologies is acquiring TurbineAero's APU MRO business for $264 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TAT Technologies is acquiring TurbineAero's APU MRO business for $264 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TAT Technologies Ltd.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1926,55 +1975,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-511",
-      "headline": "Maas Group Says CEO-linked Entity Proposes A$4.25-per-share Takeover Offer; Shares Jump",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/maas-group-says-ceo-linked-entity-proposes-425-share-takeover-offer-shares-jump",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T09:54:01Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Maas Group received a takeover offer of A$4.25 per share.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Maas Group received a takeover offer of A$4.25 per share.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Maas Group",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344891,9 +344891,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 83675,
-    "news_picked_today": 1576,
-    "news_dropped_today": 13954
+    "news_seen_today": 84457,
+    "news_picked_today": 1582,
+    "news_dropped_today": 13972
   },
   "book_momentum": {
     "live_count": 8,
