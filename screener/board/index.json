@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T11:17:18Z",
+  "generated_at": "2026-12-14T11:21:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-534",
@@ -341,6 +341,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-567",
+      "headline": "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/news/sports/26/12/64108956/netflix-makes-4-billion-world-cup-power-play-outbids-amazon-and-fox-report",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T10:51:55Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Netflix is reportedly committing $4 billion for World Cup broadcasting rights, a significant capital allocation and strategic shift.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Netflix is reportedly committing $4 billion for World Cup broadcasting rights, a significant capital allocation and strategic shift.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Netflix",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1925,55 +1974,6 @@
       "event_types": [
         "mna",
         "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Liberty Global",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-397",
-      "headline": "Liberty Global Backed £2 Billion Broadband Deal Blocked",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/liberty-global-backed-2-billion-broadband-deal-blocked-by-uk",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T07:10:24Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "A £2 billion broadband deal backed by Liberty Global was blocked by regulators.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A £2 billion broadband deal backed by Liberty Global was blocked by regulators.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -344041,9 +344041,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 42456,
-    "news_picked_today": 967,
-    "news_dropped_today": 10740
+    "news_seen_today": 42600,
+    "news_picked_today": 983,
+    "news_dropped_today": 10796
   },
   "book_momentum": {
     "live_count": 8,
