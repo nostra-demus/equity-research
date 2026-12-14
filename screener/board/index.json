@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T12:48:36Z",
+  "generated_at": "2026-12-14T12:54:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-588",
@@ -387,6 +387,109 @@
           "name": "First Capital Group",
           "ticker": "01269",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-619",
+      "headline": "Myntra may face up to $535 million penalty, share seizure over ‘dummy company’ allegations: Report; here's what happened",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/myntra-may-face-up-to-535-million-penalty-share-seizure-over-dummy-company-allegations-report-heres-what-happened-11797250207754.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T12:36:59Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Myntra faces a potential $535 million penalty and share seizure over alleged dummy company structures.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Myntra faces a potential $535 million penalty and share seizure over alleged dummy company structures.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Myntra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-618",
+      "headline": "Agentix Corp. Enters into Agreement and Plan of Merger with EIR Biopharma, Inc.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/agentix-corp-enters-agreement-and-plan-merger-eir-biopharma-inc",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T12:20:13Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Agentix Corp entered into a definitive merger agreement with EIR Biopharma.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Agentix Corp entered into a definitive merger agreement with EIR Biopharma.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Agentix Corp",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "EIR Biopharma",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1884,105 +1987,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-342",
-      "headline": "Sun Pharma shares rise nearly 3% after completing $14-a-share Organon acquisition",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/markets/stock-markets/sun-pharma-shares-rise-nearly-3-after-completing-14-a-share-organon-acquisition/article71813064.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T07:35:14Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Sun Pharma completed the acquisition of Organon at 14 dollars per share.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sun Pharma completed the acquisition of Organon at 14 dollars per share.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sun Pharma",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-372",
-      "headline": "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/food-safety-alarm-over-india-gate-basmati-rice-fssai-orders-recall-after-sample-found-unsafe",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T07:32:08Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "FSSAI has ordered a recall of India Gate Basmati Rice due to safety concerns, posing significant reputational and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "FSSAI has ordered a recall of India Gate Basmati Rice due to safety concerns, posing significant reputational and operational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KRBL Ltd",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344406,9 +344410,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 52170,
-    "news_picked_today": 1155,
-    "news_dropped_today": 11548
+    "news_seen_today": 53528,
+    "news_picked_today": 1159,
+    "news_dropped_today": 11712
   },
   "book_momentum": {
     "live_count": 8,
