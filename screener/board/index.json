@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T09:51:53Z",
+  "generated_at": "2026-12-14T10:03:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -287,6 +287,55 @@
       "companies": [
         {
           "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-428",
+      "headline": "Mining firm Rio Tinto strikes three sale deals to raise £5.45bn",
+      "headline_en": null,
+      "url": "https://www.independent.co.uk/news/business/rio-tinto-london-sydney-shares-press-association-b3102123.html",
+      "source_name": "The Independent — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T09:07:29Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Rio Tinto announced three sale deals to raise £5.45 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rio Tinto announced three sale deals to raise £5.45 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rio Tinto",
           "ticker": null,
           "listing_country": "GB"
         }
@@ -927,6 +976,55 @@
       "event_types": [
         "mna",
         "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Liberty Global",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-397",
+      "headline": "Liberty Global Backed £2 Billion Broadband Deal Blocked",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-14/liberty-global-backed-2-billion-broadband-deal-blocked-by-uk",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T07:10:24Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "A £2 billion broadband deal backed by Liberty Global was blocked by regulators.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A £2 billion broadband deal backed by Liberty Global was blocked by regulators.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1868,110 +1966,6 @@
           "name": "Great Wall Motor",
           "ticker": null,
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-134",
-      "headline": "SpiceJet Crisis: Cash-Strapped Airline Names New Auditor As Rs 5,500 Crore Fundraise Hangs In Balance",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/spicejet-crisis-cash-strapped-airline-names-new-auditor-as-trade-suspension-clouds-rs-5-500-crore-fundraise-12459752#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T01:57:52Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "SpiceJet is facing a liquidity crisis with a Rs 5,500 crore fundraise at risk and a change in auditor.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet is facing a liquidity crisis with a Rs 5,500 crore fundraise at risk and a change in auditor.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-073",
-      "headline": "Sembcorp to acquire minority stake in Thai energy company B.Grimm Power for S$441 million",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/sembcorp-acquire-minority-stake-thai-energy-company-b-grimm-power-s441-million",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T00:56:46Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Sembcorp is acquiring a minority stake in B.Grimm Power for S$441 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sembcorp is acquiring a minority stake in B.Grimm Power for S$441 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sembcorp",
-          "ticker": null,
-          "listing_country": "SG"
-        },
-        {
-          "name": "B.Grimm Power",
-          "ticker": null,
-          "listing_country": "TH"
         }
       ],
       "size_bucket": "large",
@@ -344039,9 +344033,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 37554,
-    "news_picked_today": 747,
-    "news_dropped_today": 9498
+    "news_seen_today": 38104,
+    "news_picked_today": 793,
+    "news_dropped_today": 9596
   },
   "book_momentum": {
     "live_count": 8,
