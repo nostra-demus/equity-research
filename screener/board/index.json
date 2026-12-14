@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:32:05Z",
+  "generated_at": "2026-12-14T04:42:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -194,6 +194,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-227",
+      "headline": "Woolworths suffers $180m hit after cyber-attack as Australia Post stolen customer data offered for sale online",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T04:29:59Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1582,20 +1632,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261214-196",
-      "headline": "Woolworths suffers $180m hit after cyber-attack as Australia Post stolen customer offered for sale online",
+      "inbox_id": "INB-20261214-232",
+      "headline": "Australia's Woolworths says cyberattack costs millions in sales",
       "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses",
-      "source_name": "The Guardian — World news",
+      "url": "https://gulfnews.com/world/asia/australias-woolworths-says-cyberattack-costs-millions-in-sales-1.500782588",
+      "source_name": "Gulf News",
       "input_nature": "news_headline",
-      "found_at": "2026-12-14T03:52:05Z",
+      "found_at": "2026-12-14T04:15:51Z",
       "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
+      "prelim_note": "Woolworths reported that a cyberattack resulted in millions of dollars in lost sales.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 92,
-      "triage_reason": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
+      "triage_reason": "Woolworths reported that a cyberattack resulted in millions of dollars in lost sales.",
       "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1620,9 +1670,9 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Woolworths",
+          "name": "Woolworths Group",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -1822,6 +1872,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-226",
+      "headline": "Koramco Asset steps up hotel investments with Jeju acquisition",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10968790",
+      "source_name": "The Korea Herald — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T04:38:53Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Koramco Asset is expanding its hotel portfolio through a new acquisition in Jeju.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Koramco Asset is expanding its hotel portfolio through a new acquisition in Jeju.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Koramco Asset",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-203",
       "headline": "Kotak Bank faces major outage across India, UPI, net banking, ATMs affected — What customers need to know",
       "headline_en": null,
@@ -1866,104 +1965,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-164",
-      "headline": "PI Industries share price target cut to among lowest on the street by Citi; Details here",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/pi-industries-share-price-target-cut-by-citi-jm-financial-sell-rating-downside-axeev-estimates-lowered-returns-20053785.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T03:11:26Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Citi cut the price target for PI Industries to one of the lowest on the street.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Citi cut the price target for PI Industries to one of the lowest on the street.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PI Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-127",
-      "headline": "Microsoft Azure outage hits 37 regions worldwide; virtual machines, databases affected",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/technology/microsoft-azure-outage-hits-37-regions-worldwide-virtual-machines-databases-affected-19810441.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:01:58Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "A major global outage of Microsoft Azure services affects multiple regions and enterprise operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "A major global outage of Microsoft Azure services affects multiple regions and enterprise operations.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microsoft",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -343895,9 +343896,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1351,
-    "news_picked_today": 319,
-    "news_dropped_today": 1032
+    "news_seen_today": 1382,
+    "news_picked_today": 329,
+    "news_dropped_today": 1053
   },
   "book_momentum": {
     "live_count": 8,
