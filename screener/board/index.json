@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:37:38Z",
+  "generated_at": "2026-12-14T22:41:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-1058",
@@ -831,6 +831,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-1071",
+      "headline": "Dave & Buster’s Posts Wider Third-Quarter Loss, Lower Same-Store Sales",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/earnings/dave-busters-posts-wider-third-quarter-loss-lower-same-store-sales-79cb55de?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T21:56:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Dave & Buster's reported a wider third-quarter loss and lower same-store sales.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Dave & Buster's reported a wider third-quarter loss and lower same-store sales.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dave & Buster's",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1949,55 +1998,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-881",
-      "headline": "UltraTech Cement to invest ₹13,779 crore in 30 mtpa of new capacity",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/ultratech-cement-to-invest-13779-crore-in-30-mtpa-of-new-capacity/article71814559.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T14:58:07Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "UltraTech Cement announced a major capacity expansion investment of ₹13,779 crore for 30 mtpa.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "UltraTech Cement announced a major capacity expansion investment of ₹13,779 crore for 30 mtpa.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UltraTech Cement",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -345073,9 +345073,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 97812,
-    "news_picked_today": 2251,
-    "news_dropped_today": 18136
+    "news_seen_today": 98012,
+    "news_picked_today": 2268,
+    "news_dropped_today": 18167
   },
   "book_momentum": {
     "live_count": 8,
