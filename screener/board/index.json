@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T13:22:29Z",
+  "generated_at": "2026-12-14T13:30:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-588",
@@ -748,6 +748,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-639",
+      "headline": "Maison Solutions Inc. to Restate Financial Statements for Fiscal Years Ended April 30, 2022, 2023, 2024 and 2025",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/maison-solutions-inc-restate-financial-statements-fiscal-years-ended-april-30-2022-2023",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T11:58:58Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Maison Solutions Inc. announced a restatement of financial statements for four fiscal years, indicating significant accounting control issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Maison Solutions Inc. announced a restatement of financial statements for four fiscal years, indicating significant accounting control issues.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maison Solutions Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-593",
       "headline": "Gaotu Techedu Provides Strong Profit Guidance for the Fourth Quarter of 2026",
       "headline_en": null,
@@ -792,6 +841,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-683",
+      "headline": "ExxonMobil Eyes $45 Billion Expansion in Bid to Become a Global LNG Giant",
+      "headline_en": null,
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/ExxonMobil-Eyes-45-Billion-Expansion-in-Bid-to-Become-a-Global-LNG-Giant.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T11:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "ExxonMobil is planning a 45 billion dollar expansion to increase LNG capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ExxonMobil is planning a 45 billion dollar expansion to increase LNG capacity.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ExxonMobil",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -890,6 +988,105 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-680",
+      "headline": "KP Group breaks ground on ₹5,000-cr battery park in Gujarat",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/kp-group-breaks-ground-on-5000-cr-battery-park-in-gujarat/article71813758.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T11:17:06Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "KP Group is investing 5,000 crore rupees in a new battery park in Gujarat.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "KP Group is investing 5,000 crore rupees in a new battery park in Gujarat.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KP Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-658",
+      "headline": "Rio Tinto Targets $4 Billion Copper Push as Portfolio Deals Free Up $12 Billion",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/rio-tinto-targets-4-billion-copper-push-portfolio-deals-free-12-billion",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T11:12:20Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Rio Tinto is committing to a 4 billion dollar copper expansion and has freed up 12 billion dollars in capital through divestments.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rio Tinto is committing to a 4 billion dollar copper expansion and has freed up 12 billion dollars in capital through divestments.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rio Tinto",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1780,207 +1977,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-500",
-      "headline": "Omantel-led consortium plans $1.5 billion AI data center to run on Nvidia chips",
-      "headline_en": null,
-      "url": "https://economymiddleeast.com/news/omantel-ai-data-center-nvidia-chips-oman/?utm_source=rss&utm_medium=rss&utm_campaign=omantel-ai-data-center-nvidia-chips-oman",
-      "source_name": "Economy Middle East",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T08:35:20Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "An Omantel-led consortium plans a $1.5 billion AI data center to run on Nvidia chips.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "An Omantel-led consortium plans a $1.5 billion AI data center to run on Nvidia chips.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Omantel",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-487",
-      "headline": "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/28f8f878-cea1-496b-8c9a-0efcfd03852f?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T08:08:43Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Volkswagen lost a legal challenge against a $1.2bn tax bill in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Volkswagen lost a legal challenge against a $1.2bn tax bill in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-373",
-      "headline": "Competition watchdog blocks £2bn broadband merger",
-      "headline_en": null,
-      "url": "https://www.cityam.com/competition-watchdog-blocks-2bn-broadband-merger/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T08:00:36Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "The UK competition watchdog blocked a 2 billion GBP broadband merger, preventing the planned consolidation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The UK competition watchdog blocked a 2 billion GBP broadband merger, preventing the planned consolidation.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-499",
-      "headline": "Omantel and Brookfield's Radiant team up to build $1.5bn data centre in Salalah",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/future/technology/2026/12/14/omantel-and-brookfields-radiant-team-up-to-build-15bn-data-centre-in-salalah/",
-      "source_name": "The National — All News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T08:00:01Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Omantel and Brookfield's Radiant are teaming up to build a $1.5bn data centre in Salalah.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Omantel and Brookfield's Radiant are teaming up to build a $1.5bn data centre in Salalah.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Omantel",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Brookfield",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -298149,76 +298145,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7880bfd6f22e",
-      "idea_version": "IDEAV-70d57f856b37a24e",
-      "idea_version_started_at": "2026-12-13T01:40:13Z",
-      "ticker": "GM",
-      "company": "General Motors",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "China has summoned GM and other automakers to express opposition to a US bill banning Chinese vehicles, signaling potential retaliatory regulatory pressure or market access restrictions in a critical region.",
-      "why_now": "The summoning of executives follows the US bill and coincides with the G20 summit on December 13, 2026, creating an immediate geopolitical overhang.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-01cf4c92c730"
-      ],
-      "primary_source_event_id": "EVT-01cf4c92c730",
-      "source_headlines": [
-        "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20"
-      ],
-      "source_headline": "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20",
-      "source_url": "https://www.livemint.com/news/world/china-opposes-us-bill-to-ban-chinese-vehicles-through-at-least-2042-summons-gm-other-automakers-xi-in-miami-for-g20-11797123901164.html",
-      "source_name": "Mint",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T01:29:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T01:40:13Z",
-      "updated_at": "2026-12-13T01:40:13Z",
-      "decay_at": "2026-12-14T13:29:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3ea0a3c6193a",
       "idea_version": "IDEAV-6e08e459c5cc15c6",
       "idea_version_started_at": "2026-12-13T18:53:57Z",
@@ -303874,6 +303800,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-7880bfd6f22e",
+      "idea_version": "IDEAV-70d57f856b37a24e",
+      "idea_version_started_at": "2026-12-13T01:40:13Z",
+      "ticker": "GM",
+      "company": "General Motors",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "China has summoned GM and other automakers to express opposition to a US bill banning Chinese vehicles, signaling potential retaliatory regulatory pressure or market access restrictions in a critical region.",
+      "why_now": "The summoning of executives follows the US bill and coincides with the G20 summit on December 13, 2026, creating an immediate geopolitical overhang.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-01cf4c92c730"
+      ],
+      "primary_source_event_id": "EVT-01cf4c92c730",
+      "source_headlines": [
+        "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20"
+      ],
+      "source_headline": "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20",
+      "source_url": "https://www.livemint.com/news/world/china-opposes-us-bill-to-ban-chinese-vehicles-through-at-least-2042-summons-gm-other-automakers-xi-in-miami-for-g20-11797123901164.html",
+      "source_name": "Mint",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T01:29:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T01:40:13Z",
+      "updated_at": "2026-12-13T01:40:13Z",
+      "decay_at": "2026-12-14T13:29:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1a38d7aae72f",
       "idea_version": "IDEAV-825f3cf44093a5b7",
       "idea_version_started_at": "2026-12-13T00:00:09Z",
@@ -307152,9 +307148,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 500,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
         "total_count": 281,
@@ -307162,9 +307158,9 @@
         "hidden_count": 31
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -307183,6 +307179,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7880bfd6f22e",
+        "idea_version": "IDEAV-70d57f856b37a24e",
+        "idea_version_started_at": "2026-12-13T01:40:13Z",
+        "ticker": "GM",
+        "company": "General Motors",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "China has summoned GM and other automakers to express opposition to a US bill banning Chinese vehicles, signaling potential retaliatory regulatory pressure or market access restrictions in a critical region.",
+        "why_now": "The summoning of executives follows the US bill and coincides with the G20 summit on December 13, 2026, creating an immediate geopolitical overhang.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-01cf4c92c730"
+        ],
+        "primary_source_event_id": "EVT-01cf4c92c730",
+        "source_headlines": [
+          "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20"
+        ],
+        "source_headline": "China opposes US bill to ban Chinese vehicles through at least 2042, ‘summons GM, other automakers’; Xi in Miami for G20",
+        "source_url": "https://www.livemint.com/news/world/china-opposes-us-bill-to-ban-chinese-vehicles-through-at-least-2042-summons-gm-other-automakers-xi-in-miami-for-g20-11797123901164.html",
+        "source_name": "Mint",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T01:29:30Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T01:40:13Z",
+        "updated_at": "2026-12-13T01:40:13Z",
+        "decay_at": "2026-12-14T13:29:30Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T13:29:30Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-cde852397b1c",
         "idea_version": "IDEAV-58c47c93602f6eec",
@@ -344305,87 +344374,12 @@
         "archived_at": "2026-11-26T06:44:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-79276c19db88",
-        "idea_version": "IDEAV-b2637ad816e13db4",
-        "idea_version_started_at": "2026-11-23T02:15:07Z",
-        "ticker": "LLC",
-        "company": "Lendlease Group",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Management ruled out an emergency equity raise despite ongoing balance sheet strain, leaving debt overhang and refinancing risks to weigh on margins and equity valuation.",
-        "why_now": "Public statement on November 23, 2026, directly highlights unresolved corporate balance sheet pressures.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-809d36314a09"
-        ],
-        "primary_source_event_id": "EVT-809d36314a09",
-        "source_headlines": [
-          "Lendlease rules out emergency capital raising but debt woes linger"
-        ],
-        "source_headline": "Lendlease rules out emergency capital raising but debt woes linger",
-        "source_url": "https://www.afr.com/property/commercial/lendlease-rules-out-emergency-capital-raising-but-debt-woes-linger-20261123-p61ges?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 82,
-        "newest_source_at": "2026-11-23T01:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T01:32:50Z",
-        "updated_at": "2026-11-23T02:15:07Z",
-        "decay_at": "2026-11-24T13:00:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3263,
-    "live_count": 87,
+    "live_count": 86,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -344404,9 +344398,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 55639,
-    "news_picked_today": 1215,
-    "news_dropped_today": 11968
+    "news_seen_today": 55922,
+    "news_picked_today": 1272,
+    "news_dropped_today": 12103
   },
   "book_momentum": {
     "live_count": 8,
