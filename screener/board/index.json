@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T11:56:43Z",
+  "generated_at": "2026-12-14T12:03:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-534",
@@ -297235,6 +297235,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-49a2653dd307",
+      "idea_version": "IDEAV-ca1e0047f9f70df2",
+      "idea_version_started_at": "2026-12-14T11:56:58Z",
+      "ticker": "VWAGY",
+      "company": "Volkswagen AG",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Indian court's rejection of the appeal forces a $1.2 billion (₹11,526-crore) tax liability onto the company's balance sheet, directly impacting cash reserves and earnings.",
+      "why_now": "The court ruling was finalized on December 14, 2026, creating an immediate, non-recurring financial hit.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-94844a21a9d3",
+        "EVT-d2ac33aea8c1"
+      ],
+      "primary_source_event_id": "EVT-94844a21a9d3",
+      "source_headlines": [
+        "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
+        "Bombay High Court dismisses Skoda Volkswagen’s plea against ₹11,526-crore customs demand"
+      ],
+      "source_headline": "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
+      "source_url": "https://www.ft.com/content/28f8f878-cea1-496b-8c9a-0efcfd03852f?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T09:23:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T11:56:58Z",
+      "updated_at": "2026-12-14T11:56:58Z",
+      "decay_at": "2026-12-15T21:23:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5c7a69c17937",
       "idea_version": "IDEAV-c66a2940a19ad9a5",
       "idea_version_started_at": "2026-12-13T21:56:54Z",
@@ -298780,76 +298851,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-cde852397b1c",
-      "idea_version": "IDEAV-58c47c93602f6eec",
-      "idea_version_started_at": "2026-12-13T00:30:07Z",
-      "ticker": "DAL",
-      "company": "Delta Air Lines",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Airlines are facing an 18% increase in fuel spending as low-cost hedges expire, creating a direct headwind to operating margins.",
-      "why_now": "The expiration of these specific hedges creates a step-change in cost structure for the upcoming fiscal quarter.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "commodity_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c9b0c721e768"
-      ],
-      "primary_source_event_id": "EVT-c9b0c721e768",
-      "source_headlines": [
-        "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire"
-      ],
-      "source_headline": "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire",
-      "source_url": "https://oilprice.com/Energy/Energy-General/Airlines-Face-18-Higher-Fuel-Spending-as-Cheap-Hedges-Expire.html",
-      "source_name": "OilPrice.com",
-      "materiality_max": 49,
-      "newest_source_at": "2026-12-13T00:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T00:30:07Z",
-      "updated_at": "2026-12-13T00:30:07Z",
-      "decay_at": "2026-12-14T12:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-12b52752f576",
       "idea_version": "IDEAV-ddb7c144902be247",
       "idea_version_started_at": "2026-12-13T02:49:13Z",
@@ -298915,6 +298916,224 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-9b0b11cfb258",
+      "idea_version": "IDEAV-0836a3b49759ef7a",
+      "idea_version_started_at": "2026-12-14T11:56:58Z",
+      "ticker": "PUMSY",
+      "company": "Puma SE",
+      "exchange": "OTC",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The profit warning indicates structural margin compression or demand weakness, which typically leads to downward revisions in analyst earnings estimates.",
+      "why_now": "The warning was issued on December 14, 2026, and the market is currently adjusting to the new guidance.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e94cf36eaa06"
+      ],
+      "primary_source_event_id": "EVT-e94cf36eaa06",
+      "source_headlines": [
+        "Puma’s Shares Plunge After Profit Warning"
+      ],
+      "source_headline": "Puma’s Shares Plunge After Profit Warning",
+      "source_url": "https://www.wsj.com/business/retail/pumas-shares-plunge-after-profit-warning-5ac93de2?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T09:44:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T19:38:48Z",
+      "updated_at": "2026-12-14T11:56:58Z",
+      "decay_at": "2026-12-15T21:44:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-be16a3f18c55",
+      "idea_version": "IDEAV-5f955471e7066b25",
+      "idea_version_started_at": "2026-12-14T11:56:58Z",
+      "ticker": "XOM",
+      "company": "Exxon Mobil",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A $45 billion capital expenditure commitment to LNG infrastructure outside the Hormuz Strait significantly de-risks the company's long-term supply chain and export capacity against geopolitical volatility.",
+      "why_now": "The project approval is set for immediate commencement as of December 14, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-959a5ee5daff"
+      ],
+      "primary_source_event_id": "EVT-959a5ee5daff",
+      "source_headlines": [
+        "Exxon Is Set To Approve Nearly $45 Billion Of LNG Away From Hormuz"
+      ],
+      "source_headline": "Exxon Is Set To Approve Nearly $45 Billion Of LNG Away From Hormuz",
+      "source_url": "https://www.forbes.com/sites/guneyyildiz/2026/12/14/exxon-is-set-to-approve-nearly-45-billion-of-lng-away-from-hormuz/",
+      "source_name": "Forbes",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T08:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T11:56:58Z",
+      "updated_at": "2026-12-14T11:56:58Z",
+      "decay_at": "2026-12-15T20:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-ff67c8bb6eab",
+      "idea_version": "IDEAV-a22f8d2af37fcc17",
+      "idea_version_started_at": "2026-12-14T11:56:58Z",
+      "ticker": "KPIGREEN",
+      "company": "KPI Green Energy",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The ₹5,000 crore investment in a 20 GWh battery park represents a significant expansion into high-growth energy storage, likely to drive long-term revenue growth.",
+      "why_now": "Work on the project began on December 14, 2026, signaling immediate capital deployment.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bc3947f41365",
+        "EVT-0f4c5d3475db"
+      ],
+      "primary_source_event_id": "EVT-bc3947f41365",
+      "source_headlines": [
+        "KPI Green Energy arm to invest ₹5,000 crore in 20 GWh battery park in Gujarat, 2,500 direct jobs expected",
+        "KP Group Begins Work On 20 GWh Battery Park In Gujarat, Plans ₹5,000 Crore Investment In First Phase"
+      ],
+      "source_headline": "KPI Green Energy arm to invest ₹5,000 crore in 20 GWh battery park in Gujarat, 2,500 direct jobs expected",
+      "source_url": "https://www.cnbctv18.com/market/stocks/kpi-green-energy-arm-invest-rs-5000-crore-20-gwh-battery-park-gujarat-20054176.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T10:17:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T11:56:58Z",
+      "updated_at": "2026-12-14T11:56:58Z",
+      "decay_at": "2026-12-15T22:17:08Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304148,78 +304367,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-9b0b11cfb258",
-      "idea_version": "IDEAV-f239768501129765",
-      "idea_version_started_at": "2026-12-11T19:38:48Z",
-      "ticker": "PUMSY",
-      "company": "Puma SE",
-      "exchange": "OTC Markets",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Puma is projecting steeper losses due to a critical licensing partner's inability to meet payment obligations, signaling a direct hit to revenue and cash flow.",
-      "why_now": "The warning was issued on 2026-12-11, indicating immediate downward pressure on earnings expectations.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-596c03fe8016",
-        "EVT-b0377e0103f9"
-      ],
-      "primary_source_event_id": "EVT-596c03fe8016",
-      "source_headlines": [
-        "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-        "Puma Projects Steeper Losses as Licensing Partner Unable to Pay"
-      ],
-      "source_headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-11T18:18:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T19:38:48Z",
-      "updated_at": "2026-12-11T19:38:48Z",
-      "decay_at": "2026-12-13T06:18:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-d1fa2d7388b9",
       "idea_version": "IDEAV-3caca620daeec6a2",
       "idea_version_started_at": "2026-12-11T18:46:46Z",
@@ -304985,6 +305132,76 @@
       "surfaced_at": "2026-12-12T03:45:19Z",
       "updated_at": "2026-12-12T03:45:19Z",
       "decay_at": "2026-12-13T15:08:41Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-cde852397b1c",
+      "idea_version": "IDEAV-58c47c93602f6eec",
+      "idea_version_started_at": "2026-12-13T00:30:07Z",
+      "ticker": "DAL",
+      "company": "Delta Air Lines",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Airlines are facing an 18% increase in fuel spending as low-cost hedges expire, creating a direct headwind to operating margins.",
+      "why_now": "The expiration of these specific hedges creates a step-change in cost structure for the upcoming fiscal quarter.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c9b0c721e768"
+      ],
+      "primary_source_event_id": "EVT-c9b0c721e768",
+      "source_headlines": [
+        "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire"
+      ],
+      "source_headline": "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire",
+      "source_url": "https://oilprice.com/Energy/Energy-General/Airlines-Face-18-Higher-Fuel-Spending-as-Cheap-Hedges-Expire.html",
+      "source_name": "OilPrice.com",
+      "materiality_max": 49,
+      "newest_source_at": "2026-12-13T00:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T00:30:07Z",
+      "updated_at": "2026-12-13T00:30:07Z",
+      "decay_at": "2026-12-14T12:00:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -306968,6 +307185,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cde852397b1c",
+        "idea_version": "IDEAV-58c47c93602f6eec",
+        "idea_version_started_at": "2026-12-13T00:30:07Z",
+        "ticker": "DAL",
+        "company": "Delta Air Lines",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Airlines are facing an 18% increase in fuel spending as low-cost hedges expire, creating a direct headwind to operating margins.",
+        "why_now": "The expiration of these specific hedges creates a step-change in cost structure for the upcoming fiscal quarter.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 62,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "commodity_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c9b0c721e768"
+        ],
+        "primary_source_event_id": "EVT-c9b0c721e768",
+        "source_headlines": [
+          "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire"
+        ],
+        "source_headline": "Airlines Face 18% Higher Fuel Spending as Cheap Hedges Expire",
+        "source_url": "https://oilprice.com/Energy/Energy-General/Airlines-Face-18-Higher-Fuel-Spending-as-Cheap-Hedges-Expire.html",
+        "source_name": "OilPrice.com",
+        "materiality_max": 49,
+        "newest_source_at": "2026-12-13T00:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T00:30:07Z",
+        "updated_at": "2026-12-13T00:30:07Z",
+        "decay_at": "2026-12-14T12:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T12:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-1a38d7aae72f",
         "idea_version": "IDEAV-825f3cf44093a5b7",
@@ -310736,81 +311026,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-13T07:55:45Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-9b0b11cfb258",
-        "idea_version": "IDEAV-f239768501129765",
-        "idea_version_started_at": "2026-12-11T19:38:48Z",
-        "ticker": "PUMSY",
-        "company": "Puma SE",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Puma is projecting steeper losses due to a critical licensing partner's inability to meet payment obligations, signaling a direct hit to revenue and cash flow.",
-        "why_now": "The warning was issued on 2026-12-11, indicating immediate downward pressure on earnings expectations.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-596c03fe8016",
-          "EVT-b0377e0103f9"
-        ],
-        "primary_source_event_id": "EVT-596c03fe8016",
-        "source_headlines": [
-          "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-          "Puma Projects Steeper Losses as Licensing Partner Unable to Pay"
-        ],
-        "source_headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-11T18:18:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-11T19:38:48Z",
-        "updated_at": "2026-12-11T19:38:48Z",
-        "decay_at": "2026-12-13T06:18:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-13T06:18:07Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -344171,8 +344386,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3260,
-    "live_count": 84,
+    "surfaced_total": 3263,
+    "live_count": 87,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

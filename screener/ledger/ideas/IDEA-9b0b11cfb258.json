@@ -1,35 +1,38 @@
 {
   "idea_id": "IDEA-9b0b11cfb258",
-  "idea_version": "IDEAV-f239768501129765",
-  "idea_version_started_at": "2026-12-11T19:38:48Z",
+  "idea_version": "IDEAV-0836a3b49759ef7a",
+  "idea_version_started_at": "2026-12-14T11:56:58Z",
   "ticker": "PUMSY",
   "company": "Puma SE",
-  "exchange": "OTC Markets",
-  "ticker_verified": true,
-  "listing_verified": true,
+  "exchange": "OTC",
+  "ticker_verified": false,
+  "listing_verified": false,
   "liquidity_verified": false,
-  "listing_verification_source": "yahoo_symbol_directory",
+  "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "Puma is projecting steeper losses due to a critical licensing partner's inability to meet payment obligations, signaling a direct hit to revenue and cash flow.",
-  "why_now": "The warning was issued on 2026-12-11, indicating immediate downward pressure on earnings expectations.",
-  "conviction": 75,
+  "reason": "The profit warning indicates structural margin compression or demand weakness, which typically leads to downward revisions in analyst earnings estimates.",
+  "why_now": "The warning was issued on December 14, 2026, and the market is currently adjusting to the new guidance.",
+  "conviction": 80,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 65,
+  "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
-    "specificity": 15,
+    "impact": 21,
+    "specificity": 7,
     "timing": 10,
-    "expression": 7,
+    "expression": 0,
     "corroboration": 0,
     "learning_adjustment": 0
   },
-  "trade_readiness": "needs_data",
+  "trade_readiness": "watch_only",
   "missing_checks": [
+    "verified listed ticker",
+    "verified listing",
     "live liquidity",
     "dated catalyst",
+    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -42,24 +45,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "priced",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-596c03fe8016",
-    "EVT-b0377e0103f9"
+    "EVT-e94cf36eaa06"
   ],
-  "primary_source_event_id": "EVT-596c03fe8016",
+  "primary_source_event_id": "EVT-e94cf36eaa06",
   "source_headlines": [
-    "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-    "Puma Projects Steeper Losses as Licensing Partner Unable to Pay"
+    "Puma’s Shares Plunge After Profit Warning"
   ],
-  "source_headline": "Puma Warns of Steeper Loss, Citing Strained Licensing Partner",
-  "source_url": "https://www.bloomberg.com/news/articles/2026-12-11/puma-projects-steeper-losses-as-licensing-partner-unable-to-pay",
-  "source_name": "Bloomberg",
+  "source_headline": "Puma’s Shares Plunge After Profit Warning",
+  "source_url": "https://www.wsj.com/business/retail/pumas-shares-plunge-after-profit-warning-5ac93de2?mod=pls_whats_news_us_business_f",
+  "source_name": "The Wall Street Journal",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-11T18:18:07Z",
+  "newest_source_at": "2026-12-14T09:44:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -67,8 +68,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-11T19:38:48Z",
-  "updated_at": "2026-12-11T19:38:48Z",
-  "decay_at": "2026-12-13T06:18:07Z",
+  "updated_at": "2026-12-14T11:56:58Z",
+  "decay_at": "2026-12-15T21:44:00Z",
   "status": "live",
   "promoted_signal_id": null
 }
