@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T01:12:17Z",
+  "generated_at": "2026-12-14T01:16:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-008",
@@ -1629,6 +1629,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-087",
+      "headline": "RBI proposes stricter ownership and control rules for shadow lenders: What does it mean for India's big business groups?",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/wealth/invest/rbi-proposes-stricter-ownership-and-control-rules-for-shadow-lenders-what-does-it-mean-for-indias-big-business-groups/articleshow/136671875.cms",
+      "source_name": "The Economic Times Wealth",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Proposed RBI rules for shadow lenders could increase regulatory risk for Indian financial conglomerates.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "Proposed RBI rules for shadow lenders could increase regulatory risk for Indian financial conglomerates.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-080",
       "headline": "Trump says US and India are ‘very close’ to a trade deal",
       "headline_en": null,
@@ -1908,49 +1951,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-069",
-      "headline": "Japan big manufacturers' confidence improves to 27 in Dec.: BOJ Tankan",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261214/p2g/00m/0bu/018000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T00:43:18Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "The BOJ Tankan survey shows a notable improvement in business confidence among large Japanese manufacturers, signaling potential economic growth.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "The BOJ Tankan survey shows a notable improvement in business confidence among large Japanese manufacturers, signaling potential economic growth.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344521,9 +344521,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 287,
-    "news_picked_today": 87,
-    "news_dropped_today": 200
+    "news_seen_today": 314,
+    "news_picked_today": 92,
+    "news_dropped_today": 222
   },
   "book_momentum": {
     "live_count": 8,
