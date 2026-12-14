@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T23:10:51Z",
+  "generated_at": "2026-12-14T23:17:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-1058",
@@ -984,6 +984,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-1123",
+      "headline": "Cloudflare Announces $8.6 Bln Deal With Leading AI Company, Lifts Revenue, EPS Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/cloudflare-announces-86-bln-deal-leading-ai-company-lifts-revenue-eps-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T22:02:07Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Cloudflare announced an $8.6 billion deal and raised its revenue and EPS outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cloudflare announced an $8.6 billion deal and raised its revenue and EPS outlook.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cloudflare",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-1080",
       "headline": "US-Vietnam Trade Deal At Miami G20 Summit: Hanoi To Scrap Tariffs On American Goods, Buy Boeing Jets Worth Billions",
       "headline_en": null,
@@ -1931,60 +1981,6 @@
           "name": "Nissan",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-915",
-      "headline": "Baker Hughes Agrees to $3.5 Billion Subsea Deal With Expro, Eyes 47% Stake in Combined Company",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/baker-hughes-agrees-35-billion-subsea-deal-expro-eyes-47-stake-combined-company",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T16:12:09Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Baker Hughes is divesting its subsea business to Expro in a $3.5 billion deal while retaining a 47% stake.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Baker Hughes is divesting its subsea business to Expro in a $3.5 billion deal while retaining a 47% stake.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Baker Hughes",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Expro",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -345059,9 +345055,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 98968,
-    "news_picked_today": 2356,
-    "news_dropped_today": 18511
+    "news_seen_today": 98996,
+    "news_picked_today": 2361,
+    "news_dropped_today": 18530
   },
   "book_momentum": {
     "live_count": 8,
