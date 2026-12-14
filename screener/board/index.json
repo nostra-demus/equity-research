@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T20:51:45Z",
+  "generated_at": "2026-12-14T20:53:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-908",
@@ -297889,6 +297889,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-fbaf750de821",
+      "idea_version": "IDEAV-f812db91ec39a097",
+      "idea_version_started_at": "2026-12-14T20:52:28Z",
+      "ticker": "STLA",
+      "company": "Stellantis",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Cutting North American production to manage inventory levels signals weakening demand and potential margin compression in the company's most profitable market.",
+      "why_now": "The production cut announcement occurred on December 14, 2026, indicating near-term operational headwinds.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9f5e38d6150a"
+      ],
+      "primary_source_event_id": "EVT-9f5e38d6150a",
+      "source_headlines": [
+        "Stellantis stock falls as automaker cuts North American production to reduce inventories, costs"
+      ],
+      "source_headline": "Stellantis stock falls as automaker cuts North American production to reduce inventories, costs",
+      "source_url": "https://www.cnbc.com/2026/12/14/stellantis-idle-north-american-plants.html",
+      "source_name": "CNBC",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T17:51:44Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T20:52:28Z",
+      "updated_at": "2026-12-14T20:52:28Z",
+      "decay_at": "2026-12-16T05:51:44Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-78fb38f0be63",
       "idea_version": "IDEAV-72f2f26bdd78f80a",
       "idea_version_started_at": "2026-12-14T15:48:29Z",
@@ -299007,6 +299077,151 @@
       "surfaced_at": "2026-12-13T12:07:30Z",
       "updated_at": "2026-12-13T12:07:30Z",
       "decay_at": "2026-12-14T23:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-10592e3e8f7e",
+      "idea_version": "IDEAV-0a03f1a82e952f3e",
+      "idea_version_started_at": "2026-12-14T20:52:28Z",
+      "ticker": "EXPR",
+      "company": "Expro Group Holdings",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Expro is acquiring Baker Hughes' subsea business for $3.5 billion, significantly scaling its operations and market share in the subsea services sector.",
+      "why_now": "The deal was announced on December 14, 2026, and represents a transformative expansion for the company.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-08db3207904c",
+        "EVT-dec9085413c0"
+      ],
+      "primary_source_event_id": "EVT-08db3207904c",
+      "source_headlines": [
+        "Baker Hughes to Sell Subsea Business to Expro for $3.5B, Retain 47 Pct",
+        "Baker Hughes Agrees to $3.5 Billion Subsea Deal With Expro, Eyes 47% Stake in Combined Company"
+      ],
+      "source_headline": "Baker Hughes to Sell Subsea Business to Expro for $3.5B, Retain 47 Pct",
+      "source_url": "https://www.rigzone.com/news/baker_hughes_to_sell_subsea_business_to_expro_for_35b_retain_47_pct-14-dec-2026-185310-article/?rss=true",
+      "source_name": "Rigzone",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T16:12:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:57:54Z",
+      "updated_at": "2026-12-14T20:52:28Z",
+      "decay_at": "2026-12-16T04:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-566c30d89fda",
+      "idea_version": "IDEAV-ea97fe5aa1d6a23c",
+      "idea_version_started_at": "2026-12-14T20:52:28Z",
+      "ticker": "BMY",
+      "company": "Bristol Myers Squibb",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The failure of a Phase 3 stroke trial removes a key potential revenue driver from the company's late-stage pipeline, impacting long-term growth expectations.",
+      "why_now": "The trial failure was reported on December 14, 2026, creating an immediate negative catalyst for the stock.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-923cb7c3619e"
+      ],
+      "primary_source_event_id": "EVT-923cb7c3619e",
+      "source_headlines": [
+        "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal"
+      ],
+      "source_headline": "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal",
+      "source_url": "https://www.nasdaq.com/articles/bristol-myers-squibb-falls-after-phase-3-stroke-trial-fails-primary-goal",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T16:23:35Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T20:52:28Z",
+      "updated_at": "2026-12-14T20:52:28Z",
+      "decay_at": "2026-12-16T04:23:35Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -302333,79 +302548,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-10592e3e8f7e",
-      "idea_version": "IDEAV-3ed81207f25404d5",
-      "idea_version_started_at": "2026-12-14T00:57:54Z",
-      "ticker": "EXPR",
-      "company": "Expro Group",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Expro is acquiring Baker Hughes' Subsea & Flexibles Businesses, creating a larger integrated offshore and subsea solutions provider.",
-      "why_now": "The acquisition agreement was announced on December 14, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 18,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-67ec3fe3d7e8",
-        "EVT-7b5bf201e183"
-      ],
-      "primary_source_event_id": "EVT-67ec3fe3d7e8",
-      "source_headlines": [
-        "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
-        "Baker Hughes Advances Portfolio Transformation with $3.5 Billion Agreement to Sell Subsea & Surface Pressure Systems Business to Expro"
-      ],
-      "source_headline": "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
-      "source_url": "https://www.stocktitan.net/news/BKR/expro-to-acquire-baker-hughes-subsea-flexibles-businesses-creating-a-37dekn6jw637.html",
-      "source_name": "Stock Titan — Latest News",
-      "materiality_max": 70,
-      "newest_source_at": "2026-12-14T00:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:57:54Z",
-      "updated_at": "2026-12-14T00:57:54Z",
-      "decay_at": "2026-12-15T12:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ff2e7f02b381",
       "idea_version": "IDEAV-968d313810ae166b",
       "idea_version_started_at": "2026-12-13T02:49:13Z",
@@ -302681,76 +302823,6 @@
       "surfaced_at": "2026-12-09T23:42:03Z",
       "updated_at": "2026-12-11T22:48:59Z",
       "decay_at": "2026-12-13T10:30:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d3c6ea0e98c8",
-      "idea_version": "IDEAV-228ff12a65154d31",
-      "idea_version_started_at": "2026-12-11T20:45:48Z",
-      "ticker": "HOG",
-      "company": "Harley-Davidson",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Harley-Davidson stops funding cash losses from its electric motorcycle spin-off LiveWire following its bankruptcy filing, removing an ongoing margin drain.",
-      "why_now": "LiveWire filed for bankruptcy on December 11, 2026, immediately cutting off Harley-Davidson's cash burn obligations.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-354f921c6273"
-      ],
-      "primary_source_event_id": "EVT-354f921c6273",
-      "source_headlines": [
-        "Harley-Davidson’s electric motorcycle spin-off LiveWire filed for bankruptcy"
-      ],
-      "source_headline": "Harley-Davidson’s electric motorcycle spin-off LiveWire filed for bankruptcy",
-      "source_url": "https://www.theverge.com/transportation/1055143/harley-davidson-livewire-bankruptcy",
-      "source_name": "The Verge",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-11T19:55:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T20:45:48Z",
-      "updated_at": "2026-12-11T20:45:48Z",
-      "decay_at": "2026-12-13T07:55:45Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -303663,76 +303735,6 @@
       "surfaced_at": "2026-12-12T04:26:21Z",
       "updated_at": "2026-12-12T04:26:21Z",
       "decay_at": "2026-12-13T14:44:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-5c1710a1bc45",
-      "idea_version": "IDEAV-bd8e125e9fb3fba5",
-      "idea_version_started_at": "2026-12-11T20:45:48Z",
-      "ticker": "C",
-      "company": "Citigroup",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A 10% hit to Q4 earnings directly impairs net income margins and returns on equity ahead of quarterly results.",
-      "why_now": "Banks signaled the Q4 earnings hit on December 11, 2026, ahead of the upcoming Q4 earnings reporting season.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-79c417d25e2a"
-      ],
-      "primary_source_event_id": "EVT-79c417d25e2a",
-      "source_headlines": [
-        "Bank of America, Citi brace for 10% hit to their Q4"
-      ],
-      "source_headline": "Bank of America, Citi brace for 10% hit to their Q4",
-      "source_url": "https://www.thestreet.com/investing/bofa-citi-q4-investment-banking-fees",
-      "source_name": "TheStreet",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-11T20:17:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T20:45:48Z",
-      "updated_at": "2026-12-11T20:45:48Z",
-      "decay_at": "2026-12-13T08:17:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -307751,33 +307753,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 574,
+    "total_count": 572,
     "shown_count": 500,
-    "hidden_count": 74,
+    "hidden_count": 72,
     "side_counts": {
       "long": {
-        "total_count": 293,
+        "total_count": 292,
         "shown_count": 250,
-        "hidden_count": 43
+        "hidden_count": 42
       },
       "short": {
-        "total_count": 282,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 31
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2624,
-      "oldest_retained_at": "2026-11-23T13:00:00Z",
+      "evicted_count": 2626,
+      "oldest_retained_at": "2026-11-23T13:07:22Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1640,
-          "oldest_retained_at": "2026-11-28T10:23:26Z"
+          "evicted_count": 1641,
+          "oldest_retained_at": "2026-11-28T10:28:57Z"
         },
         "short": {
-          "evicted_count": 987,
-          "oldest_retained_at": "2026-11-23T13:00:00Z"
+          "evicted_count": 988,
+          "oldest_retained_at": "2026-11-23T13:07:22Z"
         }
       }
     },
@@ -313265,8 +313267,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T08:17:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-14T20:52:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -313338,8 +313340,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T07:55:45Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-14T20:52:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -344985,8 +344987,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3275,
-    "live_count": 76,
+    "surfaced_total": 3277,
+    "live_count": 78,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
