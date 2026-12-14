@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:13:01Z",
+  "generated_at": "2026-12-14T04:18:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -1669,6 +1669,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-203",
+      "headline": "Kotak Bank faces major outage across India, UPI, net banking, ATMs affected — What customers need to know",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/banking/kotak-bank-faces-major-outage-across-india-upi-net-banking-atms-affected-what-customers-need-to-know-11797220837922.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T04:07:17Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "A major technical outage affecting core banking services like UPI and ATMs creates significant operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "A major technical outage affecting core banking services like UPI and ATMs creates significant operational and reputational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kotak Mahindra Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-164",
       "headline": "PI Industries share price target cut to among lowest on the street by Citi; Details here",
       "headline_en": null,
@@ -1910,55 +1959,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-151",
-      "headline": "PM Modi meets Google CEO Sundar Pichai in Miami; discusses AI investments, data centre project in Vizag",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/india/pm-modi-meets-google-ceo-sundar-pichai-in-miami-discusses-ai-investments-data-centre-project-in-vizag-19808921.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:28:16Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Google discusses AI investments and a data centre project in Vizag with the Indian PM.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Google discusses AI investments and a data centre project in Vizag with the Indian PM.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet Inc",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -343819,9 +343819,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 999,
-    "news_picked_today": 284,
-    "news_dropped_today": 715
+    "news_seen_today": 1290,
+    "news_picked_today": 292,
+    "news_dropped_today": 998
   },
   "book_momentum": {
     "live_count": 8,
