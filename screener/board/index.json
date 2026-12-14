@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:48:42Z",
+  "generated_at": "2026-12-14T22:54:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-1058",
@@ -1127,6 +1127,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-1086",
+      "headline": "Nissan's $1.4 billion US bet brings the Xterra back in 2029",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/automotive/nissans-1-4-billion-us-bet-brings-the-xterra-back-in-2029",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T21:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Nissan announced a $1.4 billion investment in its US operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nissan announced a $1.4 billion investment in its US operations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nissan",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-980",
       "headline": "Applied Digital Corporation Completes Offering of $1.49 Billion Senior Secured Notes",
       "headline_en": null,
@@ -1943,55 +1992,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-831",
-      "headline": "Saudis Ink Final Step Toward Massive F-35 Contract With Lockheed",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/saudis-ink-final-step-toward-massive-f-35-contract-with-lockheed",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T15:53:29Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Finalization of a massive F-35 contract is a major revenue event for Lockheed Martin.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Finalization of a massive F-35 contract is a major revenue event for Lockheed Martin.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lockheed Martin",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -345067,9 +345067,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 98164,
-    "news_picked_today": 2294,
-    "news_dropped_today": 18237
+    "news_seen_today": 98528,
+    "news_picked_today": 2316,
+    "news_dropped_today": 18263
   },
   "book_momentum": {
     "live_count": 8,
