@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-14T22:28:04Z",
+  "generated_at": "2026-12-14T22:37:38Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261214-1058",
+      "headline": "SX2: Suspension from Quotation [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SX2?key=2924-03174701-3A709018",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T22:07:21Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Suspension from quotation is a critical event affecting liquidity and market access.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Suspension from quotation is a critical event affecting liquidity and market access.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SX2",
+          "ticker": "SX2",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261214-983",
       "headline": "ING: Withdrawal of FY27 earnings guidance [price-sensitive]",
@@ -1946,60 +1995,6 @@
           "name": "UltraTech Cement",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-845",
-      "headline": "Expro Is Buying Baker Hughes’ Subsea Business, Nearly 3 Times Its Own Size",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/14/expro-is-buying-baker-hughes-subsea-business-nearly-3-times-its-own-size/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T14:52:08Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Expro is acquiring Baker Hughes' subsea business, a major consolidation event in the energy services sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Expro is acquiring Baker Hughes' subsea business, a major consolidation event in the energy services sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Expro",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Baker Hughes",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -345078,9 +345073,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 97276,
-    "news_picked_today": 2214,
-    "news_dropped_today": 17837
+    "news_seen_today": 97812,
+    "news_picked_today": 2251,
+    "news_dropped_today": 18136
   },
   "book_momentum": {
     "live_count": 8,
