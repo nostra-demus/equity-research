@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:18:30Z",
+  "generated_at": "2026-12-14T18:38:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-908",
@@ -586,6 +586,214 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-958",
+      "headline": "ixigo to acquire 56% stake in Yatra Online for ₹960 crore; announces ₹449 crore open offer",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/stocks/ixigo-share-price-to-acquire-56-stake-in-yatra-online-for-rs-960-crore-announces-rs-449-crore-open-offer-20054479.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T18:24:41Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "ixigo is acquiring a 56% stake in Yatra Online for ₹960 crore and launching a ₹449 crore open offer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ixigo is acquiring a 56% stake in Yatra Online for ₹960 crore and launching a ₹449 crore open offer.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ixigo",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Yatra Online",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-957",
+      "headline": "TAT Technologies Ltd. to Acquire TurbineAero 's APU MRO Business for $ 255 million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tat-technologies-ltd-acquire-turbineaero-s-apu-mro-business-255-million",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T18:18:50Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "TAT Technologies is acquiring TurbineAero's APU MRO business for $255 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TAT Technologies is acquiring TurbineAero's APU MRO business for $255 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TAT Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-956",
+      "headline": "Stellantis stock falls as automaker cuts North American production to reduce inventories, costs",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/14/stellantis-idle-north-american-plants.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T17:51:44Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Stellantis is cutting North American production to reduce inventories and costs.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Stellantis is cutting North American production to reduce inventories and costs.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Stellantis",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-962",
+      "headline": "UK's CMA blocks Virgin Media O2 owners' proposed £2bn Netomnia acquisition",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/uks-cma-blocks-virgin-media-o2-owners-proposed-2bn-netomnia-acquisition/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T17:38:06Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "The UK CMA blocked the proposed £2bn acquisition of Netomnia by Virgin Media O2 owners.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The UK CMA blocked the proposed £2bn acquisition of Netomnia by Virgin Media O2 owners.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Virgin Media O2",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Netomnia",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1784,207 +1992,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-711",
-      "headline": "Myntra faces potential $535m penalty in India over alleged e-commerce rule violations",
-      "headline_en": null,
-      "url": "https://timesofindia.indiatimes.com/india/myntra-faces-potential-535-million-penalty-in-india-over-alleged-e-commerce-rule-violations-report/articleshow/136726939.cms",
-      "source_name": "The Times of India (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:44:42Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Myntra faces a potential $535 million penalty for alleged e-commerce rule violations in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Myntra faces a potential $535 million penalty for alleged e-commerce rule violations in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Myntra",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-627",
-      "headline": "‘Failure to deliver’: Capita ordered to pay £5m over handling of Standard Life pension scheme",
-      "headline_en": null,
-      "url": "https://www.cityam.com/failure-to-deliver-capita-ordered-to-pay-5m-over-handling-of-standard-life-pension-scheme/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:41:16Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Company ordered to pay a £5 million fine for regulatory failure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Company ordered to pay a £5 million fine for regulatory failure.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Capita",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-619",
-      "headline": "Myntra may face up to $535 million penalty, share seizure over ‘dummy company’ allegations: Report; here's what happened",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/myntra-may-face-up-to-535-million-penalty-share-seizure-over-dummy-company-allegations-report-heres-what-happened-11797250207754.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:36:59Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Myntra faces a potential $535 million penalty and share seizure over alleged dummy company structures.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Myntra faces a potential $535 million penalty and share seizure over alleged dummy company structures.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Myntra",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-618",
-      "headline": "Agentix Corp. Enters into Agreement and Plan of Merger with EIR Biopharma, Inc.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/agentix-corp-enters-agreement-and-plan-merger-eir-biopharma-inc",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:20:13Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Agentix Corp entered into a definitive merger agreement with EIR Biopharma.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Agentix Corp entered into a definitive merger agreement with EIR Biopharma.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Agentix Corp",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "EIR Biopharma",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344900,9 +344907,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 92043,
-    "news_picked_today": 1879,
-    "news_dropped_today": 15131
+    "news_seen_today": 92512,
+    "news_picked_today": 1897,
+    "news_dropped_today": 15377
   },
   "book_momentum": {
     "live_count": 8,
