@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-14T10:03:15Z",
+  "generated_at": "2026-12-14T10:09:02Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261214-431",
+      "headline": "ZXZN QI-HOUSE (08395): SUPPLEMENTAL ANNOUNCEMENT TO DISCLOSEABLE TRANSACTION IN RELATION TO ACQUISITION OF 30% OF THE ISSUED SHARE CAPITAL OF THE TARGET COMPANY INVOLVING CASH AND ISSUE OF CONSIDERATION SHARES UNDER GENERAL MANDATE",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1214/2026121400546.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T09:25:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "ZXZN Qi-House is acquiring a 30% stake in a target company using cash and shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ZXZN Qi-House is acquiring a 30% stake in a target company using cash and shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ZXZN QI-HOUSE",
+          "ticker": "08395",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261214-193",
       "headline": "VISTAR HOLDINGS (08535): JOINT ANNOUNCEMENT - DESPATCH OF COMPOSITE DOCUMENT IN RELATION TO THE UNCONDITIONAL MANDATORY CASH OFFER BY ADVENT SECURITIES (HONG KONG) LIMITED FOR AND ON BEHALF OF MR. ZENG KAI TO ACQUIRE ALL THE ISSUED SHARES IN VISTAR HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR'S CONCERT GROUP)",
@@ -194,6 +243,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-435",
+      "headline": "Puma’s Shares Plunge After Profit Warning",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/retail/pumas-shares-plunge-after-profit-warning-5ac93de2?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T09:44:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Puma issued a profit warning, causing a significant share price decline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Puma issued a profit warning, causing a significant share price decline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Puma",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1877,98 +1975,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-135",
-      "headline": "BlackRock joins Temasek, Boyu in $1.2b clinical trial giant buyout",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/healthcare-and-fitness/blackrock-joins-temasek-boyu-in-1-2b-clinical-trial-giant-buyout-20261214-p61mb6?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:14:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "BlackRock and partners are acquiring a clinical trial company for $1.2 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BlackRock and partners are acquiring a clinical trial company for $1.2 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-131",
-      "headline": "GWM Hong Kong shares surge over 14% after receiving $622 million overseas tax subsidy",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2026/12/14/gwm-hk-shares-surge-receiving-overseas-tax-subsidy/",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:04:42Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "GWM received a $622 million overseas tax subsidy, which directly impacts net income.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "GWM received a $622 million overseas tax subsidy, which directly impacts net income.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Great Wall Motor",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344033,9 +344039,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 38104,
-    "news_picked_today": 793,
-    "news_dropped_today": 9596
+    "news_seen_today": 38510,
+    "news_picked_today": 805,
+    "news_dropped_today": 9608
   },
   "book_momentum": {
     "live_count": 8,
