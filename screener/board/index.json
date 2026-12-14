@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:42:19Z",
+  "generated_at": "2026-12-14T04:43:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -300622,6 +300622,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-33b530d06c04",
+      "idea_version": "IDEAV-ac7946f8b77573d9",
+      "idea_version_started_at": "2026-12-14T04:42:41Z",
+      "ticker": "MARUTI",
+      "company": "Maruti Suzuki India",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A fire at a key supplier's facility has caused production disruptions across multiple Haryana plants, directly cutting vehicle assembly volumes and near-term revenue.",
+      "why_now": "Reported on December 14, 2026, following the immediate production halt.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3cf4c5db22af"
+      ],
+      "primary_source_event_id": "EVT-3cf4c5db22af",
+      "source_headlines": [
+        "Maruti Suzuki shares fall 3% as automaker warns of production disruption at multiple Haryana plants after fire at supplier's premises"
+      ],
+      "source_headline": "Maruti Suzuki shares fall 3% as automaker warns of production disruption at multiple Haryana plants after fire at supplier's premises",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/maruti-suzuki-shares-fall-3-as-automaker-warns-of-production-disruption-at-multiple-haryana-plants-after-fire-at-suppliers-premises/articleshow/136715130.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-14T04:02:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T10:44:19Z",
+      "updated_at": "2026-12-14T04:42:41Z",
+      "decay_at": "2026-12-15T16:02:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-bdd0b8cf367f",
       "idea_version": "IDEAV-f28a8d7a70e96384",
       "idea_version_started_at": "2026-12-13T21:56:54Z",
@@ -301408,78 +301480,6 @@
       "surfaced_at": "2026-12-11T05:26:00Z",
       "updated_at": "2026-12-14T03:28:31Z",
       "decay_at": "2026-12-15T15:11:26Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-33b530d06c04",
-      "idea_version": "IDEAV-fd8809fef48172d8",
-      "idea_version_started_at": "2026-12-13T10:44:19Z",
-      "ticker": "MARUTI",
-      "company": "Maruti Suzuki",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Fire at the supplier's Haryana plant on Dec 13 cuts parts supply, forcing Maruti to idle production and compress margins.",
-      "why_now": "The fire at the supplier's facility on Dec 13 is a live catalyst that will immediately disrupt Maruti's production.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6c21809aafb8"
-      ],
-      "primary_source_event_id": "EVT-6c21809aafb8",
-      "source_headlines": [
-        "Maruti Suzuki flags production hit at Haryana plants after fire at supplier’s facility amid 2.25 lakh vehicle backlog"
-      ],
-      "source_headline": "Maruti Suzuki flags production hit at Haryana plants after fire at supplier’s facility amid 2.25 lakh vehicle backlog",
-      "source_url": "https://www.livemint.com/companies/news/maruti-suzuki-flags-production-hit-at-haryana-plants-after-fire-at-supplier-s-facility-amid-2-25-lakh-vehicle-backlog-11797155160039.html",
-      "source_name": "Mint",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-13T10:17:43Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T10:44:19Z",
-      "updated_at": "2026-12-13T10:44:19Z",
-      "decay_at": "2026-12-14T22:17:43Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
