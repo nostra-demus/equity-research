@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T03:38:09Z",
+  "generated_at": "2026-12-14T03:46:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-008",
@@ -191,6 +191,56 @@
           "name": "Samsung Electronics",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-179",
+      "headline": "Microsoft Faces Global Azure Outage Across 37 Regions, 250+ Flights Cancelled: What Is Impacted In India?",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/microsoft-faces-global-azure-outage-across-37-regions-250-flights-cancelled-what-is-impacted-in-india",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T03:29:15Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Global service outage for a major cloud provider impacting critical infrastructure and travel.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Global service outage for a major cloud provider impacting critical infrastructure and travel.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "operations",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1630,6 +1680,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-172",
+      "headline": "SpiceJet names SRGA & Co as new auditor amid race to file overdue financial results, raise funds worth ₹5,500 crore",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/spicejet-names-srga-co-as-new-auditor-amid-race-to-file-overdue-financial-results-raise-funds-worth-5-500-crore-11797217873837.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T03:35:26Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "SpiceJet appoints a new auditor and aims to raise 5500 crore rupees to address financial delays.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "SpiceJet appoints a new auditor and aims to raise 5500 crore rupees to address financial delays.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-151",
       "headline": "PM Modi meets Google CEO Sundar Pichai in Miami; discusses AI investments, data centre project in Vizag",
       "headline_en": null,
@@ -1871,104 +1971,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-031",
-      "headline": "LAEKNA-B (02105): VOLUNTARY ANNOUNCEMENT PRESENTATION OF RESULTS FROM THE PHASE III CLINICAL TRIAL (AFFIRM-205) OF LAE002 (AFURESERTIB) AT SABCS 2026",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400050.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-14T00:11:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Laekna reported positive Phase III clinical trial results for LAE002, a key pipeline asset.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Laekna reported positive Phase III clinical trial results for LAE002, a key pipeline asset.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Laekna",
-          "ticker": "02105",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-032",
-      "headline": "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IMU?key=2924-03174320-3A708950",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-14T00:04:21Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Imugene presented Phase 1b clinical data for azer-cel, a key oncology asset.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Imugene presented Phase 1b clinical data for azer-cel, a key oncology asset.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imugene",
-          "ticker": "IMU",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -343899,9 +343901,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 853,
-    "news_picked_today": 239,
-    "news_dropped_today": 614
+    "news_seen_today": 892,
+    "news_picked_today": 252,
+    "news_dropped_today": 640
   },
   "book_momentum": {
     "live_count": 8,
