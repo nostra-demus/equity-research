@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-14T23:17:04Z",
+  "generated_at": "2026-12-14T23:27:51Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261214-1125",
+      "headline": "FFI: Profit Guidance [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.FFI?key=2924-03174782-6A1360594",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T22:57:46Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "The company issued a profit guidance update, which is a material event for investors.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company issued a profit guidance update, which is a material event for investors.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Future First Technologies",
+          "ticker": "FFI",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261214-1058",
       "headline": "SX2: Suspension from Quotation [price-sensitive]",
@@ -836,6 +885,114 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-1131",
+      "headline": "Inghams Withdraws Guidance as Woolworths Hack Hits Poultry Sales",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-14/inghams-withdraws-guidance-as-woolworths-hack-hits-poultry-sales",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T22:53:11Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Inghams withdrew its guidance due to a supply chain disruption caused by a cyberattack on a major customer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Inghams withdrew its guidance due to a supply chain disruption caused by a cyberattack on a major customer.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Inghams",
+          "ticker": null,
+          "listing_country": "AU"
+        },
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-1130",
+      "headline": "ixigo to acquire controlling stake in Yatra.com for ₹959.55 crore",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/ixigo-to-acquire-controlling-stake-in-yatracom-for-95955-crore/article71815495.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T22:48:05Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "ixigo is acquiring a controlling stake in Yatra.com for a quantified amount of ₹959.55 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ixigo is acquiring a controlling stake in Yatra.com for a quantified amount of ₹959.55 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ixigo",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Yatra.com",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-1121",
       "headline": "Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap",
       "headline_en": null,
@@ -880,6 +1037,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-1128",
+      "headline": "Stem, Inc. Receives NYSE Delisting Notice and Intends to Appeal",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/stem-inc-receives-nyse-delisting-notice-and-intends-appeal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T22:40:01Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Stem, Inc. received a delisting notice from the NYSE, which is a material risk to liquidity and status.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Stem, Inc. received a delisting notice from the NYSE, which is a material risk to liquidity and status.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Stem, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1782,208 +1988,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-962",
-      "headline": "UK's CMA blocks Virgin Media O2 owners' proposed £2bn Netomnia acquisition",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/uks-cma-blocks-virgin-media-o2-owners-proposed-2bn-netomnia-acquisition/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T17:38:06Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "The UK CMA blocked the proposed £2bn acquisition of Netomnia by Virgin Media O2 owners.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The UK CMA blocked the proposed £2bn acquisition of Netomnia by Virgin Media O2 owners.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Virgin Media O2",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Netomnia",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-916",
-      "headline": "$1.5 Billion Investment At Risk: Volkswagen Loses Indian Court Appeal In $1.25 Billion Tax Battle",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/volkswagen-loses-1-25-billion-indian-tax-appeal-rs-11-526-crore-customs-dispute-puts-1-5-billion-investment-at-risk-12463692#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T16:25:41Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Volkswagen lost a court appeal in India regarding a $1.25 billion tax dispute, putting a $1.5 billion investment at risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Volkswagen lost a court appeal in India regarding a $1.25 billion tax dispute, putting a $1.5 billion investment at risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-914",
-      "headline": "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bristol-myers-squibb-falls-after-phase-3-stroke-trial-fails-primary-goal",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T16:23:35Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Bristol Myers Squibb failed a primary endpoint in a Phase 3 trial, directly impacting its pipeline value.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bristol Myers Squibb failed a primary endpoint in a Phase 3 trial, directly impacting its pipeline value.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bristol Myers Squibb",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-819",
-      "headline": "Nissan invests $1.4B in U.S.-made hybrids, next-gen SUVs",
-      "headline_en": null,
-      "url": "https://www.manufacturingdive.com/news/nissan-invests-14b-in-us-made-hybrids-next-gen-suvs/877123/",
-      "source_name": "Manufacturing Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T16:17:28Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Nissan is investing $1.4 billion in US manufacturing for hybrids and SUVs, a significant capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nissan is investing $1.4 billion in US manufacturing for hybrids and SUVs, a significant capacity expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nissan",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -345055,9 +345059,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 98996,
-    "news_picked_today": 2361,
-    "news_dropped_today": 18530
+    "news_seen_today": 99179,
+    "news_picked_today": 2391,
+    "news_dropped_today": 18672
   },
   "book_momentum": {
     "live_count": 8,
