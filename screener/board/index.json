@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T06:12:58Z",
+  "generated_at": "2026-12-14T06:22:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -1440,6 +1440,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-265",
+      "headline": "Baker Hughes To Divest Subsea & Surface Pressure Systems Business In $3.5 Bln Deal",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/baker-hughes-divest-subsea-surface-pressure-systems-business-35-bln-deal",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T05:32:43Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Baker Hughes to divest Subsea & Surface Pressure Systems business for $3.5 billion, materially altering portfolio, revenue, and capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Baker Hughes to divest Subsea & Surface Pressure Systems business for $3.5 billion, materially altering portfolio, revenue, and capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baker Hughes",
+          "ticker": "BKR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-204",
       "headline": "Maruti Suzuki shares fall 3% as automaker warns of production disruption at multiple Haryana plants after fire at supplier's premises",
       "headline_en": null,
@@ -1926,55 +1975,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-232",
-      "headline": "Australia's Woolworths says cyberattack costs millions in sales",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/asia/australias-woolworths-says-cyberattack-costs-millions-in-sales-1.500782588",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T04:15:51Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Woolworths reported that a cyberattack resulted in millions of dollars in lost sales.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Woolworths reported that a cyberattack resulted in millions of dollars in lost sales.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths Group",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -343756,9 +343756,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 7656,
-    "news_picked_today": 444,
-    "news_dropped_today": 3511
+    "news_seen_today": 9360,
+    "news_picked_today": 446,
+    "news_dropped_today": 5045
   },
   "book_momentum": {
     "live_count": 8,
