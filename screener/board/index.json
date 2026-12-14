@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-14T03:56:04Z",
+  "generated_at": "2026-12-14T04:05:51Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261214-185",
+      "headline": "VISTAR HOLDINGS (08535): COMPOSITE OFFER AND RESPONSE DOCUMENT IN RELATION TO THE UNCONDITIONAL MANDATORY CASH OFFER BY ADVENT SECURITIES (HONG KONG) LIMITED FOR AND ON BEHALF OF MR. ZENG KAI TO ACQUIRE ALL THE ISSUED SHARES IN VISTAR HOLDINGS LIMITED (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR'S CONCERT GROUP)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1214/2026121400179.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T04:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Vistar Holdings is subject to an unconditional mandatory cash offer by Mr. Zeng Kai.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vistar Holdings is subject to an unconditional mandatory cash offer by Mr. Zeng Kai.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vistar Holdings",
+          "ticker": "08535",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261214-008",
       "headline": "FULLSHARE (00607): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED",
@@ -1380,6 +1429,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-192",
+      "headline": "India-Canada trade deal impact: 30 stocks from 6 sectors in focus as countries sign $70 billion deal",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/india-canada-trade-deal-impact-30-stocks-from-6-sectors-in-focus-as-countries-sign-70-billion-deal/articleshow/136714954.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T03:48:48Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "India and Canada signed a $70 billion trade deal, which is a significant macro-economic event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "India and Canada signed a $70 billion trade deal, which is a significant macro-economic event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-060",
       "headline": "SpiceJet appoints new auditor as ₹5,500 crore fundraising hangs in balance",
       "headline_en": null,
@@ -1471,6 +1563,55 @@
           "name": "Tongaat Hulett",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-188",
+      "headline": "CSTONE PHARMA-B (02616): VOLUNTARY ANNOUNCEMENT - CSTONE ANNOUNCES COMPLETION OF END-OF-PHASE II MEETING WITH U.S. FDA, REACHING ALIGNMENT ON KEY PHASE III CLINICAL TRIAL ELEMENTS FOR CS2009 IN FIRST-LINE NON-SMALL CELL LUNG CANCER",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400177.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T04:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "CStone Pharma reached alignment with the FDA on key Phase III clinical trial elements for CS2009.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "CStone Pharma reached alignment with the FDA on key Phase III clinical trial elements for CS2009.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CStone Pharma",
+          "ticker": "02616",
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
@@ -1818,158 +1959,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-153",
-      "headline": "Fifth Third Bancorp Targets 50 New Texas Branches as Comerica Integration Advances",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/fifth-third-bancorp-targets-50-new-texas-branches-comerica-integration-advances",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:12:13Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Fifth Third Bancorp plans to expand with 50 new branches in Texas.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Fifth Third Bancorp plans to expand with 50 new branches in Texas.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Fifth Third Bancorp",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-055",
-      "headline": "Honda amasses decade-high $432 million cash war chest ahead of India offensive",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/honda-cars-india-cash-reserves-portfolio-11797151505002.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T00:30:28Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Honda is accumulating a $432 million cash reserve to fund a major expansion in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Honda is accumulating a $432 million cash reserve to fund a major expansion in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Honda",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-183",
-      "headline": "Expro makes $3.5bn move for Baker Hughes subsea operations",
-      "headline_en": null,
-      "url": "https://splash247.com/expro-makes-3-5bn-move-for-baker-hughes-subsea-operations/",
-      "source_name": "Splash247",
-      "input_nature": "shipping_rate_move",
-      "found_at": "2026-12-14T02:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Expro announced a $3.5 billion acquisition of Baker Hughes' subsea operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 45,
-      "triage_reason": "Expro announced a $3.5 billion acquisition of Baker Hughes' subsea operations.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": -33,
-        "scope": -22,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "official_data",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Expro",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Baker Hughes",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
