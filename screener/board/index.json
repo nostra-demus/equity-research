@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:27:55Z",
+  "generated_at": "2026-12-14T04:32:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -199,6 +199,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-224",
+      "headline": "AstraZeneca nears $10.5 billion deal for Rhythm, report says",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/astrazeneca-nears-105-billion-deal-for-rhythm-report-says/article71812718.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T04:24:04Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "AstraZeneca is reportedly nearing a $10.5 billion acquisition of Rhythm Pharmaceuticals.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca is reportedly nearing a $10.5 billion acquisition of Rhythm Pharmaceuticals.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Rhythm Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-219",
       "headline": "India’s Black Box Announces $500 Million US Data Center Deal",
       "headline_en": null,
@@ -388,55 +442,6 @@
           "name": "Microsoft",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-170",
-      "headline": "AstraZeneca Nears $10.5 Billion Deal for Rhythm, WSJ Reports",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-14/astrazeneca-nears-10-5-billion-deal-for-rhythm-wsj-reports",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:45:55Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "AstraZeneca is reportedly nearing a $10.5 billion acquisition, a major capital deployment event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is reportedly nearing a $10.5 billion acquisition, a major capital deployment event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "mega",
@@ -343890,9 +343895,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1329,
-    "news_picked_today": 311,
-    "news_dropped_today": 1018
+    "news_seen_today": 1351,
+    "news_picked_today": 319,
+    "news_dropped_today": 1032
   },
   "book_momentum": {
     "live_count": 8,
