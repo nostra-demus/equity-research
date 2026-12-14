@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:25:10Z",
+  "generated_at": "2026-12-14T19:36:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-908",
@@ -586,6 +586,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-968",
+      "headline": "ClickHouse raises $500M at $25B valuation from Goldman Sachs",
+      "headline_en": null,
+      "url": "https://techcrunch.com/2026/12/14/clickhouse-raises-500m-at-25b-valuation-from-goldman-sachs/",
+      "source_name": "TechCrunch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T19:20:57Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "ClickHouse raised $500 million at a $25 billion valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ClickHouse raised $500 million at a $25 billion valuation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ClickHouse",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1953,55 +2002,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-949",
-      "headline": "BP agrees to sell its North Sea operations for US$3.6 billion",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/bp-agrees-sell-its-north-sea-operations-us3-6-billion",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:59:33Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "BP agreed to sell its North Sea operations for US$3.6 billion, a significant divestment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BP agreed to sell its North Sea operations for US$3.6 billion, a significant divestment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BP",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -301250,79 +301250,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0f20f7e4dfe9",
-      "idea_version": "IDEAV-070cfd09e0867360",
-      "idea_version_started_at": "2026-12-13T08:01:04Z",
-      "ticker": "HDFCE",
-      "company": "HDFC Ergo General Insurance",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company was fined ₹2 crore and ordered to refund excess premiums to loan customers by IRDAI, impacting its profitability.",
-      "why_now": "The fine and order were issued on December 13, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2cc25f9a899e"
-      ],
-      "primary_source_event_id": "EVT-2cc25f9a899e",
-      "source_headlines": [
-        "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers"
-      ],
-      "source_headline": "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers",
-      "source_url": "https://www.livemint.com/industry/irdai-fines-hdfc-ergo-2-crore-orders-refund-of-excess-premiums-to-loan-customers-11797144642379.html",
-      "source_name": "Mint",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-13T07:26:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:01:04Z",
-      "updated_at": "2026-12-13T08:01:04Z",
-      "decay_at": "2026-12-14T19:26:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0eb2da777cb1",
       "idea_version": "IDEAV-1ae95a818c46f038",
       "idea_version_started_at": "2026-12-13T23:40:57Z",
@@ -306002,6 +305929,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-0f20f7e4dfe9",
+      "idea_version": "IDEAV-070cfd09e0867360",
+      "idea_version_started_at": "2026-12-13T08:01:04Z",
+      "ticker": "HDFCE",
+      "company": "HDFC Ergo General Insurance",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company was fined ₹2 crore and ordered to refund excess premiums to loan customers by IRDAI, impacting its profitability.",
+      "why_now": "The fine and order were issued on December 13, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2cc25f9a899e"
+      ],
+      "primary_source_event_id": "EVT-2cc25f9a899e",
+      "source_headlines": [
+        "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers"
+      ],
+      "source_headline": "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers",
+      "source_url": "https://www.livemint.com/industry/irdai-fines-hdfc-ergo-2-crore-orders-refund-of-excess-premiums-to-loan-customers-11797144642379.html",
+      "source_name": "Mint",
+      "materiality_max": 99,
+      "newest_source_at": "2026-12-13T07:26:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:01:04Z",
+      "updated_at": "2026-12-13T08:01:04Z",
+      "decay_at": "2026-12-14T19:26:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4538dfd050fb",
       "idea_version": "IDEAV-b60614f3ffd0dfd2",
       "idea_version_started_at": "2026-12-12T08:41:53Z",
@@ -307746,9 +307746,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 569,
+    "total_count": 570,
     "shown_count": 500,
-    "hidden_count": 69,
+    "hidden_count": 70,
     "side_counts": {
       "long": {
         "total_count": 290,
@@ -307756,9 +307756,9 @@
         "hidden_count": 40
       },
       "short": {
-        "total_count": 280,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 31
       }
     },
     "retention": {
@@ -307777,6 +307777,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-0f20f7e4dfe9",
+        "idea_version": "IDEAV-070cfd09e0867360",
+        "idea_version_started_at": "2026-12-13T08:01:04Z",
+        "ticker": "HDFCE",
+        "company": "HDFC Ergo General Insurance",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company was fined ₹2 crore and ordered to refund excess premiums to loan customers by IRDAI, impacting its profitability.",
+        "why_now": "The fine and order were issued on December 13, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2cc25f9a899e"
+        ],
+        "primary_source_event_id": "EVT-2cc25f9a899e",
+        "source_headlines": [
+          "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers"
+        ],
+        "source_headline": "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers",
+        "source_url": "https://www.livemint.com/industry/irdai-fines-hdfc-ergo-2-crore-orders-refund-of-excess-premiums-to-loan-customers-11797144642379.html",
+        "source_name": "Mint",
+        "materiality_max": 99,
+        "newest_source_at": "2026-12-13T07:26:09Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T08:01:04Z",
+        "updated_at": "2026-12-13T08:01:04Z",
+        "decay_at": "2026-12-14T19:26:09Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T19:26:09Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-bd91f1cc05c3",
         "idea_version": "IDEAV-ad3fe1e830e8d13c",
@@ -344899,88 +344975,12 @@
         "archived_at": "2026-11-26T06:44:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-23ebfe6ae498",
-        "idea_version": "IDEAV-be92c5031fcb2e29",
-        "idea_version_started_at": "2026-11-23T03:25:41Z",
-        "ticker": "ALQ",
-        "company": "ALS Limited",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The stock dropped 12% following adverse earnings performance metrics disclosed during market hours.",
-        "why_now": "Trading dislocation active on November 23, 2026 following the immediate earnings result.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-18b10a3e3a0e"
-        ],
-        "primary_source_event_id": "EVT-18b10a3e3a0e",
-        "source_headlines": [
-          "ASX trims losses on mining rebound; ALS dives 12pc"
-        ],
-        "source_headline": "ASX trims losses on mining rebound; ALS dives 12pc",
-        "source_url": "https://www.afr.com/markets/equity-markets/asx-to-fall-wall-street-tech-rout-deepens-20261123-p61gd2?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 87,
-        "newest_source_at": "2026-11-23T03:07:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T03:25:41Z",
-        "updated_at": "2026-11-23T03:25:41Z",
-        "decay_at": "2026-11-24T15:07:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3275,
-    "live_count": 81,
+    "live_count": 80,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -344999,9 +344999,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93166,
-    "news_picked_today": 1985,
-    "news_dropped_today": 15873
+    "news_seen_today": 93298,
+    "news_picked_today": 2001,
+    "news_dropped_today": 15953
   },
   "book_momentum": {
     "live_count": 8,
