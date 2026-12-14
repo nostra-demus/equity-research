@@ -1,6 +1,202 @@
 {
-  "generated_at": "2026-12-14T21:31:52Z",
+  "generated_at": "2026-12-14T21:58:32Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261214-983",
+      "headline": "ING: Withdrawal of FY27 earnings guidance [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ING?key=2924-03174658-2A1716960",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T21:41:46Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Withdrawal of earnings guidance is a significant negative event for investor expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Withdrawal of earnings guidance is a significant negative event for investor expectations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ING",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-985",
+      "headline": "SGI: Stealth to Acquire Market Leader [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SGI?key=2924-03174655-6A1360541",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T21:35:06Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Announcement of an acquisition of a market leader by SGI.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Announcement of an acquisition of a market leader by SGI.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SGI",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-1013",
+      "headline": "NT 10-Q - Childrens Place, Inc. (0001041859) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1041859/000110465926136968/0001104659-26-136968-index.htm",
+      "source_name": "SEC EDGAR — Latest NT 10-Q (Late Quarterly Filing Notice)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-14T21:30:20Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "The Children's Place filed a notice of late quarterly filing (NT 10-Q), which is a significant red flag for financial reporting.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The Children's Place filed a notice of late quarterly filing (NT 10-Q), which is a significant red flag for financial reporting.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Childrens Place, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-1014",
+      "headline": "25-NSE - WhiteHorse Finance, Inc. (0001552198) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1552198/000135445726001193/0001354457-26-001193-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-14T21:27:13Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "WhiteHorse Finance is subject to a delisting notification (25-NSE), indicating a potential loss of exchange listing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "WhiteHorse Finance is subject to a delisting notification (25-NSE), indicating a potential loss of exchange listing.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "WhiteHorse Finance, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261214-908",
       "headline": "25-NSE - Jackson Acquisition Co II (0002039058) (Subject)",
@@ -586,6 +782,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-1006",
+      "headline": "Stock Market Today, Dec. 14: Oracle's AI Revenue Surges 146%, but Massive Spending Raises Questions",
+      "headline_en": null,
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-oracle-s-ai-revenue-surges-146-but-massive-spending-raises-questions/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T21:37:50Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Oracle reported a 146% surge in AI revenue, but the significant increase in capital spending raises concerns about margin sustainability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Oracle reported a 146% surge in AI revenue, but the significant increase in capital spending raises concerns about margin sustainability.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1757,256 +2003,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-891",
-      "headline": "Aldar unveils Dh30b Dubai project with 12,000 homes",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/property/aldar-launches-the-grounds-marking-its-largest-dubai-masterplan-1.500783390",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T14:44:19Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Aldar Properties unveiled a Dh30 billion project in Dubai, representing a major capital investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Aldar Properties unveiled a Dh30 billion project in Dubai, representing a major capital investment.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aldar Properties",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-750",
-      "headline": "Baker Hughes Advances Portfolio Transformation with $3.5 Billion Agreement to Sell Subsea & Surface Pressure Systems Business to Expro",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/baker-hughes-advances-portfolio-transformation-35-billion-agreement-sell-subsea-surface",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T14:39:37Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Baker Hughes to sell its Subsea & Surface Pressure Systems business for $3.5 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Baker Hughes to sell its Subsea & Surface Pressure Systems business for $3.5 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Baker Hughes",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Expro",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-774",
-      "headline": "Svatantra Microfin IPO: Ananya Birla’s microlender sets ₹104– ₹110 price band for ₹2,115 crore issue",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/ipo/svatantra-microfin-ipo-ananya-birla-s-microlender-sets-104-110-price-band-for-2-115-crore-issue-11797255378059.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T13:53:14Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Svatantra Microfin IPO sets a price band for a ₹2,115 crore issue, indicating a significant capital raise.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Svatantra Microfin IPO sets a price band for a ₹2,115 crore issue, indicating a significant capital raise.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Svatantra Microfin",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-932",
-      "headline": "Aldar launches Dh30 billion ‘The Grounds’, its largest Dubai masterplan",
-      "headline_en": null,
-      "url": "https://www.emirates247.com/business/aldar-launches-dh30-billion-the-grounds-its-largest-dubai-masterplan/8815",
-      "source_name": "Emirates 24|7 — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T13:49:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Aldar is launching a Dh30 billion masterplan, which is a major capital expenditure announcement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Aldar is launching a Dh30 billion masterplan, which is a major capital expenditure announcement.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aldar",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-734",
-      "headline": "Volkswagen Loses $1.2-Billion Tax Bill Challenge in India",
-      "headline_en": null,
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/Volkswagen-Loses-12-Billion-Tax-Bill-Challenge-in-India.html",
-      "source_name": "OilPrice.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T13:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Volkswagen lost a tax challenge in India resulting in a $1.2 billion liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Volkswagen lost a tax challenge in India resulting in a $1.2 billion liability.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -300900,78 +300896,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-9b67bed9ea6a",
-      "idea_version": "IDEAV-a27fc4f871b3d0b9",
-      "idea_version_started_at": "2026-12-13T11:03:50Z",
-      "ticker": "RIYAD",
-      "company": "Riyad Bank",
-      "exchange": "Tadawul",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Kingdom Holding has signed a memorandum of understanding to acquire a 17% stake in the bank for SAR 14.3 billion, implying a significant premium to current market valuation.",
-      "why_now": "The MoU was announced on 2026-12-13, initiating the formal acquisition process.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-024132d80f74"
-      ],
-      "primary_source_event_id": "EVT-024132d80f74",
-      "source_headlines": [
-        "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B"
-      ],
-      "source_headline": "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1960585",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T09:57:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T11:03:50Z",
-      "updated_at": "2026-12-13T11:03:50Z",
-      "decay_at": "2026-12-14T21:57:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b876e9ca521f",
       "idea_version": "IDEAV-76fcfd8178b856df",
       "idea_version_started_at": "2026-12-13T10:19:04Z",
@@ -301614,78 +301538,6 @@
       "surfaced_at": "2026-12-04T14:09:21Z",
       "updated_at": "2026-12-14T00:57:54Z",
       "decay_at": "2026-12-15T12:34:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-c8420ee509fd",
-      "idea_version": "IDEAV-b6eea974f5611545",
-      "idea_version_started_at": "2026-12-13T10:01:23Z",
-      "ticker": "EMAAR",
-      "company": "Emaar Properties",
-      "exchange": "DFM",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The record $109.9bn Dubai budget prioritizes infrastructure and economic growth, which directly benefits the city's largest real estate developer through increased project demand and urban development activity.",
-      "why_now": "The budget was officially approved on 2026-12-13, signaling immediate fiscal support for the construction and real estate sectors.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-53027a6ea7c8"
-      ],
-      "primary_source_event_id": "EVT-53027a6ea7c8",
-      "source_headlines": [
-        "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority"
-      ],
-      "source_headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
-      "source_url": "https://www.arabianbusiness.com/finance/economy/dubai-approves-record-budget",
-      "source_name": "Arabian Business",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-13T09:48:54Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/EMAAR_2026-07-10",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-13T10:01:23Z",
-      "updated_at": "2026-12-13T10:01:23Z",
-      "decay_at": "2026-12-14T21:48:54Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -305069,6 +304921,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-9b67bed9ea6a",
+      "idea_version": "IDEAV-a27fc4f871b3d0b9",
+      "idea_version_started_at": "2026-12-13T11:03:50Z",
+      "ticker": "RIYAD",
+      "company": "Riyad Bank",
+      "exchange": "Tadawul",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Kingdom Holding has signed a memorandum of understanding to acquire a 17% stake in the bank for SAR 14.3 billion, implying a significant premium to current market valuation.",
+      "why_now": "The MoU was announced on 2026-12-13, initiating the formal acquisition process.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-024132d80f74"
+      ],
+      "primary_source_event_id": "EVT-024132d80f74",
+      "source_headlines": [
+        "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B"
+      ],
+      "source_headline": "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B",
+      "source_url": "https://www.argaam.com/en/article/articledetail/id/1960585",
+      "source_name": "Argaam — Company Disclosures (English)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T09:57:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T11:03:50Z",
+      "updated_at": "2026-12-13T11:03:50Z",
+      "decay_at": "2026-12-14T21:57:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-49eb90efa23e",
       "idea_version": "IDEAV-94a2fe8bccd18507",
       "idea_version_started_at": "2026-12-13T09:39:01Z",
@@ -306365,6 +306289,78 @@
       "surfaced_at": "2026-12-13T09:22:37Z",
       "updated_at": "2026-12-13T09:22:37Z",
       "decay_at": "2026-12-14T20:30:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-c8420ee509fd",
+      "idea_version": "IDEAV-b6eea974f5611545",
+      "idea_version_started_at": "2026-12-13T10:01:23Z",
+      "ticker": "EMAAR",
+      "company": "Emaar Properties",
+      "exchange": "DFM",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The record $109.9bn Dubai budget prioritizes infrastructure and economic growth, which directly benefits the city's largest real estate developer through increased project demand and urban development activity.",
+      "why_now": "The budget was officially approved on 2026-12-13, signaling immediate fiscal support for the construction and real estate sectors.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "macro_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-53027a6ea7c8"
+      ],
+      "primary_source_event_id": "EVT-53027a6ea7c8",
+      "source_headlines": [
+        "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority"
+      ],
+      "source_headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
+      "source_url": "https://www.arabianbusiness.com/finance/economy/dubai-approves-record-budget",
+      "source_name": "Arabian Business",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-13T09:48:54Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/EMAAR_2026-07-10",
+        "latest_decision": "Watchlist",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-13T10:01:23Z",
+      "updated_at": "2026-12-13T10:01:23Z",
+      "decay_at": "2026-12-14T21:48:54Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -307753,14 +307749,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 576,
+    "total_count": 578,
     "shown_count": 500,
-    "hidden_count": 76,
+    "hidden_count": 78,
     "side_counts": {
       "long": {
-        "total_count": 295,
+        "total_count": 297,
         "shown_count": 250,
-        "hidden_count": 45
+        "hidden_count": 47
       },
       "short": {
         "total_count": 282,
@@ -307784,6 +307780,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-9b67bed9ea6a",
+        "idea_version": "IDEAV-a27fc4f871b3d0b9",
+        "idea_version_started_at": "2026-12-13T11:03:50Z",
+        "ticker": "RIYAD",
+        "company": "Riyad Bank",
+        "exchange": "Tadawul",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Kingdom Holding has signed a memorandum of understanding to acquire a 17% stake in the bank for SAR 14.3 billion, implying a significant premium to current market valuation.",
+        "why_now": "The MoU was announced on 2026-12-13, initiating the formal acquisition process.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-024132d80f74"
+        ],
+        "primary_source_event_id": "EVT-024132d80f74",
+        "source_headlines": [
+          "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B"
+        ],
+        "source_headline": "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B",
+        "source_url": "https://www.argaam.com/en/article/articledetail/id/1960585",
+        "source_name": "Argaam — Company Disclosures (English)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T09:57:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T11:03:50Z",
+        "updated_at": "2026-12-13T11:03:50Z",
+        "decay_at": "2026-12-14T21:57:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T21:57:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-c8420ee509fd",
+        "idea_version": "IDEAV-b6eea974f5611545",
+        "idea_version_started_at": "2026-12-13T10:01:23Z",
+        "ticker": "EMAAR",
+        "company": "Emaar Properties",
+        "exchange": "DFM",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The record $109.9bn Dubai budget prioritizes infrastructure and economic growth, which directly benefits the city's largest real estate developer through increased project demand and urban development activity.",
+        "why_now": "The budget was officially approved on 2026-12-13, signaling immediate fiscal support for the construction and real estate sectors.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "macro_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-53027a6ea7c8"
+        ],
+        "primary_source_event_id": "EVT-53027a6ea7c8",
+        "source_headlines": [
+          "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority"
+        ],
+        "source_headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
+        "source_url": "https://www.arabianbusiness.com/finance/economy/dubai-approves-record-budget",
+        "source_name": "Arabian Business",
+        "materiality_max": 92,
+        "newest_source_at": "2026-12-13T09:48:54Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/EMAAR_2026-07-10",
+          "latest_decision": "Watchlist",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-12-13T10:01:23Z",
+        "updated_at": "2026-12-13T10:01:23Z",
+        "decay_at": "2026-12-14T21:48:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T21:48:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d768a5d808d7",
         "idea_version": "IDEAV-14067c8efc0702e5",
@@ -339928,154 +340074,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8ffc25a86a4a",
-        "idea_version": "IDEAV-5cd00921a9a6a867",
-        "idea_version_started_at": "2026-11-29T08:22:17Z",
-        "ticker": "CAPRIGLOB",
-        "company": "Capri Global Capital Ltd",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is allocating 200 crore INR to expand its housing finance business, which is expected to drive revenue growth in its core lending segment.",
-        "why_now": "The board approval for the capital expenditure was announced on 2026-11-29, signaling immediate deployment.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-76bf5b11b727"
-        ],
-        "primary_source_event_id": "EVT-76bf5b11b727",
-        "source_headlines": [
-          "Capri Global Capital Approves ₹200 Crore Investment, Housing Finance Business Set For Expansion"
-        ],
-        "source_headline": "Capri Global Capital Approves ₹200 Crore Investment, Housing Finance Business Set For Expansion",
-        "source_url": "https://www.freepressjournal.in/business/capri-global-capital-approves-200-crore-investment-housing-finance-business-set-for-expansion",
-        "source_name": "Free Press Journal",
-        "materiality_max": 96,
-        "newest_source_at": "2026-11-29T07:45:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-28T11:38:10Z",
-        "updated_at": "2026-11-29T08:22:17Z",
-        "decay_at": "2026-11-30T19:45:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-02T08:24:16Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-cc244c550645",
-        "idea_version": "IDEAV-0a6b8535c1752ac6",
-        "idea_version_started_at": "2026-11-29T07:57:31Z",
-        "ticker": "MGNI",
-        "company": "Magnite",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company's 2027 outlook confirms sustained growth in Connected TV advertising, which is a high-margin segment that drives overall revenue expansion.",
-        "why_now": "The guidance was released on 2026-11-29, providing a fresh catalyst for re-rating the stock based on long-term streaming ad leadership.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0486b96e44d8"
-        ],
-        "primary_source_event_id": "EVT-0486b96e44d8",
-        "source_headlines": [
-          "Magnite's 2027 Outlook: Connected TV Platform Solidifies Leadership in Streaming Ads"
-        ],
-        "source_headline": "Magnite's 2027 Outlook: Connected TV Platform Solidifies Leadership in Streaming Ads",
-        "source_url": "https://www.nasdaq.com/articles/magnites-2027-outlook-connected-tv-platform-solidifies-leadership-streaming-ads",
-        "source_name": "Nasdaq",
-        "materiality_max": 89,
-        "newest_source_at": "2026-11-29T07:23:37Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T07:57:31Z",
-        "updated_at": "2026-11-29T07:57:31Z",
-        "decay_at": "2026-11-30T19:23:37Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-02T08:24:16Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1c92a18b38ae",
         "idea_version": "IDEAV-417c6453554bbb69",
         "idea_version_started_at": "2026-11-29T07:17:35Z",
@@ -344990,7 +344988,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3277,
-    "live_count": 74,
+    "live_count": 72,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -345009,9 +345007,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 94969,
-    "news_picked_today": 2133,
-    "news_dropped_today": 17078
+    "news_seen_today": 95672,
+    "news_picked_today": 2166,
+    "news_dropped_today": 17381
   },
   "book_momentum": {
     "live_count": 8,
