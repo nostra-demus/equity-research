@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T04:47:46Z",
+  "generated_at": "2026-12-14T05:00:36Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -1092,6 +1092,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-247",
+      "headline": "Carlsberg India to launch ₹3,673-cr IPO on Dec 17; price band fixed at ₹404-425",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/markets/carlsberg-india-to-launch-3673-cr-ipo-on-dec-17-price-band-fixed-at-404-425/article71812794.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T04:52:25Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Carlsberg India announced a ₹3,673-crore IPO scheduled for December 17 with a price band of ₹404-425.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Carlsberg India announced a ₹3,673-crore IPO scheduled for December 17 with a price band of ₹404-425.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Carlsberg India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-237",
       "headline": "West Bengal Coal Mine Blast: 2 Dead, 40-60 Feared Trapped At Chinakuri Colliery; Rescue Operations Underway",
       "headline_en": null,
@@ -1913,55 +1962,6 @@
           "name": "Tongaat Hulett",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-188",
-      "headline": "CSTONE PHARMA-B (02616): VOLUNTARY ANNOUNCEMENT - CSTONE ANNOUNCES COMPLETION OF END-OF-PHASE II MEETING WITH U.S. FDA, REACHING ALIGNMENT ON KEY PHASE III CLINICAL TRIAL ELEMENTS FOR CS2009 IN FIRST-LINE NON-SMALL CELL LUNG CANCER",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400177.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-14T04:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "CStone Pharma reached alignment with the FDA on key Phase III clinical trial elements for CS2009.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "CStone Pharma reached alignment with the FDA on key Phase III clinical trial elements for CS2009.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CStone Pharma",
-          "ticker": "02616",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "mid",
@@ -343896,9 +343896,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1465,
-    "news_picked_today": 338,
-    "news_dropped_today": 1127
+    "news_seen_today": 1582,
+    "news_picked_today": 354,
+    "news_dropped_today": 1228
   },
   "book_momentum": {
     "live_count": 8,
