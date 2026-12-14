@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T07:32:23Z",
+  "generated_at": "2026-12-14T07:49:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -194,6 +194,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-326",
+      "headline": "BP exits North Sea in $3.6bn deal; Facebook, Instagram and WhatsApp outages reported – business live",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/live/2026/dec/14/bp-exits-north-sea-deal-meta-outages-facebook-instagram-whatsapp-latest-news-updates",
+      "source_name": "The Guardian — Economics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T07:13:36Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "BP is exiting the North Sea in a $3.6 billion deal, a major asset disposal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BP is exiting the North Sea in a $3.6 billion deal, a major asset disposal.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1926,55 +1975,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-081",
-      "headline": "China Evergrande’s long unravelling continues as EV unit kicked off Hong Kong exchange",
-      "headline_en": null,
-      "url": "https://www.scmp.com/business/companies/article/3377883/china-evergrandes-long-unravelling-continues-ev-unit-kicked-hong-kong-exchange",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T01:00:16Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "China Evergrande's EV unit has been delisted from the Hong Kong exchange, marking a further step in the company's liquidation process.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "China Evergrande's EV unit has been delisted from the Hong Kong exchange, marking a further step in the company's liquidation process.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "China Evergrande New Energy Vehicle Group",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344042,9 +344042,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 14216,
-    "news_picked_today": 581,
-    "news_dropped_today": 6330
+    "news_seen_today": 15292,
+    "news_picked_today": 601,
+    "news_dropped_today": 7054
   },
   "book_momentum": {
     "live_count": 8,
