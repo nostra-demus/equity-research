@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:02:29Z",
+  "generated_at": "2026-12-14T18:10:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-908",
@@ -591,6 +591,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-916",
+      "headline": "$1.5 Billion Investment At Risk: Volkswagen Loses Indian Court Appeal In $1.25 Billion Tax Battle",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/volkswagen-loses-1-25-billion-indian-tax-appeal-rs-11-526-crore-customs-dispute-puts-1-5-billion-investment-at-risk-12463692#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T16:25:41Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Volkswagen lost a court appeal in India regarding a $1.25 billion tax dispute, putting a $1.5 billion investment at risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Volkswagen lost a court appeal in India regarding a $1.25 billion tax dispute, putting a $1.5 billion investment at risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volkswagen",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-914",
       "headline": "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal",
       "headline_en": null,
@@ -681,6 +730,114 @@
           "name": "Nissan",
           "ticker": null,
           "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-915",
+      "headline": "Baker Hughes Agrees to $3.5 Billion Subsea Deal With Expro, Eyes 47% Stake in Combined Company",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/baker-hughes-agrees-35-billion-subsea-deal-expro-eyes-47-stake-combined-company",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T16:12:09Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Baker Hughes is divesting its subsea business to Expro in a $3.5 billion deal while retaining a 47% stake.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Baker Hughes is divesting its subsea business to Expro in a $3.5 billion deal while retaining a 47% stake.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baker Hughes",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Expro",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-921",
+      "headline": "Baker Hughes to Sell Subsea Business to Expro for $3.5B, Retain 47 Pct",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/baker_hughes_to_sell_subsea_business_to_expro_for_35b_retain_47_pct-14-dec-2026-185310-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T16:07:33Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Baker Hughes is selling its subsea business to Expro for $3.5 billion while retaining a 47% stake.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Baker Hughes is selling its subsea business to Expro for $3.5 billion while retaining a 47% stake.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Baker Hughes",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Expro",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1240,6 +1397,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-932",
+      "headline": "Aldar launches Dh30 billion ‘The Grounds’, its largest Dubai masterplan",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/business/aldar-launches-dh30-billion-the-grounds-its-largest-dubai-masterplan/8815",
+      "source_name": "Emirates 24|7 — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T13:49:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Aldar is launching a Dh30 billion masterplan, which is a major capital expenditure announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aldar is launching a Dh30 billion masterplan, which is a major capital expenditure announcement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aldar",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-734",
       "headline": "Volkswagen Loses $1.2-Billion Tax Bill Challenge in India",
       "headline_en": null,
@@ -1781,202 +1987,6 @@
           "name": "BP",
           "ticker": null,
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-601",
-      "headline": "Petronet LNG says force majeure continues as Qatar cuts 2027 gas supplies by one-third",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stocks/petronet-lng-share-price-says-force-majeure-continues-as-qatar-cuts-2027-gas-supplies-by-one-third-20054288.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:05:37Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Petronet LNG faces a supply shock as Qatar cuts 2027 gas supplies by one-third.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Petronet LNG faces a supply shock as Qatar cuts 2027 gas supplies by one-third.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Petronet LNG",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-639",
-      "headline": "Maison Solutions Inc. to Restate Financial Statements for Fiscal Years Ended April 30, 2022, 2023, 2024 and 2025",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/maison-solutions-inc-restate-financial-statements-fiscal-years-ended-april-30-2022-2023",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T11:58:58Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Maison Solutions Inc. announced a restatement of financial statements for four fiscal years, indicating significant accounting control issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Maison Solutions Inc. announced a restatement of financial statements for four fiscal years, indicating significant accounting control issues.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Maison Solutions Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-593",
-      "headline": "Gaotu Techedu Provides Strong Profit Guidance for the Fourth Quarter of 2026",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/gaotu-techedu-provides-strong-profit-guidance-fourth-quarter-2026",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T11:40:26Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "The company provided strong profit guidance for the fourth quarter of 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The company provided strong profit guidance for the fourth quarter of 2026.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gaotu Techedu",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-683",
-      "headline": "ExxonMobil Eyes $45 Billion Expansion in Bid to Become a Global LNG Giant",
-      "headline_en": null,
-      "url": "https://oilprice.com/Latest-Energy-News/World-News/ExxonMobil-Eyes-45-Billion-Expansion-in-Bid-to-Become-a-Global-LNG-Giant.html",
-      "source_name": "OilPrice.com",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T11:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "ExxonMobil is planning a 45 billion dollar expansion to increase LNG capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ExxonMobil is planning a 45 billion dollar expansion to increase LNG capacity.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ExxonMobil",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -344895,9 +344905,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 91643,
-    "news_picked_today": 1836,
-    "news_dropped_today": 14990
+    "news_seen_today": 91827,
+    "news_picked_today": 1854,
+    "news_dropped_today": 15044
   },
   "book_momentum": {
     "live_count": 8,
