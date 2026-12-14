@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T14:11:27Z",
+  "generated_at": "2026-12-14T14:21:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-685",
@@ -488,6 +488,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-739",
+      "headline": "TAT Technologies To Acquire TurbineAero's APU Maintenance Business For $264 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tat-technologies-acquire-turbineaeros-apu-maintenance-business-264-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T13:18:01Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "TAT Technologies is acquiring TurbineAero's APU maintenance business for $264 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TAT Technologies is acquiring TurbineAero's APU maintenance business for $264 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TAT Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1922,55 +1971,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-387",
-      "headline": "Vietnam's Sun PhuQuoc Air signs $19.5bn deal for Boeing 777X jets",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/transportation/vietnam-s-sun-phuquoc-air-signs-19.5bn-deal-for-boeing-777x-jets",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T09:19:59Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Sun PhuQuoc Air signed a $19.5 billion aircraft order, which is a major positive for Boeing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sun PhuQuoc Air signed a $19.5 billion aircraft order, which is a major positive for Boeing.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Boeing",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -298769,77 +298769,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-12b52752f576",
-      "idea_version": "IDEAV-ddb7c144902be247",
-      "idea_version_started_at": "2026-12-13T02:49:13Z",
-      "ticker": "EQIX",
-      "company": "Equinix, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The launch of Fabric One specifically targets the high-growth AI networking market, expanding the company's addressable revenue in high-density interconnection services.",
-      "why_now": "Product launch announced on December 13, 2026, provides a fresh catalyst for AI-related infrastructure growth.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e9de07dc57d2"
-      ],
-      "primary_source_event_id": "EVT-e9de07dc57d2",
-      "source_headlines": [
-        "Equinix Targets AI Networking Growth With Fabric One Launch"
-      ],
-      "source_headline": "Equinix Targets AI Networking Growth With Fabric One Launch",
-      "source_url": "https://www.nasdaq.com/articles/equinix-targets-ai-networking-growth-fabric-one-launch",
-      "source_name": "Nasdaq",
-      "materiality_max": 68,
-      "newest_source_at": "2026-12-13T02:12:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T02:49:13Z",
-      "updated_at": "2026-12-13T02:49:13Z",
-      "decay_at": "2026-12-14T14:12:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-9b0b11cfb258",
       "idea_version": "IDEAV-0836a3b49759ef7a",
       "idea_version_started_at": "2026-12-14T11:56:58Z",
@@ -305686,6 +305615,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-12b52752f576",
+      "idea_version": "IDEAV-ddb7c144902be247",
+      "idea_version_started_at": "2026-12-13T02:49:13Z",
+      "ticker": "EQIX",
+      "company": "Equinix, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The launch of Fabric One specifically targets the high-growth AI networking market, expanding the company's addressable revenue in high-density interconnection services.",
+      "why_now": "Product launch announced on December 13, 2026, provides a fresh catalyst for AI-related infrastructure growth.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e9de07dc57d2"
+      ],
+      "primary_source_event_id": "EVT-e9de07dc57d2",
+      "source_headlines": [
+        "Equinix Targets AI Networking Growth With Fabric One Launch"
+      ],
+      "source_headline": "Equinix Targets AI Networking Growth With Fabric One Launch",
+      "source_url": "https://www.nasdaq.com/articles/equinix-targets-ai-networking-growth-fabric-one-launch",
+      "source_name": "Nasdaq",
+      "materiality_max": 68,
+      "newest_source_at": "2026-12-13T02:12:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T02:49:13Z",
+      "updated_at": "2026-12-13T02:49:13Z",
+      "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-d0ba20afb28f",
       "idea_version": "IDEAV-dcf82bf9bdea7ba0",
       "idea_version_started_at": "2026-12-12T00:59:52Z",
@@ -307142,14 +307142,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 558,
     "shown_count": 500,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 282,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 33
       },
       "short": {
         "total_count": 276,
@@ -307173,6 +307173,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-12b52752f576",
+        "idea_version": "IDEAV-ddb7c144902be247",
+        "idea_version_started_at": "2026-12-13T02:49:13Z",
+        "ticker": "EQIX",
+        "company": "Equinix, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The launch of Fabric One specifically targets the high-growth AI networking market, expanding the company's addressable revenue in high-density interconnection services.",
+        "why_now": "Product launch announced on December 13, 2026, provides a fresh catalyst for AI-related infrastructure growth.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e9de07dc57d2"
+        ],
+        "primary_source_event_id": "EVT-e9de07dc57d2",
+        "source_headlines": [
+          "Equinix Targets AI Networking Growth With Fabric One Launch"
+        ],
+        "source_headline": "Equinix Targets AI Networking Growth With Fabric One Launch",
+        "source_url": "https://www.nasdaq.com/articles/equinix-targets-ai-networking-growth-fabric-one-launch",
+        "source_name": "Nasdaq",
+        "materiality_max": 68,
+        "newest_source_at": "2026-12-13T02:12:09Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T02:49:13Z",
+        "updated_at": "2026-12-13T02:49:13Z",
+        "decay_at": "2026-12-14T14:12:09Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T14:12:09Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a9680081e3a6",
         "idea_version": "IDEAV-ee6775bf325084cd",
@@ -339232,79 +339306,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-5ab4e8986df3",
-        "idea_version": "IDEAV-0c77c19ef4ac7ef2",
-        "idea_version_started_at": "2026-11-28T13:16:43Z",
-        "ticker": "TXT",
-        "company": "Textron Inc",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Divesting a low-margin, barely profitable industrial business allows the company to improve its overall corporate operating margins and focus capital on more efficient segments.",
-        "why_now": "The divestiture was reported on November 28, 2026, as a current strategic move to streamline operations.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-aa5ab6d63ad7"
-        ],
-        "primary_source_event_id": "EVT-aa5ab6d63ad7",
-        "source_headlines": [
-          "Textron Unloads a Barely Profitable Industrial Business"
-        ],
-        "source_headline": "Textron Unloads a Barely Profitable Industrial Business",
-        "source_url": "https://www.fool.com/investing/2026/11/28/textron-unloads-a-barely-profitable-industrial-business/?source=iedfolrf0000001",
-        "source_name": "The Motley Fool",
-        "materiality_max": 91,
-        "newest_source_at": "2026-11-28T13:08:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-28T13:16:43Z",
-        "updated_at": "2026-11-28T13:16:43Z",
-        "decay_at": "2026-11-30T01:08:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-01T13:08:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-83a5f660606d",
         "idea_version": "IDEAV-6a3e3f0e07b13540",
         "idea_version_started_at": "2026-11-28T12:57:53Z",
@@ -344372,7 +344373,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3263,
-    "live_count": 85,
+    "live_count": 84,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -344391,9 +344392,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 58332,
-    "news_picked_today": 1389,
-    "news_dropped_today": 12581
+    "news_seen_today": 60296,
+    "news_picked_today": 1402,
+    "news_dropped_today": 12616
   },
   "book_momentum": {
     "live_count": 8,
