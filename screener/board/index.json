@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T05:00:36Z",
+  "generated_at": "2026-12-14T05:02:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -1092,6 +1092,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-251",
+      "headline": "Microsoft Azure Outage Disrupts IndiGo Flights Live Updates: 12% Of Scheduled Flights Cancelled; Will Flyers Get Refund?",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/india/indigo-flights-disrupted-by-microsoft-azure-outage-live-updates-delhi-flight-status-mumbai-goa-full-list-of-cancelled-routes-12460100#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T04:37:35Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Microsoft Azure outage caused 12% of IndiGo flights to be cancelled, impacting operations and potential liability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Microsoft Azure outage caused 12% of IndiGo flights to be cancelled, impacting operations and potential liability.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-247",
       "headline": "Carlsberg India to launch ₹3,673-cr IPO on Dec 17; price band fixed at ₹404-425",
       "headline_en": null,
@@ -1916,55 +1970,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-144",
-      "headline": "Tongaat Hulett edges closer to business rescue exit",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/companies-and-deals/tongaat-hulett-edges-closer-to-business-rescue-exit/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:03:09Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Tongaat Hulett is nearing an exit from business rescue, a critical step for its financial recovery.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Tongaat Hulett is nearing an exit from business rescue, a critical step for its financial recovery.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tongaat Hulett",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -343896,9 +343901,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1582,
-    "news_picked_today": 354,
-    "news_dropped_today": 1228
+    "news_seen_today": 1611,
+    "news_picked_today": 364,
+    "news_dropped_today": 1247
   },
   "book_momentum": {
     "live_count": 8,
