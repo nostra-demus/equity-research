@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:23:07Z",
+  "generated_at": "2026-12-14T10:24:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-451",
@@ -642,6 +642,105 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-502",
+      "headline": "BP announces $3.6bn deal to exit North Sea after more than 60 years",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/2026/dec/14/bp-deal--exit-north-sea-oil-serica-energy",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T09:03:06Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "BP announces a $3.6bn deal to exit the North Sea after more than 60 years.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BP announces a $3.6bn deal to exit the North Sea after more than 60 years.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-504",
+      "headline": "Microsoft Azure Suffers Global Outage; Majority Of Issue Resolved",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/microsoft-azure-suffers-global-outage-majority-issue-resolved",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T08:48:51Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Microsoft Azure suffers a global outage affecting cloud services, though the majority of the issue is resolved.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Microsoft Azure suffers a global outage affecting cloud services, though the majority of the issue is resolved.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "operations",
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-481",
       "headline": "BP Sells North Sea Business to Serica for $3.6 Billion",
       "headline_en": null,
@@ -691,6 +790,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-500",
+      "headline": "Omantel-led consortium plans $1.5 billion AI data center to run on Nvidia chips",
+      "headline_en": null,
+      "url": "https://economymiddleeast.com/news/omantel-ai-data-center-nvidia-chips-oman/?utm_source=rss&utm_medium=rss&utm_campaign=omantel-ai-data-center-nvidia-chips-oman",
+      "source_name": "Economy Middle East",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T08:35:20Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "An Omantel-led consortium plans a $1.5 billion AI data center to run on Nvidia chips.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "An Omantel-led consortium plans a $1.5 billion AI data center to run on Nvidia chips.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Omantel",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -783,6 +936,60 @@
       ],
       "issuer_linkage": "primary",
       "companies": [],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-499",
+      "headline": "Omantel and Brookfield's Radiant team up to build $1.5bn data centre in Salalah",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/future/technology/2026/12/14/omantel-and-brookfields-radiant-team-up-to-build-15bn-data-centre-in-salalah/",
+      "source_name": "The National — All News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T08:00:01Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Omantel and Brookfield's Radiant are teaming up to build a $1.5bn data centre in Salalah.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Omantel and Brookfield's Radiant are teaming up to build a $1.5bn data centre in Salalah.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Omantel",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Brookfield",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
       "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
@@ -1778,208 +1985,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-274",
-      "headline": "BP exits North Sea after 60 years with $5.5b asset sale",
-      "headline_en": null,
-      "url": "https://www.afr.com/world/europe/bp-exits-north-sea-after-60-years-with-5-5b-asset-sale-20261214-p61mdq?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T06:02:47Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "BP is exiting the North Sea via a $5.5 billion asset sale, a major strategic disposal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BP is exiting the North Sea via a $5.5 billion asset sale, a major strategic disposal.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BP",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-253",
-      "headline": "Al Ghurair launches Dh748m offer for National Cement Company",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/markets/al-ghurair-launches-dh748m-offer-for-national-cement-company-1.500782719",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T05:06:20Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Al Ghurair launched a takeover offer for National Cement Company valued at Dh748 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Al Ghurair launched a takeover offer for National Cement Company valued at Dh748 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "National Cement Company",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-227",
-      "headline": "Woolworths suffers $180m hit after cyber-attack as Australia Post stolen customer data offered for sale online",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/14/woolworths-suffers-180m-hit-after-cyber-attack-as-supermarket-warns-of-further-losses",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T04:29:59Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Woolworths reported a $180 million financial impact resulting from a cyber-attack.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-224",
-      "headline": "AstraZeneca nears $10.5 billion deal for Rhythm, report says",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/astrazeneca-nears-105-billion-deal-for-rhythm-report-says/article71812718.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T04:24:04Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "AstraZeneca is reportedly nearing a $10.5 billion acquisition of Rhythm Pharmaceuticals.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is reportedly nearing a $10.5 billion acquisition of Rhythm Pharmaceuticals.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344042,9 +344047,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 39034,
-    "news_picked_today": 864,
-    "news_dropped_today": 9861
+    "news_seen_today": 39104,
+    "news_picked_today": 881,
+    "news_dropped_today": 9914
   },
   "book_momentum": {
     "live_count": 8,
