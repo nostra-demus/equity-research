@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-14T10:09:02Z",
+  "generated_at": "2026-12-14T10:18:08Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261214-451",
+      "headline": "SANXUN GROUP (06611): Cancellation of listing",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400563.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-14T09:29:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Sanxun Group is being delisted from the HKEX, indicating a terminal event for the equity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sanxun Group is being delisted from the HKEX, indicating a terminal event for the equity.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sanxun Group",
+          "ticker": "06611",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261214-431",
       "headline": "ZXZN QI-HOUSE (08395): SUPPLEMENTAL ANNOUNCEMENT TO DISCLOSEABLE TRANSACTION IN RELATION TO ACQUISITION OF 30% OF THE ISSUED SHARE CAPITAL OF THE TARGET COMPANY INVOLVING CASH AND ISSUE OF CONSIDERATION SHARES UNDER GENERAL MANDATE",
@@ -297,6 +346,155 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-439",
+      "headline": "FSSAI finds sample of India Gate basmati rice 'unsafe', issues recall order to KRBL",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/india/fssai-finds-sample-of-india-gate-basmati-rice-unsafe-issues-recall-order-to-krbl-4253379",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T09:28:27Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "FSSAI declared a sample of KRBL's India Gate basmati rice unsafe and ordered a recall, posing significant operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "FSSAI declared a sample of KRBL's India Gate basmati rice unsafe and ordered a recall, posing significant operational and reputational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KRBL",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-438",
+      "headline": "Rio Tinto asset sales to fund $3b dividend boost",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/mining/rio-tinto-asset-sales-to-fund-3b-dividend-boost-eventually-20261214-p61mcn?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T09:24:02Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Rio Tinto plans to sell assets to fund a $3 billion dividend boost, directly impacting capital structure and shareholder returns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rio Tinto plans to sell assets to fund a $3 billion dividend boost, directly impacting capital structure and shareholder returns.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capital_actions",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rio Tinto",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-458",
+      "headline": "Bombay High Court dismisses Skoda Volkswagen’s plea against ₹11,526-crore customs demand",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/bombay-high-court-dismisses-skoda-volkswagens-plea-against-11526-crore-customs-demand/article71813303.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T09:23:53Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "The Bombay High Court dismissed Skoda Volkswagen's plea against a massive ₹11,526-crore customs demand, creating a significant financial liability.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The Bombay High Court dismissed Skoda Volkswagen's plea against a massive ₹11,526-crore customs demand, creating a significant financial liability.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Skoda Volkswagen",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-387",
       "headline": "Vietnam's Sun PhuQuoc Air signs $19.5bn deal for Boeing 777X jets",
       "headline_en": null,
@@ -483,6 +681,55 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-470",
+      "headline": "Exxon Is Set To Approve Nearly $45 Billion Of LNG Away From Hormuz",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/guneyyildiz/2026/12/14/exxon-is-set-to-approve-nearly-45-billion-of-lng-away-from-hormuz/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T08:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Exxon is set to approve a $45 billion LNG investment, a major capital expenditure project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Exxon is set to approve a $45 billion LNG investment, a major capital expenditure project.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Exxon Mobil",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1728,253 +1975,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-042",
-      "headline": "Samsung Earnings Forecast Cut as Commodity Memory Prices Set to Decline Earlier",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283603",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T03:48:42Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Samsung Electronics faces a downward revision in earnings forecasts due to an earlier-than-expected decline in commodity memory prices.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung Electronics faces a downward revision in earnings forecasts due to an earlier-than-expected decline in commodity memory prices.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-184",
-      "headline": "BP agrees $3.6bn deal to exit North Sea after 60 years",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T03:42:45Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "BP agreed to a $3.6 billion deal to exit its North Sea operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BP agreed to a $3.6 billion deal to exit its North Sea operations.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BP",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-179",
-      "headline": "Microsoft Faces Global Azure Outage Across 37 Regions, 250+ Flights Cancelled: What Is Impacted In India?",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/tech/microsoft-faces-global-azure-outage-across-37-regions-250-flights-cancelled-what-is-impacted-in-india",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T03:29:15Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Global service outage for a major cloud provider impacting critical infrastructure and travel.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Global service outage for a major cloud provider impacting critical infrastructure and travel.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microsoft",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-156",
-      "headline": "PepsiCo aims to double India business in five years; commits ₹5,700 crore investment by 2030",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/pepsico-aims-to-double-india-business-in-five-years-commits-rupees-5700-crore-investment-by-2030-20053770.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:33:18Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "PepsiCo announced a major investment of ₹5,700 crore to double its India business by 2030.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "PepsiCo announced a major investment of ₹5,700 crore to double its India business by 2030.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PepsiCo",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-221",
-      "headline": "Microsoft Azure Outage Disrupts Cloud Storage, Prompts Flight Cancellations",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/microsoft-azure-outage-disrupts-cloud-storage-prompts-flight-cancellations-b78b512a?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T02:31:00Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "A major Microsoft Azure outage is causing widespread operational disruption, including flight cancellations, indicating a significant service failure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A major Microsoft Azure outage is causing widespread operational disruption, including flight cancellations, indicating a significant service failure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations",
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Microsoft",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -298066,76 +298066,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d1de4290476d",
-      "idea_version": "IDEAV-8d7693e721c3891e",
-      "idea_version_started_at": "2026-12-13T00:00:09Z",
-      "ticker": "MSI",
-      "company": "Motorola Solutions",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Accelerating public safety drone demand expands long-term backlog and high-margin software revenues, raising the 2027 revenue target to $14.25 billion.",
-      "why_now": "Management officially issued multi-year revenue guidance of $14.25 billion for 2027 on December 12, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c9e9c341ce2d"
-      ],
-      "primary_source_event_id": "EVT-c9e9c341ce2d",
-      "source_headlines": [
-        "Motorola Solutions Sees $14.25 Billion in 2027 Revenue as Drone Demand Grows"
-      ],
-      "source_headline": "Motorola Solutions Sees $14.25 Billion in 2027 Revenue as Drone Demand Grows",
-      "source_url": "https://www.nasdaq.com/articles/motorola-solutions-sees-1425-billion-2027-revenue-drone-demand-grows",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T22:12:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T22:55:00Z",
-      "updated_at": "2026-12-13T00:00:09Z",
-      "decay_at": "2026-12-14T10:12:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3ea0a3c6193a",
       "idea_version": "IDEAV-6e08e459c5cc15c6",
       "idea_version_started_at": "2026-12-13T18:53:57Z",
@@ -303563,6 +303493,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d1de4290476d",
+      "idea_version": "IDEAV-8d7693e721c3891e",
+      "idea_version_started_at": "2026-12-13T00:00:09Z",
+      "ticker": "MSI",
+      "company": "Motorola Solutions",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Accelerating public safety drone demand expands long-term backlog and high-margin software revenues, raising the 2027 revenue target to $14.25 billion.",
+      "why_now": "Management officially issued multi-year revenue guidance of $14.25 billion for 2027 on December 12, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c9e9c341ce2d"
+      ],
+      "primary_source_event_id": "EVT-c9e9c341ce2d",
+      "source_headlines": [
+        "Motorola Solutions Sees $14.25 Billion in 2027 Revenue as Drone Demand Grows"
+      ],
+      "source_headline": "Motorola Solutions Sees $14.25 Billion in 2027 Revenue as Drone Demand Grows",
+      "source_url": "https://www.nasdaq.com/articles/motorola-solutions-sees-1425-billion-2027-revenue-drone-demand-grows",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-12T22:12:12Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T22:55:00Z",
+      "updated_at": "2026-12-13T00:00:09Z",
+      "decay_at": "2026-12-14T10:12:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-d5e70ae022d5",
       "idea_version": "IDEAV-22418764e6919200",
       "idea_version_started_at": "2026-12-12T20:04:21Z",
@@ -306782,14 +306782,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 500,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 281,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 32
       },
       "short": {
         "total_count": 275,
@@ -306813,6 +306813,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d1de4290476d",
+        "idea_version": "IDEAV-8d7693e721c3891e",
+        "idea_version_started_at": "2026-12-13T00:00:09Z",
+        "ticker": "MSI",
+        "company": "Motorola Solutions",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Accelerating public safety drone demand expands long-term backlog and high-margin software revenues, raising the 2027 revenue target to $14.25 billion.",
+        "why_now": "Management officially issued multi-year revenue guidance of $14.25 billion for 2027 on December 12, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c9e9c341ce2d"
+        ],
+        "primary_source_event_id": "EVT-c9e9c341ce2d",
+        "source_headlines": [
+          "Motorola Solutions Sees $14.25 Billion in 2027 Revenue as Drone Demand Grows"
+        ],
+        "source_headline": "Motorola Solutions Sees $14.25 Billion in 2027 Revenue as Drone Demand Grows",
+        "source_url": "https://www.nasdaq.com/articles/motorola-solutions-sees-1425-billion-2027-revenue-drone-demand-grows",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-12T22:12:12Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T22:55:00Z",
+        "updated_at": "2026-12-13T00:00:09Z",
+        "decay_at": "2026-12-14T10:12:12Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T10:12:12Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-36876b9a411b",
         "idea_version": "IDEAV-a11168541ba046ac",
@@ -338877,81 +338950,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-0ca44cea0e16",
-        "idea_version": "IDEAV-81757c983dd3728e",
-        "idea_version_started_at": "2026-11-28T09:51:07Z",
-        "ticker": "CPG",
-        "company": "Compass Group plc",
-        "exchange": "LSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is planning to move its primary share listing to New York, which typically leads to index rebalancing and increased institutional ownership from US-based funds.",
-        "why_now": "The announcement was made on 28 November 2026, signaling the start of the transition process.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1bdd00d32afe"
-        ],
-        "primary_source_event_id": "EVT-1bdd00d32afe",
-        "source_headlines": [
-          "Compass boss loses his bearings in letter to Chancellor as firm plans to move main share listing to New York, says ALEX BRUMMER"
-        ],
-        "source_headline": "Compass boss loses his bearings in letter to Chancellor as firm plans to move main share listing to New York, says ALEX BRUMMER",
-        "source_url": "https://www.thisismoney.co.uk/money/markets/article-16327015/Compass-boss-loses-bearings-letter-Chancellor-firm-plans-main-share-listing-New-York-says-ALEX-BRUMMER.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-        "source_name": "This is Money (Daily Mail) — Markets",
-        "materiality_max": 88,
-        "newest_source_at": "2026-11-28T07:57:20Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-28T09:51:07Z",
-        "updated_at": "2026-11-28T09:51:07Z",
-        "decay_at": "2026-11-29T19:57:20Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-01T08:09:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-fe21bdc4da92",
         "idea_version": "IDEAV-63069181b9b0a76d",
         "idea_version_started_at": "2026-11-28T05:26:00Z",
@@ -344020,7 +344018,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3256,
-    "live_count": 82,
+    "live_count": 81,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -344039,9 +344037,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 38510,
-    "news_picked_today": 805,
-    "news_dropped_today": 9608
+    "news_seen_today": 38892,
+    "news_picked_today": 842,
+    "news_dropped_today": 9811
   },
   "book_momentum": {
     "live_count": 8,
