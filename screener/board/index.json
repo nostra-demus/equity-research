@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T05:02:04Z",
+  "generated_at": "2026-12-14T05:03:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-193",
@@ -297007,6 +297007,75 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-09087d046542",
+      "idea_version": "IDEAV-efed6652653cc769",
+      "idea_version_started_at": "2026-12-14T05:02:36Z",
+      "ticker": "NSC",
+      "company": "Norfolk Southern",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Union Pacific filed a regulatory control application to acquire or combine with Norfolk Southern, driving consolidation expectations.",
+      "why_now": "Official Federal Register control filing posted on December 14, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 76,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-17cb39cfe5e3"
+      ],
+      "primary_source_event_id": "EVT-17cb39cfe5e3",
+      "source_headlines": [
+        "Union Pacific Corporation and Union Pacific Railroad Company-Control-Norfolk Southern Corporation and Norfolk Southern Railway Company"
+      ],
+      "source_headline": "Union Pacific Corporation and Union Pacific Railroad Company-Control-Norfolk Southern Corporation and Norfolk Southern Railway Company",
+      "source_url": "https://www.federalregister.gov/documents/2026/12/14/2026-25371/union-pacific-corporation-and-union-pacific-railroad-company-control-norfolk-southern-corporation",
+      "source_name": "Federal Register — Latest Documents",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T05:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T05:02:36Z",
+      "updated_at": "2026-12-14T05:02:36Z",
+      "decay_at": "2026-12-15T17:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-5c7a69c17937",
       "idea_version": "IDEAV-c66a2940a19ad9a5",
       "idea_version_started_at": "2026-12-13T21:56:54Z",
@@ -299106,6 +299175,79 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-9858dedcaa56",
+      "idea_version": "IDEAV-8c44e6a73046f450",
+      "idea_version_started_at": "2026-12-14T05:02:36Z",
+      "ticker": "BBOX",
+      "company": "Black Box",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a major $500 million data center deployment contract from a US global hyperscaler, significantly expanding its order book and revenue outlook.",
+      "why_now": "Order win disclosed on December 14, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-88420f141226",
+        "EVT-61165748d5c9"
+      ],
+      "primary_source_event_id": "EVT-88420f141226",
+      "source_headlines": [
+        "India’s Black Box Announces $500 Million US Data Center Deal",
+        "Black Box bags $500 million data centre order from global hyperscaler in US"
+      ],
+      "source_headline": "India’s Black Box Announces $500 Million US Data Center Deal",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-14/india-s-black-box-announces-500-million-us-data-center-deal",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T04:40:25Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T05:02:36Z",
+      "updated_at": "2026-12-14T05:02:36Z",
+      "decay_at": "2026-12-15T16:40:25Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -343881,8 +344023,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3249,
-    "live_count": 81,
+    "surfaced_total": 3251,
+    "live_count": 83,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
