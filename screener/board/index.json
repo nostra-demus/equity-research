@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T17:13:52Z",
+  "generated_at": "2026-12-14T17:20:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-685",
@@ -887,6 +887,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-891",
+      "headline": "Aldar unveils Dh30b Dubai project with 12,000 homes",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/property/aldar-launches-the-grounds-marking-its-largest-dubai-masterplan-1.500783390",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T14:44:19Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Aldar Properties unveiled a Dh30 billion project in Dubai, representing a major capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aldar Properties unveiled a Dh30 billion project in Dubai, representing a major capital investment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aldar Properties",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1929,55 +1978,6 @@
           "name": "Rio Tinto",
           "ticker": null,
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-581",
-      "headline": "Rio Tinto shares jump after £9bn portfolio shake-up",
-      "headline_en": null,
-      "url": "https://www.cityam.com/rio-tinto-shares-jump-amid-copper-drive/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T11:07:45Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Rio Tinto announced a £9 billion portfolio restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rio Tinto announced a £9 billion portfolio restructuring.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rio Tinto",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "mega",
@@ -344895,9 +344895,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 87541,
-    "news_picked_today": 1708,
-    "news_dropped_today": 14374
+    "news_seen_today": 88450,
+    "news_picked_today": 1737,
+    "news_dropped_today": 14441
   },
   "book_momentum": {
     "live_count": 8,
