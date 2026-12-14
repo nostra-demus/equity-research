@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T00:51:39Z",
+  "generated_at": "2026-12-14T00:56:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-008",
@@ -1282,6 +1282,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-071",
+      "headline": "[증시 흐름] 외국인, 삼성전자·SK하이닉스 4조3천억원 순매도…美 반도체주 반등 속 한국 증시 중대 분수령",
+      "headline_en": "[Stock Market Trend] Foreigners net sell 4.3 trillion won of Samsung Electronics and SK Hynix... A major turning point for the Korean stock market amid the rebound of US semiconductor stocks",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283605",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T00:34:38Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Foreign investors net sold 4.3 trillion KRW of Samsung Electronics and SK Hynix, indicating significant capital outflow from major Korean semiconductor firms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Foreign investors net sold 4.3 trillion KRW of Samsung Electronics and SK Hynix, indicating significant capital outflow from major Korean semiconductor firms.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "SK Hynix",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-063",
       "headline": "USTR Raises Concerns Over Korean Auto and Chip Supply Chains",
       "headline_en": null,
@@ -1902,50 +1956,6 @@
         "macro_sector"
       ],
       "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-056",
-      "headline": "India clears 1 million litres of Scotch whisky shipments after tariff truce with UK",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/india-clears-1-million-litres-of-scotch-whisky-shipments-after-tariff-truce-with-uk/article71812599.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T00:26:50Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "The clearance of 1 million litres of Scotch whisky shipments following a tariff truce represents a positive regulatory development for the imported spirits sector in India.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "The clearance of 1 million litres of Scotch whisky shipments following a tariff truce represents a positive regulatory development for the imported spirits sector in India.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "commercial"
-      ],
-      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -344373,9 +344383,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 223,
-    "news_picked_today": 71,
-    "news_dropped_today": 152
+    "news_seen_today": 240,
+    "news_picked_today": 73,
+    "news_dropped_today": 167
   },
   "book_momentum": {
     "live_count": 8,
