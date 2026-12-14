@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T16:53:41Z",
+  "generated_at": "2026-12-14T16:57:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-685",
@@ -444,6 +444,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-819",
+      "headline": "Nissan invests $1.4B in U.S.-made hybrids, next-gen SUVs",
+      "headline_en": null,
+      "url": "https://www.manufacturingdive.com/news/nissan-invests-14b-in-us-made-hybrids-next-gen-suvs/877123/",
+      "source_name": "Manufacturing Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T16:17:28Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Nissan is investing $1.4 billion in US manufacturing for hybrids and SUVs, a significant capacity expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nissan is investing $1.4 billion in US manufacturing for hybrids and SUVs, a significant capacity expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nissan",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-796",
       "headline": "TAT Technologies Ltd. Subsidiary Enters Agreement to Acquire TurbineAero's APU MRO Business for $264 million",
       "headline_en": null,
@@ -488,6 +537,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-831",
+      "headline": "Saudis Ink Final Step Toward Massive F-35 Contract With Lockheed",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-14/saudis-ink-final-step-toward-massive-f-35-contract-with-lockheed",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T15:53:29Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Finalization of a massive F-35 contract is a major revenue event for Lockheed Martin.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Finalization of a massive F-35 contract is a major revenue event for Lockheed Martin.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lockheed Martin",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1877,104 +1975,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-515",
-      "headline": "KPI Green Energy arm to invest ₹5,000 crore in 20 GWh battery park in Gujarat, 2,500 direct jobs expected",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stocks/kpi-green-energy-arm-invest-rs-5000-crore-20-gwh-battery-park-gujarat-20054176.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T10:17:08Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "KPI Green Energy subsidiary plans a major ₹5,000 crore investment in a 20 GWh battery park.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "KPI Green Energy subsidiary plans a major ₹5,000 crore investment in a 20 GWh battery park.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KPI Green Energy",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-533",
-      "headline": "Evergrande Auto delisted from Hong Kong stock exchange after over 99% of market value wiped out",
-      "headline_en": null,
-      "url": "https://cnevpost.com/2026/12/14/evergrande-auto-officially-delists-from-hkex/",
-      "source_name": "CnEVPost",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T10:12:25Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Evergrande Auto has been delisted following a 99% wipeout of market value, representing a total loss of equity value.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Evergrande Auto has been delisted following a 99% wipeout of market value, representing a total loss of equity value.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Evergrande Auto",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344891,9 +344891,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 86323,
-    "news_picked_today": 1614,
-    "news_dropped_today": 14180
+    "news_seen_today": 86841,
+    "news_picked_today": 1643,
+    "news_dropped_today": 14223
   },
   "book_momentum": {
     "live_count": 8,
