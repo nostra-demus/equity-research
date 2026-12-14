@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T15:54:23Z",
+  "generated_at": "2026-12-14T16:03:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-685",
@@ -436,6 +436,56 @@
           "name": "First Capital Group",
           "ticker": "01269",
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-745",
+      "headline": "Capricor CEO Linda Marbn Resigns, Company To Cut Workforce By 45%",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/capricor-ceo-linda-marbn-resigns-company-cut-workforce-45",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T15:13:11Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Capricor announced the resignation of its CEO and a 45% workforce reduction, signaling significant operational distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Capricor announced the resignation of its CEO and a 45% workforce reduction, signaling significant operational distress.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "executive_exit",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capricor Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1922,55 +1972,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-458",
-      "headline": "Bombay High Court dismisses Skoda Volkswagen’s plea against ₹11,526-crore customs demand",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/bombay-high-court-dismisses-skoda-volkswagens-plea-against-11526-crore-customs-demand/article71813303.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T09:23:53Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "The Bombay High Court dismissed Skoda Volkswagen's plea against a massive ₹11,526-crore customs demand, creating a significant financial liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The Bombay High Court dismissed Skoda Volkswagen's plea against a massive ₹11,526-crore customs demand, creating a significant financial liability.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Skoda Volkswagen",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -344887,9 +344888,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 78708,
-    "news_picked_today": 1489,
-    "news_dropped_today": 13489
+    "news_seen_today": 79737,
+    "news_picked_today": 1502,
+    "news_dropped_today": 13596
   },
   "book_momentum": {
     "live_count": 8,
