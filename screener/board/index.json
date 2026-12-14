@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T18:10:10Z",
+  "generated_at": "2026-12-14T18:13:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-908",
@@ -1544,6 +1544,153 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261214-943",
+      "headline": "Volkswagen loses Indian court fight over record $1.2 billion tax bill",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/volkswagen-loses-indian-court-fight-over-record-12-billion-tax-bill",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T13:12:18Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Volkswagen lost a court case regarding a $1.2 billion tax bill, representing a significant financial hit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Volkswagen lost a court case regarding a $1.2 billion tax bill, representing a significant financial hit.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volkswagen",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-950",
+      "headline": "Bombay HC Rejects Skoda Volkswagen’s Plea Against ₹12,000 Crore Customs Demand, Grants Six Weeks To Approach Supreme Court",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/mumbai/bombay-hc-rejects-skoda-volkswagens-plea-against-12000-crore-customs-demand-grants-six-weeks-to-approach-supreme-court",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T13:02:04Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "The Bombay High Court rejected Skoda Volkswagen's plea against a ₹12,000 crore customs demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The Bombay High Court rejected Skoda Volkswagen's plea against a ₹12,000 crore customs demand.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Skoda Volkswagen",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-949",
+      "headline": "BP agrees to sell its North Sea operations for US$3.6 billion",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/bp-agrees-sell-its-north-sea-operations-us3-6-billion",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T12:59:33Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "BP agreed to sell its North Sea operations for US$3.6 billion, a significant divestment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BP agreed to sell its North Sea operations for US$3.6 billion, a significant divestment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261214-714",
       "headline": "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes",
       "headline_en": null,
@@ -1838,158 +1985,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-616",
-      "headline": "Blackstone to purchase four buildings at Amazon’s JAN campus in Mississippi for $1.42bn",
-      "headline_en": null,
-      "url": "https://www.datacenterdynamics.com/en/news/blackstone-to-purchase-four-buildings-at-amazons-jan-campus-in-mississippi-for-142bn/",
-      "source_name": "DataCenterDynamics",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:15:34Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Blackstone is acquiring four data center buildings at an Amazon campus for $1.42 billion, a significant real estate transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Blackstone is acquiring four data center buildings at an Amazon campus for $1.42 billion, a significant real estate transaction.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Blackstone",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Amazon",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-622",
-      "headline": "Volkswagen's Skoda India Unit Reportedly Loses $1.4 Bln Customs Duty Case",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/volkswagens-skoda-india-unit-reportedly-loses-14-bln-customs-duty-case",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:13:36Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "Skoda India reportedly lost a $1.4 billion customs duty case, a significant financial liability.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Skoda India reportedly lost a $1.4 billion customs duty case, a significant financial liability.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Skoda",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-621",
-      "headline": "BP agrees to $3.6 billion deal to exit North Sea production after more than 60 years",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/14/bp-oil-gas-deal-north-sea-production.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T12:13:32Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "BP is exiting North Sea production in a $3.6 billion deal, representing a significant shift in its asset portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BP is exiting North Sea production in a $3.6 billion deal, representing a significant shift in its asset portfolio.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BP",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -302531,78 +302526,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8c8824be4bf4",
-      "idea_version": "IDEAV-1b79124308c43462",
-      "idea_version_started_at": "2026-12-13T06:22:34Z",
-      "ticker": "ADANIGREEN",
-      "company": "Adani Green Energy",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Maharashtra government has ordered a probe into the Tarali project proposal due to alleged rule violations, creating significant regulatory and operational uncertainty for the company's project pipeline.",
-      "why_now": "The order was issued on 2026-12-13, immediately initiating a formal investigation into the company's compliance.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-aa33c8c13e91"
-      ],
-      "primary_source_event_id": "EVT-aa33c8c13e91",
-      "source_headlines": [
-        "Fadnavis orders probe into Adani Green’s Tarali project proposal, says company violated rules"
-      ],
-      "source_headline": "Fadnavis orders probe into Adani Green’s Tarali project proposal, says company violated rules",
-      "source_url": "https://www.thehindubusinessline.com/news/fadnavis-orders-probe-into-adani-greens-tarali-project-proposal-says-company-violated-rules/article71810113.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-13T06:11:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T06:22:34Z",
-      "updated_at": "2026-12-13T06:22:34Z",
-      "decay_at": "2026-12-14T18:11:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-35eec4f979bc",
       "idea_version": "IDEAV-e79edb196a785d63",
       "idea_version_started_at": "2026-12-14T00:57:54Z",
@@ -306634,6 +306557,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-8c8824be4bf4",
+      "idea_version": "IDEAV-1b79124308c43462",
+      "idea_version_started_at": "2026-12-13T06:22:34Z",
+      "ticker": "ADANIGREEN",
+      "company": "Adani Green Energy",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Maharashtra government has ordered a probe into the Tarali project proposal due to alleged rule violations, creating significant regulatory and operational uncertainty for the company's project pipeline.",
+      "why_now": "The order was issued on 2026-12-13, immediately initiating a formal investigation into the company's compliance.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-aa33c8c13e91"
+      ],
+      "primary_source_event_id": "EVT-aa33c8c13e91",
+      "source_headlines": [
+        "Fadnavis orders probe into Adani Green’s Tarali project proposal, says company violated rules"
+      ],
+      "source_headline": "Fadnavis orders probe into Adani Green’s Tarali project proposal, says company violated rules",
+      "source_url": "https://www.thehindubusinessline.com/news/fadnavis-orders-probe-into-adani-greens-tarali-project-proposal-says-company-violated-rules/article71810113.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-13T06:11:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T06:22:34Z",
+      "updated_at": "2026-12-13T06:22:34Z",
+      "decay_at": "2026-12-14T18:11:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-dc9bf3957802",
       "idea_version": "IDEAV-ceb3222a64379684",
       "idea_version_started_at": "2026-12-12T08:41:53Z",
@@ -307656,9 +307651,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
+    "total_count": 567,
     "shown_count": 500,
-    "hidden_count": 66,
+    "hidden_count": 67,
     "side_counts": {
       "long": {
         "total_count": 289,
@@ -307666,9 +307661,9 @@
         "hidden_count": 39
       },
       "short": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       }
     },
     "retention": {
@@ -307687,6 +307682,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8c8824be4bf4",
+        "idea_version": "IDEAV-1b79124308c43462",
+        "idea_version_started_at": "2026-12-13T06:22:34Z",
+        "ticker": "ADANIGREEN",
+        "company": "Adani Green Energy",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The Maharashtra government has ordered a probe into the Tarali project proposal due to alleged rule violations, creating significant regulatory and operational uncertainty for the company's project pipeline.",
+        "why_now": "The order was issued on 2026-12-13, immediately initiating a formal investigation into the company's compliance.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-aa33c8c13e91"
+        ],
+        "primary_source_event_id": "EVT-aa33c8c13e91",
+        "source_headlines": [
+          "Fadnavis orders probe into Adani Green’s Tarali project proposal, says company violated rules"
+        ],
+        "source_headline": "Fadnavis orders probe into Adani Green’s Tarali project proposal, says company violated rules",
+        "source_url": "https://www.thehindubusinessline.com/news/fadnavis-orders-probe-into-adani-greens-tarali-project-proposal-says-company-violated-rules/article71810113.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 89,
+        "newest_source_at": "2026-12-13T06:11:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T06:22:34Z",
+        "updated_at": "2026-12-13T06:22:34Z",
+        "decay_at": "2026-12-14T18:11:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T18:11:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-5661204da8fd",
         "idea_version": "IDEAV-74dae9c0d0fd99d7",
@@ -344806,87 +344876,12 @@
         "archived_at": "2026-11-26T06:44:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-97980858e223",
-        "idea_version": "IDEAV-0635205beb06f0ce",
-        "idea_version_started_at": "2026-11-23T03:45:00Z",
-        "ticker": "BYD",
-        "company": "BYD Company",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "An EU court injunction barring BYD's SUV from the European market over Land Rover design copying directly blocks expansion and revenue growth in a crucial high-margin export market.",
-        "why_now": "The European court ruling was reported on November 23, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9b18b714fed7"
-        ],
-        "primary_source_event_id": "EVT-9b18b714fed7",
-        "source_headlines": [
-          "BYD hit after court bars SUV from EU over Land Rover design copy"
-        ],
-        "source_headline": "BYD hit after court bars SUV from EU over Land Rover design copy",
-        "source_url": "https://www.ft.com/content/aeb7d4c9-393f-4ea3-9465-0bbeb754c614?syn-25a6b1a6=1",
-        "source_name": "Financial Times",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-23T02:48:12Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-23T03:45:00Z",
-        "updated_at": "2026-11-23T03:45:00Z",
-        "decay_at": "2026-11-24T14:48:12Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T06:44:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3272,
-    "live_count": 83,
+    "live_count": 82,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -344905,9 +344900,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 91827,
-    "news_picked_today": 1854,
-    "news_dropped_today": 15044
+    "news_seen_today": 91939,
+    "news_picked_today": 1866,
+    "news_dropped_today": 15080
   },
   "book_momentum": {
     "live_count": 8,
