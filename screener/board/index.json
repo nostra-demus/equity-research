@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:24:58Z",
+  "generated_at": "2026-12-14T10:33:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261214-451",
@@ -292,6 +292,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261214-511",
+      "headline": "Maas Group Says CEO-linked Entity Proposes A$4.25-per-share Takeover Offer; Shares Jump",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/maas-group-says-ceo-linked-entity-proposes-425-share-takeover-offer-shares-jump",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T09:54:01Z",
+      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
+      "prelim_note": "Maas Group received a takeover offer of A$4.25 per share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Maas Group received a takeover offer of A$4.25 per share.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maas Group",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1935,56 +1984,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261214-301",
-      "headline": "AltaGas Raises Dividend 6%, Approves New Phase of REEF Export Expansion",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/altagas-raises-dividend-6-approves-new-phase-reef-export-expansion",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T06:12:13Z",
-      "sweep_file": "screener/inbox/2026-12-14_sweep.json",
-      "prelim_note": "AltaGas announced a 6% dividend increase and a new phase of its REEF export expansion project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AltaGas announced a 6% dividend increase and a new phase of its REEF export expansion project.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AltaGas",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -298006,76 +298005,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1a38d7aae72f",
-      "idea_version": "IDEAV-825f3cf44093a5b7",
-      "idea_version_started_at": "2026-12-13T00:00:09Z",
-      "ticker": "PEP",
-      "company": "PepsiCo",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Potential forced removal of Chief Executive Officer Ramon Laguarta introduces executive instability, strategic uncertainty, and leadership transition overhead.",
-      "why_now": "WSJ reported active board deliberations regarding the CEO ouster on December 12, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f4b0a6cdaad8"
-      ],
-      "primary_source_event_id": "EVT-f4b0a6cdaad8",
-      "source_headlines": [
-        "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports"
-      ],
-      "source_headline": "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/pepsico-s-board-considering-ousting-ceo-laguarta-wsj-reports",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T22:25:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T22:55:00Z",
-      "updated_at": "2026-12-13T00:00:09Z",
-      "decay_at": "2026-12-14T10:25:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3ea0a3c6193a",
       "idea_version": "IDEAV-6e08e459c5cc15c6",
       "idea_version_started_at": "2026-12-13T18:53:57Z",
@@ -303433,6 +303362,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-1a38d7aae72f",
+      "idea_version": "IDEAV-825f3cf44093a5b7",
+      "idea_version_started_at": "2026-12-13T00:00:09Z",
+      "ticker": "PEP",
+      "company": "PepsiCo",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Potential forced removal of Chief Executive Officer Ramon Laguarta introduces executive instability, strategic uncertainty, and leadership transition overhead.",
+      "why_now": "WSJ reported active board deliberations regarding the CEO ouster on December 12, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f4b0a6cdaad8"
+      ],
+      "primary_source_event_id": "EVT-f4b0a6cdaad8",
+      "source_headlines": [
+        "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports"
+      ],
+      "source_headline": "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/pepsico-s-board-considering-ousting-ceo-laguarta-wsj-reports",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-12T22:25:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T22:55:00Z",
+      "updated_at": "2026-12-13T00:00:09Z",
+      "decay_at": "2026-12-14T10:25:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-36876b9a411b",
       "idea_version": "IDEAV-a11168541ba046ac",
       "idea_version_started_at": "2026-12-13T00:00:09Z",
@@ -306792,9 +306791,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 500,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 282,
@@ -306802,9 +306801,9 @@
         "hidden_count": 32
       },
       "short": {
-        "total_count": 275,
+        "total_count": 276,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 26
       }
     },
     "retention": {
@@ -306823,6 +306822,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-1a38d7aae72f",
+        "idea_version": "IDEAV-825f3cf44093a5b7",
+        "idea_version_started_at": "2026-12-13T00:00:09Z",
+        "ticker": "PEP",
+        "company": "PepsiCo",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Potential forced removal of Chief Executive Officer Ramon Laguarta introduces executive instability, strategic uncertainty, and leadership transition overhead.",
+        "why_now": "WSJ reported active board deliberations regarding the CEO ouster on December 12, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f4b0a6cdaad8"
+        ],
+        "primary_source_event_id": "EVT-f4b0a6cdaad8",
+        "source_headlines": [
+          "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports"
+        ],
+        "source_headline": "PepsiCo’s Board Considering Ousting CEO Laguarta, WSJ Reports",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/pepsico-s-board-considering-ousting-ceo-laguarta-wsj-reports",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-12T22:25:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T22:55:00Z",
+        "updated_at": "2026-12-13T00:00:09Z",
+        "decay_at": "2026-12-14T10:25:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-14T10:25:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d1de4290476d",
         "idea_version": "IDEAV-8d7693e721c3891e",
@@ -343949,86 +344021,12 @@
         "archived_at": "2026-11-26T06:44:51Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-380e22d36d53",
-        "idea_version": "IDEAV-8df049924daf4765",
-        "idea_version_started_at": "2026-11-22T21:58:56Z",
-        "ticker": "IFN",
-        "company": "Infomedia Ltd",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a negative earnings guidance update, signaling a material deterioration in revenue or margin expectations compared to prior market consensus.",
-        "why_now": "The trading update was filed on 2026-11-22, making the impact immediate for the next trading session.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9e4da7a8ed0a"
-        ],
-        "primary_source_event_id": "EVT-9e4da7a8ed0a",
-        "source_headlines": [
-          "IFN: Trading Update and Earnings Guidance [price-sensitive]"
-        ],
-        "source_headline": "IFN: Trading Update and Earnings Guidance [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IFN?key=2924-03164878-2A1712061",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-22T21:48:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-22T21:58:56Z",
-        "updated_at": "2026-11-22T21:58:56Z",
-        "decay_at": "2026-11-24T09:48:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-25T21:50:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3256,
-    "live_count": 81,
+    "live_count": 80,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -344047,9 +344045,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 39104,
-    "news_picked_today": 881,
-    "news_dropped_today": 9914
+    "news_seen_today": 39904,
+    "news_picked_today": 894,
+    "news_dropped_today": 10021
   },
   "book_momentum": {
     "live_count": 8,
