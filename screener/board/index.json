@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-15T15:29:42Z",
+  "generated_at": "2026-12-15T15:42:10Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-726",
+      "headline": "25-NSE - BECTON DICKINSON & CO (0000010795) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/10795/000087666126001013/0000876661-26-001013-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-15T15:02:39Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Form 25-NSE (delisting notification) filed for Becton Dickinson & Co, a mega-cap NYSE-listed company; delisting reason not specified, but form signals material capital-structure or strategic change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Form 25-NSE (delisting notification) filed for Becton Dickinson & Co, a mega-cap NYSE-listed company; delisting reason not specified, but form signals material capital-structure or strategic change.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Becton Dickinson & Co",
+          "ticker": "BDX",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-673",
       "headline": "SCE CM (00606): VERY SUBSTANTIAL ACQUISITION AND CONNECTED TRANSACTION IN RELATION TO ACQUISITION OF ENTIRE ISSUED SHARE CAPITAL OF COMPANIES HOLDING COMMERCIAL PROPERTIES FROM CHINA SCE GROUP AND NOTICE OF EXTRAORDINARY GENERAL MEETING",
@@ -1967,55 +2016,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-313",
-      "headline": "‎Rawasi Albina sukukholders to vote on overdue payment plan on Dec. 17",
-      "headline_en": null,
-      "url": "https://www.argaam.com/en/article/articledetail/id/1961118",
-      "source_name": "Argaam — Main News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T09:12:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Rawasi Albina sukukholders are voting on an overdue payment plan, indicating a potential default or restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rawasi Albina sukukholders are voting on an overdue payment plan, indicating a potential default or restructuring.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rawasi Albina",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346796,9 +346796,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 158061,
-    "news_picked_today": 1424,
-    "news_dropped_today": 14421
+    "news_seen_today": 159961,
+    "news_picked_today": 1443,
+    "news_dropped_today": 14570
   },
   "book_momentum": {
     "live_count": 8,
