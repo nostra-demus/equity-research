@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:43:40Z",
+  "generated_at": "2026-12-15T12:50:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-591",
@@ -546,6 +546,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-613",
+      "headline": "France's Autorité De La Concurrence Fines Meta €275 Million Over Advertising",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/frances-autorite-de-la-concurrence-fines-meta-eu275-million-over-advertising",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T11:33:44Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta Platforms",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-612",
       "headline": "LIV Golf bankruptcy: DeChambeau and Johnson among stars claiming $345m",
       "headline_en": null,
@@ -698,6 +748,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-625",
+      "headline": "Jin Air fined 10.7 bln won for violating seat supply requirement",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261215010800315",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T10:19:28Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Jin Air was fined 10.7 billion won for regulatory violations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Jin Air was fined 10.7 billion won for regulatory violations.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jin Air",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-507",
       "headline": "AstraZeneca to Buy U.S. Obesity Specialist Rhythm for Up to $11.2 Billion",
       "headline_en": null,
@@ -797,6 +896,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-617",
+      "headline": "Meta Fined €275 Million by French Watchdog Over Ad Practices",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-15/meta-fined-275-million-by-french-watchdog-over-ad-verification",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T10:00:44Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta Platforms",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1143,6 +1292,61 @@
           "name": "Pernod Ricard India",
           "ticker": null,
           "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-639",
+      "headline": "Lloyds and Close Brothers shares tumble as FCA ditches £9bn motor finance scheme",
+      "headline_en": null,
+      "url": "https://www.cityam.com/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor-finance-scheme/",
+      "source_name": "City A.M.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T08:58:44Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The removal of a £9bn compensation threat is a major positive for Lloyds and Close Brothers, despite the headline's 'tumble' phrasing which likely refers to volatility or prior pricing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The removal of a £9bn compensation threat is a major positive for Lloyds and Close Brothers, despite the headline's 'tumble' phrasing which likely refers to volatility or prior pricing.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lloyds Banking Group",
+          "ticker": "LLOY",
+          "listing_country": "GB"
+        },
+        {
+          "name": "Close Brothers Group",
+          "ticker": "CBG",
+          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -1819,209 +2023,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-288",
-      "headline": "Oracle Corporation reports fiscal second quarter 2027 financial results and declares quarterly dividends",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/oracle-corporation-reports-fiscal-second-quarter-2027-financial-results-and-declares",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T05:38:35Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Oracle reported fiscal Q2 2027 financial results and declared a quarterly dividend.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Oracle reported fiscal Q2 2027 financial results and declared a quarterly dividend.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-285",
-      "headline": "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/hydro-sees-110-mln-cost-impact-q1-disruptions-alunorte-gas-supply",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T05:06:33Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Hydro expects a $110 million cost impact in Q1 due to gas supply disruptions at Alunorte.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hydro expects a $110 million cost impact in Q1 due to gas supply disruptions at Alunorte.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Norsk Hydro",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-262",
-      "headline": "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/petronet-lng-shares-in-focus-as-qatar-energy-slashes-2027-gas-supplies-force-majeure-continues-amid-hormuz-disruption/articleshow/136746066.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T04:13:02Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Petronet LNG faces supply disruption as Qatar Energy cuts 2027 gas supplies due to Hormuz conflict.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Petronet LNG faces supply disruption as Qatar Energy cuts 2027 gas supplies due to Hormuz conflict.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "operations",
-        "macro_sector"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Petronet LNG",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-256",
-      "headline": "Larsen & Toubro shares in focus as Nvidia acquires 14% stake in AI infra subsidiary for Rs 218.6 crore",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/larsen-toubro-shares-in-focus-as-nvidia-acquires-14-stake-in-ai-infra-subsidiary-for-rs-218-6-crore/articleshow/136745069.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:59:52Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Nvidia acquired a 14% stake in an L&T AI infrastructure subsidiary for Rs 218.6 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia acquired a 14% stake in an L&T AI infrastructure subsidiary for Rs 218.6 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Larsen & Toubro",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347018,9 +347019,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 80118,
-    "news_picked_today": 1195,
-    "news_dropped_today": 11986
+    "news_seen_today": 81742,
+    "news_picked_today": 1233,
+    "news_dropped_today": 12068
   },
   "book_momentum": {
     "live_count": 8,
