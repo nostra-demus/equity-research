@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:00:04Z",
+  "generated_at": "2026-12-15T05:01:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-244",
@@ -300673,6 +300673,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ad4db4a40abd",
+      "idea_version": "IDEAV-a90e85f3256414e6",
+      "idea_version_started_at": "2026-12-15T05:00:27Z",
+      "ticker": "FHB",
+      "company": "First Hawaiian, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition by TriCo Bancshares provides certainty of value and a specific transaction timeline for shareholders as regulatory approvals have been secured.",
+      "why_now": "The companies announced expected closing dates on December 15, 2026, making the arbitrage spread actionable immediately.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e92be6899e36"
+      ],
+      "primary_source_event_id": "EVT-e92be6899e36",
+      "source_headlines": [
+        "TriCo Bancshares And First Hawaiian, Inc. Announce Regulatory Approvals And Expected Closing Date For Acquisition"
+      ],
+      "source_headline": "TriCo Bancshares And First Hawaiian, Inc. Announce Regulatory Approvals And Expected Closing Date For Acquisition",
+      "source_url": "https://www.nasdaq.com/articles/trico-bancshares-and-first-hawaiian-inc-announce-regulatory-approvals-and-expected-closing",
+      "source_name": "Nasdaq",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-15T04:38:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T05:00:27Z",
+      "updated_at": "2026-12-15T05:00:27Z",
+      "decay_at": "2026-12-16T16:38:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3ea0a3c6193a",
       "idea_version": "IDEAV-6e08e459c5cc15c6",
       "idea_version_started_at": "2026-12-13T18:53:57Z",
@@ -308455,78 +308525,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-5cafd3edd0bd",
-      "idea_version": "IDEAV-8525b42b9a1095c2",
-      "idea_version_started_at": "2026-12-12T06:27:10Z",
-      "ticker": "VTY",
-      "company": "Vistry Group",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Shareholder opposition to a £500 million cash call indicates significant dilution concerns and potential governance friction regarding capital allocation.",
-      "why_now": "The shareholder pushback was reported on December 12, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9a15c912fdf2"
-      ],
-      "primary_source_event_id": "EVT-9a15c912fdf2",
-      "source_headlines": [
-        "Vistry shareholders balk at housebuilder’s £500mn cash call"
-      ],
-      "source_headline": "Vistry shareholders balk at housebuilder’s £500mn cash call",
-      "source_url": "https://www.ft.com/content/edff627c-f6c5-44bb-9bd1-9abda7748310?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-12T05:00:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T06:27:10Z",
-      "updated_at": "2026-12-12T06:27:10Z",
-      "decay_at": "2026-12-13T17:00:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-839f0c1525a6",
       "idea_version": "IDEAV-135aec1760b82e12",
       "idea_version_started_at": "2026-12-12T07:11:24Z",
@@ -310123,9 +310121,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 568,
+    "total_count": 567,
     "shown_count": 500,
-    "hidden_count": 68,
+    "hidden_count": 67,
     "side_counts": {
       "long": {
         "total_count": 299,
@@ -310133,23 +310131,23 @@
         "hidden_count": 49
       },
       "short": {
-        "total_count": 270,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 19
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2649,
-      "oldest_retained_at": "2026-11-24T01:30:00Z",
+      "evicted_count": 2650,
+      "oldest_retained_at": "2026-11-24T02:17:25Z",
       "side_counts": {
         "long": {
           "evicted_count": 1648,
           "oldest_retained_at": "2026-11-28T13:31:00Z"
         },
         "short": {
-          "evicted_count": 1004,
-          "oldest_retained_at": "2026-11-24T01:30:00Z"
+          "evicted_count": 1005,
+          "oldest_retained_at": "2026-11-24T02:17:25Z"
         }
       }
     },
@@ -315268,8 +315266,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T17:00:37Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T05:00:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -347349,8 +347347,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3305,
-    "live_count": 87,
+    "surfaced_total": 3306,
+    "live_count": 88,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
