@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:19:50Z",
+  "generated_at": "2026-12-15T16:33:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-726",
@@ -884,6 +884,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-730",
+      "headline": "Cencora completes acquisition of EyeSouth for $900M",
+      "headline_en": null,
+      "url": "https://www.healthcaredive.com/news/cencora-completes-acquisition-of-eyesouth-for-900m/877365/",
+      "source_name": "Healthcare Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T15:43:28Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Cencora completed the acquisition of EyeSouth for $900 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cencora completed the acquisition of EyeSouth for $900 million.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cencora",
+          "ticker": "COR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1962,60 +2011,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-510",
-      "headline": "AstraZeneca to buy US obesity drug maker Rhythm for over $10 billion",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/astrazeneca-buy-us-obesity-drug-maker-rhythm-over-10-billion",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T09:44:44Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca is acquiring Rhythm for over $10 billion to enter the obesity drug market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is acquiring Rhythm for over $10 billion to enter the obesity drug market.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346871,9 +346866,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 168873,
-    "news_picked_today": 1497,
-    "news_dropped_today": 15140
+    "news_seen_today": 170601,
+    "news_picked_today": 1514,
+    "news_dropped_today": 15339
   },
   "book_momentum": {
     "live_count": 8,
