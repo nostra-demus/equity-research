@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:29:03Z",
+  "generated_at": "2026-12-15T17:35:16Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1191,6 +1191,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-784",
+      "headline": "Pfizer issues soft 2027 forecast, expecting $5 billion hit from patent expirations",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T15:45:20Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Pfizer issues 2027 guidance warning of $5 billion revenue hit from patent expirations; quantified forward headwind on mega-cap pharmaceutical.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pfizer issues 2027 guidance warning of $5 billion revenue hit from patent expirations; quantified forward headwind on mega-cap pharmaceutical.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 9,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pfizer",
+          "ticker": "PFE",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-730",
       "headline": "Cencora completes acquisition of EyeSouth for $900M",
       "headline_en": null,
@@ -1952,60 +2001,6 @@
       "companies": [
         {
           "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-525",
-      "headline": "AstraZeneca Charges Obesity Drug Race With $10 Billion Deal To Acquire Rhythm Pharmaceuticals",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/m-a/26/12/64151068/astrazeneca-charges-obesity-drug-race-with-10-billion-deal-to-acquire-rhythm-pharmaceuticals",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T10:21:14Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca is acquiring Rhythm Pharmaceuticals for $10 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for $10 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
           "ticker": null,
           "listing_country": "US"
         }
@@ -346935,9 +346930,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 188682,
-    "news_picked_today": 1645,
-    "news_dropped_today": 15880
+    "news_seen_today": 191032,
+    "news_picked_today": 1674,
+    "news_dropped_today": 15971
   },
   "book_momentum": {
     "live_count": 8,
