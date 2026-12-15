@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:18:16Z",
+  "generated_at": "2026-12-15T05:36:07Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-244",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-285",
+      "headline": "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hydro-sees-110-mln-cost-impact-q1-disruptions-alunorte-gas-supply",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T05:06:33Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Hydro expects a $110 million cost impact in Q1 due to gas supply disruptions at Alunorte.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hydro expects a $110 million cost impact in Q1 due to gas supply disruptions at Alunorte.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Norsk Hydro",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1625,6 +1674,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-279",
+      "headline": "Morgan Stanley cuts PI Industries' target price by 47%, its second bearish call after BofA. What's behind it?",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/morgan-stanley-cuts-pi-industries-target-price-by-47-its-second-bearish-call-after-bofa-whats-behind-it/articleshow/136746967.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T05:09:38Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Morgan Stanley cut the target price for PI Industries by 47%.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Morgan Stanley cut the target price for PI Industries by 47%.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PI Industries",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-265",
       "headline": "First Hawaiian, Inc. and TriCo Bancshares Announce Regulatory Approvals and Expected Closing Date for Acquisition",
       "headline_en": null,
@@ -1788,6 +1886,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-278",
+      "headline": "ixigo-Yatra Deal Explained: How ₹1,408-cr acquisition is structured, what shareholders should know; check stock impact",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/ixigo-yatra-deal-explained-how-rs-1-408-cr-acquisition-is-structured-what-shareholders-should-know-check-stock-impact-11797310895501.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T05:25:45Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Le Travenues Technology (ixigo) announced a ₹1,408 crore acquisition of Yatra.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Le Travenues Technology (ixigo) announced a ₹1,408 crore acquisition of Yatra.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ixigo",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Yatra",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-206",
       "headline": "In August, Oracle Was the Smallest AI Spender. It Just Doubled the Spending Pace.",
       "headline_en": null,
@@ -1882,153 +2034,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-076",
-      "headline": "SK Hynix to build semiconductor facility in Japan: Report",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/sk-hynix-to-build-semiconductor-facility-in-japan-report",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:54:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "SK Hynix is planning a new semiconductor facility in Japan, representing a major capital expenditure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "SK Hynix is planning a new semiconductor facility in Japan, representing a major capital expenditure.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK Hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-052",
-      "headline": "SciSparc Ltd. Signs Non-Binding LOI to Acquire Approximately 52% of AI-Powered Drone Command-and-Control Company",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/scisparc-ltd-signs-non-binding-loi-acquire-approximately-52-ai-powered-drone-command-and",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:39:14Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "SciSparc signed a non-binding LOI to acquire a 52% stake in a drone company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "SciSparc signed a non-binding LOI to acquire a 52% stake in a drone company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SciSparc Ltd.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-120",
-      "headline": "TIAN CHENG HLDG (02110): (I) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) SHARE HELD AT THE CLOSE OF BUSINESS ON THE RECORD DATE ON A BEST EFFORT UNDERWRITTEN BASIS; AND (II) NOTICE OF EXTRAORDINARY GENERAL MEETING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121401443.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-15T01:25:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "The company announced a rights issue on a best-effort basis, which is dilutive to existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "The company announced a rights issue on a best-effort basis, which is dilutive to existing shareholders.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TIAN CHENG HLDG",
-          "ticker": "02110",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303910,78 +303915,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-23cddb317624",
-      "idea_version": "IDEAV-5a698bcdb6b8af8f",
-      "idea_version_started_at": "2026-12-13T17:38:55Z",
-      "ticker": "MIND",
-      "company": "Mind Gym",
-      "exchange": "LSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is facing a critical liquidity crisis following a failed takeover bid and a reported cash shortage that threatens its operational viability.",
-      "why_now": "The stock is currently slumping as the market reacts to the immediate distress signal of the failed bid and funding gap reported on December 13.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-740895aef704"
-      ],
-      "primary_source_event_id": "EVT-740895aef704",
-      "source_headlines": [
-        "AIM weekly movers: Mind Gym slumps after no bid and cash shortage"
-      ],
-      "source_headline": "AIM weekly movers: Mind Gym slumps after no bid and cash shortage",
-      "source_url": "https://ukinvestormagazine.co.uk/aim-weekly-movers-mind-gym-slumps-after-no-bid-and-cash-shortage/",
-      "source_name": "UK Investor Magazine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T17:31:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T17:38:55Z",
-      "updated_at": "2026-12-13T17:38:55Z",
-      "decay_at": "2026-12-15T05:31:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0eb2da777cb1",
       "idea_version": "IDEAV-1ae95a818c46f038",
       "idea_version_started_at": "2026-12-13T23:40:57Z",
@@ -307516,6 +307449,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-23cddb317624",
+      "idea_version": "IDEAV-5a698bcdb6b8af8f",
+      "idea_version_started_at": "2026-12-13T17:38:55Z",
+      "ticker": "MIND",
+      "company": "Mind Gym",
+      "exchange": "LSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is facing a critical liquidity crisis following a failed takeover bid and a reported cash shortage that threatens its operational viability.",
+      "why_now": "The stock is currently slumping as the market reacts to the immediate distress signal of the failed bid and funding gap reported on December 13.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-740895aef704"
+      ],
+      "primary_source_event_id": "EVT-740895aef704",
+      "source_headlines": [
+        "AIM weekly movers: Mind Gym slumps after no bid and cash shortage"
+      ],
+      "source_headline": "AIM weekly movers: Mind Gym slumps after no bid and cash shortage",
+      "source_url": "https://ukinvestormagazine.co.uk/aim-weekly-movers-mind-gym-slumps-after-no-bid-and-cash-shortage/",
+      "source_name": "UK Investor Magazine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T17:31:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T17:38:55Z",
+      "updated_at": "2026-12-13T17:38:55Z",
+      "decay_at": "2026-12-15T05:31:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-9b67bed9ea6a",
       "idea_version": "IDEAV-a27fc4f871b3d0b9",
       "idea_version_started_at": "2026-12-13T11:03:50Z",
@@ -310051,9 +310056,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
+    "total_count": 567,
     "shown_count": 500,
-    "hidden_count": 66,
+    "hidden_count": 67,
     "side_counts": {
       "long": {
         "total_count": 298,
@@ -310061,9 +310066,9 @@
         "hidden_count": 48
       },
       "short": {
-        "total_count": 269,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 20
       }
     },
     "retention": {
@@ -310082,6 +310087,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-23cddb317624",
+        "idea_version": "IDEAV-5a698bcdb6b8af8f",
+        "idea_version_started_at": "2026-12-13T17:38:55Z",
+        "ticker": "MIND",
+        "company": "Mind Gym",
+        "exchange": "LSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is facing a critical liquidity crisis following a failed takeover bid and a reported cash shortage that threatens its operational viability.",
+        "why_now": "The stock is currently slumping as the market reacts to the immediate distress signal of the failed bid and funding gap reported on December 13.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-740895aef704"
+        ],
+        "primary_source_event_id": "EVT-740895aef704",
+        "source_headlines": [
+          "AIM weekly movers: Mind Gym slumps after no bid and cash shortage"
+        ],
+        "source_headline": "AIM weekly movers: Mind Gym slumps after no bid and cash shortage",
+        "source_url": "https://ukinvestormagazine.co.uk/aim-weekly-movers-mind-gym-slumps-after-no-bid-and-cash-shortage/",
+        "source_name": "UK Investor Magazine",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T17:31:09Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T17:38:55Z",
+        "updated_at": "2026-12-13T17:38:55Z",
+        "decay_at": "2026-12-15T05:31:09Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T05:31:09Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-bb6c79ef8ffe",
         "idea_version": "IDEAV-a98ada64569ea0f6",
@@ -347199,86 +347279,12 @@
         "archived_at": "2026-11-27T12:02:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-724d6a35e979",
-        "idea_version": "IDEAV-12c8e0d1152b5f47",
-        "idea_version_started_at": "2026-11-24T19:36:03Z",
-        "ticker": "01756",
-        "company": "China Science & Education Industry",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, indicating deteriorating financial performance and potential margin compression.",
-        "why_now": "The filing was released on 2026-11-24, signaling immediate downward pressure on earnings expectations.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-08b6be7f8c78"
-        ],
-        "primary_source_event_id": "EVT-08b6be7f8c78",
-        "source_headlines": [
-          "CHI SCI&EDU IND (01756): PROFIT WARNING"
-        ],
-        "source_headline": "CHI SCI&EDU IND (01756): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400805.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-24T10:15:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-24T19:36:03Z",
-        "updated_at": "2026-11-24T19:36:03Z",
-        "decay_at": "2026-11-25T22:15:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-27T12:02:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3306,
-    "live_count": 88,
+    "live_count": 87,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347297,9 +347303,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2252,
-    "news_picked_today": 466,
-    "news_dropped_today": 1786
+    "news_seen_today": 2350,
+    "news_picked_today": 497,
+    "news_dropped_today": 1853
   },
   "book_momentum": {
     "live_count": 8,
