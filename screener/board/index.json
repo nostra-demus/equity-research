@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:43:22Z",
+  "generated_at": "2026-12-15T20:52:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1086,6 +1086,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-900",
+      "headline": "Brightspeed files for Chapter 11 bankruptcy, secures $2.5bn restructuring loan",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/brightspeed-files-for-chapter-11-bankruptcy-secures-25bn-loan/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T18:38:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Brightspeed (Lumen subsidiary) files Chapter 11 bankruptcy and secures $2.5bn restructuring facility, a material survival and debt-restructuring event affecting parent company Lumen Technologies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Brightspeed (Lumen subsidiary) files Chapter 11 bankruptcy and secures $2.5bn restructuring facility, a material survival and debt-restructuring event affecting parent company Lumen Technologies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brightspeed",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Lumen Technologies Inc.",
+          "ticker": "LUMN",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-842",
       "headline": "Stellantis Is Idling 9 North American Plants",
       "headline_en": null,
@@ -1943,65 +1997,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-693",
-      "headline": "Armani close to stake sale to L'Oreal, Essilux, valuing group at €5.3 billion, sources say",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/armani-close-to-stake-sale-to-loreal-essilux-valuing-group-at-53-billion-sources-say",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T14:32:56Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Armani is reportedly in talks for a stake sale to L'Oreal and Essilux, valuing the group at €5.3 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Armani is reportedly in talks for a stake sale to L'Oreal and Essilux, valuing the group at €5.3 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Armani",
-          "ticker": null,
-          "listing_country": "IT"
-        },
-        {
-          "name": "L'Oreal",
-          "ticker": null,
-          "listing_country": "FR"
-        },
-        {
-          "name": "EssilorLuxottica",
-          "ticker": null,
-          "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346859,9 +346854,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 223580,
-    "news_picked_today": 2222,
-    "news_dropped_today": 17847
+    "news_seen_today": 224174,
+    "news_picked_today": 2233,
+    "news_dropped_today": 18076
   },
   "book_momentum": {
     "live_count": 8,
