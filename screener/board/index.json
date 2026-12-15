@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-15T00:32:30Z",
+  "generated_at": "2026-12-15T00:41:55Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-045",
+      "headline": "Boeing lands $19.5 billion aircraft deal, but there's a catch",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/boeing-lands-19-5-billion-aircraft-deal-but-theres-a-catch",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Boeing secured a $19.5 billion aircraft deal, representing a significant order intake.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Boeing secured a $19.5 billion aircraft deal, representing a significant order intake.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Boeing",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-027",
       "headline": "SmartNews Drops on Tokyo Debut After Its IPO Cuts 80% Valuation",
@@ -204,80 +253,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261215-033",
-      "headline": "MLG: AVL:AVL Selected as Preferred Proponent for Kalgoorlie VBESS",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MLG?key=2924-03174816_NPS-6A1360603",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-15T00:16:07Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "MLG is reporting on AVL's selection as a preferred proponent, which is a positive commercial development for the project ecosystem.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "MLG is reporting on AVL's selection as a preferred proponent, which is a positive commercial development for the project ecosystem.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "AVL",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-037",
+      "inbox_id": "INB-20261215-050",
       "headline": "Hanwha Ocean, KEPCO E&C to jointly develop floating nuclear power plant",
       "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261215002200320",
-      "source_name": "Yonhap News Agency — All News (English)",
+      "url": "https://www.koreaherald.com/article/10969520",
+      "source_name": "The Korea Herald — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:28:18Z",
+      "found_at": "2026-12-15T00:38:52Z",
       "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Hanwha Ocean and KEPCO E&C have entered a partnership to develop floating nuclear power plants, representing a strategic expansion into new energy infrastructure.",
+      "prelim_note": "Hanwha Ocean and KEPCO E&C announced a joint development project for a floating nuclear power plant.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 88,
-      "triage_reason": "Hanwha Ocean and KEPCO E&C have entered a partnership to develop floating nuclear power plants, representing a strategic expansion into new energy infrastructure.",
+      "triage_reason": "Hanwha Ocean and KEPCO E&C announced a joint development project for a floating nuclear power plant.",
       "region": "KR",
       "relevance": "material",
-      "materiality_pre_score": 65,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 65,
+        "materiality": 60,
         "source_tier": 0,
         "scope": 5,
         "event": 6,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "multi_name",
@@ -286,8 +286,7 @@
         "size_bucket": "large"
       },
       "event_types": [
-        "capex",
-        "product"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -352,6 +351,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-046",
+      "headline": "NSE, SAIL likely to enter MSCI India index",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/nse-sail-likely-to-enter-msci-india-index/articleshow/136743367.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:28:24Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "NSE and SAIL are likely to enter the MSCI India index, which typically triggers mechanical buying from passive funds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "NSE and SAIL are likely to enter the MSCI India index, which typically triggers mechanical buying from passive funds.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "index_rebalance",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "index_rebalance"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "National Stock Exchange of India",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Steel Authority of India",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -505,6 +558,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-043",
+      "headline": "Capricor Therapeutics Announces Leadership Transition",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/capricor-therapeutics-announces-leadership-transition",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:08:58Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Capricor Therapeutics announced a leadership transition, which is a material event for a small-cap biotech.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Capricor Therapeutics announced a leadership transition, which is a material event for a small-cap biotech.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capricor Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-038",
+      "headline": "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/capricor-therapeutics-inc-approves-restructuring-plan-involving-workforce-reduction-and",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:08:54Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Capricor Therapeutics announced a restructuring plan involving workforce reductions and lease terminations to cut costs.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Capricor Therapeutics announced a restructuring plan involving workforce reductions and lease terminations to cut costs.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Capricor Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-019",
       "headline": "ARC: Update on Proposed Acquisition of a 25% Interest in Ausbiz",
       "headline_en": null,
@@ -597,6 +748,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-044",
+      "headline": "Corvus Pharmaceuticals Presents Initial Data from Soquelitinib Clinical Trial in Patients with Autoimmune Lymphoproliferative Syndrome (ALPS)",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/corvus-pharmaceuticals-presents-initial-data-soquelitinib-clinical-trial-patients",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:08:56Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Corvus Pharmaceuticals presented initial clinical trial data, which is a key value driver for a clinical-stage biotech.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Corvus Pharmaceuticals presented initial clinical trial data, which is a key value driver for a clinical-stage biotech.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Corvus Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-006",
       "headline": "AMU: Lo Herma Project Scoping Study Presentation",
       "headline_en": null,
@@ -641,6 +841,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-048",
+      "headline": "US, India Sign Trade Deal But Offer Scant Details",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-15/us-india-sign-trade-deal-but-offer-scant-details-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:30:49Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The US and India signed a trade deal, which has broad implications for bilateral economic relations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "The US and India signed a trade deal, which has broad implications for bilateral economic relations.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -831,6 +1074,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-041",
+      "headline": "IFT: IFTHC Infrastructure Bonds Annual Coupon Rate Reset",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IFT?key=2924-03174822-2A1717028",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T00:28:57Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Routine annual coupon rate reset for infrastructure bonds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 73,
+      "triage_reason": "Routine annual coupon rate reset for infrastructure bonds.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Infratil",
+          "ticker": "IFT",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1167,6 +1459,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-040",
+      "headline": "CTW: Technical Issue No Markets for a Number of CitiWarrants",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.CTW?key=2924-03174824-2A1717029",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T00:31:07Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Technical issue affecting trading of CitiWarrants.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "Technical issue affecting trading of CitiWarrants.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CitiWarrants",
+          "ticker": "CTW",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-008",
       "headline": "PRF Technologies’ LayerBio Doses First Patient in Phase 2 Clinical Trial of OcuRing™-K",
       "headline_en": null,
@@ -1314,6 +1655,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-039",
+      "headline": "ANT: Investor Presentation",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ANT?key=2924-03174826-6A1360606",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T00:34:52Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Routine investor presentation filing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "Routine investor presentation filing.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Antipa Minerals",
+          "ticker": "ANT",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-035",
       "headline": "US Congress passes bill to lift ban on supersonic air travel",
       "headline_en": null,
@@ -1350,6 +1740,49 @@
         "regulatory"
       ],
       "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-049",
+      "headline": "Japan updates guidelines for skilled foreign workers amid shortages",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0na/021000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:30:08Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Japan updated guidelines for foreign workers to address labor shortages, impacting the broader labor market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "Japan updated guidelines for foreign workers to address labor shortages, impacting the broader labor market.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -1486,288 +1919,6 @@
         "regulatory"
       ],
       "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-004",
-      "headline": "Palo Alto Networks CEO says the ‘genie’s out of the bottle’ as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
-      "headline_en": null,
-      "url": "https://fortune.com/2026/12/14/palo-alto-networks-ceo-nikesh-arora-ai-powered-cyberattacks-hackers-cybersecurity-incident-responders-80-hour-workweeks-genie-out-of-the-bottle/",
-      "source_name": "Fortune",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T23:22:46Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "CEO commentary on the increasing intensity and volume of AI-powered cyberattacks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 55,
-      "triage_reason": "CEO commentary on the increasing intensity and volume of AI-powered cyberattacks.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Palo Alto Networks",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-002",
-      "headline": "IRSA Inversiones y Representaciones Sociedad Anónima reports share acquisition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/irsa-inversiones-y-representaciones-sociedad-anonima-reports-share-acquisition-1",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-14T23:39:27Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Routine share acquisition filing by IRSA Inversiones y Representaciones.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 54,
-      "triage_reason": "Routine share acquisition filing by IRSA Inversiones y Representaciones.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "insider_transaction",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "insider_transaction"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IRSA Inversiones y Representaciones",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-015",
-      "headline": "The New Fast-Food War: McDonald’s vs. Its Own Franchisees",
-      "headline_en": null,
-      "url": "https://www.wsj.com/articles/mcdonalds-franchise-investments-meals-11948581?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Internal friction between McDonald's and its franchisees represents an operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 53,
-      "triage_reason": "Internal friction between McDonald's and its franchisees represents an operational risk.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "McDonald's",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-018",
-      "headline": "Hard sell: Waldorf Astoria Beijing remains unsold after almost 2 years on market",
-      "headline_en": null,
-      "url": "https://www.scmp.com/business/article/3378039/hard-sell-waldorf-astoria-beijing-remains-unsold-after-almost-two-years-market",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:00:13Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "The Waldorf Astoria Beijing remains unsold after two years, indicating liquidity issues for the asset.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 51,
-      "triage_reason": "The Waldorf Astoria Beijing remains unsold after two years, indicating liquidity issues for the asset.",
-      "region": "CN",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Waldorf Astoria Beijing",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-025",
-      "headline": "Oil Trades Near Four-Month Low as Glut Outweighs Hormuz Risks",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/oil-trades-near-four-month-low-as-glut-outweighs-hormuz-risks-11797293446467.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:10:46Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Oil prices trading near a four-month low due to supply glut concerns impacts energy sector margins and global macro sentiment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 48,
-      "triage_reason": "Oil prices trading near a four-month low due to supply glut concerns impacts energy sector margins and global macro sentiment.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-034",
-      "headline": "Iran war live: Rezaei threatens to hit ‘any location’ used for US attacks",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/15/iran-war-live-rezaei-threatens-to-hit-any-location-used-for-us-attacks?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-15T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Geopolitical escalation in the Middle East with threats of military action against US targets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Geopolitical escalation in the Middle East with threats of military action against US targets.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -299362,76 +299513,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-34217d5fb6a3",
-      "idea_version": "IDEAV-9ab52a070c9c56dd",
-      "idea_version_started_at": "2026-12-13T12:46:45Z",
-      "ticker": "RYTM",
-      "company": "Rhythm Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AstraZeneca is reportedly in advanced talks to acquire the company for $10 billion, representing a significant premium over its current market capitalization.",
-      "why_now": "The deal is reported as nearing completion as of December 13, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-086fdaf0ddd0"
-      ],
-      "primary_source_event_id": "EVT-086fdaf0ddd0",
-      "source_headlines": [
-        "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion"
-      ],
-      "source_headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion",
-      "source_url": "https://www.khaleejtimes.com/business/astrazeneca-nears-deal-to-buy-obesity-drugmakerrhythm-for-10-billion",
-      "source_name": "Khaleej Times — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T12:34:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T05:26:51Z",
-      "updated_at": "2026-12-13T12:46:45Z",
-      "decay_at": "2026-12-15T00:34:48Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-9f47945c8197",
       "idea_version": "IDEAV-38ec1d5a002505a9",
       "idea_version_started_at": "2026-12-14T19:22:51Z",
@@ -304008,6 +304089,76 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:28:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-34217d5fb6a3",
+      "idea_version": "IDEAV-9ab52a070c9c56dd",
+      "idea_version_started_at": "2026-12-13T12:46:45Z",
+      "ticker": "RYTM",
+      "company": "Rhythm Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AstraZeneca is reportedly in advanced talks to acquire the company for $10 billion, representing a significant premium over its current market capitalization.",
+      "why_now": "The deal is reported as nearing completion as of December 13, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-086fdaf0ddd0"
+      ],
+      "primary_source_event_id": "EVT-086fdaf0ddd0",
+      "source_headlines": [
+        "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion"
+      ],
+      "source_headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion",
+      "source_url": "https://www.khaleejtimes.com/business/astrazeneca-nears-deal-to-buy-obesity-drugmakerrhythm-for-10-billion",
+      "source_name": "Khaleej Times — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T12:34:48Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T05:26:51Z",
+      "updated_at": "2026-12-13T12:46:45Z",
+      "decay_at": "2026-12-15T00:34:48Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309721,14 +309872,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 580,
+    "total_count": 581,
     "shown_count": 500,
-    "hidden_count": 80,
+    "hidden_count": 81,
     "side_counts": {
       "long": {
-        "total_count": 301,
+        "total_count": 302,
         "shown_count": 250,
-        "hidden_count": 51
+        "hidden_count": 52
       },
       "short": {
         "total_count": 280,
@@ -309752,6 +309903,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-34217d5fb6a3",
+        "idea_version": "IDEAV-9ab52a070c9c56dd",
+        "idea_version_started_at": "2026-12-13T12:46:45Z",
+        "ticker": "RYTM",
+        "company": "Rhythm Pharmaceuticals",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "AstraZeneca is reportedly in advanced talks to acquire the company for $10 billion, representing a significant premium over its current market capitalization.",
+        "why_now": "The deal is reported as nearing completion as of December 13, 2026.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-086fdaf0ddd0"
+        ],
+        "primary_source_event_id": "EVT-086fdaf0ddd0",
+        "source_headlines": [
+          "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion"
+        ],
+        "source_headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion",
+        "source_url": "https://www.khaleejtimes.com/business/astrazeneca-nears-deal-to-buy-obesity-drugmakerrhythm-for-10-billion",
+        "source_name": "Khaleej Times — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T12:34:48Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T05:26:51Z",
+        "updated_at": "2026-12-13T12:46:45Z",
+        "decay_at": "2026-12-15T00:34:48Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T00:34:48Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-34b1c0c0d084",
         "idea_version": "IDEAV-ed23884fd24f6969",
@@ -341814,81 +342038,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-bd6d23f312b2",
-        "idea_version": "IDEAV-340a02a27b9ec879",
-        "idea_version_started_at": "2026-11-29T12:22:22Z",
-        "ticker": "NTPC",
-        "company": "NTPC",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The addition of 4.8 GW of thermal capacity expands the company's asset base and long-term revenue generation capacity in the power sector.",
-        "why_now": "The company confirmed the tender timeline for H1 FY28 on 2026-11-29, providing a concrete catalyst for capacity expansion.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c88c2cc25e44"
-        ],
-        "primary_source_event_id": "EVT-c88c2cc25e44",
-        "source_headlines": [
-          "NTPC plans 4.8 GW of fresh thermal capacity; to float tenders by H1 FY28"
-        ],
-        "source_headline": "NTPC plans 4.8 GW of fresh thermal capacity; to float tenders by H1 FY28",
-        "source_url": "https://www.thehindubusinessline.com/companies/ntpc-plans-48-gw-of-fresh-thermal-capacity-to-float-tenders-by-h1-fy28/article71757405.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-29T12:05:23Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T10:27:18Z",
-        "updated_at": "2026-11-29T12:22:22Z",
-        "decay_at": "2026-12-01T00:05:23Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-02T13:31:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1210b5ac920e",
         "idea_version": "IDEAV-4f175bf6d95aff3f",
         "idea_version_started_at": "2026-11-29T11:47:25Z",
@@ -346956,7 +347105,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3285,
-    "live_count": 73,
+    "live_count": 72,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346966,7 +347115,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6084,
+    "inbox_unconsumed": 6087,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -346975,9 +347124,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 248,
-    "news_picked_today": 37,
-    "news_dropped_today": 211
+    "news_seen_today": 317,
+    "news_picked_today": 50,
+    "news_dropped_today": 267
   },
   "book_momentum": {
     "live_count": 8,
