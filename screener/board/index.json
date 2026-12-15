@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:14:11Z",
+  "generated_at": "2026-12-15T12:22:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-521",
@@ -789,6 +789,56 @@
           "name": "Sportsman's Warehouse Holdings",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-590",
+      "headline": "SpiceJet extends scheduled flight cancellations till December 31 amid financial crisis: Report",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/india/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis-11797327798288.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T09:47:50Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "SpiceJet is extending flight cancellations through year-end due to an ongoing financial crisis.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet is extending flight cancellations through year-end due to an ongoing financial crisis.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1970,55 +2020,6 @@
           "name": "CoreWeave",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-238",
-      "headline": "UltraTech Cement shares gain after announcing ₹13,779 crore Phase V expansion plan",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/ultratech-cement-share-price-13779-crore-phase-v-expansion-plan-capex-timeline-regions-20054522.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:58:14Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "UltraTech Cement announced a major ₹13,779 crore capacity expansion plan, which will significantly impact future production and market share.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "UltraTech Cement announced a major ₹13,779 crore capacity expansion plan, which will significantly impact future production and market share.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UltraTech Cement",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -347016,9 +347017,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 77550,
-    "news_picked_today": 1080,
-    "news_dropped_today": 11549
+    "news_seen_today": 78426,
+    "news_picked_today": 1111,
+    "news_dropped_today": 11638
   },
   "book_momentum": {
     "live_count": 8,
