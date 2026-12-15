@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:08:03Z",
+  "generated_at": "2026-12-15T00:11:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-013",
@@ -296,6 +296,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-014",
+      "headline": "CARSGEN-B (02171): VOLUNTARY ANNOUNCEMENT - UPDATED RESEARCH RESULTS ON CT1190B AND CT071 PRESENTED AT THE 2026 ASH ANNUAL CONGRESS AND UPDATED RESEARCH RESULTS ON CT0596",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500021.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The company released updated clinical research results for its pipeline assets CT1190B, CT071, and CT0596.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "The company released updated clinical research results for its pipeline assets CT1190B, CT071, and CT0596.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CARSGEN-B",
+          "ticker": "02171",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-001",
       "headline": "ABBISKO-B (02256): VOLUNTARY ANNOUNCEMENT - ABBISKO THERAPEUTICS PRESENTS MATURE FOLLOW-UP RESULTS FROM PHASE II STUDY OF PIMICOTINIB IN CGVHD IN AN ORAL PRESENTATION AT ASH 2026",
       "headline_en": null,
@@ -541,6 +590,92 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-016",
+      "headline": "Coalition of 24 states seek to halt federal regulator’s prediction market rule",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/14/24-states-challenge-cftcs-prediction-market-rule.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:06:26Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "A coalition of states is challenging a federal regulatory rule regarding prediction markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "A coalition of states is challenging a federal regulatory rule regarding prediction markets.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-017",
+      "headline": "A small win and a big loss for two-wheeler makers in Centre's new safety push",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/manufacturing/india-abs-rule-for-two-wheelers-11797243042504.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:00:12Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "New government safety regulations present both costs and potential market shifts for Indian two-wheeler manufacturers.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "New government safety regulations present both costs and potential market shifts for Indian two-wheeler manufacturers.",
+      "region": "IN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-004",
       "headline": "Palo Alto Networks CEO says the ‘genie’s out of the bottle’ as AI-powered attacks have his 300-plus cyber incident responders working 80-hour weeks",
       "headline_en": null,
@@ -634,6 +769,104 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-015",
+      "headline": "The New Fast-Food War: McDonald’s vs. Its Own Franchisees",
+      "headline_en": null,
+      "url": "https://www.wsj.com/articles/mcdonalds-franchise-investments-meals-11948581?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Internal friction between McDonald's and its franchisees represents an operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "Internal friction between McDonald's and its franchisees represents an operational risk.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "McDonald's",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-018",
+      "headline": "Hard sell: Waldorf Astoria Beijing remains unsold after almost 2 years on market",
+      "headline_en": null,
+      "url": "https://www.scmp.com/business/article/3378039/hard-sell-waldorf-astoria-beijing-remains-unsold-after-almost-two-years-market",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:00:13Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The Waldorf Astoria Beijing remains unsold after two years, indicating liquidity issues for the asset.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "The Waldorf Astoria Beijing remains unsold after two years, indicating liquidity issues for the asset.",
+      "region": "CN",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Waldorf Astoria Beijing",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -345900,7 +346133,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6060,
+    "inbox_unconsumed": 6065,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -345909,9 +346142,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 102,
-    "news_picked_today": 13,
-    "news_dropped_today": 89
+    "news_seen_today": 150,
+    "news_picked_today": 18,
+    "news_dropped_today": 132
   },
   "book_momentum": {
     "live_count": 8,
