@@ -73,8 +73,10 @@ FC_GOOD = {
     "fired_last_two_periods": False,
     # check BQ (BQ_DATE 2026-12-10) requires a numeric row to name its settling document and definition;
     # carried here for the same reason as the BK fields above — so this control stays PASS after it lands.
+    # check BT requires a company-document-settled row to name the filing deadline its window covers.
     "settles_on": {"document": "Q1 results release", "basis": "derived",
-                   "definition": "EBITDA / Revenue, both as printed in the results release"},
+                   "definition": "EBITDA / Revenue, both as printed in the results release",
+                   "filing_deadline": _NEAR_TERM_DATE},
 }
 # A bare 'beats consensus' with no pinned number anywhere — check AO's core defect.
 FC_BARE_CONSENSUS = {
