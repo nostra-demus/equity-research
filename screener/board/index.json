@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:00:20Z",
+  "generated_at": "2026-12-15T12:05:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-521",
@@ -895,6 +895,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-576",
+      "headline": "HD Hyundai Electric to invest W591.9b amid surging global power demand",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10970423",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T09:02:06Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "HD Hyundai Electric announced a major capital expenditure of W591.9 billion to expand capacity in response to global power demand.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "HD Hyundai Electric announced a major capital expenditure of W591.9 billion to expand capacity in response to global power demand.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HD Hyundai Electric",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1973,60 +2022,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-257",
-      "headline": "ixigo, Yatra Online shares rally up to 10% as ixigo to acquire controlling stake in rival for Rs 1,081 crore",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/stocks/news/ixigo-shares-in-focus-as-firm-set-to-acquire-controlling-stake-in-rival-yatra-online-for-rs-1081-crore-details-here/articleshow/136745729.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:49:34Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "ixigo is acquiring a controlling stake in Yatra Online for Rs 1,081 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ixigo is acquiring a controlling stake in Yatra Online for Rs 1,081 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ixigo",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Yatra Online",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -304344,77 +304339,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-35eec4f979bc",
-      "idea_version": "IDEAV-e79edb196a785d63",
-      "idea_version_started_at": "2026-12-14T00:57:54Z",
-      "ticker": "IMU",
-      "company": "Imugene",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Imugene presented positive Phase 1b study data for its azer-cel treatment at ASH, indicating potential product development progress.",
-      "why_now": "The data was presented on December 14, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5132dd92bbea"
-      ],
-      "primary_source_event_id": "EVT-5132dd92bbea",
-      "source_headlines": [
-        "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]"
-      ],
-      "source_headline": "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IMU?key=2924-03174320-3A708950",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-14T00:04:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:57:54Z",
-      "updated_at": "2026-12-14T00:57:54Z",
-      "decay_at": "2026-12-15T12:04:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e2a2d0a7019a",
       "idea_version": "IDEAV-c189c3cc88f7fda7",
       "idea_version_started_at": "2026-12-15T00:58:50Z",
@@ -309186,6 +309110,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-35eec4f979bc",
+      "idea_version": "IDEAV-e79edb196a785d63",
+      "idea_version_started_at": "2026-12-14T00:57:54Z",
+      "ticker": "IMU",
+      "company": "Imugene",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Imugene presented positive Phase 1b study data for its azer-cel treatment at ASH, indicating potential product development progress.",
+      "why_now": "The data was presented on December 14, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5132dd92bbea"
+      ],
+      "primary_source_event_id": "EVT-5132dd92bbea",
+      "source_headlines": [
+        "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]"
+      ],
+      "source_headline": "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IMU?key=2924-03174320-3A708950",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 88,
+      "newest_source_at": "2026-12-14T00:04:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:57:54Z",
+      "updated_at": "2026-12-14T00:57:54Z",
+      "decay_at": "2026-12-15T12:04:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0ecd9c1748cf",
       "idea_version": "IDEAV-5488bd6909aadd30",
       "idea_version_started_at": "2026-12-13T05:46:14Z",
@@ -309771,14 +309766,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 572,
+    "total_count": 573,
     "shown_count": 500,
-    "hidden_count": 72,
+    "hidden_count": 73,
     "side_counts": {
       "long": {
-        "total_count": 299,
+        "total_count": 300,
         "shown_count": 250,
-        "hidden_count": 49
+        "hidden_count": 50
       },
       "short": {
         "total_count": 273,
@@ -309802,6 +309797,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-35eec4f979bc",
+        "idea_version": "IDEAV-e79edb196a785d63",
+        "idea_version_started_at": "2026-12-14T00:57:54Z",
+        "ticker": "IMU",
+        "company": "Imugene",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Imugene presented positive Phase 1b study data for its azer-cel treatment at ASH, indicating potential product development progress.",
+        "why_now": "The data was presented on December 14, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5132dd92bbea"
+        ],
+        "primary_source_event_id": "EVT-5132dd92bbea",
+        "source_headlines": [
+          "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]"
+        ],
+        "source_headline": "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IMU?key=2924-03174320-3A708950",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 88,
+        "newest_source_at": "2026-12-14T00:04:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T00:57:54Z",
+        "updated_at": "2026-12-14T00:57:54Z",
+        "decay_at": "2026-12-15T12:04:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T12:04:21Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-eedd16af8dba",
         "idea_version": "IDEAV-696b619c2da2629b",
@@ -342157,81 +342226,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-6abfdefc0524",
-        "idea_version": "IDEAV-023ffb1bbdb792da",
-        "idea_version_started_at": "2026-11-30T01:57:14Z",
-        "ticker": "CDA",
-        "company": "Codan Limited",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company issued a positive earnings surprise, forecasting first-half 2026 profits to exceed the entire previous full-year profit due to strong demand in its drone technology segment.",
-        "why_now": "The guidance update was released on 2026-11-30.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c73c6a927fb8"
-        ],
-        "primary_source_event_id": "EVT-c73c6a927fb8",
-        "source_headlines": [
-          "Codan tips first-half profit to top full-year 2026 on drone boom"
-        ],
-        "source_headline": "Codan tips first-half profit to top full-year 2026 on drone boom",
-        "source_url": "https://www.afr.com/companies/manufacturing/codan-sees-first-half-profit-topping-full-year-2026-on-drone-boom-20261130-p61ie5?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-30T01:35:05Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T01:57:14Z",
-        "updated_at": "2026-11-30T01:57:14Z",
-        "decay_at": "2026-12-01T13:35:05Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T03:49:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-ded6fa4d2e56",
         "idea_version": "IDEAV-06685ed3269c0e1f",
         "idea_version_started_at": "2026-11-30T01:32:16Z",
@@ -347003,7 +346997,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3313,
-    "live_count": 78,
+    "live_count": 77,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347022,9 +347016,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 75994,
-    "news_picked_today": 1031,
-    "news_dropped_today": 11406
+    "news_seen_today": 76497,
+    "news_picked_today": 1063,
+    "news_dropped_today": 11494
   },
   "book_momentum": {
     "live_count": 8,
