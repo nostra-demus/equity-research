@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T15:27:08Z",
+  "generated_at": "2026-12-15T15:29:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-673",
@@ -299746,6 +299746,146 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-dd30fb3c41d30df0",
+      "idea_version_started_at": "2026-12-15T15:27:47Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The halt of shipments of four AI chip models to China due to increased US export scrutiny directly impacts a significant portion of Nvidia's high-margin revenue growth in the region.",
+      "why_now": "The news of the shipment halt broke on December 15, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dbfd298eddb6"
+      ],
+      "primary_source_event_id": "EVT-dbfd298eddb6",
+      "source_headlines": [
+        "Nvidia halts shipments of 4 AI chip models to China amid US export scrutiny: sources"
+      ],
+      "source_headline": "Nvidia halts shipments of 4 AI chip models to China amid US export scrutiny: sources",
+      "source_url": "https://www.scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources",
+      "source_name": "South China Morning Post",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T11:00:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-15T15:27:47Z",
+      "decay_at": "2026-12-16T23:00:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-9b8416b0d3cf",
+      "idea_version": "IDEAV-45260f0ee581d70d",
+      "idea_version_started_at": "2026-12-15T15:27:47Z",
+      "ticker": "PFE",
+      "company": "Pfizer",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Pfizer faces a $5 billion revenue headwind starting in 2027 due to a patent cliff, which will materially compress margins and earnings growth.",
+      "why_now": "The guidance regarding the 2027 earnings impact was highlighted on December 15, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fdc6eaf0ad1a"
+      ],
+      "primary_source_event_id": "EVT-fdc6eaf0ad1a",
+      "source_headlines": [
+        "Pfizer Braces for $5 Billion Patent Cliff As 2027 Earnings Set to Shrink"
+      ],
+      "source_headline": "Pfizer Braces for $5 Billion Patent Cliff As 2027 Earnings Set to Shrink",
+      "source_url": "https://www.benzinga.com/markets/guidance/26/12/64154310/pfizer-braces-for-5-billion-patent-cliff-as-2027-earnings-set-to-shrink",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T12:48:19Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-15T15:27:47Z",
+      "decay_at": "2026-12-17T00:48:19Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-67a9303367b0",
       "idea_version": "IDEAV-ab431bca2ce54fca",
       "idea_version_started_at": "2026-12-15T07:05:35Z",
@@ -300941,6 +301081,79 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-34217d5fb6a3",
+      "idea_version": "IDEAV-5aeb649180398d2a",
+      "idea_version_started_at": "2026-12-15T15:27:47Z",
+      "ticker": "RYTM",
+      "company": "Rhythm Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AstraZeneca has announced a definitive agreement to acquire Rhythm Pharmaceuticals for $10.1 billion, creating a clear arbitrage opportunity between the current market price and the acquisition price.",
+      "why_now": "The merger agreement was officially announced on December 15, 2026.",
+      "conviction": 90,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ee2f6c0bac7d",
+        "EVT-e447192da963"
+      ],
+      "primary_source_event_id": "EVT-ee2f6c0bac7d",
+      "source_headlines": [
+        "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
+        "AstraZeneca PLC to Acquire Rhythm Pharmaceuticals for approximately $10.1 billion"
+      ],
+      "source_headline": "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
+      "source_url": "https://www.nasdaq.com/articles/rhythm-pharmaceuticals-inc-entered-agreement-and-plan-merger",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T12:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T05:26:51Z",
+      "updated_at": "2026-12-15T15:27:47Z",
+      "decay_at": "2026-12-17T00:30:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-97deee094218",
       "idea_version": "IDEAV-c1621f58364153da",
       "idea_version_started_at": "2026-12-15T11:32:47Z",
@@ -301006,80 +301219,6 @@
       "surfaced_at": "2026-12-15T11:32:47Z",
       "updated_at": "2026-12-15T11:32:47Z",
       "decay_at": "2026-12-16T21:48:38Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-34217d5fb6a3",
-      "idea_version": "IDEAV-a061371c1f319241",
-      "idea_version_started_at": "2026-12-15T10:51:27Z",
-      "ticker": "RYTM",
-      "company": "Rhythm Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AstraZeneca has agreed to acquire Rhythm Pharmaceuticals for approximately $11.2 billion, providing a significant premium to the current market valuation.",
-      "why_now": "The acquisition agreement was announced on 2026-12-15.",
-      "conviction": 90,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6a2e256687ae",
-        "EVT-76211d052bba",
-        "EVT-845dbe1dfbbc"
-      ],
-      "primary_source_event_id": "EVT-6a2e256687ae",
-      "source_headlines": [
-        "AstraZeneca to buy Rhythm and its rare obesity drug for $10.1B upfront",
-        "AstraZeneca agrees to acquire obesity drugmaker Rhythm for $11.2 billion",
-        "AstraZeneca to Buy Rhythm for Up to $11.2 Billion"
-      ],
-      "source_headline": "AstraZeneca to buy Rhythm and its rare obesity drug for $10.1B upfront",
-      "source_url": "https://endpoints.news/astrazeneca-to-buy-rhythm-and-its-rare-obesity-drug-for-10-1b-upfront/",
-      "source_name": "Endpoints News",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T07:47:42Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T05:26:51Z",
-      "updated_at": "2026-12-15T10:51:27Z",
-      "decay_at": "2026-12-16T19:47:42Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304755,76 +304894,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-90b902d53889",
-      "idea_version": "IDEAV-76cf4c6e6b902007",
-      "idea_version_started_at": "2026-12-12T13:41:57Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The new Vera Rubin platform is projected to generate $40 billion in revenue per gigawatt of power, a 60% increase in capital efficiency over the previous Grace Blackwell generation.",
-      "why_now": "CEO Jensen Huang's specific revenue-per-gigawatt guidance provides a fresh valuation floor for the next product cycle starting late 2025/2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-41632eb37df6"
-      ],
-      "primary_source_event_id": "EVT-41632eb37df6",
-      "source_headlines": [
-        "Jensen Huang Says Nvidia's Vera Rubin Platform Will Generate $40 Billion in Revenue Per Gigawatt, Up From $25 Billion for Grace Blackwell. What That Means for Nvidia's Growth Runway."
-      ],
-      "source_headline": "Jensen Huang Says Nvidia's Vera Rubin Platform Will Generate $40 Billion in Revenue Per Gigawatt, Up From $25 Billion for Grace Blackwell. What That Means for Nvidia's Growth Runway.",
-      "source_url": "https://www.fool.com/investing/2026/12/12/jensen-huang-says-nvidia-s-next-gen-vera-rubin-platform-will-generate-usd40-billion-in-revenue-per-gigawatt-up-from-usd25-billion-for-grace-blackwell-what-that-means-for-nvidia-s-growth-runway/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T12:07:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T13:41:57Z",
-      "updated_at": "2026-12-12T13:41:57Z",
-      "decay_at": "2026-12-14T00:07:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-3d9be100b359",
       "idea_version": "IDEAV-182c8fd8ea1188d5",
       "idea_version_started_at": "2026-12-13T00:00:09Z",
@@ -304889,76 +304958,6 @@
       "surfaced_at": "2026-12-12T21:03:41Z",
       "updated_at": "2026-12-13T00:00:09Z",
       "decay_at": "2026-12-14T09:10:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-6c35cc46cb13",
-      "idea_version": "IDEAV-5e4f9a9899ddd162",
-      "idea_version_started_at": "2026-12-12T14:50:31Z",
-      "ticker": "NU",
-      "company": "Nu Holdings",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company announced a $2 billion share buyback program alongside a strategic roadmap for U.S. market entry and long-term 2031 financial targets.",
-      "why_now": "The buyback authorization and expansion plan were unveiled on December 12, 2026, providing an immediate capital return catalyst.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e5df1f7ff467"
-      ],
-      "primary_source_event_id": "EVT-e5df1f7ff467",
-      "source_headlines": [
-        "Nu Unveils $2 Billion Buyback as It Maps U.S. Expansion and 2031 Goals"
-      ],
-      "source_headline": "Nu Unveils $2 Billion Buyback as It Maps U.S. Expansion and 2031 Goals",
-      "source_url": "https://www.nasdaq.com/articles/nu-unveils-2-billion-buyback-it-maps-us-expansion-and-2031-goals",
-      "source_name": "Nasdaq",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-12T14:12:11Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/NU_2026-09-06",
-        "latest_decision": null,
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-12T14:50:31Z",
-      "updated_at": "2026-12-12T14:50:31Z",
-      "decay_at": "2026-12-14T02:12:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -306011,76 +306010,6 @@
       "surfaced_at": "2026-12-13T17:12:49Z",
       "updated_at": "2026-12-13T17:12:49Z",
       "decay_at": "2026-12-15T04:35:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-8f220a5a3968",
-      "idea_version": "IDEAV-31938662935d1756",
-      "idea_version_started_at": "2026-12-12T13:07:13Z",
-      "ticker": "APO",
-      "company": "Apollo Global Management",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Management alignment improves as executive compensation is explicitly tied to achieving a $220 share price target while revamping earnings reporting transparency.",
-      "why_now": "Corporate governance action announced on December 12, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "governance_turnaround",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9e2444e57eb1"
-      ],
-      "primary_source_event_id": "EVT-9e2444e57eb1",
-      "source_headlines": [
-        "Apollo Global Management Ties Executive Pay to $220 Share Price, Revamps Earnings Reporting"
-      ],
-      "source_headline": "Apollo Global Management Ties Executive Pay to $220 Share Price, Revamps Earnings Reporting",
-      "source_url": "https://www.nasdaq.com/articles/apollo-global-management-ties-executive-pay-220-share-price-revamps-earnings-reporting",
-      "source_name": "Nasdaq",
-      "materiality_max": 93,
-      "newest_source_at": "2026-12-12T12:12:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T13:07:13Z",
-      "updated_at": "2026-12-12T13:07:13Z",
-      "decay_at": "2026-12-14T00:12:13Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -308168,151 +308097,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-6a969ee0dd78",
-      "idea_version": "IDEAV-053e35f8a9029365",
-      "idea_version_started_at": "2026-12-12T13:41:57Z",
-      "ticker": "TITAN",
-      "company": "Titan Company",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is raising Rs 2,500 crore through non-convertible debentures (NCDs), indicating a significant increase in leverage or a need for immediate liquidity to fund operations.",
-      "why_now": "The debt issuance announcement on December 12, 2026, signals a shift in the capital structure that may weigh on net margins due to increased interest expense.",
-      "conviction": 45,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-127761931b51"
-      ],
-      "primary_source_event_id": "EVT-127761931b51",
-      "source_headlines": [
-        "Titan Company to raise Rs 2,500 crore through NCDs"
-      ],
-      "source_headline": "Titan Company to raise Rs 2,500 crore through NCDs",
-      "source_url": "https://economictimes.indiatimes.com/markets/bonds/titan-company-to-raise-rs-2500-crore-through-ncds/articleshow/136680354.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-12T12:13:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T13:41:57Z",
-      "updated_at": "2026-12-12T13:41:57Z",
-      "decay_at": "2026-12-14T00:13:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-ffe38f57d5c6",
-      "idea_version": "IDEAV-abded2c1284849af",
-      "idea_version_started_at": "2026-12-12T13:07:13Z",
-      "ticker": "TITAN",
-      "company": "Titan Company",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Titan is raising Rs 2,500 crore via NCDs to secure capital for business expansion, supporting revenue trajectory without immediate equity dilution.",
-      "why_now": "Announced on December 12, 2026, marking an active capital-raising catalyst.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-127761931b51"
-      ],
-      "primary_source_event_id": "EVT-127761931b51",
-      "source_headlines": [
-        "Titan Company to raise Rs 2,500 crore through NCDs"
-      ],
-      "source_headline": "Titan Company to raise Rs 2,500 crore through NCDs",
-      "source_url": "https://economictimes.indiatimes.com/markets/bonds/titan-company-to-raise-rs-2500-crore-through-ncds/articleshow/136680354.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-12T12:13:14Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T13:07:13Z",
-      "updated_at": "2026-12-12T13:07:13Z",
-      "decay_at": "2026-12-14T00:13:14Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-45bf21610355",
       "idea_version": "IDEAV-42c48de34d3c8214",
       "idea_version_started_at": "2026-12-13T09:22:37Z",
@@ -309754,20 +309538,20 @@
     "schema_version": "ideas-archive/v1",
     "health": {
       "status": "ok",
-      "file_count": 500,
+      "file_count": 501,
       "suppression_count": 1,
       "corrupt_count": 0,
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 575,
+    "total_count": 571,
     "shown_count": 500,
-    "hidden_count": 75,
+    "hidden_count": 71,
     "side_counts": {
       "long": {
-        "total_count": 300,
+        "total_count": 296,
         "shown_count": 250,
-        "hidden_count": 50
+        "hidden_count": 46
       },
       "short": {
         "total_count": 275,
@@ -309777,12 +309561,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2662,
+      "evicted_count": 2666,
       "oldest_retained_at": "2026-11-24T04:17:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1658,
-          "oldest_retained_at": "2026-11-29T02:58:42Z"
+          "evicted_count": 1662,
+          "oldest_retained_at": "2026-11-29T13:20:25Z"
         },
         "short": {
           "evicted_count": 1008,
@@ -315135,8 +314919,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T02:12:11Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T15:28:20Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315211,8 +314995,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T00:13:14Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T15:28:20Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315286,8 +315070,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T00:13:14Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T15:28:20Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315359,8 +315143,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T00:12:13Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T15:28:20Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315432,8 +315216,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T00:07:02Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T15:28:20Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346992,8 +346776,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3313,
-    "live_count": 75,
+    "surfaced_total": 3315,
+    "live_count": 77,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
