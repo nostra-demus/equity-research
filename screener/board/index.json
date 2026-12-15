@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:14:14Z",
+  "generated_at": "2026-12-15T17:24:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1037,6 +1037,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-771",
+      "headline": "Digital Realty closes out $1.4bn for North America strategy with $600m APG investment",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/digital-realty-closes-out-14bn-for-north-america-strategy-with-600m-apg-investment/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T16:27:46Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Digital Realty closed $1.4bn capital deployment for North America data-center expansion, including $600m investment from APG.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Digital Realty closed $1.4bn capital deployment for North America data-center expansion, including $600m investment from APG.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Digital Realty",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-769",
       "headline": "BP to cut costs by £4.7bn and boost shareholder returns",
       "headline_en": null,
@@ -1961,55 +2011,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-625",
-      "headline": "Jin Air fined 10.7 bln won for violating seat supply requirement",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261215010800315",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T10:19:28Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Jin Air was fined 10.7 billion won for regulatory violations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Jin Air was fined 10.7 billion won for regulatory violations.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jin Air",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346934,9 +346935,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 185972,
-    "news_picked_today": 1598,
-    "news_dropped_today": 15735
+    "news_seen_today": 187399,
+    "news_picked_today": 1627,
+    "news_dropped_today": 15850
   },
   "book_momentum": {
     "live_count": 8,
