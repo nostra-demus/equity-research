@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:32:58Z",
+  "generated_at": "2026-12-15T10:42:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-498",
@@ -443,6 +443,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-520",
+      "headline": "SpiceJet extends scheduled flight cancellations till December 31 amid financial crisis",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/economy/logistics/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis/article71817398.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T10:01:58Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "SpiceJet is extending flight cancellations through December 31 due to an ongoing financial crisis, indicating severe operational and solvency issues.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet is extending flight cancellations through December 31 due to an ongoing financial crisis, indicating severe operational and solvency issues.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1987,60 +2037,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-168",
-      "headline": "MTN weighs R44bn takeover bid for Telkom",
-      "headline_en": null,
-      "url": "https://www.moneyweb.co.za/news/companies-and-deals/mtn-weighs-r44bn-takeover-bid-for-telkom/",
-      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T02:06:19Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "MTN is considering a R44 billion takeover bid for Telkom.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "MTN is considering a R44 billion takeover bid for Telkom.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MTN",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Telkom",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303708,77 +303704,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-67191417519e",
-      "idea_version": "IDEAV-c6df2035f2077785",
-      "idea_version_started_at": "2026-12-13T23:11:10Z",
-      "ticker": "BFG",
-      "company": "Bell Financial Group",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Profit before tax has declined 18% for the 11 months ending November 2026, signaling a sharp deterioration in margins and earnings power.",
-      "why_now": "The negative earnings update covering the period through November was just released on December 13.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b2a5e378e1a8"
-      ],
-      "primary_source_event_id": "EVT-b2a5e378e1a8",
-      "source_headlines": [
-        "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]"
-      ],
-      "source_headline": "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BFG?key=2924-03174241-3A708933",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T22:42:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T23:11:10Z",
-      "updated_at": "2026-12-13T23:11:10Z",
-      "decay_at": "2026-12-15T10:42:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d38b8f11d860",
       "idea_version": "IDEAV-d36461443e9a4c17",
       "idea_version_started_at": "2026-12-13T23:11:10Z",
@@ -304707,77 +304632,6 @@
       "surfaced_at": "2026-12-15T01:18:33Z",
       "updated_at": "2026-12-15T01:18:33Z",
       "decay_at": "2026-12-16T12:48:04Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-43eebf5abc80",
-      "idea_version": "IDEAV-cc084b25bbc512ba",
-      "idea_version_started_at": "2026-12-14T00:38:06Z",
-      "ticker": "02330",
-      "company": "China Uptown Group",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is executing a share placement under a general mandate, which will dilute existing shareholders and increase the total share count.",
-      "why_now": "The filing was released on 2026-12-13, signaling immediate dilution pressure.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a5fea20637e8"
-      ],
-      "primary_source_event_id": "EVT-a5fea20637e8",
-      "source_headlines": [
-        "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
-      ],
-      "source_headline": "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400023.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 82,
-      "newest_source_at": "2026-12-13T22:38:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:38:06Z",
-      "updated_at": "2026-12-14T00:38:06Z",
-      "decay_at": "2026-12-15T10:38:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -307170,6 +307024,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-67191417519e",
+      "idea_version": "IDEAV-c6df2035f2077785",
+      "idea_version_started_at": "2026-12-13T23:11:10Z",
+      "ticker": "BFG",
+      "company": "Bell Financial Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Profit before tax has declined 18% for the 11 months ending November 2026, signaling a sharp deterioration in margins and earnings power.",
+      "why_now": "The negative earnings update covering the period through November was just released on December 13.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b2a5e378e1a8"
+      ],
+      "primary_source_event_id": "EVT-b2a5e378e1a8",
+      "source_headlines": [
+        "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]"
+      ],
+      "source_headline": "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BFG?key=2924-03174241-3A708933",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T22:42:16Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T23:11:10Z",
+      "updated_at": "2026-12-13T23:11:10Z",
+      "decay_at": "2026-12-15T10:42:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-23cddb317624",
       "idea_version": "IDEAV-5a698bcdb6b8af8f",
       "idea_version_started_at": "2026-12-13T17:38:55Z",
@@ -309476,6 +309401,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-43eebf5abc80",
+      "idea_version": "IDEAV-cc084b25bbc512ba",
+      "idea_version_started_at": "2026-12-14T00:38:06Z",
+      "ticker": "02330",
+      "company": "China Uptown Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company is executing a share placement under a general mandate, which will dilute existing shareholders and increase the total share count.",
+      "why_now": "The filing was released on 2026-12-13, signaling immediate dilution pressure.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a5fea20637e8"
+      ],
+      "primary_source_event_id": "EVT-a5fea20637e8",
+      "source_headlines": [
+        "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
+      ],
+      "source_headline": "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400023.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 82,
+      "newest_source_at": "2026-12-13T22:38:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:38:06Z",
+      "updated_at": "2026-12-14T00:38:06Z",
+      "decay_at": "2026-12-15T10:38:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0bbd4ae5234b",
       "idea_version": "IDEAV-203f097d4e4b62d6",
       "idea_version_started_at": "2026-12-14T00:38:06Z",
@@ -309918,9 +309914,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 571,
+    "total_count": 573,
     "shown_count": 500,
-    "hidden_count": 71,
+    "hidden_count": 73,
     "side_counts": {
       "long": {
         "total_count": 302,
@@ -309928,9 +309924,9 @@
         "hidden_count": 52
       },
       "short": {
-        "total_count": 270,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 22
       }
     },
     "retention": {
@@ -309949,6 +309945,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-67191417519e",
+        "idea_version": "IDEAV-c6df2035f2077785",
+        "idea_version_started_at": "2026-12-13T23:11:10Z",
+        "ticker": "BFG",
+        "company": "Bell Financial Group",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Profit before tax has declined 18% for the 11 months ending November 2026, signaling a sharp deterioration in margins and earnings power.",
+        "why_now": "The negative earnings update covering the period through November was just released on December 13.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b2a5e378e1a8"
+        ],
+        "primary_source_event_id": "EVT-b2a5e378e1a8",
+        "source_headlines": [
+          "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]"
+        ],
+        "source_headline": "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BFG?key=2924-03174241-3A708933",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T22:42:16Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T23:11:10Z",
+        "updated_at": "2026-12-13T23:11:10Z",
+        "decay_at": "2026-12-15T10:42:16Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T10:42:16Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-43eebf5abc80",
+        "idea_version": "IDEAV-cc084b25bbc512ba",
+        "idea_version_started_at": "2026-12-14T00:38:06Z",
+        "ticker": "02330",
+        "company": "China Uptown Group",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company is executing a share placement under a general mandate, which will dilute existing shareholders and increase the total share count.",
+        "why_now": "The filing was released on 2026-12-13, signaling immediate dilution pressure.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a5fea20637e8"
+        ],
+        "primary_source_event_id": "EVT-a5fea20637e8",
+        "source_headlines": [
+          "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
+        ],
+        "source_headline": "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400023.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 82,
+        "newest_source_at": "2026-12-13T22:38:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T00:38:06Z",
+        "updated_at": "2026-12-14T00:38:06Z",
+        "decay_at": "2026-12-15T10:38:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T10:38:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-38dff341f1a4",
         "idea_version": "IDEAV-4497641e3136bb44",
@@ -346990,164 +347134,12 @@
         "archived_at": "2026-11-27T15:34:53Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-143abf663c2d",
-        "idea_version": "IDEAV-ac3e94a10990e56e",
-        "idea_version_started_at": "2026-11-25T02:11:57Z",
-        "ticker": "01055",
-        "company": "CHINA SOUTHERN AIRLINES",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company announced a major capital expenditure commitment for aircraft purchases, which will increase debt leverage and capital intensity in a challenging operating environment.",
-        "why_now": "The filing was released on 2026-11-24.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3ebd7ff7cdfd",
-          "EVT-4f95c6b4317e",
-          "EVT-8dcc50b19a37"
-        ],
-        "primary_source_event_id": "EVT-3ebd7ff7cdfd",
-        "source_headlines": [
-          "CHINA SOUTH AIR (01055): (1) MAJOR TRANSACTION IN RELATION TO PURCHASE OF AIRCRAFT; (2) DISCLOSEABLE TRANSACTION IN RELATION TO PURCHASE OF AIRCRAFT; (3) AUTHORISATION TO XIAMEN AIRLINES COMPANY LIMITED ON THE PROVISION OF GUARANTEES; AND (4) NOTICE OF EGM",
-          "CHINA SOUTH AIR (01055): Major Transaction - Airbus Aircraft Purchase Agreements",
-          "CHINA SOUTH AIR (01055): MAJOR TRANSACTION IN RELATION TO PURCHASE OF AIRCRAFT"
-        ],
-        "source_headline": "CHINA SOUTH AIR (01055): (1) MAJOR TRANSACTION IN RELATION TO PURCHASE OF AIRCRAFT; (2) DISCLOSEABLE TRANSACTION IN RELATION TO PURCHASE OF AIRCRAFT; (3) AUTHORISATION TO XIAMEN AIRLINES COMPANY LIMITED ON THE PROVISION OF GUARANTEES; AND (4) NOTICE OF EGM",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112401221.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-24T13:16:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T02:11:57Z",
-        "updated_at": "2026-11-25T02:11:57Z",
-        "decay_at": "2026-11-26T01:16:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-27T15:34:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-47caa3f3fead",
-        "idea_version": "IDEAV-0d73abeb0e90c631",
-        "idea_version_started_at": "2026-11-25T01:22:54Z",
-        "ticker": "01466",
-        "company": "Baijin Life Science Holdings Limited",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A profit warning indicates that earnings will fall significantly short of expectations, likely leading to downward revisions in valuation multiples.",
-        "why_now": "The filing was released on 2026-11-24; the stock will likely reprice to reflect the lower earnings guidance.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5221b5569eb4"
-        ],
-        "primary_source_event_id": "EVT-5221b5569eb4",
-        "source_headlines": [
-          "BAIJIN LIFE SCI (01466): PROFIT WARNING"
-        ],
-        "source_headline": "BAIJIN LIFE SCI (01466): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112401195.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-24T12:17:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T01:22:54Z",
-        "updated_at": "2026-11-25T01:22:54Z",
-        "decay_at": "2026-11-26T00:17:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-27T12:31:08Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3309,
-    "live_count": 81,
+    "live_count": 79,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347166,9 +347158,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 63439,
-    "news_picked_today": 848,
-    "news_dropped_today": 10557
+    "news_seen_today": 64825,
+    "news_picked_today": 880,
+    "news_dropped_today": 10717
   },
   "book_momentum": {
     "live_count": 8,
