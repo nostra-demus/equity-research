@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T14:17:38Z",
+  "generated_at": "2026-12-15T14:22:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-667",
@@ -688,6 +688,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-671",
+      "headline": "Trump Media shareholders approve merger with nuclear fusion developer TAE Technologies",
+      "headline_en": null,
+      "url": "https://www.foxbusiness.com/markets/trump-media-shareholders-approve-tae-technologies-merger",
+      "source_name": "Fox Business — Markets",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T14:00:44Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Shareholders approved a merger between Trump Media and TAE Technologies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Shareholders approved a merger between Trump Media and TAE Technologies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trump Media",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "TAE Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1928,60 +1982,6 @@
       "launched_signal_id": null,
       "triage_score": 100,
       "triage_reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for up to $11.2 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-355",
-      "headline": "AstraZeneca agrees to acquire obesity drugmaker Rhythm for $11.2 billion",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/astrazeneca-agrees-to-acquire-obesity-drugmaker-rhythm-for-112-billion/article71817008.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T07:41:39Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca is acquiring Rhythm Pharmaceuticals for $11.2 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for $11.2 billion.",
       "region": "GLOBAL",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -347013,9 +347013,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 125589,
-    "news_picked_today": 1337,
-    "news_dropped_today": 13332
+    "news_seen_today": 129583,
+    "news_picked_today": 1362,
+    "news_dropped_today": 13451
   },
   "book_momentum": {
     "live_count": 8,
