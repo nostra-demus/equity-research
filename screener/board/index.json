@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T11:11:13Z",
+  "generated_at": "2026-12-15T11:13:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-521",
@@ -301456,6 +301456,156 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-456abd25ab4c",
+      "idea_version": "IDEAV-2fb76b4d56e9fd1f",
+      "idea_version_started_at": "2026-12-15T11:11:51Z",
+      "ticker": "01611",
+      "company": "Bitfire Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a profit warning for the fiscal year ended September 30, 2026, indicating deteriorating financial performance.",
+      "why_now": "The profit warning was filed on December 15, 2026, and the market has yet to fully digest the impact of the earnings decline.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-091b016d8305"
+      ],
+      "primary_source_event_id": "EVT-091b016d8305",
+      "source_headlines": [
+        "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026"
+      ],
+      "source_headline": "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500853.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T10:18:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T11:11:51Z",
+      "updated_at": "2026-12-15T11:11:51Z",
+      "decay_at": "2026-12-16T22:18:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-9567f6da1796",
+      "idea_version": "IDEAV-3bdbcb20fb5fc148",
+      "idea_version_started_at": "2026-12-15T11:11:51Z",
+      "ticker": "RTHM",
+      "company": "Rhythm Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AstraZeneca has agreed to acquire Rhythm Pharmaceuticals for approximately $11.2 billion, providing a clear exit price for shareholders.",
+      "why_now": "The acquisition was announced on December 15, 2026, and the stock should trade toward the offer price.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 23,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e38a7738b61c",
+        "EVT-211191e6783f",
+        "EVT-6985226f68ce",
+        "EVT-88a63336a049",
+        "EVT-adecaad69ed3"
+      ],
+      "primary_source_event_id": "EVT-e38a7738b61c",
+      "source_headlines": [
+        "AstraZeneca to buy biotech Rhythm for $11.2bn",
+        "AstraZeneca to buy US obesity drugmaker Rhythm in $11.2bn deal",
+        "AstraZeneca to Buy U.S. Obesity Specialist Rhythm for Up to $11.2 Billion",
+        "AstraZeneca to buy US obesity drug maker Rhythm for over $10 billion"
+      ],
+      "source_headline": "AstraZeneca to buy biotech Rhythm for $11.2bn",
+      "source_url": "https://www.ft.com/content/bee788d5-43d1-455b-bb65-fca571c01a8f?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T10:09:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T11:11:51Z",
+      "updated_at": "2026-12-15T11:11:51Z",
+      "decay_at": "2026-12-16T22:09:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-84d3d160ac55",
       "idea_version": "IDEAV-b9e3b4b0a7f573cf",
       "idea_version_started_at": "2026-12-15T10:51:27Z",
@@ -306031,76 +306181,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-418e444aa168",
-      "idea_version": "IDEAV-8eb2bb260385b186",
-      "idea_version_started_at": "2026-12-12T11:46:25Z",
-      "ticker": "HBAN",
-      "company": "Huntington Bancshares",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Huntington Bancshares reaffirmed its 2027 EPS outlook and anticipates growth despite competitive pressures, indicating confidence in its future performance.",
-      "why_now": "The reaffirmation of guidance provides current insight into the company's forward-looking financial expectations.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ac796ecd4960"
-      ],
-      "primary_source_event_id": "EVT-ac796ecd4960",
-      "source_headlines": [
-        "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition"
-      ],
-      "source_headline": "Huntington Bancshares Reaffirms 2027 EPS Outlook, Sees Growth Despite Competition",
-      "source_url": "https://www.nasdaq.com/articles/huntington-bancshares-reaffirms-2027-eps-outlook-sees-growth-despite-competition",
-      "source_name": "Nasdaq",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-12T11:12:10Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T11:46:25Z",
-      "updated_at": "2026-12-12T11:46:25Z",
-      "decay_at": "2026-12-13T23:12:10Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e5f0079254ae",
       "idea_version": "IDEAV-ef55f24a38c193e7",
       "idea_version_started_at": "2026-12-13T17:12:49Z",
@@ -307666,78 +307746,6 @@
       "surfaced_at": "2026-12-12T17:38:04Z",
       "updated_at": "2026-12-12T17:38:04Z",
       "decay_at": "2026-12-14T05:20:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-092f52101f4d",
-      "idea_version": "IDEAV-6c9d03b4a746f2c0",
-      "idea_version_started_at": "2026-12-12T11:46:25Z",
-      "ticker": "SUNP.NS",
-      "company": "Sun Pharmaceutical Industries Ltd",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Sun Pharma has completed its acquisition of Organon ahead of schedule, which is expected to contribute positively to its financial performance.",
-      "why_now": "The acquisition was completed ahead of schedule, providing an immediate boost to the company's operations.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1947d629354d"
-      ],
-      "primary_source_event_id": "EVT-1947d629354d",
-      "source_headlines": [
-        "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule"
-      ],
-      "source_headline": "Sun Pharma Completes $11.75 Billion Organon Acquisition Ahead Of Schedule",
-      "source_url": "https://www.freepressjournal.in/business/sun-pharma-completes-1175-billion-organon-acquisition-ahead-of-schedule",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T11:05:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T11:46:25Z",
-      "updated_at": "2026-12-12T11:46:25Z",
-      "decay_at": "2026-12-13T23:05:50Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309697,14 +309705,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 571,
+    "total_count": 569,
     "shown_count": 500,
-    "hidden_count": 71,
+    "hidden_count": 69,
     "side_counts": {
       "long": {
-        "total_count": 298,
+        "total_count": 296,
         "shown_count": 250,
-        "hidden_count": 48
+        "hidden_count": 46
       },
       "short": {
         "total_count": 273,
@@ -309714,12 +309722,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2660,
+      "evicted_count": 2662,
       "oldest_retained_at": "2026-11-24T04:17:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1656,
-          "oldest_retained_at": "2026-11-28T23:30:00Z"
+          "evicted_count": 1658,
+          "oldest_retained_at": "2026-11-29T02:58:42Z"
         },
         "short": {
           "evicted_count": 1008,
@@ -314994,8 +315002,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T23:12:10Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T11:12:12Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315069,8 +315077,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T23:05:50Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T11:12:12Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -346930,8 +346938,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3310,
-    "live_count": 78,
+    "surfaced_total": 3312,
+    "live_count": 80,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
