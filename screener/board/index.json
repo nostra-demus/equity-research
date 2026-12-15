@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-15T13:20:28Z",
+  "generated_at": "2026-12-15T13:22:14Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-666",
+      "headline": "SHENGLONG INTL (08481): ANNOUNCEMENT (1) PROPOSED SHARE BUY-BACK OF SHENGLONG SPLENDECOR INTERNATIONAL LIMITED BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT (2) SPECIAL DEAL RELATING TO CONTROLLING SHAREHOLDERS ROLLOVER ARRANGEMENT (3) PROPOSED WITHDRAWAL OF LISTING OF SHENGLONG SPLENDECOR INTERNATIONAL LIMITED (4) RESUMPTION OF TRADING IN SHARES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1215/2026121501299.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T12:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Company announced a privatization proposal via scheme of arrangement and planned withdrawal of listing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company announced a privatization proposal via scheme of arrangement and planned withdrawal of listing.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SHENGLONG INTL",
+          "ticker": "08481",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-591",
       "headline": "JD-SW JD-SWR (09618 89618): INSIDE INFORMATION - PUBLIC DELISTING ACQUISITION OFFER FOR CECONOMY AG BY JD.COM",
@@ -1973,60 +2022,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-391",
-      "headline": "Mint Explainer | What ixigo gets from its deal to take control of Yatra for as much as ₹1,408 crore",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/what-ixigo-gets-from-its-rs-1408-crore-deal-11797310923175.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T07:07:11Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Acquisition deal valued at 1,408 crore INR is a material M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Acquisition deal valued at 1,408 crore INR is a material M&A event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ixigo",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Yatra",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347023,9 +347018,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93410,
-    "news_picked_today": 1272,
-    "news_dropped_today": 12485
+    "news_seen_today": 96054,
+    "news_picked_today": 1281,
+    "news_dropped_today": 12572
   },
   "book_momentum": {
     "live_count": 8,
