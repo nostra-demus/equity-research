@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T05:01:32Z",
+  "generated_at": "2026-12-15T05:15:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-244",
@@ -1625,20 +1625,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261215-263",
-      "headline": "TriCo Bancshares And First Hawaiian, Inc. Announce Regulatory Approvals And Expected Closing Date For Acquisition",
+      "inbox_id": "INB-20261215-265",
+      "headline": "First Hawaiian, Inc. and TriCo Bancshares Announce Regulatory Approvals and Expected Closing Date for Acquisition",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/trico-bancshares-and-first-hawaiian-inc-announce-regulatory-approvals-and-expected-closing",
+      "url": "https://www.nasdaq.com/articles/first-hawaiian-inc-and-trico-bancshares-announce-regulatory-approvals-and-expected-closing",
       "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-15T04:38:30Z",
+      "found_at": "2026-12-15T04:48:27Z",
       "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "TriCo Bancshares and First Hawaiian received regulatory approval for their merger, confirming the transaction timeline.",
+      "prelim_note": "First Hawaiian and TriCo Bancshares received regulatory approval for their acquisition, confirming the deal's path to closing.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 95,
-      "triage_reason": "TriCo Bancshares and First Hawaiian received regulatory approval for their merger, confirming the transaction timeline.",
+      "triage_reason": "First Hawaiian and TriCo Bancshares received regulatory approval for their acquisition, confirming the deal's path to closing.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1663,14 +1663,68 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "TriCo Bancshares",
-          "ticker": "TCBK",
+          "name": "First Hawaiian, Inc.",
+          "ticker": null,
           "listing_country": "US"
         },
         {
-          "name": "First Hawaiian, Inc.",
-          "ticker": "FHB",
+          "name": "TriCo Bancshares",
+          "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-275",
+      "headline": "Yatra Online Share Price Jumps 6% After Rs 1,530-Crore Ixigo Deal",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/yatra-online-share-price-jumps-after-rs-1-530-crore-ixigo-deal-12465359#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T04:41:50Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Yatra Online announced a Rs 1,530-crore deal to acquire Ixigo.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Yatra Online announced a Rs 1,530-crore deal to acquire Ixigo.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Yatra Online",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Ixigo",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -1972,60 +2026,6 @@
           "name": "TIAN CHENG HLDG",
           "ticker": "02110",
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-224",
-      "headline": "Civista Bancshares, Inc. and Farmers Financial Corporation Announce Agreement for Civista to Acquire The Farmers Bank of Milton",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/civista-bancshares-inc-and-farmers-financial-corporation-announce-agreement-civista",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:38:30Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Civista Bancshares announced an agreement to acquire Farmers Financial Corporation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Civista Bancshares announced an agreement to acquire Farmers Financial Corporation.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Civista Bancshares",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Farmers Financial Corporation",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -347367,9 +347367,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2129,
-    "news_picked_today": 434,
-    "news_dropped_today": 1695
+    "news_seen_today": 2252,
+    "news_picked_today": 466,
+    "news_dropped_today": 1786
   },
   "book_momentum": {
     "live_count": 8,
