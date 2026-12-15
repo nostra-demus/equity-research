@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T07:38:45Z",
+  "generated_at": "2026-12-15T07:46:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-289",
@@ -193,6 +193,104 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-313",
+      "headline": "‎Rawasi Albina sukukholders to vote on overdue payment plan on Dec. 17",
+      "headline_en": null,
+      "url": "https://www.argaam.com/en/article/articledetail/id/1961118",
+      "source_name": "Argaam — Main News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T09:12:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Rawasi Albina sukukholders are voting on an overdue payment plan, indicating a potential default or restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rawasi Albina sukukholders are voting on an overdue payment plan, indicating a potential default or restructuring.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rawasi Albina",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-304",
+      "headline": "Oracle’s Cloud Revenue Doubles",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-15/oracle-s-cloud-revenue-doubles-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T06:46:29Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Oracle reported a 100% increase in cloud revenue, a key growth metric for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Oracle reported a 100% increase in cloud revenue, a key growth metric for the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1911,114 +2009,6 @@
       "companies": [
         {
           "name": "PI Industries",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-265",
-      "headline": "First Hawaiian, Inc. and TriCo Bancshares Announce Regulatory Approvals and Expected Closing Date for Acquisition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/first-hawaiian-inc-and-trico-bancshares-announce-regulatory-approvals-and-expected-closing",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T04:48:27Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "First Hawaiian and TriCo Bancshares received regulatory approval for their acquisition, confirming the deal's path to closing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "First Hawaiian and TriCo Bancshares received regulatory approval for their acquisition, confirming the deal's path to closing.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "First Hawaiian, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "TriCo Bancshares",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-275",
-      "headline": "Yatra Online Share Price Jumps 6% After Rs 1,530-Crore Ixigo Deal",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/yatra-online-share-price-jumps-after-rs-1-530-crore-ixigo-deal-12465359#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T04:41:50Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Yatra Online announced a Rs 1,530-crore deal to acquire Ixigo.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Yatra Online announced a Rs 1,530-crore deal to acquire Ixigo.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Yatra Online",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Ixigo",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -347288,9 +347278,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 28192,
-    "news_picked_today": 531,
-    "news_dropped_today": 5731
+    "news_seen_today": 28730,
+    "news_picked_today": 556,
+    "news_dropped_today": 5754
   },
   "book_momentum": {
     "live_count": 8,
