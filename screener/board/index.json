@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T08:03:18Z",
+  "generated_at": "2026-12-15T08:04:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-289",
@@ -301434,6 +301434,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-73157536d902",
+      "idea_version": "IDEAV-cb6e5077c31e7c31",
+      "idea_version_started_at": "2026-12-15T08:03:45Z",
+      "ticker": "ABBN",
+      "company": "ABB Ltd",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "ABB's 200 million dollar European production expansion positions the company to capture rising infrastructure capital expenditure for data centers.",
+      "why_now": "Announced on 2026-12-15.",
+      "conviction": 68,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b1e8ad0265b3"
+      ],
+      "primary_source_event_id": "EVT-b1e8ad0265b3",
+      "source_headlines": [
+        "Data centers: ABB expands production in Europe for 200 million dollars"
+      ],
+      "source_headline": "Rechenzentren: ABB baut Produktion in Europa für 200 Millionen Dollar aus",
+      "source_url": "https://www.handelsblatt.com/unternehmen/rechenzentren-abb-baut-produktion-in-europa-fuer-200-millionen-dollar-aus/100277830.html",
+      "source_name": "Handelsblatt",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T06:32:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T08:03:45Z",
+      "updated_at": "2026-12-15T08:03:45Z",
+      "decay_at": "2026-12-16T18:32:58Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8f476378f9e6",
       "idea_version": "IDEAV-154935da43fd3741",
       "idea_version_started_at": "2026-12-15T04:41:06Z",
@@ -307218,76 +307290,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-263619da5fbd",
-      "idea_version": "IDEAV-8ea9b05a0b6d2a8c",
-      "idea_version_started_at": "2026-12-12T07:52:43Z",
-      "ticker": "RYAAY",
-      "company": "Ryanair Holdings",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A confirmed data breach involving over 575,000 passengers exposes the company to GDPR-related regulatory penalties and increased cybersecurity compliance costs.",
-      "why_now": "The breach was confirmed on 2026-12-12, and the scale of the stolen data suggests significant potential liability.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2208b0ceeb7e"
-      ],
-      "primary_source_event_id": "EVT-2208b0ceeb7e",
-      "source_headlines": [
-        "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen"
-      ],
-      "source_headline": "Ryanair, Wizz Air, Jet2 confirm data breach: Details of over 575,000 passengers stolen",
-      "source_url": "https://www.khaleejtimes.com/business/tech/ryanair-wizz-air-jet2-apexx-data-breach-details-over-575000-passengers-stolen",
-      "source_name": "Khaleej Times — Business",
-      "materiality_max": 86,
-      "newest_source_at": "2026-12-12T07:41:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T00:59:52Z",
-      "updated_at": "2026-12-12T07:52:43Z",
-      "decay_at": "2026-12-13T19:41:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-d00c14cfd23a",
       "idea_version": "IDEAV-e5f80de0027cf7fe",
       "idea_version_started_at": "2026-12-13T03:26:04Z",
@@ -307422,76 +307424,6 @@
       "surfaced_at": "2026-12-13T00:30:07Z",
       "updated_at": "2026-12-13T00:30:07Z",
       "decay_at": "2026-12-14T12:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-39c2134450af",
-      "idea_version": "IDEAV-cc54a99f3fde002e",
-      "idea_version_started_at": "2026-12-12T07:52:43Z",
-      "ticker": "CS.PA",
-      "company": "AXA SA",
-      "exchange": "Paris",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The unauthorized access to client data in Hong Kong and Macau will likely trigger regulatory fines, remediation costs, and potential reputational damage impacting near-term margins.",
-      "why_now": "The breach was publicly identified on 2026-12-12, creating immediate uncertainty regarding the scope of the data loss.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1c1322051035"
-      ],
-      "primary_source_event_id": "EVT-1c1322051035",
-      "source_headlines": [
-        "AXA Identifies Unauthorized Access to Some HK, Macau Client Data"
-      ],
-      "source_headline": "AXA Identifies Unauthorized Access to Some HK, Macau Client Data",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-12/axa-identifies-unauthorized-access-to-some-hk-macau-client-data",
-      "source_name": "Bloomberg",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-12T07:09:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T07:52:43Z",
-      "updated_at": "2026-12-12T07:52:43Z",
-      "decay_at": "2026-12-13T19:09:50Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309516,79 +309448,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-f0692b1a91b8",
-      "idea_version": "IDEAV-f10fc702627a140d",
-      "idea_version_started_at": "2026-12-12T08:41:53Z",
-      "ticker": "SVATANTRA.NS",
-      "company": "Svatantra Microfin",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Svatantra Microfin has set its IPO price band, indicating an upcoming public offering.",
-      "why_now": "The IPO price band has been announced, with the IPO scheduled for December 16.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-551443b981b5"
-      ],
-      "primary_source_event_id": "EVT-551443b981b5",
-      "source_headlines": [
-        "Ananya Birla's Svatantra Microfin's Dec 16 IPO: Company Sets Rs 104-110 Price Band; All You Need To Know"
-      ],
-      "source_headline": "Ananya Birla's Svatantra Microfin's Dec 16 IPO: Company Sets Rs 104-110 Price Band; All You Need To Know",
-      "source_url": "https://www.ndtvprofit.com/markets/ananya-birlas-svatantra-microfins-dec-16-ipo-company-sets-rs-104-110-price-band-all-you-need-to-know-12453616#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-12T07:51:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T05:55:23Z",
-      "updated_at": "2026-12-12T08:41:53Z",
-      "decay_at": "2026-12-13T19:51:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-0ecd9c1748cf",
       "idea_version": "IDEAV-5488bd6909aadd30",
       "idea_version_started_at": "2026-12-13T05:46:14Z",
@@ -310032,33 +309891,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
+    "total_count": 563,
     "shown_count": 500,
-    "hidden_count": 66,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
-        "total_count": 297,
+        "total_count": 296,
         "shown_count": 250,
-        "hidden_count": 47
+        "hidden_count": 46
       },
       "short": {
-        "total_count": 270,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 18
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2653,
-      "oldest_retained_at": "2026-11-24T02:17:25Z",
+      "evicted_count": 2656,
+      "oldest_retained_at": "2026-11-24T04:17:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1651,
-          "oldest_retained_at": "2026-11-28T16:05:00Z"
+          "evicted_count": 1652,
+          "oldest_retained_at": "2026-11-28T16:29:38Z"
         },
         "short": {
-          "evicted_count": 1005,
-          "oldest_retained_at": "2026-11-24T02:17:25Z"
+          "evicted_count": 1007,
+          "oldest_retained_at": "2026-11-24T04:17:00Z"
         }
       }
     },
@@ -314881,8 +314740,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T19:51:29Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T08:03:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -314954,8 +314813,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T19:41:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T08:03:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315027,8 +314886,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T19:09:50Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T08:03:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -347258,8 +347117,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3308,
-    "live_count": 88,
+    "surfaced_total": 3309,
+    "live_count": 89,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
