@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T22:50:29Z",
+  "generated_at": "2026-12-15T23:02:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-922",
@@ -1135,6 +1135,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-941",
+      "headline": "UnitedHealth issues mixed 2027 outlook as it works on turnaround",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/15/unitedhealth-2027-financial-outlook.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T22:17:06Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "UnitedHealth issued a mixed 2027 outlook, signaling ongoing operational challenges.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "UnitedHealth issued a mixed 2027 outlook, signaling ongoing operational challenges.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UnitedHealth Group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-936",
       "headline": "Stock Market Today, Dec. 15: Oracle Jumps on Strong Fiscal Q2 Results and Raised Guidance",
       "headline_en": null,
@@ -1939,55 +1988,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-802",
-      "headline": "Cabela’s parent to buy Sportsman’s Warehouse for $120M",
-      "headline_en": null,
-      "url": "https://www.retaildive.com/news/outdoor-retailer-cabelas-owner-acquires-sportsmans-warehouse/877350/",
-      "source_name": "Retail Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T16:51:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Bass Pro Shops (Cabela's parent) is acquiring Sportsman's Warehouse for $120 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bass Pro Shops (Cabela's parent) is acquiring Sportsman's Warehouse for $120 million.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sportsman's Warehouse",
-          "ticker": "SPWH",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -300275,77 +300275,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ab211b817901",
-      "idea_version": "IDEAV-69df056f4d802b3c",
-      "idea_version_started_at": "2026-12-14T15:13:32Z",
-      "ticker": "NFLX",
-      "company": "Netflix",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Netflix is pivoting aggressively into live sports by outbidding traditional broadcasters with a $4 billion deal for World Cup rights, signaling a major shift in its content acquisition and monetization strategy.",
-      "why_now": "Reports of the successful $4 billion outbid surfaced on December 14, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-21c3f7a52442"
-      ],
-      "primary_source_event_id": "EVT-21c3f7a52442",
-      "source_headlines": [
-        "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report"
-      ],
-      "source_headline": "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report",
-      "source_url": "https://www.benzinga.com/news/sports/26/12/64108956/netflix-makes-4-billion-world-cup-power-play-outbids-amazon-and-fox-report",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T10:51:55Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T21:33:26Z",
-      "updated_at": "2026-12-14T15:13:32Z",
-      "decay_at": "2026-12-15T22:51:55Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3ca8f8fe21a8",
       "idea_version": "IDEAV-f12dfe5cd91dda8c",
       "idea_version_started_at": "2026-12-15T01:45:23Z",
@@ -303778,6 +303707,77 @@
       "surfaced_at": "2026-12-14T15:13:32Z",
       "updated_at": "2026-12-14T15:13:32Z",
       "decay_at": "2026-12-15T22:47:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-ab211b817901",
+      "idea_version": "IDEAV-69df056f4d802b3c",
+      "idea_version_started_at": "2026-12-14T15:13:32Z",
+      "ticker": "NFLX",
+      "company": "Netflix",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Netflix is pivoting aggressively into live sports by outbidding traditional broadcasters with a $4 billion deal for World Cup rights, signaling a major shift in its content acquisition and monetization strategy.",
+      "why_now": "Reports of the successful $4 billion outbid surfaced on December 14, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-21c3f7a52442"
+      ],
+      "primary_source_event_id": "EVT-21c3f7a52442",
+      "source_headlines": [
+        "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report"
+      ],
+      "source_headline": "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report",
+      "source_url": "https://www.benzinga.com/news/sports/26/12/64108956/netflix-makes-4-billion-world-cup-power-play-outbids-amazon-and-fox-report",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T10:51:55Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-12T21:33:26Z",
+      "updated_at": "2026-12-14T15:13:32Z",
+      "decay_at": "2026-12-15T22:51:55Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309239,14 +309239,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 584,
+    "total_count": 585,
     "shown_count": 500,
-    "hidden_count": 84,
+    "hidden_count": 85,
     "side_counts": {
       "long": {
-        "total_count": 302,
+        "total_count": 303,
         "shown_count": 250,
-        "hidden_count": 52
+        "hidden_count": 53
       },
       "short": {
         "total_count": 282,
@@ -309270,6 +309270,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ab211b817901",
+        "idea_version": "IDEAV-69df056f4d802b3c",
+        "idea_version_started_at": "2026-12-14T15:13:32Z",
+        "ticker": "NFLX",
+        "company": "Netflix",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Netflix is pivoting aggressively into live sports by outbidding traditional broadcasters with a $4 billion deal for World Cup rights, signaling a major shift in its content acquisition and monetization strategy.",
+        "why_now": "Reports of the successful $4 billion outbid surfaced on December 14, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-21c3f7a52442"
+        ],
+        "primary_source_event_id": "EVT-21c3f7a52442",
+        "source_headlines": [
+          "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report"
+        ],
+        "source_headline": "Netflix Makes $4 Billion World Cup Power Play, Outbids Amazon and Fox: Report",
+        "source_url": "https://www.benzinga.com/news/sports/26/12/64108956/netflix-makes-4-billion-world-cup-power-play-outbids-amazon-and-fox-report",
+        "source_name": "Benzinga",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T10:51:55Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-12T21:33:26Z",
+        "updated_at": "2026-12-14T15:13:32Z",
+        "decay_at": "2026-12-15T22:51:55Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T22:51:55Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d90e49927595",
         "idea_version": "IDEAV-cd5acaeccb43e445",
@@ -341788,81 +341862,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8ac5e58a06ad",
-        "idea_version": "IDEAV-25938599f0c2e80b",
-        "idea_version_started_at": "2026-11-30T19:18:53Z",
-        "ticker": "KNTK",
-        "company": "Kinetik Holdings Inc.",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Kinetik Holdings is being acquired by Targa Resources Corp. in a transaction valued at $13.3 billion, which typically leads to the target stock trading near the implied acquisition value.",
-        "why_now": "The merger agreement was announced on 2026-11-30, creating an immediate event-driven opportunity.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-fcc89de3e7f5",
-          "EVT-1049f2efc2bb"
-        ],
-        "primary_source_event_id": "EVT-fcc89de3e7f5",
-        "source_headlines": [
-          "Targa Resources Corp. to Acquire Kinetik Holdings Inc. in Transaction Valued at Approximately $13.3 billion",
-          "Kinetik Holdings Inc. Entered into an Agreement and Plan of Merger with Targa Resources Corp."
-        ],
-        "source_headline": "Targa Resources Corp. to Acquire Kinetik Holdings Inc. in Transaction Valued at Approximately $13.3 billion",
-        "source_url": "https://www.nasdaq.com/articles/targa-resources-corp-acquire-kinetik-holdings-inc-transaction-valued-approximately-133",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-30T17:48:52Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T19:18:53Z",
-        "updated_at": "2026-11-30T19:18:53Z",
-        "decay_at": "2026-12-02T05:48:52Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T21:48:04Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-07a9a7813de7",
         "idea_version": "IDEAV-88ac6e737809fc58",
         "idea_version_started_at": "2026-11-30T19:18:53Z",
@@ -346489,7 +346488,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3318,
-    "live_count": 60,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346508,9 +346507,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 233048,
-    "news_picked_today": 2428,
-    "news_dropped_today": 20041
+    "news_seen_today": 233700,
+    "news_picked_today": 2461,
+    "news_dropped_today": 20200
   },
   "book_momentum": {
     "live_count": 8,
