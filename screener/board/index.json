@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:39:58Z",
+  "generated_at": "2026-12-15T19:45:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1233,6 +1233,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-891",
+      "headline": "Wettbewerb: Frankreich verhängt 275 Millionen Euro Strafe gegen Meta",
+      "headline_en": "Competition: France imposes 275 million euro fine on Meta",
+      "url": "https://www.handelsblatt.com/unternehmen/it-medien/wettbewerb-frankreich-verhaengt-275-millionen-euro-strafe-gegen-meta/100278102.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T17:20:33Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "France has imposed a 275 million euro fine on Meta for regulatory violations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "France has imposed a 275 million euro fine on Meta for regulatory violations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-838",
       "headline": "AstraZeneca Bets Up to $11.3 Billion on Rhythm’s Rare Disease Drugs",
       "headline_en": null,
@@ -1953,56 +2002,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-794",
-      "headline": "Nvidia halts China shipments of AI chips that comply with US export rules, sources say",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T14:21:57Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Nvidia is halting shipments of AI chips to China, impacting a major revenue stream and highlighting significant geopolitical regulatory risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nvidia is halting shipments of AI chips to China, impacting a major revenue stream and highlighting significant geopolitical regulatory risk.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303312,78 +303311,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a9b4a768fc88",
-      "idea_version": "IDEAV-59ab5e84aeaa723a",
-      "idea_version_started_at": "2026-12-14T11:05:05Z",
-      "ticker": "RIYADBANK",
-      "company": "Riyad Bank",
-      "exchange": "TADAWUL",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Kingdom Holding's move to acquire a $3.8 billion stake in the bank signals a major capital injection and potential strategic support, which typically drives valuation multiples higher.",
-      "why_now": "The acquisition announcement occurred on December 14, 2026, and the market is currently digesting the impact of the significant stake purchase.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3ebbd1f051ed"
-      ],
-      "primary_source_event_id": "EVT-3ebbd1f051ed",
-      "source_headlines": [
-        "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank"
-      ],
-      "source_headline": "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank",
-      "source_url": "https://economymiddleeast.com/news/saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank/?utm_source=rss&utm_medium=rss&utm_campaign=saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank",
-      "source_name": "Economy Middle East",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T07:40:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:05:05Z",
-      "updated_at": "2026-12-14T11:05:05Z",
-      "decay_at": "2026-12-15T19:40:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -305914,6 +305841,78 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-a9b4a768fc88",
+      "idea_version": "IDEAV-59ab5e84aeaa723a",
+      "idea_version_started_at": "2026-12-14T11:05:05Z",
+      "ticker": "RIYADBANK",
+      "company": "Riyad Bank",
+      "exchange": "TADAWUL",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Kingdom Holding's move to acquire a $3.8 billion stake in the bank signals a major capital injection and potential strategic support, which typically drives valuation multiples higher.",
+      "why_now": "The acquisition announcement occurred on December 14, 2026, and the market is currently digesting the impact of the significant stake purchase.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3ebbd1f051ed"
+      ],
+      "primary_source_event_id": "EVT-3ebbd1f051ed",
+      "source_headlines": [
+        "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank"
+      ],
+      "source_headline": "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank",
+      "source_url": "https://economymiddleeast.com/news/saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank/?utm_source=rss&utm_medium=rss&utm_campaign=saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank",
+      "source_name": "Economy Middle East",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T07:40:29Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T11:05:05Z",
+      "updated_at": "2026-12-14T11:05:05Z",
+      "decay_at": "2026-12-15T19:40:29Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309602,14 +309601,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 581,
+    "total_count": 582,
     "shown_count": 500,
-    "hidden_count": 81,
+    "hidden_count": 82,
     "side_counts": {
       "long": {
-        "total_count": 301,
+        "total_count": 302,
         "shown_count": 250,
-        "hidden_count": 51
+        "hidden_count": 52
       },
       "short": {
         "total_count": 280,
@@ -309633,6 +309632,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a9b4a768fc88",
+        "idea_version": "IDEAV-59ab5e84aeaa723a",
+        "idea_version_started_at": "2026-12-14T11:05:05Z",
+        "ticker": "RIYADBANK",
+        "company": "Riyad Bank",
+        "exchange": "TADAWUL",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Kingdom Holding's move to acquire a $3.8 billion stake in the bank signals a major capital injection and potential strategic support, which typically drives valuation multiples higher.",
+        "why_now": "The acquisition announcement occurred on December 14, 2026, and the market is currently digesting the impact of the significant stake purchase.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3ebbd1f051ed"
+        ],
+        "primary_source_event_id": "EVT-3ebbd1f051ed",
+        "source_headlines": [
+          "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank"
+        ],
+        "source_headline": "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank",
+        "source_url": "https://economymiddleeast.com/news/saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank/?utm_source=rss&utm_medium=rss&utm_campaign=saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank",
+        "source_name": "Economy Middle East",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T07:40:29Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T11:05:05Z",
+        "updated_at": "2026-12-14T11:05:05Z",
+        "decay_at": "2026-12-15T19:40:29Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T19:40:29Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-fc426f81932d",
         "idea_version": "IDEAV-569ca6da5ddec4c3",
@@ -342138,81 +342212,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-e3cb3cbedd05",
-        "idea_version": "IDEAV-672646f38cfd612b",
-        "idea_version_started_at": "2026-11-30T11:56:52Z",
-        "ticker": "SYRMA",
-        "company": "Syrma SGS Technology",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company raised its FY27 revenue growth target to 40-45%, signaling stronger-than-expected demand in its export-oriented electronics manufacturing business.",
-        "why_now": "The guidance update was released on 2026-11-30.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8912c03eba99"
-        ],
-        "primary_source_event_id": "EVT-8912c03eba99",
-        "source_headlines": [
-          "Syrma SGS raises FY27 revenue growth target to 40-45%, sees strong export demand"
-        ],
-        "source_headline": "Syrma SGS raises FY27 revenue growth target to 40-45%, sees strong export demand",
-        "source_url": "https://www.cnbctv18.com/business/companies/syrma-sgs-raises-fy27-revenue-growth-guidance-jasbir-singh-gujral-alpha-article-20044127.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-30T08:51:44Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T11:56:52Z",
-        "updated_at": "2026-11-30T11:56:52Z",
-        "decay_at": "2026-12-01T20:51:44Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T11:07:27Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0e799c8b6b37",
         "idea_version": "IDEAV-5090d76b23760dab",
         "idea_version_started_at": "2026-11-30T06:14:53Z",
@@ -346839,7 +346838,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3317,
-    "live_count": 68,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346858,9 +346857,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 215479,
-    "news_picked_today": 2004,
-    "news_dropped_today": 17393
+    "news_seen_today": 216162,
+    "news_picked_today": 2011,
+    "news_dropped_today": 17410
   },
   "book_momentum": {
     "live_count": 8,
