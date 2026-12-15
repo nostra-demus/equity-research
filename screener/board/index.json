@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:00:39Z",
+  "generated_at": "2026-12-15T19:06:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1036,6 +1036,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-838",
+      "headline": "AstraZeneca Bets Up to $11.3 Billion on Rhythm’s Rare Disease Drugs",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/astrazeneca-bets-113-billion-rhythms-rare-disease-drugs",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T17:12:27Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "AstraZeneca is acquiring rights to drugs for up to $11.3 billion, a major capital allocation and strategic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca is acquiring rights to drugs for up to $11.3 billion, a major capital allocation and strategic expansion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "GB"
+        },
+        {
+          "name": "Rhythm Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-807",
       "headline": "Imperial Brands rejects takeover bid from Altria and Japan Tobacco",
       "headline_en": null,
@@ -1954,60 +2008,6 @@
       "companies": [
         {
           "name": "Pfizer",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-660",
-      "headline": "AstraZeneca PLC to Acquire Rhythm Pharmaceuticals for approximately $10.1 billion",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/astrazeneca-plc-acquire-rhythm-pharmaceuticals-approximately-101-billion",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T12:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca announced the acquisition of Rhythm Pharmaceuticals for approximately $10.1 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca announced the acquisition of Rhythm Pharmaceuticals for approximately $10.1 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
           "ticker": null,
           "listing_country": "US"
         }
@@ -346867,9 +346867,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 208741,
-    "news_picked_today": 1899,
-    "news_dropped_today": 16850
+    "news_seen_today": 209653,
+    "news_picked_today": 1931,
+    "news_dropped_today": 16962
   },
   "book_momentum": {
     "live_count": 8,
