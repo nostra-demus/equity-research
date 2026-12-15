@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T11:56:57Z",
+  "generated_at": "2026-12-15T12:00:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-521",
@@ -487,6 +487,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-556",
+      "headline": "Nvidia halts shipments of 4 AI chip models to China amid US export scrutiny: sources",
+      "headline_en": null,
+      "url": "https://www.scmp.com/tech/tech-war/article/3378176/nvidia-halts-shipments-four-ai-chip-models-china-amid-us-export-scrutiny-sources",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T11:00:09Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Nvidia halting shipments of 4 AI chip models to China due to export scrutiny is a major supply chain and revenue impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia halting shipments of 4 AI chip models to China due to export scrutiny is a major supply chain and revenue impact.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1978,55 +2027,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-217",
-      "headline": "Philippine tycoon’s Vista Land faces make-or-break debt deadline on Dec 15",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/asean/philippine-tycoons-vista-land-faces-make-or-break-debt-deadline",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:29:52Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Vista Land faces a critical debt deadline on December 15, posing a significant default risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Vista Land faces a critical debt deadline on December 15, posing a significant default risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Vista Land",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303770,151 +303770,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ab9b382b87c1",
-      "idea_version": "IDEAV-415acedee34f457a",
-      "idea_version_started_at": "2026-12-14T00:07:56Z",
-      "ticker": "06666",
-      "company": "Evergrande Property Services Group Limited",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Goldman Sachs has issued a composite document for an unconditional mandatory cash offer for all remaining shares, setting a firm valuation floor for equity holders.",
-      "why_now": "The composite offer document was formally filed on HKEX on December 13, 2026.",
-      "conviction": 72,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d5a33fd8599b"
-      ],
-      "primary_source_event_id": "EVT-d5a33fd8599b",
-      "source_headlines": [
-        "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)"
-      ],
-      "source_headline": "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400041.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T23:58:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:07:56Z",
-      "updated_at": "2026-12-14T00:07:56Z",
-      "decay_at": "2026-12-15T11:58:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-eedd16af8dba",
-      "idea_version": "IDEAV-696b619c2da2629b",
-      "idea_version_started_at": "2026-12-14T00:07:56Z",
-      "ticker": "00658",
-      "company": "China High Speed Transmission Equipment Group Co., Ltd.",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The joint announcement regarding the very substantial disposal of its equity interest in Nanjing High Speed will generate substantial cash proceeds and simplify corporate structure.",
-      "why_now": "Primary joint filing released on HKEX on December 14, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8d2a549c332e",
-        "EVT-eeb2905f1194"
-      ],
-      "primary_source_event_id": "EVT-8d2a549c332e",
-      "source_headlines": [
-        "FULLSHARE (00607): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED",
-        "C TRANSMISSION (00658): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED"
-      ],
-      "source_headline": "FULLSHARE (00607): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400045.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T00:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:07:56Z",
-      "updated_at": "2026-12-14T00:07:56Z",
-      "decay_at": "2026-12-15T12:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -306802,6 +306657,151 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-ab9b382b87c1",
+      "idea_version": "IDEAV-415acedee34f457a",
+      "idea_version_started_at": "2026-12-14T00:07:56Z",
+      "ticker": "06666",
+      "company": "Evergrande Property Services Group Limited",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Goldman Sachs has issued a composite document for an unconditional mandatory cash offer for all remaining shares, setting a firm valuation floor for equity holders.",
+      "why_now": "The composite offer document was formally filed on HKEX on December 13, 2026.",
+      "conviction": 72,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d5a33fd8599b"
+      ],
+      "primary_source_event_id": "EVT-d5a33fd8599b",
+      "source_headlines": [
+        "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)"
+      ],
+      "source_headline": "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400041.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T23:58:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:07:56Z",
+      "updated_at": "2026-12-14T00:07:56Z",
+      "decay_at": "2026-12-15T11:58:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-eedd16af8dba",
+      "idea_version": "IDEAV-696b619c2da2629b",
+      "idea_version_started_at": "2026-12-14T00:07:56Z",
+      "ticker": "00658",
+      "company": "China High Speed Transmission Equipment Group Co., Ltd.",
+      "exchange": "HKEX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The joint announcement regarding the very substantial disposal of its equity interest in Nanjing High Speed will generate substantial cash proceeds and simplify corporate structure.",
+      "why_now": "Primary joint filing released on HKEX on December 14, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8d2a549c332e",
+        "EVT-eeb2905f1194"
+      ],
+      "primary_source_event_id": "EVT-8d2a549c332e",
+      "source_headlines": [
+        "FULLSHARE (00607): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED",
+        "C TRANSMISSION (00658): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED"
+      ],
+      "source_headline": "FULLSHARE (00607): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400045.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T00:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:07:56Z",
+      "updated_at": "2026-12-14T00:07:56Z",
+      "decay_at": "2026-12-15T12:00:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309771,14 +309771,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 570,
+    "total_count": 572,
     "shown_count": 500,
-    "hidden_count": 70,
+    "hidden_count": 72,
     "side_counts": {
       "long": {
-        "total_count": 297,
+        "total_count": 299,
         "shown_count": 250,
-        "hidden_count": 47
+        "hidden_count": 49
       },
       "short": {
         "total_count": 273,
@@ -309802,6 +309802,157 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-eedd16af8dba",
+        "idea_version": "IDEAV-696b619c2da2629b",
+        "idea_version_started_at": "2026-12-14T00:07:56Z",
+        "ticker": "00658",
+        "company": "China High Speed Transmission Equipment Group Co., Ltd.",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The joint announcement regarding the very substantial disposal of its equity interest in Nanjing High Speed will generate substantial cash proceeds and simplify corporate structure.",
+        "why_now": "Primary joint filing released on HKEX on December 14, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-8d2a549c332e",
+          "EVT-eeb2905f1194"
+        ],
+        "primary_source_event_id": "EVT-8d2a549c332e",
+        "source_headlines": [
+          "FULLSHARE (00607): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED",
+          "C TRANSMISSION (00658): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED"
+        ],
+        "source_headline": "FULLSHARE (00607): JOINT ANNOUNCEMENT VERY SUBSTANTIAL DISPOSAL IN RELATION TO THE PROPOSED DISPOSAL OF EQUITY INTEREST IN NANJING HIGH SPEED",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400045.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T00:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T00:07:56Z",
+        "updated_at": "2026-12-14T00:07:56Z",
+        "decay_at": "2026-12-15T12:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T12:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-ab9b382b87c1",
+        "idea_version": "IDEAV-415acedee34f457a",
+        "idea_version_started_at": "2026-12-14T00:07:56Z",
+        "ticker": "06666",
+        "company": "Evergrande Property Services Group Limited",
+        "exchange": "HKEX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Goldman Sachs has issued a composite document for an unconditional mandatory cash offer for all remaining shares, setting a firm valuation floor for equity holders.",
+        "why_now": "The composite offer document was formally filed on HKEX on December 13, 2026.",
+        "conviction": 72,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d5a33fd8599b"
+        ],
+        "primary_source_event_id": "EVT-d5a33fd8599b",
+        "source_headlines": [
+          "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)"
+        ],
+        "source_headline": "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400041.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T23:58:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T00:07:56Z",
+        "updated_at": "2026-12-14T00:07:56Z",
+        "decay_at": "2026-12-15T11:58:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T11:58:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-8f1df7ea5f44",
         "idea_version": "IDEAV-93ddc0d21cf3421e",
@@ -342081,81 +342232,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-fe0a4c2c5819",
-        "idea_version": "IDEAV-e977f55b32ac2fd9",
-        "idea_version_started_at": "2026-11-30T11:36:47Z",
-        "ticker": "005930",
-        "company": "Lotte E&C",
-        "exchange": "KRX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Successful preemptive financing of 1.1 trillion won strengthens the company's capital structure and liquidity.",
-        "why_now": "The financing was announced on November 30, 2026, providing immediate relief.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6df0dfd78fa2"
-        ],
-        "primary_source_event_id": "EVT-6df0dfd78fa2",
-        "source_headlines": [
-          "Lotte E&C succeeds in preemptive financing of 1.1 trillion won"
-        ],
-        "source_headline": "롯데건설, 1조1000억 원 규모 선제적 자금 조달 성공",
-        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282464",
-        "source_name": "Business Korea — All Articles (CDN)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-30T01:23:09Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T06:27:09Z",
-        "updated_at": "2026-11-30T11:36:47Z",
-        "decay_at": "2026-12-01T13:23:09Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T06:51:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-ded6fa4d2e56",
         "idea_version": "IDEAV-06685ed3269c0e1f",
         "idea_version_started_at": "2026-11-30T01:32:16Z",
@@ -342229,83 +342305,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-03T06:51:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-54895abb3017",
-        "idea_version": "IDEAV-f8a762e7ae070382",
-        "idea_version_started_at": "2026-11-30T01:32:16Z",
-        "ticker": "195940",
-        "company": "HK inno.N",
-        "exchange": "KOSDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Regulatory approval for K-CAB in Vietnam opens a new international revenue stream for the company's flagship gastrointestinal drug.",
-        "why_now": "The approval was officially announced on 2026-11-30, providing a clear catalyst for market expansion.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b6bb890fbb90",
-          "EVT-74512be9f130"
-        ],
-        "primary_source_event_id": "EVT-b6bb890fbb90",
-        "source_headlines": [
-          "HK inno.N K-CAB receives product approval in Vietnam",
-          "HK inno.N’s K-CAB Wins Vietnam Approval"
-        ],
-        "source_headline": "HK이노엔 케이캡, 베트남 품목허가 획득",
-        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282455",
-        "source_name": "Business Korea — All Articles (CDN)",
-        "materiality_max": 82,
-        "newest_source_at": "2026-11-30T01:12:45Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T01:32:16Z",
-        "updated_at": "2026-11-30T01:32:16Z",
-        "decay_at": "2026-12-01T13:12:45Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T03:49:39Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
       },
@@ -347004,7 +347003,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3313,
-    "live_count": 80,
+    "live_count": 78,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347023,9 +347022,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 75467,
-    "news_picked_today": 1019,
-    "news_dropped_today": 11394
+    "news_seen_today": 75994,
+    "news_picked_today": 1031,
+    "news_dropped_today": 11406
   },
   "book_momentum": {
     "live_count": 8,
