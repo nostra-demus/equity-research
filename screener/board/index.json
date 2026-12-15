@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-15T17:03:04Z",
+  "generated_at": "2026-12-15T17:10:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-746",
+      "headline": "REVOKED - Innovation Pharmaceuticals Inc. (0001355250) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1355250/999999999726001907/9999999997-26-001907-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-15T16:41:41Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Company's SEC filer status revoked, indicating delisting or going-concern failure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company's SEC filer status revoked, indicating delisting or going-concern failure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Innovation Pharmaceuticals Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-747",
+      "headline": "REVOKED - Golden Developing Solutions, Inc. (0001736865) (Filer)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1736865/999999999726001906/9999999997-26-001906-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-15T16:39:25Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Company's SEC filer status revoked, indicating delisting or going-concern failure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company's SEC filer status revoked, indicating delisting or going-concern failure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Golden Developing Solutions, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-726",
       "headline": "25-NSE - BECTON DICKINSON & CO (0000010795) (Subject)",
@@ -1912,105 +2010,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-617",
-      "headline": "Meta Fined €275 Million by French Watchdog Over Ad Practices",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-15/meta-fined-275-million-by-french-watchdog-over-ad-verification",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T10:00:44Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meta Platforms",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-508",
-      "headline": "AstraZeneca agrees £8.7bn buyout of drug firm targeting severe obesity",
-      "headline_en": null,
-      "url": "https://www.independent.co.uk/news/business/astrazeneca-boston-swedish-astra-massachusetts-b3102891.html",
-      "source_name": "The Independent — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T09:56:56Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca is acquiring a drug firm for £8.7bn to expand its obesity portfolio.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is acquiring a drug firm for £8.7bn to expand its obesity portfolio.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303680,78 +303679,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8d6beadade15",
-      "idea_version": "IDEAV-a438411cede8a669",
-      "idea_version_started_at": "2026-12-14T05:33:01Z",
-      "ticker": "NCC",
-      "company": "National Cement Company",
-      "exchange": "DFM",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Al Ghurair has launched a formal Dh748 million acquisition offer, creating a floor for the stock price near the tender value.",
-      "why_now": "The offer was launched on December 14, 2026, initiating the formal M&A arbitrage window.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-29e712f8a5fe"
-      ],
-      "primary_source_event_id": "EVT-29e712f8a5fe",
-      "source_headlines": [
-        "Al Ghurair launches Dh748m offer for National Cement Company"
-      ],
-      "source_headline": "Al Ghurair launches Dh748m offer for National Cement Company",
-      "source_url": "https://gulfnews.com/business/markets/al-ghurair-launches-dh748m-offer-for-national-cement-company-1.500782719",
-      "source_name": "Gulf News",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T05:06:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T05:33:01Z",
-      "updated_at": "2026-12-14T05:33:01Z",
-      "decay_at": "2026-12-15T17:06:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -306210,6 +306137,78 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-8d6beadade15",
+      "idea_version": "IDEAV-a438411cede8a669",
+      "idea_version_started_at": "2026-12-14T05:33:01Z",
+      "ticker": "NCC",
+      "company": "National Cement Company",
+      "exchange": "DFM",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Al Ghurair has launched a formal Dh748 million acquisition offer, creating a floor for the stock price near the tender value.",
+      "why_now": "The offer was launched on December 14, 2026, initiating the formal M&A arbitrage window.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-29e712f8a5fe"
+      ],
+      "primary_source_event_id": "EVT-29e712f8a5fe",
+      "source_headlines": [
+        "Al Ghurair launches Dh748m offer for National Cement Company"
+      ],
+      "source_headline": "Al Ghurair launches Dh748m offer for National Cement Company",
+      "source_url": "https://gulfnews.com/business/markets/al-ghurair-launches-dh748m-offer-for-national-cement-company-1.500782719",
+      "source_name": "Gulf News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T05:06:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T05:33:01Z",
+      "updated_at": "2026-12-14T05:33:01Z",
+      "decay_at": "2026-12-15T17:06:20Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309682,14 +309681,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 577,
+    "total_count": 578,
     "shown_count": 500,
-    "hidden_count": 77,
+    "hidden_count": 78,
     "side_counts": {
       "long": {
-        "total_count": 300,
+        "total_count": 301,
         "shown_count": 250,
-        "hidden_count": 50
+        "hidden_count": 51
       },
       "short": {
         "total_count": 277,
@@ -309713,6 +309712,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8d6beadade15",
+        "idea_version": "IDEAV-a438411cede8a669",
+        "idea_version_started_at": "2026-12-14T05:33:01Z",
+        "ticker": "NCC",
+        "company": "National Cement Company",
+        "exchange": "DFM",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Al Ghurair has launched a formal Dh748 million acquisition offer, creating a floor for the stock price near the tender value.",
+        "why_now": "The offer was launched on December 14, 2026, initiating the formal M&A arbitrage window.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-29e712f8a5fe"
+        ],
+        "primary_source_event_id": "EVT-29e712f8a5fe",
+        "source_headlines": [
+          "Al Ghurair launches Dh748m offer for National Cement Company"
+        ],
+        "source_headline": "Al Ghurair launches Dh748m offer for National Cement Company",
+        "source_url": "https://gulfnews.com/business/markets/al-ghurair-launches-dh748m-offer-for-national-cement-company-1.500782719",
+        "source_name": "Gulf News",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T05:06:20Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T05:33:01Z",
+        "updated_at": "2026-12-14T05:33:01Z",
+        "decay_at": "2026-12-15T17:06:20Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T17:06:20Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-09087d046542",
         "idea_version": "IDEAV-efed6652653cc769",
@@ -341994,81 +342068,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c08f88efa817",
-        "idea_version": "IDEAV-deb7c8a023a697f8",
-        "idea_version_started_at": "2026-11-30T06:41:52Z",
-        "ticker": "CRAFTSMAN",
-        "company": "Craftsman Automation",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of EATA enhances the company's manufacturing capabilities and provides immediate synergy potential in the automotive and industrial segments.",
-        "why_now": "The market is reacting to the acquisition announcement and positive analyst commentary from Goldman Sachs on November 30, 2026.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f5f89bc7695f"
-        ],
-        "primary_source_event_id": "EVT-f5f89bc7695f",
-        "source_headlines": [
-          "Craftsman Automation shares gain after EATA acquisition; Goldman Sachs sees potential synergies"
-        ],
-        "source_headline": "Craftsman Automation shares gain after EATA acquisition; Goldman Sachs sees potential synergies",
-        "source_url": "https://www.cnbctv18.com/market/craftsman-automation-share-price-gains-eata-acquisition-goldman-sachs-sees-potential-synergies-20044225.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 90,
-        "newest_source_at": "2026-11-30T06:13:29Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-28T13:37:18Z",
-        "updated_at": "2026-11-30T06:41:52Z",
-        "decay_at": "2026-12-01T18:13:29Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T06:51:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-0e799c8b6b37",
         "idea_version": "IDEAV-5090d76b23760dab",
         "idea_version_started_at": "2026-11-30T06:14:53Z",
@@ -346916,7 +346915,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3317,
-    "live_count": 73,
+    "live_count": 72,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346935,9 +346934,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 179976,
-    "news_picked_today": 1568,
-    "news_dropped_today": 15621
+    "news_seen_today": 183046,
+    "news_picked_today": 1576,
+    "news_dropped_today": 15685
   },
   "book_momentum": {
     "live_count": 8,
