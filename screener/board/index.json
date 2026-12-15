@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:53:13Z",
+  "generated_at": "2026-12-15T17:59:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1501,6 +1501,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-791",
+      "headline": "Meta Fined Nearly $300 Million in France Over Online Ad Practices",
+      "headline_en": null,
+      "url": "https://www.wsj.com/tech/meta-fined-nearly-300-million-in-france-over-online-ad-practices-d5095fbe?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T14:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Meta was fined nearly $300 million by French regulators regarding online advertising practices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Meta was fined nearly $300 million by French regulators regarding online advertising practices.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-688",
       "headline": "BofA get CCI's nod to acquire 49.9% in Jio Credit for ₹18,268 crore",
       "headline_en": null,
@@ -1958,55 +2007,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-612",
-      "headline": "LIV Golf bankruptcy: DeChambeau and Johnson among stars claiming $345m",
-      "headline_en": null,
-      "url": "https://gulfnews.com/sport/golf-in-uae/liv-golf-bankruptcy-dechambeau-and-johnson-among-stars-claiming-345m-1.500784569",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T11:12:24Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "LIV Golf has filed for bankruptcy with $345m in claims.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "LIV Golf has filed for bankruptcy with $345m in claims.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LIV Golf",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346931,9 +346931,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 197002,
-    "news_picked_today": 1757,
-    "news_dropped_today": 16104
+    "news_seen_today": 197901,
+    "news_picked_today": 1770,
+    "news_dropped_today": 16115
   },
   "book_momentum": {
     "live_count": 8,
