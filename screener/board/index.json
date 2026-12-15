@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T16:46:10Z",
+  "generated_at": "2026-12-15T16:53:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-726",
@@ -884,6 +884,56 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-733",
+      "headline": "Pfizer Just Warned of a $5 Billion Patent Hit in 2027. Is Its 6%+ Dividend Still Safe?",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/15/pfizer-just-warned-of-a-usd5-billion-patent-hit-in-2027-is-its-6-dividend-still-safe/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T16:30:02Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Pfizer warned of $5 billion revenue loss in 2027 from patent expiration, materially impacting forward guidance and operating cash flow.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pfizer warned of $5 billion revenue loss in 2027 from patent expiration, materially impacting forward guidance and operating cash flow.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pfizer Inc.",
+          "ticker": "PFE",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1958,56 +2008,6 @@
           "name": "Sportsman's Warehouse Holdings",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-590",
-      "headline": "SpiceJet extends scheduled flight cancellations till December 31 amid financial crisis: Report",
-      "headline_en": null,
-      "url": "https://www.livemint.com/news/india/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis-11797327798288.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T09:47:50Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "SpiceJet is extending flight cancellations through year-end due to an ongoing financial crisis.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet is extending flight cancellations through year-end due to an ongoing financial crisis.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -346937,9 +346937,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 173794,
-    "news_picked_today": 1528,
-    "news_dropped_today": 15421
+    "news_seen_today": 175427,
+    "news_picked_today": 1542,
+    "news_dropped_today": 15551
   },
   "book_momentum": {
     "live_count": 8,
