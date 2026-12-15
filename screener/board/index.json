@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:11:49Z",
+  "generated_at": "2026-12-15T00:21:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-013",
@@ -106,6 +106,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-024",
+      "headline": "CN Energy Group. Inc. Subsidiary Signs Activated Carbon Supply Contract Valued at Approximately US$ 2.1 Million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/cn-energy-group-inc-subsidiary-signs-activated-carbon-supply-contract-valued-approximately",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T23:59:08Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "CN Energy Group subsidiary secured a $2.1 million supply contract, which is a material revenue-generating event for a small-cap company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "CN Energy Group subsidiary secured a $2.1 million supply contract, which is a material revenue-generating event for a small-cap company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CN Energy Group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-003",
       "headline": "Immersion Corporation Reports Second Quarter of Fiscal 2027 Results",
       "headline_en": null,
@@ -150,6 +199,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-019",
+      "headline": "ARC: Update on Proposed Acquisition of a 25% Interest in Ausbiz",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ARC?key=2924-03174813-2A1717024",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T00:06:41Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "ARC is proposing to acquire a 25% interest in Ausbiz, representing a strategic expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "ARC is proposing to acquire a 25% interest in Ausbiz, representing a strategic expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ARC",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -247,6 +345,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-022",
+      "headline": "US and India announce trade deal at G20",
+      "headline_en": null,
+      "url": "https://thehill.com/homenews/administration/6280396-us-india-trade-deal-g20/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:17:12Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "A trade deal between the US and India is a major geopolitical and economic event affecting bilateral trade flows.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "A trade deal between the US and India is a major geopolitical and economic event affecting bilateral trade flows.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-005",
       "headline": "RTR: Becoming a substantial holder",
       "headline_en": null,
@@ -288,6 +429,98 @@
           "name": "Rumble Resources",
           "ticker": "RTR",
           "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-023",
+      "headline": "House passes healthcare package, sending it to Senate",
+      "headline_en": null,
+      "url": "https://thehill.com/homenews/6280375-house-passes-bipartisan-healthcare-package/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:14:49Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The passage of a healthcare package by the House introduces legislative changes that could impact the healthcare sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 71,
+      "triage_reason": "The passage of a healthcare package by the House introduces legislative changes that could impact the healthcare sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-021",
+      "headline": "Britoil Offshore Services Agrees to Buy Seacor Marine",
+      "headline_en": null,
+      "url": "https://maritime-executive.com/article/britoil-offshore-services-agrees-to-buy-seacor-marine",
+      "source_name": "Maritime Executive",
+      "input_nature": "shipping_rate_move",
+      "found_at": "2026-12-15T00:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Britoil Offshore Services has agreed to acquire Seacor Marine, a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 70,
+      "triage_reason": "Britoil Offshore Services has agreed to acquire Seacor Marine, a significant M&A event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": -33,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "official_data",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Seacor Marine",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -389,6 +622,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-026",
+      "headline": "State AGs sue to block federal rule governing sports betting on prediction markets",
+      "headline_en": null,
+      "url": "https://www.theverge.com/policy/1056094/states-sue-cftc-block-federal-rule",
+      "source_name": "The Verge",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-14T23:29:12Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "State AGs suing to block sports betting rules creates regulatory uncertainty for the online gambling and prediction market sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "State AGs suing to block sports betting rules creates regulatory uncertainty for the online gambling and prediction market sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -585,6 +861,56 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-020",
+      "headline": "States Sue to Vacate Federal Deal to Buy Back RWE’s Offshore Wind Leases",
+      "headline_en": null,
+      "url": "https://maritime-executive.com/article/states-sue-to-vacate-federal-deal-to-buy-back-rwe-s-offshore-wind-leases",
+      "source_name": "Maritime Executive",
+      "input_nature": "shipping_rate_move",
+      "found_at": "2026-12-15T00:13:20Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "States are suing to vacate a federal deal involving RWE's offshore wind leases, creating regulatory and operational risk for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "States are suing to vacate a federal deal involving RWE's offshore wind leases, creating regulatory and operational risk for the company.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": -33,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "official_data",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RWE",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -866,6 +1192,49 @@
           "listing_country": "CN"
         }
       ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-025",
+      "headline": "Oil Trades Near Four-Month Low as Glut Outweighs Hormuz Risks",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/oil-trades-near-four-month-low-as-glut-outweighs-hormuz-risks-11797293446467.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T00:10:46Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Oil prices trading near a four-month low due to supply glut concerns impacts energy sector margins and global macro sentiment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Oil prices trading near a four-month low due to supply glut concerns impacts energy sector margins and global macro sentiment.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": -22,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "commodity",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -299723,76 +300092,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-34b1c0c0d084",
-      "idea_version": "IDEAV-ed23884fd24f6969",
-      "idea_version_started_at": "2026-12-13T12:46:45Z",
-      "ticker": "BCE",
-      "company": "BCE Inc.",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has issued new guidance targeting $500 million in annual AI campus revenue and a reduction in debt levels by 2027, signaling a pivot toward higher-margin growth.",
-      "why_now": "The guidance was released on December 13, 2026, providing a clear multi-year financial roadmap.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-82ecb0abe90c"
-      ],
-      "primary_source_event_id": "EVT-82ecb0abe90c",
-      "source_headlines": [
-        "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027"
-      ],
-      "source_headline": "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027",
-      "source_url": "https://www.nasdaq.com/articles/bce-targets-500-million-annual-ai-campus-revenue-lower-debt-2027",
-      "source_name": "Nasdaq",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-13T12:12:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T12:46:45Z",
-      "updated_at": "2026-12-13T12:46:45Z",
-      "decay_at": "2026-12-15T00:12:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e5f0079254ae",
       "idea_version": "IDEAV-ef55f24a38c193e7",
       "idea_version_started_at": "2026-12-13T17:12:49Z",
@@ -304084,6 +304383,76 @@
       "surfaced_at": "2026-12-12T04:26:21Z",
       "updated_at": "2026-12-12T04:26:21Z",
       "decay_at": "2026-12-13T14:44:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-34b1c0c0d084",
+      "idea_version": "IDEAV-ed23884fd24f6969",
+      "idea_version_started_at": "2026-12-13T12:46:45Z",
+      "ticker": "BCE",
+      "company": "BCE Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has issued new guidance targeting $500 million in annual AI campus revenue and a reduction in debt levels by 2027, signaling a pivot toward higher-margin growth.",
+      "why_now": "The guidance was released on December 13, 2026, providing a clear multi-year financial roadmap.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-82ecb0abe90c"
+      ],
+      "primary_source_event_id": "EVT-82ecb0abe90c",
+      "source_headlines": [
+        "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027"
+      ],
+      "source_headline": "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027",
+      "source_url": "https://www.nasdaq.com/articles/bce-targets-500-million-annual-ai-campus-revenue-lower-debt-2027",
+      "source_name": "Nasdaq",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-13T12:12:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T12:46:45Z",
+      "updated_at": "2026-12-13T12:46:45Z",
+      "decay_at": "2026-12-15T00:12:13Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -308888,14 +309257,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 582,
+    "total_count": 583,
     "shown_count": 500,
-    "hidden_count": 82,
+    "hidden_count": 83,
     "side_counts": {
       "long": {
-        "total_count": 300,
+        "total_count": 301,
         "shown_count": 250,
-        "hidden_count": 50
+        "hidden_count": 51
       },
       "short": {
         "total_count": 283,
@@ -308919,6 +309288,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-34b1c0c0d084",
+        "idea_version": "IDEAV-ed23884fd24f6969",
+        "idea_version_started_at": "2026-12-13T12:46:45Z",
+        "ticker": "BCE",
+        "company": "BCE Inc.",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has issued new guidance targeting $500 million in annual AI campus revenue and a reduction in debt levels by 2027, signaling a pivot toward higher-margin growth.",
+        "why_now": "The guidance was released on December 13, 2026, providing a clear multi-year financial roadmap.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-82ecb0abe90c"
+        ],
+        "primary_source_event_id": "EVT-82ecb0abe90c",
+        "source_headlines": [
+          "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027"
+        ],
+        "source_headline": "BCE Targets $500 Million in Annual AI Campus Revenue, Lower Debt by 2027",
+        "source_url": "https://www.nasdaq.com/articles/bce-targets-500-million-annual-ai-campus-revenue-lower-debt-2027",
+        "source_name": "Nasdaq",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-13T12:12:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T12:46:45Z",
+        "updated_at": "2026-12-13T12:46:45Z",
+        "decay_at": "2026-12-15T00:12:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T00:12:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3b4e2ac6874a",
         "idea_version": "IDEAV-a40980afc50c268d",
@@ -340983,79 +341425,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-1bc22db9626b",
-        "idea_version": "IDEAV-1f57933af4e8d718",
-        "idea_version_started_at": "2026-11-29T12:06:10Z",
-        "ticker": "PG",
-        "company": "Procter & Gamble",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company announced a $15 billion capital return program for fiscal 2027, which will likely support earnings per share through share repurchases and dividend payments.",
-        "why_now": "The announcement was made on 2026-11-29, providing a clear catalyst for capital allocation expectations in the upcoming fiscal year.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b82e88e42f8d"
-        ],
-        "primary_source_event_id": "EVT-b82e88e42f8d",
-        "source_headlines": [
-          "Procter & Gamble Plans to Return $15 Billion to Shareholders in Fiscal 2027"
-        ],
-        "source_headline": "Procter & Gamble Plans to Return $15 Billion to Shareholders in Fiscal 2027",
-        "source_url": "https://www.fool.com/investing/2026/11/29/procter-and-gamble-plans-to-return-15-billion-to-shareholders-in-fiscal-2027/?source=iedfolrf0000001",
-        "source_name": "The Motley Fool",
-        "materiality_max": 88,
-        "newest_source_at": "2026-11-29T11:43:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T12:06:10Z",
-        "updated_at": "2026-11-29T12:06:10Z",
-        "decay_at": "2026-11-30T23:43:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-02T11:59:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1210b5ac920e",
         "idea_version": "IDEAV-4f175bf6d95aff3f",
         "idea_version_started_at": "2026-11-29T11:47:25Z",
@@ -346123,7 +346492,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3283,
-    "live_count": 72,
+    "live_count": 71,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346133,7 +346502,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6065,
+    "inbox_unconsumed": 6073,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -346142,9 +346511,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 150,
-    "news_picked_today": 18,
-    "news_dropped_today": 132
+    "news_seen_today": 197,
+    "news_picked_today": 26,
+    "news_dropped_today": 171
   },
   "book_momentum": {
     "live_count": 8,
