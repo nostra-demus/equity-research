@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:00:26Z",
+  "generated_at": "2026-12-15T09:45:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-368",
@@ -389,6 +389,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-488",
+      "headline": "AstraZeneca to buy US obesity drugmaker Rhythm in $11.2bn deal",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/2026/dec/15/astrazeneca-buy-us-obesity-drugmaker-rhythm-pharmaceuticals",
+      "source_name": "The Guardian — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T08:24:43Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "AstraZeneca agrees $11.2bn acquisition of Rhythm Pharmaceuticals; named deal value, both companies identified, clear capital allocation and strategic obesity-market entry.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca agrees $11.2bn acquisition of Rhythm Pharmaceuticals; named deal value, both companies identified, clear capital allocation and strategic obesity-market entry.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": "AZN",
+          "listing_country": "GB"
+        },
+        {
+          "name": "Rhythm Pharmaceuticals",
+          "ticker": "RTHM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1983,56 +2037,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-086",
-      "headline": "Chicken producer Ingham’s warns cyber-attack supply chain disruptions will cost up to $20m",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/15/inghams-chicken-australia-woolworths-cyber-attack-supply-chain-costs",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:58:30Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Ingham's Group expects a $20 million cost impact due to supply chain disruptions from a cyber-attack.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ingham's Group expects a $20 million cost impact due to supply chain disruptions from a cyber-attack.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "cybersecurity",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ingham's Group",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -304128,78 +304132,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-23d292b4cefa",
-      "idea_version": "IDEAV-c695abefd76a0d71",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "RWC",
-      "company": "Reliance Worldwide Corporation",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is involved in an M&A transaction where the scheme consideration is denominated in AUD.",
-      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-add629f047e0"
-      ],
-      "primary_source_event_id": "EVT-add629f047e0",
-      "source_headlines": [
-        "RWC: AUD denominated Scheme consideration"
-      ],
-      "source_headline": "RWC: AUD denominated Scheme consideration",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RWC?key=2924-03174133-3A708893",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-13T21:32:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:32:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -304410,78 +304342,6 @@
       "surfaced_at": "2026-12-13T10:44:19Z",
       "updated_at": "2026-12-14T04:42:41Z",
       "decay_at": "2026-12-15T16:02:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-bdd0b8cf367f",
-      "idea_version": "IDEAV-f28a8d7a70e96384",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "CPV",
-      "company": "CopperCorp",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Shareholders approved the sale of Skyline, and drill plans are advancing, indicating positive operational progress.",
-      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-84ef82725357"
-      ],
-      "primary_source_event_id": "EVT-84ef82725357",
-      "source_headlines": [
-        "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]"
-      ],
-      "source_headline": "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BUS?key=2924-03174121-6A1360326",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-13T21:26:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:26:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -308386,6 +308246,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-23d292b4cefa",
+      "idea_version": "IDEAV-c695abefd76a0d71",
+      "idea_version_started_at": "2026-12-13T21:56:54Z",
+      "ticker": "RWC",
+      "company": "Reliance Worldwide Corporation",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is involved in an M&A transaction where the scheme consideration is denominated in AUD.",
+      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-add629f047e0"
+      ],
+      "primary_source_event_id": "EVT-add629f047e0",
+      "source_headlines": [
+        "RWC: AUD denominated Scheme consideration"
+      ],
+      "source_headline": "RWC: AUD denominated Scheme consideration",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RWC?key=2924-03174133-3A708893",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 98,
+      "newest_source_at": "2026-12-13T21:32:46Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T21:56:54Z",
+      "updated_at": "2026-12-13T21:56:54Z",
+      "decay_at": "2026-12-15T09:32:46Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4538dfd050fb",
       "idea_version": "IDEAV-b60614f3ffd0dfd2",
       "idea_version_started_at": "2026-12-12T08:41:53Z",
@@ -308453,6 +308385,78 @@
       "surfaced_at": "2026-12-12T08:41:53Z",
       "updated_at": "2026-12-12T08:41:53Z",
       "decay_at": "2026-12-13T20:28:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-bdd0b8cf367f",
+      "idea_version": "IDEAV-f28a8d7a70e96384",
+      "idea_version_started_at": "2026-12-13T21:56:54Z",
+      "ticker": "CPV",
+      "company": "CopperCorp",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Shareholders approved the sale of Skyline, and drill plans are advancing, indicating positive operational progress.",
+      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-84ef82725357"
+      ],
+      "primary_source_event_id": "EVT-84ef82725357",
+      "source_headlines": [
+        "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]"
+      ],
+      "source_headline": "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BUS?key=2924-03174121-6A1360326",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-13T21:26:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T21:56:54Z",
+      "updated_at": "2026-12-13T21:56:54Z",
+      "decay_at": "2026-12-15T09:26:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309910,14 +309914,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 563,
+    "total_count": 565,
     "shown_count": 500,
-    "hidden_count": 63,
+    "hidden_count": 65,
     "side_counts": {
       "long": {
-        "total_count": 296,
+        "total_count": 298,
         "shown_count": 250,
-        "hidden_count": 46
+        "hidden_count": 48
       },
       "short": {
         "total_count": 268,
@@ -309941,6 +309945,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-23d292b4cefa",
+        "idea_version": "IDEAV-c695abefd76a0d71",
+        "idea_version_started_at": "2026-12-13T21:56:54Z",
+        "ticker": "RWC",
+        "company": "Reliance Worldwide Corporation",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is involved in an M&A transaction where the scheme consideration is denominated in AUD.",
+        "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-add629f047e0"
+        ],
+        "primary_source_event_id": "EVT-add629f047e0",
+        "source_headlines": [
+          "RWC: AUD denominated Scheme consideration"
+        ],
+        "source_headline": "RWC: AUD denominated Scheme consideration",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RWC?key=2924-03174133-3A708893",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 98,
+        "newest_source_at": "2026-12-13T21:32:46Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T21:56:54Z",
+        "updated_at": "2026-12-13T21:56:54Z",
+        "decay_at": "2026-12-15T09:32:46Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T09:32:46Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-bdd0b8cf367f",
+        "idea_version": "IDEAV-f28a8d7a70e96384",
+        "idea_version_started_at": "2026-12-13T21:56:54Z",
+        "ticker": "CPV",
+        "company": "CopperCorp",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Shareholders approved the sale of Skyline, and drill plans are advancing, indicating positive operational progress.",
+        "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-84ef82725357"
+        ],
+        "primary_source_event_id": "EVT-84ef82725357",
+        "source_headlines": [
+          "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]"
+        ],
+        "source_headline": "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BUS?key=2924-03174121-6A1360326",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-13T21:26:06Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T21:56:54Z",
+        "updated_at": "2026-12-13T21:56:54Z",
+        "decay_at": "2026-12-15T09:26:06Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T09:26:06Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3ea0a3c6193a",
         "idea_version": "IDEAV-6e08e459c5cc15c6",
@@ -342145,154 +342299,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f64bbbd95f6f",
-        "idea_version": "IDEAV-4f2e7891e1bf3984",
-        "idea_version_started_at": "2026-11-29T21:45:46Z",
-        "ticker": "MP1",
-        "company": "Megaport",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Megaport is acquiring Aryaka Networks, a move that expands its global software-defined network footprint and adds significant enterprise-grade managed service capabilities to its existing platform.",
-        "why_now": "The acquisition was formally announced via an ASX filing on 2026-11-29.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3ac143f236bf"
-        ],
-        "primary_source_event_id": "EVT-3ac143f236bf",
-        "source_headlines": [
-          "MP1: Aryaka Networks Acquisition [price-sensitive]"
-        ],
-        "source_headline": "MP1: Aryaka Networks Acquisition [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MP1?key=2924-03168287-2A1713613",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-29T21:26:33Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T21:45:46Z",
-        "updated_at": "2026-11-29T21:45:46Z",
-        "decay_at": "2026-12-01T09:26:33Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T06:51:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3d1ee3a03145",
-        "idea_version": "IDEAV-12dd3e82d9735c1e",
-        "idea_version_started_at": "2026-11-29T21:45:46Z",
-        "ticker": "AZY",
-        "company": "Antipa Minerals",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The Minyari project pre-feasibility study confirms a 1.7 Moz ore reserve and a A$1.6B net present value, significantly de-risking the asset and providing a clear path to production.",
-        "why_now": "The PFS results were released in an official ASX filing on 2026-11-29.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ac0f02469f88"
-        ],
-        "primary_source_event_id": "EVT-ac0f02469f88",
-        "source_headlines": [
-          "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]"
-        ],
-        "source_headline": "AZY: Minyari PFS delivers A$1.6B NPV & Maiden 1.7 Moz Ore Reserve [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AZY?key=2924-03168222-6A1357774",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-29T21:17:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T21:45:46Z",
-        "updated_at": "2026-11-29T21:45:46Z",
-        "decay_at": "2026-12-01T09:17:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T03:49:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1210b5ac920e",
         "idea_version": "IDEAV-4f175bf6d95aff3f",
         "idea_version_started_at": "2026-11-29T11:47:25Z",
@@ -347137,7 +347143,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3309,
-    "live_count": 89,
+    "live_count": 87,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347156,9 +347162,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 46136,
-    "news_picked_today": 779,
-    "news_dropped_today": 7674
+    "news_seen_today": 53534,
+    "news_picked_today": 795,
+    "news_dropped_today": 9218
   },
   "book_momentum": {
     "live_count": 8,
