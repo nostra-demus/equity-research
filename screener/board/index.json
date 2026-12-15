@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T21:28:24Z",
+  "generated_at": "2026-12-15T21:28:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-922",
@@ -302935,79 +302935,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-81d1743429b0",
-      "idea_version": "IDEAV-f716ee1e92527116",
-      "idea_version_started_at": "2026-12-14T11:30:25Z",
-      "ticker": "KRBL",
-      "company": "KRBL Ltd",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The FSSAI has ordered a recall of India Gate basmati rice due to safety violations, which will likely lead to significant brand damage, inventory write-offs, and potential regulatory fines.",
-      "why_now": "The recall order was issued on 2026-12-14, creating immediate operational and reputational risk.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fbe9ac280e98",
-        "EVT-3d298ef8b896"
-      ],
-      "primary_source_event_id": "EVT-fbe9ac280e98",
-      "source_headlines": [
-        "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
-        "FSSAI finds sample of India Gate basmati rice 'unsafe', issues recall order to KRBL"
-      ],
-      "source_headline": "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
-      "source_url": "https://www.freepressjournal.in/business/food-safety-alarm-over-india-gate-basmati-rice-fssai-orders-recall-after-sample-found-unsafe",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T09:28:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:30:25Z",
-      "updated_at": "2026-12-14T11:30:25Z",
-      "decay_at": "2026-12-15T21:28:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -305754,6 +305681,79 @@
       "surfaced_at": "2026-12-14T11:56:58Z",
       "updated_at": "2026-12-14T11:56:58Z",
       "decay_at": "2026-12-15T20:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-81d1743429b0",
+      "idea_version": "IDEAV-f716ee1e92527116",
+      "idea_version_started_at": "2026-12-14T11:30:25Z",
+      "ticker": "KRBL",
+      "company": "KRBL Ltd",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The FSSAI has ordered a recall of India Gate basmati rice due to safety violations, which will likely lead to significant brand damage, inventory write-offs, and potential regulatory fines.",
+      "why_now": "The recall order was issued on 2026-12-14, creating immediate operational and reputational risk.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fbe9ac280e98",
+        "EVT-3d298ef8b896"
+      ],
+      "primary_source_event_id": "EVT-fbe9ac280e98",
+      "source_headlines": [
+        "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
+        "FSSAI finds sample of India Gate basmati rice 'unsafe', issues recall order to KRBL"
+      ],
+      "source_headline": "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
+      "source_url": "https://www.freepressjournal.in/business/food-safety-alarm-over-india-gate-basmati-rice-fssai-orders-recall-after-sample-found-unsafe",
+      "source_name": "Free Press Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T09:28:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T11:30:25Z",
+      "updated_at": "2026-12-14T11:30:25Z",
+      "decay_at": "2026-12-15T21:28:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309589,9 +309589,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 586,
+    "total_count": 587,
     "shown_count": 500,
-    "hidden_count": 86,
+    "hidden_count": 87,
     "side_counts": {
       "long": {
         "total_count": 304,
@@ -309599,9 +309599,9 @@
         "hidden_count": 54
       },
       "short": {
-        "total_count": 282,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 33
       }
     },
     "retention": {
@@ -309620,6 +309620,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-81d1743429b0",
+        "idea_version": "IDEAV-f716ee1e92527116",
+        "idea_version_started_at": "2026-12-14T11:30:25Z",
+        "ticker": "KRBL",
+        "company": "KRBL Ltd",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The FSSAI has ordered a recall of India Gate basmati rice due to safety violations, which will likely lead to significant brand damage, inventory write-offs, and potential regulatory fines.",
+        "why_now": "The recall order was issued on 2026-12-14, creating immediate operational and reputational risk.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fbe9ac280e98",
+          "EVT-3d298ef8b896"
+        ],
+        "primary_source_event_id": "EVT-fbe9ac280e98",
+        "source_headlines": [
+          "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
+          "FSSAI finds sample of India Gate basmati rice 'unsafe', issues recall order to KRBL"
+        ],
+        "source_headline": "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
+        "source_url": "https://www.freepressjournal.in/business/food-safety-alarm-over-india-gate-basmati-rice-fssai-orders-recall-after-sample-found-unsafe",
+        "source_name": "Free Press Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T09:28:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T11:30:25Z",
+        "updated_at": "2026-12-14T11:30:25Z",
+        "decay_at": "2026-12-15T21:28:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T21:28:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-49a2653dd307",
         "idea_version": "IDEAV-ca1e0047f9f70df2",
@@ -346753,86 +346829,12 @@
         "archived_at": "2026-11-28T21:05:55Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-36fde71fdc50",
-        "idea_version": "IDEAV-89f2a055fa6fa158",
-        "idea_version_started_at": "2026-11-25T21:50:14Z",
-        "ticker": "00674",
-        "company": "China Tangshang",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The profit warning signals negative earnings momentum, which often precedes further operational challenges.",
-        "why_now": "The filing was released on 2026-11-25, making the information current and actionable.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a6011ccd28fc"
-        ],
-        "primary_source_event_id": "EVT-a6011ccd28fc",
-        "source_headlines": [
-          "CHINA TANGSHANG (00674): PROFIT WARNING"
-        ],
-        "source_headline": "CHINA TANGSHANG (00674): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501469.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-25T13:26:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T21:50:14Z",
-        "updated_at": "2026-11-25T21:50:14Z",
-        "decay_at": "2026-11-27T01:26:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-28T13:37:25Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3317,
-    "live_count": 63,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
