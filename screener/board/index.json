@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:06:39Z",
+  "generated_at": "2026-12-15T19:15:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -987,6 +987,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-842",
+      "headline": "Stellantis Is Idling 9 North American Plants",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/15/stellantis-is-idling-9-north-american-plants/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T17:28:23Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Stellantis is idling 9 North American plants, indicating a significant production cut and operational contraction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Stellantis is idling 9 North American plants, indicating a significant production cut and operational contraction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Stellantis",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-801",
       "headline": "Without Public USAF Commitment to Buy More Reapers, General Atomics To Invest Up to $600 Million for MQ-9A Re-Start",
       "headline_en": null,
@@ -1144,6 +1193,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-858",
+      "headline": "Saudi Arabia, US move ahead with $24B F-35 fighter jet sale: What to know",
+      "headline_en": null,
+      "url": "https://www.al-monitor.com/originals/2026/12/saudi-arabia-us-move-ahead-24b-f-35-fighter-jet-sale-what-know",
+      "source_name": "Al-Monitor",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T16:52:30Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "A $24 billion defense contract for F-35 fighter jets is a major capital expenditure and strategic deal for the involved parties.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A $24 billion defense contract for F-35 fighter jets is a major capital expenditure and strategic deal for the involved parties.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lockheed Martin",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1907,109 +2005,6 @@
           "name": "Jio Credit",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-671",
-      "headline": "Trump Media shareholders approve merger with nuclear fusion developer TAE Technologies",
-      "headline_en": null,
-      "url": "https://www.foxbusiness.com/markets/trump-media-shareholders-approve-tae-technologies-merger",
-      "source_name": "Fox Business — Markets",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T14:00:44Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Shareholders approved a merger between Trump Media and TAE Technologies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Shareholders approved a merger between Trump Media and TAE Technologies.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Trump Media",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "TAE Technologies",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-662",
-      "headline": "Pfizer Braces for $5 Billion Patent Cliff As 2027 Earnings Set to Shrink",
-      "headline_en": null,
-      "url": "https://www.benzinga.com/markets/guidance/26/12/64154310/pfizer-braces-for-5-billion-patent-cliff-as-2027-earnings-set-to-shrink",
-      "source_name": "Benzinga",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T12:48:19Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Pfizer faces a $5 billion revenue headwind due to patent expirations, impacting future earnings expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Pfizer faces a $5 billion revenue headwind due to patent expirations, impacting future earnings expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pfizer",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -303394,78 +303389,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fc426f81932d",
-      "idea_version": "IDEAV-569ca6da5ddec4c3",
-      "idea_version_started_at": "2026-12-14T11:05:05Z",
-      "ticker": "6594",
-      "company": "Nidec",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A $2.7 billion lawsuit filed by Oasis against former executives creates significant legal overhang, potential reputational damage, and uncertainty regarding future governance and liability costs.",
-      "why_now": "The lawsuit was reported on December 14, 2026, and represents a fresh, material litigation risk.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9834d14103a5"
-      ],
-      "primary_source_event_id": "EVT-9834d14103a5",
-      "source_headlines": [
-        "Oasis sues former Nidec executives for $2.7 billion in damages"
-      ],
-      "source_headline": "Oasis sues former Nidec executives for $2.7 billion in damages",
-      "source_url": "https://www.japantimes.co.jp/business/2026/12/14/oasis-sues-nidec-former-executives/",
-      "source_name": "The Japan Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T07:13:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:51:03Z",
-      "updated_at": "2026-12-14T11:05:05Z",
-      "decay_at": "2026-12-15T19:13:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -305996,6 +305919,78 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-fc426f81932d",
+      "idea_version": "IDEAV-569ca6da5ddec4c3",
+      "idea_version_started_at": "2026-12-14T11:05:05Z",
+      "ticker": "6594",
+      "company": "Nidec",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A $2.7 billion lawsuit filed by Oasis against former executives creates significant legal overhang, potential reputational damage, and uncertainty regarding future governance and liability costs.",
+      "why_now": "The lawsuit was reported on December 14, 2026, and represents a fresh, material litigation risk.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9834d14103a5"
+      ],
+      "primary_source_event_id": "EVT-9834d14103a5",
+      "source_headlines": [
+        "Oasis sues former Nidec executives for $2.7 billion in damages"
+      ],
+      "source_headline": "Oasis sues former Nidec executives for $2.7 billion in damages",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/14/oasis-sues-nidec-former-executives/",
+      "source_name": "The Japan Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T07:13:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:51:03Z",
+      "updated_at": "2026-12-14T11:05:05Z",
+      "decay_at": "2026-12-15T19:13:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309612,9 +309607,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 580,
+    "total_count": 581,
     "shown_count": 500,
-    "hidden_count": 80,
+    "hidden_count": 81,
     "side_counts": {
       "long": {
         "total_count": 301,
@@ -309622,9 +309617,9 @@
         "hidden_count": 51
       },
       "short": {
-        "total_count": 279,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 29
+        "hidden_count": 30
       }
     },
     "retention": {
@@ -309643,6 +309638,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-fc426f81932d",
+        "idea_version": "IDEAV-569ca6da5ddec4c3",
+        "idea_version_started_at": "2026-12-14T11:05:05Z",
+        "ticker": "6594",
+        "company": "Nidec",
+        "exchange": "TSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A $2.7 billion lawsuit filed by Oasis against former executives creates significant legal overhang, potential reputational damage, and uncertainty regarding future governance and liability costs.",
+        "why_now": "The lawsuit was reported on December 14, 2026, and represents a fresh, material litigation risk.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-9834d14103a5"
+        ],
+        "primary_source_event_id": "EVT-9834d14103a5",
+        "source_headlines": [
+          "Oasis sues former Nidec executives for $2.7 billion in damages"
+        ],
+        "source_headline": "Oasis sues former Nidec executives for $2.7 billion in damages",
+        "source_url": "https://www.japantimes.co.jp/business/2026/12/14/oasis-sues-nidec-former-executives/",
+        "source_name": "The Japan Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T07:13:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T08:51:03Z",
+        "updated_at": "2026-12-14T11:05:05Z",
+        "decay_at": "2026-12-15T19:13:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T19:13:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c50dfad5dd60",
         "idea_version": "IDEAV-05056314e9a2c8c2",
@@ -346769,86 +346839,12 @@
         "archived_at": "2026-11-28T08:13:40Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-4ce013a7716a",
-        "idea_version": "IDEAV-cfae884e6c7533ef",
-        "idea_version_started_at": "2026-11-26T06:44:42Z",
-        "ticker": "00625",
-        "company": "SHEIN",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Ongoing FTC investigation into business practices creates significant regulatory overhang and potential for material fines or operational restrictions.",
-        "why_now": "The company issued an inside information update on the investigation on 2026-11-25, signaling the matter is active and evolving.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 6,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "policy_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a341f8ce50e5"
-        ],
-        "primary_source_event_id": "EVT-a341f8ce50e5",
-        "source_headlines": [
-          "SHEIN-W (00625): INSIDE INFORMATION UPDATE ON THE U.S. FEDERAL TRADE COMMISSION INVESTIGATION"
-        ],
-        "source_headline": "SHEIN-W (00625): INSIDE INFORMATION UPDATE ON THE U.S. FEDERAL TRADE COMMISSION INVESTIGATION",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112500193.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-25T04:15:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-26T06:44:42Z",
-        "updated_at": "2026-11-26T06:44:42Z",
-        "decay_at": "2026-11-26T16:15:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-28T04:30:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3317,
-    "live_count": 69,
+    "live_count": 68,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346867,9 +346863,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 209653,
-    "news_picked_today": 1931,
-    "news_dropped_today": 16962
+    "news_seen_today": 210840,
+    "news_picked_today": 1955,
+    "news_dropped_today": 17034
   },
   "book_momentum": {
     "live_count": 8,
