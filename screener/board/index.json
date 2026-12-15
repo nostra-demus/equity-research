@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:51:41Z",
+  "generated_at": "2026-12-15T23:56:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-922",
@@ -1135,6 +1135,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-953",
+      "headline": "Trimble Inc. Announces Agreements to Divest Transportation & Logistics Segment for $2.2 Billion and Authorizes New $1.7 Billion Share Repurchase Program",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/trimble-inc-announces-agreements-divest-transportation-logistics-segment-22-billion-and",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T23:40:18Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Trimble is divesting its T&L segment for $2.2 billion and initiating a $1.7 billion share buyback, significantly impacting capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trimble is divesting its T&L segment for $2.2 billion and initiating a $1.7 billion share buyback, significantly impacting capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Trimble Inc.",
+          "ticker": "TRMB",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-951",
       "headline": "Stock Market Today, Dec. 15: Pfizer Falls After Issuing 2027 Guidance Below Wall Street Estimates",
       "headline_en": null,
@@ -1929,65 +1979,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-807",
-      "headline": "Imperial Brands rejects takeover bid from Altria and Japan Tobacco",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/07757606-68df-40fc-9aae-0c331deec4f7?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T17:11:47Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Imperial Brands rejected takeover bids from Altria and Japan Tobacco.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands rejected takeover bids from Altria and Japan Tobacco.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Altria",
-          "ticker": "MO",
-          "listing_country": "US"
-        },
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346507,9 +346498,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 234726,
-    "news_picked_today": 2571,
-    "news_dropped_today": 20780
+    "news_seen_today": 234771,
+    "news_picked_today": 2584,
+    "news_dropped_today": 20812
   },
   "book_momentum": {
     "live_count": 8,
