@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:17:38Z",
+  "generated_at": "2026-12-15T10:22:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-498",
@@ -389,6 +389,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-507",
+      "headline": "AstraZeneca to Buy U.S. Obesity Specialist Rhythm for Up to $11.2 Billion",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/astrazeneca-to-buy-rhythm-for-up-to-11-2-billion-926283b8?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T10:09:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "A major acquisition valued at $11.2 billion is a material event for both companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A major acquisition valued at $11.2 billion is a material event for both companies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Rhythm",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1983,60 +2037,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-121",
-      "headline": "Ixigo To Acquire Controlling Stake In Yatra Online In Rs 1,530-Crore Deal",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/ixigo-to-acquire-controlling-stake-in-yatra-online-in-rs-1-530-crore-deal-acquisitions-ixigo-yatra-deal-bse-sensex-today-travel-sector-indian-tourism-12464851#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T01:29:34Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Ixigo is acquiring a controlling stake in Yatra Online for Rs 1,530 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ixigo is acquiring a controlling stake in Yatra Online for Rs 1,530 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ixigo",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Yatra Online",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347162,9 +347162,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 59995,
-    "news_picked_today": 814,
-    "news_dropped_today": 10375
+    "news_seen_today": 60916,
+    "news_picked_today": 832,
+    "news_dropped_today": 10381
   },
   "book_momentum": {
     "live_count": 8,
