@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-15T20:58:34Z",
+  "generated_at": "2026-12-15T21:10:24Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-903",
+      "headline": "25-NSE - Charming Medical Ltd (0002035992) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/2035992/000135445726001198/0001354457-26-001198-index.htm",
+      "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-15T20:14:04Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Charming Medical Ltd delisting from Nasdaq (25-NSE notification) removes trading access and signals financial or regulatory distress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Charming Medical Ltd delisting from Nasdaq (25-NSE notification) removes trading access and signals financial or regulatory distress.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Charming Medical Ltd",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-746",
       "headline": "REVOKED - Innovation Pharmaceuticals Inc. (0001355250) (Filer)",
@@ -1943,60 +1993,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-698",
-      "headline": "CCI okays BofA's proposal to acquire 49.9% stake in Jio Credit for ₹18,268 crore",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/cci-okays-bofas-proposal-to-acquire-49-9pc-stake-in-jio-credit-for-rs-18268-crore-20055135.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T14:48:47Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "CCI approval of BofA's ₹18,268 crore acquisition of 49.9% stake in Jio Credit de-risks material India fintech expansion and clears key regulatory gate.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CCI approval of BofA's ₹18,268 crore acquisition of 49.9% stake in Jio Credit de-risks material India fintech expansion and clears key regulatory gate.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 7,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of America",
-          "ticker": "BAC",
-          "listing_country": "US"
-        },
-        {
-          "name": "Reliance Industries",
-          "ticker": "RIL",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346854,9 +346850,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 224636,
-    "news_picked_today": 2238,
-    "news_dropped_today": 18119
+    "news_seen_today": 225050,
+    "news_picked_today": 2246,
+    "news_dropped_today": 18303
   },
   "book_momentum": {
     "live_count": 8,
