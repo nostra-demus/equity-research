@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:16:15Z",
+  "generated_at": "2026-12-15T19:19:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -987,6 +987,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-863",
+      "headline": "Brightspeed files for Chapter 11 bankruptcy, secures $2.5bn loan",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/brightspeed-files-for-chapter-11-bankruptcy-secures-25bn-loan/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T18:38:05Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Brightspeed filed for Chapter 11 bankruptcy and secured a $2.5bn loan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Brightspeed filed for Chapter 11 bankruptcy and secured a $2.5bn loan.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Brightspeed",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-842",
       "headline": "Stellantis Is Idling 9 North American Plants",
       "headline_en": null,
@@ -1951,60 +2000,6 @@
           "name": "Meta",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-688",
-      "headline": "BofA get CCI's nod to acquire 49.9% in Jio Credit for ₹18,268 crore",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/money-and-banking/bofa-get-ccis-nod-to-acquire-499-in-jio-credit-for-18268-crore/article71818546.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T14:11:42Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Bank of America received regulatory approval to acquire a 49.9% stake in Jio Credit for ₹18,268 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bank of America received regulatory approval to acquire a 49.9% stake in Jio Credit for ₹18,268 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of America",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Jio Credit",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mega",
@@ -346863,9 +346858,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 210840,
-    "news_picked_today": 1955,
-    "news_dropped_today": 17034
+    "news_seen_today": 211931,
+    "news_picked_today": 1960,
+    "news_dropped_today": 17053
   },
   "book_momentum": {
     "live_count": 8,
