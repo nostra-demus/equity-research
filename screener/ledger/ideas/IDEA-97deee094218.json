@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-97deee094218",
-  "idea_version": "IDEAV-c1621f58364153da",
-  "idea_version_started_at": "2026-12-15T11:32:47Z",
+  "idea_version": "IDEAV-e8aff5fef044ca6b",
+  "idea_version_started_at": "2026-12-15T21:52:20Z",
   "ticker": "SPWH",
-  "company": "Sportsman's Warehouse Holdings",
+  "company": "Sportsman's Warehouse",
   "exchange": "NASDAQ",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "The company has entered a definitive merger agreement to be acquired for $3.05 per share in cash.",
-  "why_now": "The merger agreement was announced on 2026-12-15, setting a clear price floor and ceiling for the stock pending regulatory approval.",
-  "conviction": 80,
+  "reason": "Cabela's parent Bass Pro Shops is buying Sportsman's Warehouse for $120M, a takeover that should lift the listed target toward the deal value.",
+  "why_now": "The acquisition was announced on 2026-12-15, making the deal premium the immediate catalyst.",
+  "conviction": 72,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 60,
+  "trade_score": 65,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 19,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,7 +30,6 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -43,22 +42,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "priced",
+  "priced_in": "room",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-bc4d4ca9c482"
+    "EVT-d8435b009b3f"
   ],
-  "primary_source_event_id": "EVT-bc4d4ca9c482",
+  "primary_source_event_id": "EVT-d8435b009b3f",
   "source_headlines": [
-    "Sportsman's Warehouse Holdings, Inc. Enters into Merger Agreement with Great Outdoors Group, LLC for $3.05 per Share"
+    "Cabela’s parent to buy Sportsman’s Warehouse for $120M"
   ],
-  "source_headline": "Sportsman's Warehouse Holdings, Inc. Enters into Merger Agreement with Great Outdoors Group, LLC for $3.05 per Share",
-  "source_url": "https://www.nasdaq.com/articles/sportsmans-warehouse-holdings-inc-enters-merger-agreement-great-outdoors-group-llc-305",
-  "source_name": "Nasdaq",
+  "source_headline": "Cabela’s parent to buy Sportsman’s Warehouse for $120M",
+  "source_url": "https://www.retaildive.com/news/outdoor-retailer-cabelas-owner-acquires-sportsmans-warehouse/877350/",
+  "source_name": "Retail Dive",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-15T09:48:38Z",
+  "newest_source_at": "2026-12-15T16:51:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-15T11:32:47Z",
-  "updated_at": "2026-12-15T11:32:47Z",
-  "decay_at": "2026-12-16T21:48:38Z",
+  "updated_at": "2026-12-15T21:52:20Z",
+  "decay_at": "2026-12-17T04:51:00Z",
   "status": "live",
   "promoted_signal_id": null
 }
