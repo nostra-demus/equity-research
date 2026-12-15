@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:10:13Z",
+  "generated_at": "2026-12-15T17:14:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1037,6 +1037,110 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-769",
+      "headline": "BP to cut costs by £4.7bn and boost shareholder returns",
+      "headline_en": null,
+      "url": "https://www.standard.co.uk/business/business-news/new-york-north-sea-henry-nicholls-ukraine-iran-b1309113.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T16:20:48Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "BP announced a £4.7 billion cost-cutting plan and a commitment to boost shareholder returns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BP announced a £4.7 billion cost-cutting plan and a commitment to boost shareholder returns.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BP",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-766",
+      "headline": "Apollo, Founders Near Deal for Industrials Firm Kaefer",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-15/apollo-founders-near-deal-for-industrials-firm-kaefer",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T16:18:19Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Apollo and Founders are nearing a deal to acquire industrial firm Kaefer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Apollo and Founders are nearing a deal to acquire industrial firm Kaefer.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Apollo Global Management",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Kaefer",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-730",
       "headline": "Cencora completes acquisition of EyeSouth for $900M",
       "headline_en": null,
@@ -1906,110 +2010,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-507",
-      "headline": "AstraZeneca to Buy U.S. Obesity Specialist Rhythm for Up to $11.2 Billion",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/astrazeneca-to-buy-rhythm-for-up-to-11-2-billion-926283b8?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T10:09:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "A major acquisition valued at $11.2 billion is a material event for both companies.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A major acquisition valued at $11.2 billion is a material event for both companies.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Rhythm",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-520",
-      "headline": "SpiceJet extends scheduled flight cancellations till December 31 amid financial crisis",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/spicejet-extends-scheduled-flight-cancellations-till-december-31-amid-financial-crisis/article71817398.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T10:01:58Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "SpiceJet is extending flight cancellations through December 31 due to an ongoing financial crisis, indicating severe operational and solvency issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet is extending flight cancellations through December 31 due to an ongoing financial crisis, indicating severe operational and solvency issues.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346934,9 +346934,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 183046,
-    "news_picked_today": 1576,
-    "news_dropped_today": 15685
+    "news_seen_today": 185972,
+    "news_picked_today": 1598,
+    "news_dropped_today": 15735
   },
   "book_momentum": {
     "live_count": 8,
