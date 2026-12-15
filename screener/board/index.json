@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-15T21:22:23Z",
+  "generated_at": "2026-12-15T21:28:24Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-922",
+      "headline": "ECA2026-940 - Information Regarding the Merger of MarketAxess Holdings, Inc. (MKTX)",
+      "headline_en": null,
+      "url": "http://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2026-940",
+      "source_name": "Nasdaq Trader — Current Headlines / Market Alerts",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T02:00:01Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "MarketAxess Holdings is undergoing a merger, which is a major corporate event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "MarketAxess Holdings is undergoing a merger, which is a major corporate event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MarketAxess Holdings, Inc.",
+          "ticker": "MKTX",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-903",
       "headline": "25-NSE - Charming Medical Ltd (0002035992) (Subject)",
@@ -1136,6 +1185,106 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-914",
+      "headline": "Anthropic Stock Jumps as Claude Maker Secures $1.9 Billion Australian Data Center Deal",
+      "headline_en": null,
+      "url": "https://decrypt.co/385193/anthropic-stock-jumps-claude-maker-australian-data-center-deal",
+      "source_name": "Decrypt — Crypto News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T19:16:03Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Anthropic secured a $1.9 billion data center deal, representing a significant capital investment and commercial expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Anthropic secured a $1.9 billion data center deal, representing a significant capital investment and commercial expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anthropic",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-916",
+      "headline": "Turkey will 'quickly receive' F-35 warplanes, Trump says",
+      "headline_en": null,
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/turkey-will-quickly-receive-f-35-warplanes-trump-says",
+      "source_name": "Middle East Eye",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T19:09:18Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The potential transfer of F-35 warplanes to Turkey marks a significant shift in defense policy and international military trade relations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The potential transfer of F-35 warplanes to Turkey marks a significant shift in defense policy and international military trade relations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "commercial",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lockheed Martin",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-872",
       "headline": "BP to cut costs by £4.7bn and boost shareholder returns",
       "headline_en": null,
@@ -1841,158 +1990,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-766",
-      "headline": "Apollo, Founders Near Deal for Industrials Firm Kaefer",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-15/apollo-founders-near-deal-for-industrials-firm-kaefer",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T16:18:19Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Apollo and Founders are nearing a deal to acquire industrial firm Kaefer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Apollo and Founders are nearing a deal to acquire industrial firm Kaefer.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Apollo Global Management",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Kaefer",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-784",
-      "headline": "Pfizer issues soft 2027 forecast, expecting $5 billion hit from patent expirations",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/15/pfizer-2027-earnings-guidance.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T15:45:20Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Pfizer issues 2027 guidance warning of $5 billion revenue hit from patent expirations; quantified forward headwind on mega-cap pharmaceutical.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Pfizer issues 2027 guidance warning of $5 billion revenue hit from patent expirations; quantified forward headwind on mega-cap pharmaceutical.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 76,
-      "rank_factors": {
-        "materiality": 76,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 9,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pfizer",
-          "ticker": "PFE",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-730",
-      "headline": "Cencora completes acquisition of EyeSouth for $900M",
-      "headline_en": null,
-      "url": "https://www.healthcaredive.com/news/cencora-completes-acquisition-of-eyesouth-for-900m/877365/",
-      "source_name": "Healthcare Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T15:43:28Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Cencora completed the acquisition of EyeSouth for $900 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cencora completed the acquisition of EyeSouth for $900 million.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cencora",
-          "ticker": "COR",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -299089,77 +299086,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-49a2653dd307",
-      "idea_version": "IDEAV-ca1e0047f9f70df2",
-      "idea_version_started_at": "2026-12-14T11:56:58Z",
-      "ticker": "VWAGY",
-      "company": "Volkswagen AG",
-      "exchange": "OTC Markets",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Indian court's rejection of the appeal forces a $1.2 billion (₹11,526-crore) tax liability onto the company's balance sheet, directly impacting cash reserves and earnings.",
-      "why_now": "The court ruling was finalized on December 14, 2026, creating an immediate, non-recurring financial hit.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 74,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-94844a21a9d3",
-        "EVT-d2ac33aea8c1"
-      ],
-      "primary_source_event_id": "EVT-94844a21a9d3",
-      "source_headlines": [
-        "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
-        "Bombay High Court dismisses Skoda Volkswagen’s plea against ₹11,526-crore customs demand"
-      ],
-      "source_headline": "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
-      "source_url": "https://www.ft.com/content/28f8f878-cea1-496b-8c9a-0efcfd03852f?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T09:23:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:56:58Z",
-      "updated_at": "2026-12-14T11:56:58Z",
-      "decay_at": "2026-12-15T21:23:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c60c4513384e",
       "idea_version": "IDEAV-009f60a1e0e4801e",
       "idea_version_started_at": "2026-12-14T23:28:55Z",
@@ -303719,6 +303645,77 @@
       "surfaced_at": "2026-12-14T05:02:36Z",
       "updated_at": "2026-12-14T05:02:36Z",
       "decay_at": "2026-12-15T17:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-49a2653dd307",
+      "idea_version": "IDEAV-ca1e0047f9f70df2",
+      "idea_version_started_at": "2026-12-14T11:56:58Z",
+      "ticker": "VWAGY",
+      "company": "Volkswagen AG",
+      "exchange": "OTC Markets",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The Indian court's rejection of the appeal forces a $1.2 billion (₹11,526-crore) tax liability onto the company's balance sheet, directly impacting cash reserves and earnings.",
+      "why_now": "The court ruling was finalized on December 14, 2026, creating an immediate, non-recurring financial hit.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-94844a21a9d3",
+        "EVT-d2ac33aea8c1"
+      ],
+      "primary_source_event_id": "EVT-94844a21a9d3",
+      "source_headlines": [
+        "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
+        "Bombay High Court dismisses Skoda Volkswagen’s plea against ₹11,526-crore customs demand"
+      ],
+      "source_headline": "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
+      "source_url": "https://www.ft.com/content/28f8f878-cea1-496b-8c9a-0efcfd03852f?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T09:23:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T11:56:58Z",
+      "updated_at": "2026-12-14T11:56:58Z",
+      "decay_at": "2026-12-15T21:23:53Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309592,9 +309589,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 585,
+    "total_count": 586,
     "shown_count": 500,
-    "hidden_count": 85,
+    "hidden_count": 86,
     "side_counts": {
       "long": {
         "total_count": 304,
@@ -309602,9 +309599,9 @@
         "hidden_count": 54
       },
       "short": {
-        "total_count": 281,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 32
       }
     },
     "retention": {
@@ -309623,6 +309620,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-49a2653dd307",
+        "idea_version": "IDEAV-ca1e0047f9f70df2",
+        "idea_version_started_at": "2026-12-14T11:56:58Z",
+        "ticker": "VWAGY",
+        "company": "Volkswagen AG",
+        "exchange": "OTC Markets",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The Indian court's rejection of the appeal forces a $1.2 billion (₹11,526-crore) tax liability onto the company's balance sheet, directly impacting cash reserves and earnings.",
+        "why_now": "The court ruling was finalized on December 14, 2026, creating an immediate, non-recurring financial hit.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 74,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-94844a21a9d3",
+          "EVT-d2ac33aea8c1"
+        ],
+        "primary_source_event_id": "EVT-94844a21a9d3",
+        "source_headlines": [
+          "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
+          "Bombay High Court dismisses Skoda Volkswagen’s plea against ₹11,526-crore customs demand"
+        ],
+        "source_headline": "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
+        "source_url": "https://www.ft.com/content/28f8f878-cea1-496b-8c9a-0efcfd03852f?syn-25a6b1a6=1",
+        "source_name": "Financial Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T09:23:53Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T11:56:58Z",
+        "updated_at": "2026-12-14T11:56:58Z",
+        "decay_at": "2026-12-15T21:23:53Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T21:23:53Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-8c5441866850",
         "idea_version": "IDEAV-7e0fded1c7a989f2",
@@ -346756,86 +346827,12 @@
         "archived_at": "2026-11-28T13:37:25Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-306ac3608d9a",
-        "idea_version": "IDEAV-ef71f657af6ce15e",
-        "idea_version_started_at": "2026-11-25T21:50:14Z",
-        "ticker": "00858",
-        "company": "Extrawell Pharmaceutical",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A profit warning indicates deteriorating margins or revenue, suggesting fundamental weakness in the business model.",
-        "why_now": "The warning was filed on 2026-11-25, providing an immediate catalyst for a short position.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a642004987a7"
-        ],
-        "primary_source_event_id": "EVT-a642004987a7",
-        "source_headlines": [
-          "EXTRAWELL PHAR (00858): PROFIT WARNING"
-        ],
-        "source_headline": "EXTRAWELL PHAR (00858): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1125/2026112501433.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-25T12:52:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T21:50:14Z",
-        "updated_at": "2026-11-25T21:50:14Z",
-        "decay_at": "2026-11-27T00:52:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-28T12:57:58Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3317,
-    "live_count": 64,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346854,9 +346851,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 225398,
-    "news_picked_today": 2286,
-    "news_dropped_today": 18455
+    "news_seen_today": 226130,
+    "news_picked_today": 2303,
+    "news_dropped_today": 18510
   },
   "book_momentum": {
     "live_count": 8,
