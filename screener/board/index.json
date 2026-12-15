@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T17:59:03Z",
+  "generated_at": "2026-12-15T18:04:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-746",
@@ -1501,6 +1501,106 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-794",
+      "headline": "Nvidia halts China shipments of AI chips that comply with US export rules, sources say",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T14:21:57Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Nvidia is halting shipments of AI chips to China, impacting a major revenue stream and highlighting significant geopolitical regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia is halting shipments of AI chips to China, impacting a major revenue stream and highlighting significant geopolitical regulatory risk.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-793",
+      "headline": "CoreWeave secures further $4.3 billion credit facility for GPU purchases",
+      "headline_en": null,
+      "url": "https://www.datacenterdynamics.com/en/news/coreweave-secures-further-43-billion-credit-facility-for-gpu-purchases/",
+      "source_name": "DataCenterDynamics",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T14:20:37Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "CoreWeave secured a $4.3 billion credit facility specifically for GPU purchases, indicating massive capital expenditure and growth.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CoreWeave secured a $4.3 billion credit facility specifically for GPU purchases, indicating massive capital expenditure and growth.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CoreWeave",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-791",
       "headline": "Meta Fined Nearly $300 Million in France Over Online Ad Practices",
       "headline_en": null,
@@ -1903,110 +2003,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-613",
-      "headline": "France's Autorité De La Concurrence Fines Meta €275 Million Over Advertising",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/frances-autorite-de-la-concurrence-fines-meta-eu275-million-over-advertising",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T11:33:44Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Meta Platforms was fined €275 million by the French competition authority for advertising practices.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Meta Platforms",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-654",
-      "headline": "SEACOR Marine to Go Private in $502MM Britoil Takeover",
-      "headline_en": null,
-      "url": "https://www.rigzone.com/news/seacor_marine_to_go_private_in_502mm_britoil_takeover-15-dec-2026-185314-article/?rss=true",
-      "source_name": "Rigzone",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T11:18:26Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "SEACOR Marine is acquiring Britoil in a deal valued at $502 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SEACOR Marine is acquiring Britoil in a deal valued at $502 million.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SEACOR Marine",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Britoil",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346931,9 +346927,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 197901,
-    "news_picked_today": 1770,
-    "news_dropped_today": 16115
+    "news_seen_today": 199531,
+    "news_picked_today": 1805,
+    "news_dropped_today": 16200
   },
   "book_momentum": {
     "live_count": 8,
