@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T02:20:22Z",
+  "generated_at": "2026-12-15T02:31:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-156",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-184",
+      "headline": "TSMC's $265bn bet on America",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/spotlight/podcasts/podcast-tech-latest/tsmc-s-265bn-bet-on-america",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T02:27:51Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "TSMC is committing a massive $265 billion investment into US operations, representing a significant capacity expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC is committing a massive $265 billion investment into US operations, representing a significant capacity expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -695,6 +744,60 @@
       "companies": [
         {
           "name": "Cloudflare",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-182",
+      "headline": "L&T gets ₹219 crore Nvidia investment for 14% stake unit to boost AI infra; Stock may react",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/larsen-and-toubro-lt-share-price-nvidia-invests-in-unit-lt-compute-vyoma-ai-infra-india-amount-20054532.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T02:23:48Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "L&T is investing 219 crore rupees for a 14% stake in an Nvidia-related unit to expand AI infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "L&T is investing 219 crore rupees for a 14% stake in an Nvidia-related unit to expand AI infrastructure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Larsen & Toubro",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "NVIDIA Corporation",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1438,6 +1541,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-186",
+      "headline": "In August, Oracle Was the Smallest AI Spender. It Just Doubled the Spending Pace.",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/14/in-august-oracle-was-the-smallest-ai-spender-it-just-doubled-the-spending-pace/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T02:19:01Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Oracle has doubled its AI spending pace, indicating a significant shift in capital allocation toward AI infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Oracle has doubled its AI spending pace, indicating a significant shift in capital allocation toward AI infrastructure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-132",
       "headline": "AnaptysBio, Inc. Reports Update on U.S. Food and Drug Administration Complete Response Letter for Imsidolimab Biologics License Application",
       "headline_en": null,
@@ -1830,158 +1982,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-063",
-      "headline": "Oracle replaces China-linked cloud deals as revenue surges 38%",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/technology/oracle-replaces-china-linked-cloud-deals-as-revenue-surges-38",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:50:27Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Oracle reports a 38% revenue surge and successful pivot away from China-linked cloud deals.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Oracle reports a 38% revenue surge and successful pivot away from China-linked cloud deals.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-050",
-      "headline": "Hanwha Ocean, KEPCO E&C to jointly develop floating nuclear power plant",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10969520",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:38:52Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Hanwha Ocean and KEPCO E&C announced a joint development project for a floating nuclear power plant.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Hanwha Ocean and KEPCO E&C announced a joint development project for a floating nuclear power plant.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hanwha Ocean",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "KEPCO E&C",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-011",
-      "headline": "Oracle’s contracted backlog falls despite US$42 billion in new deals",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/oracles-contracted-backlog-falls-despite-us42-billion-in-new-deals",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Oracle reported a decline in contracted backlog despite securing US$42 billion in new deals, suggesting potential headwinds in revenue recognition or contract duration.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Oracle reported a decline in contracted backlog despite securing US$42 billion in new deals, suggesting potential headwinds in revenue recognition or contract duration.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347115,9 +347115,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1028,
-    "news_picked_today": 214,
-    "news_dropped_today": 814
+    "news_seen_today": 1068,
+    "news_picked_today": 226,
+    "news_dropped_today": 842
   },
   "book_momentum": {
     "live_count": 8,
