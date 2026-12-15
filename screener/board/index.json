@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:53:49Z",
+  "generated_at": "2026-12-15T12:55:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-591",
@@ -546,6 +546,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-652",
+      "headline": "Armani nears stake sale deal valuing group at up to €5.5bn",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/18d3cba8-6c01-4108-9828-909259d719fa?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T12:19:45Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Armani is nearing a deal to sell a stake in the group at a valuation of up to €5.5 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Armani is nearing a deal to sell a stake in the group at a valuation of up to €5.5 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Armani",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-650",
       "headline": "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
       "headline_en": null,
@@ -689,6 +738,60 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-654",
+      "headline": "SEACOR Marine to Go Private in $502MM Britoil Takeover",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/seacor_marine_to_go_private_in_502mm_britoil_takeover-15-dec-2026-185314-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T11:18:26Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "SEACOR Marine is acquiring Britoil in a deal valued at $502 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEACOR Marine is acquiring Britoil in a deal valued at $502 million.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SEACOR Marine",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Britoil",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1919,105 +2022,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-314",
-      "headline": "Rechenzentren: ABB baut Produktion in Europa für 200 Millionen Dollar aus",
-      "headline_en": "Data centers: ABB expands production in Europe for 200 million dollars",
-      "url": "https://www.handelsblatt.com/unternehmen/rechenzentren-abb-baut-produktion-in-europa-fuer-200-millionen-dollar-aus/100277830.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T06:32:58Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "ABB is investing $200 million to expand data center production capacity in Europe.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ABB is investing $200 million to expand data center production capacity in Europe.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ABB",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-291",
-      "headline": "Seer, Inc. Announces Updated Revenue Expectations and Potential Acquisition",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/seer-inc-announces-updated-revenue-expectations-and-potential-acquisition",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T06:18:44Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Seer, Inc. updated revenue expectations and disclosed a potential acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Seer, Inc. updated revenue expectations and disclosed a potential acquisition.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Seer, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347014,9 +347018,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 83246,
-    "news_picked_today": 1245,
-    "news_dropped_today": 12080
+    "news_seen_today": 84726,
+    "news_picked_today": 1250,
+    "news_dropped_today": 12123
   },
   "book_momentum": {
     "live_count": 8,
