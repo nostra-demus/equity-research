@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-15T09:45:38Z",
+  "generated_at": "2026-12-15T10:03:39Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-498",
+      "headline": "CAFE DE CORAL H (00341): Interim Report 2026/27",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500454.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T08:57:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Official interim financial results for H1 FY2026/27 — revenue, margins, cash flow, and management commentary on trading conditions and forward guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Official interim financial results for H1 FY2026/27 — revenue, margins, cash flow, and management commentary on trading conditions and forward guidance.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cafe de Coral Holdings",
+          "ticker": "00341",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-368",
       "headline": "NHC: New Hope issues A$500m of Hybrid Securities [price-sensitive]",
@@ -1988,55 +2037,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-109",
-      "headline": "SK hynix Eyes Major Japan Expansion With Planned Semiconductor Plant in Miyagi",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283734",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T01:04:32Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Major capital expenditure announcement for a new semiconductor plant in Japan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Major capital expenditure announcement for a new semiconductor plant in Japan.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SK hynix",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -299417,76 +299417,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-5c7a69c17937",
-      "idea_version": "IDEAV-c66a2940a19ad9a5",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "NOV",
-      "company": "NOV",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has successfully extended the maturity date of its convertible notes, which is a positive credit event.",
-      "why_now": "This is a price-sensitive debt/credit announcement made on 2026-12-13.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 72,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-aa0825bed4bf"
-      ],
-      "primary_source_event_id": "EVT-aa0825bed4bf",
-      "source_headlines": [
-        "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]"
-      ],
-      "source_headline": "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NOV?key=2924-03174153-3A708899",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-13T21:48:56Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:48:56Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-c60c4513384e",
       "idea_version": "IDEAV-009f60a1e0e4801e",
       "idea_version_started_at": "2026-12-14T23:28:55Z",
@@ -304204,78 +304134,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-1681f0ff5598",
-      "idea_version": "IDEAV-2591ede36db058ee",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "AWJ",
-      "company": "AWJ",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has completed the acquisition of the Iron Maiden Project, which is expected to be a positive development for its operations.",
-      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-46085f2c836e"
-      ],
-      "primary_source_event_id": "EVT-46085f2c836e",
-      "source_headlines": [
-        "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]"
-      ],
-      "source_headline": "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AWJ?key=2924-03174151-6A1360339",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-13T21:48:26Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:48:26Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-33b530d06c04",
       "idea_version": "IDEAV-ac7946f8b77573d9",
       "idea_version_started_at": "2026-12-14T04:42:41Z",
@@ -304778,77 +304636,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ad236d57300e",
-      "idea_version": "IDEAV-8cce3389cf07a99a",
-      "idea_version_started_at": "2026-12-14T00:07:56Z",
-      "ticker": "02431",
-      "company": "MINIEYE Technology",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The immediate dilution and supply overhang from placing new H shares under a general mandate directly pressures near-term equity per-share metrics.",
-      "why_now": "Primary regulatory filing posted on HKEX on December 13, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b9716a19274e"
-      ],
-      "primary_source_event_id": "EVT-b9716a19274e",
-      "source_headlines": [
-        "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE"
-      ],
-      "source_headline": "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400001.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-13T22:03:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:07:56Z",
-      "updated_at": "2026-12-14T00:07:56Z",
-      "decay_at": "2026-12-15T10:03:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-35eec4f979bc",
       "idea_version": "IDEAV-e79edb196a785d63",
       "idea_version_started_at": "2026-12-14T00:57:54Z",
@@ -305204,6 +304991,76 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": false
+    },
+    {
+      "idea_id": "IDEA-5c7a69c17937",
+      "idea_version": "IDEAV-c66a2940a19ad9a5",
+      "idea_version_started_at": "2026-12-13T21:56:54Z",
+      "ticker": "NOV",
+      "company": "NOV",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has successfully extended the maturity date of its convertible notes, which is a positive credit event.",
+      "why_now": "This is a price-sensitive debt/credit announcement made on 2026-12-13.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 72,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-aa0825bed4bf"
+      ],
+      "primary_source_event_id": "EVT-aa0825bed4bf",
+      "source_headlines": [
+        "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]"
+      ],
+      "source_headline": "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NOV?key=2924-03174153-3A708899",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-13T21:48:56Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T21:56:54Z",
+      "updated_at": "2026-12-13T21:56:54Z",
+      "decay_at": "2026-12-15T09:48:56Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
     },
     {
       "idea_id": "IDEA-ff2e7f02b381",
@@ -308318,6 +308175,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-1681f0ff5598",
+      "idea_version": "IDEAV-2591ede36db058ee",
+      "idea_version_started_at": "2026-12-13T21:56:54Z",
+      "ticker": "AWJ",
+      "company": "AWJ",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has completed the acquisition of the Iron Maiden Project, which is expected to be a positive development for its operations.",
+      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 18,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-46085f2c836e"
+      ],
+      "primary_source_event_id": "EVT-46085f2c836e",
+      "source_headlines": [
+        "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]"
+      ],
+      "source_headline": "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AWJ?key=2924-03174151-6A1360339",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-13T21:48:26Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T21:56:54Z",
+      "updated_at": "2026-12-13T21:56:54Z",
+      "decay_at": "2026-12-15T09:48:26Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4538dfd050fb",
       "idea_version": "IDEAV-b60614f3ffd0dfd2",
       "idea_version_started_at": "2026-12-12T08:41:53Z",
@@ -309327,6 +309256,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-ad236d57300e",
+      "idea_version": "IDEAV-8cce3389cf07a99a",
+      "idea_version_started_at": "2026-12-14T00:07:56Z",
+      "ticker": "02431",
+      "company": "MINIEYE Technology",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The immediate dilution and supply overhang from placing new H shares under a general mandate directly pressures near-term equity per-share metrics.",
+      "why_now": "Primary regulatory filing posted on HKEX on December 13, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b9716a19274e"
+      ],
+      "primary_source_event_id": "EVT-b9716a19274e",
+      "source_headlines": [
+        "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE"
+      ],
+      "source_headline": "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400001.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-13T22:03:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:07:56Z",
+      "updated_at": "2026-12-14T00:07:56Z",
+      "decay_at": "2026-12-15T10:03:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-8c8824be4bf4",
       "idea_version": "IDEAV-1b79124308c43462",
       "idea_version_started_at": "2026-12-13T06:22:34Z",
@@ -309914,19 +309914,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 565,
+    "total_count": 568,
     "shown_count": 500,
-    "hidden_count": 65,
+    "hidden_count": 68,
     "side_counts": {
       "long": {
-        "total_count": 298,
+        "total_count": 300,
         "shown_count": 250,
-        "hidden_count": 48
+        "hidden_count": 50
       },
       "short": {
-        "total_count": 268,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 18
+        "hidden_count": 19
       }
     },
     "retention": {
@@ -309945,6 +309945,228 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ad236d57300e",
+        "idea_version": "IDEAV-8cce3389cf07a99a",
+        "idea_version_started_at": "2026-12-14T00:07:56Z",
+        "ticker": "02431",
+        "company": "MINIEYE Technology",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The immediate dilution and supply overhang from placing new H shares under a general mandate directly pressures near-term equity per-share metrics.",
+        "why_now": "Primary regulatory filing posted on HKEX on December 13, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b9716a19274e"
+        ],
+        "primary_source_event_id": "EVT-b9716a19274e",
+        "source_headlines": [
+          "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE"
+        ],
+        "source_headline": "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400001.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 89,
+        "newest_source_at": "2026-12-13T22:03:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T00:07:56Z",
+        "updated_at": "2026-12-14T00:07:56Z",
+        "decay_at": "2026-12-15T10:03:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T10:03:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-5c7a69c17937",
+        "idea_version": "IDEAV-c66a2940a19ad9a5",
+        "idea_version_started_at": "2026-12-13T21:56:54Z",
+        "ticker": "NOV",
+        "company": "NOV",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has successfully extended the maturity date of its convertible notes, which is a positive credit event.",
+        "why_now": "This is a price-sensitive debt/credit announcement made on 2026-12-13.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 72,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 15,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-aa0825bed4bf"
+        ],
+        "primary_source_event_id": "EVT-aa0825bed4bf",
+        "source_headlines": [
+          "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]"
+        ],
+        "source_headline": "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NOV?key=2924-03174153-3A708899",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-13T21:48:56Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T21:56:54Z",
+        "updated_at": "2026-12-13T21:56:54Z",
+        "decay_at": "2026-12-15T09:48:56Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T09:48:56Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-1681f0ff5598",
+        "idea_version": "IDEAV-2591ede36db058ee",
+        "idea_version_started_at": "2026-12-13T21:56:54Z",
+        "ticker": "AWJ",
+        "company": "AWJ",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has completed the acquisition of the Iron Maiden Project, which is expected to be a positive development for its operations.",
+        "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-46085f2c836e"
+        ],
+        "primary_source_event_id": "EVT-46085f2c836e",
+        "source_headlines": [
+          "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]"
+        ],
+        "source_headline": "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AWJ?key=2924-03174151-6A1360339",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-13T21:48:26Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T21:56:54Z",
+        "updated_at": "2026-12-13T21:56:54Z",
+        "decay_at": "2026-12-15T09:48:26Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T09:48:26Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-23d292b4cefa",
         "idea_version": "IDEAV-c695abefd76a0d71",
@@ -342151,154 +342373,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-e32e62b2b340",
-        "idea_version": "IDEAV-26a490bb61e230a3",
-        "idea_version_started_at": "2026-11-29T22:15:03Z",
-        "ticker": "ADA",
-        "company": "Adaven Minerals",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of Rainbow Nyco Mines expands the company's asset base and mineral resource portfolio, providing a clear path to increased future output.",
-        "why_now": "The acquisition was confirmed as complete in the filing dated 2026-11-29.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5b7f78e35f27"
-        ],
-        "primary_source_event_id": "EVT-5b7f78e35f27",
-        "source_headlines": [
-          "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]"
-        ],
-        "source_headline": "ADA: ADAVEN COMPLETES ACQUISITION OF RAINBOW NYCO MINES [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ADA?key=2924-03168321-6A1357830",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 97,
-        "newest_source_at": "2026-11-29T21:50:58Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T22:15:03Z",
-        "updated_at": "2026-11-29T22:15:03Z",
-        "decay_at": "2026-12-01T09:50:58Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T06:51:07Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-5cf633afaaf1",
-        "idea_version": "IDEAV-0feb86b37961ee94",
-        "idea_version_started_at": "2026-11-29T22:15:03Z",
-        "ticker": "SMR",
-        "company": "Stanmore Resources",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The completion of the Moranbah South transaction allows the company to integrate significant metallurgical coal assets, directly increasing production capacity and reserves.",
-        "why_now": "The transaction completion was officially filed on 2026-11-29, making the operational integration immediate.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4cad657d4167"
-        ],
-        "primary_source_event_id": "EVT-4cad657d4167",
-        "source_headlines": [
-          "SMR: Completion of Moranbah South transaction [price-sensitive]"
-        ],
-        "source_headline": "SMR: Completion of Moranbah South transaction [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SMR?key=2924-03168310-2A1713623",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 97,
-        "newest_source_at": "2026-11-29T21:43:18Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T22:15:03Z",
-        "updated_at": "2026-11-29T22:15:03Z",
-        "decay_at": "2026-12-01T09:43:18Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-03T03:49:39Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-1210b5ac920e",
         "idea_version": "IDEAV-4f175bf6d95aff3f",
         "idea_version_started_at": "2026-11-29T11:47:25Z",
@@ -347064,86 +347138,12 @@
         "archived_at": "2026-11-27T12:02:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a18f6f4729b2",
-        "idea_version": "IDEAV-c29df9e4418ad3fd",
-        "idea_version_started_at": "2026-11-25T04:32:33Z",
-        "ticker": "01162",
-        "company": "Lumina Group",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The profit alert indicates a negative shift in earnings, suggesting operational headwinds that are likely to weigh on the share price.",
-        "why_now": "The profit alert was filed on 2026-11-24.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a3f0383f9c8f"
-        ],
-        "primary_source_event_id": "EVT-a3f0383f9c8f",
-        "source_headlines": [
-          "LUMINA GROUP (01162): PROFIT ALERT"
-        ],
-        "source_headline": "LUMINA GROUP (01162): PROFIT ALERT",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112400903.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-24T10:46:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T04:32:33Z",
-        "updated_at": "2026-11-25T04:32:33Z",
-        "decay_at": "2026-11-25T22:46:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-27T12:02:12Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3309,
-    "live_count": 87,
+    "live_count": 84,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347162,9 +347162,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 53534,
-    "news_picked_today": 795,
-    "news_dropped_today": 9218
+    "news_seen_today": 58067,
+    "news_picked_today": 810,
+    "news_dropped_today": 9899
   },
   "book_momentum": {
     "live_count": 8,
