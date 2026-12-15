@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T15:03:41Z",
+  "generated_at": "2026-12-15T15:17:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-673",
@@ -95,6 +95,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-711",
+      "headline": "CHINA SCE GROUP (01966): VERY SUBSTANTIAL DISPOSAL IN RELATION TO DISPOSAL OF ENTIRE ISSUED SHARE CAPITAL OF SUBSIDIARIES HOLDING COMMERCIAL PROPERTIES TO SCE CM GROUP AND NOTICE OF EXTRAORDINARY GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121501437.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T14:17:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Very substantial disposal of commercial property assets to a related party is a major structural change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Very substantial disposal of commercial property assets to a related party is a major structural change.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CHINA SCE GROUP",
+          "ticker": "01966",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -786,6 +835,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-698",
+      "headline": "CCI okays BofA's proposal to acquire 49.9% stake in Jio Credit for ₹18,268 crore",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/cci-okays-bofas-proposal-to-acquire-49-9pc-stake-in-jio-credit-for-rs-18268-crore-20055135.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T14:48:47Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "CCI approval of BofA's ₹18,268 crore acquisition of 49.9% stake in Jio Credit de-risks material India fintech expansion and clears key regulatory gate.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CCI approval of BofA's ₹18,268 crore acquisition of 49.9% stake in Jio Credit de-risks material India fintech expansion and clears key regulatory gate.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of America",
+          "ticker": "BAC",
+          "listing_country": "US"
+        },
+        {
+          "name": "Reliance Industries",
+          "ticker": "RIL",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1913,104 +2016,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-576",
-      "headline": "HD Hyundai Electric to invest W591.9b amid surging global power demand",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10970423",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T09:02:06Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "HD Hyundai Electric announced a major capital expenditure of W591.9 billion to expand capacity in response to global power demand.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "HD Hyundai Electric announced a major capital expenditure of W591.9 billion to expand capacity in response to global power demand.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HD Hyundai Electric",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-545",
-      "headline": "Pernod Ricard India likely to file papers for $1 billion IPO in December",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/ipos/fpos/pernod-ricard-india-likely-to-file-papers-for-1-billion-ipo-in-december/articleshow/136752356.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T08:59:37Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Pernod Ricard India is preparing for a $1 billion IPO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Pernod Ricard India is preparing for a $1 billion IPO.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pernod Ricard India",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347007,9 +347012,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 148929,
-    "news_picked_today": 1396,
-    "news_dropped_today": 14041
+    "news_seen_today": 152869,
+    "news_picked_today": 1418,
+    "news_dropped_today": 14331
   },
   "book_momentum": {
     "live_count": 8,
