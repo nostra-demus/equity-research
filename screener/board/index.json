@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-15T10:52:50Z",
+  "generated_at": "2026-12-15T11:11:13Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-521",
+      "headline": "WEB3 META (08093): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE POSSIBLE CONDITIONAL MANDATORY CASH OFFER BY IGNITE CAPITAL (ASIA PACIFIC) LIMITED FOR AND ON BEHALF OF THE OFFEROR TO ACQUIRE ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR AND PARTIES ACTING IN CONCERT WITH IT)",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1215/2026121500929.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T10:40:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The company is subject to a possible mandatory cash offer to acquire all issued shares.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company is subject to a possible mandatory cash offer to acquire all issued shares.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "WEB3 META",
+          "ticker": "08093",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-523",
+      "headline": "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500853.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T10:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "The company issued a profit warning for the fiscal year ended September 30, 2026.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The company issued a profit warning for the fiscal year ended September 30, 2026.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BITFIRE GROUP",
+          "ticker": "01611",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-498",
       "headline": "CAFE DE CORAL H (00341): Interim Report 2026/27",
@@ -394,6 +492,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-525",
+      "headline": "AstraZeneca Charges Obesity Drug Race With $10 Billion Deal To Acquire Rhythm Pharmaceuticals",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/m-a/26/12/64151068/astrazeneca-charges-obesity-drug-race-with-10-billion-deal-to-acquire-rhythm-pharmaceuticals",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T10:21:14Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "AstraZeneca is acquiring Rhythm Pharmaceuticals for $10 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for $10 billion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Rhythm Pharmaceuticals",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-507",
       "headline": "AstraZeneca to Buy U.S. Obesity Specialist Rhythm for Up to $11.2 Billion",
       "headline_en": null,
@@ -542,6 +694,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-526",
+      "headline": "Sportsman's Warehouse Holdings, Inc. Enters into Merger Agreement with Great Outdoors Group, LLC for $3.05 per Share",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/sportsmans-warehouse-holdings-inc-enters-merger-agreement-great-outdoors-group-llc-305",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T09:48:38Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Sportsman's Warehouse entered a merger agreement for $3.05 per share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sportsman's Warehouse entered a merger agreement for $3.05 per share.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sportsman's Warehouse Holdings",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1831,212 +2032,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-214",
-      "headline": "Pilots union for Canadas Porter Airlines issues 72-hour strike notice",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/pilots-union-for-canadas-porter-airlines-issues-72-hour-strike-notice-11797305001344.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:23:20Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Porter Airlines faces a 72-hour strike notice from its pilots union, threatening operational continuity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Porter Airlines faces a 72-hour strike notice from its pilots union, threatening operational continuity.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Porter Airlines",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-209",
-      "headline": "Aditya Birla Group's UltraTech Cement to spend ₹13779 crore on capacity expansion amid increasing competition with Adani",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/aditya-birla-groups-ultratech-cement-to-spend-13779-crore-on-capacity-expansion-amid-increasing-competition-with-adani-11797303529548.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:06:56Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "UltraTech Cement announced a ₹13779 crore capacity expansion to compete with Adani.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "UltraTech Cement announced a ₹13779 crore capacity expansion to compete with Adani.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UltraTech Cement",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Adani Enterprises",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-197",
-      "headline": "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/ixigo-yatra-deal-five-things-investors-need-to-know-about-the-1408-crore-acquisition-20054546.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T02:48:21Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Le Travenues Technology (ixigo) is acquiring Yatra Online for ₹1,408 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Le Travenues Technology (ixigo) is acquiring Yatra Online for ₹1,408 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Le Travenues Technology",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Yatra Online",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-184",
-      "headline": "TSMC's $265bn bet on America",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/spotlight/podcasts/podcast-tech-latest/tsmc-s-265bn-bet-on-america",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T02:27:51Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "TSMC is committing a massive $265 billion investment into US operations, representing a significant capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC is committing a massive $265 billion investment into US operations, representing a significant capacity expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303774,82 +303769,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-233cdad20081",
-      "idea_version": "IDEAV-eeb708275caaaddb",
-      "idea_version_started_at": "2026-12-13T23:11:10Z",
-      "ticker": "WOW",
-      "company": "Woolworths Group",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A major cyberattack has caused a direct $180 million loss in sales over just a five-day period, indicating significant operational disruption and immediate revenue leakage.",
-      "why_now": "The specific $180 million impact was just disclosed in the December 13 news cycle following the cyber event.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-61560b77fdfe",
-        "EVT-395f059c017a",
-        "EVT-5d8cc37e49e9"
-      ],
-      "primary_source_event_id": "EVT-61560b77fdfe",
-      "source_headlines": [
-        "ASX set to bounce; Woolworths takes $180m sales hit in five days",
-        "Woolworths takes $180m hit; Wes Maas bids to buy back company",
-        "Woolworths reveals $180m sales hit from cyberattack"
-      ],
-      "source_headline": "ASX set to bounce; Woolworths takes $180m sales hit in five days",
-      "source_url": "https://www.afr.com/markets/equity-markets/asx-set-to-bounce-woolworths-faces-market-test-after-cyber-attack-20261214-p61m2t?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T23:04:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T00:23:46Z",
-      "updated_at": "2026-12-13T23:11:10Z",
-      "decay_at": "2026-12-15T11:04:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -306814,6 +306733,82 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-233cdad20081",
+      "idea_version": "IDEAV-eeb708275caaaddb",
+      "idea_version_started_at": "2026-12-13T23:11:10Z",
+      "ticker": "WOW",
+      "company": "Woolworths Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A major cyberattack has caused a direct $180 million loss in sales over just a five-day period, indicating significant operational disruption and immediate revenue leakage.",
+      "why_now": "The specific $180 million impact was just disclosed in the December 13 news cycle following the cyber event.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-61560b77fdfe",
+        "EVT-395f059c017a",
+        "EVT-5d8cc37e49e9"
+      ],
+      "primary_source_event_id": "EVT-61560b77fdfe",
+      "source_headlines": [
+        "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+        "Woolworths takes $180m hit; Wes Maas bids to buy back company",
+        "Woolworths reveals $180m sales hit from cyberattack"
+      ],
+      "source_headline": "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+      "source_url": "https://www.afr.com/markets/equity-markets/asx-set-to-bounce-woolworths-faces-market-test-after-cyber-attack-20261214-p61m2t?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T23:04:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-07T00:23:46Z",
+      "updated_at": "2026-12-13T23:11:10Z",
+      "decay_at": "2026-12-15T11:04:20Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-38dff341f1a4",
       "idea_version": "IDEAV-4497641e3136bb44",
       "idea_version_started_at": "2026-12-13T23:11:10Z",
@@ -309702,9 +309697,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 570,
+    "total_count": 571,
     "shown_count": 500,
-    "hidden_count": 70,
+    "hidden_count": 71,
     "side_counts": {
       "long": {
         "total_count": 298,
@@ -309712,9 +309707,9 @@
         "hidden_count": 48
       },
       "short": {
-        "total_count": 272,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 22
+        "hidden_count": 23
       }
     },
     "retention": {
@@ -309733,6 +309728,85 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-233cdad20081",
+        "idea_version": "IDEAV-eeb708275caaaddb",
+        "idea_version_started_at": "2026-12-13T23:11:10Z",
+        "ticker": "WOW",
+        "company": "Woolworths Group",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A major cyberattack has caused a direct $180 million loss in sales over just a five-day period, indicating significant operational disruption and immediate revenue leakage.",
+        "why_now": "The specific $180 million impact was just disclosed in the December 13 news cycle following the cyber event.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-61560b77fdfe",
+          "EVT-395f059c017a",
+          "EVT-5d8cc37e49e9"
+        ],
+        "primary_source_event_id": "EVT-61560b77fdfe",
+        "source_headlines": [
+          "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+          "Woolworths takes $180m hit; Wes Maas bids to buy back company",
+          "Woolworths reveals $180m sales hit from cyberattack"
+        ],
+        "source_headline": "ASX set to bounce; Woolworths takes $180m sales hit in five days",
+        "source_url": "https://www.afr.com/markets/equity-markets/asx-set-to-bounce-woolworths-faces-market-test-after-cyber-attack-20261214-p61m2t?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T23:04:20Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-07T00:23:46Z",
+        "updated_at": "2026-12-13T23:11:10Z",
+        "decay_at": "2026-12-15T11:04:20Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T11:04:20Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d38b8f11d860",
         "idea_version": "IDEAV-d36461443e9a4c17",
@@ -346852,86 +346926,12 @@
         "archived_at": "2026-11-27T15:34:53Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3fad66433b2e",
-        "idea_version": "IDEAV-b14360353c2db98d",
-        "idea_version_started_at": "2026-11-25T02:11:57Z",
-        "ticker": "01693",
-        "company": "BGMC",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, signaling negative momentum in its financial results.",
-        "why_now": "The filing was released on 2026-11-24.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6330cf15e692"
-        ],
-        "primary_source_event_id": "EVT-6330cf15e692",
-        "source_headlines": [
-          "BGMC (01693): PROFIT WARNING"
-        ],
-        "source_headline": "BGMC (01693): PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1124/2026112401491.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-24T14:00:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T02:11:57Z",
-        "updated_at": "2026-11-25T02:11:57Z",
-        "decay_at": "2026-11-26T02:00:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-27T15:34:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3310,
-    "live_count": 79,
+    "live_count": 78,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346950,9 +346950,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 65712,
-    "news_picked_today": 913,
-    "news_dropped_today": 10780
+    "news_seen_today": 70178,
+    "news_picked_today": 939,
+    "news_dropped_today": 10994
   },
   "book_momentum": {
     "live_count": 8,
