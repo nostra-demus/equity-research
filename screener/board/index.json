@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-15T14:13:46Z",
+  "generated_at": "2026-12-15T14:17:38Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-667",
+      "headline": "Hitech Corporation Limited: Hitech Corporation Limited (the Company) has applied for Voluntary Delisting in terms of Regulation 25 of the Securities and Exchange Board of India (Delisting of Equity Shares) Regulations, 2021, pursuant to the same, it is hereby notified that the Company shall be suspended from trading w.e.f. December 22, 2026. Further the admission to dealings in the following security shall be withdrawn (delisted) w.e.f. December 30, 2026",
+      "headline_en": null,
+      "url": "https://www.nseindia.com/companies-listing/corporate-filings-announcements?symbol=HITECHCORP&seq=106887819",
+      "source_name": "BSE / NSE Exchange Filing",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T14:04:57Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Hitech Corporation Limited has applied for voluntary delisting from the BSE and NSE, with trading suspension effective December 22, 2026.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hitech Corporation Limited has applied for voluntary delisting from the BSE and NSE, with trading suspension effective December 22, 2026.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hitech Corporation Limited",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-668",
+      "headline": "VIEWTRIX TECH (03310): DISCLOSEABLE TRANSACTION ACQUISITION OF EQUITY INTERESTS IN CHIPSEMI SEMICONDUCTOR AND VOTING RIGHTS ENTRUSTMENT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121501405.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T13:59:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Viewtrix Technology is acquiring equity interests in Chipsemi Semiconductor, representing a discloseable transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Viewtrix Technology is acquiring equity interests in Chipsemi Semiconductor, representing a discloseable transaction.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Viewtrix Technology",
+          "ticker": "03310",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-666",
       "headline": "SHENGLONG INTL (08481): ANNOUNCEMENT (1) PROPOSED SHARE BUY-BACK OF SHENGLONG SPLENDECOR INTERNATIONAL LIMITED BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT (2) SPECIAL DEAL RELATING TO CONTROLLING SHAREHOLDERS ROLLOVER ARRANGEMENT (3) PROPOSED WITHDRAWAL OF LISTING OF SHENGLONG SPLENDECOR INTERNATIONAL LIMITED (4) RESUMPTION OF TRADING IN SHARES",
@@ -1919,109 +2017,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-474",
-      "headline": "AstraZeneca to buy biotech Rhythm for $11.2bn",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/bee788d5-43d1-455b-bb65-fca571c01a8f?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T07:19:04Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca announced acquisition of Rhythm Biosciences for $11.2bn in confirmed deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca announced acquisition of Rhythm Biosciences for $11.2bn in confirmed deal.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": "AZN",
-          "listing_country": "US"
-        },
-        {
-          "name": "Rhythm Biosciences",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-402",
-      "headline": "MBDA: Nato gibt Milliardenauftrag für Patriot-Raketen",
-      "headline_en": "MBDA: NATO awards multi-billion order for Patriot missiles",
-      "url": "https://www.handelsblatt.com/unternehmen/industrie/flugabwehr-nato-bestellt-bei-mbda-patriot-raketen-fuer-242-milliarden-euro/100277838.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T07:10:19Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "MBDA receives a multi-billion euro contract from NATO for Patriot missiles, representing a significant revenue event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "MBDA receives a multi-billion euro contract from NATO for Patriot missiles, representing a significant revenue event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MBDA",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347018,9 +347013,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 123496,
-    "news_picked_today": 1322,
-    "news_dropped_today": 13323
+    "news_seen_today": 125589,
+    "news_picked_today": 1337,
+    "news_dropped_today": 13332
   },
   "book_momentum": {
     "live_count": 8,
