@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:08:23Z",
+  "generated_at": "2026-12-15T23:20:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-922",
@@ -1135,6 +1135,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-950",
+      "headline": "Stock Market Today, Dec. 15: Pfizer Falls After Issuing 2027 Guidance Below Wall Street Estimates",
+      "headline_en": null,
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-pfizer-falls-after-issuing-2027-guidance-below-wall-street-estimates/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T22:38:02Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Pfizer issued 2027 guidance below Wall Street estimates.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Pfizer issued 2027 guidance below Wall Street estimates.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Pfizer",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-941",
       "headline": "UnitedHealth issues mixed 2027 outlook as it works on turnaround",
       "headline_en": null,
@@ -1184,31 +1233,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261215-936",
+      "inbox_id": "INB-20261215-948",
       "headline": "Stock Market Today, Dec. 15: Oracle Jumps on Strong Fiscal Q2 Results and Raised Guidance",
       "headline_en": null,
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/15/stock-market-today-dec-15-oracle-jumps-on-strong-fiscal-q2-results-and-raised-guidance/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "url": "https://www.nasdaq.com/articles/stock-market-today-dec-15-oracle-jumps-strong-fiscal-q2-results-and-raised-guidance",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-15T21:56:41Z",
+      "found_at": "2026-12-15T22:16:41Z",
       "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Oracle reported strong fiscal Q2 results and raised its financial guidance.",
+      "prelim_note": "Oracle reported strong fiscal Q2 results and raised guidance.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Oracle reported strong fiscal Q2 results and raised its financial guidance.",
+      "triage_reason": "Oracle reported strong fiscal Q2 results and raised guidance.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 85,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 85,
+        "materiality": 75,
         "source_tier": 0,
         "scope": 6,
         "event": 7,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1939,55 +1988,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-858",
-      "headline": "Saudi Arabia, US move ahead with $24B F-35 fighter jet sale: What to know",
-      "headline_en": null,
-      "url": "https://www.al-monitor.com/originals/2026/12/saudi-arabia-us-move-ahead-24b-f-35-fighter-jet-sale-what-know",
-      "source_name": "Al-Monitor",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T16:52:30Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "A $24 billion defense contract for F-35 fighter jets is a major capital expenditure and strategic deal for the involved parties.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A $24 billion defense contract for F-35 fighter jets is a major capital expenditure and strategic deal for the involved parties.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lockheed Martin",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -346507,9 +346507,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 233846,
-    "news_picked_today": 2491,
-    "news_dropped_today": 20316
+    "news_seen_today": 234174,
+    "news_picked_today": 2515,
+    "news_dropped_today": 20484
   },
   "book_momentum": {
     "live_count": 8,
