@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-15T14:22:54Z",
+  "generated_at": "2026-12-15T14:51:43Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-673",
+      "headline": "SCE CM (00606): VERY SUBSTANTIAL ACQUISITION AND CONNECTED TRANSACTION IN RELATION TO ACQUISITION OF ENTIRE ISSUED SHARE CAPITAL OF COMPANIES HOLDING COMMERCIAL PROPERTIES FROM CHINA SCE GROUP AND NOTICE OF EXTRAORDINARY GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121501505.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T14:32:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "SCE CM announced a very substantial acquisition of commercial property assets from its parent group.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SCE CM announced a very substantial acquisition of commercial property assets from its parent group.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SCE CM",
+          "ticker": "00606",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-675",
+      "headline": "XIN YUAN ENT (01748): JOINT ANNOUNCEMENT (1) ACQUISITION OF APPROXIMATELY 21.94% OF THE TOTAL ISSUED SHARES BY THE OFFEROR AND (2) MANDATORY UNCONDITIONAL CASH OFFER BY ICBC INTERNATIONAL CAPITAL LIMITED FOR AND ON BEHALF OF THE OFFEROR",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121501479.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T14:28:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Xin Yuan Ent announced a 21.94% stake acquisition by an offeror, triggering a mandatory unconditional cash offer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Xin Yuan Ent announced a 21.94% stake acquisition by an offeror, triggering a mandatory unconditional cash offer.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "XIN YUAN ENT",
+          "ticker": "01748",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-667",
       "headline": "Hitech Corporation Limited: Hitech Corporation Limited (the Company) has applied for Voluntary Delisting in terms of Regulation 25 of the Securities and Exchange Board of India (Delisting of Equity Shares) Regulations, 2021, pursuant to the same, it is hereby notified that the Company shall be suspended from trading w.e.f. December 22, 2026. Further the admission to dealings in the following security shall be withdrawn (delisted) w.e.f. December 30, 2026",
@@ -688,6 +786,119 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-693",
+      "headline": "Armani close to stake sale to L'Oreal, Essilux, valuing group at €5.3 billion, sources say",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/armani-close-to-stake-sale-to-loreal-essilux-valuing-group-at-53-billion-sources-say",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T14:32:56Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Armani is reportedly in talks for a stake sale to L'Oreal and Essilux, valuing the group at €5.3 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Armani is reportedly in talks for a stake sale to L'Oreal and Essilux, valuing the group at €5.3 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Armani",
+          "ticker": null,
+          "listing_country": "IT"
+        },
+        {
+          "name": "L'Oreal",
+          "ticker": null,
+          "listing_country": "FR"
+        },
+        {
+          "name": "EssilorLuxottica",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-688",
+      "headline": "BofA get CCI's nod to acquire 49.9% in Jio Credit for ₹18,268 crore",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/money-and-banking/bofa-get-ccis-nod-to-acquire-499-in-jio-credit-for-18268-crore/article71818546.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T14:11:42Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Bank of America received regulatory approval to acquire a 49.9% stake in Jio Credit for ₹18,268 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bank of America received regulatory approval to acquire a 49.9% stake in Jio Credit for ₹18,268 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bank of America",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Jio Credit",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1800,223 +2011,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-639",
-      "headline": "Lloyds and Close Brothers shares tumble as FCA ditches £9bn motor finance scheme",
-      "headline_en": null,
-      "url": "https://www.cityam.com/lloyds-and-close-brothers-shares-tumble-as-fca-ditches-9bn-motor-finance-scheme/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T08:58:44Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "The removal of a £9bn compensation threat is a major positive for Lloyds and Close Brothers, despite the headline's 'tumble' phrasing which likely refers to volatility or prior pricing.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The removal of a £9bn compensation threat is a major positive for Lloyds and Close Brothers, despite the headline's 'tumble' phrasing which likely refers to volatility or prior pricing.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 88,
-      "rank_factors": {
-        "materiality": 88,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lloyds Banking Group",
-          "ticker": "LLOY",
-          "listing_country": "GB"
-        },
-        {
-          "name": "Close Brothers Group",
-          "ticker": "CBG",
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-488",
-      "headline": "AstraZeneca to buy US obesity drugmaker Rhythm in $11.2bn deal",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/15/astrazeneca-buy-us-obesity-drugmaker-rhythm-pharmaceuticals",
-      "source_name": "The Guardian — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T08:24:43Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca agrees $11.2bn acquisition of Rhythm Pharmaceuticals; named deal value, both companies identified, clear capital allocation and strategic obesity-market entry.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca agrees $11.2bn acquisition of Rhythm Pharmaceuticals; named deal value, both companies identified, clear capital allocation and strategic obesity-market entry.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": "AZN",
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
-          "ticker": "RTHM",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-357",
-      "headline": "AstraZeneca to buy Rhythm and its rare obesity drug for $10.1B upfront",
-      "headline_en": null,
-      "url": "https://endpoints.news/astrazeneca-to-buy-rhythm-and-its-rare-obesity-drug-for-10-1b-upfront/",
-      "source_name": "Endpoints News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T07:47:42Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca is acquiring Rhythm for $10.1 billion upfront.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is acquiring Rhythm for $10.1 billion upfront.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-347",
-      "headline": "AstraZeneca to Buy Rhythm for Up to $11.2 Billion",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/astrazeneca-to-buy-rhythm-for-up-to-11-2-billion-926283b8?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T07:42:00Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "AstraZeneca is acquiring Rhythm Pharmaceuticals for up to $11.2 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for up to $11.2 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "AstraZeneca",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "Rhythm Pharmaceuticals",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347013,9 +347007,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 129583,
-    "news_picked_today": 1362,
-    "news_dropped_today": 13451
+    "news_seen_today": 146815,
+    "news_picked_today": 1389,
+    "news_dropped_today": 13904
   },
   "book_momentum": {
     "live_count": 8,
