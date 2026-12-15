@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:51:17Z",
+  "generated_at": "2026-12-15T10:52:50Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-498",
@@ -301103,6 +301103,80 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-34217d5fb6a3",
+      "idea_version": "IDEAV-a061371c1f319241",
+      "idea_version_started_at": "2026-12-15T10:51:27Z",
+      "ticker": "RYTM",
+      "company": "Rhythm Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AstraZeneca has agreed to acquire Rhythm Pharmaceuticals for approximately $11.2 billion, providing a significant premium to the current market valuation.",
+      "why_now": "The acquisition agreement was announced on 2026-12-15.",
+      "conviction": 90,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 10,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-6a2e256687ae",
+        "EVT-76211d052bba",
+        "EVT-845dbe1dfbbc"
+      ],
+      "primary_source_event_id": "EVT-6a2e256687ae",
+      "source_headlines": [
+        "AstraZeneca to buy Rhythm and its rare obesity drug for $10.1B upfront",
+        "AstraZeneca agrees to acquire obesity drugmaker Rhythm for $11.2 billion",
+        "AstraZeneca to Buy Rhythm for Up to $11.2 Billion"
+      ],
+      "source_headline": "AstraZeneca to buy Rhythm and its rare obesity drug for $10.1B upfront",
+      "source_url": "https://endpoints.news/astrazeneca-to-buy-rhythm-and-its-rare-obesity-drug-for-10-1b-upfront/",
+      "source_name": "Endpoints News",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T07:47:42Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T05:26:51Z",
+      "updated_at": "2026-12-15T10:51:27Z",
+      "decay_at": "2026-12-16T19:47:42Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-a912f4f0c329",
       "idea_version": "IDEAV-76bda0533abca402",
       "idea_version_started_at": "2026-12-15T00:22:16Z",
@@ -301381,6 +301455,78 @@
       "surfaced_at": "2026-12-15T01:18:33Z",
       "updated_at": "2026-12-15T01:18:33Z",
       "decay_at": "2026-12-16T12:39:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-84d3d160ac55",
+      "idea_version": "IDEAV-b9e3b4b0a7f573cf",
+      "idea_version_started_at": "2026-12-15T10:51:27Z",
+      "ticker": "INA",
+      "company": "Ingenia Communities Group",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Ingenia is acquiring Peet in a deal valued at nearly $1 billion, which consolidates their position in the Australian residential development market.",
+      "why_now": "The acquisition was announced on 2026-12-15.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a0cadb6cda4a"
+      ],
+      "primary_source_event_id": "EVT-a0cadb6cda4a",
+      "source_headlines": [
+        "Housing provider Ingenia to take over developer Peet in near-$1b deal"
+      ],
+      "source_headline": "Housing provider Ingenia to take over developer Peet in near-$1b deal",
+      "source_url": "https://www.afr.com/property/commercial/housing-provider-ingenia-to-take-over-developer-peet-in-near-1b-deal-20261215-p61mol?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T05:54:57Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T10:51:27Z",
+      "updated_at": "2026-12-15T10:51:27Z",
+      "decay_at": "2026-12-16T17:54:57Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -303704,79 +303850,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d38b8f11d860",
-      "idea_version": "IDEAV-d36461443e9a4c17",
-      "idea_version_started_at": "2026-12-13T23:11:10Z",
-      "ticker": "MGH",
-      "company": "Maas Group Holdings",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has received a non-binding indicative offer as founder Wes Maas moves to buy back the company and take it private.",
-      "why_now": "The receipt of the offer was officially filed on the ASX on December 13, creating an immediate M&A floor and premium potential.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ef4ff7ee2917",
-        "EVT-395f059c017a"
-      ],
-      "primary_source_event_id": "EVT-ef4ff7ee2917",
-      "source_headlines": [
-        "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
-        "Woolworths takes $180m hit; Wes Maas bids to buy back company"
-      ],
-      "source_headline": "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MGH?key=2924-03174246-2A1716769",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T22:52:32Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T23:11:10Z",
-      "updated_at": "2026-12-13T23:11:10Z",
-      "decay_at": "2026-12-15T10:52:32Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -304701,76 +304774,6 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:28:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-34217d5fb6a3",
-      "idea_version": "IDEAV-9ab52a070c9c56dd",
-      "idea_version_started_at": "2026-12-13T12:46:45Z",
-      "ticker": "RYTM",
-      "company": "Rhythm Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AstraZeneca is reportedly in advanced talks to acquire the company for $10 billion, representing a significant premium over its current market capitalization.",
-      "why_now": "The deal is reported as nearing completion as of December 13, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-086fdaf0ddd0"
-      ],
-      "primary_source_event_id": "EVT-086fdaf0ddd0",
-      "source_headlines": [
-        "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion"
-      ],
-      "source_headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion",
-      "source_url": "https://www.khaleejtimes.com/business/astrazeneca-nears-deal-to-buy-obesity-drugmakerrhythm-for-10-billion",
-      "source_name": "Khaleej Times — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T12:34:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T05:26:51Z",
-      "updated_at": "2026-12-13T12:46:45Z",
-      "decay_at": "2026-12-15T00:34:48Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -305823,76 +305826,6 @@
       "surfaced_at": "2026-12-12T20:04:21Z",
       "updated_at": "2026-12-12T20:04:21Z",
       "decay_at": "2026-12-14T07:22:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-2bb195a65ac7",
-      "idea_version": "IDEAV-ac328703c63604ed",
-      "idea_version_started_at": "2026-12-12T09:27:44Z",
-      "ticker": "BDX",
-      "company": "Becton, Dickinson and Company",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Becton, Dickinson and Company plans to return capital to shareholders through $4 billion in share buybacks while executing its 2030 growth targets, which directly supports earnings-per-share expansion.",
-      "why_now": "Announced on December 12, 2026, providing an immediate capital allocation catalyst.",
-      "conviction": 72,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-6e8b4a567120"
-      ],
-      "primary_source_event_id": "EVT-6e8b4a567120",
-      "source_headlines": [
-        "Becton, Dickinson and Company Sets 2030 Growth Targets, Plans $4 Billion in Buybacks"
-      ],
-      "source_headline": "Becton, Dickinson and Company Sets 2030 Growth Targets, Plans $4 Billion in Buybacks",
-      "source_url": "https://www.nasdaq.com/articles/becton-dickinson-and-company-sets-2030-growth-targets-plans-4-billion-buybacks",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T08:12:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T09:27:44Z",
-      "updated_at": "2026-12-12T09:27:44Z",
-      "decay_at": "2026-12-13T20:12:13Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -307023,6 +306956,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d38b8f11d860",
+      "idea_version": "IDEAV-d36461443e9a4c17",
+      "idea_version_started_at": "2026-12-13T23:11:10Z",
+      "ticker": "MGH",
+      "company": "Maas Group Holdings",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has received a non-binding indicative offer as founder Wes Maas moves to buy back the company and take it private.",
+      "why_now": "The receipt of the offer was officially filed on the ASX on December 13, creating an immediate M&A floor and premium potential.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ef4ff7ee2917",
+        "EVT-395f059c017a"
+      ],
+      "primary_source_event_id": "EVT-ef4ff7ee2917",
+      "source_headlines": [
+        "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
+        "Woolworths takes $180m hit; Wes Maas bids to buy back company"
+      ],
+      "source_headline": "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MGH?key=2924-03174246-2A1716769",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-13T22:52:32Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T23:11:10Z",
+      "updated_at": "2026-12-13T23:11:10Z",
+      "decay_at": "2026-12-15T10:52:32Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-23cddb317624",
       "idea_version": "IDEAV-5a698bcdb6b8af8f",
       "idea_version_started_at": "2026-12-13T17:38:55Z",
@@ -307743,79 +307749,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-da5f6eaf39f7",
-      "idea_version": "IDEAV-87cb0c816b0243c8",
-      "idea_version_started_at": "2026-12-12T08:41:53Z",
-      "ticker": "MERL",
-      "company": "Merlin Entertainments",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Lego's parent company is taking full control of Merlin Entertainments, which operates theme parks and attractions.",
-      "why_now": "Lego's parent company has announced its intention to take full control of Merlin Entertainments.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-28e15d9e10c8"
-      ],
-      "primary_source_event_id": "EVT-28e15d9e10c8",
-      "source_headlines": [
-        "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks"
-      ],
-      "source_headline": "Lego lands London Eye with swoop on Merlin......as Danish family takes back control of its theme parks",
-      "source_url": "https://www.thisismoney.co.uk/money/markets/article-16364351/Lego-lands-London-Eye-swoop-Merlin-Danish-family-takes-control-theme-parks.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-      "source_name": "This is Money (Daily Mail) — Markets",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-12T08:25:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T08:41:53Z",
-      "updated_at": "2026-12-12T08:41:53Z",
-      "decay_at": "2026-12-13T20:25:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-0f20f7e4dfe9",
       "idea_version": "IDEAV-070cfd09e0867360",
       "idea_version_started_at": "2026-12-13T08:01:04Z",
@@ -308099,79 +308032,6 @@
       "surfaced_at": "2026-12-13T21:56:54Z",
       "updated_at": "2026-12-13T21:56:54Z",
       "decay_at": "2026-12-15T09:48:26Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-4538dfd050fb",
-      "idea_version": "IDEAV-b60614f3ffd0dfd2",
-      "idea_version_started_at": "2026-12-12T08:41:53Z",
-      "ticker": "HDFCLIFE",
-      "company": "HDFC Life Insurance",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "HDFC Life Insurance has received regulatory approval for ICICI Prudential Mutual Fund to acquire a stake of up to 9.95% in the company.",
-      "why_now": "The IRDAI has granted approval for the stake acquisition, making the event current.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2cb6df2f3bea"
-      ],
-      "primary_source_event_id": "EVT-2cb6df2f3bea",
-      "source_headlines": [
-        "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake"
-      ],
-      "source_headline": "HDFC Life gets IRDAI nod for ICICI Prudential Mutual Fund to acquire up to 9.95% stake",
-      "source_url": "https://www.cnbctv18.com/market/hdfc-life-share-price-irdai-approval-icici-prudential-mutual-fund-to-acquire-up-to-stake-20053290.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-12T08:28:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T08:41:53Z",
-      "updated_at": "2026-12-12T08:41:53Z",
-      "decay_at": "2026-12-13T20:28:16Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309257,78 +309117,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-dc9bf3957802",
-      "idea_version": "IDEAV-ceb3222a64379684",
-      "idea_version_started_at": "2026-12-12T08:41:53Z",
-      "ticker": "ANTH",
-      "company": "Anthropic",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Anthropic is set to join the Nasdaq 100 index, which will likely lead to increased buying from index-tracking funds.",
-      "why_now": "The index rebalance is scheduled for December 21.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-edc0fe36930d"
-      ],
-      "primary_source_event_id": "EVT-edc0fe36930d",
-      "source_headlines": [
-        "From record IPO to Nasdaq 100: Anthropic to join tech heavy index on December 21"
-      ],
-      "source_headline": "From record IPO to Nasdaq 100: Anthropic to join tech heavy index on December 21",
-      "source_url": "https://timesofindia.indiatimes.com/business/international-business/from-record-ipo-to-nasdaq-100-anthropic-to-join-tech-heavy-index-on-december-21/articleshow/136675546.cms",
-      "source_name": "The Times of India (Business)",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-12T08:05:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-12T02:25:46Z",
-      "updated_at": "2026-12-12T08:41:53Z",
-      "decay_at": "2026-12-13T20:05:45Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-0ecd9c1748cf",
       "idea_version": "IDEAV-5488bd6909aadd30",
       "idea_version_started_at": "2026-12-13T05:46:14Z",
@@ -309914,37 +309702,113 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 574,
+    "total_count": 570,
     "shown_count": 500,
-    "hidden_count": 74,
+    "hidden_count": 70,
     "side_counts": {
       "long": {
-        "total_count": 302,
+        "total_count": 298,
         "shown_count": 250,
-        "hidden_count": 52
+        "hidden_count": 48
       },
       "short": {
-        "total_count": 273,
+        "total_count": 272,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 22
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2656,
+      "evicted_count": 2660,
       "oldest_retained_at": "2026-11-24T04:17:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1652,
-          "oldest_retained_at": "2026-11-28T16:29:38Z"
+          "evicted_count": 1656,
+          "oldest_retained_at": "2026-11-28T23:30:00Z"
         },
         "short": {
-          "evicted_count": 1007,
+          "evicted_count": 1008,
           "oldest_retained_at": "2026-11-24T04:17:00Z"
         }
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-d38b8f11d860",
+        "idea_version": "IDEAV-d36461443e9a4c17",
+        "idea_version_started_at": "2026-12-13T23:11:10Z",
+        "ticker": "MGH",
+        "company": "Maas Group Holdings",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has received a non-binding indicative offer as founder Wes Maas moves to buy back the company and take it private.",
+        "why_now": "The receipt of the offer was officially filed on the ASX on December 13, creating an immediate M&A floor and premium potential.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ef4ff7ee2917",
+          "EVT-395f059c017a"
+        ],
+        "primary_source_event_id": "EVT-ef4ff7ee2917",
+        "source_headlines": [
+          "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
+          "Woolworths takes $180m hit; Wes Maas bids to buy back company"
+        ],
+        "source_headline": "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MGH?key=2924-03174246-2A1716769",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-13T22:52:32Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T23:11:10Z",
+        "updated_at": "2026-12-13T23:11:10Z",
+        "decay_at": "2026-12-15T10:52:32Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T10:52:32Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-0eb2da777cb1",
         "idea_version": "IDEAV-1ae95a818c46f038",
@@ -311273,79 +311137,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-15T02:03:00Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-34217d5fb6a3",
-        "idea_version": "IDEAV-9ab52a070c9c56dd",
-        "idea_version_started_at": "2026-12-13T12:46:45Z",
-        "ticker": "RYTM",
-        "company": "Rhythm Pharmaceuticals",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "AstraZeneca is reportedly in advanced talks to acquire the company for $10 billion, representing a significant premium over its current market capitalization.",
-        "why_now": "The deal is reported as nearing completion as of December 13, 2026.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-086fdaf0ddd0"
-        ],
-        "primary_source_event_id": "EVT-086fdaf0ddd0",
-        "source_headlines": [
-          "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion"
-        ],
-        "source_headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion",
-        "source_url": "https://www.khaleejtimes.com/business/astrazeneca-nears-deal-to-buy-obesity-drugmakerrhythm-for-10-billion",
-        "source_name": "Khaleej Times — Business",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T12:34:48Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T05:26:51Z",
-        "updated_at": "2026-12-13T12:46:45Z",
-        "decay_at": "2026-12-15T00:34:48Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T00:34:48Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -315280,8 +315071,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T20:28:16Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T10:51:50Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315356,8 +315147,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T20:25:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T10:51:50Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315429,8 +315220,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T20:12:13Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T10:51:50Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -315504,8 +315295,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-13T20:05:45Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-15T10:51:50Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -347139,8 +346930,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3309,
-    "live_count": 78,
+    "surfaced_total": 3310,
+    "live_count": 79,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

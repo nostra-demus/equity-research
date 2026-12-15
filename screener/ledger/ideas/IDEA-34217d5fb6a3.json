@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-34217d5fb6a3",
-  "idea_version": "IDEAV-9ab52a070c9c56dd",
-  "idea_version_started_at": "2026-12-13T12:46:45Z",
+  "idea_version": "IDEAV-a061371c1f319241",
+  "idea_version_started_at": "2026-12-15T10:51:27Z",
   "ticker": "RYTM",
   "company": "Rhythm Pharmaceuticals",
   "exchange": "NASDAQ",
@@ -11,11 +11,11 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "AstraZeneca is reportedly in advanced talks to acquire the company for $10 billion, representing a significant premium over its current market capitalization.",
-  "why_now": "The deal is reported as nearing completion as of December 13, 2026.",
-  "conviction": 85,
+  "reason": "AstraZeneca has agreed to acquire Rhythm Pharmaceuticals for approximately $11.2 billion, providing a significant premium to the current market valuation.",
+  "why_now": "The acquisition agreement was announced on 2026-12-15.",
+  "conviction": 90,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 67,
+  "trade_score": 60,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
@@ -23,14 +23,14 @@
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 0,
+    "corroboration": 10,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
+    "priced-in risk",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -42,22 +42,26 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "priced",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-086fdaf0ddd0"
+    "EVT-6a2e256687ae",
+    "EVT-76211d052bba",
+    "EVT-845dbe1dfbbc"
   ],
-  "primary_source_event_id": "EVT-086fdaf0ddd0",
+  "primary_source_event_id": "EVT-6a2e256687ae",
   "source_headlines": [
-    "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion"
+    "AstraZeneca to buy Rhythm and its rare obesity drug for $10.1B upfront",
+    "AstraZeneca agrees to acquire obesity drugmaker Rhythm for $11.2 billion",
+    "AstraZeneca to Buy Rhythm for Up to $11.2 Billion"
   ],
-  "source_headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion",
-  "source_url": "https://www.khaleejtimes.com/business/astrazeneca-nears-deal-to-buy-obesity-drugmakerrhythm-for-10-billion",
-  "source_name": "Khaleej Times — Business",
+  "source_headline": "AstraZeneca to buy Rhythm and its rare obesity drug for $10.1B upfront",
+  "source_url": "https://endpoints.news/astrazeneca-to-buy-rhythm-and-its-rare-obesity-drug-for-10-1b-upfront/",
+  "source_name": "Endpoints News",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-13T12:34:48Z",
+  "newest_source_at": "2026-12-15T07:47:42Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +69,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-13T05:26:51Z",
-  "updated_at": "2026-12-13T12:46:45Z",
-  "decay_at": "2026-12-15T00:34:48Z",
+  "updated_at": "2026-12-15T10:51:27Z",
+  "decay_at": "2026-12-16T19:47:42Z",
   "status": "live",
   "promoted_signal_id": null
 }
