@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:10:53Z",
+  "generated_at": "2026-12-15T03:15:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-156",
@@ -46,6 +46,60 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-209",
+      "headline": "Aditya Birla Group's UltraTech Cement to spend ₹13779 crore on capacity expansion amid increasing competition with Adani",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/aditya-birla-groups-ultratech-cement-to-spend-13779-crore-on-capacity-expansion-amid-increasing-competition-with-adani-11797303529548.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T03:06:56Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "UltraTech Cement announced a ₹13779 crore capacity expansion to compete with Adani.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "UltraTech Cement announced a ₹13779 crore capacity expansion to compete with Adani.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UltraTech Cement",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Adani Enterprises",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1059,6 +1113,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261215-207",
+      "headline": "Nvidia acquires 14.04% stake in L&T subsidiary LTN Compute for ₹218.6 crore to boost AI infra in India",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/nvidia-acquires-14-04-stake-in-l-t-subsidiary-ltn-compute-for-rs-218-6-crore-to-boost-ai-infra-in-india-11797303324414.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T03:08:12Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Nvidia acquired a 14.04% stake in L&T subsidiary LTN Compute for ₹218.6 crore to expand AI infrastructure in India.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Nvidia acquired a 14.04% stake in L&T subsidiary LTN Compute for ₹218.6 crore to expand AI infrastructure in India.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Larsen & Toubro",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261215-013",
       "headline": "Inghams Shares Plunge as Woolworths Hacks Hit Poultry Sales",
       "headline_en": null,
@@ -1884,104 +1992,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-088",
-      "headline": "NTPC in talks with SBI, PFC, World Bank for loans with over 40-year tenures to set up nuclear power plants",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/energy/ntpc-talks-sbi-pfc-world-bank-loans-40-year-tenures-nuclear-power-plants-11796986425994.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T01:00:54Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "NTPC is negotiating long-term financing for nuclear power plant expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "NTPC is negotiating long-term financing for nuclear power plant expansion.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NTPC",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-062",
-      "headline": "Oracle thumbs its nose at AI bears, says its ‘fully funded’ through 2030 for its AI build out",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T00:46:47Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Oracle confirms it is fully funded for its AI infrastructure build-out through 2030, signaling massive long-term capital commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Oracle confirms it is fully funded for its AI infrastructure build-out through 2030, signaling massive long-term capital commitment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347335,9 +347345,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1328,
-    "news_picked_today": 290,
-    "news_dropped_today": 1038
+    "news_seen_today": 1351,
+    "news_picked_today": 296,
+    "news_dropped_today": 1055
   },
   "book_momentum": {
     "live_count": 8,
