@@ -1,22 +1,22 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-25T04:32:41Z",
+  "archived_at": "2026-12-15T00:43:22Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-14e8a146693a",
-    "idea_version": "IDEAV-c26db63734993b6e",
-    "idea_version_started_at": "2026-11-22T05:03:38Z",
-    "ticker": "005930",
-    "company": "Samsung Electronics",
-    "exchange": "KRX",
+    "idea_id": "IDEA-6940e0e9fad4",
+    "idea_version": "IDEAV-41d0f1afee28030b",
+    "idea_version_started_at": "2026-12-12T00:59:52Z",
+    "ticker": "WIZZ",
+    "company": "Wizz Air",
+    "exchange": "NASDAQ",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "Samsung Electronics and LG Electronics face the risk of higher costs due to proposed EU carbon levies on appliance imports, which could compress margins.",
-    "why_now": "EU appliance makers are actively seeking carbon levies on imports as of November 22, 2026, creating an immediate cost threat.",
+    "reason": "Wizz Air was hit by a data breach, which could lead to regulatory fines, reputational damage, and costs associated with remediation.",
+    "why_now": "The data breach was reported on December 12, 2026.",
     "conviction": 50,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "price and market expectations",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -48,31 +49,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "room",
-    "thesis_type": "pair_trade",
+    "priced_in": "unknown",
+    "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-f1216cecf421"
+      "EVT-0cd5022c8bc6"
     ],
-    "primary_source_event_id": "EVT-f1216cecf421",
+    "primary_source_event_id": "EVT-0cd5022c8bc6",
     "source_headlines": [
-      "Samsung, LG face risk of higher costs as EU appliance makers seek carbon levies on imports"
+      "Ryanair, Jet2 and Wizz Air hit by data breaches"
     ],
-    "source_headline": "Samsung, LG face risk of higher costs as EU appliance makers seek carbon levies on imports",
-    "source_url": "https://www.koreaherald.com/article/10945073",
-    "source_name": "The Korea Herald — Business",
-    "materiality_max": 83,
-    "newest_source_at": "2026-11-22T04:30:43Z",
+    "source_headline": "Ryanair, Jet2 and Wizz Air hit by data breaches",
+    "source_url": "https://www.ft.com/content/48ce1d2e-c967-474a-b156-be59fdbd7565?syn-25a6b1a6=1",
+    "source_name": "Financial Times",
+    "materiality_max": 86,
+    "newest_source_at": "2026-12-12T00:28:21Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-22T05:03:38Z",
-    "updated_at": "2026-11-22T05:03:38Z",
-    "decay_at": "2026-11-23T16:30:43Z",
+    "surfaced_at": "2026-12-12T00:59:52Z",
+    "updated_at": "2026-12-12T00:59:52Z",
+    "decay_at": "2026-12-13T12:28:21Z",
     "status": "live",
     "promoted_signal_id": null
   }
