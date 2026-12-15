@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-15T12:22:44Z",
+  "generated_at": "2026-12-15T12:32:32Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261215-591",
+      "headline": "JD-SW JD-SWR (09618 89618): INSIDE INFORMATION - PUBLIC DELISTING ACQUISITION OFFER FOR CECONOMY AG BY JD.COM",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121501223.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-15T12:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "JD.com announced a public delisting acquisition offer for CECONOMY AG.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "JD.com announced a public delisting acquisition offer for CECONOMY AG.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JD.com",
+          "ticker": "09618",
+          "listing_country": "CN"
+        },
+        {
+          "name": "CECONOMY AG",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261215-521",
       "headline": "WEB3 META (08093): JOINT ANNOUNCEMENT MONTHLY UPDATE IN RELATION TO THE POSSIBLE CONDITIONAL MANDATORY CASH OFFER BY IGNITE CAPITAL (ASIA PACIFIC) LIMITED FOR AND ON BEHALF OF THE OFFEROR TO ACQUIRE ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED AND/OR AGREED TO BE ACQUIRED BY THE OFFEROR AND PARTIES ACTING IN CONCERT WITH IT)",
@@ -487,6 +541,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-612",
+      "headline": "LIV Golf bankruptcy: DeChambeau and Johnson among stars claiming $345m",
+      "headline_en": null,
+      "url": "https://gulfnews.com/sport/golf-in-uae/liv-golf-bankruptcy-dechambeau-and-johnson-among-stars-claiming-345m-1.500784569",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T11:12:24Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "LIV Golf has filed for bankruptcy with $345m in claims.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "LIV Golf has filed for bankruptcy with $345m in claims.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LIV Golf",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1914,110 +2017,6 @@
         },
         {
           "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-237",
-      "headline": "L&T gets ₹219 crore Nvidia investment for 14% stake unit to boost AI infra",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/larsen-and-toubro-lt-share-price-nvidia-invests-in-unit-lt-compute-vyoma-ai-infra-india-amount-20054532.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:59:23Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "L&T secured a ₹219 crore investment from Nvidia for a 14% stake in a unit, representing a significant capital and strategic partnership.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "L&T secured a ₹219 crore investment from Nvidia for a 14% stake in a unit, representing a significant capital and strategic partnership.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "L&T",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-251",
-      "headline": "CoreWeave Closes $4.3 Billion Investment-Grade Financing Facility, Further Capitalizing on the Strength of its Contracted Customer Demand",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/coreweave-closes-43-billion-investment-grade-financing-facility-further-capitalizing",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:58:28Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "CoreWeave secured a significant $4.3 billion investment-grade financing facility to support operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CoreWeave secured a significant $4.3 billion investment-grade financing facility to support operations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CoreWeave",
           "ticker": null,
           "listing_country": "US"
         }
@@ -298979,77 +298978,6 @@
   "handoffs": [],
   "ideas": [
     {
-      "idea_id": "IDEA-37ad993efe24",
-      "idea_version": "IDEAV-a54af075b81c4ea0",
-      "idea_version_started_at": "2026-12-14T00:57:54Z",
-      "ticker": "BKR",
-      "company": "Baker Hughes",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Baker Hughes is selling its Subsea & Surface Pressure Systems Business to Expro as part of a portfolio transformation, reducing its exposure to this segment.",
-      "why_now": "The divestiture agreement was announced on December 14, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 78,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 18,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-67ec3fe3d7e8",
-        "EVT-7b5bf201e183"
-      ],
-      "primary_source_event_id": "EVT-67ec3fe3d7e8",
-      "source_headlines": [
-        "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
-        "Baker Hughes Advances Portfolio Transformation with $3.5 Billion Agreement to Sell Subsea & Surface Pressure Systems Business to Expro"
-      ],
-      "source_headline": "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
-      "source_url": "https://www.stocktitan.net/news/BKR/expro-to-acquire-baker-hughes-subsea-flexibles-businesses-creating-a-37dekn6jw637.html",
-      "source_name": "Stock Titan — Latest News",
-      "materiality_max": 70,
-      "newest_source_at": "2026-12-14T00:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:57:54Z",
-      "updated_at": "2026-12-14T00:57:54Z",
-      "decay_at": "2026-12-15T12:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-fb1be7425d7d",
       "idea_version": "IDEAV-edc242e9e16b2298",
       "idea_version_started_at": "2026-12-14T11:05:05Z",
@@ -304484,6 +304412,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-37ad993efe24",
+      "idea_version": "IDEAV-a54af075b81c4ea0",
+      "idea_version_started_at": "2026-12-14T00:57:54Z",
+      "ticker": "BKR",
+      "company": "Baker Hughes",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Baker Hughes is selling its Subsea & Surface Pressure Systems Business to Expro as part of a portfolio transformation, reducing its exposure to this segment.",
+      "why_now": "The divestiture agreement was announced on December 14, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 78,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 18,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "pair_trade",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-67ec3fe3d7e8",
+        "EVT-7b5bf201e183"
+      ],
+      "primary_source_event_id": "EVT-67ec3fe3d7e8",
+      "source_headlines": [
+        "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
+        "Baker Hughes Advances Portfolio Transformation with $3.5 Billion Agreement to Sell Subsea & Surface Pressure Systems Business to Expro"
+      ],
+      "source_headline": "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
+      "source_url": "https://www.stocktitan.net/news/BKR/expro-to-acquire-baker-hughes-subsea-flexibles-businesses-creating-a-37dekn6jw637.html",
+      "source_name": "Stock Titan — Latest News",
+      "materiality_max": 70,
+      "newest_source_at": "2026-12-14T00:30:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:57:54Z",
+      "updated_at": "2026-12-14T00:57:54Z",
+      "decay_at": "2026-12-15T12:30:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5c7a69c17937",
       "idea_version": "IDEAV-c66a2940a19ad9a5",
       "idea_version_started_at": "2026-12-13T21:56:54Z",
@@ -309767,9 +309766,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 573,
+    "total_count": 574,
     "shown_count": 500,
-    "hidden_count": 73,
+    "hidden_count": 74,
     "side_counts": {
       "long": {
         "total_count": 300,
@@ -309777,9 +309776,9 @@
         "hidden_count": 50
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -309798,6 +309797,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-37ad993efe24",
+        "idea_version": "IDEAV-a54af075b81c4ea0",
+        "idea_version_started_at": "2026-12-14T00:57:54Z",
+        "ticker": "BKR",
+        "company": "Baker Hughes",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Baker Hughes is selling its Subsea & Surface Pressure Systems Business to Expro as part of a portfolio transformation, reducing its exposure to this segment.",
+        "why_now": "The divestiture agreement was announced on December 14, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 78,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 18,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "pair_trade",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-67ec3fe3d7e8",
+          "EVT-7b5bf201e183"
+        ],
+        "primary_source_event_id": "EVT-67ec3fe3d7e8",
+        "source_headlines": [
+          "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
+          "Baker Hughes Advances Portfolio Transformation with $3.5 Billion Agreement to Sell Subsea & Surface Pressure Systems Business to Expro"
+        ],
+        "source_headline": "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
+        "source_url": "https://www.stocktitan.net/news/BKR/expro-to-acquire-baker-hughes-subsea-flexibles-businesses-creating-a-37dekn6jw637.html",
+        "source_name": "Stock Titan — Latest News",
+        "materiality_max": 70,
+        "newest_source_at": "2026-12-14T00:30:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T00:57:54Z",
+        "updated_at": "2026-12-14T00:57:54Z",
+        "decay_at": "2026-12-15T12:30:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T12:30:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-35eec4f979bc",
         "idea_version": "IDEAV-e79edb196a785d63",
@@ -346919,86 +346992,12 @@
         "archived_at": "2026-11-27T15:34:53Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2266b0de6b60",
-        "idea_version": "IDEAV-1662b922c5ff508a",
-        "idea_version_started_at": "2026-11-25T02:11:57Z",
-        "ticker": "08232",
-        "company": "THAC GROUP",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is proposing a highly dilutive non-underwritten rights issue of three shares for every one held, which significantly pressures existing shareholder equity.",
-        "why_now": "The filing was released on 2026-11-24.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-36a612397776"
-        ],
-        "primary_source_event_id": "EVT-36a612397776",
-        "source_headlines": [
-          "THAC GROUP (08232): (1) PROPOSED INCREASE IN AUTHORISED SHARE CAPITAL; AND (2) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS"
-        ],
-        "source_headline": "THAC GROUP (08232): (1) PROPOSED INCREASE IN AUTHORISED SHARE CAPITAL; AND (2) PROPOSED RIGHTS ISSUE ON THE BASIS OF THREE (3) RIGHTS SHARES FOR EVERY ONE (1) SHARE HELD ON THE RECORD DATE ON A NON-UNDERWRITTEN BASIS",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/gem/2026/1124/2026112401561.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-24T14:31:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T02:11:57Z",
-        "updated_at": "2026-11-25T02:11:57Z",
-        "decay_at": "2026-11-26T02:31:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-27T15:34:53Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3313,
-    "live_count": 77,
+    "live_count": 76,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347017,9 +347016,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 78426,
-    "news_picked_today": 1111,
-    "news_dropped_today": 11638
+    "news_seen_today": 79182,
+    "news_picked_today": 1148,
+    "news_dropped_today": 11841
   },
   "book_momentum": {
     "live_count": 8,
