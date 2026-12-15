@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T21:40:57Z",
+  "generated_at": "2026-12-15T21:45:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-922",
@@ -302789,79 +302789,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-9b0b11cfb258",
-      "idea_version": "IDEAV-0836a3b49759ef7a",
-      "idea_version_started_at": "2026-12-14T11:56:58Z",
-      "ticker": "PUMSY",
-      "company": "Puma SE",
-      "exchange": "OTC",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The profit warning indicates structural margin compression or demand weakness, which typically leads to downward revisions in analyst earnings estimates.",
-      "why_now": "The warning was issued on December 14, 2026, and the market is currently adjusting to the new guidance.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e94cf36eaa06"
-      ],
-      "primary_source_event_id": "EVT-e94cf36eaa06",
-      "source_headlines": [
-        "Puma’s Shares Plunge After Profit Warning"
-      ],
-      "source_headline": "Puma’s Shares Plunge After Profit Warning",
-      "source_url": "https://www.wsj.com/business/retail/pumas-shares-plunge-after-profit-warning-5ac93de2?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T09:44:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T19:38:48Z",
-      "updated_at": "2026-12-14T11:56:58Z",
-      "decay_at": "2026-12-15T21:44:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-ff67c8bb6eab",
       "idea_version": "IDEAV-a22f8d2af37fcc17",
       "idea_version_started_at": "2026-12-14T11:56:58Z",
@@ -305609,6 +305536,79 @@
       "surfaced_at": "2026-12-13T02:49:13Z",
       "updated_at": "2026-12-13T02:49:13Z",
       "decay_at": "2026-12-14T14:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-9b0b11cfb258",
+      "idea_version": "IDEAV-0836a3b49759ef7a",
+      "idea_version_started_at": "2026-12-14T11:56:58Z",
+      "ticker": "PUMSY",
+      "company": "Puma SE",
+      "exchange": "OTC",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The profit warning indicates structural margin compression or demand weakness, which typically leads to downward revisions in analyst earnings estimates.",
+      "why_now": "The warning was issued on December 14, 2026, and the market is currently adjusting to the new guidance.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e94cf36eaa06"
+      ],
+      "primary_source_event_id": "EVT-e94cf36eaa06",
+      "source_headlines": [
+        "Puma’s Shares Plunge After Profit Warning"
+      ],
+      "source_headline": "Puma’s Shares Plunge After Profit Warning",
+      "source_url": "https://www.wsj.com/business/retail/pumas-shares-plunge-after-profit-warning-5ac93de2?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T09:44:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T19:38:48Z",
+      "updated_at": "2026-12-14T11:56:58Z",
+      "decay_at": "2026-12-15T21:44:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309589,9 +309589,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 587,
+    "total_count": 588,
     "shown_count": 500,
-    "hidden_count": 87,
+    "hidden_count": 88,
     "side_counts": {
       "long": {
         "total_count": 304,
@@ -309599,9 +309599,9 @@
         "hidden_count": 54
       },
       "short": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       }
     },
     "retention": {
@@ -309620,6 +309620,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-9b0b11cfb258",
+        "idea_version": "IDEAV-0836a3b49759ef7a",
+        "idea_version_started_at": "2026-12-14T11:56:58Z",
+        "ticker": "PUMSY",
+        "company": "Puma SE",
+        "exchange": "OTC",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The profit warning indicates structural margin compression or demand weakness, which typically leads to downward revisions in analyst earnings estimates.",
+        "why_now": "The warning was issued on December 14, 2026, and the market is currently adjusting to the new guidance.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e94cf36eaa06"
+        ],
+        "primary_source_event_id": "EVT-e94cf36eaa06",
+        "source_headlines": [
+          "Puma’s Shares Plunge After Profit Warning"
+        ],
+        "source_headline": "Puma’s Shares Plunge After Profit Warning",
+        "source_url": "https://www.wsj.com/business/retail/pumas-shares-plunge-after-profit-warning-5ac93de2?mod=pls_whats_news_us_business_f",
+        "source_name": "The Wall Street Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T09:44:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-11T19:38:48Z",
+        "updated_at": "2026-12-14T11:56:58Z",
+        "decay_at": "2026-12-15T21:44:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T21:44:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-81d1743429b0",
         "idea_version": "IDEAV-f716ee1e92527116",
@@ -346756,85 +346832,12 @@
         "archived_at": "2026-11-28T23:56:01Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-e02be1b7b066",
-        "idea_version": "IDEAV-06cef39423687211",
-        "idea_version_started_at": "2026-11-26T11:29:32Z",
-        "ticker": "PANW",
-        "company": "Palo Alto Networks",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Allegations of accounting fraud create significant downside risk to the stock price and potential regulatory scrutiny.",
-        "why_now": "The report surfaced on 2026-11-25, creating immediate uncertainty regarding the integrity of reported financial results.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-025f806dc71c"
-        ],
-        "primary_source_event_id": "EVT-025f806dc71c",
-        "source_headlines": [
-          "Palo Alto Networks Accused by Ex-Manager of Accounting Fraud"
-        ],
-        "source_headline": "Palo Alto Networks Accused by Ex-Manager of Accounting Fraud",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-25/palo-alto-networks-accused-by-ex-executive-of-accounting-fraud",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-25T21:01:09Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-26T11:29:32Z",
-        "updated_at": "2026-11-26T11:29:32Z",
-        "decay_at": "2026-11-27T09:01:09Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-28T21:05:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3317,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
