@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T04:31:05Z",
+  "generated_at": "2026-12-15T04:40:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261215-244",
@@ -144,6 +144,110 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-262",
+      "headline": "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/petronet-lng-shares-in-focus-as-qatar-energy-slashes-2027-gas-supplies-force-majeure-continues-amid-hormuz-disruption/articleshow/136746066.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T04:13:02Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Petronet LNG faces supply disruption as Qatar Energy cuts 2027 gas supplies due to Hormuz conflict.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Petronet LNG faces supply disruption as Qatar Energy cuts 2027 gas supplies due to Hormuz conflict.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations",
+        "macro_sector"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Petronet LNG",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-256",
+      "headline": "Larsen & Toubro shares in focus as Nvidia acquires 14% stake in AI infra subsidiary for Rs 218.6 crore",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/larsen-toubro-shares-in-focus-as-nvidia-acquires-14-stake-in-ai-infra-subsidiary-for-rs-218-6-crore/articleshow/136745069.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T03:59:52Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "Nvidia acquired a 14% stake in an L&T AI infrastructure subsidiary for Rs 218.6 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia acquired a 14% stake in an L&T AI infrastructure subsidiary for Rs 218.6 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Larsen & Toubro",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -297,6 +401,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261215-257",
+      "headline": "ixigo, Yatra Online shares rally up to 10% as ixigo to acquire controlling stake in rival for Rs 1,081 crore",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/stocks/news/ixigo-shares-in-focus-as-firm-set-to-acquire-controlling-stake-in-rival-yatra-online-for-rs-1081-crore-details-here/articleshow/136745729.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T03:49:34Z",
+      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
+      "prelim_note": "ixigo is acquiring a controlling stake in Yatra Online for Rs 1,081 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ixigo is acquiring a controlling stake in Yatra Online for Rs 1,081 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ixigo",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Yatra Online",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1866,148 +2024,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-069",
-      "headline": "EPN: TGA Approves Epsilon Pharma Soft Gel Capsule Manufacturing",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.EPN?key=2924-03174835-2A1717031",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-15T00:53:17Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "The TGA approval of Epsilon Pharma's manufacturing facility allows for the commercial production of soft gel capsules.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The TGA approval of Epsilon Pharma's manufacturing facility allows for the commercial production of soft gel capsules.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory",
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Epsilon Healthcare",
-          "ticker": "EPN",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-254",
-      "headline": "Rakuten’s Credit Risk Jumps the Most Among Major Japanese Firms",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-15/rakuten-s-credit-risk-jumps-the-most-among-major-japanese-firms",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T04:21:57Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "Rakuten's credit risk has spiked significantly, indicating potential financial stress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Rakuten's credit risk has spiked significantly, indicating potential financial stress.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rakuten",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261215-220",
-      "headline": "Trump signs trade deal with India worth 'at least $500 billion'; tariff details pending",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/trump-signs-trade-deal-india-worth-at-least-500-billion",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T03:32:18Z",
-      "sweep_file": "screener/inbox/2026-12-15_sweep.json",
-      "prelim_note": "The US and India have signed a trade deal valued at at least $500 billion, a major economic development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The US and India have signed a trade deal valued at at least $500 billion, a major economic development.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -300512,76 +300528,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e5f0079254ae",
-      "idea_version": "IDEAV-ef55f24a38c193e7",
-      "idea_version_started_at": "2026-12-13T17:12:49Z",
-      "ticker": "VZ",
-      "company": "Verizon Communications Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "An $8 billion strategic capex deployment to counter satellite competition increases capital intensity and threatens near-term free cash flow.",
-      "why_now": "The $8 billion strategy announcement was detailed on December 13, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-94146e3afa48"
-      ],
-      "primary_source_event_id": "EVT-94146e3afa48",
-      "source_headlines": [
-        "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition"
-      ],
-      "source_headline": "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition",
-      "source_url": "https://www.nasdaq.com/articles/verizon-digs-8-billion-strategy-fend-satellite-competition",
-      "source_name": "Nasdaq",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-13T16:35:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T17:12:49Z",
-      "updated_at": "2026-12-13T17:12:49Z",
-      "decay_at": "2026-12-15T04:35:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-f6e9927b69f2",
       "idea_version": "IDEAV-c2f84ec937025e37",
       "idea_version_started_at": "2026-12-15T04:21:00Z",
@@ -306443,6 +306389,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e5f0079254ae",
+      "idea_version": "IDEAV-ef55f24a38c193e7",
+      "idea_version_started_at": "2026-12-13T17:12:49Z",
+      "ticker": "VZ",
+      "company": "Verizon Communications Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "An $8 billion strategic capex deployment to counter satellite competition increases capital intensity and threatens near-term free cash flow.",
+      "why_now": "The $8 billion strategy announcement was detailed on December 13, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-94146e3afa48"
+      ],
+      "primary_source_event_id": "EVT-94146e3afa48",
+      "source_headlines": [
+        "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition"
+      ],
+      "source_headline": "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition",
+      "source_url": "https://www.nasdaq.com/articles/verizon-digs-8-billion-strategy-fend-satellite-competition",
+      "source_name": "Nasdaq",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-13T16:35:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T17:12:49Z",
+      "updated_at": "2026-12-13T17:12:49Z",
+      "decay_at": "2026-12-15T04:35:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-8f220a5a3968",
       "idea_version": "IDEAV-31938662935d1756",
       "idea_version_started_at": "2026-12-12T13:07:13Z",
@@ -309751,9 +309767,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
+    "total_count": 567,
     "shown_count": 500,
-    "hidden_count": 66,
+    "hidden_count": 67,
     "side_counts": {
       "long": {
         "total_count": 298,
@@ -309761,9 +309777,9 @@
         "hidden_count": 48
       },
       "short": {
-        "total_count": 269,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 20
       }
     },
     "retention": {
@@ -309782,6 +309798,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e5f0079254ae",
+        "idea_version": "IDEAV-ef55f24a38c193e7",
+        "idea_version_started_at": "2026-12-13T17:12:49Z",
+        "ticker": "VZ",
+        "company": "Verizon Communications Inc.",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "An $8 billion strategic capex deployment to counter satellite competition increases capital intensity and threatens near-term free cash flow.",
+        "why_now": "The $8 billion strategy announcement was detailed on December 13, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-94146e3afa48"
+        ],
+        "primary_source_event_id": "EVT-94146e3afa48",
+        "source_headlines": [
+          "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition"
+        ],
+        "source_headline": "Verizon Digs In: An $8 Billion Strategy to Fend Off Satellite Competition",
+        "source_url": "https://www.nasdaq.com/articles/verizon-digs-8-billion-strategy-fend-satellite-competition",
+        "source_name": "Nasdaq",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-13T16:35:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T17:12:49Z",
+        "updated_at": "2026-12-13T17:12:49Z",
+        "decay_at": "2026-12-15T04:35:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-15T04:35:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-32acc50ce8cc",
         "idea_version": "IDEAV-0154bf9f8b55a5c1",
@@ -346900,87 +346989,12 @@
         "archived_at": "2026-11-27T12:02:12Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-043d03942dc6",
-        "idea_version": "IDEAV-d921e34ad338ccc3",
-        "idea_version_started_at": "2026-11-25T01:22:54Z",
-        "ticker": "MNRO",
-        "company": "Monro, Inc.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The suspension of the quarterly cash dividend signals significant liquidity constraints or a deterioration in free cash flow generation.",
-        "why_now": "The announcement was made on 2026-11-23; the market typically reacts negatively to dividend cuts as they indicate financial distress.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 6,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f9576315405b"
-        ],
-        "primary_source_event_id": "EVT-f9576315405b",
-        "source_headlines": [
-          "Monro, Inc. Announces Suspension of Quarterly Cash Dividend"
-        ],
-        "source_headline": "Monro, Inc. Announces Suspension of Quarterly Cash Dividend",
-        "source_url": "https://www.nasdaq.com/articles/monro-inc-announces-suspension-quarterly-cash-dividend",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-23T21:10:19Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-25T01:22:54Z",
-        "updated_at": "2026-11-25T01:22:54Z",
-        "decay_at": "2026-11-25T09:10:19Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-26T21:18:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3300,
-    "live_count": 84,
+    "live_count": 83,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -346999,9 +347013,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1968,
-    "news_picked_today": 397,
-    "news_dropped_today": 1571
+    "news_seen_today": 2037,
+    "news_picked_today": 414,
+    "news_dropped_today": 1623
   },
   "book_momentum": {
     "live_count": 8,
