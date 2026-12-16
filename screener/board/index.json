@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:57:07Z",
+  "generated_at": "2026-12-16T08:07:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -195,6 +195,105 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-331",
+      "headline": "Samvardhana Motherson announces two new acquisitions worth nearly $500 million",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/samvardhana-motherson-share-price-announces-two-new-acquisitions-worth-nearly-usd-500-million-20055492.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T07:35:31Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Samvardhana Motherson announced two acquisitions totaling nearly $500 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samvardhana Motherson announced two acquisitions totaling nearly $500 million.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samvardhana Motherson",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-366",
+      "headline": "Canadian Imperial Bank of Commerce Targets 9% Annual EPS Growth, CAD 1.5B in Savings by 2030",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/canadian-imperial-bank-commerce-targets-9-annual-eps-growth-cad-15b-savings-2030",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T07:12:26Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "CIBC targets 9% annual EPS growth and CAD 1.5 billion in savings by 2030, providing clear long-term financial targets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CIBC targets 9% annual EPS growth and CAD 1.5 billion in savings by 2030, providing clear long-term financial targets.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Canadian Imperial Bank of Commerce",
+          "ticker": "CM",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1782,21 +1881,70 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261216-239",
-      "headline": "JBM HEALTHCARE (02161): UPDATE ON THE PROPOSED SPIN-OFF AND SEPARATE LISTING OF JPJ (TCM) LIMITED ON THE MAIN BOARD OF THE STOCK EXCHANGE LISTING OF AND COMMENCEMENT OF DEALINGS IN THE JPJ SHARES",
+      "inbox_id": "INB-20261216-345",
+      "headline": "FPR: Scheme Booklet Registered with ASIC [price-sensitive]",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600167.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.FPR?key=2924-03175530-2A1717358",
+      "source_name": "ASX (Australia Exchange Filing)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T04:02:00Z",
+      "found_at": "2026-12-16T07:36:38Z",
       "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "JBM Healthcare is proceeding with the spin-off and separate listing of its subsidiary JPJ (TCM) Limited.",
+      "prelim_note": "FPR registered a scheme booklet with ASIC, indicating progress in a previously announced M&A or restructuring transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "FPR registered a scheme booklet with ASIC, indicating progress in a previously announced M&A or restructuring transaction.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "FPR",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-348",
+      "headline": "BMN: Strategic Earn-In Investment in Atha Basin Discovery Corp. [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BMN?key=2924-03175514-6A1360878",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T07:14:53Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Black Mountain Energy announced a strategic earn-in investment in Atha Basin Discovery Corp.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 96,
-      "triage_reason": "JBM Healthcare is proceeding with the spin-off and separate listing of its subsidiary JPJ (TCM) Limited.",
-      "region": "CN",
+      "triage_reason": "Black Mountain Energy announced a strategic earn-in investment in Atha Basin Discovery Corp.",
+      "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 65,
       "rank_factors": {
@@ -1820,165 +1968,12 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "JBM HEALTHCARE",
-          "ticker": "02161",
-          "listing_country": "CN"
+          "name": "Black Mountain Energy",
+          "ticker": "BMN",
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-077",
-      "headline": "SCHEDULE 13D/A - ICAHN CARL C (0000921669) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/921669/000119312526498040/0001193125-26-498040-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-16T00:55:31Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Carl Icahn filed an amended 13D regarding his stake in CVR Energy, indicating ongoing activist involvement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Carl Icahn filed an amended 13D regarding his stake in CVR Energy, indicating ongoing activist involvement.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CVR Energy Inc",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-076",
-      "headline": "SCHEDULE 13D/A - CVR ENERGY INC (0001376139) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526498040/0001193125-26-498040-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-16T00:55:31Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Carl Icahn filed an amended 13D regarding his stake in CVR Energy, indicating ongoing activist involvement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Carl Icahn filed an amended 13D regarding his stake in CVR Energy, indicating ongoing activist involvement.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CVR Energy Inc",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-323",
-      "headline": "통합 대한항공 17일 출범, 국토부 운항증명 최종 승인",
-      "headline_en": "Integrated Korean Air launches on the 17th after receiving final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283920",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T06:17:22Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Korean Air received final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport to launch the integrated airline on the 17th.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Korean Air received final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport to launch the integrated airline on the 17th.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Korean Air",
-          "ticker": "003490",
-          "listing_country": "KR"
-        },
-        {
-          "name": "Asiana Airlines",
-          "ticker": "020560",
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348461,9 +348456,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 62741,
-    "news_picked_today": 553,
-    "news_dropped_today": 6459
+    "news_seen_today": 64924,
+    "news_picked_today": 608,
+    "news_dropped_today": 7268
   },
   "book_momentum": {
     "live_count": 8,
