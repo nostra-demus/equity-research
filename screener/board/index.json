@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:02:40Z",
+  "generated_at": "2026-12-16T15:14:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-593",
@@ -404,6 +404,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-633",
+      "headline": "Akzo Nobel, Axalta Outline $25 Billion Merger Details",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/akzo-nobel-axalta-outline-leadership-structure-ahead-of-25-billion-merger-c9763145?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T14:51:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Confirmed $25 billion merger announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Confirmed $25 billion merger announcement.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Akzo Nobel",
+          "ticker": null,
+          "listing_country": "NL"
+        },
+        {
+          "name": "Axalta",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-621",
       "headline": "Micron Lands $8.5 Billion Deal With Apple a Day Before Earnings. Is the Stock a Buy?",
       "headline_en": null,
@@ -499,60 +553,6 @@
         {
           "name": "Jabil Inc.",
           "ticker": "JBL",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-600",
-      "headline": "Akzo Nobel, Axalta Outline Leadership, Structure Ahead of $25 Billion Merger",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/akzo-nobel-axalta-outline-leadership-structure-ahead-of-25-billion-merger-c9763145?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T14:08:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Akzo Nobel and Axalta outline leadership and structure for a $25 billion merger.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Akzo Nobel and Axalta outline leadership and structure for a $25 billion merger.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Akzo Nobel",
-          "ticker": null,
-          "listing_country": "NL"
-        },
-        {
-          "name": "Axalta",
-          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -347353,9 +347353,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 190376,
-    "news_picked_today": 1287,
-    "news_dropped_today": 13693
+    "news_seen_today": 192214,
+    "news_picked_today": 1311,
+    "news_dropped_today": 13813
   },
   "book_momentum": {
     "live_count": 8,
