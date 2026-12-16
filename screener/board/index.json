@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:46:30Z",
+  "generated_at": "2026-12-16T13:51:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-509",
@@ -244,6 +244,55 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-525",
+      "headline": "APi Group Upgrades FY26 Outlook; Targets $10 Bln Revenue In FY27, Ahead Of Schedule",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/api-group-upgrades-fy26-outlook-targets-10-bln-revenue-fy27-ahead-schedule",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T13:15:51Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "APi Group upgraded its FY26 outlook and set a $10 billion revenue target for FY27.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "APi Group upgraded its FY26 outlook and set a $10 billion revenue target for FY27.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "APi Group",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1965,55 +2014,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-214",
-      "headline": "Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/c3ewve4eqdrdo?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T03:00:46Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Lemme supplement brand was sold in a reported $1 billion deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Lemme supplement brand was sold in a reported $1 billion deal.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lemme",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303796,77 +303796,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-83131c32c3ef",
-      "idea_version": "IDEAV-37954d77153d9483",
-      "idea_version_started_at": "2026-12-15T02:56:57Z",
-      "ticker": "NXT",
-      "company": "NEXTDC",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has successfully secured A$1,200 million in committed funding, providing the necessary liquidity to execute on its capital-intensive data center expansion.",
-      "why_now": "The price-sensitive filing regarding the committed funding was released on December 15, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "liquidity_positioning",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fde985bf4ba4"
-      ],
-      "primary_source_event_id": "EVT-fde985bf4ba4",
-      "source_headlines": [
-        "NXT: NEXTDC Draws A$1,200 Million of Committed Funding [price-sensitive]"
-      ],
-      "source_headline": "NXT: NEXTDC Draws A$1,200 Million of Committed Funding [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03174857-2A1717041",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T01:49:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T02:56:57Z",
-      "updated_at": "2026-12-15T02:56:57Z",
-      "decay_at": "2026-12-16T13:49:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-a4ea7d6f27ba",
       "idea_version": "IDEAV-50dd182513f6ab1f",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -306838,6 +306767,77 @@
       "surfaced_at": "2026-12-15T01:18:33Z",
       "updated_at": "2026-12-15T01:18:33Z",
       "decay_at": "2026-12-16T12:39:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-83131c32c3ef",
+      "idea_version": "IDEAV-37954d77153d9483",
+      "idea_version_started_at": "2026-12-15T02:56:57Z",
+      "ticker": "NXT",
+      "company": "NEXTDC",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has successfully secured A$1,200 million in committed funding, providing the necessary liquidity to execute on its capital-intensive data center expansion.",
+      "why_now": "The price-sensitive filing regarding the committed funding was released on December 15, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "liquidity_positioning",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fde985bf4ba4"
+      ],
+      "primary_source_event_id": "EVT-fde985bf4ba4",
+      "source_headlines": [
+        "NXT: NEXTDC Draws A$1,200 Million of Committed Funding [price-sensitive]"
+      ],
+      "source_headline": "NXT: NEXTDC Draws A$1,200 Million of Committed Funding [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03174857-2A1717041",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T01:49:07Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T02:56:57Z",
+      "updated_at": "2026-12-15T02:56:57Z",
+      "decay_at": "2026-12-16T13:49:07Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310098,14 +310098,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 577,
+    "total_count": 578,
     "shown_count": 500,
-    "hidden_count": 77,
+    "hidden_count": 78,
     "side_counts": {
       "long": {
-        "total_count": 292,
+        "total_count": 293,
         "shown_count": 250,
-        "hidden_count": 42
+        "hidden_count": 43
       },
       "short": {
         "total_count": 285,
@@ -310129,6 +310129,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-83131c32c3ef",
+        "idea_version": "IDEAV-37954d77153d9483",
+        "idea_version_started_at": "2026-12-15T02:56:57Z",
+        "ticker": "NXT",
+        "company": "NEXTDC",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company has successfully secured A$1,200 million in committed funding, providing the necessary liquidity to execute on its capital-intensive data center expansion.",
+        "why_now": "The price-sensitive filing regarding the committed funding was released on December 15, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "liquidity_positioning",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fde985bf4ba4"
+        ],
+        "primary_source_event_id": "EVT-fde985bf4ba4",
+        "source_headlines": [
+          "NXT: NEXTDC Draws A$1,200 Million of Committed Funding [price-sensitive]"
+        ],
+        "source_headline": "NXT: NEXTDC Draws A$1,200 Million of Committed Funding [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NXT?key=2924-03174857-2A1717041",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T01:49:07Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T02:56:57Z",
+        "updated_at": "2026-12-15T02:56:57Z",
+        "decay_at": "2026-12-16T13:49:07Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T13:49:07Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-540ed3656b8e",
         "idea_version": "IDEAV-c031f3211bf6fed7",
@@ -343460,80 +343534,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-4fb23c12ca36",
-        "idea_version": "IDEAV-82b1e1946c520691",
-        "idea_version_started_at": "2026-12-01T08:09:41Z",
-        "ticker": "ADBE",
-        "company": "Adobe Inc.",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The transition to a new CEO after an 18-year tenure under Shantanu Narayen represents a significant leadership pivot that may signal a shift in strategic focus or operational efficiency for the software giant.",
-        "why_now": "The announcement was made on 2026-12-01, creating immediate uncertainty and potential volatility as the market digests the leadership change.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-362574c7188b"
-        ],
-        "primary_source_event_id": "EVT-362574c7188b",
-        "source_headlines": [
-          "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years"
-        ],
-        "source_headline": "Adobe Ushers In A New Era With Anil Chakravarthy As CEO, Shantanu Narayen Passes The Baton After 18 Years",
-        "source_url": "https://www.freepressjournal.in/business/adobe-ushers-in-a-new-era-with-anil-chakravarthy-as-ceo-shantanu-narayen-passes-the-baton-after-18-years",
-        "source_name": "Free Press Journal",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-01T06:03:22Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T08:09:41Z",
-        "updated_at": "2026-12-01T08:09:41Z",
-        "decay_at": "2026-12-02T18:03:22Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T09:50:15Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-7d57e5e54711",
         "idea_version": "IDEAV-47a59524db6e8a8e",
         "idea_version_started_at": "2026-12-01T05:25:04Z",
@@ -347329,7 +347329,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3337,
-    "live_count": 51,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347348,9 +347348,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 168613,
-    "news_picked_today": 1089,
-    "news_dropped_today": 12835
+    "news_seen_today": 171873,
+    "news_picked_today": 1103,
+    "news_dropped_today": 12845
   },
   "book_momentum": {
     "live_count": 8,
