@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T23:08:43Z",
+  "generated_at": "2026-12-16T23:21:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-1156",
@@ -700,6 +700,60 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-1180",
+      "headline": "Fox Corporation Reports Acquisition of Roku, Inc. and Supplemental Segment Information",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/fox-corporation-reports-acquisition-roku-inc-and-supplemental-segment-information",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T22:59:41Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Fox Corporation announced the acquisition of Roku, Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Fox Corporation announced the acquisition of Roku, Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fox Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Roku, Inc.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1981,55 +2035,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-991",
-      "headline": "Imperial Brands gets improved £28.5bn takeover approach",
-      "headline_en": null,
-      "url": "https://www.independent.co.uk/news/business/imperial-brands-japan-tobacco-marlboro-london-rizla-b3104092.html",
-      "source_name": "The Independent — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T18:10:48Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Imperial Brands received an improved £28.5 billion takeover approach.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands received an improved £28.5 billion takeover approach.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347791,9 +347796,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 239911,
-    "news_picked_today": 2482,
-    "news_dropped_today": 19821
+    "news_seen_today": 240076,
+    "news_picked_today": 2494,
+    "news_dropped_today": 19953
   },
   "book_momentum": {
     "live_count": 8,
