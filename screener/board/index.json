@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:56:39Z",
+  "generated_at": "2026-12-16T02:01:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-136",
@@ -1435,6 +1435,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-148",
+      "headline": "Japan Unicorn’s 80% Valuation Cut Is a Lesson in the Power of AI",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/japan-unicorn-s-80-valuation-cut-is-a-lesson-in-the-power-of-ai",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:47:39Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "An 80% valuation cut for a unicorn company highlights significant downward pressure on private tech valuations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "An 80% valuation cut for a unicorn company highlights significant downward pressure on private tech valuations.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-085",
       "headline": "Aakash truce masks fine print that gives Byju's lenders a say in its future",
       "headline_en": null,
@@ -1922,56 +1965,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-013",
-      "headline": "Tesla wins EU approval for self-driving software in 27 countries",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/world/tesla-wins-eu-approval-for-self-driving-software-in-27-countries/article71820042.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T23:53:32Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Tesla received regulatory approval for its self-driving software across 27 EU countries, expanding its addressable market.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Tesla received regulatory approval for its self-driving software across 27 EU countries, expanding its addressable market.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348536,9 +348529,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1028,
-    "news_picked_today": 164,
-    "news_dropped_today": 732
+    "news_seen_today": 1067,
+    "news_picked_today": 169,
+    "news_dropped_today": 766
   },
   "book_momentum": {
     "live_count": 8,
