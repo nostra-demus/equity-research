@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:11:10Z",
+  "generated_at": "2026-12-16T17:18:25Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-644",
@@ -1976,21 +1976,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261216-437",
-      "headline": "Sudeep Pharma subsidiary signs MoU with Gujarat for ₹1,200 crore battery materials plant",
+      "inbox_id": "INB-20261216-800",
+      "headline": "VW Board Backs Audi’s $4 Billion US Factory to Sidestep Tariffs",
       "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/stocks/sudeep-pharma-share-price-subsidiary-signs-mou-with-gujarat-for-rs-1200-crore-battery-materials-plant-20055726.htm",
-      "source_name": "CNBC-TV18",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/vw-board-backs-audi-s-4-billion-us-factory-to-sidestep-tariffs",
+      "source_name": "Bloomberg",
       "input_nature": "news_headline",
-      "found_at": "2026-12-16T11:12:31Z",
+      "found_at": "2026-12-16T11:32:59Z",
       "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Sudeep Pharma subsidiary plans a ₹1,200 crore battery materials plant in Gujarat.",
+      "prelim_note": "Audi is investing $4 billion in a new US factory to mitigate tariff risks.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Sudeep Pharma subsidiary plans a ₹1,200 crore battery materials plant in Gujarat.",
-      "region": "IN",
+      "triage_reason": "Audi is investing $4 billion in a new US factory to mitigate tariff risks.",
+      "region": "US",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
@@ -1998,15 +1998,15 @@
         "source_tier": 0,
         "scope": 6,
         "event": 6,
-        "size": -1,
-        "recency": 5,
+        "size": 2,
+        "recency": 3,
         "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
         "event_id": "capex",
-        "size_bucket": "small"
+        "size_bucket": "large"
       },
       "event_types": [
         "capex"
@@ -2014,12 +2014,12 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Sudeep Pharma",
+          "name": "Audi",
           "ticker": null,
-          "listing_country": null
+          "listing_country": "DE"
         }
       ],
-      "size_bucket": "small",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347488,9 +347488,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 214914,
-    "news_picked_today": 1613,
-    "news_dropped_today": 15239
+    "news_seen_today": 216167,
+    "news_picked_today": 1642,
+    "news_dropped_today": 15306
   },
   "book_momentum": {
     "live_count": 8,
