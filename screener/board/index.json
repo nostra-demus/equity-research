@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:06:26Z",
+  "generated_at": "2026-12-16T12:15:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -355,6 +355,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-489",
+      "headline": "Sun Hung Kai-led consortium wins bid for HK$3.3 billion Kai Tak monorail",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/hong-kong/transport/article/3378328/sun-hung-kai-led-consortium-wins-bid-hk33-billion-kai-tak-monorail",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T09:56:39Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Sun Hung Kai-led consortium won a HK$3.3 billion infrastructure contract.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sun Hung Kai-led consortium won a HK$3.3 billion infrastructure contract.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sun Hung Kai Properties",
+          "ticker": null,
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-476",
       "headline": "Tata Motors PV signs MoU with Gujarat for ₹4,000 crore Sanand manufacturing unit",
       "headline_en": null,
@@ -381,6 +430,55 @@
         "recency": 4,
         "materiality_label_floor": 5,
         "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Motors",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-477",
+      "headline": "Tata Motors Passenger Vehicles signs $435 million investment pact with Gujarat state for new plant",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/tata-motors-passenger-vehicles-signs-435-million-investment-pact-with-gujarat-state-for-new-plant/article71821929.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T09:46:05Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Tata Motors is investing $435 million in a new manufacturing plant in Gujarat.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tata Motors is investing $435 million in a new manufacturing plant in Gujarat.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -1912,104 +2010,6 @@
           "name": "Tecsys",
           "ticker": null,
           "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-171",
-      "headline": "China Telecom-Backed DITO Misses Debt Interest Payment",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-16/china-telecom-backed-dito-misses-debt-interest-payment",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T01:57:41Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "DITO CME Holdings missed a debt interest payment, signaling potential insolvency risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "DITO CME Holdings missed a debt interest payment, signaling potential insolvency risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "DITO CME Holdings",
-          "ticker": null,
-          "listing_country": "PH"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-164",
-      "headline": "Expion Energy, Inc. Enters Into Asset Purchase Agreement to Sell Battery Business",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/expion-energy-inc-enters-asset-purchase-agreement-sell-battery-business",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T01:39:16Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "The company has entered into an asset purchase agreement to sell its battery business, representing a significant strategic divestiture.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The company has entered into an asset purchase agreement to sell its battery business, representing a significant strategic divestiture.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Expion Energy, Inc.",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -302561,78 +302561,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ec19b2ff9b03",
-      "idea_version": "IDEAV-9e099cf03096f9e9",
-      "idea_version_started_at": "2026-12-15T00:58:50Z",
-      "ticker": "CAPR",
-      "company": "Capricor Therapeutics",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Capricor Therapeutics announced a restructuring plan involving workforce reduction and lease termination, indicating financial distress and a negative outlook.",
-      "why_now": "These announcements were made today.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 61,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c93eae00e2f2",
-        "EVT-fa1d4f573957"
-      ],
-      "primary_source_event_id": "EVT-c93eae00e2f2",
-      "source_headlines": [
-        "Capricor Therapeutics Announces Leadership Transition",
-        "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination"
-      ],
-      "source_headline": "Capricor Therapeutics Announces Leadership Transition",
-      "source_url": "https://www.nasdaq.com/articles/capricor-therapeutics-announces-leadership-transition",
-      "source_name": "Nasdaq",
-      "materiality_max": 84,
-      "newest_source_at": "2026-12-15T00:08:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T16:04:26Z",
-      "updated_at": "2026-12-15T00:58:50Z",
-      "decay_at": "2026-12-16T12:08:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-34217d5fb6a3",
       "idea_version": "IDEAV-5aeb649180398d2a",
       "idea_version_started_at": "2026-12-15T15:27:47Z",
@@ -305086,78 +305014,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e2a2d0a7019a",
-      "idea_version": "IDEAV-c189c3cc88f7fda7",
-      "idea_version_started_at": "2026-12-15T00:58:50Z",
-      "ticker": "CRSP",
-      "company": "Corvus Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Corvus Pharmaceuticals presented positive initial data from its clinical trial for Soquelitinib, suggesting potential for a new product.",
-      "why_now": "The data was presented today.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fa1d4f573957"
-      ],
-      "primary_source_event_id": "EVT-fa1d4f573957",
-      "source_headlines": [
-        "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination"
-      ],
-      "source_headline": "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination",
-      "source_url": "https://www.nasdaq.com/articles/capricor-therapeutics-inc-approves-restructuring-plan-involving-workforce-reduction-and",
-      "source_name": "Nasdaq",
-      "materiality_max": 84,
-      "newest_source_at": "2026-12-15T00:08:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T00:58:50Z",
-      "updated_at": "2026-12-15T00:58:50Z",
-      "decay_at": "2026-12-16T12:08:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-caa8876bf8f7",
       "idea_version": "IDEAV-60cdb3f885f8f9fd",
       "idea_version_started_at": "2026-12-15T01:18:33Z",
@@ -307053,6 +306909,78 @@
       "surfaced_at": "2026-12-14T22:26:29Z",
       "updated_at": "2026-12-14T22:26:29Z",
       "decay_at": "2026-12-16T07:39:55Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-ec19b2ff9b03",
+      "idea_version": "IDEAV-9e099cf03096f9e9",
+      "idea_version_started_at": "2026-12-15T00:58:50Z",
+      "ticker": "CAPR",
+      "company": "Capricor Therapeutics",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Capricor Therapeutics announced a restructuring plan involving workforce reduction and lease termination, indicating financial distress and a negative outlook.",
+      "why_now": "These announcements were made today.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 61,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-c93eae00e2f2",
+        "EVT-fa1d4f573957"
+      ],
+      "primary_source_event_id": "EVT-c93eae00e2f2",
+      "source_headlines": [
+        "Capricor Therapeutics Announces Leadership Transition",
+        "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination"
+      ],
+      "source_headline": "Capricor Therapeutics Announces Leadership Transition",
+      "source_url": "https://www.nasdaq.com/articles/capricor-therapeutics-announces-leadership-transition",
+      "source_name": "Nasdaq",
+      "materiality_max": 84,
+      "newest_source_at": "2026-12-15T00:08:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T16:04:26Z",
+      "updated_at": "2026-12-15T00:58:50Z",
+      "decay_at": "2026-12-16T12:08:58Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309945,6 +309873,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e2a2d0a7019a",
+      "idea_version": "IDEAV-c189c3cc88f7fda7",
+      "idea_version_started_at": "2026-12-15T00:58:50Z",
+      "ticker": "CRSP",
+      "company": "Corvus Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Corvus Pharmaceuticals presented positive initial data from its clinical trial for Soquelitinib, suggesting potential for a new product.",
+      "why_now": "The data was presented today.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-fa1d4f573957"
+      ],
+      "primary_source_event_id": "EVT-fa1d4f573957",
+      "source_headlines": [
+        "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination"
+      ],
+      "source_headline": "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination",
+      "source_url": "https://www.nasdaq.com/articles/capricor-therapeutics-inc-approves-restructuring-plan-involving-workforce-reduction-and",
+      "source_name": "Nasdaq",
+      "materiality_max": 84,
+      "newest_source_at": "2026-12-15T00:08:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T00:58:50Z",
+      "updated_at": "2026-12-15T00:58:50Z",
+      "decay_at": "2026-12-16T12:08:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-43eebf5abc80",
       "idea_version": "IDEAV-cc084b25bbc512ba",
       "idea_version_started_at": "2026-12-14T00:38:06Z",
@@ -310097,19 +310097,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 568,
+    "total_count": 570,
     "shown_count": 500,
-    "hidden_count": 68,
+    "hidden_count": 70,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 37
       },
       "short": {
-        "total_count": 282,
+        "total_count": 283,
         "shown_count": 250,
-        "hidden_count": 32
+        "hidden_count": 33
       }
     },
     "retention": {
@@ -310128,6 +310128,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ec19b2ff9b03",
+        "idea_version": "IDEAV-9e099cf03096f9e9",
+        "idea_version_started_at": "2026-12-15T00:58:50Z",
+        "ticker": "CAPR",
+        "company": "Capricor Therapeutics",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Capricor Therapeutics announced a restructuring plan involving workforce reduction and lease termination, indicating financial distress and a negative outlook.",
+        "why_now": "These announcements were made today.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 61,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-c93eae00e2f2",
+          "EVT-fa1d4f573957"
+        ],
+        "primary_source_event_id": "EVT-c93eae00e2f2",
+        "source_headlines": [
+          "Capricor Therapeutics Announces Leadership Transition",
+          "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination"
+        ],
+        "source_headline": "Capricor Therapeutics Announces Leadership Transition",
+        "source_url": "https://www.nasdaq.com/articles/capricor-therapeutics-announces-leadership-transition",
+        "source_name": "Nasdaq",
+        "materiality_max": 84,
+        "newest_source_at": "2026-12-15T00:08:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T16:04:26Z",
+        "updated_at": "2026-12-15T00:58:50Z",
+        "decay_at": "2026-12-16T12:08:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T12:08:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-e2a2d0a7019a",
+        "idea_version": "IDEAV-c189c3cc88f7fda7",
+        "idea_version_started_at": "2026-12-15T00:58:50Z",
+        "ticker": "CRSP",
+        "company": "Corvus Pharmaceuticals",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Corvus Pharmaceuticals presented positive initial data from its clinical trial for Soquelitinib, suggesting potential for a new product.",
+        "why_now": "The data was presented today.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-fa1d4f573957"
+        ],
+        "primary_source_event_id": "EVT-fa1d4f573957",
+        "source_headlines": [
+          "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination"
+        ],
+        "source_headline": "Capricor Therapeutics, Inc. Approves Restructuring Plan Involving Workforce Reduction and Lease Termination",
+        "source_url": "https://www.nasdaq.com/articles/capricor-therapeutics-inc-approves-restructuring-plan-involving-workforce-reduction-and",
+        "source_name": "Nasdaq",
+        "materiality_max": 84,
+        "newest_source_at": "2026-12-15T00:08:54Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T00:58:50Z",
+        "updated_at": "2026-12-15T00:58:50Z",
+        "decay_at": "2026-12-16T12:08:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T12:08:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-9048ab0ec675",
         "idea_version": "IDEAV-fc5d8717976cec7f",
@@ -343384,81 +343534,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-3dc9c83fc019",
-        "idea_version": "IDEAV-996a81c19fea5654",
-        "idea_version_started_at": "2026-12-01T04:08:25Z",
-        "ticker": "09868",
-        "company": "XPeng",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Monthly vehicle delivery results provide a direct read on revenue growth and market share momentum for the EV manufacturer.",
-        "why_now": "The November 2026 delivery data was released on 2026-12-01, allowing for immediate assessment of sales trajectory.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e9e9ce55d884"
-        ],
-        "primary_source_event_id": "EVT-e9e9ce55d884",
-        "source_headlines": [
-          "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026"
-        ],
-        "source_headline": "XPENG-W (09868): VOLUNTARY ANNOUNCEMENT VEHICLE DELIVERY RESULTS FOR NOVEMBER 2026",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120100087.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 86,
-        "newest_source_at": "2026-12-01T00:25:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T04:08:25Z",
-        "updated_at": "2026-12-01T04:08:25Z",
-        "decay_at": "2026-12-02T12:25:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T01:30:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-65b6b76d0ad6",
         "idea_version": "IDEAV-cdd97e3de1171604",
         "idea_version_started_at": "2026-12-01T04:29:51Z",
@@ -347250,87 +347325,12 @@
         "archived_at": "2026-11-30T00:36:41Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-ed1c1d3cd77d",
-        "idea_version": "IDEAV-8761a39d585953c3",
-        "idea_version_started_at": "2026-11-27T00:49:33Z",
-        "ticker": "KAR",
-        "company": "Karoon Energy",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A substantial holder ceasing to be a holder can indicate a change in sentiment or a potential sell-off, pressuring the stock price.",
-        "why_now": "The filing is dated today, indicating a current change in substantial holding.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-4d4d97c9c09e"
-        ],
-        "primary_source_event_id": "EVT-4d4d97c9c09e",
-        "source_headlines": [
-          "KAR: Ceasing to be a substantial holder from CBA"
-        ],
-        "source_headline": "KAR: Ceasing to be a substantial holder from CBA",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.KAR?key=2924-03167730-3A707684",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 75,
-        "newest_source_at": "2026-11-27T00:15:56Z",
-        "prior_coverage": {
-          "has_run": true,
-          "latest_run": "analyses/KAR_2026-08-30",
-          "latest_decision": null,
-          "data_pool_present": true
-        },
-        "surfaced_at": "2026-11-27T00:49:33Z",
-        "updated_at": "2026-11-27T00:49:33Z",
-        "decay_at": "2026-11-28T12:15:56Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T00:36:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3337,
-    "live_count": 60,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347349,9 +347349,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 132598,
-    "news_picked_today": 922,
-    "news_dropped_today": 11538
+    "news_seen_today": 134287,
+    "news_picked_today": 952,
+    "news_dropped_today": 11604
   },
   "book_momentum": {
     "live_count": 8,
