@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T13:34:30Z",
+  "generated_at": "2026-12-16T13:39:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-509",
@@ -247,6 +247,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-512",
+      "headline": "Harmony Biosciences To Acquire Neurelis For $585 Mln Upfront",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/harmony-biosciences-acquire-neurelis-585-mln-upfront",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T12:59:27Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Harmony Biosciences to acquire Neurelis for $585M upfront; confirmed M&A transaction with named price and identified acquirer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Harmony Biosciences to acquire Neurelis for $585M upfront; confirmed M&A transaction with named price and identified acquirer.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Harmony Biosciences",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Neurelis",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1960,55 +2014,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-206",
-      "headline": "TSMC to build $22 billion AI chip factory in Texas",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/world/tsmc-to-build-22-billion-ai-chip-factory-in-texas-20055255.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T02:56:27Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "TSMC is building a $22 billion AI chip factory in Texas, a major capital expenditure project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC is building a $22 billion AI chip factory in Texas, a major capital expenditure project.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347343,9 +347348,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 163971,
-    "news_picked_today": 1061,
-    "news_dropped_today": 12743
+    "news_seen_today": 166899,
+    "news_picked_today": 1076,
+    "news_dropped_today": 12776
   },
   "book_momentum": {
     "live_count": 8,
