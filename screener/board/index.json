@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T11:51:03Z",
+  "generated_at": "2026-12-16T11:56:06Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -296,6 +296,60 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-448",
+      "headline": "Autoindustrie: Volkswagen-Aufsichtsrat macht Weg für das erste US-Werk von Audi frei",
+      "headline_en": "Automotive industry: Volkswagen supervisory board clears the way for Audi's first US plant",
+      "url": "https://www.handelsblatt.com/unternehmen/industrie/volkswagen-aufsichtsrat-macht-weg-fuer-us-werk-von-audi-frei/100277878.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T10:54:12Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Volkswagen has approved the construction of Audi's first US manufacturing plant, a major capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Volkswagen has approved the construction of Audi's first US manufacturing plant, a major capital investment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Volkswagen",
+          "ticker": null,
+          "listing_country": "DE"
+        },
+        {
+          "name": "Audi",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1953,56 +2007,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-064",
-      "headline": "Faraday Future Is Finally Giving Up On The Auto Industry After Spending $4 Billion On EVs",
-      "headline_en": null,
-      "url": "https://www.carscoops.com/2347448/faraday-future-exits-auto-industry/",
-      "source_name": "Carscoops",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:27:10Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Faraday Future is pivoting away from the auto industry after spending $4 billion on EV development.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Faraday Future is pivoting away from the auto industry after spending $4 billion on EV development.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "operations",
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Faraday Future",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347339,9 +347343,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 130314,
-    "news_picked_today": 862,
-    "news_dropped_today": 11358
+    "news_seen_today": 131011,
+    "news_picked_today": 883,
+    "news_dropped_today": 11433
   },
   "book_momentum": {
     "live_count": 8,
