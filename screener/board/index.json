@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:31:30Z",
+  "generated_at": "2026-12-16T02:37:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-188",
@@ -301116,6 +301116,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-41f871048ef0",
+      "idea_version": "IDEAV-2ce77fe13c549950",
+      "idea_version_started_at": "2026-12-16T02:32:06Z",
+      "ticker": "ORCL",
+      "company": "Oracle Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A massive mandatory refund of $13.3 billion to customers due to tightened US AI chip export controls directly impairs revenues, margins, and cash flows.",
+      "why_now": "Reported on December 16, 2026, following strict US AI chip export policy enforcement.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-445e373c43a9"
+      ],
+      "primary_source_event_id": "EVT-445e373c43a9",
+      "source_headlines": [
+        "Oracle to refund $13.3bn to customers after US tightens AI chip export rules"
+      ],
+      "source_headline": "Oracle to refund $13.3bn to customers after US tightens AI chip export rules",
+      "source_url": "https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T01:34:12Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/ORCL_2026-08-14",
+        "latest_decision": "Watchlist",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-16T02:32:06Z",
+      "updated_at": "2026-12-16T02:32:06Z",
+      "decay_at": "2026-12-17T13:34:12Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-592c16bb26a8",
       "idea_version": "IDEAV-d7e5d442e8a24a6b",
       "idea_version_started_at": "2026-12-15T23:56:32Z",
@@ -302946,6 +303016,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-2ab582426bb4",
+      "idea_version": "IDEAV-2abd7d4c73cbbf3d",
+      "idea_version_started_at": "2026-12-16T02:32:06Z",
+      "ticker": "MIN",
+      "company": "Mineral Resources",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Redeeming US$750 million of high-yield 9.25% notes substantially reduces annual interest expense and deleverages the balance sheet.",
+      "why_now": "Official ASX regulatory filing published on December 16, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d33a83423af7"
+      ],
+      "primary_source_event_id": "EVT-d33a83423af7",
+      "source_headlines": [
+        "MIN: MinRes redeems US$750 million 9.25% Notes"
+      ],
+      "source_headline": "MIN: MinRes redeems US$750 million 9.25% Notes",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MIN?key=2924-03175384-6A1360823",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T01:36:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T02:32:06Z",
+      "updated_at": "2026-12-16T02:32:06Z",
+      "decay_at": "2026-12-17T13:36:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-37e18a5a208e",
       "idea_version": "IDEAV-8d6a2fe3691aab64",
       "idea_version_started_at": "2026-12-15T21:52:20Z",
@@ -304389,6 +304530,151 @@
       "surfaced_at": "2026-12-15T02:56:57Z",
       "updated_at": "2026-12-15T02:56:57Z",
       "decay_at": "2026-12-16T14:23:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-49eb90efa23e",
+      "idea_version": "IDEAV-a307e74695123426",
+      "idea_version_started_at": "2026-12-16T02:32:06Z",
+      "ticker": "ONGC",
+      "company": "Oil and Natural Gas Corporation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a $600 million oil deal in Abu Dhabi expands international reserve production and future upstream revenue streams.",
+      "why_now": "Transaction confirmation detailed in news reports on December 16, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-781d585fc63d"
+      ],
+      "primary_source_event_id": "EVT-781d585fc63d",
+      "source_headlines": [
+        "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi"
+      ],
+      "source_headline": "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi",
+      "source_url": "https://www.businesstoday.in/latest/economy/story/how-pm-modis-one-phone-call-clinched-ongcs-600-million-oil-deal-in-abu-dhabi-573395-2026-12-16?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-16T01:30:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:01:04Z",
+      "updated_at": "2026-12-16T02:32:06Z",
+      "decay_at": "2026-12-17T13:30:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-c60431da8fec",
+      "idea_version": "IDEAV-d70404ee43d08006",
+      "idea_version_started_at": "2026-12-16T02:32:06Z",
+      "ticker": "2914",
+      "company": "Japan Tobacco",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Imperial Brands rejected Japan Tobacco's initial takeover bid, stymieing its international M&A expansion strategy and leaving capital deployment plans uncertain.",
+      "why_now": "News of the rejection broke on December 16, 2026, putting immediate downward pressure on the stock.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-9fa6c3dcc7ed"
+      ],
+      "primary_source_event_id": "EVT-9fa6c3dcc7ed",
+      "source_headlines": [
+        "Japan Tobacco Shares Fall After Imperial Rejects Initial Bid"
+      ],
+      "source_headline": "Japan Tobacco Shares Fall After Imperial Rejects Initial Bid",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-16/japan-tobacco-shares-fall-after-imperial-rejects-initial-bid",
+      "source_name": "Bloomberg",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-16T00:50:24Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T02:32:06Z",
+      "updated_at": "2026-12-16T02:32:06Z",
+      "decay_at": "2026-12-17T12:50:24Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -306793,77 +307079,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-12b52752f576",
-      "idea_version": "IDEAV-ddb7c144902be247",
-      "idea_version_started_at": "2026-12-13T02:49:13Z",
-      "ticker": "EQIX",
-      "company": "Equinix, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The launch of Fabric One specifically targets the high-growth AI networking market, expanding the company's addressable revenue in high-density interconnection services.",
-      "why_now": "Product launch announced on December 13, 2026, provides a fresh catalyst for AI-related infrastructure growth.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e9de07dc57d2"
-      ],
-      "primary_source_event_id": "EVT-e9de07dc57d2",
-      "source_headlines": [
-        "Equinix Targets AI Networking Growth With Fabric One Launch"
-      ],
-      "source_headline": "Equinix Targets AI Networking Growth With Fabric One Launch",
-      "source_url": "https://www.nasdaq.com/articles/equinix-targets-ai-networking-growth-fabric-one-launch",
-      "source_name": "Nasdaq",
-      "materiality_max": 68,
-      "newest_source_at": "2026-12-13T02:12:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T02:49:13Z",
-      "updated_at": "2026-12-13T02:49:13Z",
-      "decay_at": "2026-12-14T14:12:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-c2db97ac8f36",
       "idea_version": "IDEAV-1515193ffe2f25bb",
       "idea_version_started_at": "2026-12-14T15:48:29Z",
@@ -308667,78 +308882,6 @@
       "surfaced_at": "2026-12-13T10:19:04Z",
       "updated_at": "2026-12-13T10:19:04Z",
       "decay_at": "2026-12-14T22:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-49eb90efa23e",
-      "idea_version": "IDEAV-94a2fe8bccd18507",
-      "idea_version_started_at": "2026-12-13T09:39:01Z",
-      "ticker": "ONGC",
-      "company": "Oil and Natural Gas Corporation",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The receipt of a ₹16,371-crore settlement from Reliance Industries resolves a long-standing litigation regarding gas migration, providing a significant one-time cash inflow to the balance sheet.",
-      "why_now": "The settlement was officially announced on December 13, 2026, ending a 13-year legal dispute.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-c823f73e2c9f"
-      ],
-      "primary_source_event_id": "EVT-c823f73e2c9f",
-      "source_headlines": [
-        "ONGC’s 13-year gas migration battle ends with ₹16,371-crore Reliance settlement"
-      ],
-      "source_headline": "ONGC’s 13-year gas migration battle ends with ₹16,371-crore Reliance settlement",
-      "source_url": "https://www.thehindubusinessline.com/companies/ongcs-13-year-gas-migration-battle-ends-with-16371-cr-reliance-settlement/article71810308.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T09:22:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:01:04Z",
-      "updated_at": "2026-12-13T09:39:01Z",
-      "decay_at": "2026-12-14T21:22:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311129,14 +311272,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 589,
+    "total_count": 587,
     "shown_count": 500,
-    "hidden_count": 89,
+    "hidden_count": 87,
     "side_counts": {
       "long": {
-        "total_count": 304,
+        "total_count": 302,
         "shown_count": 250,
-        "hidden_count": 54
+        "hidden_count": 52
       },
       "short": {
         "total_count": 285,
@@ -311146,12 +311289,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2676,
+      "evicted_count": 2677,
       "oldest_retained_at": "2026-11-24T13:52:22Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1668,
-          "oldest_retained_at": "2026-11-29T23:19:30Z"
+          "evicted_count": 1669,
+          "oldest_retained_at": "2026-11-30T01:08:02Z"
         },
         "short": {
           "evicted_count": 1012,
@@ -315929,81 +316072,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-49eb90efa23e",
-        "idea_version": "IDEAV-94a2fe8bccd18507",
-        "idea_version_started_at": "2026-12-13T09:39:01Z",
-        "ticker": "ONGC",
-        "company": "Oil and Natural Gas Corporation",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The receipt of a ₹16,371-crore settlement from Reliance Industries resolves a long-standing litigation regarding gas migration, providing a significant one-time cash inflow to the balance sheet.",
-        "why_now": "The settlement was officially announced on December 13, 2026, ending a 13-year legal dispute.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c823f73e2c9f"
-        ],
-        "primary_source_event_id": "EVT-c823f73e2c9f",
-        "source_headlines": [
-          "ONGC’s 13-year gas migration battle ends with ₹16,371-crore Reliance settlement"
-        ],
-        "source_headline": "ONGC’s 13-year gas migration battle ends with ₹16,371-crore Reliance settlement",
-        "source_url": "https://www.thehindubusinessline.com/companies/ongcs-13-year-gas-migration-battle-ends-with-16371-cr-reliance-settlement/article71810308.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T09:22:06Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T08:01:04Z",
-        "updated_at": "2026-12-13T09:39:01Z",
-        "decay_at": "2026-12-14T21:22:06Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-14T21:22:06Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-d7401520fc77",
         "idea_version": "IDEAV-5f8c44a4f3bde98f",
         "idea_version_started_at": "2026-12-13T09:22:37Z",
@@ -317789,8 +317857,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T14:12:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T02:32:42Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -343975,6 +344043,80 @@
         "audit_only": true
       },
       {
+        "idea_id": "IDEA-b22c0b2f89f6",
+        "idea_version": "IDEAV-38ca9e4a02926f3f",
+        "idea_version_started_at": "2026-12-01T04:29:51Z",
+        "ticker": "AKA",
+        "company": "Auric Mining",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The discovery of record high-grade gold at the Irvine project significantly improves the resource quality and potential project economics.",
+        "why_now": "The announcement was made on 2026-11-30, providing a fresh catalyst for re-rating.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e4565d5bb0eb"
+        ],
+        "primary_source_event_id": "EVT-e4565d5bb0eb",
+        "source_headlines": [
+          "AKA: Record High-Grade Gold at Irvine [price-sensitive]"
+        ],
+        "source_headline": "AKA: Record High-Grade Gold at Irvine [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AKA?key=2924-03169117-3A707902",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 88,
+        "newest_source_at": "2026-11-30T21:24:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-01T04:29:51Z",
+        "updated_at": "2026-12-01T04:29:51Z",
+        "decay_at": "2026-12-02T09:24:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T21:48:04Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
+      },
+      {
         "idea_id": "IDEA-65b6b76d0ad6",
         "idea_version": "IDEAV-cdd97e3de1171604",
         "idea_version_started_at": "2026-12-01T04:29:51Z",
@@ -348370,8 +348512,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3320,
-    "live_count": 54,
+    "surfaced_total": 3323,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
