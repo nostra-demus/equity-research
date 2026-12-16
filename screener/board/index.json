@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:02:48Z",
+  "generated_at": "2026-12-16T17:11:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-644",
@@ -1431,6 +1431,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-777",
+      "headline": "Saudi’s PIF to Unite EA and Savvy to Create Video Game Giant",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/saudi-s-pif-to-unite-ea-and-savvy-to-create-video-game-giant",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T13:02:06Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Saudi PIF is merging EA and Savvy to create a video game giant, a major M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Saudi PIF is merging EA and Savvy to create a video game giant, a major M&A event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Electronic Arts",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-784",
+      "headline": "Databricks Hits $236 Billion Valuation With New Investment",
+      "headline_en": null,
+      "url": "https://www.wsj.com/cio-journal/databricks-hits-236-billion-valuation-with-new-investment-9e4978c1?mod=rss_Technology",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T13:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Databricks achieved a $236 billion valuation following a new investment round.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Databricks achieved a $236 billion valuation following a new investment round.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Databricks",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-512",
       "headline": "Harmony Biosciences To Acquire Neurelis For $585 Mln Upfront",
       "headline_en": null,
@@ -1922,109 +2020,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-445",
-      "headline": "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs",
-      "headline_en": null,
-      "url": "https://www.theregister.com/offbeat/2026/12/16/uk-awards-rolls-royce-600m-to-design-reactor-factories-for-british-and-australian-subs/5316757",
-      "source_name": "The Register",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T11:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Rolls-Royce awarded £600M contract to design reactor factories for submarine programs.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rolls-Royce awarded £600M contract to design reactor factories for submarine programs.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rolls-Royce",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-448",
-      "headline": "Autoindustrie: Volkswagen-Aufsichtsrat macht Weg für das erste US-Werk von Audi frei",
-      "headline_en": "Automotive industry: Volkswagen supervisory board clears the way for Audi's first US plant",
-      "url": "https://www.handelsblatt.com/unternehmen/industrie/volkswagen-aufsichtsrat-macht-weg-fuer-us-werk-von-audi-frei/100277878.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T10:54:12Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Volkswagen has approved the construction of Audi's first US manufacturing plant, a major capital investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Volkswagen has approved the construction of Audi's first US manufacturing plant, a major capital investment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volkswagen",
-          "ticker": null,
-          "listing_country": "DE"
-        },
-        {
-          "name": "Audi",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -302083,76 +302078,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-dde688c4fd46",
-      "idea_version": "IDEAV-08190b6c379af6a0",
-      "idea_version_started_at": "2026-12-15T05:51:36Z",
-      "ticker": "NHYDY",
-      "company": "Norsk Hydro",
-      "exchange": "OQX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company faces a $110 million cost impact in Q1 due to gas supply disruptions at its Alunorte refinery, which will directly compress margins.",
-      "why_now": "The disruption was announced on 2026-12-15 and will impact the upcoming Q1 earnings cycle.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 64,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-efbc16c4235e"
-      ],
-      "primary_source_event_id": "EVT-efbc16c4235e",
-      "source_headlines": [
-        "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply"
-      ],
-      "source_headline": "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply",
-      "source_url": "https://www.nasdaq.com/articles/hydro-sees-110-mln-cost-impact-q1-disruptions-alunorte-gas-supply",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T05:06:33Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T05:51:36Z",
-      "updated_at": "2026-12-15T05:51:36Z",
-      "decay_at": "2026-12-16T17:06:33Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-86382be1bfc4",
       "idea_version": "IDEAV-280f0aa3711da437",
       "idea_version_started_at": "2026-12-16T15:15:27Z",
@@ -303813,78 +303738,6 @@
       "surfaced_at": "2026-12-16T02:32:06Z",
       "updated_at": "2026-12-16T02:32:06Z",
       "decay_at": "2026-12-17T12:50:24Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-baa5817d60c5",
-      "idea_version": "IDEAV-6851b2a036a87857",
-      "idea_version_started_at": "2026-12-15T05:51:36Z",
-      "ticker": "PIIND",
-      "company": "PI Industries",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Multiple major brokerages, including Morgan Stanley and BofA, have issued significant downward revisions to price targets, signaling deteriorating fundamental outlook.",
-      "why_now": "The second major bearish call from Morgan Stanley was released on 2026-12-15.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e878678b544f"
-      ],
-      "primary_source_event_id": "EVT-e878678b544f",
-      "source_headlines": [
-        "Morgan Stanley cuts PI Industries' target price by 47%, its second bearish call after BofA. What's behind it?"
-      ],
-      "source_headline": "Morgan Stanley cuts PI Industries' target price by 47%, its second bearish call after BofA. What's behind it?",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/morgan-stanley-cuts-pi-industries-target-price-by-47-its-second-bearish-call-after-bofa-whats-behind-it/articleshow/136746967.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-15T05:09:38Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T05:26:00Z",
-      "updated_at": "2026-12-15T05:51:36Z",
-      "decay_at": "2026-12-16T17:09:38Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -306139,6 +305992,76 @@
       "surfaced_at": "2026-12-15T04:21:00Z",
       "updated_at": "2026-12-15T04:21:00Z",
       "decay_at": "2026-12-16T15:38:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-dde688c4fd46",
+      "idea_version": "IDEAV-08190b6c379af6a0",
+      "idea_version_started_at": "2026-12-15T05:51:36Z",
+      "ticker": "NHYDY",
+      "company": "Norsk Hydro",
+      "exchange": "OQX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company faces a $110 million cost impact in Q1 due to gas supply disruptions at its Alunorte refinery, which will directly compress margins.",
+      "why_now": "The disruption was announced on 2026-12-15 and will impact the upcoming Q1 earnings cycle.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-efbc16c4235e"
+      ],
+      "primary_source_event_id": "EVT-efbc16c4235e",
+      "source_headlines": [
+        "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply"
+      ],
+      "source_headline": "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply",
+      "source_url": "https://www.nasdaq.com/articles/hydro-sees-110-mln-cost-impact-q1-disruptions-alunorte-gas-supply",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T05:06:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T05:51:36Z",
+      "updated_at": "2026-12-15T05:51:36Z",
+      "decay_at": "2026-12-16T17:06:33Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309461,6 +309384,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-baa5817d60c5",
+      "idea_version": "IDEAV-6851b2a036a87857",
+      "idea_version_started_at": "2026-12-15T05:51:36Z",
+      "ticker": "PIIND",
+      "company": "PI Industries",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Multiple major brokerages, including Morgan Stanley and BofA, have issued significant downward revisions to price targets, signaling deteriorating fundamental outlook.",
+      "why_now": "The second major bearish call from Morgan Stanley was released on 2026-12-15.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 15,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-e878678b544f"
+      ],
+      "primary_source_event_id": "EVT-e878678b544f",
+      "source_headlines": [
+        "Morgan Stanley cuts PI Industries' target price by 47%, its second bearish call after BofA. What's behind it?"
+      ],
+      "source_headline": "Morgan Stanley cuts PI Industries' target price by 47%, its second bearish call after BofA. What's behind it?",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/morgan-stanley-cuts-pi-industries-target-price-by-47-its-second-bearish-call-after-bofa-whats-behind-it/articleshow/136746967.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 95,
+      "newest_source_at": "2026-12-15T05:09:38Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-11T05:26:00Z",
+      "updated_at": "2026-12-15T05:51:36Z",
+      "decay_at": "2026-12-16T17:09:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-fae9365a14f8",
       "idea_version": "IDEAV-d981a20001c705cb",
       "idea_version_started_at": "2026-12-14T00:57:54Z",
@@ -310257,9 +310252,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 586,
+    "total_count": 588,
     "shown_count": 500,
-    "hidden_count": 86,
+    "hidden_count": 88,
     "side_counts": {
       "long": {
         "total_count": 300,
@@ -310267,9 +310262,9 @@
         "hidden_count": 50
       },
       "short": {
-        "total_count": 286,
+        "total_count": 288,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 38
       }
     },
     "retention": {
@@ -310288,6 +310283,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-baa5817d60c5",
+        "idea_version": "IDEAV-6851b2a036a87857",
+        "idea_version_started_at": "2026-12-15T05:51:36Z",
+        "ticker": "PIIND",
+        "company": "PI Industries",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Multiple major brokerages, including Morgan Stanley and BofA, have issued significant downward revisions to price targets, signaling deteriorating fundamental outlook.",
+        "why_now": "The second major bearish call from Morgan Stanley was released on 2026-12-15.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 15,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e878678b544f"
+        ],
+        "primary_source_event_id": "EVT-e878678b544f",
+        "source_headlines": [
+          "Morgan Stanley cuts PI Industries' target price by 47%, its second bearish call after BofA. What's behind it?"
+        ],
+        "source_headline": "Morgan Stanley cuts PI Industries' target price by 47%, its second bearish call after BofA. What's behind it?",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/morgan-stanley-cuts-pi-industries-target-price-by-47-its-second-bearish-call-after-bofa-whats-behind-it/articleshow/136746967.cms",
+        "source_name": "The Economic Times",
+        "materiality_max": 95,
+        "newest_source_at": "2026-12-15T05:09:38Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-11T05:26:00Z",
+        "updated_at": "2026-12-15T05:51:36Z",
+        "decay_at": "2026-12-16T17:09:38Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T17:09:38Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-dde688c4fd46",
+        "idea_version": "IDEAV-08190b6c379af6a0",
+        "idea_version_started_at": "2026-12-15T05:51:36Z",
+        "ticker": "NHYDY",
+        "company": "Norsk Hydro",
+        "exchange": "OQX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company faces a $110 million cost impact in Q1 due to gas supply disruptions at its Alunorte refinery, which will directly compress margins.",
+        "why_now": "The disruption was announced on 2026-12-15 and will impact the upcoming Q1 earnings cycle.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 64,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 18,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-efbc16c4235e"
+        ],
+        "primary_source_event_id": "EVT-efbc16c4235e",
+        "source_headlines": [
+          "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply"
+        ],
+        "source_headline": "Hydro Sees Up To $110 Mln Cost Impact In Q1 On Disruptions To Alunorte Gas Supply",
+        "source_url": "https://www.nasdaq.com/articles/hydro-sees-110-mln-cost-impact-q1-disruptions-alunorte-gas-supply",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T05:06:33Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T05:51:36Z",
+        "updated_at": "2026-12-15T05:51:36Z",
+        "decay_at": "2026-12-16T17:06:33Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T17:06:33Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ad4db4a40abd",
         "idea_version": "IDEAV-a90e85f3256414e6",
@@ -347321,162 +347464,12 @@
         "archived_at": "2026-11-30T07:44:46Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-73b4f77f750c",
-        "idea_version": "IDEAV-18b108f3f3c4cc50",
-        "idea_version_started_at": "2026-11-27T08:52:50Z",
-        "ticker": "AIRASIA",
-        "company": "AirAsia",
-        "exchange": null,
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is delaying staff salary payments, which is a clear indicator of severe liquidity distress and potential operational insolvency.",
-        "why_now": "The internal email regarding the delay was reported today, November 27, 2026.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5ee5f2ae0627"
-        ],
-        "primary_source_event_id": "EVT-5ee5f2ae0627",
-        "source_headlines": [
-          "AirAsia delays staff salary payments to end of month, internal email shows"
-        ],
-        "source_headline": "AirAsia delays staff salary payments to end of month, internal email shows",
-        "source_url": "https://www.businesstimes.com.sg/international/asean/airasia-delays-staff-salary-payments-end-month-internal-email-shows",
-        "source_name": "The Business Times (Singapore)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T07:26:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T08:52:50Z",
-        "updated_at": "2026-11-27T08:52:50Z",
-        "decay_at": "2026-11-28T19:26:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T07:44:46Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-661a368ec8c5",
-        "idea_version": "IDEAV-5a50bbfc614e25bf",
-        "idea_version_started_at": "2026-11-27T04:35:49Z",
-        "ticker": "9984",
-        "company": "SoftBank Group Corp.",
-        "exchange": "TSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "SoftBank Group's cost of capital and debt servicing expenses are likely to increase due to heightened credit risk indicated by its ¥1 trillion retail bond offering.",
-        "why_now": "Bloomberg reported today, November 27, 2026, that SoftBank Group's ¥1 trillion retail bond shows more credit risk.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c1f482104de0"
-        ],
-        "primary_source_event_id": "EVT-c1f482104de0",
-        "source_headlines": [
-          "SoftBank Group’s ¥1 Trillion Retail Bond Shows More Credit Risk"
-        ],
-        "source_headline": "SoftBank Group’s ¥1 Trillion Retail Bond Shows More Credit Risk",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-11-27/softbank-group-s-1-trillion-retail-bond-shows-more-credit-risk",
-        "source_name": "Bloomberg",
-        "materiality_max": 90,
-        "newest_source_at": "2026-11-27T03:56:58Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T04:35:49Z",
-        "updated_at": "2026-11-27T04:35:49Z",
-        "decay_at": "2026-11-28T15:56:58Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T04:41:52Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3343,
-    "live_count": 44,
+    "live_count": 42,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347495,9 +347488,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 214205,
-    "news_picked_today": 1560,
-    "news_dropped_today": 15076
+    "news_seen_today": 214914,
+    "news_picked_today": 1613,
+    "news_dropped_today": 15239
   },
   "book_momentum": {
     "live_count": 8,
