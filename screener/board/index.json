@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:47:01Z",
+  "generated_at": "2026-12-16T06:56:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -1880,21 +1880,21 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261216-227",
-      "headline": "AD Ports delists from ADX after L'imad acquisition",
-      "headline_en": null,
-      "url": "https://www.thenationalnews.com/business/markets/2026/12/16/ad-ports-delists-from-adx-after-limad-acquisition/",
-      "source_name": "The National — Business",
+      "inbox_id": "INB-20261216-323",
+      "headline": "통합 대한항공 17일 출범, 국토부 운항증명 최종 승인",
+      "headline_en": "Integrated Korean Air launches on the 17th after receiving final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283920",
+      "source_name": "Business Korea — All Articles (CDN)",
       "input_nature": "news_headline",
-      "found_at": "2026-12-16T03:36:17Z",
+      "found_at": "2026-12-16T06:17:22Z",
       "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "AD Ports is delisting following an acquisition.",
+      "prelim_note": "Korean Air received final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport to launch the integrated airline on the 17th.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 96,
-      "triage_reason": "AD Ports is delisting following an acquisition.",
-      "region": "OTHER",
+      "triage_reason": "Korean Air received final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport to launch the integrated airline on the 17th.",
+      "region": "KR",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
@@ -1913,14 +1913,20 @@
         "size_bucket": "large"
       },
       "event_types": [
+        "regulatory",
         "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "AD Ports",
-          "ticker": null,
-          "listing_country": null
+          "name": "Korean Air",
+          "ticker": "003490",
+          "listing_country": "KR"
+        },
+        {
+          "name": "Asiana Airlines",
+          "ticker": "020560",
+          "listing_country": "KR"
         }
       ],
       "size_bucket": "large",
@@ -1929,50 +1935,44 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261216-138",
-      "headline": "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi",
+      "inbox_id": "INB-20261216-318",
+      "headline": "Government to propose mandatory £150 fee on all households to fund BBC",
       "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/economy/story/how-pm-modis-one-phone-call-clinched-ongcs-600-million-oil-deal-in-abu-dhabi-573395-2026-12-16?utm_source=rssfeed",
-      "source_name": "Business Today",
+      "url": "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-16T01:30:05Z",
+      "found_at": "2026-12-16T05:59:53Z",
       "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "ONGC secured a $600 million oil deal in Abu Dhabi.",
+      "prelim_note": "A mandatory £150 fee on all households to fund the BBC represents a significant new regulatory burden and potential cost increase for consumers, impacting the media funding landscape.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 96,
-      "triage_reason": "ONGC secured a $600 million oil deal in Abu Dhabi.",
-      "region": "IN",
+      "triage_reason": "A mandatory £150 fee on all households to fund the BBC represents a significant new regulatory burden and potential cost increase for consumers, impacting the media funding landscape.",
+      "region": "GB",
       "relevance": "material",
       "materiality_pre_score": 75,
       "rank_factors": {
         "materiality": 75,
         "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "multi_name",
+        "scope_id": "policy",
         "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "mna"
+        "regulatory"
       ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ONGC",
-          "ticker": "ONGC",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348601,9 +348601,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 30188,
-    "news_picked_today": 502,
-    "news_dropped_today": 4182
+    "news_seen_today": 33016,
+    "news_picked_today": 534,
+    "news_dropped_today": 4462
   },
   "book_momentum": {
     "live_count": 8,
