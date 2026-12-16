@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-16T01:41:57Z",
+  "generated_at": "2026-12-16T01:46:14Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261216-136",
+      "headline": "MIN: MinRes redeems US$750 million 9.25% Notes",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MIN?key=2924-03175384-6A1360823",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T01:36:37Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Mineral Resources redeemed US$750 million in 9.25% notes, reducing debt obligations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Mineral Resources redeemed US$750 million in 9.25% notes, reducing debt obligations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Mineral Resources",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261216-043",
       "headline": "MB-CSPC@EC2612A MBCKINF@EC2612A MBKINGB@EP2612A MBBAIDU@EP2612A MB-WXAT@EC2612A MBBEONE@EC2612A MBKINGB@EP2701A (13013 13540 13982 25024 29290 29544 29762): EXCHANGE NOTICE - SUSPENSION OF TRADING",
@@ -94,6 +143,55 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-137",
+      "headline": "UnitedHealth Group Incorporated Announces 2026 Projections and 2027 Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/unitedhealth-group-incorporated-announces-2026-projections-and-2027-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:30:20Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "UnitedHealth Group provided multi-year financial projections and outlook for 2026 and 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "UnitedHealth Group provided multi-year financial projections and outlook for 2026 and 2027.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UnitedHealth Group",
+          "ticker": "UNH",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -493,6 +591,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-138",
+      "headline": "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/economy/story/how-pm-modis-one-phone-call-clinched-ongcs-600-million-oil-deal-in-abu-dhabi-573395-2026-12-16?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:30:05Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "ONGC secured a $600 million oil deal in Abu Dhabi.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "ONGC secured a $600 million oil deal in Abu Dhabi.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ONGC",
+          "ticker": "ONGC",
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1818,147 +1965,6 @@
       ],
       "issuer_linkage": "primary",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-048",
-      "headline": "Busy $1 retailer plans 75 store closures nationwide",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/retail/dollar-tree-store-closures",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:33:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "A dollar retailer plans to close 75 stores nationwide, indicating operational contraction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "A dollar retailer plans to close 75 stores nationwide, indicating operational contraction.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-068",
-      "headline": "Gelteq Limited Received Nasdaq Deficiency Notice Regarding Continued Listing Requirement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/gelteq-limited-received-nasdaq-deficiency-notice-regarding-continued-listing-requirement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:29:39Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Gelteq received a Nasdaq deficiency notice regarding continued listing requirements.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Gelteq received a Nasdaq deficiency notice regarding continued listing requirements.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Gelteq Limited",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-121",
-      "headline": "Behind Metrics Credit Partners year from hell",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/financial-services/behind-metrics-credit-partners-year-from-hell-20261216-p61ls0?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T01:27:47Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Metrics Credit Partners is facing significant operational and performance challenges.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Metrics Credit Partners is facing significant operational and performance challenges.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Metrics Credit Partners",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -348524,9 +348530,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 940,
-    "news_picked_today": 153,
-    "news_dropped_today": 655
+    "news_seen_today": 974,
+    "news_picked_today": 156,
+    "news_dropped_today": 686
   },
   "book_momentum": {
     "live_count": 8,
