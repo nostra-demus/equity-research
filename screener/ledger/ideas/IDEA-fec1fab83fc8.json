@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-fec1fab83fc8",
-  "idea_version": "IDEAV-4a7e418074b8cd3e",
-  "idea_version_started_at": "2026-12-15T02:56:57Z",
+  "idea_version": "IDEAV-dfe58eceded8fc57",
+  "idea_version_started_at": "2026-12-16T15:15:27Z",
   "ticker": "IEP",
   "company": "Icahn Enterprises",
   "exchange": "NASDAQ",
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "The company faces a critical $1.4 billion debt maturity in May while the founder's net worth has collapsed, raising significant refinancing and solvency risks.",
-  "why_now": "The report highlights a specific $1.4 billion deadline in May 2027 (implied by the 2026 wire date) and a liquidity crunch surfacing now.",
-  "conviction": 60,
+  "reason": "A two-notch credit rating downgrade to junk status by Moody's increases the cost of capital and heightens liquidity risks for the holding company.",
+  "why_now": "The downgrade was announced on December 16, 2026, creating immediate pressure on the stock.",
+  "conviction": 80,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 64,
+  "trade_score": 60,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 18,
+    "impact": 20,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,6 +30,7 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -42,22 +43,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "priced",
   "thesis_type": "balance_sheet_survival",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-48511bff6dd6"
+    "EVT-2e4327ba2b4d"
   ],
-  "primary_source_event_id": "EVT-48511bff6dd6",
+  "primary_source_event_id": "EVT-2e4327ba2b4d",
   "source_headlines": [
-    "Carl Icahn Was Once Worth $26.1 Billion. Now, At 90, His Net Worth Has Fallen Below $1 Billion, And His Company Owes $1.4 Billion In May"
+    "Icahn Enterprises Stock Plunges 25% After Moody’s Cuts It 2 Notches Deeper Into Junk"
   ],
-  "source_headline": "Carl Icahn Was Once Worth $26.1 Billion. Now, At 90, His Net Worth Has Fallen Below $1 Billion, And His Company Owes $1.4 Billion In May",
-  "source_url": "https://247wallst.com/investing/2026/12/14/carl-icahn-was-once-worth-26-1-billion-now-at-90-his-net-worth-has-fallen-below-1-billion-and-his-company-owes-1-4-billion-in-may/",
+  "source_headline": "Icahn Enterprises Stock Plunges 25% After Moody’s Cuts It 2 Notches Deeper Into Junk",
+  "source_url": "https://247wallst.com/investing/2026/12/16/icahn-enterprises-stock-plunges-25-after-moodys-cuts-it-2-notches-deeper-into-junk/",
   "source_name": "24/7 Wall St.",
-  "materiality_max": 92,
-  "newest_source_at": "2026-12-15T02:22:31Z",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-16T12:12:09Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +66,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-15T02:56:57Z",
-  "updated_at": "2026-12-15T02:56:57Z",
-  "decay_at": "2026-12-16T14:22:31Z",
+  "updated_at": "2026-12-16T15:15:27Z",
+  "decay_at": "2026-12-18T00:12:09Z",
   "status": "live",
   "promoted_signal_id": null
 }
