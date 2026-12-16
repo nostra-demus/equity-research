@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T04:20:08Z",
+  "generated_at": "2026-12-16T04:31:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-188",
@@ -1727,6 +1727,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-251",
+      "headline": "Imperial Oil Limited Provided 2027 Corporate Guidance Outlook",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/imperial-oil-limited-provided-2027-corporate-guidance-outlook",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T04:08:39Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Company provided formal corporate guidance for 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Company provided formal corporate guidance for 2027.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Oil Limited",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-191",
       "headline": "RAU: Trading Halt [price-sensitive]",
       "headline_en": null,
@@ -1919,55 +1968,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-235",
-      "headline": "ASX extends sell-off; Maas says $1.4b bid undervalues company",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/equity-markets/asx-to-fall-dow-slides-as-investor-angst-persists-20261216-p61mr7?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T03:27:03Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Maas has rejected a $1.4 billion bid for the company, citing undervaluation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Maas has rejected a $1.4 billion bid for the company, citing undervaluation.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Maas",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -304464,78 +304464,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-566c30d89fda",
-      "idea_version": "IDEAV-ea97fe5aa1d6a23c",
-      "idea_version_started_at": "2026-12-14T20:52:28Z",
-      "ticker": "BMY",
-      "company": "Bristol Myers Squibb",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The failure of a Phase 3 stroke trial removes a key potential revenue driver from the company's late-stage pipeline, impacting long-term growth expectations.",
-      "why_now": "The trial failure was reported on December 14, 2026, creating an immediate negative catalyst for the stock.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-923cb7c3619e"
-      ],
-      "primary_source_event_id": "EVT-923cb7c3619e",
-      "source_headlines": [
-        "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal"
-      ],
-      "source_headline": "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal",
-      "source_url": "https://www.nasdaq.com/articles/bristol-myers-squibb-falls-after-phase-3-stroke-trial-fails-primary-goal",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T16:23:35Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T20:52:28Z",
-      "updated_at": "2026-12-14T20:52:28Z",
-      "decay_at": "2026-12-16T04:23:35Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -307434,6 +307362,78 @@
       "surfaced_at": "2026-12-14T00:57:54Z",
       "updated_at": "2026-12-14T20:52:28Z",
       "decay_at": "2026-12-16T04:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-566c30d89fda",
+      "idea_version": "IDEAV-ea97fe5aa1d6a23c",
+      "idea_version_started_at": "2026-12-14T20:52:28Z",
+      "ticker": "BMY",
+      "company": "Bristol Myers Squibb",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The failure of a Phase 3 stroke trial removes a key potential revenue driver from the company's late-stage pipeline, impacting long-term growth expectations.",
+      "why_now": "The trial failure was reported on December 14, 2026, creating an immediate negative catalyst for the stock.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-923cb7c3619e"
+      ],
+      "primary_source_event_id": "EVT-923cb7c3619e",
+      "source_headlines": [
+        "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal"
+      ],
+      "source_headline": "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal",
+      "source_url": "https://www.nasdaq.com/articles/bristol-myers-squibb-falls-after-phase-3-stroke-trial-fails-primary-goal",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T16:23:35Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T20:52:28Z",
+      "updated_at": "2026-12-14T20:52:28Z",
+      "decay_at": "2026-12-16T04:23:35Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311332,150 +311332,6 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-cd9ea903c46e",
-      "idea_version": "IDEAV-615f11642ef217b9",
-      "idea_version_started_at": "2026-12-13T04:36:09Z",
-      "ticker": "BK",
-      "company": "Bank of New York Mellon",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The CEO sees potential for increased revenue and improved profit margins.",
-      "why_now": "The company reiterated its positive outlook, suggesting current conditions support growth.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2bfc81559306"
-      ],
-      "primary_source_event_id": "EVT-2bfc81559306",
-      "source_headlines": [
-        "Bank of New York Mellon Holds Outlook as CEO Sees More Room for Growth and Higher Margins"
-      ],
-      "source_headline": "Bank of New York Mellon Holds Outlook as CEO Sees More Room for Growth and Higher Margins",
-      "source_url": "https://www.nasdaq.com/articles/bank-new-york-mellon-holds-outlook-ceo-sees-more-room-growth-and-higher-margins",
-      "source_name": "Nasdaq",
-      "materiality_max": 70,
-      "newest_source_at": "2026-12-13T04:12:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T04:36:09Z",
-      "updated_at": "2026-12-13T04:36:09Z",
-      "decay_at": "2026-12-14T16:12:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-caee2ba9fe82",
-      "idea_version": "IDEAV-5881bcb40fa7758a",
-      "idea_version_started_at": "2026-12-13T04:36:09Z",
-      "ticker": "035420",
-      "company": "Naver",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Naver is launching a new AI agent to maintain its dominant position in the Korean internet market.",
-      "why_now": "The product launch is imminent, aiming to defend its market share.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 44,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 13,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-cc5368626e01"
-      ],
-      "primary_source_event_id": "EVT-cc5368626e01",
-      "source_headlines": [
-        "Naver readies Bird AI agent to defend its grip on Korean internet"
-      ],
-      "source_headline": "Naver readies Bird AI agent to defend its grip on Korean internet",
-      "source_url": "https://www.koreaherald.com/article/10967822",
-      "source_name": "The Korea Herald — Business",
-      "materiality_max": 63,
-      "newest_source_at": "2026-12-13T04:17:17Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T04:36:09Z",
-      "updated_at": "2026-12-13T04:36:09Z",
-      "decay_at": "2026-12-14T16:17:17Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
@@ -311488,29 +311344,29 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 586,
+    "total_count": 585,
     "shown_count": 500,
-    "hidden_count": 86,
+    "hidden_count": 85,
     "side_counts": {
       "long": {
-        "total_count": 301,
+        "total_count": 299,
         "shown_count": 250,
-        "hidden_count": 51
+        "hidden_count": 49
       },
       "short": {
-        "total_count": 285,
+        "total_count": 286,
         "shown_count": 250,
-        "hidden_count": 35
+        "hidden_count": 36
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2680,
+      "evicted_count": 2682,
       "oldest_retained_at": "2026-11-24T13:52:22Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1672,
-          "oldest_retained_at": "2026-11-30T03:06:35Z"
+          "evicted_count": 1674,
+          "oldest_retained_at": "2026-11-30T04:53:49Z"
         },
         "short": {
           "evicted_count": 1012,
@@ -311519,6 +311375,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-566c30d89fda",
+        "idea_version": "IDEAV-ea97fe5aa1d6a23c",
+        "idea_version_started_at": "2026-12-14T20:52:28Z",
+        "ticker": "BMY",
+        "company": "Bristol Myers Squibb",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The failure of a Phase 3 stroke trial removes a key potential revenue driver from the company's late-stage pipeline, impacting long-term growth expectations.",
+        "why_now": "The trial failure was reported on December 14, 2026, creating an immediate negative catalyst for the stock.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-923cb7c3619e"
+        ],
+        "primary_source_event_id": "EVT-923cb7c3619e",
+        "source_headlines": [
+          "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal"
+        ],
+        "source_headline": "Bristol Myers Squibb Falls After Phase 3 Stroke Trial Fails Primary Goal",
+        "source_url": "https://www.nasdaq.com/articles/bristol-myers-squibb-falls-after-phase-3-stroke-trial-fails-primary-goal",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T16:23:35Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T20:52:28Z",
+        "updated_at": "2026-12-14T20:52:28Z",
+        "decay_at": "2026-12-16T04:23:35Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T04:23:35Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-10592e3e8f7e",
         "idea_version": "IDEAV-0a03f1a82e952f3e",
@@ -317849,8 +317780,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T16:17:17Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T04:30:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317924,8 +317855,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T16:12:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T04:30:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -348648,87 +348579,12 @@
         "archived_at": "2026-11-29T21:16:04Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-671ed28cb051",
-        "idea_version": "IDEAV-6ad2742c86d7c890",
-        "idea_version_started_at": "2026-11-26T20:38:38Z",
-        "ticker": "TTM",
-        "company": "Tata Motors",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "S&P downgraded Jaguar Land Rover (a core subsidiary) to 'BB+' due to weak cash flow and rising debt, which increases the cost of capital and financial risk for the parent company.",
-        "why_now": "The credit rating downgrade was announced on 2026-11-26, and the market has not yet fully adjusted for the increased debt-servicing burden.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5e7664357011"
-        ],
-        "primary_source_event_id": "EVT-5e7664357011",
-        "source_headlines": [
-          "S&P downgrades Tata Motors-owned JLR to ‘BB+’ on weaker cash flow, flags rising debt"
-        ],
-        "source_headline": "S&P downgrades Tata Motors-owned JLR to ‘BB+’ on weaker cash flow, flags rising debt",
-        "source_url": "https://www.cnbctv18.com/market/sp-downgrades-tata-motors-owned-jlr-to-bb-on-weaker-cash-flow-flags-rising-debt-20042455.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-26T16:01:17Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-26T20:38:38Z",
-        "updated_at": "2026-11-26T20:38:38Z",
-        "decay_at": "2026-11-28T04:01:17Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-29T16:37:43Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3329,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348747,9 +348603,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2052,
-    "news_picked_today": 357,
-    "news_dropped_today": 1563
+    "news_seen_today": 2100,
+    "news_picked_today": 373,
+    "news_dropped_today": 1595
   },
   "book_momentum": {
     "live_count": 8,
