@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T00:22:35Z",
+  "generated_at": "2026-12-16T00:27:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-023",
@@ -592,6 +592,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-027",
+      "headline": "INSILICO (03696): VOLUNTARY ANNOUNCEMENT INSILICO MEDICINE NOMINATES ISM6200 EYE DROP AS POTENTIAL FIRST-IN-CLASS PRECLINICAL CANDIDATE FOR GLUCOCORTICOID-INDUCED OCULAR DISEASES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600046.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T00:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Insilico Medicine nominated a new preclinical candidate for ocular diseases, marking a milestone in its R&D pipeline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 75,
+      "triage_reason": "Insilico Medicine nominated a new preclinical candidate for ocular diseases, marking a milestone in its R&D pipeline.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Insilico Medicine",
+          "ticker": "03696",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-020",
       "headline": "SLS: Ceasing to be a substantial holder",
       "headline_en": null,
@@ -834,6 +883,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-026",
+      "headline": "BEN: Dividend/Distribution - BENPH",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BEN?key=2924-03175339-3A709146",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T00:18:41Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Routine dividend declaration for Bendigo and Adelaide Bank.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "Routine dividend declaration for Bendigo and Adelaide Bank.",
+      "region": "OTHER",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bendigo and Adelaide Bank",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347772,7 +347870,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6112,
+    "inbox_unconsumed": 6114,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -347781,9 +347879,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 270,
-    "news_picked_today": 25,
-    "news_dropped_today": 170
+    "news_seen_today": 344,
+    "news_picked_today": 27,
+    "news_dropped_today": 216
   },
   "book_momentum": {
     "live_count": 8,
