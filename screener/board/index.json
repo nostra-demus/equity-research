@@ -1,6 +1,114 @@
 {
-  "generated_at": "2026-12-16T22:09:21Z",
+  "generated_at": "2026-12-16T22:18:54Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261216-1135",
+      "headline": "425 - American Water Works Company, Inc. (0001410636) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1410636/000119312526499486/0001193125-26-499486-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-16T21:47:50Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "SEC Form 425 M&A-communications filing confirms American Water Works is party to material business combination, with Essential Utilities implied as target.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEC Form 425 M&A-communications filing confirms American Water Works is party to material business combination, with Essential Utilities implied as target.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "American Water Works Company, Inc.",
+          "ticker": "AWK",
+          "listing_country": "US"
+        },
+        {
+          "name": "Essential Utilities, Inc.",
+          "ticker": "WTRG",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-1136",
+      "headline": "425 - Essential Utilities, Inc. (0000078128) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/78128/000119312526499486/0001193125-26-499486-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-16T21:47:50Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "SEC Form 425 M&A-communications filing confirms Essential Utilities is target of material business combination with American Water Works.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEC Form 425 M&A-communications filing confirms Essential Utilities is target of material business combination with American Water Works.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Essential Utilities, Inc.",
+          "ticker": "WTRG",
+          "listing_country": "US"
+        },
+        {
+          "name": "American Water Works Company, Inc.",
+          "ticker": "AWK",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261216-920",
       "headline": "REVOKED - X Metaverse Inc. (0001469038) (Filer)",
@@ -543,6 +651,56 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-1132",
+      "headline": "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/earnings/26/12/64233345/len-earnings-q4-fy2026",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T22:00:53Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Lennar missed Q4 estimates and provided negative commentary on the housing market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lennar missed Q4 estimates and provided negative commentary on the housing market.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lennar",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1869,153 +2027,6 @@
           "name": "Carlsberg India",
           "ticker": null,
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-931",
-      "headline": "Google to pay $1 billion to settle FTC children’s privacy claims, give schools AI-free search",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/google-to-pay-1-billion-to-settle-ftc-children-s-privacy-claims-give-schools-ai-free-search-11797440933541.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T17:38:18Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Google agreed to a $1 billion settlement with the FTC regarding privacy claims.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Google agreed to a $1 billion settlement with the FTC regarding privacy claims.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-886",
-      "headline": "Samsung Raises U.S. Semiconductor Investment Plans to $133 Billion",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/samsung-raises-u-s-semiconductor-investment-plans-to-133-billion-30703090?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T17:34:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Major $133 billion semiconductor investment announcement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Major $133 billion semiconductor investment announcement.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-895",
-      "headline": "Imperial Brands receives new £28.5bn takeover offer",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/2e267d3d-3db7-41cc-80b6-24e12e50a836?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T17:32:24Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "New £28.5 billion takeover offer received.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "New £28.5 billion takeover offer received.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -303799,77 +303810,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-456abd25ab4c",
-      "idea_version": "IDEAV-2fb76b4d56e9fd1f",
-      "idea_version_started_at": "2026-12-15T11:11:51Z",
-      "ticker": "01611",
-      "company": "Bitfire Group",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company issued a profit warning for the fiscal year ended September 30, 2026, indicating deteriorating financial performance.",
-      "why_now": "The profit warning was filed on December 15, 2026, and the market has yet to fully digest the impact of the earnings decline.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-091b016d8305"
-      ],
-      "primary_source_event_id": "EVT-091b016d8305",
-      "source_headlines": [
-        "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026"
-      ],
-      "source_headline": "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500853.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T10:18:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T11:11:51Z",
-      "updated_at": "2026-12-15T11:11:51Z",
-      "decay_at": "2026-12-16T22:18:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7e171000b333",
       "idea_version": "IDEAV-9f952975afc8a765",
       "idea_version_started_at": "2026-12-16T06:57:20Z",
@@ -306621,6 +306561,77 @@
       "surfaced_at": "2026-12-15T01:18:33Z",
       "updated_at": "2026-12-15T01:18:33Z",
       "decay_at": "2026-12-16T12:39:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-456abd25ab4c",
+      "idea_version": "IDEAV-2fb76b4d56e9fd1f",
+      "idea_version_started_at": "2026-12-15T11:11:51Z",
+      "ticker": "01611",
+      "company": "Bitfire Group",
+      "exchange": "HKEX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company issued a profit warning for the fiscal year ended September 30, 2026, indicating deteriorating financial performance.",
+      "why_now": "The profit warning was filed on December 15, 2026, and the market has yet to fully digest the impact of the earnings decline.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-091b016d8305"
+      ],
+      "primary_source_event_id": "EVT-091b016d8305",
+      "source_headlines": [
+        "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026"
+      ],
+      "source_headline": "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026",
+      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500853.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T10:18:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T11:11:51Z",
+      "updated_at": "2026-12-15T11:11:51Z",
+      "decay_at": "2026-12-16T22:18:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310536,9 +310547,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 587,
+    "total_count": 588,
     "shown_count": 500,
-    "hidden_count": 87,
+    "hidden_count": 88,
     "side_counts": {
       "long": {
         "total_count": 301,
@@ -310546,9 +310557,9 @@
         "hidden_count": 51
       },
       "short": {
-        "total_count": 286,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 37
       }
     },
     "retention": {
@@ -310567,6 +310578,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-456abd25ab4c",
+        "idea_version": "IDEAV-2fb76b4d56e9fd1f",
+        "idea_version_started_at": "2026-12-15T11:11:51Z",
+        "ticker": "01611",
+        "company": "Bitfire Group",
+        "exchange": "HKEX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company issued a profit warning for the fiscal year ended September 30, 2026, indicating deteriorating financial performance.",
+        "why_now": "The profit warning was filed on December 15, 2026, and the market has yet to fully digest the impact of the earnings decline.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-091b016d8305"
+        ],
+        "primary_source_event_id": "EVT-091b016d8305",
+        "source_headlines": [
+          "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026"
+        ],
+        "source_headline": "BITFIRE GROUP (01611): PROFIT WARNING FOR THE YEAR ENDED 30 SEPTEMBER 2026",
+        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1215/2026121500853.pdf",
+        "source_name": "HKEXnews (HK Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T10:18:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T11:11:51Z",
+        "updated_at": "2026-12-15T11:11:51Z",
+        "decay_at": "2026-12-16T22:18:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T22:18:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-9567f6da1796",
         "idea_version": "IDEAV-3bdbcb20fb5fc148",
@@ -347682,87 +347767,12 @@
         "archived_at": "2026-11-30T10:21:34Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-bacb61cda38f",
-        "idea_version": "IDEAV-e96dd7cea78d00e4",
-        "idea_version_started_at": "2026-11-27T08:52:50Z",
-        "ticker": "ENT",
-        "company": "Entain",
-        "exchange": "LSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company is settling a money laundering case for $185m, which will negatively impact cash flow and likely lead to increased regulatory scrutiny and compliance costs.",
-        "why_now": "The settlement was reported today, November 27, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-0816e5d1aa53"
-        ],
-        "primary_source_event_id": "EVT-0816e5d1aa53",
-        "source_headlines": [
-          "Entain to settle AUSTRAC money laundering case for $185m"
-        ],
-        "source_headline": "Entain to settle AUSTRAC money laundering case for $185m",
-        "source_url": "https://www.afr.com/companies/games-and-wagering/entain-to-settle-austrac-money-laundering-case-for-185m-20261127-p61hzb?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T07:32:52Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T08:52:50Z",
-        "updated_at": "2026-11-27T08:52:50Z",
-        "decay_at": "2026-11-28T19:32:52Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T07:44:46Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3352,
-    "live_count": 47,
+    "live_count": 46,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347781,9 +347791,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 238503,
-    "news_picked_today": 2361,
-    "news_dropped_today": 18927
+    "news_seen_today": 238902,
+    "news_picked_today": 2372,
+    "news_dropped_today": 19108
   },
   "book_momentum": {
     "live_count": 8,
