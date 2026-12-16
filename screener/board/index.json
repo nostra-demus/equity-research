@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:31:58Z",
+  "generated_at": "2026-12-16T03:40:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-188",
@@ -1281,6 +1281,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-227",
+      "headline": "AD Ports delists from ADX after L'imad acquisition",
+      "headline_en": null,
+      "url": "https://www.thenationalnews.com/business/markets/2026/12/16/ad-ports-delists-from-adx-after-limad-acquisition/",
+      "source_name": "The National — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T03:36:17Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "AD Ports is delisting following an acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "AD Ports is delisting following an acquisition.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AD Ports",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-138",
       "headline": "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi",
       "headline_en": null,
@@ -1629,6 +1678,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-235",
+      "headline": "ASX extends sell-off; Maas says $1.4b bid undervalues company",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/equity-markets/asx-to-fall-dow-slides-as-investor-angst-persists-20261216-p61mr7?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T03:27:03Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Maas has rejected a $1.4 billion bid for the company, citing undervaluation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Maas has rejected a $1.4 billion bid for the company, citing undervaluation.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maas",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-213",
       "headline": "MGH: Update on Non-Binding Indicative Proposal [price-sensitive]",
       "headline_en": null,
@@ -1867,109 +1965,6 @@
           "name": "GCL Technology",
           "ticker": null,
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-125",
-      "headline": "Asiana Airlines Ends 38-Year Independence",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283853",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T04:34:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Asiana Airlines is ending its 38-year independence, signaling a major corporate consolidation or acquisition event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Asiana Airlines is ending its 38-year independence, signaling a major corporate consolidation or acquisition event.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Asiana Airlines",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-222",
-      "headline": "PACCAR Inc and Dana Incorporated Form Joint Venture",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/paccar-inc-and-dana-incorporated-form-joint-venture",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T03:08:40Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "PACCAR and Dana are forming a joint venture, which is a significant strategic partnership.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "PACCAR and Dana are forming a joint venture, which is a significant strategic partnership.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PACCAR Inc",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Dana Incorporated",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -348754,9 +348749,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1555,
-    "news_picked_today": 300,
-    "news_dropped_today": 1123
+    "news_seen_today": 1599,
+    "news_picked_today": 318,
+    "news_dropped_today": 1149
   },
   "book_momentum": {
     "live_count": 8,
