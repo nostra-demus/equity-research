@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:12:52Z",
+  "generated_at": "2026-12-16T01:15:24Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-043",
@@ -1897,50 +1897,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261216-038",
-      "headline": "HFCL demerger: What changes for the company and its shareholders",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/hfcl-demerger-impact-shareholders-share-price-11797335536369.html",
-      "source_name": "Mint",
+      "inbox_id": "INB-20261216-097",
+      "headline": "한수원, 전북 부안에 800MW급 해상풍력 단지 조성 본격화",
+      "headline_en": "Korea Hydro & Nuclear Power, 800MW-class offshore wind farm in Buan, Jeollabuk-do, begins full-scale development",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283849",
+      "source_name": "Business Korea — All Articles (CDN)",
       "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:30:40Z",
+      "found_at": "2026-12-16T00:56:16Z",
       "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "The company is undergoing a demerger, which will alter its corporate structure and shareholder value.",
+      "prelim_note": "Korea Hydro & Nuclear Power announces 800MW offshore wind farm project beginning full-scale development in Jeollabuk-do, signaling capex commitment to renewable capacity expansion.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 77,
-      "triage_reason": "The company is undergoing a demerger, which will alter its corporate structure and shareholder value.",
-      "region": "IN",
+      "triage_reason": "Korea Hydro & Nuclear Power announces 800MW offshore wind farm project beginning full-scale development in Jeollabuk-do, signaling capex commitment to renewable capacity expansion.",
+      "region": "KR",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 58,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 58,
         "source_tier": 0,
         "scope": 6,
-        "event": 5,
-        "size": 1,
+        "event": 6,
+        "size": 2,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "mid"
+        "event_id": "capex",
+        "size_bucket": "large"
       },
       "event_types": [
-        "strategic_review"
+        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "HFCL",
+          "name": "Korea Hydro & Nuclear Power",
           "ticker": null,
-          "listing_country": "IN"
+          "listing_country": "KR"
         }
       ],
-      "size_bucket": "mid",
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348510,9 +348510,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 741,
-    "news_picked_today": 107,
-    "news_dropped_today": 502
+    "news_seen_today": 751,
+    "news_picked_today": 109,
+    "news_dropped_today": 510
   },
   "book_momentum": {
     "live_count": 8,
