@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T14:39:35Z",
+  "generated_at": "2026-12-16T14:48:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-509",
@@ -502,6 +502,202 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-565",
+      "headline": "Tecom Group plans $272m expansion at Dubai Science Park",
+      "headline_en": null,
+      "url": "https://www.arabianbusiness.com/real-estate/tecom-group-plans-272m-expansion-at-dubai-science-park",
+      "source_name": "Arabian Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T12:51:51Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Tecom Group announced a $272 million expansion project at Dubai Science Park.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tecom Group announced a $272 million expansion project at Dubai Science Park.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tecom Group",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-590",
+      "headline": "The Morning Risk Report: Meta Fined Nearly $300 Million for Online Ad Practices",
+      "headline_en": null,
+      "url": "https://www.wsj.com/risk-compliance-journal/the-morning-risk-report-meta-fined-nearly-300-million-for-online-ad-practices-f6b88bae?mod=rss_Technology",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T12:36:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Meta was fined nearly $300 million for online ad practices.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Meta was fined nearly $300 million for online ad practices.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Meta Platforms",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-587",
+      "headline": "Why AstraZeneca just bet $11 billion on a tiny corner of the obesity market",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/16/astrazeneca-deal-obesity-rhythm-glp1.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T12:35:53Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "AstraZeneca announces $11 billion strategic capital deployment in obesity-market opportunities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AstraZeneca announces $11 billion strategic capital deployment in obesity-market opportunities.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 13,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AstraZeneca",
+          "ticker": "AZN",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-570",
+      "headline": "Caesarstone Ltd. Files Voluntary Chapter 11 Petitions and Secures DIP Financing",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/caesarstone-ltd-files-voluntary-chapter-11-petitions-and-secures-dip-financing",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T12:18:54Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Caesarstone Ltd. files voluntary Chapter 11 bankruptcy petition and secures DIP financing; confirmed solvency crisis and distress event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Caesarstone Ltd. files voluntary Chapter 11 bankruptcy petition and secures DIP financing; confirmed solvency crisis and distress event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 88,
+      "rank_factors": {
+        "materiality": 88,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Caesarstone Ltd.",
+          "ticker": "CSTE",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1812,207 +2008,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-300",
-      "headline": "TSMC selects Texas for $22.6 billion semiconductor manufacturing campus",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/tsmc-selects-texas-for-226-billion-semiconductor-manufacturing-campus/article71820871.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T05:10:25Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "TSMC is investing $22.6 billion in a new semiconductor manufacturing campus in Texas.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC is investing $22.6 billion in a new semiconductor manufacturing campus in Texas.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-289",
-      "headline": "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/cvr-energy-inc-completes-acquisition-st-paul-park-and-mandan-refineries-and-related",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T04:58:27Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "CVR Energy completed the acquisition of refineries and marketing assets from Marathon Petroleum.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CVR Energy completed the acquisition of refineries and marketing assets from Marathon Petroleum.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CVR Energy",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Marathon Petroleum",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-294",
-      "headline": "HEICO Corporation Reports Record Net Income of $250.4 million for Fourth Quarter of Fiscal 2026",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/heico-corporation-reports-record-net-income-2504-million-fourth-quarter-fiscal-2026",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T04:48:42Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "HEICO reported record net income of $250.4 million for Q4 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "HEICO reported record net income of $250.4 million for Q4 2026.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HEICO Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-288",
-      "headline": "Taiwan’s TSMC picks site for US$22.6 billion chipmaking plant in Texas",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/taiwans-tsmc-picks-site-for-us22-6-billion-chipmaking-plant-in-texas",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T04:45:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "TSMC is confirming a major US$22.6 billion capital investment in a Texas chipmaking plant.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC is confirming a major US$22.6 billion capital investment in a Texas chipmaking plant.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303652,79 +303647,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-c1ab81091f2e",
-      "idea_version": "IDEAV-e2121e316c4fe42c",
-      "idea_version_started_at": "2026-12-15T02:56:57Z",
-      "ticker": "YATRA",
-      "company": "Yatra Online",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is being acquired by ixigo (Le Travenues Technology) in a deal valued at ₹1,408 crore, providing a clear exit or valuation floor for shareholders.",
-      "why_now": "Specific deal terms and the five key investor takeaways were publicized on December 15, 2026, following the acquisition announcement.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f2fc3dfcb54d"
-      ],
-      "primary_source_event_id": "EVT-f2fc3dfcb54d",
-      "source_headlines": [
-        "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition"
-      ],
-      "source_headline": "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition",
-      "source_url": "https://www.cnbctv18.com/market/ixigo-yatra-deal-five-things-investors-need-to-know-about-the-1408-crore-acquisition-20054546.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T02:48:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T02:56:57Z",
-      "updated_at": "2026-12-15T02:56:57Z",
-      "decay_at": "2026-12-16T14:48:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7e171000b333",
       "idea_version": "IDEAV-9f952975afc8a765",
       "idea_version_started_at": "2026-12-16T06:57:20Z",
@@ -306765,6 +306687,79 @@
       "surfaced_at": "2026-12-15T02:56:57Z",
       "updated_at": "2026-12-15T02:56:57Z",
       "decay_at": "2026-12-16T14:06:19Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-c1ab81091f2e",
+      "idea_version": "IDEAV-e2121e316c4fe42c",
+      "idea_version_started_at": "2026-12-15T02:56:57Z",
+      "ticker": "YATRA",
+      "company": "Yatra Online",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is being acquired by ixigo (Le Travenues Technology) in a deal valued at ₹1,408 crore, providing a clear exit or valuation floor for shareholders.",
+      "why_now": "Specific deal terms and the five key investor takeaways were publicized on December 15, 2026, following the acquisition announcement.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f2fc3dfcb54d"
+      ],
+      "primary_source_event_id": "EVT-f2fc3dfcb54d",
+      "source_headlines": [
+        "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition"
+      ],
+      "source_headline": "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition",
+      "source_url": "https://www.cnbctv18.com/market/ixigo-yatra-deal-five-things-investors-need-to-know-about-the-1408-crore-acquisition-20054546.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T02:48:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T02:56:57Z",
+      "updated_at": "2026-12-15T02:56:57Z",
+      "decay_at": "2026-12-16T14:48:21Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310097,14 +310092,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 582,
+    "total_count": 583,
     "shown_count": 500,
-    "hidden_count": 82,
+    "hidden_count": 83,
     "side_counts": {
       "long": {
-        "total_count": 295,
+        "total_count": 296,
         "shown_count": 250,
-        "hidden_count": 45
+        "hidden_count": 46
       },
       "short": {
         "total_count": 287,
@@ -310128,6 +310123,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-c1ab81091f2e",
+        "idea_version": "IDEAV-e2121e316c4fe42c",
+        "idea_version_started_at": "2026-12-15T02:56:57Z",
+        "ticker": "YATRA",
+        "company": "Yatra Online",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is being acquired by ixigo (Le Travenues Technology) in a deal valued at ₹1,408 crore, providing a clear exit or valuation floor for shareholders.",
+        "why_now": "Specific deal terms and the five key investor takeaways were publicized on December 15, 2026, following the acquisition announcement.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f2fc3dfcb54d"
+        ],
+        "primary_source_event_id": "EVT-f2fc3dfcb54d",
+        "source_headlines": [
+          "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition"
+        ],
+        "source_headline": "ixigo-Yatra deal: Five things investors need to know about the ₹1,408-crore acquisition",
+        "source_url": "https://www.cnbctv18.com/market/ixigo-yatra-deal-five-things-investors-need-to-know-about-the-1408-crore-acquisition-20054546.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T02:48:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T02:56:57Z",
+        "updated_at": "2026-12-15T02:56:57Z",
+        "decay_at": "2026-12-16T14:48:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T14:48:21Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b19428ab6739",
         "idea_version": "IDEAV-2c40a2974e572878",
@@ -343459,81 +343530,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-cd13410e973f",
-        "idea_version": "IDEAV-c4042acc98c15206",
-        "idea_version_started_at": "2026-12-01T10:34:13Z",
-        "ticker": "CCLPRODUCTS",
-        "company": "CCL Products (India) Ltd",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company increased its FY27 volume growth guidance to 15-20%, signaling stronger-than-expected demand momentum for its coffee products.",
-        "why_now": "Guidance was updated on 2026-12-01, providing a fresh catalyst for earnings revisions.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1bc8fa23b3f6"
-        ],
-        "primary_source_event_id": "EVT-1bc8fa23b3f6",
-        "source_headlines": [
-          "CCL Products raises FY27 volume growth guidance to 15-20%, sees momentum continuing"
-        ],
-        "source_headline": "CCL Products raises FY27 volume growth guidance to 15-20%, sees momentum continuing",
-        "source_url": "https://www.cnbctv18.com/business/companies/ccl-products-raises-fy27-volume-growth-outlook-15-20-sees-similar-growth-next-year-alpha-article-20045171.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-01T08:17:49Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T10:34:13Z",
-        "updated_at": "2026-12-01T10:34:13Z",
-        "decay_at": "2026-12-02T20:17:49Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T09:50:15Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-8f110b50e7c8",
         "idea_version": "IDEAV-fe784d95969555d5",
         "idea_version_started_at": "2026-12-01T17:49:33Z",
@@ -347328,7 +347324,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3337,
-    "live_count": 46,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347347,9 +347343,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 186801,
-    "news_picked_today": 1215,
-    "news_dropped_today": 13525
+    "news_seen_today": 188578,
+    "news_picked_today": 1247,
+    "news_dropped_today": 13637
   },
   "book_momentum": {
     "live_count": 8,
