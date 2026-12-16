@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:32:11Z",
+  "generated_at": "2026-12-16T18:41:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-920",
@@ -1306,6 +1306,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-963",
+      "headline": "Nvidia Plunges 50% From High as Huang Scrutiny Lingers Over Firm",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-16/nvidia-plunges-50-from-high-on-huang-scrutiny-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T16:15:23Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Nvidia stock plunging 50% from its high amid scrutiny of CEO Jensen Huang represents a major loss of market value and management credibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia stock plunging 50% from its high amid scrutiny of CEO Jensen Huang represents a major loss of market value and management credibility.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-911",
       "headline": "Samsung to Spend Up to $133 Billion to Expand US Chipmaking Operations",
       "headline_en": null,
@@ -1978,55 +2027,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-758",
-      "headline": "SpiceJet revival: Laxmi Prasad's Cow Group to submit €3 billion turnaround plan to MoCA on December 18",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/spicejet-revival-laxmi-prasads-cow-group-to-submit-3-billion-turnaround-plan-on-december-18-11797428139160.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T14:08:14Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "SpiceJet revival plan involves a €3 billion investment commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet revival plan involves a €3 billion investment commitment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303320,78 +303320,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-73157536d902",
-      "idea_version": "IDEAV-cb6e5077c31e7c31",
-      "idea_version_started_at": "2026-12-15T08:03:45Z",
-      "ticker": "ABBN",
-      "company": "ABB Ltd",
-      "exchange": null,
-      "direction": "long",
-      "pair_with": null,
-      "reason": "ABB's 200 million dollar European production expansion positions the company to capture rising infrastructure capital expenditure for data centers.",
-      "why_now": "Announced on 2026-12-15.",
-      "conviction": 68,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b1e8ad0265b3"
-      ],
-      "primary_source_event_id": "EVT-b1e8ad0265b3",
-      "source_headlines": [
-        "Data centers: ABB expands production in Europe for 200 million dollars"
-      ],
-      "source_headline": "Rechenzentren: ABB baut Produktion in Europa für 200 Millionen Dollar aus",
-      "source_url": "https://www.handelsblatt.com/unternehmen/rechenzentren-abb-baut-produktion-in-europa-fuer-200-millionen-dollar-aus/100277830.html",
-      "source_name": "Handelsblatt",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T06:32:58Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T08:03:45Z",
-      "updated_at": "2026-12-15T08:03:45Z",
-      "decay_at": "2026-12-16T18:32:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7e171000b333",
       "idea_version": "IDEAV-9f952975afc8a765",
       "idea_version_started_at": "2026-12-16T06:57:20Z",
@@ -306495,6 +306423,78 @@
       "surfaced_at": "2026-12-15T10:51:27Z",
       "updated_at": "2026-12-15T10:51:27Z",
       "decay_at": "2026-12-16T17:54:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-73157536d902",
+      "idea_version": "IDEAV-cb6e5077c31e7c31",
+      "idea_version_started_at": "2026-12-15T08:03:45Z",
+      "ticker": "ABBN",
+      "company": "ABB Ltd",
+      "exchange": null,
+      "direction": "long",
+      "pair_with": null,
+      "reason": "ABB's 200 million dollar European production expansion positions the company to capture rising infrastructure capital expenditure for data centers.",
+      "why_now": "Announced on 2026-12-15.",
+      "conviction": 68,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b1e8ad0265b3"
+      ],
+      "primary_source_event_id": "EVT-b1e8ad0265b3",
+      "source_headlines": [
+        "Data centers: ABB expands production in Europe for 200 million dollars"
+      ],
+      "source_headline": "Rechenzentren: ABB baut Produktion in Europa für 200 Millionen Dollar aus",
+      "source_url": "https://www.handelsblatt.com/unternehmen/rechenzentren-abb-baut-produktion-in-europa-fuer-200-millionen-dollar-aus/100277830.html",
+      "source_name": "Handelsblatt",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T06:32:58Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T08:03:45Z",
+      "updated_at": "2026-12-15T08:03:45Z",
+      "decay_at": "2026-12-16T18:32:58Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310259,14 +310259,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 590,
+    "total_count": 591,
     "shown_count": 500,
-    "hidden_count": 90,
+    "hidden_count": 91,
     "side_counts": {
       "long": {
-        "total_count": 302,
+        "total_count": 303,
         "shown_count": 250,
-        "hidden_count": 52
+        "hidden_count": 53
       },
       "short": {
         "total_count": 288,
@@ -310290,6 +310290,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-73157536d902",
+        "idea_version": "IDEAV-cb6e5077c31e7c31",
+        "idea_version_started_at": "2026-12-15T08:03:45Z",
+        "ticker": "ABBN",
+        "company": "ABB Ltd",
+        "exchange": null,
+        "direction": "long",
+        "pair_with": null,
+        "reason": "ABB's 200 million dollar European production expansion positions the company to capture rising infrastructure capital expenditure for data centers.",
+        "why_now": "Announced on 2026-12-15.",
+        "conviction": 68,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b1e8ad0265b3"
+        ],
+        "primary_source_event_id": "EVT-b1e8ad0265b3",
+        "source_headlines": [
+          "Data centers: ABB expands production in Europe for 200 million dollars"
+        ],
+        "source_headline": "Rechenzentren: ABB baut Produktion in Europa für 200 Millionen Dollar aus",
+        "source_url": "https://www.handelsblatt.com/unternehmen/rechenzentren-abb-baut-produktion-in-europa-fuer-200-millionen-dollar-aus/100277830.html",
+        "source_name": "Handelsblatt",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T06:32:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T08:03:45Z",
+        "updated_at": "2026-12-15T08:03:45Z",
+        "decay_at": "2026-12-16T18:32:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T18:32:58Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-84d3d160ac55",
         "idea_version": "IDEAV-b9e3b4b0a7f573cf",
@@ -343167,80 +343242,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-13880432e71c",
-        "idea_version": "IDEAV-6e25c91b161b8a53",
-        "idea_version_started_at": "2026-12-02T04:33:08Z",
-        "ticker": "MEZ",
-        "company": "Meridian Energy Limited",
-        "exchange": "NZX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is proceeding with the Mt Munro Wind Farm, which will expand its renewable generation capacity and long-term revenue base.",
-        "why_now": "The formal announcement to proceed was filed on 2026-12-01.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2c8e2f49f5d6"
-        ],
-        "primary_source_event_id": "EVT-2c8e2f49f5d6",
-        "source_headlines": [
-          "MEZ: Meridian to proceed with Mt Munro Wind Farm [price-sensitive]"
-        ],
-        "source_headline": "MEZ: Meridian to proceed with Mt Munro Wind Farm [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MEZ?key=2924-03169677-2A1714310",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 96,
-        "newest_source_at": "2026-12-01T20:30:17Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T04:33:08Z",
-        "updated_at": "2026-12-02T04:33:08Z",
-        "decay_at": "2026-12-03T08:30:17Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T21:24:30Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-5bc732e6ed78",
         "idea_version": "IDEAV-4c3c1f18e3217daf",
         "idea_version_started_at": "2026-12-01T20:54:50Z",
@@ -347476,7 +347477,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3343,
-    "live_count": 40,
+    "live_count": 39,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347495,9 +347496,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 228944,
-    "news_picked_today": 1873,
-    "news_dropped_today": 16179
+    "news_seen_today": 229488,
+    "news_picked_today": 1902,
+    "news_dropped_today": 16294
   },
   "book_momentum": {
     "live_count": 8,
