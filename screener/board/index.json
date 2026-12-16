@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:28:38Z",
+  "generated_at": "2026-12-16T01:36:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-043",
@@ -804,6 +804,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-125",
+      "headline": "Asiana Airlines Ends 38-Year Independence",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283853",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T04:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Asiana Airlines is ending its 38-year independence, signaling a major corporate consolidation or acquisition event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Asiana Airlines is ending its 38-year independence, signaling a major corporate consolidation or acquisition event.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Asiana Airlines",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-024",
       "headline": "'Under siege': Predators swoop on nine FTSE 100 companies in 2026, as many as previous six years combined - but Imperial Brands rejects offer from Marlboro Man",
       "headline_en": null,
@@ -845,6 +894,104 @@
           "name": "Imperial Brands",
           "ticker": null,
           "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-116",
+      "headline": "PPL Corporation Subsidiary Enters into $900 million Term Loan Credit Agreement",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ppl-corporation-subsidiary-enters-900-million-term-loan-credit-agreement",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:59:44Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "PPL Corporation subsidiary secured a $900 million term loan credit agreement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "PPL Corporation subsidiary secured a $900 million term loan credit agreement.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PPL Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-109",
+      "headline": "Teladoc Health, Inc. Enters Into Repurchase Transactions for 1.25% Convertible Senior Notes Due 2027",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/teladoc-health-inc-enters-repurchase-transactions-125-convertible-senior-notes-due-2027",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:59:42Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Teladoc Health is repurchasing a portion of its 1.25% convertible senior notes due 2027, impacting its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Teladoc Health is repurchasing a portion of its 1.25% convertible senior notes due 2027, impacting its capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Teladoc Health, Inc.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1394,6 +1541,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-123",
+      "headline": "Hanwha Ocean Returns to Mid-Size Gas Carrier Market After 22 Years",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283861",
+      "source_name": "Business Korea — All English Articles",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T04:57:54Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Hanwha Ocean is re-entering the mid-size gas carrier market, expanding its operational scope.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Hanwha Ocean is re-entering the mid-size gas carrier market, expanding its operational scope.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hanwha Ocean",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-048",
       "headline": "Busy $1 retailer plans 75 store closures nationwide",
       "headline_en": null,
@@ -1486,6 +1682,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-121",
+      "headline": "Behind Metrics Credit Partners year from hell",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/financial-services/behind-metrics-credit-partners-year-from-hell-20261216-p61ls0?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:27:47Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Metrics Credit Partners is facing significant operational and performance challenges.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Metrics Credit Partners is facing significant operational and performance challenges.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Metrics Credit Partners",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-107",
       "headline": "S. Korean portal giant Naver launches AI agent Bird",
       "headline_en": null,
@@ -1525,55 +1770,6 @@
       "companies": [
         {
           "name": "Naver",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-081",
-      "headline": "Hanwha Ocean wins 1st midsized gas carrier order in 22 yrs",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261216003500320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:49:14Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Hanwha Ocean secured its first midsized gas carrier order in 22 years, a significant commercial win.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Hanwha Ocean secured its first midsized gas carrier order in 22 years, a significant commercial win.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hanwha Ocean",
           "ticker": null,
           "listing_country": "KR"
         }
@@ -1725,31 +1921,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261216-016",
-      "headline": "한화오션, 22년 만에 중형 가스운반선 시장 재진입…“아시아 선주서 2척 수주”",
-      "headline_en": "Hanwha Ocean re-enters mid-sized gas carrier market after 22 years... \"Won 2 orders from Asian shipowner\"",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283833",
-      "source_name": "Business Korea — All Articles (CDN)",
+      "inbox_id": "INB-20261216-124",
+      "headline": "KEPCO KPS Wins Czech Nuclear Maintenance Deal",
+      "headline_en": null,
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283855",
+      "source_name": "Business Korea — All English Articles",
       "input_nature": "news_headline",
-      "found_at": "2026-12-15T23:55:30Z",
+      "found_at": "2026-12-16T04:39:37Z",
       "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Hanwha Ocean re-entered the mid-sized gas carrier market after 22 years with a new order for 2 vessels.",
+      "prelim_note": "KEPCO KPS secured a nuclear maintenance contract in the Czech Republic, expanding its international footprint.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 82,
-      "triage_reason": "Hanwha Ocean re-entered the mid-sized gas carrier market after 22 years with a new order for 2 vessels.",
+      "triage_reason": "KEPCO KPS secured a nuclear maintenance contract in the Czech Republic, expanding its international footprint.",
       "region": "KR",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 50,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 50,
         "source_tier": 0,
         "scope": 6,
         "event": 0,
         "size": 1,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 20,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -1763,185 +1959,12 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Hanwha Ocean",
+          "name": "KEPCO KPS",
           "ticker": null,
           "listing_country": "KR"
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-071",
-      "headline": "FDA approves blood test that can look for cancer in healthy people",
-      "headline_en": null,
-      "url": "https://www.cbsnews.com/news/fda-approves-grail-galleri-cancer-blood-test/",
-      "source_name": "CBS MoneyWatch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:46:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "FDA approval of a cancer-screening blood test for healthy individuals is a significant regulatory milestone for the diagnostics sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "FDA approval of a cancer-screening blood test for healthy individuals is a significant regulatory milestone for the diagnostics sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-066",
-      "headline": "UK sanctions four South Sudan officials for 'atrocities'",
-      "headline_en": null,
-      "url": "https://www.newarab.com/news/uk-sanctions-four-south-sudan-officials-atrocities",
-      "source_name": "The New Arab",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:45:26Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "The UK government imposed sanctions on four South Sudan officials for human rights violations, increasing geopolitical and operational risk in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The UK government imposed sanctions on four South Sudan officials for human rights violations, increasing geopolitical and operational risk in the region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-063",
-      "headline": "Centre weighs 40% import duty on electric trucks as Chinese rivals gain ground",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/centre-weighs-40-import-duty-on-electric-trucks-as-chinese-rivals-gain-ground-11797324568437.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:39:35Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "The Indian government is considering a 40% import duty on electric trucks, which would impact EV manufacturers and importers.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The Indian government is considering a 40% import duty on electric trucks, which would impact EV manufacturers and importers.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-012",
-      "headline": "Trump completes first step of rollback of Biden-era cross-state smog pollution regs",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/energy-environment/6283587-trump-epa-biden-smog-pollution-regs/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T23:56:36Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "The administration has initiated the rollback of cross-state smog pollution regulations, which may impact industrial compliance costs.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The administration has initiated the rollback of cross-state smog pollution regulations, which may impact industrial compliance costs.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
