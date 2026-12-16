@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:22:27Z",
+  "generated_at": "2026-12-16T12:24:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -198,6 +198,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-495",
+      "headline": "Ingevity To Sell APT Business For Up To $200 Mln; Authorized $500 Mln Share Buyback",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ingevity-sell-apt-business-200-mln-authorized-500-mln-share-buyback",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T11:39:23Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Ingevity to sell its APT business for up to $200 million and authorized a $500 million share buyback.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Ingevity to sell its APT business for up to $200 million and authorized a $500 million share buyback.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna",
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ingevity",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1964,55 +2014,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-156",
-      "headline": "Software vendor Tecsys agrees to $897-million private equity buyout as TSX software listings dwindle",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-software-vendor-tecsys-agrees-to-897-million-private-equity-buyout-as/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T02:00:37Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Tecsys agreed to an $897-million private equity buyout.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Tecsys agreed to an $897-million private equity buyout.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tecsys",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347348,9 +347349,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 135880,
-    "news_picked_today": 968,
-    "news_dropped_today": 11732
+    "news_seen_today": 137329,
+    "news_picked_today": 980,
+    "news_dropped_today": 11768
   },
   "book_momentum": {
     "live_count": 8,
