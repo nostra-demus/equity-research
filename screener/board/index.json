@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:20:54Z",
+  "generated_at": "2026-12-16T08:55:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -1881,6 +1881,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-367",
+      "headline": "[TSE]Decision on Delisting, etc.:LIVING HOUSE Co.,Ltd.",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/news/1021/20261216_18.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T08:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Tokyo Exchange announces decision to delist Living House Co., Ltd.; specific underlying reason (merger, acquisition, restructuring, bankruptcy, or exchange transfer) not disclosed in headline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Tokyo Exchange announces decision to delist Living House Co., Ltd.; specific underlying reason (merger, acquisition, restructuring, bankruptcy, or exchange transfer) not disclosed in headline.",
+      "region": "JP",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 52,
+      "rank_factors": {
+        "materiality": 52,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 18,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Living House Co., Ltd.",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-345",
       "headline": "FPR: Scheme Booklet Registered with ASIC [price-sensitive]",
       "headline_en": null,
@@ -1925,55 +1974,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-348",
-      "headline": "BMN: Strategic Earn-In Investment in Atha Basin Discovery Corp. [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BMN?key=2924-03175514-6A1360878",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T07:14:53Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Black Mountain Energy announced a strategic earn-in investment in Atha Basin Discovery Corp.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Black Mountain Energy announced a strategic earn-in investment in Atha Basin Discovery Corp.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Black Mountain Energy",
-          "ticker": "BMN",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348456,9 +348456,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 67888,
-    "news_picked_today": 609,
-    "news_dropped_today": 7507
+    "news_seen_today": 85478,
+    "news_picked_today": 610,
+    "news_dropped_today": 8082
   },
   "book_momentum": {
     "live_count": 8,
