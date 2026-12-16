@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T02:56:19Z",
+  "generated_at": "2026-12-16T02:59:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-188",
@@ -154,6 +154,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-206",
+      "headline": "TSMC to build $22 billion AI chip factory in Texas",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/world/tsmc-to-build-22-billion-ai-chip-factory-in-texas-20055255.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T02:56:27Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "TSMC is building a $22 billion AI chip factory in Texas, a major capital expenditure project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC is building a $22 billion AI chip factory in Texas, a major capital expenditure project.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-198",
       "headline": "Dyson wins US$122 million in damages against supplier of defective vacuum cleaner capacitors",
       "headline_en": null,
@@ -247,55 +296,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-203",
-      "headline": "TSMC to build $22 billion chip factory in Texas: governor",
-      "headline_en": null,
-      "url": "https://gulfnews.com/technology/tsmc-to-build-22-billion-chip-factory-in-texas-governor-1.500785377",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T02:29:40Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "TSMC is building a $22 billion chip factory in Texas, a major capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC is building a $22 billion chip factory in Texas, a major capacity expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TSMC",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348748,9 +348748,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1384,
-    "news_picked_today": 248,
-    "news_dropped_today": 1004
+    "news_seen_today": 1411,
+    "news_picked_today": 253,
+    "news_dropped_today": 1026
   },
   "book_momentum": {
     "live_count": 8,
