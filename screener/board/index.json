@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T10:49:43Z",
+  "generated_at": "2026-12-16T10:58:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -347,6 +347,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-418",
+      "headline": "BT’s £400m TalkTalk takeover cleared by government despite concerns by rivals",
+      "headline_en": null,
+      "url": "https://www.independent.co.uk/news/business/bt-talktalk-takeover-lisa-nandy-broadband-b3103595.html",
+      "source_name": "The Independent — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T08:55:33Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "BT confirmed acquisition of TalkTalk for £400m with UK government regulatory approval, a material telecom consolidation affecting capital structure, revenue footprint, and cost base.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BT confirmed acquisition of TalkTalk for £400m with UK government regulatory approval, a material telecom consolidation affecting capital structure, revenue footprint, and cost base.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BT Group plc",
+          "ticker": "BT.A",
+          "listing_country": "GB"
+        },
+        {
+          "name": "TalkTalk Group plc",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1905,99 +1959,51 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261216-376",
-      "headline": "GUOTAI JUNAN I (01788): Disclosure of Dealings under Rule 22 of the Takeovers Code",
+      "inbox_id": "INB-20261216-420",
+      "headline": "Suspension of Trading in Debentures of Jana Capital Limited",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600434.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261216-5/20261216-5.pdf",
+      "source_name": "BSE India — Notices (RSS)",
       "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T08:50:00Z",
+      "found_at": "2026-12-16T08:59:31Z",
       "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Rule 22 disclosure of dealings under Hong Kong Takeovers Code signals an active M&A transaction or concert-party dealing is underway.",
+      "prelim_note": "Suspension of trading in Jana Capital Limited's debentures is a confirmed distress signal affecting refinancing capacity and signalling material credit risk.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 99,
-      "triage_reason": "Rule 22 disclosure of dealings under Hong Kong Takeovers Code signals an active M&A transaction or concert-party dealing is underway.",
-      "region": "CN",
+      "triage_reason": "Suspension of trading in Jana Capital Limited's debentures is a confirmed distress signal affecting refinancing capacity and signalling material credit risk.",
+      "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 67,
+      "materiality_pre_score": 72,
       "rank_factors": {
-        "materiality": 67,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GUOTAI JUNAN I",
-          "ticker": "01788",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-179",
-      "headline": "ABX: IGP Grant Awarded for Hydrogen Fluoride Pilot Plant [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ABX?key=2924-03175398-2A1717291",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T02:16:22Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "ABX was awarded a grant for a hydrogen fluoride pilot plant, indicating progress on a specific capital project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "ABX was awarded a grant for a hydrogen fluoride pilot plant, indicating progress on a specific capital project.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
+        "materiality": 72,
         "source_tier": 8,
         "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "small"
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "capex"
+        "debt_credit",
+        "default_distress"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "ABX",
+          "name": "Jana Capital Limited",
           "ticker": null,
-          "listing_country": "AU"
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "small",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -304210,79 +304216,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-9048ab0ec675",
-      "idea_version": "IDEAV-fc5d8717976cec7f",
-      "idea_version_started_at": "2026-12-14T23:28:55Z",
-      "ticker": "ING",
-      "company": "Inghams Group",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company withdrew its financial guidance due to a significant disruption in poultry sales caused by a cyberattack on its major retail partner, Woolworths.",
-      "why_now": "The guidance withdrawal was announced on 2026-12-14.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2975a3b86244"
-      ],
-      "primary_source_event_id": "EVT-2975a3b86244",
-      "source_headlines": [
-        "Inghams Withdraws Guidance as Woolworths Hack Hits Poultry Sales"
-      ],
-      "source_headline": "Inghams Withdraws Guidance as Woolworths Hack Hits Poultry Sales",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-14/inghams-withdraws-guidance-as-woolworths-hack-hits-poultry-sales",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T22:53:11Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T23:28:55Z",
-      "updated_at": "2026-12-14T23:28:55Z",
-      "decay_at": "2026-12-16T10:53:11Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -307604,6 +307537,79 @@
       "surfaced_at": "2026-12-15T00:22:16Z",
       "updated_at": "2026-12-15T00:22:16Z",
       "decay_at": "2026-12-16T10:45:43Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-9048ab0ec675",
+      "idea_version": "IDEAV-fc5d8717976cec7f",
+      "idea_version_started_at": "2026-12-14T23:28:55Z",
+      "ticker": "ING",
+      "company": "Inghams Group",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company withdrew its financial guidance due to a significant disruption in poultry sales caused by a cyberattack on its major retail partner, Woolworths.",
+      "why_now": "The guidance withdrawal was announced on 2026-12-14.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-2975a3b86244"
+      ],
+      "primary_source_event_id": "EVT-2975a3b86244",
+      "source_headlines": [
+        "Inghams Withdraws Guidance as Woolworths Hack Hits Poultry Sales"
+      ],
+      "source_headline": "Inghams Withdraws Guidance as Woolworths Hack Hits Poultry Sales",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-14/inghams-withdraws-guidance-as-woolworths-hack-hits-poultry-sales",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T22:53:11Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T23:28:55Z",
+      "updated_at": "2026-12-14T23:28:55Z",
+      "decay_at": "2026-12-16T10:53:11Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311225,9 +311231,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 585,
+    "total_count": 586,
     "shown_count": 500,
-    "hidden_count": 85,
+    "hidden_count": 86,
     "side_counts": {
       "long": {
         "total_count": 297,
@@ -311235,9 +311241,9 @@
         "hidden_count": 47
       },
       "short": {
-        "total_count": 288,
+        "total_count": 289,
         "shown_count": 250,
-        "hidden_count": 38
+        "hidden_count": 39
       }
     },
     "retention": {
@@ -311256,6 +311262,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-9048ab0ec675",
+        "idea_version": "IDEAV-fc5d8717976cec7f",
+        "idea_version_started_at": "2026-12-14T23:28:55Z",
+        "ticker": "ING",
+        "company": "Inghams Group",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company withdrew its financial guidance due to a significant disruption in poultry sales caused by a cyberattack on its major retail partner, Woolworths.",
+        "why_now": "The guidance withdrawal was announced on 2026-12-14.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-2975a3b86244"
+        ],
+        "primary_source_event_id": "EVT-2975a3b86244",
+        "source_headlines": [
+          "Inghams Withdraws Guidance as Woolworths Hack Hits Poultry Sales"
+        ],
+        "source_headline": "Inghams Withdraws Guidance as Woolworths Hack Hits Poultry Sales",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-14/inghams-withdraws-guidance-as-woolworths-hack-hits-poultry-sales",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T22:53:11Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T23:28:55Z",
+        "updated_at": "2026-12-14T23:28:55Z",
+        "decay_at": "2026-12-16T10:53:11Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T10:53:11Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-39a2052bc383",
         "idea_version": "IDEAV-c8d2e0f7ae30c78e",
@@ -348377,85 +348459,12 @@
         "archived_at": "2026-11-30T00:36:41Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2d93368aeb39",
-        "idea_version": "IDEAV-5aa762719f2d6b61",
-        "idea_version_started_at": "2026-11-27T00:24:37Z",
-        "ticker": "WDS",
-        "company": "Woodside Energy Group",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "A new 20% domestic gas reservation scheme for Australia's largest exporters will likely force a diversion of high-margin LNG export volumes to the lower-priced domestic market, compressing margins.",
-        "why_now": "The policy passed with bipartisan support on November 27, 2026, removing previous political uncertainty and confirming the regulatory headwind.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 62,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 16,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "policy_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-8ffb3275eb19"
-        ],
-        "primary_source_event_id": "EVT-8ffb3275eb19",
-        "source_headlines": [
-          "Coalition teams up with Labor to pass 20% gas reservation scheme for Australia’s largest exporters"
-        ],
-        "source_headline": "Coalition teams up with Labor to pass 20% gas reservation scheme for Australia’s largest exporters",
-        "source_url": "https://www.theguardian.com/australia-news/2026/nov/26/coalition-to-team-up-with-labor-to-pass-20-gas-reservation-scheme-for-australias-largest-exporters",
-        "source_name": "The Guardian — World news",
-        "materiality_max": 81,
-        "newest_source_at": "2026-11-27T00:02:10Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T00:24:37Z",
-        "updated_at": "2026-11-27T00:24:37Z",
-        "decay_at": "2026-11-28T12:02:10Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T00:36:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3335,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348474,9 +348483,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 120130,
-    "news_picked_today": 753,
-    "news_dropped_today": 10627
+    "news_seen_today": 120950,
+    "news_picked_today": 760,
+    "news_dropped_today": 10740
   },
   "book_momentum": {
     "live_count": 8,
