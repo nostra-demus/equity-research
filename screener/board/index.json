@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:12:08Z",
+  "generated_at": "2026-12-16T16:23:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-644",
@@ -497,6 +497,55 @@
         },
         {
           "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-709",
+      "headline": "Samsung ups Texas investment to $133 billion, will build three more chip fabs",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/16/samsung-texas-chip-fab-expansion.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T15:20:25Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Samsung is increasing its Texas investment by $133 billion to construct three additional semiconductor fabrication plants.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung is increasing its Texas investment by $133 billion to construct three additional semiconductor fabrication plants.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
           "ticker": null,
           "listing_country": "KR"
         }
@@ -1963,56 +2012,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-411",
-      "headline": "Trimble Strikes $2.2 Billion in Asset Sales, Unveils $1.7 Billion Buyback",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/trimble-strikes-22-billion-asset-sales-unveils-17-billion-buyback",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T09:12:16Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Trimble announced $2.2 billion in asset sales and a $1.7 billion share buyback program.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Trimble announced $2.2 billion in asset sales and a $1.7 billion share buyback program.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Trimble",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -301580,77 +301579,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-64c294dd306d",
-      "idea_version": "IDEAV-c18807449f6da433",
-      "idea_version_started_at": "2026-12-15T04:41:06Z",
-      "ticker": "PETRONET.NS",
-      "company": "Petronet LNG",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Qatar Energy is slashing 2027 gas supplies to Petronet LNG due to ongoing force majeure conditions.",
-      "why_now": "The force majeure and supply cuts are current issues impacting future supply, reported on December 15, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "commodity_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-632fae013123"
-      ],
-      "primary_source_event_id": "EVT-632fae013123",
-      "source_headlines": [
-        "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption"
-      ],
-      "source_headline": "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/petronet-lng-shares-in-focus-as-qatar-energy-slashes-2027-gas-supplies-force-majeure-continues-amid-hormuz-disruption/articleshow/136746066.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T04:13:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T04:41:06Z",
-      "updated_at": "2026-12-15T04:41:06Z",
-      "decay_at": "2026-12-16T16:13:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e2efd7f33c94",
       "idea_version": "IDEAV-71251732e7d1b7a3",
       "idea_version_started_at": "2026-12-16T01:26:38Z",
@@ -304935,6 +304863,77 @@
       "surfaced_at": "2026-12-14T23:28:55Z",
       "updated_at": "2026-12-14T23:28:55Z",
       "decay_at": "2026-12-16T10:31:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-64c294dd306d",
+      "idea_version": "IDEAV-c18807449f6da433",
+      "idea_version_started_at": "2026-12-15T04:41:06Z",
+      "ticker": "PETRONET.NS",
+      "company": "Petronet LNG",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Qatar Energy is slashing 2027 gas supplies to Petronet LNG due to ongoing force majeure conditions.",
+      "why_now": "The force majeure and supply cuts are current issues impacting future supply, reported on December 15, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "commodity_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-632fae013123"
+      ],
+      "primary_source_event_id": "EVT-632fae013123",
+      "source_headlines": [
+        "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption"
+      ],
+      "source_headline": "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/petronet-lng-shares-in-focus-as-qatar-energy-slashes-2027-gas-supplies-force-majeure-continues-amid-hormuz-disruption/articleshow/136746066.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T04:13:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T04:41:06Z",
+      "updated_at": "2026-12-15T04:41:06Z",
+      "decay_at": "2026-12-16T16:13:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310245,9 +310244,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 582,
+    "total_count": 583,
     "shown_count": 500,
-    "hidden_count": 82,
+    "hidden_count": 83,
     "side_counts": {
       "long": {
         "total_count": 297,
@@ -310255,9 +310254,9 @@
         "hidden_count": 47
       },
       "short": {
-        "total_count": 285,
+        "total_count": 286,
         "shown_count": 250,
-        "hidden_count": 35
+        "hidden_count": 36
       }
     },
     "retention": {
@@ -310276,6 +310275,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-64c294dd306d",
+        "idea_version": "IDEAV-c18807449f6da433",
+        "idea_version_started_at": "2026-12-15T04:41:06Z",
+        "ticker": "PETRONET.NS",
+        "company": "Petronet LNG",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Qatar Energy is slashing 2027 gas supplies to Petronet LNG due to ongoing force majeure conditions.",
+        "why_now": "The force majeure and supply cuts are current issues impacting future supply, reported on December 15, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "commodity_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-632fae013123"
+        ],
+        "primary_source_event_id": "EVT-632fae013123",
+        "source_headlines": [
+          "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption"
+        ],
+        "source_headline": "Petronet LNG shares in focus as Qatar Energy slashes 2027 gas supplies, force majeure continues amid Hormuz disruption",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/petronet-lng-shares-in-focus-as-qatar-energy-slashes-2027-gas-supplies-force-majeure-continues-amid-hormuz-disruption/articleshow/136746066.cms",
+        "source_name": "The Economic Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T04:13:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T04:41:06Z",
+        "updated_at": "2026-12-15T04:41:06Z",
+        "decay_at": "2026-12-16T16:13:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T16:13:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-ab20af55a69b",
         "idea_version": "IDEAV-84177cb3fe29bc82",
@@ -347393,86 +347466,12 @@
         "archived_at": "2026-11-30T04:41:52Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-13769b7ed880",
-        "idea_version": "IDEAV-91be51c04946ec68",
-        "idea_version_started_at": "2026-11-27T04:13:47Z",
-        "ticker": "LGP",
-        "company": "Little Green Pharma",
-        "exchange": "ASX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has submitted agreed penalties to the court regarding TGA (Therapeutic Goods Administration) regulatory breaches, which will result in a direct cash outflow and potential reputational damage.",
-        "why_now": "The filing was released today, November 27, 2026, confirming the penalty submission.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-3c77495c74e4"
-        ],
-        "primary_source_event_id": "EVT-3c77495c74e4",
-        "source_headlines": [
-          "LGP: Agreed TGA penalties submitted for Court approval"
-        ],
-        "source_headline": "LGP: Agreed TGA penalties submitted for Court approval",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.LGP?key=2924-03167892-6A1357597",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-27T03:53:57Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T04:13:47Z",
-        "updated_at": "2026-11-27T04:13:47Z",
-        "decay_at": "2026-11-28T15:53:57Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T04:41:52Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3343,
-    "live_count": 48,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347491,9 +347490,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 205941,
-    "news_picked_today": 1403,
-    "news_dropped_today": 14585
+    "news_seen_today": 208463,
+    "news_picked_today": 1435,
+    "news_dropped_today": 14745
   },
   "book_momentum": {
     "live_count": 8,
