@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:40:38Z",
+  "generated_at": "2026-12-16T03:52:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-188",
@@ -149,6 +149,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-237",
+      "headline": "Sri Lanka Loses Lawsuit Bondholder Filed Over 2022 Debt Default",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/sri-lanka-loses-lawsuit-bondholder-filed-over-2022-debt-default",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T03:33:43Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Sri Lanka lost a lawsuit filed by bondholders regarding its 2022 sovereign debt default, impacting credit standing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Sri Lanka lost a lawsuit filed by bondholders regarding its 2022 sovereign debt default, impacting credit standing.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sri Lanka",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1918,56 +1967,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-003",
-      "headline": "China’s securities regulator launches probe into solar power tycoon Zhu Gongshan",
-      "headline_en": null,
-      "url": "https://www.scmp.com/business/china-business/article/3378216/chinas-securities-regulator-launches-probe-solar-power-tycoon-zhu-gongshan",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:00:37Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "The CSRC has launched a probe into the tycoon behind GCL Technology, creating significant regulatory and leadership risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The CSRC has launched a probe into the tycoon behind GCL Technology, creating significant regulatory and leadership risk.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "GCL Technology",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -301045,6 +301044,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-7a8375d4bc634f32",
+      "idea_version_started_at": "2026-12-16T03:51:28Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A deepening controversy involving the CEO is creating a significant governance discount and driving a massive $2.9 trillion market value contraction.",
+      "why_now": "The story is live as of December 16, 2026, with the market actively reacting to the deepening nature of the controversy.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1e2a4e339a4a"
+      ],
+      "primary_source_event_id": "EVT-1e2a4e339a4a",
+      "source_headlines": [
+        "Nvidia loses $2.9 trillion in market value as CEO controversy deepens"
+      ],
+      "source_headline": "Nvidia loses $2.9 trillion in market value as CEO controversy deepens",
+      "source_url": "https://www.thehindubusinessline.com/markets/stock-markets/nvidia-loses-29-trillion-in-market-value-as-ceo-controversy-deepens/article71820804.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T03:11:30Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-16T03:51:28Z",
+      "decay_at": "2026-12-17T15:11:30Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-41f871048ef0",
       "idea_version": "IDEAV-2ce77fe13c549950",
       "idea_version_started_at": "2026-12-16T02:32:06Z",
@@ -301249,76 +301318,6 @@
       "surfaced_at": "2026-12-15T15:27:47Z",
       "updated_at": "2026-12-15T23:56:32Z",
       "decay_at": "2026-12-17T10:58:02Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-de781dad4ec30b42",
-      "idea_version_started_at": "2026-12-15T18:17:02Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Halting shipments of AI chips to China removes a significant revenue stream and complicates the company's growth trajectory in a key geographic market.",
-      "why_now": "The report of the shipment halt emerged today, December 15, 2026, creating immediate uncertainty regarding near-term revenue targets.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ca5cab6b9daa"
-      ],
-      "primary_source_event_id": "EVT-ca5cab6b9daa",
-      "source_headlines": [
-        "Nvidia halts China shipments of AI chips that comply with US export rules, sources say"
-      ],
-      "source_headline": "Nvidia halts China shipments of AI chips that comply with US export rules, sources say",
-      "source_url": "https://www.khaleejtimes.com/business/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say",
-      "source_name": "Khaleej Times — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T14:21:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-15T18:17:02Z",
-      "decay_at": "2026-12-17T02:21:57Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304890,6 +304889,78 @@
       "surfaced_at": "2026-12-11T05:26:00Z",
       "updated_at": "2026-12-15T05:51:36Z",
       "decay_at": "2026-12-16T17:09:38Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-d38b8f11d860",
+      "idea_version": "IDEAV-04c1edbdc48ff225",
+      "idea_version_started_at": "2026-12-16T03:51:28Z",
+      "ticker": "MGH",
+      "company": "Maas Group Holdings",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company has formally rejected a $1.4 billion takeover bid on the grounds that it significantly undervalues the business, signaling potential for a higher revised offer.",
+      "why_now": "The rejection was reported on December 16, 2026, placing the stock in a live M&A valuation gap.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-24c11089cacd"
+      ],
+      "primary_source_event_id": "EVT-24c11089cacd",
+      "source_headlines": [
+        "ASX extends sell-off; Maas says $1.4b bid undervalues company"
+      ],
+      "source_headline": "ASX extends sell-off; Maas says $1.4b bid undervalues company",
+      "source_url": "https://www.afr.com/markets/equity-markets/asx-to-fall-dow-slides-as-investor-angst-persists-20261216-p61mr7?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-16T03:27:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T23:11:10Z",
+      "updated_at": "2026-12-16T03:51:28Z",
+      "decay_at": "2026-12-17T15:27:03Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -308817,79 +308888,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-d38b8f11d860",
-      "idea_version": "IDEAV-d36461443e9a4c17",
-      "idea_version_started_at": "2026-12-13T23:11:10Z",
-      "ticker": "MGH",
-      "company": "Maas Group Holdings",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has received a non-binding indicative offer as founder Wes Maas moves to buy back the company and take it private.",
-      "why_now": "The receipt of the offer was officially filed on the ASX on December 13, creating an immediate M&A floor and premium potential.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ef4ff7ee2917",
-        "EVT-395f059c017a"
-      ],
-      "primary_source_event_id": "EVT-ef4ff7ee2917",
-      "source_headlines": [
-        "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
-        "Woolworths takes $180m hit; Wes Maas bids to buy back company"
-      ],
-      "source_headline": "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MGH?key=2924-03174246-2A1716769",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T22:52:32Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T23:11:10Z",
-      "updated_at": "2026-12-13T23:11:10Z",
-      "decay_at": "2026-12-15T10:52:32Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-23cddb317624",
       "idea_version": "IDEAV-5a698bcdb6b8af8f",
       "idea_version_started_at": "2026-12-13T17:38:55Z",
@@ -311489,14 +311487,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 586,
+    "total_count": 585,
     "shown_count": 500,
-    "hidden_count": 86,
+    "hidden_count": 85,
     "side_counts": {
       "long": {
-        "total_count": 301,
+        "total_count": 300,
         "shown_count": 250,
-        "hidden_count": 51
+        "hidden_count": 50
       },
       "short": {
         "total_count": 285,
@@ -314210,82 +314208,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-15T11:04:20Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d38b8f11d860",
-        "idea_version": "IDEAV-d36461443e9a4c17",
-        "idea_version_started_at": "2026-12-13T23:11:10Z",
-        "ticker": "MGH",
-        "company": "Maas Group Holdings",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company has received a non-binding indicative offer as founder Wes Maas moves to buy back the company and take it private.",
-        "why_now": "The receipt of the offer was officially filed on the ASX on December 13, creating an immediate M&A floor and premium potential.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ef4ff7ee2917",
-          "EVT-395f059c017a"
-        ],
-        "primary_source_event_id": "EVT-ef4ff7ee2917",
-        "source_headlines": [
-          "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
-          "Woolworths takes $180m hit; Wes Maas bids to buy back company"
-        ],
-        "source_headline": "MGH: Receipt of Non-Binding Indicative Offer [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MGH?key=2924-03174246-2A1716769",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-13T22:52:32Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T23:11:10Z",
-        "updated_at": "2026-12-13T23:11:10Z",
-        "decay_at": "2026-12-15T10:52:32Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-15T10:52:32Z",
         "archive_reason": "expired",
         "audit_only": true
       },
@@ -344334,6 +344256,80 @@
         "audit_only": true
       },
       {
+        "idea_id": "IDEA-b22c0b2f89f6",
+        "idea_version": "IDEAV-38ca9e4a02926f3f",
+        "idea_version_started_at": "2026-12-01T04:29:51Z",
+        "ticker": "AKA",
+        "company": "Auric Mining",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The discovery of record high-grade gold at the Irvine project significantly improves the resource quality and potential project economics.",
+        "why_now": "The announcement was made on 2026-11-30, providing a fresh catalyst for re-rating.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 18,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-e4565d5bb0eb"
+        ],
+        "primary_source_event_id": "EVT-e4565d5bb0eb",
+        "source_headlines": [
+          "AKA: Record High-Grade Gold at Irvine [price-sensitive]"
+        ],
+        "source_headline": "AKA: Record High-Grade Gold at Irvine [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AKA?key=2924-03169117-3A707902",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 88,
+        "newest_source_at": "2026-11-30T21:24:58Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-01T04:29:51Z",
+        "updated_at": "2026-12-01T04:29:51Z",
+        "decay_at": "2026-12-02T09:24:58Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-03T21:48:04Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
+      },
+      {
         "idea_id": "IDEA-65b6b76d0ad6",
         "idea_version": "IDEAV-cdd97e3de1171604",
         "idea_version_started_at": "2026-12-01T04:29:51Z",
@@ -348730,7 +348726,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3328,
-    "live_count": 62,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348749,9 +348745,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1599,
-    "news_picked_today": 318,
-    "news_dropped_today": 1149
+    "news_seen_today": 1642,
+    "news_picked_today": 331,
+    "news_dropped_today": 1179
   },
   "book_momentum": {
     "live_count": 8,
