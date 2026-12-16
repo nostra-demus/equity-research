@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:25:02Z",
+  "generated_at": "2026-12-16T07:30:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -198,6 +198,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-326",
+      "headline": "Philippine Billionaire Manuel Villar’s Vista Land Pays Bond At 11th Hour, Averts Default",
+      "headline_en": null,
+      "url": "https://www.forbes.com/sites/iansayson/2026/12/16/philippine-billionaire-manuel-villars-vista-land-pays-bond-at-11th-hour-averts-default/",
+      "source_name": "Forbes",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T06:39:56Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Vista Land averted a default by paying a bond at the last minute.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Vista Land averted a default by paying a bond at the last minute.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vista Land",
+          "ticker": null,
+          "listing_country": "PH"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1930,49 +1979,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-318",
-      "headline": "Government to propose mandatory £150 fee on all households to fund BBC",
-      "headline_en": null,
-      "url": "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o?at_medium=RSS&at_campaign=rss",
-      "source_name": "BBC News — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T05:59:53Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "A mandatory £150 fee on all households to fund the BBC represents a significant new regulatory burden and potential cost increase for consumers, impacting the media funding landscape.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "A mandatory £150 fee on all households to fund the BBC represents a significant new regulatory burden and potential cost increase for consumers, impacting the media funding landscape.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348456,9 +348462,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 46659,
-    "news_picked_today": 546,
-    "news_dropped_today": 5122
+    "news_seen_today": 52721,
+    "news_picked_today": 552,
+    "news_dropped_today": 5356
   },
   "book_momentum": {
     "live_count": 8,
