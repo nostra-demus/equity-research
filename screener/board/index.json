@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T20:07:53Z",
+  "generated_at": "2026-12-16T20:17:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-920",
@@ -654,6 +654,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-1074",
+      "headline": "Investor Alert: Rocket Lab's $8 Billion Acquisition of Iridium Communications Just Received FCC Approval",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/investor-alert-rocket-labs-8-billion-acquisition-iridium-communications-just-received-fcc",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T19:25:01Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Rocket Lab received FCC approval for its $8 billion acquisition of Iridium Communications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rocket Lab received FCC approval for its $8 billion acquisition of Iridium Communications.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rocket Lab",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Iridium Communications",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-1061",
       "headline": "+++ Iran-Krieg +++: Tanker nach Beschuss vor Dschibuti gesunken – Vier weitere Schiffe in Straße von Hormus in Brand",
       "headline_en": "+++ Iran War +++: Tanker sunk after shelling off Djibouti - Four other ships on fire in the Strait of Hormuz",
@@ -796,60 +850,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-993",
-      "headline": "Investor Alert: Rocket Lab's $8 Billion Acquisition of Iridium Communications Just Received FCC Approval",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/16/investor-alert-rocket-lab-s-usd8-billion-acquisition-of-iridium-communications-just-received-fcc-approval/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T19:05:01Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Rocket Lab received FCC approval for its $8 billion acquisition of Iridium Communications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rocket Lab received FCC approval for its $8 billion acquisition of Iridium Communications.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rocket Lab",
-          "ticker": "RKLB",
-          "listing_country": "US"
-        },
-        {
-          "name": "Iridium Communications",
-          "ticker": "IRDM",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347344,9 +347344,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 234835,
-    "news_picked_today": 2162,
-    "news_dropped_today": 17312
+    "news_seen_today": 235127,
+    "news_picked_today": 2169,
+    "news_dropped_today": 17497
   },
   "book_momentum": {
     "live_count": 8,
