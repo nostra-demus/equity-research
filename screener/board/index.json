@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:51:55Z",
+  "generated_at": "2026-12-16T17:55:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-644",
@@ -453,6 +453,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-886",
+      "headline": "Samsung Raises U.S. Semiconductor Investment Plans to $133 Billion",
+      "headline_en": null,
+      "url": "https://www.wsj.com/tech/samsung-raises-u-s-semiconductor-investment-plans-to-133-billion-30703090?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T17:34:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Major $133 billion semiconductor investment announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Major $133 billion semiconductor investment announcement.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-895",
+      "headline": "Imperial Brands receives new £28.5bn takeover offer",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/2e267d3d-3db7-41cc-80b6-24e12e50a836?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T17:32:24Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "New £28.5 billion takeover offer received.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "New £28.5 billion takeover offer received.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-822",
       "headline": "Renesas signs $525m agreement to acquire Japanese chip fab from Sharp",
       "headline_en": null,
@@ -500,55 +598,6 @@
           "name": "Sharp",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-820",
-      "headline": "Imperial Brands gets fresh £28.5bn takeover offer",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/2e267d3d-3db7-41cc-80b6-24e12e50a836?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T16:55:08Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Receipt of a £28.5bn takeover offer is a major M&A event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Receipt of a £28.5bn takeover offer is a major M&A event.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -1984,55 +2033,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-565",
-      "headline": "Tecom Group plans $272m expansion at Dubai Science Park",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/real-estate/tecom-group-plans-272m-expansion-at-dubai-science-park",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T12:51:51Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Tecom Group announced a $272 million expansion project at Dubai Science Park.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Tecom Group announced a $272 million expansion project at Dubai Science Park.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tecom Group",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303326,78 +303326,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-84d3d160ac55",
-      "idea_version": "IDEAV-b9e3b4b0a7f573cf",
-      "idea_version_started_at": "2026-12-15T10:51:27Z",
-      "ticker": "INA",
-      "company": "Ingenia Communities Group",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Ingenia is acquiring Peet in a deal valued at nearly $1 billion, which consolidates their position in the Australian residential development market.",
-      "why_now": "The acquisition was announced on 2026-12-15.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a0cadb6cda4a"
-      ],
-      "primary_source_event_id": "EVT-a0cadb6cda4a",
-      "source_headlines": [
-        "Housing provider Ingenia to take over developer Peet in near-$1b deal"
-      ],
-      "source_headline": "Housing provider Ingenia to take over developer Peet in near-$1b deal",
-      "source_url": "https://www.afr.com/property/commercial/housing-provider-ingenia-to-take-over-developer-peet-in-near-1b-deal-20261215-p61mol?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T05:54:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T10:51:27Z",
-      "updated_at": "2026-12-15T10:51:27Z",
-      "decay_at": "2026-12-16T17:54:57Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-73157536d902",
       "idea_version": "IDEAV-cb6e5077c31e7c31",
       "idea_version_started_at": "2026-12-15T08:03:45Z",
@@ -306501,6 +306429,78 @@
       "surfaced_at": "2026-12-15T01:18:33Z",
       "updated_at": "2026-12-15T01:18:33Z",
       "decay_at": "2026-12-16T12:39:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-84d3d160ac55",
+      "idea_version": "IDEAV-b9e3b4b0a7f573cf",
+      "idea_version_started_at": "2026-12-15T10:51:27Z",
+      "ticker": "INA",
+      "company": "Ingenia Communities Group",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Ingenia is acquiring Peet in a deal valued at nearly $1 billion, which consolidates their position in the Australian residential development market.",
+      "why_now": "The acquisition was announced on 2026-12-15.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a0cadb6cda4a"
+      ],
+      "primary_source_event_id": "EVT-a0cadb6cda4a",
+      "source_headlines": [
+        "Housing provider Ingenia to take over developer Peet in near-$1b deal"
+      ],
+      "source_headline": "Housing provider Ingenia to take over developer Peet in near-$1b deal",
+      "source_url": "https://www.afr.com/property/commercial/housing-provider-ingenia-to-take-over-developer-peet-in-near-1b-deal-20261215-p61mol?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T05:54:57Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T10:51:27Z",
+      "updated_at": "2026-12-15T10:51:27Z",
+      "decay_at": "2026-12-16T17:54:57Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310265,14 +310265,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 589,
+    "total_count": 590,
     "shown_count": 500,
-    "hidden_count": 89,
+    "hidden_count": 90,
     "side_counts": {
       "long": {
-        "total_count": 301,
+        "total_count": 302,
         "shown_count": 250,
-        "hidden_count": 51
+        "hidden_count": 52
       },
       "short": {
         "total_count": 288,
@@ -310296,6 +310296,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-84d3d160ac55",
+        "idea_version": "IDEAV-b9e3b4b0a7f573cf",
+        "idea_version_started_at": "2026-12-15T10:51:27Z",
+        "ticker": "INA",
+        "company": "Ingenia Communities Group",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Ingenia is acquiring Peet in a deal valued at nearly $1 billion, which consolidates their position in the Australian residential development market.",
+        "why_now": "The acquisition was announced on 2026-12-15.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a0cadb6cda4a"
+        ],
+        "primary_source_event_id": "EVT-a0cadb6cda4a",
+        "source_headlines": [
+          "Housing provider Ingenia to take over developer Peet in near-$1b deal"
+        ],
+        "source_headline": "Housing provider Ingenia to take over developer Peet in near-$1b deal",
+        "source_url": "https://www.afr.com/property/commercial/housing-provider-ingenia-to-take-over-developer-peet-in-near-1b-deal-20261215-p61mol?ref=rss&utm_medium=rss&utm_source=rss_feed",
+        "source_name": "Australian Financial Review",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T05:54:57Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T10:51:27Z",
+        "updated_at": "2026-12-15T10:51:27Z",
+        "decay_at": "2026-12-16T17:54:57Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T17:54:57Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-67a9303367b0",
         "idea_version": "IDEAV-ab431bca2ce54fca",
@@ -343247,79 +343322,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8df21e6ff20c",
-        "idea_version": "IDEAV-84085047f5e1a572",
-        "idea_version_started_at": "2026-12-01T19:35:14Z",
-        "ticker": "MTX",
-        "company": "Minerals Technologies Inc.",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of Clariant's Adsorbents business for $956.5 million significantly expands the company's footprint in high-growth purification and functional additives markets, likely driving long-term margin accretion.",
-        "why_now": "The definitive purchase agreement was announced on 2026-12-01, creating an immediate catalyst for re-rating as the market digests the deal's synergy potential.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9913921e50e0"
-        ],
-        "primary_source_event_id": "EVT-9913921e50e0",
-        "source_headlines": [
-          "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000"
-        ],
-        "source_headline": "Minerals Technologies Inc. Enters Into Purchase Agreement to Acquire Clariant's Adsorbents Business for $956,500,000",
-        "source_url": "https://www.nasdaq.com/articles/minerals-technologies-inc-enters-purchase-agreement-acquire-clariants-adsorbents-business",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-01T18:58:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-30T11:56:52Z",
-        "updated_at": "2026-12-01T19:35:14Z",
-        "decay_at": "2026-12-03T06:58:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T19:24:13Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-70d5716d01ea",
         "idea_version": "IDEAV-aeecbdda8261ed17",
         "idea_version_started_at": "2026-12-03T03:49:29Z",
@@ -347480,7 +347482,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3343,
-    "live_count": 41,
+    "live_count": 40,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347499,9 +347501,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 221840,
-    "news_picked_today": 1748,
-    "news_dropped_today": 15752
+    "news_seen_today": 222736,
+    "news_picked_today": 1765,
+    "news_dropped_today": 15759
   },
   "book_momentum": {
     "live_count": 8,
