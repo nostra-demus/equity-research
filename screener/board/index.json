@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:27:30Z",
+  "generated_at": "2026-12-16T19:31:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-920",
@@ -646,6 +646,55 @@
           "name": "Broadcom",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-999",
+      "headline": "TSMC to Build $22.6B Fab in Texas",
+      "headline_en": null,
+      "url": "https://www.eetimes.com/tsmc-to-build-22-6b-fab-in-texas/",
+      "source_name": "EE Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T18:37:46Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "TSMC is announcing a major $22.6 billion capital expenditure for a new fabrication plant in Texas.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC is announcing a major $22.6 billion capital expenditure for a new fabrication plant in Texas.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "TW"
         }
       ],
       "size_bucket": "mega",
@@ -1959,61 +2008,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-682",
-      "headline": "Micron Lands $8.5 Billion Deal With Apple a Day Before Earnings. Is the Stock a Buy?",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/micron-lands-85-billion-deal-apple-day-earnings-stock-buy",
-      "source_name": "Nasdaq.com (per-symbol RSS)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T14:57:04Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Micron secured an $8.5 billion deal with Apple, representing a major commercial win and revenue driver.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Micron secured an $8.5 billion deal with Apple, representing a major commercial win and revenue driver.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron Technology",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Apple",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347343,9 +347337,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 232696,
-    "news_picked_today": 2034,
-    "news_dropped_today": 16834
+    "news_seen_today": 233045,
+    "news_picked_today": 2037,
+    "news_dropped_today": 16879
   },
   "book_momentum": {
     "live_count": 8,
