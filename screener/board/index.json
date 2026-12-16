@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T00:52:06Z",
+  "generated_at": "2026-12-16T00:56:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-043",
@@ -701,6 +701,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-070",
+      "headline": "Ares Capital Corporation Completes Approximately $878.8 Million Term Debt Securitization",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ares-capital-corporation-completes-approximately-8788-million-term-debt-securitization",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:29:29Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Ares Capital completed an $878.8 million term debt securitization.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Ares Capital completed an $878.8 million term debt securitization.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ares Capital Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-014",
       "headline": "Radiant World executive admits fabricating e-mails from Glencore",
       "headline_en": null,
@@ -1039,6 +1088,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-068",
+      "headline": "Gelteq Limited Received Nasdaq Deficiency Notice Regarding Continued Listing Requirement",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/gelteq-limited-received-nasdaq-deficiency-notice-regarding-continued-listing-requirement",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:29:39Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Gelteq received a Nasdaq deficiency notice regarding continued listing requirements.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Gelteq received a Nasdaq deficiency notice regarding continued listing requirements.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gelteq Limited",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-046",
       "headline": "Former Spanish interior minister sentenced to 12 years in corruption case",
       "headline_en": null,
@@ -1076,6 +1174,55 @@
       ],
       "issuer_linkage": "primary",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-075",
+      "headline": "한전KPS, 체코 신규원전 시운전정비 계약 체결",
+      "headline_en": "KEPCO KPS signs commissioning and maintenance contract for new Czech nuclear power plant",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283840",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:22:38Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "KEPCO KPS signed a commissioning and maintenance contract for a new nuclear power plant in the Czech Republic.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "KEPCO KPS signed a commissioning and maintenance contract for a new nuclear power plant in the Czech Republic.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KEPCO KPS",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1175,6 +1322,92 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-071",
+      "headline": "FDA approves blood test that can look for cancer in healthy people",
+      "headline_en": null,
+      "url": "https://www.cbsnews.com/news/fda-approves-grail-galleri-cancer-blood-test/",
+      "source_name": "CBS MoneyWatch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:46:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "FDA approval of a cancer-screening blood test for healthy individuals is a significant regulatory milestone for the diagnostics sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "FDA approval of a cancer-screening blood test for healthy individuals is a significant regulatory milestone for the diagnostics sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-066",
+      "headline": "UK sanctions four South Sudan officials for 'atrocities'",
+      "headline_en": null,
+      "url": "https://www.newarab.com/news/uk-sanctions-four-south-sudan-officials-atrocities",
+      "source_name": "The New Arab",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:45:26Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "The UK government imposed sanctions on four South Sudan officials for human rights violations, increasing geopolitical and operational risk in the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The UK government imposed sanctions on four South Sudan officials for human rights violations, increasing geopolitical and operational risk in the region.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1703,247 +1936,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-017",
-      "headline": "New Hacks Hit Australia as Woolworths Crisis Enters Week Two",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-15/fresh-hacks-hit-australia-as-woolworths-crisis-enters-week-two",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-15T22:43:57Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Woolworths is facing a crisis entering its second week due to ongoing cyberattacks in Australia.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 71,
-      "triage_reason": "Woolworths is facing a crisis entering its second week due to ongoing cyberattacks in Australia.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "cybersecurity",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Woolworths",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-053",
-      "headline": "Cash cow? Halter’s smart collars now have it valued at $5.3B",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/12/15/cash-cow-halters-smart-collars-now-have-it-valued-at-5-3b/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:28:40Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Halter reaches a $5.3B valuation for its smart collar technology.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Halter reaches a $5.3B valuation for its smart collar technology.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Halter",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-010",
-      "headline": "Opus Bloom Capital and Tecogen Announce Strategic Partnership to Deploy $150 Million for AI Infrastructure | TGEN Stock News",
-      "headline_en": null,
-      "url": "https://www.stocktitan.net/news/TGEN/opus-bloom-capital-and-tecogen-announce-strategic-partnership-to-tapz695qejmz.html",
-      "source_name": "Stock Titan — Latest News",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-16T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Opus Bloom Capital and Tecogen announced a $150 million partnership for AI infrastructure deployment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "Opus Bloom Capital and Tecogen announced a $150 million partnership for AI infrastructure deployment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna",
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tecogen",
-          "ticker": "TGEN",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-026",
-      "headline": "BEN: Dividend/Distribution - BENPH",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BEN?key=2924-03175339-3A709146",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T00:18:41Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Routine dividend declaration for Bendigo and Adelaide Bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "Routine dividend declaration for Bendigo and Adelaide Bank.",
-      "region": "OTHER",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bendigo and Adelaide Bank",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-060",
-      "headline": "Trump OKs smog plans Biden deemed insufficient",
-      "headline_en": null,
-      "url": "https://thehill.com/newsletters/energy-environment/6283659-trump-oks-smog-plans-biden-deemed-insufficient/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:26:18Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "The administration's approval of smog plans previously deemed insufficient by the prior administration shifts regulatory risk for industrial sectors.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 66,
-      "triage_reason": "The administration's approval of smog plans previously deemed insufficient by the prior administration shifts regulatory risk for industrial sectors.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -302073,76 +302065,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e15bff674d10",
-      "idea_version": "IDEAV-049ee854c9986df4",
-      "idea_version_started_at": "2026-12-14T15:48:29Z",
-      "ticker": "WULF",
-      "company": "TeraWulf",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A $5.25 billion debt offering is highly dilutive and significantly increases the company's leverage profile, raising concerns about long-term capital structure sustainability.",
-      "why_now": "The announcement of the private offering occurred on December 14, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-cdf409eeaffd"
-      ],
-      "primary_source_event_id": "EVT-cdf409eeaffd",
-      "source_headlines": [
-        "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes"
-      ],
-      "source_headline": "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes",
-      "source_url": "https://www.nasdaq.com/articles/terawulf-subsidiary-plans-implement-525-bln-private-offering-senior-secured-notes",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T12:55:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T15:48:29Z",
-      "updated_at": "2026-12-14T15:48:29Z",
-      "decay_at": "2026-12-16T00:55:34Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-3ca8f8fe21a8",
       "idea_version": "IDEAV-f12dfe5cd91dda8c",
       "idea_version_started_at": "2026-12-15T01:45:23Z",
@@ -305570,6 +305492,76 @@
       "surfaced_at": "2026-12-14T15:48:29Z",
       "updated_at": "2026-12-14T15:48:29Z",
       "decay_at": "2026-12-15T23:40:26Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-e15bff674d10",
+      "idea_version": "IDEAV-049ee854c9986df4",
+      "idea_version_started_at": "2026-12-14T15:48:29Z",
+      "ticker": "WULF",
+      "company": "TeraWulf",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A $5.25 billion debt offering is highly dilutive and significantly increases the company's leverage profile, raising concerns about long-term capital structure sustainability.",
+      "why_now": "The announcement of the private offering occurred on December 14, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-cdf409eeaffd"
+      ],
+      "primary_source_event_id": "EVT-cdf409eeaffd",
+      "source_headlines": [
+        "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes"
+      ],
+      "source_headline": "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes",
+      "source_url": "https://www.nasdaq.com/articles/terawulf-subsidiary-plans-implement-525-bln-private-offering-senior-secured-notes",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-14T12:55:34Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T15:48:29Z",
+      "updated_at": "2026-12-14T15:48:29Z",
+      "decay_at": "2026-12-16T00:55:34Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311247,9 +311239,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 589,
+    "total_count": 590,
     "shown_count": 500,
-    "hidden_count": 89,
+    "hidden_count": 90,
     "side_counts": {
       "long": {
         "total_count": 304,
@@ -311257,9 +311249,9 @@
         "hidden_count": 54
       },
       "short": {
-        "total_count": 285,
+        "total_count": 286,
         "shown_count": 250,
-        "hidden_count": 35
+        "hidden_count": 36
       }
     },
     "retention": {
@@ -311278,6 +311270,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e15bff674d10",
+        "idea_version": "IDEAV-049ee854c9986df4",
+        "idea_version_started_at": "2026-12-14T15:48:29Z",
+        "ticker": "WULF",
+        "company": "TeraWulf",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A $5.25 billion debt offering is highly dilutive and significantly increases the company's leverage profile, raising concerns about long-term capital structure sustainability.",
+        "why_now": "The announcement of the private offering occurred on December 14, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-cdf409eeaffd"
+        ],
+        "primary_source_event_id": "EVT-cdf409eeaffd",
+        "source_headlines": [
+          "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes"
+        ],
+        "source_headline": "TeraWulf Subsidiary Plans To Implement $5.25 Bln Private Offering Of Senior Secured Notes",
+        "source_url": "https://www.nasdaq.com/articles/terawulf-subsidiary-plans-implement-525-bln-private-offering-senior-secured-notes",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-14T12:55:34Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T15:48:29Z",
+        "updated_at": "2026-12-14T15:48:29Z",
+        "decay_at": "2026-12-16T00:55:34Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T00:55:34Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-083c9caae543",
         "idea_version": "IDEAV-8466d8ec626cd7b5",
@@ -348416,86 +348481,12 @@
         "archived_at": "2026-11-29T09:52:15Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-bd8777bb8494",
-        "idea_version": "IDEAV-2d860bc3cef5a617",
-        "idea_version_started_at": "2026-11-26T17:04:53Z",
-        "ticker": "01315",
-        "company": "Green Economy",
-        "exchange": "HKEX",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company issued a profit warning, indicating a material deterioration in earnings performance that typically precedes further downward revisions.",
-        "why_now": "The profit warning was filed on 2026-11-26.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f2c59203daa4"
-        ],
-        "primary_source_event_id": "EVT-f2c59203daa4",
-        "source_headlines": [
-          "GREEN ECONOMY (01315): Profit Warning"
-        ],
-        "source_headline": "GREEN ECONOMY (01315): Profit Warning",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1126/2026112600598.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-26T09:15:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-26T17:04:53Z",
-        "updated_at": "2026-11-26T17:04:53Z",
-        "decay_at": "2026-11-27T21:15:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-29T09:36:14Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3319,
-    "live_count": 56,
+    "live_count": 55,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348514,9 +348505,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 515,
-    "news_picked_today": 68,
-    "news_dropped_today": 346
+    "news_seen_today": 569,
+    "news_picked_today": 80,
+    "news_dropped_today": 388
   },
   "book_momentum": {
     "live_count": 8,
