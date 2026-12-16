@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T15:40:37Z",
+  "generated_at": "2026-12-16T15:49:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-644",
@@ -615,6 +615,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-655",
+      "headline": "Jabil Boosts FY27 Outlook As Q1 Profit Surges; Shares Spike 19%",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/jabil-boosts-fy27-outlook-q1-profit-surges-shares-spike-19",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T14:20:42Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Jabil reported a profit surge and raised its FY27 outlook, driving a 19% share price increase.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Jabil reported a profit surge and raised its FY27 outlook, driving a 19% share price increase.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Jabil",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-619",
       "headline": "Jabil Inc. Reports First Quarter Results and Raises Fiscal 2027 Outlook",
       "headline_en": null,
@@ -764,6 +814,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-668",
+      "headline": "Progressive Reports 38% Decline In November Net Income",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/progressive-reports-38-decline-november-net-income",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T13:37:23Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Company reported a significant 38% decline in net income for November.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company reported a significant 38% decline in net income for November.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Progressive",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-562",
       "headline": "TSMC Picks Texas’s Brazos County for Its Next $22.6 Billion Chip Campus",
       "headline_en": null,
@@ -808,55 +907,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-561",
-      "headline": "Jabil Boosts FY27 Outlook; Stock Surges 13.3% - Update",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/jabil-boosts-fy27-outlook-stock-surges-133-update",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T13:18:59Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Jabil raised its FY27 outlook, resulting in a 13.3% stock price increase.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Jabil raised its FY27 outlook, resulting in a 13.3% stock price increase.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jabil",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -960,6 +1010,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-659",
+      "headline": "Tata Motors to invest ₹4,000 crore in new Sanand manufacturing unit",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/tata-motors-to-invest-4000-crore-in-new-sanand-manufacturing-unit/article71822093.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T12:52:25Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Tata Motors announced a major ₹4,000 crore investment in a new manufacturing unit.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tata Motors announced a major ₹4,000 crore investment in a new manufacturing unit.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Motors",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1899,109 +1998,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-418",
-      "headline": "BT’s £400m TalkTalk takeover cleared by government despite concerns by rivals",
-      "headline_en": null,
-      "url": "https://www.independent.co.uk/news/business/bt-talktalk-takeover-lisa-nandy-broadband-b3103595.html",
-      "source_name": "The Independent — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T08:55:33Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "BT confirmed acquisition of TalkTalk for £400m with UK government regulatory approval, a material telecom consolidation affecting capital structure, revenue footprint, and cost base.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BT confirmed acquisition of TalkTalk for £400m with UK government regulatory approval, a material telecom consolidation affecting capital structure, revenue footprint, and cost base.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BT Group plc",
-          "ticker": "BT.A",
-          "listing_country": "GB"
-        },
-        {
-          "name": "TalkTalk Group plc",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-387",
-      "headline": "Bayer Partners With China’s Ribo in Up to $1 Billion Deal for Heart Drugs",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/biotech/bayer-partners-with-chinas-ribo-in-up-to-1-billion-deal-for-heart-drugs-b8a6f373?mod=rss_Technology",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T08:46:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Bayer enters a partnership deal worth up to $1 billion with Ribo for heart drugs.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Bayer enters a partnership deal worth up to $1 billion with Ribo for heart drugs.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bayer",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347486,9 +347482,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 199532,
-    "news_picked_today": 1338,
-    "news_dropped_today": 14170
+    "news_seen_today": 201222,
+    "news_picked_today": 1364,
+    "news_dropped_today": 14264
   },
   "book_momentum": {
     "live_count": 8,
