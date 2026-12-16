@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T03:13:39Z",
+  "generated_at": "2026-12-16T03:25:00Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-188",
@@ -149,6 +149,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-215",
+      "headline": "Nvidia loses $2.9 trillion in market value as CEO controversy deepens",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/markets/stock-markets/nvidia-loses-29-trillion-in-market-value-as-ceo-controversy-deepens/article71820804.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T03:11:30Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Nvidia lost $2.9 trillion in market value amid ongoing CEO controversy, signaling significant investor concern.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nvidia lost $2.9 trillion in market value amid ongoing CEO controversy, signaling significant investor concern.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1919,55 +1968,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-197",
-      "headline": "Canada blocks Chinese deal for Argentina lithium mine after review",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/business/materials/canada-blocks-chinese-deal-for-argentina-lithium-mine-after-review",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T02:43:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Canada blocks Chinese acquisition of an Argentine lithium mine on national security grounds.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 90,
-      "triage_reason": "Canada blocks Chinese acquisition of an Argentine lithium mine on national security grounds.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lithium mine",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348819,9 +348819,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1480,
-    "news_picked_today": 276,
-    "news_dropped_today": 1072
+    "news_seen_today": 1512,
+    "news_picked_today": 285,
+    "news_dropped_today": 1095
   },
   "book_momentum": {
     "live_count": 8,
