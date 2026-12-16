@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T09:07:08Z",
+  "generated_at": "2026-12-16T09:17:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -1652,6 +1652,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-376",
+      "headline": "GUOTAI JUNAN I (01788): Disclosure of Dealings under Rule 22 of the Takeovers Code",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600434.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T08:50:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Rule 22 disclosure of dealings under Hong Kong Takeovers Code signals an active M&A transaction or concert-party dealing is underway.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Rule 22 disclosure of dealings under Hong Kong Takeovers Code signals an active M&A transaction or concert-party dealing is underway.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 67,
+      "rank_factors": {
+        "materiality": 67,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GUOTAI JUNAN I",
+          "ticker": "01788",
+          "listing_country": "HK"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-179",
       "headline": "ABX: IGP Grant Awarded for Hydrogen Fluoride Pilot Plant [price-sensitive]",
       "headline_en": null,
@@ -1945,49 +1994,6 @@
           "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-248",
-      "headline": "Chinakuri Mine Blast: Death Toll Rises To 18, Around 40 Feared Trapped As Rescue Operations Continue",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/india/chinakuri-mine-blast-death-toll-rises-to-8-around-50-feared-trapped-as-rescue-operations-continue",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T03:44:52Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "A major mine disaster with 18 confirmed deaths and 40 trapped workers indicates a severe operational and safety failure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "A major mine disaster with 18 confirmed deaths and 40 trapped workers indicates a severe operational and safety failure.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -348471,9 +348477,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93570,
-    "news_picked_today": 622,
-    "news_dropped_today": 8142
+    "news_seen_today": 96254,
+    "news_picked_today": 624,
+    "news_dropped_today": 8500
   },
   "book_momentum": {
     "live_count": 8,
