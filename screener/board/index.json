@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T04:03:44Z",
+  "generated_at": "2026-12-16T04:11:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-188",
@@ -146,6 +146,61 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-241",
+      "headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
+      "headline_en": null,
+      "url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
+      "source_name": "The Mainichi",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T04:00:08Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Renesas is acquiring a Sharp LCD plant for 85 billion yen to repurpose it for AI data center chip production.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Renesas is acquiring a Sharp LCD plant for 85 billion yen to repurpose it for AI data center chip production.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "RENESAS",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "SHARP",
+          "ticker": null,
+          "listing_country": "JP"
         }
       ],
       "size_bucket": "large",
@@ -1232,6 +1287,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-239",
+      "headline": "JBM HEALTHCARE (02161): UPDATE ON THE PROPOSED SPIN-OFF AND SEPARATE LISTING OF JPJ (TCM) LIMITED ON THE MAIN BOARD OF THE STOCK EXCHANGE LISTING OF AND COMMENCEMENT OF DEALINGS IN THE JPJ SHARES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600167.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-16T04:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "JBM Healthcare is proceeding with the spin-off and separate listing of its subsidiary JPJ (TCM) Limited.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "JBM Healthcare is proceeding with the spin-off and separate listing of its subsidiary JPJ (TCM) Limited.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JBM HEALTHCARE",
+          "ticker": "02161",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-077",
       "headline": "SCHEDULE 13D/A - ICAHN CARL C (0000921669) (Filed by)",
       "headline_en": null,
@@ -1867,104 +1971,6 @@
           "name": "MGH",
           "ticker": null,
           "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-008",
-      "headline": "POLY XVERSE IT (00209): INSIDE INFORMATION IN RELATION TO PRESERVATION NOTICES IN RESPECT OF CERTAIN ASSETS OF A SUBSIDIARY IN THE PRC",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600015.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-15T22:17:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Poly Xverse IT reported asset preservation notices against a subsidiary, indicating potential legal or liquidity issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Poly Xverse IT reported asset preservation notices against a subsidiary, indicating potential legal or liquidity issues.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Poly Xverse IT",
-          "ticker": "00209",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-001",
-      "headline": "PROSPER FUTURE (01259): PROPOSED CHANGE OF AUDITOR AND NOTICE OF EXTRAORDINARY GENERAL MEETING",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1216/2026121600005.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-15T22:03:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Change of auditor is a significant governance red flag for a listed company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Change of auditor is a significant governance red flag for a listed company.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Prosper Future",
-          "ticker": "01259",
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "small",
@@ -348745,9 +348751,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1951,
-    "news_picked_today": 342,
-    "news_dropped_today": 1477
+    "news_seen_today": 2004,
+    "news_picked_today": 349,
+    "news_dropped_today": 1523
   },
   "book_momentum": {
     "live_count": 8,
