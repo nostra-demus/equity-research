@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T10:22:22Z",
+  "generated_at": "2026-12-16T10:28:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -293,6 +293,61 @@
           "name": "Bayer",
           "ticker": null,
           "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-405",
+      "headline": "Bayer Signs Drug Accord With China’s Ribo for Up to €1 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/bayer-signs-drug-accord-with-china-s-ribo-for-up-to-1-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T08:16:31Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Bayer has signed a drug development accord with Ribo worth up to 1 billion euros, representing a significant commercial deal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bayer has signed a drug development accord with Ribo worth up to 1 billion euros, representing a significant commercial deal.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bayer",
+          "ticker": null,
+          "listing_country": "DE"
+        },
+        {
+          "name": "Ribo",
+          "ticker": null,
+          "listing_country": "CN"
         }
       ],
       "size_bucket": "large",
@@ -1946,49 +2001,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-194",
-      "headline": "Deadly Russian air strikes hit Kyiv amid prisoner exchange",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/16/deadly-russian-air-strikes-hit-kyiv-amid-prisoner-exchange?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-16T02:09:22Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Escalation of military conflict in Kyiv with deadly air strikes.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Escalation of military conflict in Kyiv with deadly air strikes.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348467,9 +348479,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 115974,
-    "news_picked_today": 669,
-    "news_dropped_today": 10231
+    "news_seen_today": 116902,
+    "news_picked_today": 714,
+    "news_dropped_today": 10354
   },
   "book_momentum": {
     "live_count": 8,
