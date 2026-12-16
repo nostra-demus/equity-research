@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:01:44Z",
+  "generated_at": "2026-12-16T01:05:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-043",
@@ -1235,6 +1235,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-081",
+      "headline": "Hanwha Ocean wins 1st midsized gas carrier order in 22 yrs",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261216003500320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:49:14Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Hanwha Ocean secured its first midsized gas carrier order in 22 years, a significant commercial win.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 83,
+      "triage_reason": "Hanwha Ocean secured its first midsized gas carrier order in 22 years, a significant commercial win.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hanwha Ocean",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-046",
       "headline": "Former Spanish interior minister sentenced to 12 years in corruption case",
       "headline_en": null,
@@ -1887,55 +1936,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-042",
-      "headline": "SCHEDULE 13D/A - OPAL Fuels Inc. (0001842279) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1842279/000121390026129834/0001213900-26-129834-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-16T00:24:07Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "An amended Schedule 13D filing for OPAL Fuels Inc. reflects a change in significant ownership status.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 74,
-      "triage_reason": "An amended Schedule 13D filing for OPAL Fuels Inc. reflects a change in significant ownership status.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OPAL Fuels Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348505,9 +348505,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 638,
-    "news_picked_today": 82,
-    "news_dropped_today": 434
+    "news_seen_today": 659,
+    "news_picked_today": 87,
+    "news_dropped_today": 450
   },
   "book_momentum": {
     "live_count": 8,
