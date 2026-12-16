@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:41:58Z",
+  "generated_at": "2026-12-16T18:47:05Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-920",
@@ -1057,6 +1057,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-966",
+      "headline": "Google to Pay $1 Billion, Let Schools Limit AI in Searches",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/google-to-let-schools-opt-out-of-ai-in-search-under-ftc-deal",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T16:49:54Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Google agreed to pay $1 billion and accept restrictions on AI search features, representing a major regulatory enforcement action.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Google agreed to pay $1 billion and accept restrictions on AI search features, representing a major regulatory enforcement action.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Google",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-824",
       "headline": "FCC approves Rocket Lab's $8bn deal to buy Iridium",
       "headline_en": null,
@@ -1973,56 +2022,6 @@
         {
           "name": "Criteo",
           "ticker": "CRTO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-619",
-      "headline": "Jabil Inc. Reports First Quarter Results and Raises Fiscal 2027 Outlook",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/jabil-inc-reports-first-quarter-results-and-raises-fiscal-2027-outlook",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T14:08:52Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Jabil Inc. reported Q1 results and raised its fiscal 2027 outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Jabil Inc. reported Q1 results and raised its fiscal 2027 outlook.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jabil Inc.",
-          "ticker": "JBL",
           "listing_country": "US"
         }
       ],
@@ -347496,9 +347495,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 229488,
-    "news_picked_today": 1902,
-    "news_dropped_today": 16294
+    "news_seen_today": 230192,
+    "news_picked_today": 1924,
+    "news_dropped_today": 16368
   },
   "book_momentum": {
     "live_count": 8,
