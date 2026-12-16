@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:37:01Z",
+  "generated_at": "2026-12-16T01:41:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-043",
@@ -50,6 +50,49 @@
           "listing_country": "CN"
         }
       ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-135",
+      "headline": "Beijing-owned agriculture giant fined $15m for market manipulation",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/commodities/beijing-owned-agriculture-giant-fined-15m-for-market-manipulation-20261216-p61muq?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:36:22Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "A major state-owned agriculture firm was fined $15 million for market manipulation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A major state-owned agriculture firm was fined $15 million for market manipulation.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
       "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
@@ -902,6 +945,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-129",
+      "headline": "JPMorgan Chase & Co. closed a public offering of $3,000,000,000 aggregate principal amount of Fixed-to-Floating Rate Subordinated Notes due 2037",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/jpmorgan-chase-co-closed-public-offering-3000000000-aggregate-principal-amount-fixed",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:08:53Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "JPMorgan Chase issued $3,000,000,000 in subordinated notes, impacting capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "JPMorgan Chase issued $3,000,000,000 in subordinated notes, impacting capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "JPMorgan Chase & Co.",
+          "ticker": "JPM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-116",
       "headline": "PPL Corporation Subsidiary Enters into $900 million Term Loan Credit Agreement",
       "headline_en": null,
@@ -1196,6 +1288,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-133",
+      "headline": "UK’s Sainsbury’s becomes latest victim of cyberattack, says customer data exposed but payment card numbers unaccessed",
+      "headline_en": null,
+      "url": "https://www.livemint.com/news/world/uks-sainsbury-s-becomes-latest-victim-of-cyberattack-says-customer-data-exposed-but-payment-card-numbers-unaccessed-11797384526917.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:36:03Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Sainsbury's confirmed a cyberattack resulting in customer data exposure, creating operational and reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Sainsbury's confirmed a cyberattack resulting in customer data exposure, creating operational and reputational risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "J Sainsbury plc",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-098",
       "headline": "Trump says he spoke to Xi about allegations against Nvidia CEO Jensen Huang",
       "headline_en": null,
@@ -1240,6 +1381,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-128",
+      "headline": "Neurocrine Biosciences Maps 2027 Trial Readouts, Addresses VYKAT XR Safety Concerns",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/neurocrine-biosciences-maps-2027-trial-readouts-addresses-vykat-xr-safety-concerns",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:12:19Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Neurocrine Biosciences is addressing safety concerns for VYKAT XR while outlining future clinical trial timelines.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Neurocrine Biosciences is addressing safety concerns for VYKAT XR while outlining future clinical trial timelines.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "product",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Neurocrine Biosciences",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1590,6 +1781,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-131",
+      "headline": "97-year-old auto dealer closes more than half its stores",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/retail/blasius-auto-group-dealership-closures",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:33:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "A major auto dealer is closing more than half its stores, indicating significant operational downsizing.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "A major auto dealer is closing more than half its stores, indicating significant operational downsizing.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-048",
       "headline": "Busy $1 retailer plans 75 store closures nationwide",
       "headline_en": null,
@@ -1726,245 +1960,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-107",
-      "headline": "S. Korean portal giant Naver launches AI agent Bird",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261216003900320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T01:11:13Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Naver is launching a new AI agent, which is a significant product development for the company's competitive positioning.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Naver is launching a new AI agent, which is a significant product development for the company's competitive positioning.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Naver",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-046",
-      "headline": "Former Spanish interior minister sentenced to 12 years in corruption case",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/16/former-spanish-interior-minister-sentenced-to-12-years-in-corruption-case?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-16T00:32:03Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "A former Spanish interior minister was sentenced to 12 years in a corruption case.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A former Spanish interior minister was sentenced to 12 years in a corruption case.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-075",
-      "headline": "한전KPS, 체코 신규원전 시운전정비 계약 체결",
-      "headline_en": "KEPCO KPS signs commissioning and maintenance contract for new Czech nuclear power plant",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283840",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:22:38Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "KEPCO KPS signed a commissioning and maintenance contract for a new nuclear power plant in the Czech Republic.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "KEPCO KPS signed a commissioning and maintenance contract for a new nuclear power plant in the Czech Republic.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KEPCO KPS",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-030",
-      "headline": "Pfizer Targets 2027 ELREXFIO Label Expansion After Two Phase 3 Trial Wins",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/pfizer-targets-2027-elrexfio-label-expansion-after-two-phase-3-trial-wins",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:12:06Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Pfizer reported positive Phase 3 trial results for ELREXFIO, supporting a potential label expansion by 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Pfizer reported positive Phase 3 trial results for ELREXFIO, supporting a potential label expansion by 2027.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Pfizer",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-124",
-      "headline": "KEPCO KPS Wins Czech Nuclear Maintenance Deal",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283855",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T04:39:37Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "KEPCO KPS secured a nuclear maintenance contract in the Czech Republic, expanding its international footprint.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "KEPCO KPS secured a nuclear maintenance contract in the Czech Republic, expanding its international footprint.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KEPCO KPS",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348529,9 +348524,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 899,
-    "news_picked_today": 142,
-    "news_dropped_today": 625
+    "news_seen_today": 940,
+    "news_picked_today": 153,
+    "news_dropped_today": 655
   },
   "book_momentum": {
     "live_count": 8,
