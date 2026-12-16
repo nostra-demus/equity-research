@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T12:01:15Z",
+  "generated_at": "2026-12-16T12:06:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -350,6 +350,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-476",
+      "headline": "Tata Motors PV signs MoU with Gujarat for ₹4,000 crore Sanand manufacturing unit",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/tata-motors-pv-signs-mou-with-gujarat-for-rs-4000-crore-sanand-manufacturing-unit-20055654.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T09:47:24Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Tata Motors signed an MoU for a ₹4,000 crore manufacturing unit in Gujarat.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tata Motors signed an MoU for a ₹4,000 crore manufacturing unit in Gujarat.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tata Motors",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1964,49 +2013,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-135",
-      "headline": "Beijing-owned agriculture giant fined $15m for market manipulation",
-      "headline_en": null,
-      "url": "https://www.afr.com/markets/commodities/beijing-owned-agriculture-giant-fined-15m-for-market-manipulation-20261216-p61muq?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T01:36:22Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "A major state-owned agriculture firm was fined $15 million for market manipulation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "A major state-owned agriculture firm was fined $15 million for market manipulation.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347343,9 +347349,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 131612,
-    "news_picked_today": 902,
-    "news_dropped_today": 11486
+    "news_seen_today": 132598,
+    "news_picked_today": 922,
+    "news_dropped_today": 11538
   },
   "book_momentum": {
     "live_count": 8,
