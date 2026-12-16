@@ -1,28 +1,28 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-02T09:58:30Z",
+  "archived_at": "2026-12-16T11:08:01Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-4e9c5fb8b2bc",
-    "idea_version": "IDEAV-d754ce7cc0e86f95",
-    "idea_version_started_at": "2026-11-29T09:52:10Z",
-    "ticker": "ITC",
-    "company": "ITC Ltd",
-    "exchange": "NSE",
+    "idea_id": "IDEA-b876e9ca521f",
+    "idea_version": "IDEAV-76fcfd8178b856df",
+    "idea_version_started_at": "2026-12-13T10:19:04Z",
+    "ticker": "00293",
+    "company": "Cathay Pacific",
+    "exchange": "HKEX",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
-    "direction": "long",
+    "direction": "short",
     "pair_with": null,
-    "reason": "British American Tobacco (BAT) is divesting its entire stake in ITC Hotels via a block deal, removing a significant overhang of potential share sales from the market.",
-    "why_now": "The block deal is valued at Rs 2,289 crore and is occurring immediately, providing a clear catalyst for the stock to trade without the pressure of a major institutional seller.",
-    "conviction": 75,
+    "reason": "Swire Pacific is offloading a significant block of Cathay Pacific shares, which creates a massive supply overhang and immediate downward pressure on the stock price.",
+    "why_now": "The major transaction filing was released on 2026-12-13, signaling an imminent increase in float and selling pressure.",
+    "conviction": 80,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
-      "evidence": 14,
+      "evidence": 25,
       "impact": 19,
       "specificity": 7,
       "timing": 10,
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "independent confirmation",
       "live price, liquidity, and consensus"
     ],
     "learning": {
@@ -53,26 +52,26 @@
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-d1462b57bd16"
+      "EVT-31401e9f24ec"
     ],
-    "primary_source_event_id": "EVT-d1462b57bd16",
+    "primary_source_event_id": "EVT-31401e9f24ec",
     "source_headlines": [
-      "BAT To Exit ITC Hotels, Sell Entire Stake In Rs 2,289-Crore Block Deal"
+      "SWIRE PACIFIC A SWIRE PACIFIC B (00019 00087): MAJOR TRANSACTION - PLACING OF CERTAIN CATHAY PACIFIC SHARES HELD BY THE COMPANY"
     ],
-    "source_headline": "BAT To Exit ITC Hotels, Sell Entire Stake In Rs 2,289-Crore Block Deal",
-    "source_url": "https://www.ndtvprofit.com/markets/bat-to-exit-itc-hotels-sell-entire-stake-in-rs-2-289-crore-block-deal-12392091#publisher=newsstand",
-    "source_name": "NDTV Profit",
+    "source_headline": "SWIRE PACIFIC A SWIRE PACIFIC B (00019 00087): MAJOR TRANSACTION - PLACING OF CERTAIN CATHAY PACIFIC SHARES HELD BY THE COMPANY",
+    "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300003.pdf",
+    "source_name": "HKEXnews (HK Exchange Filing)",
     "materiality_max": 100,
-    "newest_source_at": "2026-11-29T09:34:09Z",
+    "newest_source_at": "2026-12-13T10:02:00Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-29T09:52:10Z",
-    "updated_at": "2026-11-29T09:52:10Z",
-    "decay_at": "2026-11-30T21:34:09Z",
+    "surfaced_at": "2026-12-13T10:19:04Z",
+    "updated_at": "2026-12-13T10:19:04Z",
+    "decay_at": "2026-12-14T22:02:00Z",
     "status": "live",
     "promoted_signal_id": null
   }

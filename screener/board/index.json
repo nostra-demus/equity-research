@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T11:07:06Z",
+  "generated_at": "2026-12-16T11:09:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -301360,6 +301360,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-f63cadcfff1c",
+      "idea_version": "IDEAV-e57069590818f58d",
+      "idea_version_started_at": "2026-12-16T11:07:39Z",
+      "ticker": "CM",
+      "company": "Canadian Imperial Bank of Commerce",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The bank is targeting 9% annual EPS growth and CAD 1.5 billion in cost savings by 2030, signaling a clear path to margin expansion.",
+      "why_now": "The guidance was issued today, December 16, 2026, providing a long-term catalyst for valuation re-rating.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d74b0b96bce8"
+      ],
+      "primary_source_event_id": "EVT-d74b0b96bce8",
+      "source_headlines": [
+        "Canadian Imperial Bank of Commerce Targets 9% Annual EPS Growth, CAD 1.5B in Savings by 2030"
+      ],
+      "source_headline": "Canadian Imperial Bank of Commerce Targets 9% Annual EPS Growth, CAD 1.5B in Savings by 2030",
+      "source_url": "https://www.nasdaq.com/articles/canadian-imperial-bank-commerce-targets-9-annual-eps-growth-cad-15b-savings-2030",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T07:12:26Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T11:07:39Z",
+      "updated_at": "2026-12-16T11:07:39Z",
+      "decay_at": "2026-12-17T19:12:26Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-8f1df7ea5f44",
       "idea_version": "IDEAV-5f6c225baac20aa9",
       "idea_version_started_at": "2026-12-15T18:17:02Z",
@@ -302762,6 +302832,78 @@
       "surfaced_at": "2026-12-15T01:18:33Z",
       "updated_at": "2026-12-15T01:18:33Z",
       "decay_at": "2026-12-16T12:39:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-6ffe9e59f5bf",
+      "idea_version": "IDEAV-a1314be6b955b4ea",
+      "idea_version_started_at": "2026-12-16T11:07:39Z",
+      "ticker": "NJDCY",
+      "company": "Nidec",
+      "exchange": "OTC",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Repeated failure to secure auditor approval for financial statements significantly increases the risk of delisting and suggests deep-seated accounting issues.",
+      "why_now": "The news broke today, December 16, 2026, confirming the ongoing failure to resolve audit concerns.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-87888bfc5e7b"
+      ],
+      "primary_source_event_id": "EVT-87888bfc5e7b",
+      "source_headlines": [
+        "Nidec fails to get auditor nod again as delisting risk grows"
+      ],
+      "source_headline": "Nidec fails to get auditor nod again as delisting risk grows",
+      "source_url": "https://www.japantimes.co.jp/business/2026/12/16/companies/nidec-delisting-risk-grows/",
+      "source_name": "The Japan Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T09:06:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T11:07:39Z",
+      "updated_at": "2026-12-16T11:07:39Z",
+      "decay_at": "2026-12-17T21:06:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -305643,76 +305785,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3830e5036df7",
-      "idea_version": "IDEAV-9b868a1b5fce4d1c",
-      "idea_version_started_at": "2026-12-13T09:22:37Z",
-      "ticker": "AZN",
-      "company": "AstraZeneca",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AstraZeneca is preparing a multi-billion takeover of Rhythm Pharmaceuticals, which would expand its drug portfolio.",
-      "why_now": "The news indicates an imminent acquisition, with the deal size suggesting it is nearing completion.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3b8a0f97d85a"
-      ],
-      "primary_source_event_id": "EVT-3b8a0f97d85a",
-      "source_headlines": [
-        "Pharma: AstraZeneca prepares multi-billion takeover of Rhythm Pharmaceuticals"
-      ],
-      "source_headline": "Pharma: AstraZeneca bereitet Milliarden-Übernahme von Rhythm Pharmaceuticals vor",
-      "source_url": "https://www.handelsblatt.com/unternehmen/industrie/pharma-astrazeneca-bereitet-milliarden-uebernahme-von-rhythm-vor/100277361.html",
-      "source_name": "Handelsblatt",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T08:22:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T09:22:37Z",
-      "updated_at": "2026-12-13T09:22:37Z",
-      "decay_at": "2026-12-14T20:22:57Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-9f47945c8197",
       "idea_version": "IDEAV-38ec1d5a002505a9",
       "idea_version_started_at": "2026-12-14T19:22:51Z",
@@ -306627,147 +306699,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-9107e0bd5461",
-      "idea_version": "IDEAV-022c4efaf2f83383",
-      "idea_version_started_at": "2026-12-13T12:07:30Z",
-      "ticker": "NVO",
-      "company": "Novo Nordisk",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Novo Nordisk is investing $23 billion to expand its GLP-1 drug production, which may increase future revenue and market share in the obesity and diabetes treatment market.",
-      "why_now": "The company announced this significant capital expenditure for buildout, indicating immediate action on future capacity.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-32dc440d1b93"
-      ],
-      "primary_source_event_id": "EVT-32dc440d1b93",
-      "source_headlines": [
-        "Novo Nordisk’s $23 billion GLP-1 buildout could help tackle the leading cause of maternal death"
-      ],
-      "source_headline": "Novo Nordisk’s $23 billion GLP-1 buildout could help tackle the leading cause of maternal death",
-      "source_url": "https://fortune.com/2026/12/13/glp-1-autoinjectors-tranexamic-acid-postpartum-hemorrhage/",
-      "source_name": "Fortune",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T10:55:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T12:07:30Z",
-      "updated_at": "2026-12-13T12:07:30Z",
-      "decay_at": "2026-12-14T22:55:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-a5b42c212a71",
-      "idea_version": "IDEAV-8b3f09ec0f2663c7",
-      "idea_version_started_at": "2026-12-13T08:51:03Z",
-      "ticker": "PEP",
-      "company": "PepsiCo",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is committing 5,700 crore rupees in new capital expenditure to double its business in the high-growth Indian market over the next five years.",
-      "why_now": "This specific capex commitment signals an aggressive growth pivot in a key emerging market as of December 13, 2024.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ad399af47914"
-      ],
-      "primary_source_event_id": "EVT-ad399af47914",
-      "source_headlines": [
-        "From snacks to beverages: PepsiCo bets ₹5,700 crore on India to double business in 5 years"
-      ],
-      "source_headline": "From snacks to beverages: PepsiCo bets ₹5,700 crore on India to double business in 5 years",
-      "source_url": "https://www.businesstoday.in/latest/corporate/story/from-snacks-to-beverages-pepsico-bets-rs5700-crore-on-india-to-double-business-in-5-years-572958-2026-12-13?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T07:51:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:51:03Z",
-      "updated_at": "2026-12-13T08:51:03Z",
-      "decay_at": "2026-12-14T19:51:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-3ea0a3c6193a",
       "idea_version": "IDEAV-6e08e459c5cc15c6",
       "idea_version_started_at": "2026-12-13T18:53:57Z",
@@ -306978,76 +306909,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-3203c548efea",
-      "idea_version": "IDEAV-ff1064d4d1b264a6",
-      "idea_version_started_at": "2026-12-13T09:39:01Z",
-      "ticker": "KEY",
-      "company": "KeyCorp",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "KeyCorp has raised its 2027 return target driven by stronger-than-expected deposit growth, signaling improved net interest margin potential and capital efficiency.",
-      "why_now": "The guidance update was released on December 13, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9eb633268af8"
-      ],
-      "primary_source_event_id": "EVT-9eb633268af8",
-      "source_headlines": [
-        "KeyCorp Raises 2027 Return Target as Deposits Exceed Expectations"
-      ],
-      "source_headline": "KeyCorp Raises 2027 Return Target as Deposits Exceed Expectations",
-      "source_url": "https://www.nasdaq.com/articles/keycorp-raises-2027-return-target-deposits-exceed-expectations",
-      "source_name": "Nasdaq",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-13T09:12:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T09:39:01Z",
-      "updated_at": "2026-12-13T09:39:01Z",
-      "decay_at": "2026-12-14T21:12:06Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e5f0079254ae",
       "idea_version": "IDEAV-ef55f24a38c193e7",
       "idea_version_started_at": "2026-12-13T17:12:49Z",
@@ -307118,76 +306979,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-11151772060a",
-      "idea_version": "IDEAV-63e69ebc12f2f257",
-      "idea_version_started_at": "2026-12-13T12:07:30Z",
-      "ticker": "HE",
-      "company": "Hawaiian Electric",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Hawaiian Electric secured a $3 billion Department of Energy infrastructure loan, which will improve its capital structure and fund necessary grid modernization.",
-      "why_now": "The loan was just announced, providing immediate financial relief and a clear catalyst for improved financial health.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d3f288de2385"
-      ],
-      "primary_source_event_id": "EVT-d3f288de2385",
-      "source_headlines": [
-        "Hawaiian Electric Gets Up To $3B DOE Infrastructure Loan"
-      ],
-      "source_headline": "Hawaiian Electric Gets Up To $3B DOE Infrastructure Loan",
-      "source_url": "https://www.rigzone.com/news/hawaiian_electric_gets_up_to_3b_doe_infrastructure_loan-13-dec-2026-185294-article/?rss=true",
-      "source_name": "Rigzone",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-13T11:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T12:07:30Z",
-      "updated_at": "2026-12-13T12:07:30Z",
-      "decay_at": "2026-12-14T23:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-c20691384137",
       "idea_version": "IDEAV-a2db02e5a6ec1ecc",
       "idea_version_started_at": "2026-12-14T22:26:29Z",
@@ -307252,76 +307043,6 @@
       "surfaced_at": "2026-12-14T22:26:29Z",
       "updated_at": "2026-12-14T22:26:29Z",
       "decay_at": "2026-12-16T07:39:55Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-eeb179f6f2bd",
-      "idea_version": "IDEAV-278c05575c248870",
-      "idea_version_started_at": "2026-12-13T07:31:25Z",
-      "ticker": "KEYS",
-      "company": "Keysight Technologies",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Keysight is seeing a direct revenue tailwind from data center demand exceeding supply, which increases their order backlog and improves future revenue visibility.",
-      "why_now": "The company reported this backlog growth in a news update on 2026-12-13, signaling immediate momentum in their core testing and measurement segment.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 62,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 16,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-36e969677b4d"
-      ],
-      "primary_source_event_id": "EVT-36e969677b4d",
-      "source_headlines": [
-        "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply"
-      ],
-      "source_headline": "Keysight Technologies Sees Backlog Growing as Data Center Demand Outpaces Supply",
-      "source_url": "https://www.nasdaq.com/articles/keysight-technologies-sees-backlog-growing-data-center-demand-outpaces-supply",
-      "source_name": "Nasdaq",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-13T07:12:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T07:31:25Z",
-      "updated_at": "2026-12-13T07:31:25Z",
-      "decay_at": "2026-12-14T19:12:12Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309424,439 +309145,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-9b67bed9ea6a",
-      "idea_version": "IDEAV-a27fc4f871b3d0b9",
-      "idea_version_started_at": "2026-12-13T11:03:50Z",
-      "ticker": "RIYAD",
-      "company": "Riyad Bank",
-      "exchange": "Tadawul",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Kingdom Holding has signed a memorandum of understanding to acquire a 17% stake in the bank for SAR 14.3 billion, implying a significant premium to current market valuation.",
-      "why_now": "The MoU was announced on 2026-12-13, initiating the formal acquisition process.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-024132d80f74"
-      ],
-      "primary_source_event_id": "EVT-024132d80f74",
-      "source_headlines": [
-        "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B"
-      ],
-      "source_headline": "‎Kingdom Holding signs MoU to acquire 17% of Riyad Bank for SAR14.3B",
-      "source_url": "https://www.argaam.com/en/article/articledetail/id/1960585",
-      "source_name": "Argaam — Company Disclosures (English)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T09:57:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T11:03:50Z",
-      "updated_at": "2026-12-13T11:03:50Z",
-      "decay_at": "2026-12-14T21:57:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-b876e9ca521f",
-      "idea_version": "IDEAV-76fcfd8178b856df",
-      "idea_version_started_at": "2026-12-13T10:19:04Z",
-      "ticker": "00293",
-      "company": "Cathay Pacific",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Swire Pacific is offloading a significant block of Cathay Pacific shares, which creates a massive supply overhang and immediate downward pressure on the stock price.",
-      "why_now": "The major transaction filing was released on 2026-12-13, signaling an imminent increase in float and selling pressure.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-31401e9f24ec"
-      ],
-      "primary_source_event_id": "EVT-31401e9f24ec",
-      "source_headlines": [
-        "SWIRE PACIFIC A SWIRE PACIFIC B (00019 00087): MAJOR TRANSACTION - PLACING OF CERTAIN CATHAY PACIFIC SHARES HELD BY THE COMPANY"
-      ],
-      "source_headline": "SWIRE PACIFIC A SWIRE PACIFIC B (00019 00087): MAJOR TRANSACTION - PLACING OF CERTAIN CATHAY PACIFIC SHARES HELD BY THE COMPANY",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300003.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T10:02:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T10:19:04Z",
-      "updated_at": "2026-12-13T10:19:04Z",
-      "decay_at": "2026-12-14T22:02:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-7aeecbf3f151",
-      "idea_version": "IDEAV-6e002f209076b63f",
-      "idea_version_started_at": "2026-12-13T09:22:37Z",
-      "ticker": "RYTH",
-      "company": "Rhythm Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Rhythm Pharmaceuticals is reportedly being prepared for a multi-billion takeover by AstraZeneca, which would provide a significant premium to current shareholders.",
-      "why_now": "The news indicates an imminent acquisition, with the deal size suggesting it is nearing completion.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3b8a0f97d85a"
-      ],
-      "primary_source_event_id": "EVT-3b8a0f97d85a",
-      "source_headlines": [
-        "Pharma: AstraZeneca prepares multi-billion takeover of Rhythm Pharmaceuticals"
-      ],
-      "source_headline": "Pharma: AstraZeneca bereitet Milliarden-Übernahme von Rhythm Pharmaceuticals vor",
-      "source_url": "https://www.handelsblatt.com/unternehmen/industrie/pharma-astrazeneca-bereitet-milliarden-uebernahme-von-rhythm-vor/100277361.html",
-      "source_name": "Handelsblatt",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T08:22:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T09:22:37Z",
-      "updated_at": "2026-12-13T09:22:37Z",
-      "decay_at": "2026-12-14T20:22:57Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-a9818ec50849",
-      "idea_version": "IDEAV-6ed42a01da02450a",
-      "idea_version_started_at": "2026-12-13T09:22:37Z",
-      "ticker": "SADIRAT.SA",
-      "company": "Sadirat",
-      "exchange": "Tadawul",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Sadirat is recommended to implement a recovery plan to address accumulated losses, indicating severe financial distress.",
-      "why_now": "The recommendation for a recovery plan highlights an immediate and critical financial situation.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-853de662ebd4"
-      ],
-      "primary_source_event_id": "EVT-853de662ebd4",
-      "source_headlines": [
-        "Sadirat recommends recovery plan to address accumulated losses"
-      ],
-      "source_headline": "Sadirat recommends recovery plan to address accumulated losses",
-      "source_url": "https://english.mubasher.info/news/21592517/Sadirat-recommends-recovery-plan-to-address-accumulated-losses",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T07:02:50Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T09:22:37Z",
-      "updated_at": "2026-12-13T09:22:37Z",
-      "decay_at": "2026-12-14T19:02:50Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d7401520fc77",
-      "idea_version": "IDEAV-5f8c44a4f3bde98f",
-      "idea_version_started_at": "2026-12-13T09:22:37Z",
-      "ticker": "4222.SR",
-      "company": "Riyad Bank",
-      "exchange": "Tadawul",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Kingdom Holding is signing an initial pact to buy a 17% stake in Riyad Bank for $3.8 billion, indicating strong investor interest and potential future strategic alignment.",
-      "why_now": "The pact was signed today, marking a significant development in the ownership structure of Riyad Bank.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bbd4ddb7eead"
-      ],
-      "primary_source_event_id": "EVT-bbd4ddb7eead",
-      "source_headlines": [
-        "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn"
-      ],
-      "source_headline": "Saudi's Kingdom Holding signs initial pact to buy 17% of Riyad bank from PIF for $3.8bn",
-      "source_url": "https://www.thenationalnews.com/business/banking/2026/12/13/saudis-kingdom-holding-signs-initial-pact-to-buy-17-of-riyad-bank-from-pif-for-38bn/",
-      "source_name": "The National — All News",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T09:12:32Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T09:22:37Z",
-      "updated_at": "2026-12-13T09:22:37Z",
-      "decay_at": "2026-12-14T21:12:32Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-0f20f7e4dfe9",
-      "idea_version": "IDEAV-070cfd09e0867360",
-      "idea_version_started_at": "2026-12-13T08:01:04Z",
-      "ticker": "HDFCE",
-      "company": "HDFC Ergo General Insurance",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company was fined ₹2 crore and ordered to refund excess premiums to loan customers by IRDAI, impacting its profitability.",
-      "why_now": "The fine and order were issued on December 13, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-2cc25f9a899e"
-      ],
-      "primary_source_event_id": "EVT-2cc25f9a899e",
-      "source_headlines": [
-        "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers"
-      ],
-      "source_headline": "IRDAI fines HDFC Ergo ₹2 crore; orders refund of excess premiums to loan customers",
-      "source_url": "https://www.livemint.com/industry/irdai-fines-hdfc-ergo-2-crore-orders-refund-of-excess-premiums-to-loan-customers-11797144642379.html",
-      "source_name": "Mint",
-      "materiality_max": 99,
-      "newest_source_at": "2026-12-13T07:26:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:01:04Z",
-      "updated_at": "2026-12-13T08:01:04Z",
-      "decay_at": "2026-12-14T19:26:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-0eb2da777cb1",
       "idea_version": "IDEAV-1ae95a818c46f038",
       "idea_version_started_at": "2026-12-13T23:40:57Z",
@@ -310217,222 +309505,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-584a9ed7f32a",
-      "idea_version": "IDEAV-494414b409d1d2e8",
-      "idea_version_started_at": "2026-12-13T10:19:04Z",
-      "ticker": "00544",
-      "company": "Daido Group",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The proposed issuance of convertible bonds will lead to significant equity dilution for existing shareholders upon conversion.",
-      "why_now": "The proposal was officially filed on 2026-12-13.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5c706af02309"
-      ],
-      "primary_source_event_id": "EVT-5c706af02309",
-      "source_headlines": [
-        "DAIDO GROUP (00544): (I) PROPOSED ISSUE OF CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; (II) CONNECTED TRANSACTIONS IN RELATION TO PROPOSED ISSUE OF CONVERTIBLE BONDS UNDER SPECIFIC MANDATES; AND (III) PROPOSED REFRESHMENT OF THE EXISTING GENERAL MANDATE"
-      ],
-      "source_headline": "DAIDO GROUP (00544): (I) PROPOSED ISSUE OF CONVERTIBLE BONDS UNDER SPECIFIC MANDATE; (II) CONNECTED TRANSACTIONS IN RELATION TO PROPOSED ISSUE OF CONVERTIBLE BONDS UNDER SPECIFIC MANDATES; AND (III) PROPOSED REFRESHMENT OF THE EXISTING GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300015.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-13T10:09:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T10:19:04Z",
-      "updated_at": "2026-12-13T10:19:04Z",
-      "decay_at": "2026-12-14T22:09:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-bd91f1cc05c3",
-      "idea_version": "IDEAV-ad3fe1e830e8d13c",
-      "idea_version_started_at": "2026-12-13T08:01:04Z",
-      "ticker": "RELIANCE",
-      "company": "Reliance Industries",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Reliance Industries will pay Rs 16,371 crore to ONGC as part of a settlement for a gas migration dispute, negatively impacting its cash flow.",
-      "why_now": "The settlement was announced on December 13, 2026.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fb2b465bfd33"
-      ],
-      "primary_source_event_id": "EVT-fb2b465bfd33",
-      "source_headlines": [
-        "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement"
-      ],
-      "source_headline": "From election-day petition to vindication: ONGC's 13-year gas migration battle ends with Rs 16,371 cr Reliance settlement",
-      "source_url": "https://economictimes.indiatimes.com/industry/energy/oil-gas/from-election-day-petition-to-vindication-ongcs-13-year-gas-migrationbattle-ends-with-rs-16371-cr-reliance-settlement/articleshow/136696056.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 95,
-      "newest_source_at": "2026-12-13T07:13:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:01:04Z",
-      "updated_at": "2026-12-13T08:01:04Z",
-      "decay_at": "2026-12-14T19:13:36Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-45bf21610355",
-      "idea_version": "IDEAV-42c48de34d3c8214",
-      "idea_version_started_at": "2026-12-13T09:22:37Z",
-      "ticker": "6758.T",
-      "company": "Nidec",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Nidec is facing a substantial lawsuit from an activist fund against its former executives, which could lead to significant legal costs and reputational damage.",
-      "why_now": "The lawsuit was filed today, representing a new and immediate legal threat.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b61008f2beb6"
-      ],
-      "primary_source_event_id": "EVT-b61008f2beb6",
-      "source_headlines": [
-        "HK activist fund files 441 bil. yen suit against former Nidec executives"
-      ],
-      "source_headline": "HK activist fund files 441 bil. yen suit against former Nidec executives",
-      "source_url": "https://mainichi.jp/english/articles/20261213/p2g/00m/0bu/025000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-13T08:30:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T09:22:37Z",
-      "updated_at": "2026-12-13T09:22:37Z",
-      "decay_at": "2026-12-14T20:30:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-3b4e2ac6874a",
       "idea_version": "IDEAV-a40980afc50c268d",
       "idea_version_started_at": "2026-12-13T12:07:30Z",
@@ -310578,78 +309650,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-c8420ee509fd",
-      "idea_version": "IDEAV-b6eea974f5611545",
-      "idea_version_started_at": "2026-12-13T10:01:23Z",
-      "ticker": "EMAAR",
-      "company": "Emaar Properties",
-      "exchange": "DFM",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The record $109.9bn Dubai budget prioritizes infrastructure and economic growth, which directly benefits the city's largest real estate developer through increased project demand and urban development activity.",
-      "why_now": "The budget was officially approved on 2026-12-13, signaling immediate fiscal support for the construction and real estate sectors.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "macro_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-53027a6ea7c8"
-      ],
-      "primary_source_event_id": "EVT-53027a6ea7c8",
-      "source_headlines": [
-        "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority"
-      ],
-      "source_headline": "Dubai approves record $109.9bn budget as infrastructure and economic growth take priority",
-      "source_url": "https://www.arabianbusiness.com/finance/economy/dubai-approves-record-budget",
-      "source_name": "Arabian Business",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-13T09:48:54Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/EMAAR_2026-07-10",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-13T10:01:23Z",
-      "updated_at": "2026-12-13T10:01:23Z",
-      "decay_at": "2026-12-14T21:48:54Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-4ba6c74f269e",
       "idea_version": "IDEAV-591689b9a210ae5e",
       "idea_version_started_at": "2026-12-14T04:19:22Z",
@@ -310787,149 +309787,6 @@
       "surfaced_at": "2026-12-14T04:19:22Z",
       "updated_at": "2026-12-14T04:19:22Z",
       "decay_at": "2026-12-15T16:07:17Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-aff3ebe132d7",
-      "idea_version": "IDEAV-4a4121061fc590a8",
-      "idea_version_started_at": "2026-12-13T10:19:04Z",
-      "ticker": "02186",
-      "company": "Luye Pharma",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "FDA approval for a six-week maintenance dosing regimen for Erzofri expands the addressable market and improves the competitive profile of the drug in the U.S. schizophrenia treatment segment.",
-      "why_now": "The FDA approval was announced via official filing on 2026-12-13.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7bf65ad23375"
-      ],
-      "primary_source_event_id": "EVT-7bf65ad23375",
-      "source_headlines": [
-        "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT U.S. FDA APPROVAL OF SUPPLEMENTAL NEW DRUG APPLICATION FOR ERZOFRI (PALIPERIDONE PALMITATE), EXPANDING MAINTENANCE DOSING OPTIONS WITH A SIX-WEEK REGIMEN FOR ADULTS WITH SCHIZOPHRENIA AND SCHIZOAFFECTIVE DISORDER"
-      ],
-      "source_headline": "LUYE PHARMA (02186): VOLUNTARY ANNOUNCEMENT U.S. FDA APPROVAL OF SUPPLEMENTAL NEW DRUG APPLICATION FOR ERZOFRI (PALIPERIDONE PALMITATE), EXPANDING MAINTENANCE DOSING OPTIONS WITH A SIX-WEEK REGIMEN FOR ADULTS WITH SCHIZOPHRENIA AND SCHIZOAFFECTIVE DISORDER",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1213/2026121300023.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-13T10:11:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T10:19:04Z",
-      "updated_at": "2026-12-13T10:19:04Z",
-      "decay_at": "2026-12-14T22:11:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d768a5d808d7",
-      "idea_version": "IDEAV-14067c8efc0702e5",
-      "idea_version_started_at": "2026-12-13T09:39:01Z",
-      "ticker": "MSIL",
-      "company": "Maruti Suzuki",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A fire at a supplier facility is causing immediate production disruptions in Haryana, which will negatively impact vehicle output and quarterly revenue.",
-      "why_now": "The disruption was reported on December 13, 2026, with immediate operational impact.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f953faed5427"
-      ],
-      "primary_source_event_id": "EVT-f953faed5427",
-      "source_headlines": [
-        "Maruti Suzuki warns of production disruption in Haryana after supplier facility fire"
-      ],
-      "source_headline": "Maruti Suzuki warns of production disruption in Haryana after supplier facility fire",
-      "source_url": "https://www.cnbctv18.com/business/companies/maruti-suzuki-warns-of-production-disruption-in-haryana-after-supplier-facility-fire-20053604.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-13T09:29:34Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T09:39:01Z",
-      "updated_at": "2026-12-13T09:39:01Z",
-      "decay_at": "2026-12-14T21:29:34Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311230,33 +310087,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 586,
+    "total_count": 568,
     "shown_count": 500,
-    "hidden_count": 86,
+    "hidden_count": 68,
     "side_counts": {
       "long": {
-        "total_count": 297,
+        "total_count": 286,
         "shown_count": 250,
-        "hidden_count": 47
+        "hidden_count": 36
       },
       "short": {
-        "total_count": 289,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 32
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2690,
-      "oldest_retained_at": "2026-11-24T14:48:12Z",
+      "evicted_count": 2708,
+      "oldest_retained_at": "2026-11-25T02:45:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1679,
-          "oldest_retained_at": "2026-11-30T14:55:07Z"
+          "evicted_count": 1690,
+          "oldest_retained_at": "2026-11-30T22:36:02Z"
         },
         "short": {
-          "evicted_count": 1015,
-          "oldest_retained_at": "2026-11-24T14:48:12Z"
+          "evicted_count": 1022,
+          "oldest_retained_at": "2026-11-25T02:45:00Z"
         }
       }
     },
@@ -316391,8 +315248,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T23:00:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316464,8 +315321,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T22:55:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316538,8 +315395,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T22:11:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316613,8 +315470,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T22:09:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316687,8 +315544,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T22:02:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316762,8 +315619,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T21:57:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316837,8 +315694,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T21:48:54Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316912,8 +315769,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T21:29:34Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316987,8 +315844,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T21:12:32Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317060,8 +315917,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T21:12:06Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317135,8 +315992,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T20:30:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317208,8 +316065,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T20:22:57Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317283,8 +316140,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T20:22:57Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317357,8 +316214,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T19:51:06Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317433,8 +316290,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T19:26:09Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317508,8 +316365,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T19:13:36Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317581,8 +316438,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T19:12:12Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317657,8 +316514,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-14T19:02:50Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-16T11:08:01Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -348462,8 +347319,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3335,
-    "live_count": 58,
+    "surfaced_total": 3337,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,

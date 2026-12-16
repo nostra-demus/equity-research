@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-26T06:44:51Z",
+  "archived_at": "2026-12-16T11:08:01Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-23ebfe6ae498",
-    "idea_version": "IDEAV-be92c5031fcb2e29",
-    "idea_version_started_at": "2026-11-23T03:25:41Z",
-    "ticker": "ALQ",
-    "company": "ALS Limited",
-    "exchange": "ASX",
+    "idea_id": "IDEA-45bf21610355",
+    "idea_version": "IDEAV-42c48de34d3c8214",
+    "idea_version_started_at": "2026-12-13T09:22:37Z",
+    "ticker": "6758.T",
+    "company": "Nidec",
+    "exchange": "TSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The stock dropped 12% following adverse earnings performance metrics disclosed during market hours.",
-    "why_now": "Trading dislocation active on November 23, 2026 following the immediate earnings result.",
-    "conviction": 50,
+    "reason": "Nidec is facing a substantial lawsuit from an activist fund against its former executives, which could lead to significant legal costs and reputational damage.",
+    "why_now": "The lawsuit was filed today, representing a new and immediate legal threat.",
+    "conviction": 60,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 44,
+    "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 13,
+      "impact": 19,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,7 +36,6 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
-      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -49,31 +48,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "priced",
+    "priced_in": "room",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-18b10a3e3a0e"
+      "EVT-b61008f2beb6"
     ],
-    "primary_source_event_id": "EVT-18b10a3e3a0e",
+    "primary_source_event_id": "EVT-b61008f2beb6",
     "source_headlines": [
-      "ASX trims losses on mining rebound; ALS dives 12pc"
+      "HK activist fund files 441 bil. yen suit against former Nidec executives"
     ],
-    "source_headline": "ASX trims losses on mining rebound; ALS dives 12pc",
-    "source_url": "https://www.afr.com/markets/equity-markets/asx-to-fall-wall-street-tech-rout-deepens-20261123-p61gd2?ref=rss&utm_medium=rss&utm_source=rss_feed",
-    "source_name": "Australian Financial Review",
-    "materiality_max": 87,
-    "newest_source_at": "2026-11-23T03:07:02Z",
+    "source_headline": "HK activist fund files 441 bil. yen suit against former Nidec executives",
+    "source_url": "https://mainichi.jp/english/articles/20261213/p2g/00m/0bu/025000c",
+    "source_name": "The Mainichi",
+    "materiality_max": 94,
+    "newest_source_at": "2026-12-13T08:30:07Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-23T03:25:41Z",
-    "updated_at": "2026-11-23T03:25:41Z",
-    "decay_at": "2026-11-24T15:07:02Z",
+    "surfaced_at": "2026-12-13T09:22:37Z",
+    "updated_at": "2026-12-13T09:22:37Z",
+    "decay_at": "2026-12-14T20:30:07Z",
     "status": "live",
     "promoted_signal_id": null
   }
