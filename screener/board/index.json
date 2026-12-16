@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:15:33Z",
+  "generated_at": "2026-12-16T19:27:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-920",
@@ -543,6 +543,60 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-993",
+      "headline": "Investor Alert: Rocket Lab's $8 Billion Acquisition of Iridium Communications Just Received FCC Approval",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/16/investor-alert-rocket-lab-s-usd8-billion-acquisition-of-iridium-communications-just-received-fcc-approval/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T19:05:01Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Rocket Lab received FCC approval for its $8 billion acquisition of Iridium Communications.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rocket Lab received FCC approval for its $8 billion acquisition of Iridium Communications.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rocket Lab",
+          "ticker": "RKLB",
+          "listing_country": "US"
+        },
+        {
+          "name": "Iridium Communications",
+          "ticker": "IRDM",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1955,60 +2009,6 @@
         },
         {
           "name": "Apple",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-633",
-      "headline": "Akzo Nobel, Axalta Outline $25 Billion Merger Details",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/deals/akzo-nobel-axalta-outline-leadership-structure-ahead-of-25-billion-merger-c9763145?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T14:51:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Confirmed $25 billion merger announcement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Confirmed $25 billion merger announcement.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Akzo Nobel",
-          "ticker": null,
-          "listing_country": "NL"
-        },
-        {
-          "name": "Axalta",
           "ticker": null,
           "listing_country": "US"
         }
@@ -347343,9 +347343,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 232107,
-    "news_picked_today": 2027,
-    "news_dropped_today": 16601
+    "news_seen_today": 232696,
+    "news_picked_today": 2034,
+    "news_dropped_today": 16834
   },
   "book_momentum": {
     "live_count": 8,
