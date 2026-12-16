@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:23:47Z",
+  "generated_at": "2026-12-16T06:33:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-252",
@@ -195,6 +195,61 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-308",
+      "headline": "Icahn Enterprises L.P. Announces Resignation of Brett Icahn and CVR Energy's Completion of $4,844 Million Refinery Acquisition",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/icahn-enterprises-lp-announces-resignation-brett-icahn-and-cvr-energys-completion-4844",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T05:58:27Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "CVR Energy completed a $4,844 million refinery acquisition and Brett Icahn resigned from Icahn Enterprises.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CVR Energy completed a $4,844 million refinery acquisition and Brett Icahn resigned from Icahn Enterprises.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Icahn Enterprises L.P.",
+          "ticker": "IEP",
+          "listing_country": "US"
+        },
+        {
+          "name": "CVR Energy",
+          "ticker": "CVI",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1915,60 +1970,6 @@
           "name": "ONGC",
           "ticker": "ONGC",
           "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-095",
-      "headline": "Japan Tobacco Shares Fall After Imperial Rejects Initial Bid",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-16/japan-tobacco-shares-fall-after-imperial-rejects-initial-bid",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:50:24Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Japan Tobacco shares fell following the rejection of an acquisition bid by Imperial Brands.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Japan Tobacco shares fell following the rejection of an acquisition bid by Imperial Brands.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": null
         }
       ],
       "size_bucket": "large",
@@ -348600,9 +348601,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 17848,
-    "news_picked_today": 491,
-    "news_dropped_today": 3593
+    "news_seen_today": 24988,
+    "news_picked_today": 494,
+    "news_dropped_today": 3638
   },
   "book_momentum": {
     "live_count": 8,
