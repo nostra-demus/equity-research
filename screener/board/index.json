@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-16T00:19:46Z",
+  "generated_at": "2026-12-16T00:22:35Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261216-023",
+      "headline": "FDA rejects Praxis’ rare epilepsy drug, company says agency 'inaccurate' in reasoning",
+      "headline_en": null,
+      "url": "https://endpoints.news/fda-rejects-praxis-rare-epilepsy-drug-company-says-agency-inaccurate-in-reasoning/",
+      "source_name": "Endpoints News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:02:50Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "FDA rejected Praxis' epilepsy drug, a significant negative event for the company's product pipeline.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "FDA rejected Praxis' epilepsy drug, a significant negative event for the company's product pipeline.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory",
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Praxis",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261216-004",
       "headline": "RIBOLIFE-B (06938): INSIDE INFORMATION - COLLABORATION AND LICENSE AGREEMENT WITH BAYER FOR HEART-TARGETED SIRNA PROGRAMS",
@@ -245,6 +295,55 @@
           "name": "GCL Technology",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-024",
+      "headline": "'Under siege': Predators swoop on nine FTSE 100 companies in 2026, as many as previous six years combined - but Imperial Brands rejects offer from Marlboro Man",
+      "headline_en": null,
+      "url": "https://www.thisismoney.co.uk/money/markets/article-16371341/Under-siege-Predators-swoop-nine-FTSE-100-companies-2026-previous-six-years-combined-Imperial-Brands-rejects-offer-Marlboro-Man.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+      "source_name": "This is Money (Daily Mail) — Markets",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:01:23Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Imperial Brands rejected an acquisition offer, highlighting increased M&A activity in the FTSE 100.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Imperial Brands rejected an acquisition offer, highlighting increased M&A activity in the FTSE 100.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -740,6 +839,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-022",
+      "headline": "Realty Income Corporation Announces Holding Company Reorganization Into UPREIT Structure",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/realty-income-corporation-announces-holding-company-reorganization-upreit-structure",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-15T23:59:01Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Realty Income is undergoing a corporate reorganization into an UPREIT structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 63,
+      "triage_reason": "Realty Income is undergoing a corporate reorganization into an UPREIT structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Realty Income Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-005",
       "headline": "HSBC HOLDINGS (00005): Transaction in own shares",
       "headline_en": null,
@@ -833,6 +981,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-025",
+      "headline": "휴젤, 美 LRM과 전략적 파트너십 체결",
+      "headline_en": "Huzel signs strategic partnership with US LRM",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283837",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T00:06:24Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Huzel announces strategic partnership with US-based LRM with no disclosed deal value, scope, or financial terms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "Huzel announces strategic partnership with US-based LRM with no disclosed deal value, scope, or financial terms.",
+      "region": "KR",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 48,
+      "rank_factors": {
+        "materiality": 48,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Huzel",
+          "ticker": null,
+          "listing_country": "KR"
+        },
+        {
+          "name": "LRM",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347570,7 +347772,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6108,
+    "inbox_unconsumed": 6112,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -347579,9 +347781,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 240,
-    "news_picked_today": 21,
-    "news_dropped_today": 144
+    "news_seen_today": 270,
+    "news_picked_today": 25,
+    "news_dropped_today": 170
   },
   "book_momentum": {
     "live_count": 8,
