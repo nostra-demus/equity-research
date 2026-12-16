@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T01:21:40Z",
+  "generated_at": "2026-12-16T01:26:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-043",
@@ -1098,6 +1098,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-108",
+      "headline": "Trump Warns Against Pushing Jensen Huang’s Chip Genius to China",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-16/trump-warns-against-pushing-jensen-huang-s-chip-genius-to-china",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T01:09:32Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Trump's warning regarding Nvidia's chip exports to China creates potential regulatory and commercial headwinds for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Trump's warning regarding Nvidia's chip exports to China creates potential regulatory and commercial headwinds for the company.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-096",
       "headline": "Origin Energy hacked; PM calls national cabinet on AI threats; Why the RBA ditched gold as a safe haven",
       "headline_en": null,
@@ -1892,55 +1942,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-032",
-      "headline": "Erasca, Inc. Announces Pricing of Upsized Public Offering of Common Stock",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/erasca-inc-announces-pricing-upsized-public-offering-common-stock",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T00:08:49Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Erasca is pricing an upsized public offering, which will dilute existing shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "Erasca is pricing an upsized public offering, which will dilute existing shareholders.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Erasca",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348509,9 +348510,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 807,
-    "news_picked_today": 121,
-    "news_dropped_today": 554
+    "news_seen_today": 829,
+    "news_picked_today": 124,
+    "news_dropped_today": 573
   },
   "book_momentum": {
     "live_count": 8,
