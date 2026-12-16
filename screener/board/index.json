@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T16:23:19Z",
+  "generated_at": "2026-12-16T16:31:18Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-644",
@@ -502,6 +502,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-736",
+      "headline": "Berliner Fintech: Kontist bekommt Probleme nach Cyberangriff nicht in den Griff – Kunden drohen mit Kündigung",
+      "headline_en": "Berliner Fintech: Kontist is not getting its problems under control after a cyberattack – customers threaten to cancel",
+      "url": "https://www.handelsblatt.com/finanzen/banken-versicherungen/banken/cyberangriff-kontist-bekommt-probleme-nicht-geloest-kunden-verlieren-geduld/100278073.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T15:43:13Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Kontist is experiencing significant problems after a cyberattack, with customers threatening to leave, indicating a severe operational and financial impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kontist is experiencing significant problems after a cyberattack, with customers threatening to leave, indicating a severe operational and financial impact.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity",
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kontist",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1963,55 +2013,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-453",
-      "headline": "HSBC Faces $8.5 Billion Equity Reduction on China Bank Stake",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-16/hsbc-faces-8-5-billion-equity-reduction-on-china-bank-stake",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T09:29:38Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "HSBC faces an $8.5 billion equity reduction due to accounting changes regarding its stake in Bank of Communications.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "HSBC faces an $8.5 billion equity reduction due to accounting changes regarding its stake in Bank of Communications.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HSBC",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -300950,75 +300951,6 @@
   "handoffs": [],
   "ideas": [
     {
-      "idea_id": "IDEA-f5b09d965873",
-      "idea_version": "IDEAV-85b67a2aa0bd2566",
-      "idea_version_started_at": "2026-12-15T04:41:06Z",
-      "ticker": "INA.AX",
-      "company": "Ingenia Communities Group",
-      "exchange": "Australian",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Ingenia Communities Group has made an unconditional acquisition of Peet, which will expand its operations.",
-      "why_now": "The acquisition was announced as unconditional on December 15, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 76,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5cc5f05e291e"
-      ],
-      "primary_source_event_id": "EVT-5cc5f05e291e",
-      "source_headlines": [
-        "INA: Acquisition of Peet Unconditional [price-sensitive]"
-      ],
-      "source_headline": "INA: Acquisition of Peet Unconditional [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.INA?key=2924-03174913-2A1717064",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T04:23:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T04:41:06Z",
-      "updated_at": "2026-12-15T04:41:06Z",
-      "decay_at": "2026-12-16T16:23:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4c3197aa39ce",
       "idea_version": "IDEAV-2f9ef24327d7e6a7",
       "idea_version_started_at": "2026-12-16T06:57:20Z",
@@ -303728,77 +303660,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8f476378f9e6",
-      "idea_version": "IDEAV-154935da43fd3741",
-      "idea_version_started_at": "2026-12-15T04:41:06Z",
-      "ticker": "PSQ.AX",
-      "company": "Pacific Smiles Group",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The court has approved the scheme of arrangement, which is a key step in the acquisition process.",
-      "why_now": "The court approval was granted on December 15, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3c7b98ce02e6"
-      ],
-      "primary_source_event_id": "EVT-3c7b98ce02e6",
-      "source_headlines": [
-        "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]"
-      ],
-      "source_headline": "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PPC?key=2924-03174914-6A1360641",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T04:23:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T04:41:06Z",
-      "updated_at": "2026-12-15T04:41:06Z",
-      "decay_at": "2026-12-16T16:23:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7e171000b333",
       "idea_version": "IDEAV-9f952975afc8a765",
       "idea_version_started_at": "2026-12-16T06:57:20Z",
@@ -304442,6 +304303,75 @@
       "surfaced_at": "2026-12-14T11:05:05Z",
       "updated_at": "2026-12-14T11:05:05Z",
       "decay_at": "2026-12-15T20:00:36Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-f5b09d965873",
+      "idea_version": "IDEAV-85b67a2aa0bd2566",
+      "idea_version_started_at": "2026-12-15T04:41:06Z",
+      "ticker": "INA.AX",
+      "company": "Ingenia Communities Group",
+      "exchange": "Australian",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Ingenia Communities Group has made an unconditional acquisition of Peet, which will expand its operations.",
+      "why_now": "The acquisition was announced as unconditional on December 15, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 76,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-5cc5f05e291e"
+      ],
+      "primary_source_event_id": "EVT-5cc5f05e291e",
+      "source_headlines": [
+        "INA: Acquisition of Peet Unconditional [price-sensitive]"
+      ],
+      "source_headline": "INA: Acquisition of Peet Unconditional [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.INA?key=2924-03174913-2A1717064",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T04:23:27Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T04:41:06Z",
+      "updated_at": "2026-12-15T04:41:06Z",
+      "decay_at": "2026-12-16T16:23:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -306623,6 +306553,77 @@
       "surfaced_at": "2026-12-15T01:18:33Z",
       "updated_at": "2026-12-15T01:18:33Z",
       "decay_at": "2026-12-16T12:39:14Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-8f476378f9e6",
+      "idea_version": "IDEAV-154935da43fd3741",
+      "idea_version_started_at": "2026-12-15T04:41:06Z",
+      "ticker": "PSQ.AX",
+      "company": "Pacific Smiles Group",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The court has approved the scheme of arrangement, which is a key step in the acquisition process.",
+      "why_now": "The court approval was granted on December 15, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3c7b98ce02e6"
+      ],
+      "primary_source_event_id": "EVT-3c7b98ce02e6",
+      "source_headlines": [
+        "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]"
+      ],
+      "source_headline": "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PPC?key=2924-03174914-6A1360641",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T04:23:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T04:41:06Z",
+      "updated_at": "2026-12-15T04:41:06Z",
+      "decay_at": "2026-12-16T16:23:37Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310244,14 +310245,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 583,
+    "total_count": 585,
     "shown_count": 500,
-    "hidden_count": 83,
+    "hidden_count": 85,
     "side_counts": {
       "long": {
-        "total_count": 297,
+        "total_count": 299,
         "shown_count": 250,
-        "hidden_count": 47
+        "hidden_count": 49
       },
       "short": {
         "total_count": 286,
@@ -310275,6 +310276,152 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8f476378f9e6",
+        "idea_version": "IDEAV-154935da43fd3741",
+        "idea_version_started_at": "2026-12-15T04:41:06Z",
+        "ticker": "PSQ.AX",
+        "company": "Pacific Smiles Group",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The court has approved the scheme of arrangement, which is a key step in the acquisition process.",
+        "why_now": "The court approval was granted on December 15, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3c7b98ce02e6"
+        ],
+        "primary_source_event_id": "EVT-3c7b98ce02e6",
+        "source_headlines": [
+          "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]"
+        ],
+        "source_headline": "PPC: COURT APPROVES SCHEME OF ARRANGEMENT [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PPC?key=2924-03174914-6A1360641",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T04:23:37Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T04:41:06Z",
+        "updated_at": "2026-12-15T04:41:06Z",
+        "decay_at": "2026-12-16T16:23:37Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T16:23:37Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-f5b09d965873",
+        "idea_version": "IDEAV-85b67a2aa0bd2566",
+        "idea_version_started_at": "2026-12-15T04:41:06Z",
+        "ticker": "INA.AX",
+        "company": "Ingenia Communities Group",
+        "exchange": "Australian",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Ingenia Communities Group has made an unconditional acquisition of Peet, which will expand its operations.",
+        "why_now": "The acquisition was announced as unconditional on December 15, 2026.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 76,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-5cc5f05e291e"
+        ],
+        "primary_source_event_id": "EVT-5cc5f05e291e",
+        "source_headlines": [
+          "INA: Acquisition of Peet Unconditional [price-sensitive]"
+        ],
+        "source_headline": "INA: Acquisition of Peet Unconditional [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.INA?key=2924-03174913-2A1717064",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T04:23:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T04:41:06Z",
+        "updated_at": "2026-12-15T04:41:06Z",
+        "decay_at": "2026-12-16T16:23:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-16T16:23:27Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-64c294dd306d",
         "idea_version": "IDEAV-c18807449f6da433",
@@ -343451,157 +343598,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-cdd363f4030a",
-        "idea_version": "IDEAV-d8210cbfe0b4c875",
-        "idea_version_started_at": "2026-12-01T12:48:12Z",
-        "ticker": "SQ",
-        "company": "Block",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Block is raising $2.87 billion via debt to fund refinancing, growth, and buybacks, indicating a strategic use of capital to enhance shareholder value.",
-        "why_now": "The financing plan was reported on December 1, 2026, suggesting an active capital management strategy.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-59dc1a4229fd"
-        ],
-        "primary_source_event_id": "EVT-59dc1a4229fd",
-        "source_headlines": [
-          "Block To Raise $2.87 Billion Via Debt To Fund Refinance, Growth and Buyback"
-        ],
-        "source_headline": "Block To Raise $2.87 Billion Via Debt To Fund Refinance, Growth and Buyback",
-        "source_url": "https://www.benzinga.com/news/financing/26/12/63735646/block-to-raise-2-87-billion-via-debt-to-fund-refinance-growth-and-buyback",
-        "source_name": "Benzinga",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-01T10:49:12Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T12:48:12Z",
-        "updated_at": "2026-12-01T12:48:12Z",
-        "decay_at": "2026-12-02T22:49:12Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T10:58:52Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d2a6d01493e9",
-        "idea_version": "IDEAV-908c1d286046f8fb",
-        "idea_version_started_at": "2026-12-01T12:48:12Z",
-        "ticker": "02473",
-        "company": "XXF",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company completed a discloseable transaction involving the acquisition of 100% of a target company through the issuance of consideration shares.",
-        "why_now": "The completion was announced on December 1, 2026, indicating a new asset for the company.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "price and market expectations",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "unknown",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-e6f0602d5d2b"
-        ],
-        "primary_source_event_id": "EVT-e6f0602d5d2b",
-        "source_headlines": [
-          "XXF (02473): COMPLETION OF DISCLOSEABLE TRANSACTION IN RELATION TO THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL IN THE TARGET COMPANY INVOLVING ISSUE OF CONSIDERATION SHARES UNDER SPECIFIC MANDATE"
-        ],
-        "source_headline": "XXF (02473): COMPLETION OF DISCLOSEABLE TRANSACTION IN RELATION TO THE PROPOSED ACQUISITION OF 100% OF THE ISSUED SHARE CAPITAL IN THE TARGET COMPANY INVOLVING ISSUE OF CONSIDERATION SHARES UNDER SPECIFIC MANDATE",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1201/2026120102858.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-01T10:09:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-01T12:48:12Z",
-        "updated_at": "2026-12-01T12:48:12Z",
-        "decay_at": "2026-12-02T22:09:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-04T10:58:52Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-cfc93b7a7fd0",
         "idea_version": "IDEAV-7efa412ef7a45239",
         "idea_version_started_at": "2026-12-01T12:48:12Z",
@@ -347471,7 +347467,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3343,
-    "live_count": 47,
+    "live_count": 45,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -347490,9 +347486,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 208463,
-    "news_picked_today": 1435,
-    "news_dropped_today": 14745
+    "news_seen_today": 210649,
+    "news_picked_today": 1488,
+    "news_dropped_today": 14836
   },
   "book_momentum": {
     "live_count": 8,
