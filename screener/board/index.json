@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:21:47Z",
+  "generated_at": "2026-12-16T18:28:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-920",
@@ -543,6 +543,55 @@
           "name": "CSPC Pharmaceutical",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-935",
+      "headline": "GE Aerospace to invest nearly $350 million to boost US military engine production",
+      "headline_en": null,
+      "url": "https://www.defensenews.com/industry/techwatch/2026/12/16/ge-aerospace-to-invest-nearly-350-million-to-boost-us-military-engine-production/",
+      "source_name": "Defense News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T17:59:53Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "GE Aerospace announced $350 million capex investment to expand US military engine production capacity, materially affecting near-term cash flow and strategic capital allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "GE Aerospace announced $350 million capex investment to expand US military engine production capacity, materially affecting near-term cash flow and strategic capital allocation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "GE Aerospace",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1979,55 +2028,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-668",
-      "headline": "Progressive Reports 38% Decline In November Net Income",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/progressive-reports-38-decline-november-net-income",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T13:37:23Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Company reported a significant 38% decline in net income for November.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Company reported a significant 38% decline in net income for November.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Progressive",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -347496,9 +347496,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 227072,
-    "news_picked_today": 1835,
-    "news_dropped_today": 16073
+    "news_seen_today": 227760,
+    "news_picked_today": 1847,
+    "news_dropped_today": 16109
   },
   "book_momentum": {
     "live_count": 8,
