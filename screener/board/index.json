@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:15:44Z",
+  "generated_at": "2026-12-16T18:21:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261216-920",
@@ -649,6 +649,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261216-931",
+      "headline": "Google to pay $1 billion to settle FTC children’s privacy claims, give schools AI-free search",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/google-to-pay-1-billion-to-settle-ftc-children-s-privacy-claims-give-schools-ai-free-search-11797440933541.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T17:38:18Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Google agreed to a $1 billion settlement with the FTC regarding privacy claims.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Google agreed to a $1 billion settlement with the FTC regarding privacy claims.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261216-886",
       "headline": "Samsung Raises U.S. Semiconductor Investment Plans to $133 Billion",
       "headline_en": null,
@@ -742,6 +791,65 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261216-923",
+      "headline": "Marlboro Maker Altria, Japan Tobacco Make $37 Billion Move for Britain’s Imperial Brands",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/retail/imperial-brands-shares-hit-multi-year-highs-on-altria-bid-rejection-report-6c0d6eec?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-16T17:18:00Z",
+      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
+      "prelim_note": "Altria and Japan Tobacco agreed to acquire Imperial Brands for $37 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Altria and Japan Tobacco agreed to acquire Imperial Brands for $37 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Altria Group",
+          "ticker": "MO",
+          "listing_country": "US"
+        },
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Imperial Brands",
+          "ticker": "IMB",
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -892,65 +1000,6 @@
           "name": "Inwit",
           "ticker": null,
           "listing_country": "IT"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-842",
-      "headline": "Marlboro Maker Altria, Japan Tobacco Make $37 Billion Approach for Imperial Brands",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/retail/imperial-brands-shares-hit-multi-year-highs-on-altria-bid-rejection-report-6c0d6eec?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T16:49:00Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "Altria and Japan Tobacco have made a $37 billion acquisition approach for Imperial Brands.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Altria and Japan Tobacco have made a $37 billion acquisition approach for Imperial Brands.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Altria Group",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
-          "listing_country": "JP"
-        },
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -1976,55 +2025,6 @@
           "name": "Progressive",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261216-562",
-      "headline": "TSMC Picks Texas’s Brazos County for Its Next $22.6 Billion Chip Campus",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/16/tsmc-picks-texass-brazos-county-for-its-next-22-6-billion-chip-campus/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T13:22:07Z",
-      "sweep_file": "screener/inbox/2026-12-16_sweep.json",
-      "prelim_note": "TSMC announces $22.6 billion chip-manufacturing campus in Brazos County, Texas—a named, quantified major capital commitment affecting capital structure and long-term capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC announces $22.6 billion chip-manufacturing campus in Brazos County, Texas—a named, quantified major capital commitment affecting capital structure and long-term capacity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Taiwan Semiconductor Manufacturing Company (TSMC)",
-          "ticker": "TSM",
-          "listing_country": "TW"
         }
       ],
       "size_bucket": "mega",
@@ -347496,9 +347496,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 226288,
-    "news_picked_today": 1807,
-    "news_dropped_today": 16005
+    "news_seen_today": 227072,
+    "news_picked_today": 1835,
+    "news_dropped_today": 16073
   },
   "book_momentum": {
     "live_count": 8,
