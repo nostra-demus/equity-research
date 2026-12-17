@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:17:44Z",
+  "generated_at": "2026-12-17T17:24:46Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -591,6 +591,115 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-845",
+      "headline": "Wells Fargo’s Joe Quatrochi Just Downgraded Micron and Slashed Its Target to $860. The Stock Is Climbing 4% Anyway on a $600 Million Wolfspeed Deal",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/17/wells-fargos-joe-quatrochi-just-downgraded-micron-and-slashed-its-target-to-860-the-stock-is-climbing-4-anyway-on-a-600-million-wolfspeed-deal/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T16:56:29Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Micron received a downgrade but is also involved in a $600 million deal with Wolfspeed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Micron received a downgrade but is also involved in a $600 million deal with Wolfspeed.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Micron",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Wolfspeed",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-842",
+      "headline": "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/rocket-lab-completes-acquisition-iridium-communications-inc-2700-cash-and-04000-shares",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T16:28:28Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Rocket Lab announced the acquisition of Iridium Communications for $27.00 per share.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Rocket Lab announced the acquisition of Iridium Communications for $27.00 per share.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rocket Lab",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Iridium Communications Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1893,104 +2002,6 @@
           "name": "Hyundai Motor",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-480",
-      "headline": "UK’s Imperial Brands rejects huge £28.8bn takeover by cigarette giant rival",
-      "headline_en": null,
-      "url": "https://www.independent.co.uk/news/business/imperial-brands-cigarettes-marlboro-deal-b3104389.html",
-      "source_name": "The Independent — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T09:26:43Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Imperial Brands rejected a takeover bid valued at £28.8 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands rejected a takeover bid valued at £28.8 billion.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-545",
-      "headline": "Tobacco group Imperial Brands rejects £28.8bn offer from US and Japanese rivals",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/2026/dec/17/tobacco-group-imperial-brands-rejects-offer-from-us-and-japanese-rivals",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T09:21:13Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Imperial Brands rejected a takeover offer valued at £28.8 billion, indicating significant M&A interest in the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands rejected a takeover offer valued at £28.8 billion, indicating significant M&A interest in the sector.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -348638,9 +348649,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 147292,
-    "news_picked_today": 1600,
-    "news_dropped_today": 15163
+    "news_seen_today": 149093,
+    "news_picked_today": 1632,
+    "news_dropped_today": 15371
   },
   "book_momentum": {
     "live_count": 8,
