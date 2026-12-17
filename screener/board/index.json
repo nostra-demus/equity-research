@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:58:43Z",
+  "generated_at": "2026-12-17T18:04:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -591,6 +591,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-903",
+      "headline": "Rizla maker Imperial Brands rejects £28.5bn mega-bid by Marlboro man - but leaves door open to takeover with analysts naming price of £32bn",
+      "headline_en": null,
+      "url": "https://www.thisismoney.co.uk/money/markets/article-16374909/Marlboro-Man-launches-28-5bn-mega-bid-British-cigarette-giant-Rizla-maker-Imperial-Brands-biggest-foreign-raid-London-stock-market-year.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
+      "source_name": "This is Money (Daily Mail) — Markets",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T17:33:12Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Imperial Brands rejected a £28.5bn takeover bid, signaling potential for a higher offer or strategic shift.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Imperial Brands rejected a £28.5bn takeover bid, signaling potential for a higher offer or strategic shift.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial Brands",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1944,56 +1993,6 @@
       "event_types": [
         "regulatory",
         "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TikTok",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-718",
-      "headline": "EU fines TikTok almost €2bn for being too addictive",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/cdc92a44-2db5-48e3-963c-b3421eb0bb69?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T11:00:07Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The EU fining TikTok almost €2bn for being too addictive is a significant regulatory action with a quantified financial penalty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The EU fining TikTok almost €2bn for being too addictive is a significant regulatory action with a quantified financial penalty.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -348649,9 +348648,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 159299,
-    "news_picked_today": 1709,
-    "news_dropped_today": 15678
+    "news_seen_today": 160928,
+    "news_picked_today": 1727,
+    "news_dropped_today": 15732
   },
   "book_momentum": {
     "live_count": 8,
