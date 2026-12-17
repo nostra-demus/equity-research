@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-17T22:39:48Z",
+  "generated_at": "2026-12-17T22:48:18Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261217-1258",
+      "headline": "425 - DOMINION ENERGY, INC (0000715957) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/715957/000110465926138573/0001104659-26-138573-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-17T22:29:33Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Form 425 M&A communication naming mega-cap Dominion Energy as subject indicates Dominion is party to a business combination, likely as target—a material corporate development event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Form 425 M&A communication naming mega-cap Dominion Energy as subject indicates Dominion is party to a business combination, likely as target—a material corporate development event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dominion Energy, Inc.",
+          "ticker": "D",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261217-793",
       "headline": "HUNLICAR GROUP (03638): JOINT ANNOUNCEMENT (1) CONDITIONAL SALE AND PURCHASE AGREEMENTS; (2) POSSIBLE MANDATORY CONDITIONAL CASH OFFER BY SHENWAN HONGYUAN CAPITAL (H.K.) LIMITED FOR AND ON BEHALF OF HONG KONG LIYE GROUP CO., LIMITED TO ACQUIRE ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR, ITS ULTIMATE BENEFICIAL OWNERS AND PARTIES ACTING IN CONCERT WITH ANY OF THEM); (3) APPOINTMENT OF INDEPENDENT FINANCIAL ADVISER; A",
@@ -1928,60 +1977,6 @@
         },
         {
           "name": "Wolfspeed",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-842",
-      "headline": "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/rocket-lab-completes-acquisition-iridium-communications-inc-2700-cash-and-04000-shares",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T16:28:28Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Rocket Lab announced the acquisition of Iridium Communications for $27.00 per share.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Rocket Lab announced the acquisition of Iridium Communications for $27.00 per share.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Rocket Lab",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Iridium Communications Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -348644,9 +348639,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 192031,
-    "news_picked_today": 2482,
-    "news_dropped_today": 19347
+    "news_seen_today": 192568,
+    "news_picked_today": 2516,
+    "news_dropped_today": 19553
   },
   "book_momentum": {
     "live_count": 8,
