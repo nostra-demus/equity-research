@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:58:39Z",
+  "generated_at": "2026-12-17T01:42:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-001",
@@ -149,20 +149,123 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261217-090",
-      "headline": "Samsung to spend up to US$133 billion to expand US chipmaking operations",
+      "inbox_id": "INB-20261217-109",
+      "headline": "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs",
       "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/samsung-spend-us133-billion-expand-us-chipmaking-operations",
-      "source_name": "The Business Times (Singapore)",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283977",
+      "source_name": "Business Korea — All English Articles",
       "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:46:32Z",
+      "found_at": "2026-12-17T04:41:20Z",
       "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Samsung announced a major US$133 billion investment to expand US chipmaking operations.",
+      "prelim_note": "Samsung is significantly expanding its Texas chip investment to $133 billion, including three new 2-nanometer fabs.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Samsung announced a major US$133 billion investment to expand US chipmaking operations.",
+      "triage_reason": "Samsung is significantly expanding its Texas chip investment to $133 billion, including three new 2-nanometer fabs.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-132",
+      "headline": "Altria and Japan Tobacco sweeten Imperial bid to £28.5 billion",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/17/companies/imperial-brands-new-acquisition-offer/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:36:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Altria and Japan Tobacco have increased their bid for Imperial to £28.5 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Altria and Japan Tobacco have increased their bid for Imperial to £28.5 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Altria",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Japan Tobacco",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-127",
+      "headline": "Samsung to spend up to US$133 billion to expand US chipmaking operations",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/samsung-to-spend-up-to-us133-billion-to-expand-us-chipmaking-operations",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:35:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Samsung announced a massive US$133 billion investment to expand US chipmaking operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung announced a massive US$133 billion investment to expand US chipmaking operations.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -193,6 +296,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-128",
+      "headline": "EuroSports Global seeks trading suspension after $1.8 million of loans revealed in audit",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/eurosports-global-seeks-trading-suspension-after-1-8-million-of-loans-revealed-in-audit",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "EuroSports Global requested a trading suspension following the disclosure of $1.8 million in undisclosed loans.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "EuroSports Global requested a trading suspension following the disclosure of $1.8 million in undisclosed loans.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EuroSports Global",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -247,6 +399,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-094",
+      "headline": "Lennar Corporation Reports Fourth Quarter and Fiscal 2026 Results",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/lennar-corporation-reports-fourth-quarter-and-fiscal-2026-results",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T00:38:51Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Lennar Corporation reported its Q4 and full-year fiscal 2026 financial results.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Lennar Corporation reported its Q4 and full-year fiscal 2026 financial results.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Lennar Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-055",
       "headline": "KBR, Inc. Board of Directors Approves Spin-Off of Trinzic",
       "headline_en": null,
@@ -291,56 +492,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-032",
-      "headline": "EuroSports Global seeks trading suspension after S$1.8 million of loans revealed in audit",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/eurosports-global-seeks-trading-suspension-after-s1-8-million-loans-revealed-audit",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:18:52Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "EuroSports Global requested a trading suspension following the discovery of S$1.8 million in undisclosed loans, signaling potential financial distress and accounting issues.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "EuroSports Global requested a trading suspension following the discovery of S$1.8 million in undisclosed loans, signaling potential financial distress and accounting issues.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EuroSports Global",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -444,6 +595,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-099",
+      "headline": "PHO: Trading Halt [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PHO?key=2924-03175883-3A709243",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T01:11:22Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Trading halt for PHO pending price-sensitive announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Trading halt for PHO pending price-sensitive announcement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PHO",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-098",
+      "headline": "INCON (01500): TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700111.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T00:53:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Trading halt for Incon (01500) pending announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Trading halt for Incon (01500) pending announcement.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Incon",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-079",
       "headline": "PHO: Pause in Trading [price-sensitive]",
       "headline_en": null,
@@ -488,6 +737,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-113",
+      "headline": "HK이노엔 케이캡, 유럽 47개국 7600억원 규모 역대 최대 수출",
+      "headline_en": "HK inno.N K-CAB, record-breaking export deal worth 760 billion KRW to 47 European countries",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283973",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T00:56:29Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "HK inno.N secured a record export deal for K-CAB worth 760 billion KRW across 47 European countries.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "HK inno.N secured a record export deal for K-CAB worth 760 billion KRW across 47 European countries.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HK inno.N",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -623,6 +921,55 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-104",
+      "headline": "FERROVIAL N.V. ANNOUNCES AN IMPAIRMENT IN RELATION TO ITS INVESTMENT IN JFK NEW TERMINAL ONE",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ferrovial-nv-announces-impairment-relation-its-investment-jfk-new-terminal-one",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T00:48:32Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Ferrovial announced an impairment related to its investment in JFK New Terminal One, impacting its financial position.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Ferrovial announced an impairment related to its investment in JFK New Terminal One, impacting its financial position.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Ferrovial",
+          "ticker": null,
+          "listing_country": "ES"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -775,50 +1122,99 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261217-074",
-      "headline": "INCON (01500): EXCHANGE NOTICE - TRADING HALT",
+      "inbox_id": "INB-20261217-130",
+      "headline": "Anchorage puts forward two bids for David Jones as rivals walk",
       "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700155.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T00:51:00Z",
+      "url": "https://www.afr.com/companies/retail/anchorage-puts-forward-two-bids-for-david-jones-as-rivals-walk-20261217-p61mdv?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:26:46Z",
       "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Trading halt for Incon indicates a pending material announcement or regulatory issue.",
+      "prelim_note": "Anchorage is bidding for David Jones, indicating ongoing M&A activity for the retailer.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 93,
-      "triage_reason": "Trading halt for Incon indicates a pending material announcement or regulatory issue.",
-      "region": "CN",
+      "triage_score": 90,
+      "triage_reason": "Anchorage is bidding for David Jones, indicating ongoing M&A activity for the retailer.",
+      "region": "OTHER",
       "relevance": "material",
       "materiality_pre_score": 60,
       "rank_factors": {
         "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
         "recency": 5,
         "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "regulatory"
+        "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Incon",
-          "ticker": "01500",
-          "listing_country": "CN"
+          "name": "David Jones",
+          "ticker": null,
+          "listing_country": null
         }
       ],
-      "size_bucket": "unknown",
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-121",
+      "headline": "Alcoa Corporation Announces Pricing Terms of Offers to Purchase for Cash Certain Outstanding Securities Listed Below",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/alcoa-corporation-announces-pricing-terms-offers-purchase-cash-certain-outstanding",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T00:58:37Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Alcoa is managing its debt profile through cash tender offers for outstanding securities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "Alcoa is managing its debt profile through cash tender offers for outstanding securities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alcoa Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1059,6 +1455,104 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-116",
+      "headline": "Avista Corporation Reports Washington Utilities and Transportation Commission Final Order on Multi-Year Electric and Natural Gas General Rate Cases",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/avista-corporation-reports-washington-utilities-and-transportation-commission-final-order",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:18:32Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The utility commission issued a final order on multi-year rate cases, which directly impacts the company's future revenue and tariff structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "The utility commission issued a final order on multi-year rate cases, which directly impacts the company's future revenue and tariff structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Avista Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-118",
+      "headline": "Gyre Therapeutics, Inc. Announces NMPA Approval of CONPRAY™ in China",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/gyre-therapeutics-inc-announces-nmpa-approval-conpraytm-china",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:08:41Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "NMPA approval of CONPRAY in China is a major regulatory milestone that enables commercialization in a key market.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "NMPA approval of CONPRAY in China is a major regulatory milestone that enables commercialization in a key market.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Gyre Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1305,6 +1799,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-095",
+      "headline": "Ajman court orders liquidation of decoration company with Dh990,000 in debts, nearly 20 times its capital",
+      "headline_en": null,
+      "url": "https://www.emirates247.com/uae/ajman-court-orders-liquidation-of-decoration-company-with-dh990000-in-debts-nearly-20-times-its-capital/8911",
+      "source_name": "Emirates 24|7 — UAE",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "An Ajman court ordered the liquidation of a decoration company due to Dh990,000 in debts.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "An Ajman court ordered the liquidation of a decoration company due to Dh990,000 in debts.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-030",
       "headline": "Beloved breakfast chain closes all restaurants after 16 years",
       "headline_en": null,
@@ -1391,523 +1928,6 @@
       ],
       "issuer_linkage": "primary",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-084",
-      "headline": "Philippine Senate set to vote in impeachment trial of VP Sara Duterte",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/16/philippine-senate-set-to-vote-on-impeaching-vice-president-sara-duterte?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-16T23:58:38Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Impeachment trial of the Vice President indicates significant political instability in the Philippines.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Impeachment trial of the Vice President indicates significant political instability in the Philippines.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-041",
-      "headline": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-      "headline_en": null,
-      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-      "source_name": "TechCrunch",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:21:58Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Allegations from former researchers regarding compromised safety standards could lead to increased regulatory scrutiny and reputational damage for AI leaders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Allegations from former researchers regarding compromised safety standards could lead to increased regulatory scrutiny and reputational damage for AI leaders.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "OpenAI",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Anthropic",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-069",
-      "headline": "Anthropic Seeks $17 Billion For Nvidia Chips: Sources",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-17/anthropic-seeks-17-billion-for-nvidia-chips-sources-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:35:44Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Anthropic is seeking $17 billion for Nvidia chips, indicating massive demand for hardware.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Anthropic is seeking $17 billion for Nvidia chips, indicating massive demand for hardware.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Anthropic",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-086",
-      "headline": "SEC staff says certain DeFi lending activities don’t require registration",
-      "headline_en": null,
-      "url": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:44:15Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "SEC staff guidance suggesting certain DeFi lending activities do not require registration reduces regulatory uncertainty for the sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "SEC staff guidance suggesting certain DeFi lending activities do not require registration reduces regulatory uncertainty for the sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-050",
-      "headline": "Senate passes Chinese car ban, sends to House",
-      "headline_en": null,
-      "url": "https://www.politico.com/live-updates/2026/12/16/congress/senate-chinese-car-ban-01217124",
-      "source_name": "POLITICO — Congress",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:32:08Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "A Senate-passed ban on Chinese cars represents a major shift in trade policy and regulatory risk for the automotive sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "A Senate-passed ban on Chinese cars represents a major shift in trade policy and regulatory risk for the automotive sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-044",
-      "headline": "Can Hong Kong firms flag data breaches within 48 hours and avoid HK$8m penalties?",
-      "headline_en": null,
-      "url": "https://www.scmp.com/news/hong-kong/hong-kong-economy/article/3378371/can-hong-kong-firms-flag-data-breaches-within-48-hours-and-avoid-hk8m-penalties",
-      "source_name": "South China Morning Post",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:30:08Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Hong Kong is considering stricter data breach reporting requirements with significant financial penalties of up to HK$8m.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "Hong Kong is considering stricter data breach reporting requirements with significant financial penalties of up to HK$8m.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-048",
-      "headline": "Philippine Senate set to vote on impeaching Vice President Sara Duterte",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/16/philippine-senate-set-to-vote-on-impeaching-vice-president-sara-duterte?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-16T23:58:38Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The potential impeachment of the Vice President of the Philippines indicates significant political instability in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "The potential impeachment of the Vice President of the Philippines indicates significant political instability in the region.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-057",
-      "headline": "Nidec Rises on Profit Outlook Despite Lack of Auditor Sign-Off",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-17/nidec-rises-on-profit-outlook-despite-lack-of-auditor-sign-off",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:26:30Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The stock rose on a profit outlook despite the lack of auditor sign-off, which is a significant governance risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "The stock rose on a profit outlook despite the lack of auditor sign-off, which is a significant governance risk.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nidec",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-035",
-      "headline": "Senate Passes Chinese Car Ban, Setting Up Final House Vote",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-16/senate-passes-chinese-car-ban-setting-up-final-vote-in-house",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T23:16:36Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "US Senate passes legislative ban on Chinese vehicle imports; still requires House passage but signals regulatory shift that alters competitive dynamics, demand, and supply-chain strategy for global automakers and EV suppliers.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 80,
-      "triage_reason": "US Senate passes legislative ban on Chinese vehicle imports; still requires House passage but signals regulatory shift that alters competitive dynamics, demand, and supply-chain strategy for global automakers and EV suppliers.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-009",
-      "headline": "SAIMO (02571): (1) PROPOSED ABOLITION OF THE SUPERVISORY COMMITTEE, PROPOSED AMENDMENTS TO THE ARTICLES OF ASSOCIATION AND PROPOSED AMENDMENTS TO THE RELATED CORPORATE GOVERNANCE RULES; AND (2) PROPOSED APPOINTMENT OF NON-EXECUTIVE DIRECTOR",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700005.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T22:05:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Saimo proposed significant corporate governance changes including the abolition of the supervisory committee and a new director appointment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "Saimo proposed significant corporate governance changes including the abolition of the supervisory committee and a new director appointment.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saimo",
-          "ticker": "02571",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-008",
-      "headline": "BANKOFZHENGZHOU (06196): ANNOUNCEMENT ON COMPLETION OF ISSUANCE OF THE SECOND TRANCHE OF 2026 FINANCIAL BONDS",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700009.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T22:05:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Bank of Zhengzhou completed the issuance of the second tranche of 2026 financial bonds.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "Bank of Zhengzhou completed the issuance of the second tranche of 2026 financial bonds.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Bank of Zhengzhou",
-          "ticker": "06196",
-          "listing_country": "CN"
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -302885,6 +302905,77 @@
   "handoffs": [],
   "ideas": [
     {
+      "idea_id": "IDEA-59066f739637",
+      "idea_version": "IDEAV-7e1e37663e848c73",
+      "idea_version_started_at": "2026-12-17T01:19:25Z",
+      "ticker": "WTRG",
+      "company": "Essential Utilities, Inc.",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "American Water Works filed Form 425 M&A disclosures indicating an ongoing business combination process targeting Essential Utilities.",
+      "why_now": "Form 425 regulatory filings were submitted on December 16, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 77,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b52f055c986d",
+        "EVT-fd79701fde07"
+      ],
+      "primary_source_event_id": "EVT-b52f055c986d",
+      "source_headlines": [
+        "425 - American Water Works Company, Inc. (0001410636) (Filed by)",
+        "425 - Essential Utilities, Inc. (0000078128) (Subject)"
+      ],
+      "source_headline": "425 - American Water Works Company, Inc. (0001410636) (Filed by)",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1410636/000119312526499486/0001193125-26-499486-index.htm",
+      "source_name": "SEC EDGAR — Latest 425 (M&A Business-Combination Communications)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T21:47:50Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T01:19:25Z",
+      "updated_at": "2026-12-17T01:19:25Z",
+      "decay_at": "2026-12-18T09:47:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-3d9be100b359",
       "idea_version": "IDEAV-616ed7d68f2fa3ac",
       "idea_version_started_at": "2026-12-16T19:03:31Z",
@@ -303440,6 +303531,76 @@
       "surfaced_at": "2026-12-15T15:27:47Z",
       "updated_at": "2026-12-15T23:56:32Z",
       "decay_at": "2026-12-17T10:58:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-e6dabc8c5f11",
+      "idea_version": "IDEAV-ad04fe9409ff31a4",
+      "idea_version_started_at": "2026-12-17T01:19:25Z",
+      "ticker": "PBA",
+      "company": "Pembina Pipeline Corporation",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Pembina detailed a $13 billion pipeline and infrastructure development project pipeline aimed at long-term volume and fee growth.",
+      "why_now": "Details of the $13-billion development plan were disclosed on December 16, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f1e306fe13e0"
+      ],
+      "primary_source_event_id": "EVT-f1e306fe13e0",
+      "source_headlines": [
+        "Pembina details $13-billion in development projects"
+      ],
+      "source_headline": "Pembina details $13-billion in development projects",
+      "source_url": "https://www.theglobeandmail.com/business/article-pembina-details-13-billion-in-development-projects/",
+      "source_name": "The Globe and Mail",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T18:26:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T01:19:25Z",
+      "updated_at": "2026-12-17T01:19:25Z",
+      "decay_at": "2026-12-18T06:26:08Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304704,6 +304865,78 @@
       "surfaced_at": "2026-12-15T02:56:57Z",
       "updated_at": "2026-12-16T15:15:27Z",
       "decay_at": "2026-12-18T00:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-4b7517872828",
+      "idea_version": "IDEAV-fa3675cfb706fbc1",
+      "idea_version_started_at": "2026-12-17T01:19:25Z",
+      "ticker": "LEN",
+      "company": "Lennar Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Lennar missed Q4 earnings estimates while management cited a material deterioration in broader housing market demand, signaling margin pressure.",
+      "why_now": "Q4 earnings were reported with severe housing market commentary on December 16, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7fb2b83cc9fa"
+      ],
+      "primary_source_event_id": "EVT-7fb2b83cc9fa",
+      "source_headlines": [
+        "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'"
+      ],
+      "source_headline": "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'",
+      "source_url": "https://www.benzinga.com/markets/earnings/26/12/64233345/len-earnings-q4-fy2026",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T22:00:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T01:19:25Z",
+      "updated_at": "2026-12-17T01:19:25Z",
+      "decay_at": "2026-12-18T10:00:53Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310655,78 +310888,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ab9b382b87c1",
-      "idea_version": "IDEAV-415acedee34f457a",
-      "idea_version_started_at": "2026-12-14T00:07:56Z",
-      "ticker": "06666",
-      "company": "Evergrande Property Services Group Limited",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Goldman Sachs has issued a composite document for an unconditional mandatory cash offer for all remaining shares, setting a firm valuation floor for equity holders.",
-      "why_now": "The composite offer document was formally filed on HKEX on December 13, 2026.",
-      "conviction": 72,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d5a33fd8599b"
-      ],
-      "primary_source_event_id": "EVT-d5a33fd8599b",
-      "source_headlines": [
-        "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)"
-      ],
-      "source_headline": "EVERG SERVICES (06666): COMPOSITE OFFER AND RESPONSE DOCUMENT - UNCONDITIONAL MANDATORY CASH OFFER BY GOLDMAN SACHS FOR AND ON BEHALF OF THE OFFEROR FOR ALL THE ISSUED SHARES OF THE COMPANY (OTHER THAN THOSE ALREADY OWNED OR AGREED TO BE ACQUIRED BY THE OFFEROR AND THE OFFEROR CONCERT PARTIES)",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400041.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T23:58:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:07:56Z",
-      "updated_at": "2026-12-14T00:07:56Z",
-      "decay_at": "2026-12-15T11:58:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-eedd16af8dba",
       "idea_version": "IDEAV-696b619c2da2629b",
       "idea_version_started_at": "2026-12-14T00:07:56Z",
@@ -310938,78 +311099,6 @@
       "surfaced_at": "2026-12-13T10:44:19Z",
       "updated_at": "2026-12-14T04:42:41Z",
       "decay_at": "2026-12-15T16:02:42Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-bdd0b8cf367f",
-      "idea_version": "IDEAV-f28a8d7a70e96384",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "CPV",
-      "company": "CopperCorp",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Shareholders approved the sale of Skyline, and drill plans are advancing, indicating positive operational progress.",
-      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-84ef82725357"
-      ],
-      "primary_source_event_id": "EVT-84ef82725357",
-      "source_headlines": [
-        "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]"
-      ],
-      "source_headline": "BUS: CopperCorp Vote Approves Skyline Sale, Drill Plans Advance [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BUS?key=2924-03174121-6A1360326",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-13T21:26:06Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:26:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311446,77 +311535,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-ad236d57300e",
-      "idea_version": "IDEAV-8cce3389cf07a99a",
-      "idea_version_started_at": "2026-12-14T00:07:56Z",
-      "ticker": "02431",
-      "company": "MINIEYE Technology",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The immediate dilution and supply overhang from placing new H shares under a general mandate directly pressures near-term equity per-share metrics.",
-      "why_now": "Primary regulatory filing posted on HKEX on December 13, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b9716a19274e"
-      ],
-      "primary_source_event_id": "EVT-b9716a19274e",
-      "source_headlines": [
-        "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE"
-      ],
-      "source_headline": "MINIEYE (02431): PLACING OF NEW H SHARES UNDER GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400001.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-13T22:03:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:07:56Z",
-      "updated_at": "2026-12-14T00:07:56Z",
-      "decay_at": "2026-12-15T10:03:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e2a2d0a7019a",
       "idea_version": "IDEAV-c189c3cc88f7fda7",
       "idea_version_started_at": "2026-12-15T00:58:50Z",
@@ -311664,40 +311682,40 @@
   "ideas_archive": {
     "schema_version": "ideas-archive/v1",
     "health": {
-      "status": "degraded",
-      "file_count": 502,
+      "status": "ok",
+      "file_count": 501,
       "suppression_count": 1,
       "corrupt_count": 0,
-      "invalid_count": 1,
+      "invalid_count": 0,
       "error": null
     },
-    "total_count": 575,
+    "total_count": 573,
     "shown_count": 500,
-    "hidden_count": 75,
+    "hidden_count": 73,
     "side_counts": {
       "long": {
-        "total_count": 294,
+        "total_count": 293,
         "shown_count": 250,
-        "hidden_count": 44
+        "hidden_count": 43
       },
       "short": {
-        "total_count": 281,
+        "total_count": 280,
         "shown_count": 250,
-        "hidden_count": 31
+        "hidden_count": 30
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2730,
-      "oldest_retained_at": "2026-11-26T02:31:00Z",
+      "evicted_count": 2732,
+      "oldest_retained_at": "2026-11-26T02:33:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1703,
-          "oldest_retained_at": "2026-12-01T12:15:07Z"
+          "evicted_count": 1704,
+          "oldest_retained_at": "2026-12-01T12:42:38Z"
         },
         "short": {
-          "evicted_count": 1031,
-          "oldest_retained_at": "2026-11-26T02:31:00Z"
+          "evicted_count": 1032,
+          "oldest_retained_at": "2026-11-26T02:33:00Z"
         }
       }
     },
@@ -317360,8 +317378,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T11:58:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317958,8 +317976,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T10:03:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T01:20:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318256,8 +318274,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T09:26:06Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T01:20:02Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -348895,8 +348913,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3353,
-    "live_count": 47,
+    "surfaced_total": 3356,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348915,9 +348933,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 462,
-    "news_picked_today": 96,
-    "news_dropped_today": 366
+    "news_seen_today": 737,
+    "news_picked_today": 152,
+    "news_dropped_today": 585
   },
   "book_momentum": {
     "live_count": 8,
