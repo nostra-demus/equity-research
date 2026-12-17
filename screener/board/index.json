@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-17T01:50:17Z",
+  "generated_at": "2026-12-17T02:01:36Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261217-138",
+      "headline": "STO: Santos announces final investment decision on Papua LNG",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.STO?key=2924-03175902-2A1717526",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T01:48:52Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Santos announced a final investment decision on the Papua LNG project, a major capital expenditure commitment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Santos announced a final investment decision on the Papua LNG project, a major capital expenditure commitment.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Santos",
+          "ticker": "STO",
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261217-001",
       "headline": "ORBUSNEICH (06929): JOINT ANNOUNCEMENT (1) PRE-CONDITIONAL PROPOSAL FOR THE DELISTING OF ORBUSNEICH MEDICAL GROUP HOLDINGS LIMITED BY HALO BIDCO LIMITED BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT (2) OPTION OFFER AND AWARD PROPOSAL TO CANCEL ALL OUTSTANDING SHARE OPTIONS AND SHARE AWARDS (3) PROPOSED WITHDRAWAL OF LISTING (4) SPECIAL DEALS AND (5) RESUMPTION OF TRADING",
@@ -1122,6 +1171,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-143",
+      "headline": "Australia cyber-attack live updates: Woolworths sheds $7bn in share market value; ANZ boss urges customers to bank as normal",
+      "headline_en": null,
+      "url": "https://www.theguardian.com/business/live/2026/dec/17/australian-cyber-attacks-woolworths-online-shopping-ntwnfb",
+      "source_name": "The Guardian — World news",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:39:48Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "A major cyber-attack has caused a $7 billion decline in Woolworths' market value.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "A major cyber-attack has caused a $7 billion decline in Woolworths' market value.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Woolworths",
+          "ticker": null,
+          "listing_country": "AU"
+        },
+        {
+          "name": "ANZ",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-130",
       "headline": "Anchorage puts forward two bids for David Jones as rivals walk",
       "headline_en": null,
@@ -1509,6 +1612,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-141",
+      "headline": "Synergy Capital Raises $827 Million Credit Fund With India Focus",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-17/synergy-capital-raises-827-million-credit-fund-with-india-focus",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T01:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Synergy Capital raised an $827 million credit fund focused on India, indicating significant capital inflow into the region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Synergy Capital raised an $827 million credit fund focused on India, indicating significant capital inflow into the region.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Synergy Capital",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-116",
       "headline": "Avista Corporation Reports Washington Utilities and Transportation Commission Final Order on Multi-Year Electric and Natural Gas General Rate Cases",
       "headline_en": null,
@@ -1794,141 +1946,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-031",
-      "headline": "Robinhood joins crypto firms seeking US national bank charters",
-      "headline_en": null,
-      "url": "https://cointelegraph.com/news/robinhood-joins-crypto-firms-seeking-us-national-bank-charters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-      "source_name": "Cointelegraph",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T23:54:23Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Robinhood is seeking a national bank charter, which would significantly alter its regulatory status and operational capabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Robinhood is seeking a national bank charter, which would significantly alter its regulatory status and operational capabilities.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Robinhood",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-135",
-      "headline": "Senate Passes Sweeping Ban On Chinese Cars Ahead Of House Vote",
-      "headline_en": null,
-      "url": "https://www.forbes.com/sites/antoniopequenoiv/2026/12/16/senate-passes-sweeping-ban-on-chinese-cars-ahead-of-house-vote/",
-      "source_name": "Forbes",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:58:48Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Legislative ban on Chinese cars creates a major trade barrier and operational risk for the automotive sector.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "Legislative ban on Chinese cars creates a major trade barrier and operational risk for the automotive sector.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-095",
-      "headline": "Ajman court orders liquidation of decoration company with Dh990,000 in debts, nearly 20 times its capital",
-      "headline_en": null,
-      "url": "https://www.emirates247.com/uae/ajman-court-orders-liquidation-of-decoration-company-with-dh990000-in-debts-nearly-20-times-its-capital/8911",
-      "source_name": "Emirates 24|7 — UAE",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T01:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "An Ajman court ordered the liquidation of a decoration company due to Dh990,000 in debts.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "An Ajman court ordered the liquidation of a decoration company due to Dh990,000 in debts.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -349146,9 +349163,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 783,
-    "news_picked_today": 157,
-    "news_dropped_today": 626
+    "news_seen_today": 883,
+    "news_picked_today": 169,
+    "news_dropped_today": 692
   },
   "book_momentum": {
     "live_count": 8,
