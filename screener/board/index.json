@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:37:03Z",
+  "generated_at": "2026-12-17T23:49:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-1258",
@@ -788,6 +788,56 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1343",
+      "headline": "BlackBerry blows past earnings forecast in third quarter, ups full-year forecast for third time",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/technology/article-blackberry-third-quarter-earnings-john-giamatteo/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T22:37:39Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "BlackBerry beat earnings forecasts and raised its full-year guidance for the third time.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BlackBerry beat earnings forecasts and raised its full-year guidance for the third time.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BlackBerry",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1915,55 +1965,6 @@
           "name": "Lennar Corporation",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-1137",
-      "headline": "RCB completes ₹16,660-crore ownership transfer to Aditya Birla Group-led consortium",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/sports/rcb-completes-16660-crore-acquisition-aditya-birla-consortium-20056730.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T18:37:37Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Royal Challengers Bangalore (RCB) completed a ₹16,660-crore ownership transfer to an Aditya Birla Group-led consortium.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Royal Challengers Bangalore (RCB) completed a ₹16,660-crore ownership transfer to an Aditya Birla Group-led consortium.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aditya Birla Group",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -304346,76 +304347,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-91e536987303",
-      "idea_version": "IDEAV-ee852bf58c64f128",
-      "idea_version_started_at": "2026-12-16T14:49:20Z",
-      "ticker": "NGVT",
-      "company": "Ingevity",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The divestiture of the APT business for $200 million combined with a $500 million share buyback authorization provides a clear catalyst for EPS accretion and capital return.",
-      "why_now": "The announcement was made on 2026-12-16.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3c6eea93f144"
-      ],
-      "primary_source_event_id": "EVT-3c6eea93f144",
-      "source_headlines": [
-        "Ingevity To Sell APT Business For Up To $200 Mln; Authorized $500 Mln Share Buyback"
-      ],
-      "source_headline": "Ingevity To Sell APT Business For Up To $200 Mln; Authorized $500 Mln Share Buyback",
-      "source_url": "https://www.nasdaq.com/articles/ingevity-sell-apt-business-200-mln-authorized-500-mln-share-buyback",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T11:39:23Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T14:49:20Z",
-      "updated_at": "2026-12-16T14:49:20Z",
-      "decay_at": "2026-12-17T23:39:23Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b1db4cfd6b4d",
       "idea_version": "IDEAV-006d1821b3c0f7d5",
       "idea_version_started_at": "2026-12-17T01:43:01Z",
@@ -307331,6 +307262,76 @@
       "surfaced_at": "2026-12-16T01:26:38Z",
       "updated_at": "2026-12-16T01:26:38Z",
       "decay_at": "2026-12-17T12:02:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-91e536987303",
+      "idea_version": "IDEAV-ee852bf58c64f128",
+      "idea_version_started_at": "2026-12-16T14:49:20Z",
+      "ticker": "NGVT",
+      "company": "Ingevity",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The divestiture of the APT business for $200 million combined with a $500 million share buyback authorization provides a clear catalyst for EPS accretion and capital return.",
+      "why_now": "The announcement was made on 2026-12-16.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3c6eea93f144"
+      ],
+      "primary_source_event_id": "EVT-3c6eea93f144",
+      "source_headlines": [
+        "Ingevity To Sell APT Business For Up To $200 Mln; Authorized $500 Mln Share Buyback"
+      ],
+      "source_headline": "Ingevity To Sell APT Business For Up To $200 Mln; Authorized $500 Mln Share Buyback",
+      "source_url": "https://www.nasdaq.com/articles/ingevity-sell-apt-business-200-mln-authorized-500-mln-share-buyback",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T11:39:23Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T14:49:20Z",
+      "updated_at": "2026-12-16T14:49:20Z",
+      "decay_at": "2026-12-17T23:39:23Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311360,14 +311361,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 567,
+    "total_count": 568,
     "shown_count": 500,
-    "hidden_count": 67,
+    "hidden_count": 68,
     "side_counts": {
       "long": {
-        "total_count": 292,
+        "total_count": 293,
         "shown_count": 250,
-        "hidden_count": 42
+        "hidden_count": 43
       },
       "short": {
         "total_count": 275,
@@ -311391,6 +311392,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-91e536987303",
+        "idea_version": "IDEAV-ee852bf58c64f128",
+        "idea_version_started_at": "2026-12-16T14:49:20Z",
+        "ticker": "NGVT",
+        "company": "Ingevity",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The divestiture of the APT business for $200 million combined with a $500 million share buyback authorization provides a clear catalyst for EPS accretion and capital return.",
+        "why_now": "The announcement was made on 2026-12-16.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3c6eea93f144"
+        ],
+        "primary_source_event_id": "EVT-3c6eea93f144",
+        "source_headlines": [
+          "Ingevity To Sell APT Business For Up To $200 Mln; Authorized $500 Mln Share Buyback"
+        ],
+        "source_headline": "Ingevity To Sell APT Business For Up To $200 Mln; Authorized $500 Mln Share Buyback",
+        "source_url": "https://www.nasdaq.com/articles/ingevity-sell-apt-business-200-mln-authorized-500-mln-share-buyback",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T11:39:23Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T14:49:20Z",
+        "updated_at": "2026-12-16T14:49:20Z",
+        "decay_at": "2026-12-17T23:39:23Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T23:39:23Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-37b5411a7910",
         "idea_version": "IDEAV-25441fbc7dda460b",
@@ -344156,79 +344230,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-8643c5d8a674",
-        "idea_version": "IDEAV-3ff7ca6ffc079fe9",
-        "idea_version_started_at": "2026-12-04T09:49:58Z",
-        "ticker": "S",
-        "company": "SentinelOne",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company reported a double beat on earnings and revenue while raising guidance and initiating a new share buyback program, signaling operational momentum.",
-        "why_now": "The Q3 earnings report was released on 2026-12-03, providing an immediate catalyst for price adjustment.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5fa9fc28af6b"
-        ],
-        "primary_source_event_id": "EVT-5fa9fc28af6b",
-        "source_headlines": [
-          "SentinelOne Q3 Earnings: Double Beat, Raised Guidance, New Buyback"
-        ],
-        "source_headline": "SentinelOne Q3 Earnings: Double Beat, Raised Guidance, New Buyback",
-        "source_url": "https://www.benzinga.com/markets/earnings/26/12/63857027/sentinelone-q3-earnings-double-beat-raised-guidance-new-buyback",
-        "source_name": "Benzinga",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-03T21:24:26Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T09:49:58Z",
-        "updated_at": "2026-12-04T09:49:58Z",
-        "decay_at": "2026-12-05T09:24:26Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-06T21:42:46Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-2e56bb035df5",
         "idea_version": "IDEAV-1f17ad8e21451719",
         "idea_version_started_at": "2026-12-04T13:23:43Z",
@@ -348607,7 +348608,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3386,
-    "live_count": 51,
+    "live_count": 50,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348626,9 +348627,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 193689,
-    "news_picked_today": 2620,
-    "news_dropped_today": 20068
+    "news_seen_today": 193870,
+    "news_picked_today": 2659,
+    "news_dropped_today": 20210
   },
   "book_momentum": {
     "live_count": 8,
