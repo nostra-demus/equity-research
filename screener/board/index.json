@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T09:46:00Z",
+  "generated_at": "2026-12-17T09:48:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-447",
@@ -588,6 +588,55 @@
           "name": "Santos Limited",
           "ticker": "STO",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-469",
+      "headline": "한전KPS, 7조원대 서남권 해상풍력 사업 참여",
+      "headline_en": "KEPCO KPS to participate in a 7 trillion KRW Southwest offshore wind power project",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284041",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T07:37:20Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "KEPCO KPS is participating in a 7 trillion KRW offshore wind power project in the Southwest region.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "KEPCO KPS is participating in a 7 trillion KRW offshore wind power project in the Southwest region.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KEPCO KPS",
+          "ticker": null,
+          "listing_country": "KR"
         }
       ],
       "size_bucket": "large",
@@ -1936,55 +1985,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-169",
-      "headline": "Exxon and Partners Greenlight $14 Billion Papua LNG Plant",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-17/exxon-jv-greenlights-14-billion-lng-plant-in-papua-new-guinea",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T01:55:41Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Exxon and partners approved a $14 billion investment for the Papua LNG plant.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Exxon and partners approved a $14 billion investment for the Papua LNG plant.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Exxon Mobil",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -349272,9 +349272,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 42106,
-    "news_picked_today": 745,
-    "news_dropped_today": 8173
+    "news_seen_today": 42199,
+    "news_picked_today": 765,
+    "news_dropped_today": 8246
   },
   "book_momentum": {
     "live_count": 8,
