@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:14:48Z",
+  "generated_at": "2026-12-17T18:25:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -640,6 +640,109 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-923",
+      "headline": "AppLovin Is Buying Into Ad Tech With a $1.5 Billion Offer for Criteo",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/17/applovin-is-buying-into-ad-tech-with-a-1-5-billion-offer-for-criteo/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T17:13:42Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "AppLovin has made a $1.5 billion acquisition offer for Criteo, a significant M&A event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AppLovin has made a $1.5 billion acquisition offer for Criteo, a significant M&A event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AppLovin",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Criteo",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-926",
+      "headline": "AT&T to Pay $59 Million to Settle Allegations It Failed to Protect Customer Data",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/telecom/at-t-to-pay-59-million-to-settle-allegations-it-failed-to-protect-customer-data-f5ec1254?mod=pls_whats_news_us_business_f",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T17:13:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "AT&T agreed to pay a $59 million settlement regarding data protection allegations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "AT&T agreed to pay a $59 million settlement regarding data protection allegations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "AT&T",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1904,105 +2007,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-610",
-      "headline": "UK interest rates could rise today; EU fines TikTok €1.91bn for harmful ‘addictive design’ – business live",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/business/live/2026/dec/17/bank-of-england-interest-rates-european-central-bank-water-industry-latest-news-updates",
-      "source_name": "The Guardian — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T11:42:26Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "TikTok was fined 1.91 billion euros by the EU for harmful design practices.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TikTok was fined 1.91 billion euros by the EU for harmful design practices.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TikTok",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-575",
-      "headline": "TikTok Hit by Record $2 Billion EU Fine",
-      "headline_en": null,
-      "url": "https://www.wsj.com/tech/eu-fines-tiktok-more-than-2-billion-over-platform-design-42769c2e?mod=rss_worldnews",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T11:05:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "TikTok received a record $2 billion fine from the EU, representing a significant regulatory and financial impact.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TikTok received a record $2 billion fine from the EU, representing a significant regulatory and financial impact.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TikTok",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -306677,78 +306681,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-7e171000b333",
-      "idea_version": "IDEAV-9f952975afc8a765",
-      "idea_version_started_at": "2026-12-16T06:57:20Z",
-      "ticker": "003490",
-      "company": "Korean Air",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The final approval of the Air Operator Certificate allows the integration of Asiana Airlines to proceed, enabling significant cost synergies and market consolidation in the Korean aviation sector.",
-      "why_now": "The integration officially launches on December 17th, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b5274692bd98"
-      ],
-      "primary_source_event_id": "EVT-b5274692bd98",
-      "source_headlines": [
-        "Integrated Korean Air launches on the 17th after receiving final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport"
-      ],
-      "source_headline": "통합 대한항공 17일 출범, 국토부 운항증명 최종 승인",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283920",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-16T06:17:22Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T06:57:20Z",
-      "updated_at": "2026-12-16T06:57:20Z",
-      "decay_at": "2026-12-17T18:17:22Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-45575b696a7f",
       "idea_version": "IDEAV-507d740f659c88cc",
       "idea_version_started_at": "2026-12-17T04:13:19Z",
@@ -310667,6 +310599,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-7e171000b333",
+      "idea_version": "IDEAV-9f952975afc8a765",
+      "idea_version_started_at": "2026-12-16T06:57:20Z",
+      "ticker": "003490",
+      "company": "Korean Air",
+      "exchange": "KRX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The final approval of the Air Operator Certificate allows the integration of Asiana Airlines to proceed, enabling significant cost synergies and market consolidation in the Korean aviation sector.",
+      "why_now": "The integration officially launches on December 17th, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b5274692bd98"
+      ],
+      "primary_source_event_id": "EVT-b5274692bd98",
+      "source_headlines": [
+        "Integrated Korean Air launches on the 17th after receiving final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport"
+      ],
+      "source_headline": "통합 대한항공 17일 출범, 국토부 운항증명 최종 승인",
+      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283920",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-16T06:17:22Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T06:57:20Z",
+      "updated_at": "2026-12-16T06:57:20Z",
+      "decay_at": "2026-12-17T18:17:22Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-49eb90efa23e",
       "idea_version": "IDEAV-a307e74695123426",
       "idea_version_started_at": "2026-12-16T02:32:06Z",
@@ -311396,14 +311400,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 500,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 288,
+        "total_count": 289,
         "shown_count": 250,
-        "hidden_count": 38
+        "hidden_count": 39
       },
       "short": {
         "total_count": 272,
@@ -311427,6 +311431,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-7e171000b333",
+        "idea_version": "IDEAV-9f952975afc8a765",
+        "idea_version_started_at": "2026-12-16T06:57:20Z",
+        "ticker": "003490",
+        "company": "Korean Air",
+        "exchange": "KRX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The final approval of the Air Operator Certificate allows the integration of Asiana Airlines to proceed, enabling significant cost synergies and market consolidation in the Korean aviation sector.",
+        "why_now": "The integration officially launches on December 17th, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b5274692bd98"
+        ],
+        "primary_source_event_id": "EVT-b5274692bd98",
+        "source_headlines": [
+          "Integrated Korean Air launches on the 17th after receiving final Air Operator Certificate approval from the Ministry of Land, Infrastructure and Transport"
+        ],
+        "source_headline": "통합 대한항공 17일 출범, 국토부 운항증명 최종 승인",
+        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283920",
+        "source_name": "Business Korea — All Articles (CDN)",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-16T06:17:22Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T06:57:20Z",
+        "updated_at": "2026-12-16T06:57:20Z",
+        "decay_at": "2026-12-17T18:17:22Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T18:17:22Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4c3197aa39ce",
         "idea_version": "IDEAV-2f9ef24327d7e6a7",
@@ -344251,80 +344330,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ac44c5313525",
-        "idea_version": "IDEAV-92474c7c5085a95c",
-        "idea_version_started_at": "2026-12-03T11:29:45Z",
-        "ticker": "DOW",
-        "company": "Downer EDI",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Securing a $200 million contract with NBN Co provides immediate revenue visibility and confirms the company's competitive position in infrastructure services.",
-        "why_now": "The contract award was announced via exchange filing on 2026-12-03.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-1890c82f3ed7"
-        ],
-        "primary_source_event_id": "EVT-1890c82f3ed7",
-        "source_headlines": [
-          "DOW: Downer awarded $200 million contract with NBN Co Limited"
-        ],
-        "source_headline": "DOW: Downer awarded $200 million contract with NBN Co Limited",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.DOW?key=2924-03170565-2A1714707",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-03T03:25:28Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-03T11:29:45Z",
-        "updated_at": "2026-12-03T11:29:45Z",
-        "decay_at": "2026-12-04T15:25:28Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-06T03:43:47Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-eca197f63cec",
         "idea_version": "IDEAV-bf83b0590193ad38",
         "idea_version_started_at": "2026-12-03T06:50:58Z",
@@ -348629,7 +348634,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3386,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348648,9 +348653,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 162485,
-    "news_picked_today": 1736,
-    "news_dropped_today": 15915
+    "news_seen_today": 163850,
+    "news_picked_today": 1759,
+    "news_dropped_today": 16036
   },
   "book_momentum": {
     "live_count": 8,
