@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:51:45Z",
+  "generated_at": "2026-12-17T16:02:30Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -1938,35 +1938,35 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261217-440",
-      "headline": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
+      "inbox_id": "INB-20261217-803",
+      "headline": "Micron to Invest $25 Billion in Marcy, New York, for its First U.S. Advanced Packaging Site for High-Bandwidth Memory | MU Stock News",
       "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T08:01:06Z",
+      "url": "https://www.stocktitan.net/news/MU/micron-to-invest-25-billion-in-marcy-new-york-for-its-first-u-s-a738joffrziu.html",
+      "source_name": "Stock Titan — Latest News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-17T14:20:00Z",
       "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "$14.5 billion capital commitment by ExxonMobil to Papua New Guinea LNG expansion; major capex announcement from mega-cap energy company moves production capacity, cash-flow expectations, and valuation.",
+      "prelim_note": "$25 billion capex commitment for a new advanced-packaging fab in Marcy, New York, targeted at high-bandwidth memory for data-center AI applications.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "$14.5 billion capital commitment by ExxonMobil to Papua New Guinea LNG expansion; major capex announcement from mega-cap energy company moves production capacity, cash-flow expectations, and valuation.",
+      "triage_score": 73,
+      "triage_reason": "$25 billion capex commitment for a new advanced-packaging fab in Marcy, New York, targeted at high-bandwidth memory for data-center AI applications.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 78,
       "rank_factors": {
         "materiality": 78,
-        "source_tier": 0,
+        "source_tier": -36,
         "scope": 6,
         "event": 6,
         "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
+        "recency": 4,
+        "materiality_label_floor": 7,
         "quantified": 6,
         "boost_weight": 1,
         "scope_id": "single_name",
-        "source_tier_id": "news",
+        "source_tier_id": "company",
         "event_id": "capex",
         "size_bucket": "mega"
       },
@@ -1976,8 +1976,8 @@
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "ExxonMobil",
-          "ticker": "XOM",
+          "name": "Micron Technology",
+          "ticker": "MU",
           "listing_country": "US"
         }
       ],
@@ -306438,150 +306438,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-ba09823f2511",
-      "idea_version": "IDEAV-cc5521e809464069",
-      "idea_version_started_at": "2026-12-16T05:37:11Z",
-      "ticker": "RENESAS",
-      "company": "Renesas Electronics Corporation",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Renesas is acquiring a Sharp LCD plant to produce AI data center chips, indicating expansion into a high-growth area.",
-      "why_now": "The acquisition is announced with a specific price and timeline for expansion.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-724f42b02905"
-      ],
-      "primary_source_event_id": "EVT-724f42b02905",
-      "source_headlines": [
-        "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips"
-      ],
-      "source_headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
-      "source_url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T04:00:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T05:37:11Z",
-      "updated_at": "2026-12-16T05:37:11Z",
-      "decay_at": "2026-12-17T16:00:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-da6afb69149d",
-      "idea_version": "IDEAV-9da879d8f0dea6a1",
-      "idea_version_started_at": "2026-12-16T04:11:35Z",
-      "ticker": "6723",
-      "company": "Renesas Electronics",
-      "exchange": "TSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Acquiring a large-scale LCD plant for 85 billion yen allows Renesas to rapidly expand its internal manufacturing capacity for AI data center chips, reducing reliance on third-party foundries.",
-      "why_now": "The deal was announced on 2026-12-16, providing a clear catalyst for capacity-driven growth.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-724f42b02905"
-      ],
-      "primary_source_event_id": "EVT-724f42b02905",
-      "source_headlines": [
-        "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips"
-      ],
-      "source_headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
-      "source_url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
-      "source_name": "The Mainichi",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T04:00:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T04:11:35Z",
-      "updated_at": "2026-12-16T04:11:35Z",
-      "decay_at": "2026-12-17T16:00:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ce80b338414",
       "idea_version": "IDEAV-19d8532c5559d48f",
       "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -309197,6 +309053,150 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-ba09823f2511",
+      "idea_version": "IDEAV-cc5521e809464069",
+      "idea_version_started_at": "2026-12-16T05:37:11Z",
+      "ticker": "RENESAS",
+      "company": "Renesas Electronics Corporation",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Renesas is acquiring a Sharp LCD plant to produce AI data center chips, indicating expansion into a high-growth area.",
+      "why_now": "The acquisition is announced with a specific price and timeline for expansion.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-724f42b02905"
+      ],
+      "primary_source_event_id": "EVT-724f42b02905",
+      "source_headlines": [
+        "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips"
+      ],
+      "source_headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
+      "source_url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
+      "source_name": "The Mainichi",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T04:00:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T05:37:11Z",
+      "updated_at": "2026-12-16T05:37:11Z",
+      "decay_at": "2026-12-17T16:00:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-da6afb69149d",
+      "idea_version": "IDEAV-9da879d8f0dea6a1",
+      "idea_version_started_at": "2026-12-16T04:11:35Z",
+      "ticker": "6723",
+      "company": "Renesas Electronics",
+      "exchange": "TSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Acquiring a large-scale LCD plant for 85 billion yen allows Renesas to rapidly expand its internal manufacturing capacity for AI data center chips, reducing reliance on third-party foundries.",
+      "why_now": "The deal was announced on 2026-12-16, providing a clear catalyst for capacity-driven growth.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-724f42b02905"
+      ],
+      "primary_source_event_id": "EVT-724f42b02905",
+      "source_headlines": [
+        "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips"
+      ],
+      "source_headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
+      "source_url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
+      "source_name": "The Mainichi",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T04:00:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T04:11:35Z",
+      "updated_at": "2026-12-16T04:11:35Z",
+      "decay_at": "2026-12-17T16:00:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-4c653d5e1afe",
       "idea_version": "IDEAV-4e7e2d84efc56dcb",
       "idea_version_started_at": "2026-12-16T02:51:28Z",
@@ -311518,14 +311518,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 560,
     "shown_count": 500,
-    "hidden_count": 58,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
-        "total_count": 285,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 35
+        "hidden_count": 37
       },
       "short": {
         "total_count": 273,
@@ -311549,6 +311549,156 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-ba09823f2511",
+        "idea_version": "IDEAV-cc5521e809464069",
+        "idea_version_started_at": "2026-12-16T05:37:11Z",
+        "ticker": "RENESAS",
+        "company": "Renesas Electronics Corporation",
+        "exchange": "TSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Renesas is acquiring a Sharp LCD plant to produce AI data center chips, indicating expansion into a high-growth area.",
+        "why_now": "The acquisition is announced with a specific price and timeline for expansion.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-724f42b02905"
+        ],
+        "primary_source_event_id": "EVT-724f42b02905",
+        "source_headlines": [
+          "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips"
+        ],
+        "source_headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
+        "source_url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
+        "source_name": "The Mainichi",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T04:00:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T05:37:11Z",
+        "updated_at": "2026-12-16T05:37:11Z",
+        "decay_at": "2026-12-17T16:00:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T16:00:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-da6afb69149d",
+        "idea_version": "IDEAV-9da879d8f0dea6a1",
+        "idea_version_started_at": "2026-12-16T04:11:35Z",
+        "ticker": "6723",
+        "company": "Renesas Electronics",
+        "exchange": "TSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Acquiring a large-scale LCD plant for 85 billion yen allows Renesas to rapidly expand its internal manufacturing capacity for AI data center chips, reducing reliance on third-party foundries.",
+        "why_now": "The deal was announced on 2026-12-16, providing a clear catalyst for capacity-driven growth.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-724f42b02905"
+        ],
+        "primary_source_event_id": "EVT-724f42b02905",
+        "source_headlines": [
+          "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips"
+        ],
+        "source_headline": "Renesas to buy Sharp LCD plant for 85 bil. yen to make AI data center chips",
+        "source_url": "https://mainichi.jp/english/articles/20261215/p2g/00m/0bu/055000c",
+        "source_name": "The Mainichi",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T04:00:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T04:11:35Z",
+        "updated_at": "2026-12-16T04:11:35Z",
+        "decay_at": "2026-12-17T16:00:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T16:00:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-d38b8f11d860",
         "idea_version": "IDEAV-04c1edbdc48ff225",
@@ -344221,152 +344371,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-1deb2af69e73",
-        "idea_version": "IDEAV-f978921864150430",
-        "idea_version_started_at": "2026-12-03T13:45:12Z",
-        "ticker": "AOUT",
-        "company": "American Outdoor Brands",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company raised its financial guidance, signaling better-than-expected operational performance.",
-        "why_now": "The guidance increase was announced on December 2, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a12ae4f99cb1"
-        ],
-        "primary_source_event_id": "EVT-a12ae4f99cb1",
-        "source_headlines": [
-          "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction"
-        ],
-        "source_headline": "American Outdoor Brands Lifts Guidance: Rapid Earnings Reaction",
-        "source_url": "https://www.nasdaq.com/articles/american-outdoor-brands-lifts-guidance-rapid-earnings-reaction",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T22:23:52Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-03T13:45:12Z",
-        "updated_at": "2026-12-03T13:45:12Z",
-        "decay_at": "2026-12-04T10:23:52Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T23:33:22Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-be4b708f05e7",
-        "idea_version": "IDEAV-160651edc0788a59",
-        "idea_version_started_at": "2026-12-03T06:50:58Z",
-        "ticker": "ZETA",
-        "company": "Zeta Global",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of Tealium is a strategic move to expand the company's data and marketing capabilities, which should drive long-term revenue growth.",
-        "why_now": "The acquisition agreement was announced on 2026-12-02.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-76eaf60e60be"
-        ],
-        "primary_source_event_id": "EVT-76eaf60e60be",
-        "source_headlines": [
-          "Zeta Global Holdings Corp. Enters into Agreement to Acquire Tealium Inc."
-        ],
-        "source_headline": "Zeta Global Holdings Corp. Enters into Agreement to Acquire Tealium Inc.",
-        "source_url": "https://www.nasdaq.com/articles/zeta-global-holdings-corp-enters-agreement-acquire-tealium-inc",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T21:59:21Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-03T06:50:58Z",
-        "updated_at": "2026-12-03T06:50:58Z",
-        "decay_at": "2026-12-04T09:59:21Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T22:18:50Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-eca197f63cec",
         "idea_version": "IDEAV-bf83b0590193ad38",
         "idea_version_started_at": "2026-12-03T06:50:58Z",
@@ -348746,7 +348750,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3384,
-    "live_count": 62,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348765,9 +348769,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 123576,
-    "news_picked_today": 1467,
-    "news_dropped_today": 13664
+    "news_seen_today": 124877,
+    "news_picked_today": 1483,
+    "news_dropped_today": 13744
   },
   "book_momentum": {
     "live_count": 8,
