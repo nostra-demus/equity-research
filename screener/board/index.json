@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:53:14Z",
+  "generated_at": "2026-12-17T05:01:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-209",
@@ -1690,6 +1690,50 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-247",
+      "headline": "Bengal coal mine blast: Death toll reaches 33 after 15 more bodies located; third arrest made",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/india/bengal-coal-mine-blast-third-arrest-made-death-toll-pm-modi-murmu-express-grief-20056128.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T04:44:13Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "A major industrial accident at a coal mine resulting in 33 deaths constitutes a severe operational and regulatory risk event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "A major industrial accident at a coal mine resulting in 33 deaths constitutes a severe operational and regulatory risk event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations",
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-233",
       "headline": "Time for a sundae? Kwality Wall’s to acquire 63.7% stake in Go Zero in ₹600-crore deal",
       "headline_en": null,
@@ -1878,49 +1922,6 @@
       "headline": "SCHEDULE 13D - Zheng Yushan J. (0002162011) (Filed by)",
       "headline_en": null,
       "url": "https://www.sec.gov/Archives/edgar/data/2162011/000149315226057098/0001493152-26-057098-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-17T02:29:59Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-173",
-      "headline": "SCHEDULE 13D - Wang David Yi (0002160483) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/2160483/000149315226057097/0001493152-26-057097-index.htm",
       "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
       "input_nature": "regulatory_filing",
       "found_at": "2026-12-17T02:29:59Z",
@@ -349669,9 +349670,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2732,
-    "news_picked_today": 400,
-    "news_dropped_today": 1956
+    "news_seen_today": 3062,
+    "news_picked_today": 411,
+    "news_dropped_today": 2257
   },
   "book_momentum": {
     "live_count": 8,
