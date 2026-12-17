@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:06:50Z",
+  "generated_at": "2026-12-17T20:13:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -694,6 +694,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-1102",
+      "headline": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/17/taiwan-semi-locks-in-on-texas-county-for-226-billion-project/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T19:14:19Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Taiwan Semiconductor is committing $22.6 billion to a specific project, representing a major capital expenditure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Taiwan Semiconductor is committing $22.6 billion to a specific project, representing a major capital expenditure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Taiwan Semiconductor",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-1053",
       "headline": "Lennar Stock Falls 7% After Hours on a Big Earnings Miss. Is It Time to Buy the Dip?",
       "headline_en": null,
@@ -842,6 +891,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1117",
+      "headline": "Transat casts doubt on its survival after posting $358M annual loss",
+      "headline_en": null,
+      "url": "https://www.cbc.ca/news/canada/montreal/transat-fuel-costs-9.7465717?cmp=rss",
+      "source_name": "CBC — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T18:04:20Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Transat reported a $358 million annual loss and explicitly cast doubt on its survival.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Transat reported a $358 million annual loss and explicitly cast doubt on its survival.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Transat",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1907,105 +2005,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-780",
-      "headline": "Cintas Q2 Profit Rises 11%; Raises FY27 Outlook",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/cintas-q2-profit-rises-11-raises-fy27-outlook",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T14:16:49Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Cintas reported an 11% rise in Q2 profit and raised its FY27 outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Cintas reported an 11% rise in Q2 profit and raised its FY27 outlook.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cintas",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-996",
-      "headline": "Westfield U.S. Exit In Full Reverse After $700 Million San Diego Deal",
-      "headline_en": null,
-      "url": "https://www.forbes.com/sites/markfaithfull/2026/12/17/westfield-us-exit-in-full-reverse-after-700-million-san-diego-deal/",
-      "source_name": "Forbes",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T14:12:50Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Westfield is acquiring a San Diego property for $700 million, signaling a reversal of its U.S. exit strategy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Westfield is acquiring a San Diego property for $700 million, signaling a reversal of its U.S. exit strategy.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Westfield",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348652,9 +348651,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 181785,
-    "news_picked_today": 2148,
-    "news_dropped_today": 17399
+    "news_seen_today": 182296,
+    "news_picked_today": 2169,
+    "news_dropped_today": 17546
   },
   "book_momentum": {
     "live_count": 8,
