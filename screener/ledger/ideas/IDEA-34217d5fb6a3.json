@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-34217d5fb6a3",
-  "idea_version": "IDEAV-5aeb649180398d2a",
-  "idea_version_started_at": "2026-12-15T15:27:47Z",
+  "idea_version": "IDEAV-c182edc1249bf9bf",
+  "idea_version_started_at": "2026-12-17T00:50:00Z",
   "ticker": "RYTM",
   "company": "Rhythm Pharmaceuticals",
   "exchange": "NASDAQ",
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "AstraZeneca has announced a definitive agreement to acquire Rhythm Pharmaceuticals for $10.1 billion, creating a clear arbitrage opportunity between the current market price and the acquisition price.",
-  "why_now": "The merger agreement was officially announced on December 15, 2026.",
-  "conviction": 90,
+  "reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for 11 billion dollars, offering a direct cash buyout premium for shareholders.",
+  "why_now": "The acquisition agreement was announced on December 16, 2026, creating an immediate merger-arbitrage spread.",
+  "conviction": 80,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 60,
+  "trade_score": 66,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 21,
+    "impact": 20,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,7 +30,6 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -43,24 +42,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "priced",
+  "priced_in": "room",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-ee2f6c0bac7d",
-    "EVT-e447192da963"
+    "EVT-34dbec155bf4"
   ],
-  "primary_source_event_id": "EVT-ee2f6c0bac7d",
+  "primary_source_event_id": "EVT-34dbec155bf4",
   "source_headlines": [
-    "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
-    "AstraZeneca PLC to Acquire Rhythm Pharmaceuticals for approximately $10.1 billion"
+    "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
   ],
-  "source_headline": "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
-  "source_url": "https://www.nasdaq.com/articles/rhythm-pharmaceuticals-inc-entered-agreement-and-plan-merger",
-  "source_name": "Nasdaq",
+  "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
+  "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
+  "source_name": "Bloomberg",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-15T12:30:00Z",
+  "newest_source_at": "2026-12-16T19:28:03Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -68,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-13T05:26:51Z",
-  "updated_at": "2026-12-15T15:27:47Z",
-  "decay_at": "2026-12-17T00:30:00Z",
+  "updated_at": "2026-12-17T00:50:00Z",
+  "decay_at": "2026-12-18T07:28:03Z",
   "status": "live",
   "promoted_signal_id": null
 }

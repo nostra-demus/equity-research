@@ -1,0 +1,77 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-17T00:50:28Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-5c7a69c17937",
+    "idea_version": "IDEAV-c66a2940a19ad9a5",
+    "idea_version_started_at": "2026-12-13T21:56:54Z",
+    "ticker": "NOV",
+    "company": "NOV",
+    "exchange": "NYSE",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "long",
+    "pair_with": null,
+    "reason": "The company has successfully extended the maturity date of its convertible notes, which is a positive credit event.",
+    "why_now": "This is a price-sensitive debt/credit announcement made on 2026-12-13.",
+    "conviction": 50,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 72,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 25,
+      "impact": 15,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "price and market expectations",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "unknown",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-aa0825bed4bf"
+    ],
+    "primary_source_event_id": "EVT-aa0825bed4bf",
+    "source_headlines": [
+      "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]"
+    ],
+    "source_headline": "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]",
+    "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NOV?key=2924-03174153-3A708899",
+    "source_name": "ASX (Australia Exchange Filing)",
+    "materiality_max": 96,
+    "newest_source_at": "2026-12-13T21:48:56Z",
+    "prior_coverage": {
+      "has_run": false,
+      "latest_run": null,
+      "latest_decision": null,
+      "data_pool_present": false
+    },
+    "surfaced_at": "2026-12-13T21:56:54Z",
+    "updated_at": "2026-12-13T21:56:54Z",
+    "decay_at": "2026-12-15T09:48:56Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
