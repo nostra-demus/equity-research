@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:14:00Z",
+  "generated_at": "2026-12-17T13:35:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-503",
@@ -444,6 +444,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-651",
+      "headline": "Enlight Renewable Energy Ltd Announces Agreement to Acquire 90% of German Renewable Energy Platform EEF for Up to €374 Million",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/enlight-renewable-energy-ltd-announces-agreement-acquire-90-german-renewable-energy",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T12:29:10Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Enlight Renewable Energy is acquiring a 90% stake in a German platform for up to €374 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Enlight Renewable Energy is acquiring a 90% stake in a German platform for up to €374 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Enlight Renewable Energy Ltd",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-660",
+      "headline": "TikTok Slapped With $2 Billion Fine By European Commission Over Addictive Features & Risks To Users' Mental Health",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/tech/tiktok-slapped-with-2-billion-fine-by-european-commission-over-addictive-features-risks-to-users-mental-health",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T12:14:51Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "TikTok was fined $2 billion by the European Commission for regulatory violations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TikTok was fined $2 billion by the European Commission for regulatory violations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1887,106 +1985,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-302",
-      "headline": "Google to pay $1 billion penalty, let schools turn off AI search features",
-      "headline_en": null,
-      "url": "https://www.khaleejtimes.com/business/tech/google-to-pay-1-billion-penalty-let-schools-turn-off-ai-search-features",
-      "source_name": "Khaleej Times — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T05:21:22Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Google faces a $1 billion penalty and regulatory requirements to modify AI search features for schools.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Google faces a $1 billion penalty and regulatory requirements to modify AI search features for schools.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Alphabet",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-301",
-      "headline": "Drahi gives up control of Optimum in $25bn debt restructuring",
-      "headline_en": null,
-      "url": "https://www.ft.com/content/8405a94f-2308-46b1-a83f-68e268962931?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T05:19:35Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Patrick Drahi is relinquishing control of Altice (Optimum) as part of a $25 billion debt restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Patrick Drahi is relinquishing control of Altice (Optimum) as part of a $25 billion debt restructuring.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "default_distress",
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Altice",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -303456,76 +303454,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-41f871048ef0",
-      "idea_version": "IDEAV-2ce77fe13c549950",
-      "idea_version_started_at": "2026-12-16T02:32:06Z",
-      "ticker": "ORCL",
-      "company": "Oracle Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A massive mandatory refund of $13.3 billion to customers due to tightened US AI chip export controls directly impairs revenues, margins, and cash flows.",
-      "why_now": "Reported on December 16, 2026, following strict US AI chip export policy enforcement.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "policy_conditional",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-445e373c43a9"
-      ],
-      "primary_source_event_id": "EVT-445e373c43a9",
-      "source_headlines": [
-        "Oracle to refund $13.3bn to customers after US tightens AI chip export rules"
-      ],
-      "source_headline": "Oracle to refund $13.3bn to customers after US tightens AI chip export rules",
-      "source_url": "https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T01:34:12Z",
-      "prior_coverage": {
-        "has_run": true,
-        "latest_run": "analyses/ORCL_2026-08-14",
-        "latest_decision": "Watchlist",
-        "data_pool_present": true
-      },
-      "surfaced_at": "2026-12-16T02:32:06Z",
-      "updated_at": "2026-12-16T02:32:06Z",
-      "decay_at": "2026-12-17T13:34:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-dd573a10e780",
       "idea_version": "IDEAV-5f77a3606bb95bfc",
       "idea_version_started_at": "2026-12-17T07:35:14Z",
@@ -307020,78 +306948,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-49eb90efa23e",
-      "idea_version": "IDEAV-a307e74695123426",
-      "idea_version_started_at": "2026-12-16T02:32:06Z",
-      "ticker": "ONGC",
-      "company": "Oil and Natural Gas Corporation",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing a $600 million oil deal in Abu Dhabi expands international reserve production and future upstream revenue streams.",
-      "why_now": "Transaction confirmation detailed in news reports on December 16, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-781d585fc63d"
-      ],
-      "primary_source_event_id": "EVT-781d585fc63d",
-      "source_headlines": [
-        "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi"
-      ],
-      "source_headline": "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi",
-      "source_url": "https://www.businesstoday.in/latest/economy/story/how-pm-modis-one-phone-call-clinched-ongcs-600-million-oil-deal-in-abu-dhabi-573395-2026-12-16?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-16T01:30:05Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T08:01:04Z",
-      "updated_at": "2026-12-16T02:32:06Z",
-      "decay_at": "2026-12-17T13:30:05Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-45575b696a7f",
       "idea_version": "IDEAV-507d740f659c88cc",
       "idea_version_started_at": "2026-12-17T04:13:19Z",
@@ -307871,6 +307727,76 @@
       "surfaced_at": "2026-12-14T23:28:55Z",
       "updated_at": "2026-12-14T23:28:55Z",
       "decay_at": "2026-12-16T10:02:07Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-41f871048ef0",
+      "idea_version": "IDEAV-2ce77fe13c549950",
+      "idea_version_started_at": "2026-12-16T02:32:06Z",
+      "ticker": "ORCL",
+      "company": "Oracle Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A massive mandatory refund of $13.3 billion to customers due to tightened US AI chip export controls directly impairs revenues, margins, and cash flows.",
+      "why_now": "Reported on December 16, 2026, following strict US AI chip export policy enforcement.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "policy_conditional",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-445e373c43a9"
+      ],
+      "primary_source_event_id": "EVT-445e373c43a9",
+      "source_headlines": [
+        "Oracle to refund $13.3bn to customers after US tightens AI chip export rules"
+      ],
+      "source_headline": "Oracle to refund $13.3bn to customers after US tightens AI chip export rules",
+      "source_url": "https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T01:34:12Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/ORCL_2026-08-14",
+        "latest_decision": "Watchlist",
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-16T02:32:06Z",
+      "updated_at": "2026-12-16T02:32:06Z",
+      "decay_at": "2026-12-17T13:34:12Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311085,6 +311011,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-49eb90efa23e",
+      "idea_version": "IDEAV-a307e74695123426",
+      "idea_version_started_at": "2026-12-16T02:32:06Z",
+      "ticker": "ONGC",
+      "company": "Oil and Natural Gas Corporation",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a $600 million oil deal in Abu Dhabi expands international reserve production and future upstream revenue streams.",
+      "why_now": "Transaction confirmation detailed in news reports on December 16, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-781d585fc63d"
+      ],
+      "primary_source_event_id": "EVT-781d585fc63d",
+      "source_headlines": [
+        "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi"
+      ],
+      "source_headline": "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi",
+      "source_url": "https://www.businesstoday.in/latest/economy/story/how-pm-modis-one-phone-call-clinched-ongcs-600-million-oil-deal-in-abu-dhabi-573395-2026-12-16?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "materiality_max": 96,
+      "newest_source_at": "2026-12-16T01:30:05Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T08:01:04Z",
+      "updated_at": "2026-12-16T02:32:06Z",
+      "decay_at": "2026-12-17T13:30:05Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-c60431da8fec",
       "idea_version": "IDEAV-d70404ee43d08006",
       "idea_version_started_at": "2026-12-16T02:32:06Z",
@@ -311526,19 +311524,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 556,
     "shown_count": 500,
-    "hidden_count": 54,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 284,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 34
+        "hidden_count": 35
       },
       "short": {
-        "total_count": 270,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 21
       }
     },
     "retention": {
@@ -311557,6 +311555,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-41f871048ef0",
+        "idea_version": "IDEAV-2ce77fe13c549950",
+        "idea_version_started_at": "2026-12-16T02:32:06Z",
+        "ticker": "ORCL",
+        "company": "Oracle Corporation",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A massive mandatory refund of $13.3 billion to customers due to tightened US AI chip export controls directly impairs revenues, margins, and cash flows.",
+        "why_now": "Reported on December 16, 2026, following strict US AI chip export policy enforcement.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "policy_conditional",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-445e373c43a9"
+        ],
+        "primary_source_event_id": "EVT-445e373c43a9",
+        "source_headlines": [
+          "Oracle to refund $13.3bn to customers after US tightens AI chip export rules"
+        ],
+        "source_headline": "Oracle to refund $13.3bn to customers after US tightens AI chip export rules",
+        "source_url": "https://www.ft.com/content/00e1b0e3-8b59-4d4b-8d4c-5c09c3a7ee01?syn-25a6b1a6=1",
+        "source_name": "Financial Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T01:34:12Z",
+        "prior_coverage": {
+          "has_run": true,
+          "latest_run": "analyses/ORCL_2026-08-14",
+          "latest_decision": "Watchlist",
+          "data_pool_present": true
+        },
+        "surfaced_at": "2026-12-16T02:32:06Z",
+        "updated_at": "2026-12-16T02:32:06Z",
+        "decay_at": "2026-12-17T13:34:12Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T13:34:12Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-49eb90efa23e",
+        "idea_version": "IDEAV-a307e74695123426",
+        "idea_version_started_at": "2026-12-16T02:32:06Z",
+        "ticker": "ONGC",
+        "company": "Oil and Natural Gas Corporation",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Securing a $600 million oil deal in Abu Dhabi expands international reserve production and future upstream revenue streams.",
+        "why_now": "Transaction confirmation detailed in news reports on December 16, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-781d585fc63d"
+        ],
+        "primary_source_event_id": "EVT-781d585fc63d",
+        "source_headlines": [
+          "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi"
+        ],
+        "source_headline": "How PM Modi's one phone call clinched ONGC's $600 million oil deal in Abu Dhabi",
+        "source_url": "https://www.businesstoday.in/latest/economy/story/how-pm-modis-one-phone-call-clinched-ongcs-600-million-oil-deal-in-abu-dhabi-573395-2026-12-16?utm_source=rssfeed",
+        "source_name": "Business Today",
+        "materiality_max": 96,
+        "newest_source_at": "2026-12-16T01:30:05Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T08:01:04Z",
+        "updated_at": "2026-12-16T02:32:06Z",
+        "decay_at": "2026-12-17T13:30:05Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T13:30:05Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-c60431da8fec",
         "idea_version": "IDEAV-d70404ee43d08006",
@@ -344146,79 +344292,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7ed69c48e95e",
-        "idea_version": "IDEAV-6cbe2724b1a1881b",
-        "idea_version_started_at": "2026-12-02T20:07:53Z",
-        "ticker": "CXM",
-        "company": "Sprinklr",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Strong third-quarter fiscal 2027 results combined with an expanded stock repurchase program indicate management confidence in cash generation and capital allocation.",
-        "why_now": "The earnings report and buyback expansion were released today, December 2, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-bceff0384d37"
-        ],
-        "primary_source_event_id": "EVT-bceff0384d37",
-        "source_headlines": [
-          "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program"
-        ],
-        "source_headline": "Sprinklr, Inc. Reports Third Quarter Fiscal 2027 Financial Results and Expands Stock Repurchase Program",
-        "source_url": "https://www.nasdaq.com/articles/sprinklr-inc-reports-third-quarter-fiscal-2027-financial-results-and-expands-stock",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T12:50:27Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T20:07:53Z",
-        "updated_at": "2026-12-02T20:07:53Z",
-        "decay_at": "2026-12-04T00:50:27Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T13:12:40Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-d12fbea60f39",
         "idea_version": "IDEAV-ed3aea19949bbffb",
         "idea_version_started_at": "2026-12-02T11:59:30Z",
@@ -348665,87 +348738,12 @@
         "archived_at": "2026-11-30T18:13:43Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-26a4a64ef76e",
-        "idea_version": "IDEAV-9cadca008ae7b87c",
-        "idea_version_started_at": "2026-11-27T19:13:17Z",
-        "ticker": "TATAMOTORS",
-        "company": "Tata Motors",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "S&P downgraded the company's credit rating due to persistent cash burn, which increases borrowing costs and signals potential liquidity strain.",
-        "why_now": "The rating action was announced on 2026-11-27.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f730813481eb"
-        ],
-        "primary_source_event_id": "EVT-f730813481eb",
-        "source_headlines": [
-          "S&P cuts Tata Motors PV rating to BBB-; JLR to BB+ on cash burn"
-        ],
-        "source_headline": "S&P cuts Tata Motors PV rating to BBB-; JLR to BB+ on cash burn",
-        "source_url": "https://www.thehindubusinessline.com/companies/sp-cuts-tata-motors-pv-rating-to-bbb-jlr-to-bb-on-cash-burn/article71751339.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T14:59:43Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T19:13:17Z",
-        "updated_at": "2026-11-27T19:13:17Z",
-        "decay_at": "2026-11-29T02:59:43Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T15:39:30Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3381,
-    "live_count": 66,
+    "live_count": 64,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348764,9 +348762,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 82885,
-    "news_picked_today": 1125,
-    "news_dropped_today": 11678
+    "news_seen_today": 85107,
+    "news_picked_today": 1161,
+    "news_dropped_today": 11906
   },
   "book_momentum": {
     "live_count": 8,
