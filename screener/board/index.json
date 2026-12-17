@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T13:54:48Z",
+  "generated_at": "2026-12-17T14:03:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-503",
@@ -903,6 +903,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-701",
+      "headline": "BioRestorative Therapies, Inc. Announces Non-Reliance on Previously Issued Financial Statements",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/biorestorative-therapies-inc-announces-non-reliance-previously-issued-financial-statements",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T11:59:31Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "BioRestorative Therapies announces non-reliance on previously issued financial statements, triggering restatement risk and management credibility collapse.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BioRestorative Therapies announces non-reliance on previously issued financial statements, triggering restatement risk and management credibility collapse.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 7,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BioRestorative Therapies, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-702",
+      "headline": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tsmc-announces-plan-build-and-operate-advanced-semiconductor-fab-texas",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T11:59:26Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "TSMC announces plan to build and operate advanced semiconductor fab in Texas—multi-billion-dollar capex commitment signalling US reshoring and strategic capacity expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC announces plan to build and operate advanced semiconductor fab in Texas—multi-billion-dollar capex commitment signalling US reshoring and strategic capacity expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 87,
+      "rank_factors": {
+        "materiality": 87,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company",
+          "ticker": "TSM",
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-610",
       "headline": "UK interest rates could rise today; EU fines TikTok €1.91bn for harmful ‘addictive design’ – business live",
       "headline_en": null,
@@ -987,6 +1085,106 @@
       "event_types": [
         "regulatory",
         "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-718",
+      "headline": "EU fines TikTok almost €2bn for being too addictive",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/cdc92a44-2db5-48e3-963c-b3421eb0bb69?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T11:00:07Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The EU fining TikTok almost €2bn for being too addictive is a significant regulatory action with a quantified financial penalty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The EU fining TikTok almost €2bn for being too addictive is a significant regulatory action with a quantified financial penalty.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-721",
+      "headline": "Social Media: EU verhängt fast zwei Milliarden Euro Strafe gegen Tiktok",
+      "headline_en": "Social Media: EU imposes fine of almost two billion euros on TikTok",
+      "url": "https://www.handelsblatt.com/politik/international/social-media-eu-verhaengt-fast-zwei-milliarden-euro-strafe-gegen-tiktok/100278409.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T11:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The EU imposing a fine of almost two billion euros on TikTok for being too addictive is a significant regulatory action with a quantified financial penalty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The EU imposing a fine of almost two billion euros on TikTok for being too addictive is a significant regulatory action with a quantified financial penalty.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -1787,196 +1985,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-349",
-      "headline": "Rüstung: US-Luftwaffe reaktiviert Atomraketen-Programm Sentinel - Kosten verdoppelt",
-      "headline_en": "Armament: US Air Force reactivates Sentinel nuclear missile program - costs doubled",
-      "url": "https://www.handelsblatt.com/politik/international/atomrakete-sentinel-us-luftwaffe-baut-trotz-doppelter-kosten-weiter/100278499.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T07:07:44Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The US Air Force's Sentinel nuclear missile program costs have doubled, representing a significant budget overrun.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The US Air Force's Sentinel nuclear missile program costs have doubled, representing a significant budget overrun.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-333",
-      "headline": "Kwality Wall’s Shares Surge Over 4% After ₹429.75 Crore Go Zero Acquisition Deal",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/kwality-walls-shares-surge-over-4-after-42975-crore-go-zero-acquisition-deal",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T06:48:18Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Kwality Wall's acquired a business for 4.2975 billion INR.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Kwality Wall's acquired a business for 4.2975 billion INR.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Kwality Wall's",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-380",
-      "headline": "Nestlé Malaysia to sell ice cream arm to Froneri in $430.9 million deal",
-      "headline_en": null,
-      "url": "https://www.hindustantimes.com/business/nestle-malaysia-to-sell-ice-cream-business-to-froneri-in-430-9-million-dollar-deal-101797489129776.html",
-      "source_name": "Hindustan Times (Business)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T06:42:05Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Nestle Malaysia is selling its ice cream business for $430.9 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nestle Malaysia is selling its ice cream business for $430.9 million.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nestle Malaysia",
-          "ticker": null,
-          "listing_country": "MY"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-432",
-      "headline": "Saudi Enaya fails to meet minimum capital requirement deadline",
-      "headline_en": null,
-      "url": "https://english.mubasher.info/news/21593424/Saudi-Enaya-fails-to-meet-minimum-capital-requirement-deadline",
-      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T06:17:02Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Saudi Enaya misses a regulatory minimum capital requirement deadline, a solvency-event trigger for potential mandatory recapitalization, regulator intervention, or delisting.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Saudi Enaya misses a regulatory minimum capital requirement deadline, a solvency-event trigger for potential mandatory recapitalization, regulator intervention, or delisting.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saudi Enaya",
-          "ticker": null,
-          "listing_country": "SA"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -306367,78 +306375,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4c653d5e1afe",
-      "idea_version": "IDEAV-4e7e2d84efc56dcb",
-      "idea_version_started_at": "2026-12-16T02:51:28Z",
-      "ticker": "DITO",
-      "company": "DITO CME Holdings",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has missed a debt interest payment, signaling severe liquidity distress and a high risk of default.",
-      "why_now": "The default event was reported on 2026-12-16, making the credit risk immediate.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-168e7f556b8a"
-      ],
-      "primary_source_event_id": "EVT-168e7f556b8a",
-      "source_headlines": [
-        "China Telecom-Backed DITO Misses Debt Interest Payment"
-      ],
-      "source_headline": "China Telecom-Backed DITO Misses Debt Interest Payment",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-16/china-telecom-backed-dito-misses-debt-interest-payment",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T01:57:41Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T02:51:28Z",
-      "updated_at": "2026-12-16T02:51:28Z",
-      "decay_at": "2026-12-17T13:57:41Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ce80b338414",
       "idea_version": "IDEAV-19d8532c5559d48f",
       "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -307078,77 +307014,6 @@
       "surfaced_at": "2026-12-13T23:11:10Z",
       "updated_at": "2026-12-16T03:51:28Z",
       "decay_at": "2026-12-17T15:27:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-cc3b3815bcd3",
-      "idea_version": "IDEAV-aedb5abdad6f10ef",
-      "idea_version_started_at": "2026-12-16T02:51:28Z",
-      "ticker": "AQZ",
-      "company": "Alliance Aviation Services",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A confirmed cybersecurity incident typically leads to operational disruption, remediation costs, and potential reputational damage.",
-      "why_now": "The incident was disclosed on 2026-12-16 and is currently under investigation.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a9b6a34a9be0"
-      ],
-      "primary_source_event_id": "EVT-a9b6a34a9be0",
-      "source_headlines": [
-        "AQZ: Alliance investigating cyber security incident"
-      ],
-      "source_headline": "AQZ: Alliance investigating cyber security incident",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AQZ?key=2924-03175391-2A1717289",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-16T01:59:57Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T02:51:28Z",
-      "updated_at": "2026-12-16T02:51:28Z",
-      "decay_at": "2026-12-17T13:59:57Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -309411,6 +309276,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4c653d5e1afe",
+      "idea_version": "IDEAV-4e7e2d84efc56dcb",
+      "idea_version_started_at": "2026-12-16T02:51:28Z",
+      "ticker": "DITO",
+      "company": "DITO CME Holdings",
+      "exchange": null,
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has missed a debt interest payment, signaling severe liquidity distress and a high risk of default.",
+      "why_now": "The default event was reported on 2026-12-16, making the credit risk immediate.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-168e7f556b8a"
+      ],
+      "primary_source_event_id": "EVT-168e7f556b8a",
+      "source_headlines": [
+        "China Telecom-Backed DITO Misses Debt Interest Payment"
+      ],
+      "source_headline": "China Telecom-Backed DITO Misses Debt Interest Payment",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-16/china-telecom-backed-dito-misses-debt-interest-payment",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T01:57:41Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T02:51:28Z",
+      "updated_at": "2026-12-16T02:51:28Z",
+      "decay_at": "2026-12-17T13:57:41Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-2ab582426bb4",
       "idea_version": "IDEAV-2abd7d4c73cbbf3d",
       "idea_version_started_at": "2026-12-16T02:32:06Z",
@@ -311220,6 +311157,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-cc3b3815bcd3",
+      "idea_version": "IDEAV-aedb5abdad6f10ef",
+      "idea_version_started_at": "2026-12-16T02:51:28Z",
+      "ticker": "AQZ",
+      "company": "Alliance Aviation Services",
+      "exchange": "ASX",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A confirmed cybersecurity incident typically leads to operational disruption, remediation costs, and potential reputational damage.",
+      "why_now": "The incident was disclosed on 2026-12-16 and is currently under investigation.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-a9b6a34a9be0"
+      ],
+      "primary_source_event_id": "EVT-a9b6a34a9be0",
+      "source_headlines": [
+        "AQZ: Alliance investigating cyber security incident"
+      ],
+      "source_headline": "AQZ: Alliance investigating cyber security incident",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AQZ?key=2924-03175391-2A1717289",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-16T01:59:57Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T02:51:28Z",
+      "updated_at": "2026-12-16T02:51:28Z",
+      "decay_at": "2026-12-17T13:59:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1873aca522c6",
       "idea_version": "IDEAV-5d617035f832e753",
       "idea_version_started_at": "2026-12-15T00:58:50Z",
@@ -311516,9 +311524,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 559,
     "shown_count": 500,
-    "hidden_count": 57,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
         "total_count": 286,
@@ -311526,9 +311534,9 @@
         "hidden_count": 36
       },
       "short": {
-        "total_count": 271,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 21
+        "hidden_count": 23
       }
     },
     "retention": {
@@ -311547,6 +311555,155 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-cc3b3815bcd3",
+        "idea_version": "IDEAV-aedb5abdad6f10ef",
+        "idea_version_started_at": "2026-12-16T02:51:28Z",
+        "ticker": "AQZ",
+        "company": "Alliance Aviation Services",
+        "exchange": "ASX",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A confirmed cybersecurity incident typically leads to operational disruption, remediation costs, and potential reputational damage.",
+        "why_now": "The incident was disclosed on 2026-12-16 and is currently under investigation.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-a9b6a34a9be0"
+        ],
+        "primary_source_event_id": "EVT-a9b6a34a9be0",
+        "source_headlines": [
+          "AQZ: Alliance investigating cyber security incident"
+        ],
+        "source_headline": "AQZ: Alliance investigating cyber security incident",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AQZ?key=2924-03175391-2A1717289",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-16T01:59:57Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T02:51:28Z",
+        "updated_at": "2026-12-16T02:51:28Z",
+        "decay_at": "2026-12-17T13:59:57Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T13:59:57Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-4c653d5e1afe",
+        "idea_version": "IDEAV-4e7e2d84efc56dcb",
+        "idea_version_started_at": "2026-12-16T02:51:28Z",
+        "ticker": "DITO",
+        "company": "DITO CME Holdings",
+        "exchange": null,
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has missed a debt interest payment, signaling severe liquidity distress and a high risk of default.",
+        "why_now": "The default event was reported on 2026-12-16, making the credit risk immediate.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-168e7f556b8a"
+        ],
+        "primary_source_event_id": "EVT-168e7f556b8a",
+        "source_headlines": [
+          "China Telecom-Backed DITO Misses Debt Interest Payment"
+        ],
+        "source_headline": "China Telecom-Backed DITO Misses Debt Interest Payment",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-16/china-telecom-backed-dito-misses-debt-interest-payment",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T01:57:41Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T02:51:28Z",
+        "updated_at": "2026-12-16T02:51:28Z",
+        "decay_at": "2026-12-17T13:57:41Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T13:57:41Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2ab582426bb4",
         "idea_version": "IDEAV-2abd7d4c73cbbf3d",
@@ -348586,157 +348743,12 @@
         "archived_at": "2026-11-30T18:38:55Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-d9881205f478",
-        "idea_version": "IDEAV-d7275faedef8649d",
-        "idea_version_started_at": "2026-11-27T19:37:04Z",
-        "ticker": "CDRO",
-        "company": "Codere Online Luxembourg, S.A.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company has received a delisting notification, which typically precedes a total loss of liquidity and significant equity impairment.",
-        "why_now": "The delisting notice was filed on 2026-11-27, signaling immediate distress.",
-        "conviction": 85,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 78,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ccbf052a9c0c"
-        ],
-        "primary_source_event_id": "EVT-ccbf052a9c0c",
-        "source_headlines": [
-          "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)"
-        ],
-        "source_headline": "25-NSE - Codere Online Luxembourg, S.A. (0001866782) (Subject)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1866782/000135445726001116/0001354457-26-001116-index.htm",
-        "source_name": "SEC EDGAR — Latest 25-NSE (Delisting Notification)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T18:25:47Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T19:37:04Z",
-        "updated_at": "2026-11-27T19:37:04Z",
-        "decay_at": "2026-11-29T06:25:47Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T18:38:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-fec1fab83fc8",
-        "idea_version": "IDEAV-af95f14d1bf1664b",
-        "idea_version_started_at": "2026-11-27T19:13:17Z",
-        "ticker": "IEP",
-        "company": "Icahn Enterprises",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company explicitly warned of potential inability to refinance $1.4 billion in debt maturing in May 2027, creating a significant solvency risk.",
-        "why_now": "The warning was issued on 2026-11-27 regarding a May 2027 maturity wall.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7739b2f84e27"
-        ],
-        "primary_source_event_id": "EVT-7739b2f84e27",
-        "source_headlines": [
-          "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May"
-        ],
-        "source_headline": "Icahn Enterprises Warns It May Not Be Able to Refinance $1.4 Billion Due in May",
-        "source_url": "https://247wallst.com/investing/2026/11/27/icahn-enterprises-warns-it-may-not-be-able-to-refinance-1-4-billion-due-in-may/",
-        "source_name": "24/7 Wall St.",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T16:47:02Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T19:13:17Z",
-        "updated_at": "2026-11-27T19:13:17Z",
-        "decay_at": "2026-11-29T04:47:02Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T18:13:43Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3381,
-    "live_count": 63,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348755,9 +348767,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 93560,
-    "news_picked_today": 1204,
-    "news_dropped_today": 12079
+    "news_seen_today": 95188,
+    "news_picked_today": 1239,
+    "news_dropped_today": 12260
   },
   "book_momentum": {
     "live_count": 8,
