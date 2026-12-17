@@ -1,6 +1,61 @@
 {
-  "generated_at": "2026-12-17T08:43:20Z",
+  "generated_at": "2026-12-17T08:53:11Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261217-447",
+      "headline": "EOS: ACQUISITION OF ATS AND 2027 REVENUE OUTLOOK [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.EOS?key=2924-03176100-2A1717621",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T08:27:19Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "EOS acquiring ATS (named target) with 2027 revenue outlook; official ASX filing marked price-sensitive by exchange, confirming material M&A and forward guidance; deal value not disclosed.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "EOS acquiring ATS (named target) with 2027 revenue outlook; official ASX filing marked price-sensitive by exchange, confirming material M&A and forward guidance; deal value not disclosed.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EOS",
+          "ticker": null,
+          "listing_country": "AU"
+        },
+        {
+          "name": "ATS",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261217-323",
       "headline": "MEI: Scheme Booklet Registered by ASIC [price-sensitive]",
@@ -536,6 +591,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-454",
+      "headline": "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hill-smith-announces-acquisition-belding-tank-technologies-initial-48-mln",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T07:35:09Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Hill & Smith announced acquisition of Belding Tank Technologies for initial $48 million; M&A moves capital allocation, revenue mix, and earnings, but accretion/dilution indeterminate from headline alone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hill & Smith announced acquisition of Belding Tank Technologies for initial $48 million; M&A moves capital allocation, revenue mix, and earnings, but accretion/dilution indeterminate from headline alone.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hill & Smith",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1878,109 +1982,6 @@
           "name": "Exxon Mobil",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-132",
-      "headline": "Altria and Japan Tobacco sweeten Imperial bid to £28.5 billion",
-      "headline_en": null,
-      "url": "https://www.japantimes.co.jp/business/2026/12/17/companies/imperial-brands-new-acquisition-offer/",
-      "source_name": "The Japan Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T01:36:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Altria and Japan Tobacco have increased their bid for Imperial to £28.5 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Altria and Japan Tobacco have increased their bid for Imperial to £28.5 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Altria",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Japan Tobacco",
-          "ticker": null,
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-127",
-      "headline": "Samsung to spend up to US$133 billion to expand US chipmaking operations",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/samsung-to-spend-up-to-us133-billion-to-expand-us-chipmaking-operations",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T01:35:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Samsung announced a massive US$133 billion investment to expand US chipmaking operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung announced a massive US$133 billion investment to expand US chipmaking operations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
         }
       ],
       "size_bucket": "mega",
@@ -349271,9 +349272,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 37105,
-    "news_picked_today": 700,
-    "news_dropped_today": 7042
+    "news_seen_today": 38374,
+    "news_picked_today": 714,
+    "news_dropped_today": 7388
   },
   "book_momentum": {
     "live_count": 8,
