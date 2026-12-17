@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T10:03:53Z",
+  "generated_at": "2026-12-17T10:05:32Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-447",
@@ -304927,6 +304927,78 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-b19df79a9ea4",
+      "idea_version": "IDEAV-33a2a3cc813aad05",
+      "idea_version_started_at": "2026-12-17T10:04:24Z",
+      "ticker": "TSM",
+      "company": "TSMC",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Samsung's decision to triple its Texas chip investment to $133 billion significantly intensifies competitive pressure on TSMC's market share in the 2nm advanced node segment.",
+      "why_now": "The investment announcement was made on 2026-12-17, escalating the capital-intensive race for semiconductor dominance.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "sector_cycle",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f8cf9b4c54f5"
+      ],
+      "primary_source_event_id": "EVT-f8cf9b4c54f5",
+      "source_headlines": [
+        "Samsung triples Texas chip investment to $133b in 2nm race with TSMC"
+      ],
+      "source_headline": "Samsung triples Texas chip investment to $133b in 2nm race with TSMC",
+      "source_url": "https://www.koreaherald.com/article/10972847",
+      "source_name": "The Korea Herald — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T05:59:48Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T10:04:24Z",
+      "updated_at": "2026-12-17T10:04:24Z",
+      "decay_at": "2026-12-18T17:59:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-22cd265aac6e",
       "idea_version": "IDEAV-acdab80eb1a87621",
       "idea_version_started_at": "2026-12-17T03:33:12Z",
@@ -307374,79 +307446,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-fb1be7425d7d",
-      "idea_version": "IDEAV-edc242e9e16b2298",
-      "idea_version_started_at": "2026-12-14T11:05:05Z",
-      "ticker": "LBTYA",
-      "company": "Liberty Global",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The UK Competition and Markets Authority has blocked the proposed £2 billion broadband merger, eliminating expected synergies and growth prospects for Liberty Global's UK operations.",
-      "why_now": "The regulatory decision was announced on December 14, 2026, creating immediate downside pressure on the stock.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 77,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1427b3565c24",
-        "EVT-245cbfdf3a30",
-        "EVT-7d83d10cf131"
-      ],
-      "primary_source_event_id": "EVT-1427b3565c24",
-      "source_headlines": [
-        "UK watchdog blocks £2bn broadband merger",
-        "Liberty Global Backed £2 Billion Broadband Deal Blocked by UK",
-        "Competition watchdog blocks £2bn broadband merger"
-      ],
-      "source_headline": "UK watchdog blocks £2bn broadband merger",
-      "source_url": "https://www.ft.com/content/f91f92bd-ec29-43ab-aeb1-a3c0bf9e701f",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T08:00:36Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:05:05Z",
-      "updated_at": "2026-12-14T11:05:05Z",
-      "decay_at": "2026-12-15T20:00:36Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-f5b09d965873",
       "idea_version": "IDEAV-85b67a2aa0bd2566",
       "idea_version_started_at": "2026-12-15T04:41:06Z",
@@ -307581,77 +307580,6 @@
       "surfaced_at": "2026-12-14T19:22:51Z",
       "updated_at": "2026-12-14T19:22:51Z",
       "decay_at": "2026-12-16T02:52:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-49a2653dd307",
-      "idea_version": "IDEAV-ca1e0047f9f70df2",
-      "idea_version_started_at": "2026-12-14T11:56:58Z",
-      "ticker": "VWAGY",
-      "company": "Volkswagen AG",
-      "exchange": "OTC Markets",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The Indian court's rejection of the appeal forces a $1.2 billion (₹11,526-crore) tax liability onto the company's balance sheet, directly impacting cash reserves and earnings.",
-      "why_now": "The court ruling was finalized on December 14, 2026, creating an immediate, non-recurring financial hit.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 74,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-94844a21a9d3",
-        "EVT-d2ac33aea8c1"
-      ],
-      "primary_source_event_id": "EVT-94844a21a9d3",
-      "source_headlines": [
-        "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
-        "Bombay High Court dismisses Skoda Volkswagen’s plea against ₹11,526-crore customs demand"
-      ],
-      "source_headline": "Indian court rejects Volkswagen’s challenge to $1.2bn tax bill",
-      "source_url": "https://www.ft.com/content/28f8f878-cea1-496b-8c9a-0efcfd03852f?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T09:23:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:56:58Z",
-      "updated_at": "2026-12-14T11:56:58Z",
-      "decay_at": "2026-12-15T21:23:53Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311150,151 +311078,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-9b0b11cfb258",
-      "idea_version": "IDEAV-0836a3b49759ef7a",
-      "idea_version_started_at": "2026-12-14T11:56:58Z",
-      "ticker": "PUMSY",
-      "company": "Puma SE",
-      "exchange": "OTC",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The profit warning indicates structural margin compression or demand weakness, which typically leads to downward revisions in analyst earnings estimates.",
-      "why_now": "The warning was issued on December 14, 2026, and the market is currently adjusting to the new guidance.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-e94cf36eaa06"
-      ],
-      "primary_source_event_id": "EVT-e94cf36eaa06",
-      "source_headlines": [
-        "Puma’s Shares Plunge After Profit Warning"
-      ],
-      "source_headline": "Puma’s Shares Plunge After Profit Warning",
-      "source_url": "https://www.wsj.com/business/retail/pumas-shares-plunge-after-profit-warning-5ac93de2?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T09:44:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-11T19:38:48Z",
-      "updated_at": "2026-12-14T11:56:58Z",
-      "decay_at": "2026-12-15T21:44:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-be16a3f18c55",
-      "idea_version": "IDEAV-5f955471e7066b25",
-      "idea_version_started_at": "2026-12-14T11:56:58Z",
-      "ticker": "XOM",
-      "company": "Exxon Mobil",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A $45 billion capital expenditure commitment to LNG infrastructure outside the Hormuz Strait significantly de-risks the company's long-term supply chain and export capacity against geopolitical volatility.",
-      "why_now": "The project approval is set for immediate commencement as of December 14, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-959a5ee5daff"
-      ],
-      "primary_source_event_id": "EVT-959a5ee5daff",
-      "source_headlines": [
-        "Exxon Is Set To Approve Nearly $45 Billion Of LNG Away From Hormuz"
-      ],
-      "source_headline": "Exxon Is Set To Approve Nearly $45 Billion Of LNG Away From Hormuz",
-      "source_url": "https://www.forbes.com/sites/guneyyildiz/2026/12/14/exxon-is-set-to-approve-nearly-45-billion-of-lng-away-from-hormuz/",
-      "source_name": "Forbes",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T08:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:56:58Z",
-      "updated_at": "2026-12-14T11:56:58Z",
-      "decay_at": "2026-12-15T20:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-ff67c8bb6eab",
       "idea_version": "IDEAV-a22f8d2af37fcc17",
       "idea_version_started_at": "2026-12-14T11:56:58Z",
@@ -311362,226 +311145,6 @@
       "surfaced_at": "2026-12-14T11:56:58Z",
       "updated_at": "2026-12-14T11:56:58Z",
       "decay_at": "2026-12-15T22:17:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-81d1743429b0",
-      "idea_version": "IDEAV-f716ee1e92527116",
-      "idea_version_started_at": "2026-12-14T11:30:25Z",
-      "ticker": "KRBL",
-      "company": "KRBL Ltd",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The FSSAI has ordered a recall of India Gate basmati rice due to safety violations, which will likely lead to significant brand damage, inventory write-offs, and potential regulatory fines.",
-      "why_now": "The recall order was issued on 2026-12-14, creating immediate operational and reputational risk.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-fbe9ac280e98",
-        "EVT-3d298ef8b896"
-      ],
-      "primary_source_event_id": "EVT-fbe9ac280e98",
-      "source_headlines": [
-        "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
-        "FSSAI finds sample of India Gate basmati rice 'unsafe', issues recall order to KRBL"
-      ],
-      "source_headline": "Food Safety Alarm Over India Gate Basmati Rice, FSSAI Orders Recall After Sample Found Unsafe",
-      "source_url": "https://www.freepressjournal.in/business/food-safety-alarm-over-india-gate-basmati-rice-fssai-orders-recall-after-sample-found-unsafe",
-      "source_name": "Free Press Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T09:28:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:30:25Z",
-      "updated_at": "2026-12-14T11:30:25Z",
-      "decay_at": "2026-12-15T21:28:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-8c5441866850",
-      "idea_version": "IDEAV-7e0fded1c7a989f2",
-      "idea_version_started_at": "2026-12-14T11:30:25Z",
-      "ticker": "SQZ",
-      "company": "Serica Energy",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Serica Energy is acquiring BP's North Sea business for $3.6 billion, a transformative deal that significantly expands its production base and reserves in the region.",
-      "why_now": "The acquisition agreement was announced on 2026-12-14.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 10,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-07fd1250f713",
-        "EVT-2c91eeffa7c3",
-        "EVT-46f840e52e48"
-      ],
-      "primary_source_event_id": "EVT-07fd1250f713",
-      "source_headlines": [
-        "BP Sells North Sea Business to Serica for $3.6 Billion",
-        "BP announces $3.6bn deal to exit North Sea after more than 60 years",
-        "BP agrees $3.6 billion deal to end more than 60 years of North Sea production"
-      ],
-      "source_headline": "BP Sells North Sea Business to Serica for $3.6 Billion",
-      "source_url": "https://www.bloomberg.com/news/videos/2026-12-14/bp-sells-north-sea-business-to-serica-for-3-6-billion-video",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T09:17:30Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:30:25Z",
-      "updated_at": "2026-12-14T11:30:25Z",
-      "decay_at": "2026-12-15T21:17:30Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-a9b4a768fc88",
-      "idea_version": "IDEAV-59ab5e84aeaa723a",
-      "idea_version_started_at": "2026-12-14T11:05:05Z",
-      "ticker": "RIYADBANK",
-      "company": "Riyad Bank",
-      "exchange": "TADAWUL",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Kingdom Holding's move to acquire a $3.8 billion stake in the bank signals a major capital injection and potential strategic support, which typically drives valuation multiples higher.",
-      "why_now": "The acquisition announcement occurred on December 14, 2026, and the market is currently digesting the impact of the significant stake purchase.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3ebbd1f051ed"
-      ],
-      "primary_source_event_id": "EVT-3ebbd1f051ed",
-      "source_headlines": [
-        "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank"
-      ],
-      "source_headline": "Saudi Arabia’s Kingdom Holding moves to acquire $3.8 billion stake in Riyad Bank",
-      "source_url": "https://economymiddleeast.com/news/saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank/?utm_source=rss&utm_medium=rss&utm_campaign=saudi-arabia-kingdom-holding-moves-to-acquire-3-8-billion-stake-in-riyad-bank",
-      "source_name": "Economy Middle East",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T07:40:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T11:05:05Z",
-      "updated_at": "2026-12-14T11:05:05Z",
-      "decay_at": "2026-12-15T19:40:29Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -312028,33 +311591,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 565,
+    "total_count": 558,
     "shown_count": 500,
-    "hidden_count": 65,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 290,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 40
+        "hidden_count": 37
       },
       "short": {
-        "total_count": 275,
+        "total_count": 271,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 21
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2745,
-      "oldest_retained_at": "2026-11-26T16:15:00Z",
+      "evicted_count": 2752,
+      "oldest_retained_at": "2026-11-27T09:01:09Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1712,
-          "oldest_retained_at": "2026-12-01T18:13:29Z"
+          "evicted_count": 1715,
+          "oldest_retained_at": "2026-12-01T21:09:34Z"
         },
         "short": {
-          "evicted_count": 1037,
-          "oldest_retained_at": "2026-11-26T16:15:00Z"
+          "evicted_count": 1041,
+          "oldest_retained_at": "2026-11-27T09:01:09Z"
         }
       }
     },
@@ -316440,8 +316003,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T21:44:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T10:04:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316516,8 +316079,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T21:28:27Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T10:04:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316590,8 +316153,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T21:23:53Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T10:04:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316668,8 +316231,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T21:17:30Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T10:04:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316744,8 +316307,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T20:00:36Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T10:04:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316819,8 +316382,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T20:00:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T10:04:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316894,8 +316457,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T19:40:29Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T10:04:37Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -349252,8 +348815,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3373,
-    "live_count": 62,
+    "surfaced_total": 3374,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
