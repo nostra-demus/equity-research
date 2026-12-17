@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:09:02Z",
+  "generated_at": "2026-12-17T23:12:03Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-1258",
@@ -1186,6 +1186,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-1294",
+      "headline": "Asas Makeen buys SAR 325.5m asset from PIF subsidiary",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21593636/Asas-Makeen-buys-SAR-325-5m-asset-from-PIF-subsidiary",
+      "source_name": "Mubasher — Dubai Financial Market (DFM) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T21:31:28Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Asas Makeen announced the acquisition of an asset from a PIF subsidiary for SAR 325.5 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Asas Makeen announced the acquisition of an asset from a PIF subsidiary for SAR 325.5 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Asas Makeen",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-1167",
       "headline": "Micron beats on earnings as revenue more than quadruples",
       "headline_en": null,
@@ -1373,6 +1422,55 @@
         {
           "name": "Block",
           "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1293",
+      "headline": "Micron Slides After Sales Outlook Fails to Impress Investors",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-17/micron-outlook-underwhelms-investors-after-ai-fueled-stock-rally",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T21:08:08Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Micron's sales outlook failed to meet investor expectations, leading to a decline in share price.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Micron's sales outlook failed to meet investor expectations, leading to a decline in share price.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Micron Technology",
+          "ticker": "MU",
           "listing_country": "US"
         }
       ],
@@ -1871,104 +1969,6 @@
           "name": "UniFirst",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-1117",
-      "headline": "Transat casts doubt on its survival after posting $358M annual loss",
-      "headline_en": null,
-      "url": "https://www.cbc.ca/news/canada/montreal/transat-fuel-costs-9.7465717?cmp=rss",
-      "source_name": "CBC — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T18:04:20Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Transat reported a $358 million annual loss and explicitly cast doubt on its survival.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Transat reported a $358 million annual loss and explicitly cast doubt on its survival.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Transat",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-903",
-      "headline": "Rizla maker Imperial Brands rejects £28.5bn mega-bid by Marlboro man - but leaves door open to takeover with analysts naming price of £32bn",
-      "headline_en": null,
-      "url": "https://www.thisismoney.co.uk/money/markets/article-16374909/Marlboro-Man-launches-28-5bn-mega-bid-British-cigarette-giant-Rizla-maker-Imperial-Brands-biggest-foreign-raid-London-stock-market-year.html?ns_mchannel=rss&ns_campaign=1490&ito=1490",
-      "source_name": "This is Money (Daily Mail) — Markets",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T17:33:12Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Imperial Brands rejected a £28.5bn takeover bid, signaling potential for a higher offer or strategic shift.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands rejected a £28.5bn takeover bid, signaling potential for a higher offer or strategic shift.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": null,
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -348631,9 +348631,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 193180,
-    "news_picked_today": 2560,
-    "news_dropped_today": 19773
+    "news_seen_today": 193213,
+    "news_picked_today": 2570,
+    "news_dropped_today": 19796
   },
   "book_momentum": {
     "live_count": 8,
