@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:03:09Z",
+  "generated_at": "2026-12-17T14:07:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-503",
@@ -645,6 +645,56 @@
           "name": "TikTok",
           "ticker": null,
           "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-730",
+      "headline": "Accenture Q1 Results Improve, Cuts Annual Net Profit Guidance; Stock Up Over 6% In Pre-Market",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/accenture-q1-results-improve-cuts-annual-net-profit-guidance-stock-over-6-pre-market",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T13:05:05Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Accenture reported Q1 results and cut its annual net profit guidance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Accenture reported Q1 results and cut its annual net profit guidance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Accenture",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1928,60 +1978,6 @@
           "name": "Imperial Brands",
           "ticker": "IMB",
           "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-420",
-      "headline": "Imperial Brands Rejects Latest $36 Billion Takeover Approach from Altria Consortium",
-      "headline_en": null,
-      "url": "https://www.wsj.com/finance/investing/imperial-brands-rejects-latest-36-billion-takeover-approach-from-altria-consortium-bbfa18e7?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T07:25:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Imperial Brands rejected a $36 billion takeover approach from an Altria-led consortium.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands rejected a $36 billion takeover approach from an Altria-led consortium.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": "IMB",
-          "listing_country": "GB"
-        },
-        {
-          "name": "Altria",
-          "ticker": "MO",
-          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -307092,79 +307088,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-18143907a2b3",
-      "idea_version": "IDEAV-7f8e27456c3a11a0",
-      "idea_version_started_at": "2026-12-16T02:51:28Z",
-      "ticker": "GAIL",
-      "company": "GAIL (India) Ltd",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A downgrade by a major investment bank citing margin concerns suggests deteriorating profitability expectations.",
-      "why_now": "The downgrade was published on 2026-12-16.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-93176665a4cd"
-      ],
-      "primary_source_event_id": "EVT-93176665a4cd",
-      "source_headlines": [
-        "JPMorgan downgrades GAIL to neutral on margin concerns"
-      ],
-      "source_headline": "JPMorgan downgrades GAIL to neutral on margin concerns",
-      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/jpmorgan-downgrades-gail-to-neutral-on-margin-concerns/articleshow/136775338.cms",
-      "source_name": "The Economic Times",
-      "materiality_max": 90,
-      "newest_source_at": "2026-12-16T02:03:33Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T02:51:28Z",
-      "updated_at": "2026-12-16T02:51:28Z",
-      "decay_at": "2026-12-17T14:03:33Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-67e788b795cf",
       "idea_version": "IDEAV-58e7256d651a9388",
       "idea_version_started_at": "2026-12-17T02:02:11Z",
@@ -311228,6 +311151,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-18143907a2b3",
+      "idea_version": "IDEAV-7f8e27456c3a11a0",
+      "idea_version_started_at": "2026-12-16T02:51:28Z",
+      "ticker": "GAIL",
+      "company": "GAIL (India) Ltd",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A downgrade by a major investment bank citing margin concerns suggests deteriorating profitability expectations.",
+      "why_now": "The downgrade was published on 2026-12-16.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-93176665a4cd"
+      ],
+      "primary_source_event_id": "EVT-93176665a4cd",
+      "source_headlines": [
+        "JPMorgan downgrades GAIL to neutral on margin concerns"
+      ],
+      "source_headline": "JPMorgan downgrades GAIL to neutral on margin concerns",
+      "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/jpmorgan-downgrades-gail-to-neutral-on-margin-concerns/articleshow/136775338.cms",
+      "source_name": "The Economic Times",
+      "materiality_max": 90,
+      "newest_source_at": "2026-12-16T02:03:33Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T02:51:28Z",
+      "updated_at": "2026-12-16T02:51:28Z",
+      "decay_at": "2026-12-17T14:03:33Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-1873aca522c6",
       "idea_version": "IDEAV-5d617035f832e753",
       "idea_version_started_at": "2026-12-15T00:58:50Z",
@@ -311524,9 +311520,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 500,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 286,
@@ -311534,9 +311530,9 @@
         "hidden_count": 36
       },
       "short": {
-        "total_count": 273,
+        "total_count": 274,
         "shown_count": 250,
-        "hidden_count": 23
+        "hidden_count": 24
       }
     },
     "retention": {
@@ -311555,6 +311551,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-18143907a2b3",
+        "idea_version": "IDEAV-7f8e27456c3a11a0",
+        "idea_version_started_at": "2026-12-16T02:51:28Z",
+        "ticker": "GAIL",
+        "company": "GAIL (India) Ltd",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A downgrade by a major investment bank citing margin concerns suggests deteriorating profitability expectations.",
+        "why_now": "The downgrade was published on 2026-12-16.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-93176665a4cd"
+        ],
+        "primary_source_event_id": "EVT-93176665a4cd",
+        "source_headlines": [
+          "JPMorgan downgrades GAIL to neutral on margin concerns"
+        ],
+        "source_headline": "JPMorgan downgrades GAIL to neutral on margin concerns",
+        "source_url": "https://economictimes.indiatimes.com/markets/stocks/news/jpmorgan-downgrades-gail-to-neutral-on-margin-concerns/articleshow/136775338.cms",
+        "source_name": "The Economic Times",
+        "materiality_max": 90,
+        "newest_source_at": "2026-12-16T02:03:33Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T02:51:28Z",
+        "updated_at": "2026-12-16T02:51:28Z",
+        "decay_at": "2026-12-17T14:03:33Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T14:03:33Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-cc3b3815bcd3",
         "idea_version": "IDEAV-aedb5abdad6f10ef",
@@ -348670,85 +348742,12 @@
         "archived_at": "2026-11-30T23:40:14Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-8dd0e6cca9b7",
-        "idea_version": "IDEAV-3a839ad5b37dd9f3",
-        "idea_version_started_at": "2026-11-27T19:37:04Z",
-        "ticker": "CRDF",
-        "company": "Cardiff Oncology",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The company failed to satisfy Nasdaq's continued listing requirements, creating a high risk of delisting and restricted access to capital markets.",
-        "why_now": "The notice of failure to satisfy listing rules was issued on 2026-11-27.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "balance_sheet_survival",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-29f22ba919d4"
-        ],
-        "primary_source_event_id": "EVT-29f22ba919d4",
-        "source_headlines": [
-          "Cardiff Oncology, Inc. Received Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard from Nasdaq"
-        ],
-        "source_headline": "Cardiff Oncology, Inc. Received Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard from Nasdaq",
-        "source_url": "https://www.nasdaq.com/articles/cardiff-oncology-inc-received-notice-delisting-or-failure-satisfy-continued-listing-rule",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-27T18:38:47Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T19:37:04Z",
-        "updated_at": "2026-11-27T19:37:04Z",
-        "decay_at": "2026-11-29T06:38:47Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-11-30T18:38:55Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3381,
-    "live_count": 61,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348767,9 +348766,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 95188,
-    "news_picked_today": 1239,
-    "news_dropped_today": 12260
+    "news_seen_today": 99304,
+    "news_picked_today": 1253,
+    "news_dropped_today": 12318
   },
   "book_momentum": {
     "live_count": 8,
