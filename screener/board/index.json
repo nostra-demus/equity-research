@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T20:49:05Z",
+  "generated_at": "2026-12-17T20:56:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -694,6 +694,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-1120",
+      "headline": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/taiwan-semi-locks-texas-county-226-billion-project",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T19:34:19Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Taiwan Semiconductor Manufacturing Company is committing $22.6 billion to a new project in Texas.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Taiwan Semiconductor Manufacturing Company is committing $22.6 billion to a new project in Texas.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Taiwan Semiconductor Manufacturing Company",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-1094",
       "headline": "EU fines TikTok $2B over ‘addictive design’",
       "headline_en": null,
@@ -833,6 +882,55 @@
           "name": "Lennar Corporation",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1137",
+      "headline": "RCB completes ₹16,660-crore ownership transfer to Aditya Birla Group-led consortium",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/sports/rcb-completes-16660-crore-acquisition-aditya-birla-consortium-20056730.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T18:37:37Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Royal Challengers Bangalore (RCB) completed a ₹16,660-crore ownership transfer to an Aditya Birla Group-led consortium.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Royal Challengers Bangalore (RCB) completed a ₹16,660-crore ownership transfer to an Aditya Birla Group-led consortium.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aditya Birla Group",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1897,109 +1995,6 @@
       "companies": [
         {
           "name": "Accenture",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-810",
-      "headline": "Aqua Metals Signs Non-Binding Letter of Intent to Combine with Immuno-Oncology Company Subtractiv Therapeutx at a Proposed $750 Million Pre-Money Valuation",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/aqua-metals-signs-non-binding-letter-intent-combine-immuno-oncology-company-subtractiv",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T14:49:22Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Aqua Metals signed a non-binding LOI to combine with Subtractiv Therapeutx at a $750 million valuation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Aqua Metals signed a non-binding LOI to combine with Subtractiv Therapeutx at a $750 million valuation.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aqua Metals",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Subtractiv Therapeutx",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-815",
-      "headline": "Micron Plans $25 Bln Investment To Build First US High-bandwidth Memory Products Site In Marcy, NY",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/micron-plans-25-bln-investment-build-first-us-high-bandwidth-memory-products-site-marcy-ny",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T14:45:55Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Micron announced a $25 billion investment for a new high-bandwidth memory site in the US.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Micron announced a $25 billion investment for a new high-bandwidth memory site in the US.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron",
           "ticker": null,
           "listing_country": "US"
         }
@@ -348651,9 +348646,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 185558,
-    "news_picked_today": 2200,
-    "news_dropped_today": 17803
+    "news_seen_today": 186095,
+    "news_picked_today": 2226,
+    "news_dropped_today": 17849
   },
   "book_momentum": {
     "live_count": 8,
