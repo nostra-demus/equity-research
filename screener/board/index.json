@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T17:46:56Z",
+  "generated_at": "2026-12-17T17:53:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -1006,6 +1006,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-888",
+      "headline": "EU fines TikTok $2 billion over ‘harmful impact’ on users",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/17/eu-fines-tiktok-2-billion-over-harmful-impact-on-users?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-17T14:57:21Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The EU has imposed a quantified $2 billion fine on TikTok for regulatory violations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The EU has imposed a quantified $2 billion fine on TikTok for regulatory violations.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-810",
       "headline": "Aqua Metals Signs Non-Binding Letter of Intent to Combine with Immuno-Oncology Company Subtractiv Therapeutx at a Proposed $750 Million Pre-Money Valuation",
       "headline_en": null,
@@ -1935,56 +1985,6 @@
         "recency": 3,
         "materiality_label_floor": 5,
         "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TikTok",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-721",
-      "headline": "Social Media: EU verhängt fast zwei Milliarden Euro Strafe gegen Tiktok",
-      "headline_en": "Social Media: EU imposes fine of almost two billion euros on TikTok",
-      "url": "https://www.handelsblatt.com/politik/international/social-media-eu-verhaengt-fast-zwei-milliarden-euro-strafe-gegen-tiktok/100278409.html",
-      "source_name": "Handelsblatt",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T11:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The EU imposing a fine of almost two billion euros on TikTok for being too addictive is a significant regulatory action with a quantified financial penalty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "The EU imposing a fine of almost two billion euros on TikTok for being too addictive is a significant regulatory action with a quantified financial penalty.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
@@ -348648,9 +348648,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 157739,
-    "news_picked_today": 1695,
-    "news_dropped_today": 15644
+    "news_seen_today": 159299,
+    "news_picked_today": 1709,
+    "news_dropped_today": 15678
   },
   "book_momentum": {
     "live_count": 8,
