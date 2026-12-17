@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:39:31Z",
+  "generated_at": "2026-12-17T04:52:45Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-209",
@@ -1489,6 +1489,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-239",
+      "headline": "China's CXMT to buy 3% stake in telecom supplier ZTE",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/business/china-tech/china-s-cxmt-to-buy-3-stake-in-telecom-supplier-zte",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T04:44:51Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "CXMT is acquiring a 3% stake in ZTE, representing a strategic investment between two major Chinese technology firms.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "CXMT is acquiring a 3% stake in ZTE, representing a strategic investment between two major Chinese technology firms.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CXMT",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "ZTE",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-219",
       "headline": "Patanjali Foods shares slide 7% after board approves ₹965 crore open market buyback",
       "headline_en": null,
@@ -1900,55 +1954,6 @@
       ],
       "issuer_linkage": "primary",
       "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-176",
-      "headline": "SCHEDULE 13D - Goodvision AI Holding Ltd (0002026767) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/2026767/000149315226057097/0001493152-26-057097-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-17T02:29:59Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Goodvision AI Holding Ltd",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -304537,76 +304542,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-97deee094218",
-      "idea_version": "IDEAV-e8aff5fef044ca6b",
-      "idea_version_started_at": "2026-12-15T21:52:20Z",
-      "ticker": "SPWH",
-      "company": "Sportsman's Warehouse",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Cabela's parent Bass Pro Shops is buying Sportsman's Warehouse for $120M, a takeover that should lift the listed target toward the deal value.",
-      "why_now": "The acquisition was announced on 2026-12-15, making the deal premium the immediate catalyst.",
-      "conviction": 72,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d8435b009b3f"
-      ],
-      "primary_source_event_id": "EVT-d8435b009b3f",
-      "source_headlines": [
-        "Cabela’s parent to buy Sportsman’s Warehouse for $120M"
-      ],
-      "source_headline": "Cabela’s parent to buy Sportsman’s Warehouse for $120M",
-      "source_url": "https://www.retaildive.com/news/outdoor-retailer-cabelas-owner-acquires-sportsmans-warehouse/877350/",
-      "source_name": "Retail Dive",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T16:51:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T11:32:47Z",
-      "updated_at": "2026-12-15T21:52:20Z",
-      "decay_at": "2026-12-17T04:51:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-b1db4cfd6b4d",
       "idea_version": "IDEAV-006d1821b3c0f7d5",
       "idea_version_started_at": "2026-12-17T01:43:01Z",
@@ -308248,6 +308183,76 @@
       "surfaced_at": "2026-12-14T15:13:32Z",
       "updated_at": "2026-12-14T15:13:32Z",
       "decay_at": "2026-12-15T22:47:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-97deee094218",
+      "idea_version": "IDEAV-e8aff5fef044ca6b",
+      "idea_version_started_at": "2026-12-15T21:52:20Z",
+      "ticker": "SPWH",
+      "company": "Sportsman's Warehouse",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Cabela's parent Bass Pro Shops is buying Sportsman's Warehouse for $120M, a takeover that should lift the listed target toward the deal value.",
+      "why_now": "The acquisition was announced on 2026-12-15, making the deal premium the immediate catalyst.",
+      "conviction": 72,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d8435b009b3f"
+      ],
+      "primary_source_event_id": "EVT-d8435b009b3f",
+      "source_headlines": [
+        "Cabela’s parent to buy Sportsman’s Warehouse for $120M"
+      ],
+      "source_headline": "Cabela’s parent to buy Sportsman’s Warehouse for $120M",
+      "source_url": "https://www.retaildive.com/news/outdoor-retailer-cabelas-owner-acquires-sportsmans-warehouse/877350/",
+      "source_name": "Retail Dive",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T16:51:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T11:32:47Z",
+      "updated_at": "2026-12-15T21:52:20Z",
+      "decay_at": "2026-12-17T04:51:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -312421,14 +312426,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 570,
+    "total_count": 571,
     "shown_count": 500,
-    "hidden_count": 70,
+    "hidden_count": 71,
     "side_counts": {
       "long": {
-        "total_count": 293,
+        "total_count": 294,
         "shown_count": 250,
-        "hidden_count": 43
+        "hidden_count": 44
       },
       "short": {
         "total_count": 277,
@@ -312452,6 +312457,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-97deee094218",
+        "idea_version": "IDEAV-e8aff5fef044ca6b",
+        "idea_version_started_at": "2026-12-15T21:52:20Z",
+        "ticker": "SPWH",
+        "company": "Sportsman's Warehouse",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Cabela's parent Bass Pro Shops is buying Sportsman's Warehouse for $120M, a takeover that should lift the listed target toward the deal value.",
+        "why_now": "The acquisition was announced on 2026-12-15, making the deal premium the immediate catalyst.",
+        "conviction": 72,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d8435b009b3f"
+        ],
+        "primary_source_event_id": "EVT-d8435b009b3f",
+        "source_headlines": [
+          "Cabela’s parent to buy Sportsman’s Warehouse for $120M"
+        ],
+        "source_headline": "Cabela’s parent to buy Sportsman’s Warehouse for $120M",
+        "source_url": "https://www.retaildive.com/news/outdoor-retailer-cabelas-owner-acquires-sportsmans-warehouse/877350/",
+        "source_name": "Retail Dive",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T16:51:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T11:32:47Z",
+        "updated_at": "2026-12-15T21:52:20Z",
+        "decay_at": "2026-12-17T04:51:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T04:51:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-8f1df7ea5f44",
         "idea_version": "IDEAV-5f6c225baac20aa9",
@@ -344894,80 +344972,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7dadcfb8aba6",
-        "idea_version": "IDEAV-481acb95f460049b",
-        "idea_version_started_at": "2026-12-02T05:51:23Z",
-        "ticker": "BFL",
-        "company": "Bank of South Pacific Financial Group Limited",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A reduction in the commercial bank tax rate in Papua New Guinea directly increases the net profit margin for the bank's operations in that jurisdiction.",
-        "why_now": "The company issued a price-sensitive exchange filing on 2026-12-02 regarding the proposed tax change.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "policy_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7df270b49b01"
-        ],
-        "primary_source_event_id": "EVT-7df270b49b01",
-        "source_headlines": [
-          "BFL: Proposed reduction in PNG commercial bank tax rate [price-sensitive]"
-        ],
-        "source_headline": "BFL: Proposed reduction in PNG commercial bank tax rate [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BFL?key=2924-03170057-2A1714478",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 99,
-        "newest_source_at": "2026-12-02T05:03:44Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T05:51:23Z",
-        "updated_at": "2026-12-02T05:51:23Z",
-        "decay_at": "2026-12-03T17:03:44Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T05:23:47Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-11b6e2c4e611",
         "idea_version": "IDEAV-3a76ac39adbfce6a",
         "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -349646,7 +349650,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3372,
-    "live_count": 63,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -349665,9 +349669,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2042,
-    "news_picked_today": 396,
-    "news_dropped_today": 1600
+    "news_seen_today": 2732,
+    "news_picked_today": 400,
+    "news_dropped_today": 1956
   },
   "book_momentum": {
     "live_count": 8,
