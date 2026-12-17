@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:13:13Z",
+  "generated_at": "2026-12-17T12:17:51Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-503",
@@ -444,6 +444,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-602",
+      "headline": "CGI Agrees to Buy French IT Services Firm Aubay in Roughly €1 Billion",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/deals/cgi-agrees-to-buy-french-it-services-firm-aubay-in-roughly-1-billion-4905bab4?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T12:02:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "CGI agrees to acquire French IT services firm Aubay for roughly €1 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CGI agrees to acquire French IT services firm Aubay for roughly €1 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CGI",
+          "ticker": null,
+          "listing_country": "CA"
+        },
+        {
+          "name": "Aubay",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1929,55 +1983,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-254",
-      "headline": "Billionaire Drahi’s Optimum Communications Files for Bankruptcy",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-17/billionaire-drahi-s-optimum-communications-files-for-bankruptcy",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T04:57:37Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Optimum Communications filed for bankruptcy, a critical survival event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Optimum Communications filed for bankruptcy, a critical survival event.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Optimum Communications",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348756,9 +348761,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 65007,
-    "news_picked_today": 1018,
-    "news_dropped_today": 10897
+    "news_seen_today": 65967,
+    "news_picked_today": 1041,
+    "news_dropped_today": 10994
   },
   "book_momentum": {
     "live_count": 8,
