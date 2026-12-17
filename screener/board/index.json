@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:18:15Z",
+  "generated_at": "2026-12-17T14:20:29Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-503",
@@ -303028,77 +303028,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3efa98286858",
-      "idea_version": "IDEAV-03a12ba0cc9a952f",
-      "idea_version_started_at": "2026-12-17T13:12:32Z",
-      "ticker": "GIB",
-      "company": "CGI Inc.",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Acquirers often face short-term stock pressure due to the cash outlay and integration risks associated with a €1 billion acquisition of Aubay.",
-      "why_now": "The acquisition was announced on 2026-12-17, and the market is currently digesting the deal terms.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 73,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-69bc95321d3d",
-        "EVT-719bf8d67637"
-      ],
-      "primary_source_event_id": "EVT-69bc95321d3d",
-      "source_headlines": [
-        "CGI proposes US$1.1-billion takeover of French peer Aubay",
-        "CGI Agrees to Buy French IT Services Firm Aubay in Roughly €1 Billion"
-      ],
-      "source_headline": "CGI proposes US$1.1-billion takeover of French peer Aubay",
-      "source_url": "https://www.theglobeandmail.com/business/article-cgi-proposes-us11-billion-takeover-of-french-peer-aubay/",
-      "source_name": "The Globe and Mail",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T12:05:32Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T13:12:32Z",
-      "updated_at": "2026-12-17T13:12:32Z",
-      "decay_at": "2026-12-19T00:05:32Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-be16a3f18c55",
       "idea_version": "IDEAV-2bc64031ebe7883b",
       "idea_version_started_at": "2026-12-17T10:25:07Z",
@@ -303164,6 +303093,76 @@
       "surfaced_at": "2026-12-17T10:25:07Z",
       "updated_at": "2026-12-17T10:25:07Z",
       "decay_at": "2026-12-18T20:01:06Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-4b467da5d4b8",
+      "idea_version": "IDEAV-efe9bf23b38f1931",
+      "idea_version_started_at": "2026-12-17T14:18:52Z",
+      "ticker": "TSM",
+      "company": "Taiwan Semiconductor Manufacturing Company",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The expansion into Texas secures long-term US-based production capacity, which is critical for maintaining market share with major US tech clients and mitigating geopolitical supply chain risks.",
+      "why_now": "The formal announcement of the Texas fab plan was made today, December 17, 2026.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 68,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 22,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bad27f820e9a"
+      ],
+      "primary_source_event_id": "EVT-bad27f820e9a",
+      "source_headlines": [
+        "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas"
+      ],
+      "source_headline": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
+      "source_url": "https://www.nasdaq.com/articles/tsmc-announces-plan-build-and-operate-advanced-semiconductor-fab-texas",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T11:59:26Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T03:09:22Z",
+      "updated_at": "2026-12-17T14:18:52Z",
+      "decay_at": "2026-12-18T23:59:26Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -303444,6 +303443,146 @@
       "surfaced_at": "2026-12-16T06:57:20Z",
       "updated_at": "2026-12-16T06:57:20Z",
       "decay_at": "2026-12-17T17:58:27Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-3efa98286858",
+      "idea_version": "IDEAV-d77304b78a00927c",
+      "idea_version_started_at": "2026-12-17T14:18:52Z",
+      "ticker": "GIB",
+      "company": "CGI Inc.",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The acquisition of Aubay for €1 billion represents a significant capital outlay that may pressure near-term free cash flow and earnings per share due to integration costs and debt financing.",
+      "why_now": "The deal was announced today, December 17, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-719bf8d67637"
+      ],
+      "primary_source_event_id": "EVT-719bf8d67637",
+      "source_headlines": [
+        "CGI Agrees to Buy French IT Services Firm Aubay in Roughly €1 Billion"
+      ],
+      "source_headline": "CGI Agrees to Buy French IT Services Firm Aubay in Roughly €1 Billion",
+      "source_url": "https://www.wsj.com/business/deals/cgi-agrees-to-buy-french-it-services-firm-aubay-in-roughly-1-billion-4905bab4?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T12:02:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T13:12:32Z",
+      "updated_at": "2026-12-17T14:18:52Z",
+      "decay_at": "2026-12-19T00:02:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-654583ed9e19",
+      "idea_version": "IDEAV-fa4ca16d164e2caf",
+      "idea_version_started_at": "2026-12-17T14:18:52Z",
+      "ticker": "BRTX",
+      "company": "BioRestorative Therapies, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The announcement of non-reliance on previously issued financial statements indicates severe accounting irregularities and potential internal control failures.",
+      "why_now": "The disclosure was made today, December 17, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-144bb15a7c4c"
+      ],
+      "primary_source_event_id": "EVT-144bb15a7c4c",
+      "source_headlines": [
+        "BioRestorative Therapies, Inc. Announces Non-Reliance on Previously Issued Financial Statements"
+      ],
+      "source_headline": "BioRestorative Therapies, Inc. Announces Non-Reliance on Previously Issued Financial Statements",
+      "source_url": "https://www.nasdaq.com/articles/biorestorative-therapies-inc-announces-non-reliance-previously-issued-financial-statements",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T11:59:31Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T14:18:52Z",
+      "updated_at": "2026-12-17T14:18:52Z",
+      "decay_at": "2026-12-18T23:59:31Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304849,6 +304988,78 @@
       "surfaced_at": "2026-12-15T15:27:47Z",
       "updated_at": "2026-12-17T02:02:11Z",
       "decay_at": "2026-12-18T12:15:52Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-69be6242b6c3",
+      "idea_version": "IDEAV-71ed1451ae6147da",
+      "idea_version_started_at": "2026-12-17T14:18:52Z",
+      "ticker": "OLAELEC",
+      "company": "Ola Electric Mobility",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A formal default declaration by Moody's indicates a critical liquidity crisis and potential insolvency risk for the company.",
+      "why_now": "The rating action and default announcement occurred today, December 17, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1fea28405169"
+      ],
+      "primary_source_event_id": "EVT-1fea28405169",
+      "source_headlines": [
+        "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower"
+      ],
+      "source_headline": "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower",
+      "source_url": "https://www.ndtvprofit.com/business/moodys-says-ola-has-defaulted-the-rating-cant-go-any-lower-12478010#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T12:13:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T14:18:52Z",
+      "updated_at": "2026-12-17T14:18:52Z",
+      "decay_at": "2026-12-19T00:13:13Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -306293,78 +306504,6 @@
       "surfaced_at": "2026-12-16T04:11:35Z",
       "updated_at": "2026-12-16T04:11:35Z",
       "decay_at": "2026-12-17T16:00:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-4b467da5d4b8",
-      "idea_version": "IDEAV-e4592cbe66c567dd",
-      "idea_version_started_at": "2026-12-16T03:09:22Z",
-      "ticker": "TSM",
-      "company": "TSMC",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $22 billion investment in a Texas AI chip factory significantly expands US-based production capacity, strengthening the company's position in the high-growth AI semiconductor market.",
-      "why_now": "The announcement of the specific capital expenditure plan was made today, December 16, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-62f0ce195379"
-      ],
-      "primary_source_event_id": "EVT-62f0ce195379",
-      "source_headlines": [
-        "TSMC to build $22 billion AI chip factory in Texas"
-      ],
-      "source_headline": "TSMC to build $22 billion AI chip factory in Texas",
-      "source_url": "https://www.cnbctv18.com/world/tsmc-to-build-22-billion-ai-chip-factory-in-texas-20055255.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T02:56:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T03:09:22Z",
-      "updated_at": "2026-12-16T03:09:22Z",
-      "decay_at": "2026-12-17T14:56:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -308417,76 +308556,6 @@
       "surfaced_at": "2026-12-14T20:52:28Z",
       "updated_at": "2026-12-14T20:52:28Z",
       "decay_at": "2026-12-16T05:51:44Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-78fb38f0be63",
-      "idea_version": "IDEAV-72f2f26bdd78f80a",
-      "idea_version_started_at": "2026-12-14T15:48:29Z",
-      "ticker": "TATT",
-      "company": "TAT Technologies",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of TurbineAero's APU maintenance business for $264 million significantly expands the company's footprint in the high-margin aerospace services market.",
-      "why_now": "The deal was announced on December 14, 2026, and is expected to be accretive to earnings.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7aa720cda194"
-      ],
-      "primary_source_event_id": "EVT-7aa720cda194",
-      "source_headlines": [
-        "TAT Technologies To Acquire TurbineAero's APU Maintenance Business For $264 Mln"
-      ],
-      "source_headline": "TAT Technologies To Acquire TurbineAero's APU Maintenance Business For $264 Mln",
-      "source_url": "https://www.nasdaq.com/articles/tat-technologies-acquire-turbineaeros-apu-maintenance-business-264-mln",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T13:18:01Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T15:48:29Z",
-      "updated_at": "2026-12-14T15:48:29Z",
-      "decay_at": "2026-12-16T01:18:01Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310719,78 +310788,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-e9e4de40f0bf",
-      "idea_version": "IDEAV-84de859e4fa4ac71",
-      "idea_version_started_at": "2026-12-14T15:13:32Z",
-      "ticker": "3383",
-      "company": "Agile Group Holdings",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is extending consent fee deadlines for offshore debt restructuring, indicating continued distress and difficulty in securing creditor agreement.",
-      "why_now": "Official filing regarding the extension of the consent fee deadline was released December 14, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4e88c49e9087"
-      ],
-      "primary_source_event_id": "EVT-4e88c49e9087",
-      "source_headlines": [
-        "AGILE GROUP (03383): UPDATES ON THE OFFSHORE DEBT RESTRUCTURING EXTENSION OF CONSENT FEE DEADLINES"
-      ],
-      "source_headline": "AGILE GROUP (03383): UPDATES ON THE OFFSHORE DEBT RESTRUCTURING EXTENSION OF CONSENT FEE DEADLINES",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121401291.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-14T13:28:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T15:13:32Z",
-      "updated_at": "2026-12-14T15:13:32Z",
-      "decay_at": "2026-12-16T01:28:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -311520,33 +311517,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 558,
     "shown_count": 500,
-    "hidden_count": 60,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 35
       },
       "short": {
-        "total_count": 274,
+        "total_count": 273,
         "shown_count": 250,
-        "hidden_count": 24
+        "hidden_count": 23
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2760,
-      "oldest_retained_at": "2026-11-27T21:15:00Z",
+      "evicted_count": 2762,
+      "oldest_retained_at": "2026-11-27T21:42:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1719,
-          "oldest_retained_at": "2026-12-02T05:48:52Z"
+          "evicted_count": 1720,
+          "oldest_retained_at": "2026-12-02T07:58:49Z"
         },
         "short": {
-          "evicted_count": 1045,
-          "oldest_retained_at": "2026-11-27T21:15:00Z"
+          "evicted_count": 1046,
+          "oldest_retained_at": "2026-11-27T21:42:00Z"
         }
       }
     },
@@ -315932,8 +315929,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-16T01:28:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T14:19:36Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -316005,8 +316002,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-16T01:18:01Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T14:19:36Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -348746,8 +348743,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3381,
-    "live_count": 60,
+    "surfaced_total": 3383,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
