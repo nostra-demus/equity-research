@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T11:50:38Z",
+  "generated_at": "2026-12-17T11:56:09Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-503",
@@ -444,6 +444,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-575",
+      "headline": "TikTok Hit by Record $2 Billion EU Fine",
+      "headline_en": null,
+      "url": "https://www.wsj.com/tech/eu-fines-tiktok-more-than-2-billion-over-platform-design-42769c2e?mod=rss_worldnews",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T11:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "TikTok received a record $2 billion fine from the EU, representing a significant regulatory and financial impact.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TikTok received a record $2 billion fine from the EU, representing a significant regulatory and financial impact.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1927,55 +1977,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-275",
-      "headline": "Unimech begins work on ₹320 crore semiconductor manufacturing facility in Bengaluru",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/info-tech/unimech-begins-work-on-320-crore-semiconductor-manufacturing-facility-in-bengaluru/article71825668.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T04:55:13Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Company is initiating a 320 crore semiconductor facility.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Company is initiating a 320 crore semiconductor facility.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Unimech",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348899,9 +348900,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 62451,
-    "news_picked_today": 968,
-    "news_dropped_today": 10611
+    "news_seen_today": 63237,
+    "news_picked_today": 988,
+    "news_dropped_today": 10639
   },
   "book_momentum": {
     "live_count": 8,
