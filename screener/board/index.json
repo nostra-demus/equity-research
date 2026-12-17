@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:58:33Z",
+  "generated_at": "2026-12-17T23:01:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-1258",
@@ -640,6 +640,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1265",
+      "headline": "The EU fines TikTok $2 billion over its 'addictive' design",
+      "headline_en": null,
+      "url": "https://www.npr.org/2026/12/17/g-s1-160040/eu-fines-tiktok",
+      "source_name": "NPR — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T22:09:22Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "TikTok faces a significant $2 billion regulatory fine for its platform design, impacting its financial and operational risk profile.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TikTok faces a significant $2 billion regulatory fine for its platform design, impacting its financial and operational risk profile.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1927,61 +1976,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-845",
-      "headline": "Wells Fargo’s Joe Quatrochi Just Downgraded Micron and Slashed Its Target to $860. The Stock Is Climbing 4% Anyway on a $600 Million Wolfspeed Deal",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/17/wells-fargos-joe-quatrochi-just-downgraded-micron-and-slashed-its-target-to-860-the-stock-is-climbing-4-anyway-on-a-600-million-wolfspeed-deal/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T16:56:29Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Micron received a downgrade but is also involved in a $600 million deal with Wolfspeed.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Micron received a downgrade but is also involved in a $600 million deal with Wolfspeed.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Wolfspeed",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -305865,78 +305859,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-37b5411a7910",
-      "idea_version": "IDEAV-25441fbc7dda460b",
-      "idea_version_started_at": "2026-12-16T14:49:20Z",
-      "ticker": "RR",
-      "company": "Rolls-Royce",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The award of a £600 million contract for nuclear reactor factory design provides long-term revenue visibility and reinforces the company's role in critical defense infrastructure.",
-      "why_now": "The contract award was announced on 2026-12-16.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-65eae6884caa"
-      ],
-      "primary_source_event_id": "EVT-65eae6884caa",
-      "source_headlines": [
-        "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs"
-      ],
-      "source_headline": "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs",
-      "source_url": "https://www.theregister.com/offbeat/2026/12/16/uk-awards-rolls-royce-600m-to-design-reactor-factories-for-british-and-australian-subs/5316757",
-      "source_name": "The Register",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T11:00:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T14:49:20Z",
-      "updated_at": "2026-12-16T14:49:20Z",
-      "decay_at": "2026-12-17T23:00:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ce80b338414",
       "idea_version": "IDEAV-19d8532c5559d48f",
       "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -308694,6 +308616,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-37b5411a7910",
+      "idea_version": "IDEAV-25441fbc7dda460b",
+      "idea_version_started_at": "2026-12-16T14:49:20Z",
+      "ticker": "RR",
+      "company": "Rolls-Royce",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The award of a £600 million contract for nuclear reactor factory design provides long-term revenue visibility and reinforces the company's role in critical defense infrastructure.",
+      "why_now": "The contract award was announced on 2026-12-16.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-65eae6884caa"
+      ],
+      "primary_source_event_id": "EVT-65eae6884caa",
+      "source_headlines": [
+        "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs"
+      ],
+      "source_headline": "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs",
+      "source_url": "https://www.theregister.com/offbeat/2026/12/16/uk-awards-rolls-royce-600m-to-design-reactor-factories-for-british-and-australian-subs/5316757",
+      "source_name": "The Register",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T11:00:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T14:49:20Z",
+      "updated_at": "2026-12-16T14:49:20Z",
+      "decay_at": "2026-12-17T23:00:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-a025b73a32d6",
       "idea_version": "IDEAV-4f40086f45b29ffd",
       "idea_version_started_at": "2026-12-16T14:49:20Z",
@@ -311375,14 +311369,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 566,
+    "total_count": 567,
     "shown_count": 500,
-    "hidden_count": 66,
+    "hidden_count": 67,
     "side_counts": {
       "long": {
-        "total_count": 291,
+        "total_count": 292,
         "shown_count": 250,
-        "hidden_count": 41
+        "hidden_count": 42
       },
       "short": {
         "total_count": 275,
@@ -311406,6 +311400,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-37b5411a7910",
+        "idea_version": "IDEAV-25441fbc7dda460b",
+        "idea_version_started_at": "2026-12-16T14:49:20Z",
+        "ticker": "RR",
+        "company": "Rolls-Royce",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The award of a £600 million contract for nuclear reactor factory design provides long-term revenue visibility and reinforces the company's role in critical defense infrastructure.",
+        "why_now": "The contract award was announced on 2026-12-16.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-65eae6884caa"
+        ],
+        "primary_source_event_id": "EVT-65eae6884caa",
+        "source_headlines": [
+          "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs"
+        ],
+        "source_headline": "UK awards Rolls-Royce £600M to design reactor factories for British and Australian subs",
+        "source_url": "https://www.theregister.com/offbeat/2026/12/16/uk-awards-rolls-royce-600m-to-design-reactor-factories-for-british-and-australian-subs/5316757",
+        "source_name": "The Register",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T11:00:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T14:49:20Z",
+        "updated_at": "2026-12-16T14:49:20Z",
+        "decay_at": "2026-12-17T23:00:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T23:00:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a025b73a32d6",
         "idea_version": "IDEAV-4f40086f45b29ffd",
@@ -344169,79 +344238,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-ef1043135048",
-        "idea_version": "IDEAV-893bd154584b9337",
-        "idea_version_started_at": "2026-12-04T09:49:58Z",
-        "ticker": "ULTA",
-        "company": "Ulta Beauty",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Ulta delivered a solid Q3 earnings print and raised its forward guidance, indicating resilience in consumer beauty spending.",
-        "why_now": "The earnings release occurred on 2026-12-03, confirming the positive outlook.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 66,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-6bcafe5b3dd7"
-        ],
-        "primary_source_event_id": "EVT-6bcafe5b3dd7",
-        "source_headlines": [
-          "Ulta Stock Climbs on Solid Q3 Earnings Print, Raised Guidance"
-        ],
-        "source_headline": "Ulta Stock Climbs on Solid Q3 Earnings Print, Raised Guidance",
-        "source_url": "https://www.benzinga.com/markets/earnings/26/12/63856815/ulta-stock-climbs-on-solid-q3-earnings-print-raised-guidance",
-        "source_name": "Benzinga",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-03T21:19:53Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T09:49:58Z",
-        "updated_at": "2026-12-04T09:49:58Z",
-        "decay_at": "2026-12-05T09:19:53Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-06T21:42:46Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-2e56bb035df5",
         "idea_version": "IDEAV-1f17ad8e21451719",
         "idea_version_started_at": "2026-12-04T13:23:43Z",
@@ -348620,7 +348616,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3386,
-    "live_count": 52,
+    "live_count": 51,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -348639,9 +348635,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 192865,
-    "news_picked_today": 2525,
-    "news_dropped_today": 19688
+    "news_seen_today": 193018,
+    "news_picked_today": 2534,
+    "news_dropped_today": 19727
   },
   "book_momentum": {
     "live_count": 8,
