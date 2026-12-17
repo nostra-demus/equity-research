@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T18:25:30Z",
+  "generated_at": "2026-12-17T18:27:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -1158,6 +1158,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-942",
+      "headline": "Poundland rescued from collapse in lifeline for 10,500 workers",
+      "headline_en": null,
+      "url": "https://www.standard.co.uk/business/business-news/poundland-barry-williams-lancashire-isle-of-man-alixpartners-b1309350.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T15:26:30Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Poundland rescued from collapse, preventing insolvency and protecting 10,500 jobs.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Poundland rescued from collapse, preventing insolvency and protecting 10,500 jobs.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 3,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Poundland",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-888",
       "headline": "EU fines TikTok $2 billion over ‘harmful impact’ on users",
       "headline_en": null,
@@ -1958,55 +2007,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-702",
-      "headline": "TSMC Announces Plan to Build and Operate an Advanced Semiconductor Fab in Texas",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/tsmc-announces-plan-build-and-operate-advanced-semiconductor-fab-texas",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T11:59:26Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "TSMC announces plan to build and operate advanced semiconductor fab in Texas—multi-billion-dollar capex commitment signalling US reshoring and strategic capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "TSMC announces plan to build and operate advanced semiconductor fab in Texas—multi-billion-dollar capex commitment signalling US reshoring and strategic capacity expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 87,
-      "rank_factors": {
-        "materiality": 87,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Taiwan Semiconductor Manufacturing Company",
-          "ticker": "TSM",
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348653,9 +348653,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 163850,
-    "news_picked_today": 1759,
-    "news_dropped_today": 16036
+    "news_seen_today": 165071,
+    "news_picked_today": 1775,
+    "news_dropped_today": 16068
   },
   "book_momentum": {
     "live_count": 8,
