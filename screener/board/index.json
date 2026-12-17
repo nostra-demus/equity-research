@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:20:30Z",
+  "generated_at": "2026-12-17T05:29:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-209",
@@ -291,6 +291,106 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-302",
+      "headline": "Google to pay $1 billion penalty, let schools turn off AI search features",
+      "headline_en": null,
+      "url": "https://www.khaleejtimes.com/business/tech/google-to-pay-1-billion-penalty-let-schools-turn-off-ai-search-features",
+      "source_name": "Khaleej Times — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T05:21:22Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Google faces a $1 billion penalty and regulatory requirements to modify AI search features for schools.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Google faces a $1 billion penalty and regulatory requirements to modify AI search features for schools.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Alphabet",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-301",
+      "headline": "Drahi gives up control of Optimum in $25bn debt restructuring",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/8405a94f-2308-46b1-a83f-68e268962931?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T05:19:35Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Patrick Drahi is relinquishing control of Altice (Optimum) as part of a $25 billion debt restructuring.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Patrick Drahi is relinquishing control of Altice (Optimum) as part of a $25 billion debt restructuring.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Altice",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1881,104 +1981,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-113",
-      "headline": "HK이노엔 케이캡, 유럽 47개국 7600억원 규모 역대 최대 수출",
-      "headline_en": "HK inno.N K-CAB, record-breaking export deal worth 760 billion KRW to 47 European countries",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283973",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:56:29Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "HK inno.N secured a record export deal for K-CAB worth 760 billion KRW across 47 European countries.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "HK inno.N secured a record export deal for K-CAB worth 760 billion KRW across 47 European countries.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HK inno.N",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-007",
-      "headline": "TRANSTECH OPTEL (09963): Documents on Display - Major and connected transaction",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700042.htm",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-16T22:45:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Transtech Optel announced documents related to a major and connected transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Transtech Optel announced documents related to a major and connected transaction.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Transtech Optel",
-          "ticker": "09963",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -306218,79 +306220,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-37e18a5a208e",
-      "idea_version": "IDEAV-8d6a2fe3691aab64",
-      "idea_version_started_at": "2026-12-15T21:52:20Z",
-      "ticker": "JAIBALAJI",
-      "company": "Jai Balaji Industries",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Jai Balaji Industries signed a ₹10,000 crore MoU for a new steel plant in Maharashtra, pointing to a large capacity expansion that could raise future steel sales.",
-      "why_now": "The MoU was signed on 2026-12-15, so the expansion headline is the fresh catalyst.",
-      "conviction": 48,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b8300595d316"
-      ],
-      "primary_source_event_id": "EVT-b8300595d316",
-      "source_headlines": [
-        "Jai Balaji Industries signs ₹10,000 crore MoU for new steel plant in Maharashtra"
-      ],
-      "source_headline": "Jai Balaji Industries signs ₹10,000 crore MoU for new steel plant in Maharashtra",
-      "source_url": "https://www.cnbctv18.com/business/companies/jai-balaji-industries-signs-rs10000-crore-mou-for-new-steel-plant-in-maharashtra-20055194.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T17:23:29Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T21:52:20Z",
-      "updated_at": "2026-12-15T21:52:20Z",
-      "decay_at": "2026-12-17T05:23:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ce80b338414",
       "idea_version": "IDEAV-19d8532c5559d48f",
       "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -309762,6 +309691,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-37e18a5a208e",
+      "idea_version": "IDEAV-8d6a2fe3691aab64",
+      "idea_version_started_at": "2026-12-15T21:52:20Z",
+      "ticker": "JAIBALAJI",
+      "company": "Jai Balaji Industries",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Jai Balaji Industries signed a ₹10,000 crore MoU for a new steel plant in Maharashtra, pointing to a large capacity expansion that could raise future steel sales.",
+      "why_now": "The MoU was signed on 2026-12-15, so the expansion headline is the fresh catalyst.",
+      "conviction": 48,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b8300595d316"
+      ],
+      "primary_source_event_id": "EVT-b8300595d316",
+      "source_headlines": [
+        "Jai Balaji Industries signs ₹10,000 crore MoU for new steel plant in Maharashtra"
+      ],
+      "source_headline": "Jai Balaji Industries signs ₹10,000 crore MoU for new steel plant in Maharashtra",
+      "source_url": "https://www.cnbctv18.com/business/companies/jai-balaji-industries-signs-rs10000-crore-mou-for-new-steel-plant-in-maharashtra-20055194.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T17:23:29Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T21:52:20Z",
+      "updated_at": "2026-12-15T21:52:20Z",
+      "decay_at": "2026-12-17T05:23:29Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-520be705f9e6",
       "idea_version": "IDEAV-671fa5f73e8f57a0",
       "idea_version_started_at": "2026-12-15T16:18:21Z",
@@ -312450,14 +312452,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 571,
+    "total_count": 572,
     "shown_count": 500,
-    "hidden_count": 71,
+    "hidden_count": 72,
     "side_counts": {
       "long": {
-        "total_count": 294,
+        "total_count": 295,
         "shown_count": 250,
-        "hidden_count": 44
+        "hidden_count": 45
       },
       "short": {
         "total_count": 277,
@@ -312481,6 +312483,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-37e18a5a208e",
+        "idea_version": "IDEAV-8d6a2fe3691aab64",
+        "idea_version_started_at": "2026-12-15T21:52:20Z",
+        "ticker": "JAIBALAJI",
+        "company": "Jai Balaji Industries",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Jai Balaji Industries signed a ₹10,000 crore MoU for a new steel plant in Maharashtra, pointing to a large capacity expansion that could raise future steel sales.",
+        "why_now": "The MoU was signed on 2026-12-15, so the expansion headline is the fresh catalyst.",
+        "conviction": 48,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b8300595d316"
+        ],
+        "primary_source_event_id": "EVT-b8300595d316",
+        "source_headlines": [
+          "Jai Balaji Industries signs ₹10,000 crore MoU for new steel plant in Maharashtra"
+        ],
+        "source_headline": "Jai Balaji Industries signs ₹10,000 crore MoU for new steel plant in Maharashtra",
+        "source_url": "https://www.cnbctv18.com/business/companies/jai-balaji-industries-signs-rs10000-crore-mou-for-new-steel-plant-in-maharashtra-20055194.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T17:23:29Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T21:52:20Z",
+        "updated_at": "2026-12-15T21:52:20Z",
+        "decay_at": "2026-12-17T05:23:29Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T05:23:29Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-97deee094218",
         "idea_version": "IDEAV-e8aff5fef044ca6b",
@@ -344921,81 +344999,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-03261cda9d9f",
-        "idea_version": "IDEAV-645e7fbc47082267",
-        "idea_version_started_at": "2026-12-02T06:50:40Z",
-        "ticker": "ZIP",
-        "company": "Zip Co Limited",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The demerger of the US business allows the company to unlock value by separating its high-growth US operations from the rest of the group, potentially attracting a higher valuation multiple for the US entity.",
-        "why_now": "The strategic review and demerger announcement occurred on 2026-12-02, initiating the formal separation process.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 18,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-7a985a3b42d5"
-        ],
-        "primary_source_event_id": "EVT-7a985a3b42d5",
-        "source_headlines": [
-          "Zip Plans Demerger Of US Business"
-        ],
-        "source_headline": "Zip Plans Demerger Of US Business",
-        "source_url": "https://www.nasdaq.com/articles/zip-plans-demerger-us-business",
-        "source_name": "Nasdaq",
-        "materiality_max": 90,
-        "newest_source_at": "2026-12-02T05:45:54Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T06:50:40Z",
-        "updated_at": "2026-12-02T06:50:40Z",
-        "decay_at": "2026-12-03T17:45:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T06:07:51Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-11b6e2c4e611",
         "idea_version": "IDEAV-3a76ac39adbfce6a",
         "idea_version_started_at": "2026-12-02T05:51:23Z",
@@ -349674,7 +349677,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3372,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -349693,9 +349696,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3259,
-    "news_picked_today": 469,
-    "news_dropped_today": 2396
+    "news_seen_today": 3347,
+    "news_picked_today": 481,
+    "news_dropped_today": 2472
   },
   "book_momentum": {
     "live_count": 8,
