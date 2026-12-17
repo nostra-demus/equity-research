@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-17T10:33:28Z",
+  "generated_at": "2026-12-17T10:42:21Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261217-503",
+      "headline": "HF24 I SGPCS-R HF24 I B2712-R HF24 I B2810-R (84542 85000 85077): ADJUSTMENT OF CREDIT RATINGS OF THE GUARANTOR AND THE SECURITIES",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700876.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T10:03:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The guarantor and securities have had their credit ratings adjusted, which is a material event for debt holders.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The guarantor and securities have had their credit ratings adjusted, which is a material event for debt holders.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "credit_rating_downgrade",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "credit_rating_downgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HF24",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261217-447",
       "headline": "EOS: ACQUISITION OF ATS AND 2027 REVENUE OUTLOOK [price-sensitive]",
@@ -1923,55 +1972,6 @@
           "name": "Google",
           "ticker": null,
           "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-214",
-      "headline": "Samsung to increase AI chips investment in Texas to $133 billion",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/samsung-to-increase-artificial-intelligence-ai-chips-investment-in-texas-to-usd-133-billion-20056115.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T03:56:18Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Samsung is committing a massive $133 billion investment to expand AI chip capacity in Texas.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung is committing a massive $133 billion investment to expand AI chip capacity in Texas.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung",
-          "ticker": null,
-          "listing_country": "KR"
         }
       ],
       "size_bucket": "mega",
@@ -348968,9 +348968,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 52525,
-    "news_picked_today": 812,
-    "news_dropped_today": 8775
+    "news_seen_today": 54531,
+    "news_picked_today": 826,
+    "news_dropped_today": 8977
   },
   "book_momentum": {
     "live_count": 8,
