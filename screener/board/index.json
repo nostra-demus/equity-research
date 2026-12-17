@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T05:37:52Z",
+  "generated_at": "2026-12-17T05:53:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-209",
@@ -1932,55 +1932,50 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261217-239",
-      "headline": "China's CXMT to buy 3% stake in telecom supplier ZTE",
+      "inbox_id": "INB-20261217-309",
+      "headline": "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record",
       "headline_en": null,
-      "url": "https://asia.nikkei.com/business/china-tech/china-s-cxmt-to-buy-3-stake-in-telecom-supplier-zte",
-      "source_name": "Nikkei Asia",
+      "url": "https://www.thehindubusinessline.com/markets/stock-markets/welspun-corp-wins-2200-crore-us-line-pipe-order-order-book-hits-record/article71825790.ece",
+      "source_name": "The Hindu BusinessLine",
       "input_nature": "news_headline",
-      "found_at": "2026-12-17T04:44:51Z",
+      "found_at": "2026-12-17T05:45:13Z",
       "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "CXMT is acquiring a 3% stake in ZTE, representing a strategic investment between two major Chinese technology firms.",
+      "prelim_note": "Welspun Corp secured a significant line pipe order worth ₹2,200 crore, reaching a record order book.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 97,
-      "triage_reason": "CXMT is acquiring a 3% stake in ZTE, representing a strategic investment between two major Chinese technology firms.",
-      "region": "CN",
+      "triage_reason": "Welspun Corp secured a significant line pipe order worth ₹2,200 crore, reaching a record order book.",
+      "region": "IN",
       "relevance": "material",
-      "materiality_pre_score": 60,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 60,
+        "materiality": 75,
         "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
         "recency": 5,
         "materiality_label_floor": 10,
-        "quantified": 6,
+        "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "multi_name",
+        "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
+        "event_id": null,
+        "size_bucket": "mid"
       },
       "event_types": [
-        "mna"
+        "commercial"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "CXMT",
+          "name": "Welspun Corp",
           "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "ZTE",
-          "ticker": null,
-          "listing_country": "CN"
+          "listing_country": "IN"
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -349696,9 +349691,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3397,
-    "news_picked_today": 488,
-    "news_dropped_today": 2515
+    "news_seen_today": 3489,
+    "news_picked_today": 507,
+    "news_dropped_today": 2572
   },
   "book_momentum": {
     "live_count": 8,
