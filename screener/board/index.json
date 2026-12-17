@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:51:39Z",
+  "generated_at": "2026-12-17T23:58:08Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-1258",
@@ -640,6 +640,104 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1352",
+      "headline": "Micron Q1 revenue went up 4x, yet the stock falls 9% in extended trade - Find out why",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/micron-q1-fiscal-2027-results-beat-guidance-demand-outlook-disappoints-share-price-falls-20056747.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T23:52:06Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Micron stock drops 9% despite 4x revenue growth, indicating market disappointment with guidance or margins.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Micron stock drops 9% despite 4x revenue growth, indicating market disappointment with guidance or margins.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Micron",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1353",
+      "headline": "US appeals court overturns US$525 million patent verdict against Amazon",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/us-appeals-court-overturns-us525-million-patent-verdict-against-amazon",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T23:48:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "A US appeals court overturned a US$525 million patent verdict against Amazon, directly impacting the company's financial liabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A US appeals court overturned a US$525 million patent verdict against Amazon, directly impacting the company's financial liabilities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amazon",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1870,104 +1968,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-1102",
-      "headline": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
-      "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/17/taiwan-semi-locks-in-on-texas-county-for-226-billion-project/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T19:14:19Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Taiwan Semiconductor is committing $22.6 billion to a specific project, representing a major capital expenditure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Taiwan Semiconductor is committing $22.6 billion to a specific project, representing a major capital expenditure.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Taiwan Semiconductor",
-          "ticker": null,
-          "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-1053",
-      "headline": "Lennar Stock Falls 7% After Hours on a Big Earnings Miss. Is It Time to Buy the Dip?",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/17/lennar-stock-falls-7-after-hours-on-a-big-earnings-miss-is-it-time-to-buy-the-dip/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T19:02:15Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Lennar reported a significant earnings miss, causing a 7% drop in stock price.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Lennar reported a significant earnings miss, causing a 7% drop in stock price.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lennar Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348207,9 +348207,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 193870,
-    "news_picked_today": 2659,
-    "news_dropped_today": 20210
+    "news_seen_today": 193937,
+    "news_picked_today": 2675,
+    "news_dropped_today": 20261
   },
   "book_momentum": {
     "live_count": 8,
