@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T07:36:22Z",
+  "generated_at": "2026-12-17T08:08:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-323",
@@ -394,6 +394,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-349",
+      "headline": "Rüstung: US-Luftwaffe reaktiviert Atomraketen-Programm Sentinel - Kosten verdoppelt",
+      "headline_en": "Armament: US Air Force reactivates Sentinel nuclear missile program - costs doubled",
+      "url": "https://www.handelsblatt.com/politik/international/atomrakete-sentinel-us-luftwaffe-baut-trotz-doppelter-kosten-weiter/100278499.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T07:07:44Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The US Air Force's Sentinel nuclear missile program costs have doubled, representing a significant budget overrun.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The US Air Force's Sentinel nuclear missile program costs have doubled, representing a significant budget overrun.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-333",
       "headline": "Kwality Wall’s Shares Surge Over 4% After ₹429.75 Crore Go Zero Acquisition Deal",
       "headline_en": null,
@@ -438,6 +481,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-380",
+      "headline": "Nestlé Malaysia to sell ice cream arm to Froneri in $430.9 million deal",
+      "headline_en": null,
+      "url": "https://www.hindustantimes.com/business/nestle-malaysia-to-sell-ice-cream-business-to-froneri-in-430-9-million-dollar-deal-101797489129776.html",
+      "source_name": "Hindustan Times (Business)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T06:42:05Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Nestle Malaysia is selling its ice cream business for $430.9 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nestle Malaysia is selling its ice cream business for $430.9 million.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nestle Malaysia",
+          "ticker": null,
+          "listing_country": "MY"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -542,6 +634,60 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-419",
+      "headline": "Samsung triples Texas chip investment to $133b in 2nm race with TSMC",
+      "headline_en": null,
+      "url": "https://www.koreaherald.com/article/10972847",
+      "source_name": "The Korea Herald — Business",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T05:59:48Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Samsung Electronics is tripling its Texas chip investment to $133 billion to expand its 2nm semiconductor manufacturing capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung Electronics is tripling its Texas chip investment to $133 billion to expand its 2nm semiconductor manufacturing capacity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung Electronics",
+          "ticker": "005930",
+          "listing_country": "KR"
+        },
+        {
+          "name": "TSMC",
+          "ticker": "TSM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1833,154 +1979,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-199",
-      "headline": "NPM: Resignation of Managing Director [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NPM?key=2924-03175941-2A1717546",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T03:15:33Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The Managing Director of NPM has resigned, which is a significant leadership change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "The Managing Director of NPM has resigned, which is a significant leadership change.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "executive_exit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NPM",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-148",
-      "headline": "SKS: SKS Announces $100M Data Centre Early Works Contract [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SKS?key=2924-03175909-3A709252",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T02:10:22Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "SKS secured a $100 million data center early works contract.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "SKS secured a $100 million data center early works contract.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SKS",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-202",
-      "headline": "NHC: JFTC clearance received for Malabar scheme",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NHC?key=2924-03175952-2A1717552",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T03:32:33Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "New Hope Corporation received JFTC clearance for the Malabar scheme, removing a regulatory hurdle for the transaction.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "New Hope Corporation received JFTC clearance for the Malabar scheme, removing a regulatory hurdle for the transaction.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "New Hope Corporation",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -349268,9 +349266,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 29116,
-    "news_picked_today": 569,
-    "news_dropped_today": 5022
+    "news_seen_today": 34480,
+    "news_picked_today": 662,
+    "news_dropped_today": 6912
   },
   "book_momentum": {
     "live_count": 8,
