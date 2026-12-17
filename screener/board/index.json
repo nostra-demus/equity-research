@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T08:18:50Z",
+  "generated_at": "2026-12-17T08:43:20Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-323",
@@ -394,6 +394,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-440",
+      "headline": "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market",
+      "headline_en": null,
+      "url": "https://www.cnbc.com/2026/12/17/exxonmobil-papua-new-guinea-lng-asia.html",
+      "source_name": "CNBC",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T08:01:06Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "$14.5 billion capital commitment by ExxonMobil to Papua New Guinea LNG expansion; major capex announcement from mega-cap energy company moves production capacity, cash-flow expectations, and valuation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "$14.5 billion capital commitment by ExxonMobil to Papua New Guinea LNG expansion; major capex announcement from mega-cap energy company moves production capacity, cash-flow expectations, and valuation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ExxonMobil",
+          "ticker": "XOM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-429",
       "headline": "Rizla maker Imperial Brands rejects £28.5bn mega-bid by Marlboro man - but FTSE 100 firm leaves door open to takeover",
       "headline_en": null,
@@ -435,6 +484,55 @@
           "name": "Imperial Brands",
           "ticker": "IMB",
           "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-441",
+      "headline": "Santos, JV Partners Take Final Investment Decision on $13.85 Billion Papua LNG Project",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/energy-oil/santos-jv-partners-take-final-investment-decision-on-13-85-billion-papua-lng-project-74a9eedb?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T07:45:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Santos and joint-venture partners take final investment decision (FID) on $13.85 billion Papua LNG project; confirms capex commitment, affects production ramp, free cash flow profile, and capital structure expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Santos and joint-venture partners take final investment decision (FID) on $13.85 billion Papua LNG project; confirms capex commitment, affects production ramp, free cash flow profile, and capital structure expectations.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 78,
+      "rank_factors": {
+        "materiality": 78,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Santos Limited",
+          "ticker": "STO",
+          "listing_country": "AU"
         }
       ],
       "size_bucket": "large",
@@ -682,6 +780,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-432",
+      "headline": "Saudi Enaya fails to meet minimum capital requirement deadline",
+      "headline_en": null,
+      "url": "https://english.mubasher.info/news/21593424/Saudi-Enaya-fails-to-meet-minimum-capital-requirement-deadline",
+      "source_name": "Mubasher — Saudi Tadawul (TDWL) News, English",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T06:17:02Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Saudi Enaya misses a regulatory minimum capital requirement deadline, a solvency-event trigger for potential mandatory recapitalization, regulator intervention, or delisting.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Saudi Enaya misses a regulatory minimum capital requirement deadline, a solvency-event trigger for potential mandatory recapitalization, regulator intervention, or delisting.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saudi Enaya",
+          "ticker": null,
+          "listing_country": "SA"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1837,153 +1984,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-128",
-      "headline": "EuroSports Global seeks trading suspension after $1.8 million of loans revealed in audit",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/eurosports-global-seeks-trading-suspension-after-1-8-million-of-loans-revealed-in-audit",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T01:30:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "EuroSports Global requested a trading suspension following the disclosure of $1.8 million in undisclosed loans.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "EuroSports Global requested a trading suspension following the disclosure of $1.8 million in undisclosed loans.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "EuroSports Global",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-070",
-      "headline": "Samsung Electronics plans nearly $96b in additional US chip investment in Texas",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10972249",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:42:29Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Samsung Electronics announces $96 billion additional US chip manufacturing capacity investment in Texas—a major multi-year capital commitment materially affecting capex plans, cash deployment, and US strategic positioning.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Samsung Electronics announces $96 billion additional US chip manufacturing capacity investment in Texas—a major multi-year capital commitment materially affecting capex plans, cash deployment, and US strategic positioning.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 82,
-      "rank_factors": {
-        "materiality": 82,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 3,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Samsung Electronics",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-094",
-      "headline": "Lennar Corporation Reports Fourth Quarter and Fiscal 2026 Results",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/lennar-corporation-reports-fourth-quarter-and-fiscal-2026-results",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:38:51Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Lennar Corporation reported its Q4 and full-year fiscal 2026 financial results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Lennar Corporation reported its Q4 and full-year fiscal 2026 financial results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Lennar Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -349271,9 +349271,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 34798,
-    "news_picked_today": 685,
-    "news_dropped_today": 7009
+    "news_seen_today": 37105,
+    "news_picked_today": 700,
+    "news_dropped_today": 7042
   },
   "book_momentum": {
     "live_count": 8,
