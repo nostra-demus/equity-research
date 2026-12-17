@@ -1,25 +1,25 @@
 {
-  "idea_id": "IDEA-39a2052bc383",
-  "idea_version": "IDEAV-c8d2e0f7ae30c78e",
-  "idea_version_started_at": "2026-12-15T00:22:16Z",
-  "ticker": "IREN",
-  "company": "Iris Energy",
-  "exchange": "NASDAQ",
+  "idea_id": "IDEA-65b6b76d0ad6",
+  "idea_version": "IDEAV-5fd407d09b17da40",
+  "idea_version_started_at": "2026-12-17T23:49:37Z",
+  "ticker": "SQ",
+  "company": "Block",
+  "exchange": "NYSE",
   "ticker_verified": false,
   "listing_verified": false,
   "liquidity_verified": false,
   "listing_verification_source": null,
   "direction": "short",
   "pair_with": null,
-  "reason": "The company is facing a $6 billion funding gap, creating significant dilution or insolvency risk.",
-  "why_now": "The funding gap was highlighted in market reports on December 14, 2026.",
+  "reason": "A near-$1 billion cash penalty directly reduces capital reserves and impacts current-quarter earnings following the resolution of a US money laundering investigation.",
+  "why_now": "Settlement announced on December 17, 2026, forcing immediate cash outlay.",
   "conviction": 65,
   "conviction_basis": "pre_edge_proxy",
   "trade_score": 45,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 19,
+    "impact": 20,
     "specificity": 7,
     "timing": 10,
     "expression": 0,
@@ -32,6 +32,7 @@
     "verified listing",
     "live liquidity",
     "dated catalyst",
+    "priced-in risk",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -44,31 +45,31 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
-  "thesis_type": "balance_sheet_survival",
+  "priced_in": "priced",
+  "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-af6eacc49444"
+    "EVT-571f49e858ad"
   ],
-  "primary_source_event_id": "EVT-af6eacc49444",
+  "primary_source_event_id": "EVT-571f49e858ad",
   "source_headlines": [
-    "Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap"
+    "Cash App owner Block pays nearly $1bn to settle US money laundering probe"
   ],
-  "source_headline": "Stock Market Today, Dec. 14: IREN Falls Amid Sector-Wide Sell-Off and a $6 Billion Funding Gap",
-  "source_url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-iren-falls-amid-sector-wide-sell-off-and-a-usd6-billion-funding-gap/?source=iedfolrf0000001",
-  "source_name": "The Motley Fool",
+  "source_headline": "Cash App owner Block pays nearly $1bn to settle US money laundering probe",
+  "source_url": "https://www.ft.com/content/74f7270a-95e7-4d3d-ab95-21d0ec741f4c?syn-25a6b1a6=1",
+  "source_name": "Financial Times",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-14T22:45:43Z",
+  "newest_source_at": "2026-12-17T21:08:37Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
     "latest_decision": null,
     "data_pool_present": false
   },
-  "surfaced_at": "2026-12-15T00:22:16Z",
-  "updated_at": "2026-12-15T00:22:16Z",
-  "decay_at": "2026-12-16T10:45:43Z",
+  "surfaced_at": "2026-12-17T23:49:37Z",
+  "updated_at": "2026-12-17T23:49:37Z",
+  "decay_at": "2026-12-19T09:08:37Z",
   "status": "live",
   "promoted_signal_id": null
 }

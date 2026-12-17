@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-3d9be100b359",
-  "idea_version": "IDEAV-915f9476086fb4a9",
-  "idea_version_started_at": "2026-12-17T16:12:40Z",
+  "idea_version": "IDEAV-8792568262fdd7c9",
+  "idea_version_started_at": "2026-12-17T23:49:37Z",
   "ticker": "MU",
   "company": "Micron Technology",
   "exchange": "NASDAQ",
@@ -11,11 +11,11 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "The $25 billion investment in a US-based high-bandwidth memory (HBM) facility significantly expands production capacity for a critical AI-linked component, positioning the company to capture domestic demand and benefit from potential government subsidies.",
-  "why_now": "The announcement was made on 2026-12-17, marking a major long-term capital commitment that shifts the company's supply chain footprint.",
+  "reason": "Surging revenue growth that more than quadrupled earnings is further enhanced by a major $36 billion increase in buyback authorization and a $25 billion HBM expansion plan.",
+  "why_now": "Earnings release and buyback boost announced post-market on December 17, 2026.",
   "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 67,
+  "trade_score": 77,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
@@ -23,14 +23,13 @@
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 0,
+    "corroboration": 10,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -47,17 +46,21 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-39e4bb17493f"
+    "EVT-54c68a997d20",
+    "EVT-6037f0d55b0d",
+    "EVT-9bde361f8f57"
   ],
-  "primary_source_event_id": "EVT-39e4bb17493f",
+  "primary_source_event_id": "EVT-54c68a997d20",
   "source_headlines": [
-    "Micron Plans $25 Bln Investment To Build First US High-bandwidth Memory Products Site In Marcy, NY"
+    "Micron Revenue Growth Soars, Buyback Authorization Boosted by $36 Billion",
+    "Micron announces $25 billion HBM packaging facility in New York state",
+    "Micron beats on earnings as revenue more than quadruples"
   ],
-  "source_headline": "Micron Plans $25 Bln Investment To Build First US High-bandwidth Memory Products Site In Marcy, NY",
-  "source_url": "https://www.nasdaq.com/articles/micron-plans-25-bln-investment-build-first-us-high-bandwidth-memory-products-site-marcy-ny",
-  "source_name": "Nasdaq",
+  "source_headline": "Micron Revenue Growth Soars, Buyback Authorization Boosted by $36 Billion",
+  "source_url": "https://www.wsj.com/business/earnings/micron-revenue-growth-soars-buyback-authorization-boosted-by-36-bill-a03d785e?mod=pls_whats_news_us_business_f",
+  "source_name": "The Wall Street Journal",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-17T14:45:55Z",
+  "newest_source_at": "2026-12-17T21:34:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +68,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-16T19:03:31Z",
-  "updated_at": "2026-12-17T16:12:40Z",
-  "decay_at": "2026-12-19T02:45:55Z",
+  "updated_at": "2026-12-17T23:49:37Z",
+  "decay_at": "2026-12-19T09:34:00Z",
   "status": "live",
   "promoted_signal_id": null
 }

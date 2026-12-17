@@ -1,0 +1,77 @@
+{
+  "schema_version": "idea-archive/v1",
+  "archived_at": "2026-12-17T23:50:13Z",
+  "archive_reason": "expired_pruned",
+  "snapshot": {
+    "idea_id": "IDEA-8785cce22dea",
+    "idea_version": "IDEAV-2d3dad7babc755b9",
+    "idea_version_started_at": "2026-12-14T23:28:55Z",
+    "ticker": "ORCL",
+    "company": "Oracle",
+    "exchange": "NYSE",
+    "ticker_verified": true,
+    "listing_verified": true,
+    "liquidity_verified": false,
+    "listing_verification_source": "yahoo_symbol_directory",
+    "direction": "long",
+    "pair_with": null,
+    "reason": "Cloud revenue growth of 80% significantly outperformed expectations, driving an upward revision to earnings and guidance.",
+    "why_now": "The earnings beat was reported on 2026-12-14.",
+    "conviction": 80,
+    "conviction_basis": "pre_edge_proxy",
+    "trade_score": 67,
+    "trade_score_basis": "event_driven_v3",
+    "trade_score_breakdown": {
+      "evidence": 14,
+      "impact": 21,
+      "specificity": 15,
+      "timing": 10,
+      "expression": 7,
+      "corroboration": 0,
+      "learning_adjustment": 0
+    },
+    "trade_readiness": "needs_data",
+    "missing_checks": [
+      "live liquidity",
+      "dated catalyst",
+      "independent confirmation",
+      "live price, liquidity, and consensus"
+    ],
+    "learning": {
+      "resolved": 0,
+      "positive": 0,
+      "negative": 0,
+      "neutral": 0,
+      "adjustment": 0,
+      "basis": "not_enough_outcomes",
+      "evidenceIds": []
+    },
+    "priced_in": "room",
+    "thesis_type": "company_specific",
+    "origin_type": "wire",
+    "source_themes": [],
+    "source_event_ids": [
+      "EVT-1c23df827b88"
+    ],
+    "primary_source_event_id": "EVT-1c23df827b88",
+    "source_headlines": [
+      "Oracle beats on earnings and guidance as cloud revenue jumps 80%"
+    ],
+    "source_headline": "Oracle beats on earnings and guidance as cloud revenue jumps 80%",
+    "source_url": "https://www.cnbc.com/2026/12/14/oracle-orcl-q2-earnings-report-2027.html",
+    "source_name": "CNBC",
+    "materiality_max": 100,
+    "newest_source_at": "2026-12-14T22:31:57Z",
+    "prior_coverage": {
+      "has_run": true,
+      "latest_run": "analyses/ORCL_2026-08-14",
+      "latest_decision": "Watchlist",
+      "data_pool_present": true
+    },
+    "surfaced_at": "2026-12-14T23:28:55Z",
+    "updated_at": "2026-12-14T23:28:55Z",
+    "decay_at": "2026-12-16T10:31:57Z",
+    "status": "live",
+    "promoted_signal_id": null
+  }
+}
