@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T19:22:23Z",
+  "generated_at": "2026-12-17T19:32:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-793",
@@ -591,6 +591,110 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1049",
+      "headline": "EU issues record fine to TikTok over harmful addictive designs",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-eu-issues-record-fine-to-tiktok/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T18:36:56Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The EU has issued a record fine to TikTok for regulatory violations regarding user safety and design.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The EU has issued a record fine to TikTok for regulatory violations regarding user safety and design.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-1051",
+      "headline": "Cintas Boosts Profit Forecast on Strong Demand, Stands Firm on UniFirst Acquisition",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/markets/earnings/26/12/64266146/cintas-boosts-profit-forecast-on-strong-demand-stands-firm-on-unifirst-acquisition",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T18:20:36Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Cintas raised its profit forecast due to strong demand and confirmed its commitment to the UniFirst acquisition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cintas raised its profit forecast due to strong demand and confirmed its commitment to the UniFirst acquisition.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "guidance_change",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cintas",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "UniFirst",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1903,109 +2007,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-683",
-      "headline": "CGI proposes about $1.5-billion takeover of French rival Aubay",
-      "headline_en": null,
-      "url": "https://www.theglobeandmail.com/business/article-cgi-proposes-about-15-billion-takeover-aubay/",
-      "source_name": "The Globe and Mail",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T13:32:50Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "CGI proposes $1.5 billion acquisition of Aubay, consolidating two IT-services peers in a material M&A deal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CGI proposes $1.5 billion acquisition of Aubay, consolidating two IT-services peers in a material M&A deal.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 77,
-      "rank_factors": {
-        "materiality": 77,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CGI",
-          "ticker": "CGI",
-          "listing_country": "CA"
-        },
-        {
-          "name": "Aubay",
-          "ticker": "AUBAY",
-          "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-1045",
-      "headline": "National Fertilizers Plans ₹10,382 Crore Investment, Nangal Urea Capacity To More Than Double",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/national-fertilizers-plans-10382-crore-investment-nangal-urea-capacity-to-more-than-double",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T13:28:34Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "National Fertilizers plans a ₹10,382 crore investment to more than double its Nangal urea capacity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "National Fertilizers plans a ₹10,382 crore investment to more than double its Nangal urea capacity.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 3,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "National Fertilizers",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -348652,9 +348653,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 176726,
-    "news_picked_today": 2028,
-    "news_dropped_today": 16655
+    "news_seen_today": 177709,
+    "news_picked_today": 2048,
+    "news_dropped_today": 16923
   },
   "book_momentum": {
     "live_count": 8,
