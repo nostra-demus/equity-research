@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T04:20:33Z",
+  "generated_at": "2026-12-17T04:24:48Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-209",
@@ -337,6 +337,55 @@
           "name": "Samsung Electronics",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-228",
+      "headline": "Google to pay $1 billion and let U.S. schools limit AI in searches",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/17/tech/google-1-billion-schools-ai-search/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T04:11:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Google agreed to pay $1 billion in a settlement and implement restrictions on AI in school searches.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Google agreed to pay $1 billion in a settlement and implement restrictions on AI in school searches.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Google",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1538,6 +1587,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-233",
+      "headline": "Time for a sundae? Kwality Wall’s to acquire 63.7% stake in Go Zero in ₹600-crore deal",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/latest/corporate/story/kwality-walls-to-acquire-63-7-percent-stake-in-go-zero-in-rs-600-crore-deal-573881-2026-12-17?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T04:13:04Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Kwality Wall's is acquiring a 63.7% stake in Go Zero for ₹600 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Kwality Wall's is acquiring a 63.7% stake in Go Zero for ₹600 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kwality Wall's",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-092",
       "headline": "US Senate passes bill to ban Chinese cars for at least 15 years",
       "headline_en": null,
@@ -1852,104 +1950,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-196",
-      "headline": "MCP: McPherson's agrees settlement in ASIC Proceeding [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MCP?key=2924-03175938-2A1717544",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T03:03:18Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "McPherson's reached a settlement with ASIC regarding legal proceedings, which is a price-sensitive regulatory event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "McPherson's reached a settlement with ASIC regarding legal proceedings, which is a price-sensitive regulatory event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "McPherson's",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-159",
-      "headline": "SCHEDULE 13D/A - NEW GERMANY FUND INC (0000858706) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/858706/000106299326006584/0001062993-26-006584-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-17T02:19:18Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "New Germany Fund Inc is the subject of an amended 13D/A filing by Saba Capital Management.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "New Germany Fund Inc is the subject of an amended 13D/A filing by Saba Capital Management.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "New Germany Fund Inc",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -304117,76 +304117,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8f1df7ea5f44",
-      "idea_version": "IDEAV-5f6c225baac20aa9",
-      "idea_version_started_at": "2026-12-15T18:17:02Z",
-      "ticker": "BP",
-      "company": "BP",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A £4.7 billion cost-cutting program directly improves operating margins and supports increased shareholder returns through buybacks or dividends.",
-      "why_now": "The restructuring plan was announced today, December 15, 2026, providing a clear catalyst for margin expansion.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-63dec51a415d"
-      ],
-      "primary_source_event_id": "EVT-63dec51a415d",
-      "source_headlines": [
-        "BP to cut costs by £4.7bn and boost shareholder returns"
-      ],
-      "source_headline": "BP to cut costs by £4.7bn and boost shareholder returns",
-      "source_url": "https://www.standard.co.uk/business/business-news/new-york-north-sea-henry-nicholls-ukraine-iran-b1309113.html",
-      "source_name": "The Standard (Evening Standard) — Business",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T16:20:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:07:56Z",
-      "updated_at": "2026-12-15T18:17:02Z",
-      "decay_at": "2026-12-17T04:20:48Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e2efd7f33c94",
       "idea_version": "IDEAV-71251732e7d1b7a3",
       "idea_version_started_at": "2026-12-16T01:26:38Z",
@@ -307825,6 +307755,76 @@
       "surfaced_at": "2026-12-14T23:28:55Z",
       "updated_at": "2026-12-14T23:28:55Z",
       "decay_at": "2026-12-16T10:31:57Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-8f1df7ea5f44",
+      "idea_version": "IDEAV-5f6c225baac20aa9",
+      "idea_version_started_at": "2026-12-15T18:17:02Z",
+      "ticker": "BP",
+      "company": "BP",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A £4.7 billion cost-cutting program directly improves operating margins and supports increased shareholder returns through buybacks or dividends.",
+      "why_now": "The restructuring plan was announced today, December 15, 2026, providing a clear catalyst for margin expansion.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-63dec51a415d"
+      ],
+      "primary_source_event_id": "EVT-63dec51a415d",
+      "source_headlines": [
+        "BP to cut costs by £4.7bn and boost shareholder returns"
+      ],
+      "source_headline": "BP to cut costs by £4.7bn and boost shareholder returns",
+      "source_url": "https://www.standard.co.uk/business/business-news/new-york-north-sea-henry-nicholls-ukraine-iran-b1309113.html",
+      "source_name": "The Standard (Evening Standard) — Business",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-15T16:20:48Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-14T00:07:56Z",
+      "updated_at": "2026-12-15T18:17:02Z",
+      "decay_at": "2026-12-17T04:20:48Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -312279,14 +312279,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 569,
+    "total_count": 570,
     "shown_count": 500,
-    "hidden_count": 69,
+    "hidden_count": 70,
     "side_counts": {
       "long": {
-        "total_count": 292,
+        "total_count": 293,
         "shown_count": 250,
-        "hidden_count": 42
+        "hidden_count": 43
       },
       "short": {
         "total_count": 277,
@@ -312310,6 +312310,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8f1df7ea5f44",
+        "idea_version": "IDEAV-5f6c225baac20aa9",
+        "idea_version_started_at": "2026-12-15T18:17:02Z",
+        "ticker": "BP",
+        "company": "BP",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "A £4.7 billion cost-cutting program directly improves operating margins and supports increased shareholder returns through buybacks or dividends.",
+        "why_now": "The restructuring plan was announced today, December 15, 2026, providing a clear catalyst for margin expansion.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-63dec51a415d"
+        ],
+        "primary_source_event_id": "EVT-63dec51a415d",
+        "source_headlines": [
+          "BP to cut costs by £4.7bn and boost shareholder returns"
+        ],
+        "source_headline": "BP to cut costs by £4.7bn and boost shareholder returns",
+        "source_url": "https://www.standard.co.uk/business/business-news/new-york-north-sea-henry-nicholls-ukraine-iran-b1309113.html",
+        "source_name": "The Standard (Evening Standard) — Business",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-15T16:20:48Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-14T00:07:56Z",
+        "updated_at": "2026-12-15T18:17:02Z",
+        "decay_at": "2026-12-17T04:20:48Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-17T04:20:48Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a8adcaeff4e3",
         "idea_version": "IDEAV-244ce3201fa6e15a",
@@ -344901,80 +344974,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-28705a309ead",
-        "idea_version": "IDEAV-29c91c0eedda6725",
-        "idea_version_started_at": "2026-12-02T04:07:21Z",
-        "ticker": "VGZ",
-        "company": "Vista Gold Corp.",
-        "exchange": "NYSE MKT",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Vista Gold is being acquired by Artemis Gold, and the interim court order confirms the progression of the deal.",
-        "why_now": "The court order was received on 2026-12-02, providing a catalyst for the merger arbitrage spread to tighten.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "pair_trade",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9e8f436abfcd"
-        ],
-        "primary_source_event_id": "EVT-9e8f436abfcd",
-        "source_headlines": [
-          "Vista Gold Corp. Receives Interim Court Order for Acquisition by Artemis Gold Inc."
-        ],
-        "source_headline": "Vista Gold Corp. Receives Interim Court Order for Acquisition by Artemis Gold Inc.",
-        "source_url": "https://www.nasdaq.com/articles/vista-gold-corp-receives-interim-court-order-acquisition-artemis-gold-inc",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-02T00:58:27Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-02T04:07:21Z",
-        "updated_at": "2026-12-02T04:07:21Z",
-        "decay_at": "2026-12-03T12:58:27Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-05T01:07:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-6220789b0e08",
         "idea_version": "IDEAV-2fa6591c2b008a04",
         "idea_version_started_at": "2026-12-02T04:07:21Z",
@@ -349505,7 +349504,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3370,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -349524,9 +349523,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1932,
-    "news_picked_today": 365,
-    "news_dropped_today": 1521
+    "news_seen_today": 1976,
+    "news_picked_today": 379,
+    "news_dropped_today": 1551
   },
   "book_momentum": {
     "live_count": 8,
