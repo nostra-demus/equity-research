@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:49:32Z",
+  "generated_at": "2026-12-17T00:58:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-001",
@@ -144,6 +144,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-090",
+      "headline": "Samsung to spend up to US$133 billion to expand US chipmaking operations",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/companies-markets/samsung-spend-us133-billion-expand-us-chipmaking-operations",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T00:46:32Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Samsung announced a major US$133 billion investment to expand US chipmaking operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Samsung announced a major US$133 billion investment to expand US chipmaking operations.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -395,6 +444,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-079",
+      "headline": "PHO: Pause in Trading [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PHO?key=2924-03175878-3A709241",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T00:51:52Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Trading pause is a significant event often preceding material corporate announcements.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Trading pause is a significant event often preceding material corporate announcements.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "strategic_review",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "strategic_review"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Phoslock Environmental Technologies",
+          "ticker": "PHO",
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-007",
       "headline": "TRANSTECH OPTEL (09963): Documents on Display - Major and connected transaction",
       "headline_en": null,
@@ -444,6 +542,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-092",
+      "headline": "US Senate passes bill to ban Chinese cars for at least 15 years",
+      "headline_en": null,
+      "url": "https://cnevpost.com/2026/12/17/us-senate-passes-chinese-car-ban/",
+      "source_name": "CnEVPost",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T00:46:22Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "The US Senate passed a bill to ban Chinese cars for at least 15 years, creating a major trade and operational barrier.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The US Senate passed a bill to ban Chinese cars for at least 15 years, creating a major trade and operational barrier.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-023",
       "headline": "Senate passes bill banning Chinese automakers in U.S. through at least 2042",
       "headline_en": null,
@@ -482,6 +623,104 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-073",
+      "headline": "SCHEDULE 13D/A - Reservoir Media, Inc. (0001824403) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1824403/000114036126048378/0001140361-26-048378-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-17T00:48:36Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "An amended 13D filing indicates a change in significant ownership or intent for Reservoir Media.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "An amended 13D filing indicates a change in significant ownership or intent for Reservoir Media.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reservoir Media, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-072",
+      "headline": "SCHEDULE 13D/A - Wesbild Inc. (0001874181) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1874181/000114036126048378/0001140361-26-048378-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-17T00:48:36Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "An amended 13D filing indicates a change in significant ownership or intent for Reservoir Media.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "An amended 13D filing indicates a change in significant ownership or intent for Reservoir Media.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Reservoir Media, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -536,6 +775,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-074",
+      "headline": "INCON (01500): EXCHANGE NOTICE - TRADING HALT",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700155.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T00:51:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Trading halt for Incon indicates a pending material announcement or regulatory issue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Trading halt for Incon indicates a pending material announcement or regulatory issue.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Incon",
+          "ticker": "01500",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-054",
       "headline": "Optex Systems Holdings, Inc. Reports Fiscal 2026 Revenue of $44.5 million and Appoints Sharie Abbott as CFO",
       "headline_en": null,
@@ -581,6 +869,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-078",
+      "headline": "CTKINGD@EC2612A CT-SMIC@EP2701A CTBLKSM@EC2701A CTCLIFE@EP2701A CTHUAHO@EP2612C CT#HSI RP2702K CT#HSI RP2702M (14171 14586 16102 16843 16912 60428 60829): EXCHANGE NOTICE - SUSPENSION OF TRADING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700145.htm",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T00:46:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Multiple structured products and securities suspended from trading on the HKEX.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 89,
+      "triage_reason": "Multiple structured products and securities suspended from trading on the HKEX.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 8,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "primary_filing",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1066,6 +1397,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261217-084",
+      "headline": "Philippine Senate set to vote in impeachment trial of VP Sara Duterte",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/news/2026/12/16/philippine-senate-set-to-vote-on-impeaching-vice-president-sara-duterte?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-16T23:58:38Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Impeachment trial of the Vice President indicates significant political instability in the Philippines.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Impeachment trial of the Vice President indicates significant political instability in the Philippines.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261217-041",
       "headline": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
       "headline_en": null,
@@ -1170,6 +1544,49 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-086",
+      "headline": "SEC staff says certain DeFi lending activities don’t require registration",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/sec-staff-says-certain-defi-lending-activities-dont-require-registration?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T00:44:15Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "SEC staff guidance suggesting certain DeFi lending activities do not require registration reduces regulatory uncertainty for the sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "SEC staff guidance suggesting certain DeFi lending activities do not require registration reduces regulatory uncertainty for the sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1492,453 +1909,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-036",
-      "headline": "MXO: Results of Meetings [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MXO?key=2924-03175862-6A1361029",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T00:22:47Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The company announced the results of shareholder meetings, which is a standard corporate governance event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 73,
-      "triage_reason": "The company announced the results of shareholder meetings, which is a standard corporate governance event.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "management",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MXO",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-060",
-      "headline": "KPO: Positive Regulatory Progress in Alberta",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.KPO?key=2924-03175871-6A1361030",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T00:38:47Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "KPO reported positive regulatory progress in Alberta, reducing operational uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 72,
-      "triage_reason": "KPO reported positive regulatory progress in Alberta, reducing operational uncertainty.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "KPO",
-          "ticker": "KPO",
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-017",
-      "headline": "(News Focus) Korean Air gains scale, faces profitability test after Asiana merger",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10972169",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:19:44Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Korean Air faces integration challenges and profitability tests following its merger with Asiana.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 71,
-      "triage_reason": "Korean Air faces integration challenges and profitability tests following its merger with Asiana.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Korean Air",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Asiana Airlines",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-018",
-      "headline": "Korean Air launches integrated airline after Asiana merger",
-      "headline_en": null,
-      "url": "https://www.koreaherald.com/article/10972156",
-      "source_name": "The Korea Herald — Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T00:17:08Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Korean Air has officially launched an integrated airline following the merger with Asiana.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 71,
-      "triage_reason": "Korean Air has officially launched an integrated airline following the merger with Asiana.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Korean Air",
-          "ticker": null,
-          "listing_country": "KR"
-        },
-        {
-          "name": "Asiana Airlines",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-029",
-      "headline": "PRF Technologies Ltd. Issues Board Response to S.H.N. Financial Investments Position Statement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/prf-technologies-ltd-issues-board-response-shn-financial-investments-position-statement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-16T23:39:38Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The company is responding to a position statement from an investor, indicating potential activist or shareholder engagement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 71,
-      "triage_reason": "The company is responding to a position statement from an investor, indicating potential activist or shareholder engagement.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "PRF Technologies Ltd.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-005",
-      "headline": "CSTONE PHARMA-B (02616): VOLUNTARY ANNOUNCEMENT - CSTONE ANNOUNCES FIRST PATIENT ENROLLMENT IN AUSTRALIA AND IND APPROVAL IN CHINA FOR CS5006",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700087.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "CStone Pharmaceuticals announced first patient enrollment in Australia and IND approval in China for CS5006, marking progress in its clinical pipeline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "CStone Pharmaceuticals announced first patient enrollment in Australia and IND approval in China for CS5006, marking progress in its clinical pipeline.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CStone Pharmaceuticals",
-          "ticker": "02616",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-049",
-      "headline": "Oil tanker sunk, four crew missing after attack off Djibouti",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/2026/12/16/oil-tanker-sunk-four-crew-missing-after-attack-off-djibouti?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-16T23:57:32Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "An attack on an oil tanker off Djibouti poses a direct threat to maritime trade routes and energy supply chains.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 70,
-      "triage_reason": "An attack on an oil tanker off Djibouti poses a direct threat to maritime trade routes and energy supply chains.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-051",
-      "headline": "LF1: Dividend/Distribution - LF1 [price-sensitive]",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.LF1?key=2924-03175875-2A1717515",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T00:41:42Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "The company announced a dividend distribution, which is a direct return of capital to shareholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "The company announced a dividend distribution, which is a direct return of capital to shareholders.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LF1",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-038",
-      "headline": "LEADS BIOLABS-B (09887): VOLUNTARY ANNOUNCEMENT LEADS BIOLABS' PARTNER DIANTHUS ANNOUNCES GLOBAL CLINICAL DEVELOPMENT PLAN FOR LBL-047",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121700100.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-17T00:20:00Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Leads Biolabs announced a global clinical development plan for LBL-047 in partnership with Dianthus.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Leads Biolabs announced a global clinical development plan for LBL-047 in partnership with Dianthus.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Leads Biolabs",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -302986,6 +302956,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-27778dcc3626",
+      "idea_version": "IDEAV-67a31c8c77503b4c",
+      "idea_version_started_at": "2026-12-17T00:50:00Z",
+      "ticker": "IRDM",
+      "company": "Iridium Communications",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Rocket Lab's 8 billion dollar acquisition of Iridium Communications has received FCC approval, removing a major regulatory hurdle for the deal completion.",
+      "why_now": "FCC approval was announced on December 16, 2026, advancing the pending transaction toward closing.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b8ec15938257"
+      ],
+      "primary_source_event_id": "EVT-b8ec15938257",
+      "source_headlines": [
+        "Investor Alert: Rocket Lab's $8 Billion Acquisition of Iridium Communications Just Received FCC Approval"
+      ],
+      "source_headline": "Investor Alert: Rocket Lab's $8 Billion Acquisition of Iridium Communications Just Received FCC Approval",
+      "source_url": "https://www.nasdaq.com/articles/investor-alert-rocket-labs-8-billion-acquisition-iridium-communications-just-received-fcc",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T19:25:01Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T00:50:00Z",
+      "updated_at": "2026-12-17T00:50:00Z",
+      "decay_at": "2026-12-18T07:25:01Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-996ced4a593f",
       "idea_version": "IDEAV-233848db25e8cf94",
       "idea_version_started_at": "2026-12-16T20:19:26Z",
@@ -303400,6 +303440,76 @@
       "surfaced_at": "2026-12-15T15:27:47Z",
       "updated_at": "2026-12-15T23:56:32Z",
       "decay_at": "2026-12-17T10:58:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-34217d5fb6a3",
+      "idea_version": "IDEAV-c182edc1249bf9bf",
+      "idea_version_started_at": "2026-12-17T00:50:00Z",
+      "ticker": "RYTM",
+      "company": "Rhythm Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for 11 billion dollars, offering a direct cash buyout premium for shareholders.",
+      "why_now": "The acquisition agreement was announced on December 16, 2026, creating an immediate merger-arbitrage spread.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-34dbec155bf4"
+      ],
+      "primary_source_event_id": "EVT-34dbec155bf4",
+      "source_headlines": [
+        "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
+      ],
+      "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
+      "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T19:28:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T05:26:51Z",
+      "updated_at": "2026-12-17T00:50:00Z",
+      "decay_at": "2026-12-18T07:28:03Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -304601,22 +304711,22 @@
     },
     {
       "idea_id": "IDEA-0b64a2ce2686",
-      "idea_version": "IDEAV-a278ff7dbf14e640",
-      "idea_version_started_at": "2026-12-16T20:19:26Z",
+      "idea_version": "IDEAV-7196c6ae0676d033",
+      "idea_version_started_at": "2026-12-17T00:50:00Z",
       "ticker": "IMB",
       "company": "Imperial Brands",
       "exchange": "LSE",
       "direction": "long",
       "pair_with": null,
-      "reason": "The $37 billion acquisition offer from Altria and Japan Tobacco represents a significant premium over the current market valuation of Imperial Brands.",
-      "why_now": "The bid was reported on December 16, 2026, creating an immediate arbitrage opportunity based on the offer price.",
-      "conviction": 65,
+      "reason": "Altria and Japan Tobacco have submitted a sweetened 29 billion pound takeover bid for Imperial Brands, providing a buyout floor for the stock.",
+      "why_now": "The sweetened acquisition proposal was submitted on December 16, 2026.",
+      "conviction": 75,
       "conviction_basis": "pre_edge_proxy",
       "trade_score": 45,
       "trade_score_basis": "event_driven_v3",
       "trade_score_breakdown": {
         "evidence": 14,
-        "impact": 20,
+        "impact": 21,
         "specificity": 7,
         "timing": 10,
         "expression": 0,
@@ -304629,7 +304739,6 @@
         "verified listing",
         "live liquidity",
         "dated catalyst",
-        "priced-in risk",
         "independent confirmation",
         "live price, liquidity, and consensus"
       ],
@@ -304642,22 +304751,22 @@
         "basis": "not_enough_outcomes",
         "evidenceIds": []
       },
-      "priced_in": "priced",
+      "priced_in": "room",
       "thesis_type": "company_specific",
       "origin_type": "wire",
       "source_themes": [],
       "source_event_ids": [
-        "EVT-c60d4f86e95b"
+        "EVT-b8577149b8e4"
       ],
-      "primary_source_event_id": "EVT-c60d4f86e95b",
+      "primary_source_event_id": "EVT-b8577149b8e4",
       "source_headlines": [
-        "Marlboro Maker Altria, Japan Tobacco Make $37 Billion Move for Britain’s Imperial Brands"
+        "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid"
       ],
-      "source_headline": "Marlboro Maker Altria, Japan Tobacco Make $37 Billion Move for Britain’s Imperial Brands",
-      "source_url": "https://www.wsj.com/business/retail/imperial-brands-shares-hit-multi-year-highs-on-altria-bid-rejection-report-6c0d6eec?mod=pls_whats_news_us_business_f",
-      "source_name": "The Wall Street Journal",
+      "source_headline": "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid",
+      "source_url": "https://www.cityam.com/marlboro-maker-altria-and-japan-tobacco-29bn-imperial-bid/",
+      "source_name": "City A.M.",
       "materiality_max": 100,
-      "newest_source_at": "2026-12-16T17:18:00Z",
+      "newest_source_at": "2026-12-16T18:25:59Z",
       "prior_coverage": {
         "has_run": false,
         "latest_run": null,
@@ -304665,8 +304774,8 @@
         "data_pool_present": false
       },
       "surfaced_at": "2026-12-16T20:19:26Z",
-      "updated_at": "2026-12-16T20:19:26Z",
-      "decay_at": "2026-12-18T05:18:00Z",
+      "updated_at": "2026-12-17T00:50:00Z",
+      "decay_at": "2026-12-18T06:25:59Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -306117,77 +306226,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-37ad993efe24",
-      "idea_version": "IDEAV-a54af075b81c4ea0",
-      "idea_version_started_at": "2026-12-14T00:57:54Z",
-      "ticker": "BKR",
-      "company": "Baker Hughes",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Baker Hughes is selling its Subsea & Surface Pressure Systems Business to Expro as part of a portfolio transformation, reducing its exposure to this segment.",
-      "why_now": "The divestiture agreement was announced on December 14, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 78,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 18,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-67ec3fe3d7e8",
-        "EVT-7b5bf201e183"
-      ],
-      "primary_source_event_id": "EVT-67ec3fe3d7e8",
-      "source_headlines": [
-        "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
-        "Baker Hughes Advances Portfolio Transformation with $3.5 Billion Agreement to Sell Subsea & Surface Pressure Systems Business to Expro"
-      ],
-      "source_headline": "Expro to Acquire Baker Hughes’ Subsea & Flexibles Businesses, Creating a New Global Leader in Integrated Offshore and Subsea Solutions | BKR Stock News",
-      "source_url": "https://www.stocktitan.net/news/BKR/expro-to-acquire-baker-hughes-subsea-flexibles-businesses-creating-a-37dekn6jw637.html",
-      "source_name": "Stock Titan — Latest News",
-      "materiality_max": 70,
-      "newest_source_at": "2026-12-14T00:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:57:54Z",
-      "updated_at": "2026-12-14T00:57:54Z",
-      "decay_at": "2026-12-15T12:30:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-fb1be7425d7d",
       "idea_version": "IDEAV-edc242e9e16b2298",
       "idea_version_started_at": "2026-12-14T11:05:05Z",
@@ -306535,76 +306573,6 @@
       "surfaced_at": "2026-12-14T11:56:58Z",
       "updated_at": "2026-12-14T11:56:58Z",
       "decay_at": "2026-12-15T21:23:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-5c7a69c17937",
-      "idea_version": "IDEAV-c66a2940a19ad9a5",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "NOV",
-      "company": "NOV",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has successfully extended the maturity date of its convertible notes, which is a positive credit event.",
-      "why_now": "This is a price-sensitive debt/credit announcement made on 2026-12-13.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 72,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-aa0825bed4bf"
-      ],
-      "primary_source_event_id": "EVT-aa0825bed4bf",
-      "source_headlines": [
-        "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]"
-      ],
-      "source_headline": "NOV: Extension of Convertible Notes Maturity Date [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NOV?key=2924-03174153-3A708899",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 96,
-      "newest_source_at": "2026-12-13T21:48:56Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:48:56Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -308151,79 +308119,6 @@
       "surfaced_at": "2026-12-14T16:04:26Z",
       "updated_at": "2026-12-15T00:58:50Z",
       "decay_at": "2026-12-16T12:08:58Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-34217d5fb6a3",
-      "idea_version": "IDEAV-5aeb649180398d2a",
-      "idea_version_started_at": "2026-12-15T15:27:47Z",
-      "ticker": "RYTM",
-      "company": "Rhythm Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AstraZeneca has announced a definitive agreement to acquire Rhythm Pharmaceuticals for $10.1 billion, creating a clear arbitrage opportunity between the current market price and the acquisition price.",
-      "why_now": "The merger agreement was officially announced on December 15, 2026.",
-      "conviction": 90,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ee2f6c0bac7d",
-        "EVT-e447192da963"
-      ],
-      "primary_source_event_id": "EVT-ee2f6c0bac7d",
-      "source_headlines": [
-        "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
-        "AstraZeneca PLC to Acquire Rhythm Pharmaceuticals for approximately $10.1 billion"
-      ],
-      "source_headline": "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
-      "source_url": "https://www.nasdaq.com/articles/rhythm-pharmaceuticals-inc-entered-agreement-and-plan-merger",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T12:30:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T05:26:51Z",
-      "updated_at": "2026-12-15T15:27:47Z",
-      "decay_at": "2026-12-17T00:30:00Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -310905,439 +310800,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-7640760947dc",
-      "idea_version": "IDEAV-ba15c6985eea9dbd",
-      "idea_version_started_at": "2026-12-13T23:40:57Z",
-      "ticker": "AS1",
-      "company": "Asara",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Asara has secured a $20 million strategic investment, which is expected to positively impact its capital structure and growth prospects.",
-      "why_now": "The strategic investment was announced on December 13, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4950cfbf91fe"
-      ],
-      "primary_source_event_id": "EVT-4950cfbf91fe",
-      "source_headlines": [
-        "AS1: Asara secures $20m strategic investment [price-sensitive]"
-      ],
-      "source_headline": "AS1: Asara secures $20m strategic investment [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AS1?key=2924-03174195-3A708896",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T22:15:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T23:40:57Z",
-      "updated_at": "2026-12-13T23:40:57Z",
-      "decay_at": "2026-12-15T10:15:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-233cdad20081",
-      "idea_version": "IDEAV-eeb708275caaaddb",
-      "idea_version_started_at": "2026-12-13T23:11:10Z",
-      "ticker": "WOW",
-      "company": "Woolworths Group",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A major cyberattack has caused a direct $180 million loss in sales over just a five-day period, indicating significant operational disruption and immediate revenue leakage.",
-      "why_now": "The specific $180 million impact was just disclosed in the December 13 news cycle following the cyber event.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-61560b77fdfe",
-        "EVT-395f059c017a",
-        "EVT-5d8cc37e49e9"
-      ],
-      "primary_source_event_id": "EVT-61560b77fdfe",
-      "source_headlines": [
-        "ASX set to bounce; Woolworths takes $180m sales hit in five days",
-        "Woolworths takes $180m hit; Wes Maas bids to buy back company",
-        "Woolworths reveals $180m sales hit from cyberattack"
-      ],
-      "source_headline": "ASX set to bounce; Woolworths takes $180m sales hit in five days",
-      "source_url": "https://www.afr.com/markets/equity-markets/asx-set-to-bounce-woolworths-faces-market-test-after-cyber-attack-20261214-p61m2t?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T23:04:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-07T00:23:46Z",
-      "updated_at": "2026-12-13T23:11:10Z",
-      "decay_at": "2026-12-15T11:04:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-38dff341f1a4",
-      "idea_version": "IDEAV-4497641e3136bb44",
-      "idea_version_started_at": "2026-12-13T23:11:10Z",
-      "ticker": "SX2",
-      "company": "Southern Cross Gold",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is undertaking a significant US$150 million equity raising, which typically results in immediate share price dilution and downward pressure.",
-      "why_now": "The capital raising announcement was filed on December 13, usually coinciding with a trading halt or immediate price adjustment.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-9875e43a307b"
-      ],
-      "primary_source_event_id": "EVT-9875e43a307b",
-      "source_headlines": [
-        "SX2: SX2 to Undertake a US$150m Equity Rasing [price-sensitive]"
-      ],
-      "source_headline": "SX2: SX2 to Undertake a US$150m Equity Rasing [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SX2?key=2924-03174216-3A708920",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T22:26:51Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T23:11:10Z",
-      "updated_at": "2026-12-13T23:11:10Z",
-      "decay_at": "2026-12-15T10:26:51Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-67191417519e",
-      "idea_version": "IDEAV-c6df2035f2077785",
-      "idea_version_started_at": "2026-12-13T23:11:10Z",
-      "ticker": "BFG",
-      "company": "Bell Financial Group",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Profit before tax has declined 18% for the 11 months ending November 2026, signaling a sharp deterioration in margins and earnings power.",
-      "why_now": "The negative earnings update covering the period through November was just released on December 13.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b2a5e378e1a8"
-      ],
-      "primary_source_event_id": "EVT-b2a5e378e1a8",
-      "source_headlines": [
-        "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]"
-      ],
-      "source_headline": "BFG: Profit before tax down 18% for 11 months to November 2026 [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.BFG?key=2924-03174241-3A708933",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-13T22:42:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T23:11:10Z",
-      "updated_at": "2026-12-13T23:11:10Z",
-      "decay_at": "2026-12-15T10:42:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-0eb2da777cb1",
-      "idea_version": "IDEAV-1ae95a818c46f038",
-      "idea_version_started_at": "2026-12-13T23:40:57Z",
-      "ticker": "AUC",
-      "company": "AUC",
-      "exchange": "ASX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "AUC is being removed from the official list, indicating severe financial distress or operational issues that make it unviable as a publicly traded company.",
-      "why_now": "The removal from the official list was announced on December 13, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-8267dafe3ceb"
-      ],
-      "primary_source_event_id": "EVT-8267dafe3ceb",
-      "source_headlines": [
-        "AUC: Removal from Official List"
-      ],
-      "source_headline": "AUC: Removal from Official List",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AUC?key=2924-03174259-6A1360379",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-13T22:48:16Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T23:40:57Z",
-      "updated_at": "2026-12-13T23:40:57Z",
-      "decay_at": "2026-12-15T10:48:16Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-23d292b4cefa",
-      "idea_version": "IDEAV-c695abefd76a0d71",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "RWC",
-      "company": "Reliance Worldwide Corporation",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is involved in an M&A transaction where the scheme consideration is denominated in AUD.",
-      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-add629f047e0"
-      ],
-      "primary_source_event_id": "EVT-add629f047e0",
-      "source_headlines": [
-        "RWC: AUD denominated Scheme consideration"
-      ],
-      "source_headline": "RWC: AUD denominated Scheme consideration",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.RWC?key=2924-03174133-3A708893",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 98,
-      "newest_source_at": "2026-12-13T21:32:46Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:32:46Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -311404,78 +310866,6 @@
       "surfaced_at": "2026-12-15T02:56:57Z",
       "updated_at": "2026-12-15T02:56:57Z",
       "decay_at": "2026-12-16T14:23:48Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-1681f0ff5598",
-      "idea_version": "IDEAV-2591ede36db058ee",
-      "idea_version_started_at": "2026-12-13T21:56:54Z",
-      "ticker": "AWJ",
-      "company": "AWJ",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company has completed the acquisition of the Iron Maiden Project, which is expected to be a positive development for its operations.",
-      "why_now": "This is a price-sensitive M&A announcement made on 2026-12-13.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 18,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-46085f2c836e"
-      ],
-      "primary_source_event_id": "EVT-46085f2c836e",
-      "source_headlines": [
-        "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]"
-      ],
-      "source_headline": "AWJ: Acquisition of Iron Maiden Project Completed [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AWJ?key=2924-03174151-6A1360339",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-13T21:48:26Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T21:56:54Z",
-      "updated_at": "2026-12-13T21:56:54Z",
-      "decay_at": "2026-12-15T09:48:26Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -312127,77 +311517,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-35eec4f979bc",
-      "idea_version": "IDEAV-e79edb196a785d63",
-      "idea_version_started_at": "2026-12-14T00:57:54Z",
-      "ticker": "IMU",
-      "company": "Imugene",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Imugene presented positive Phase 1b study data for its azer-cel treatment at ASH, indicating potential product development progress.",
-      "why_now": "The data was presented on December 14, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 14,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-5132dd92bbea"
-      ],
-      "primary_source_event_id": "EVT-5132dd92bbea",
-      "source_headlines": [
-        "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]"
-      ],
-      "source_headline": "IMU: azer-cel Data from Phase 1b Study Presented at ASH [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.IMU?key=2924-03174320-3A708950",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 88,
-      "newest_source_at": "2026-12-14T00:04:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:57:54Z",
-      "updated_at": "2026-12-14T00:57:54Z",
-      "decay_at": "2026-12-15T12:04:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-e2a2d0a7019a",
       "idea_version": "IDEAV-c189c3cc88f7fda7",
       "idea_version_started_at": "2026-12-15T00:58:50Z",
@@ -312340,267 +311659,49 @@
       "promoted_signal_id": null,
       "feedback": null,
       "stale": true
-    },
-    {
-      "idea_id": "IDEA-43eebf5abc80",
-      "idea_version": "IDEAV-cc084b25bbc512ba",
-      "idea_version_started_at": "2026-12-14T00:38:06Z",
-      "ticker": "02330",
-      "company": "China Uptown Group",
-      "exchange": "HKEX",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company is executing a share placement under a general mandate, which will dilute existing shareholders and increase the total share count.",
-      "why_now": "The filing was released on 2026-12-13, signaling immediate dilution pressure.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-a5fea20637e8"
-      ],
-      "primary_source_event_id": "EVT-a5fea20637e8",
-      "source_headlines": [
-        "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE"
-      ],
-      "source_headline": "CHINA UPTOWN (02330): PLACING OF NEW SHARES UNDER GENERAL MANDATE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400023.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 82,
-      "newest_source_at": "2026-12-13T22:38:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:38:06Z",
-      "updated_at": "2026-12-14T00:38:06Z",
-      "decay_at": "2026-12-15T10:38:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-0bbd4ae5234b",
-      "idea_version": "IDEAV-203f097d4e4b62d6",
-      "idea_version_started_at": "2026-12-14T00:38:06Z",
-      "ticker": "01911",
-      "company": "CR Holdings",
-      "exchange": "HKEX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company announced a proposed on-market share repurchase, which provides a floor for the stock price and improves earnings per share.",
-      "why_now": "The announcement was made on 2026-12-13, and the buyback program is active immediately.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-0a05d1c19ee0"
-      ],
-      "primary_source_event_id": "EVT-0a05d1c19ee0",
-      "source_headlines": [
-        "CR HOLDINGS (01911): VOLUNTARY ANNOUNCEMENT - PROPOSED ON-MARKET SHARE REPURCHASE"
-      ],
-      "source_headline": "CR HOLDINGS (01911): VOLUNTARY ANNOUNCEMENT - PROPOSED ON-MARKET SHARE REPURCHASE",
-      "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1214/2026121400005.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "materiality_max": 77,
-      "newest_source_at": "2026-12-13T22:05:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-14T00:38:06Z",
-      "updated_at": "2026-12-14T00:38:06Z",
-      "decay_at": "2026-12-15T10:05:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
     }
   ],
   "ideas_archive": {
     "schema_version": "ideas-archive/v1",
     "health": {
-      "status": "ok",
-      "file_count": 501,
+      "status": "degraded",
+      "file_count": 502,
       "suppression_count": 1,
       "corrupt_count": 0,
-      "invalid_count": 0,
+      "invalid_count": 1,
       "error": null
     },
-    "total_count": 589,
+    "total_count": 575,
     "shown_count": 500,
-    "hidden_count": 89,
+    "hidden_count": 75,
     "side_counts": {
       "long": {
-        "total_count": 302,
+        "total_count": 294,
         "shown_count": 250,
-        "hidden_count": 52
+        "hidden_count": 44
       },
       "short": {
-        "total_count": 287,
+        "total_count": 281,
         "shown_count": 250,
-        "hidden_count": 37
+        "hidden_count": 31
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2717,
-      "oldest_retained_at": "2026-11-25T22:46:00Z",
+      "evicted_count": 2730,
+      "oldest_retained_at": "2026-11-26T02:31:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1696,
-          "oldest_retained_at": "2026-12-01T07:43:02Z"
+          "evicted_count": 1703,
+          "oldest_retained_at": "2026-12-01T12:15:07Z"
         },
         "short": {
-          "evicted_count": 1025,
-          "oldest_retained_at": "2026-11-25T22:46:00Z"
+          "evicted_count": 1031,
+          "oldest_retained_at": "2026-11-26T02:31:00Z"
         }
       }
     },
     "rows": [
-      {
-        "idea_id": "IDEA-34217d5fb6a3",
-        "idea_version": "IDEAV-5aeb649180398d2a",
-        "idea_version_started_at": "2026-12-15T15:27:47Z",
-        "ticker": "RYTM",
-        "company": "Rhythm Pharmaceuticals",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "AstraZeneca has announced a definitive agreement to acquire Rhythm Pharmaceuticals for $10.1 billion, creating a clear arbitrage opportunity between the current market price and the acquisition price.",
-        "why_now": "The merger agreement was officially announced on December 15, 2026.",
-        "conviction": 90,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 60,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ee2f6c0bac7d",
-          "EVT-e447192da963"
-        ],
-        "primary_source_event_id": "EVT-ee2f6c0bac7d",
-        "source_headlines": [
-          "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
-          "AstraZeneca PLC to Acquire Rhythm Pharmaceuticals for approximately $10.1 billion"
-        ],
-        "source_headline": "Rhythm Pharmaceuticals, Inc. Entered into an Agreement and Plan of Merger",
-        "source_url": "https://www.nasdaq.com/articles/rhythm-pharmaceuticals-inc-entered-agreement-and-plan-merger",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-15T12:30:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-13T05:26:51Z",
-        "updated_at": "2026-12-15T15:27:47Z",
-        "decay_at": "2026-12-17T00:30:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T00:30:00Z",
-        "archive_reason": "expired",
-        "audit_only": true
-      },
       {
         "idea_id": "IDEA-456abd25ab4c",
         "idea_version": "IDEAV-2fb76b4d56e9fd1f",
@@ -318034,8 +317135,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T12:30:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318108,8 +317209,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T12:04:21Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318338,8 +317439,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T11:04:20Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318413,8 +317514,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T10:48:16Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318487,8 +317588,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T10:42:16Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318561,8 +317662,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T10:38:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318635,8 +317736,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T10:26:51Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318709,8 +317810,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T10:15:21Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318783,8 +317884,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T10:05:00Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -318930,8 +318031,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T09:48:56Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -319005,8 +318106,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T09:48:26Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -319080,8 +318181,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-15T09:32:46Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-17T00:50:28Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -345413,6 +344514,81 @@
         "audit_only": true
       },
       {
+        "idea_id": "IDEA-e2b6f8b71b42",
+        "idea_version": "IDEAV-83e2429442986353",
+        "idea_version_started_at": "2026-12-02T00:05:04Z",
+        "ticker": "BBY",
+        "company": "Balfour Beatty",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company increased its 2026 financial guidance, indicating better-than-expected operational performance and project execution.",
+        "why_now": "The guidance hike was announced in a year-end update on 2026-12-01.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d9aaec9ac5c3"
+        ],
+        "primary_source_event_id": "EVT-d9aaec9ac5c3",
+        "source_headlines": [
+          "Balfour Beatty raises 2026 guidance in year-end update"
+        ],
+        "source_headline": "Balfour Beatty raises 2026 guidance in year-end update",
+        "source_url": "https://www.constructiondive.com/news/balfour-beatty-raises-2026-guidance-update/876078/",
+        "source_name": "Construction Dive",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-01T21:53:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-02T00:05:04Z",
+        "updated_at": "2026-12-02T00:05:04Z",
+        "decay_at": "2026-12-03T09:53:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-04T22:44:34Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
+      },
+      {
         "idea_id": "IDEA-f5d6489aa089",
         "idea_version": "IDEAV-951c4c5f8727ab20",
         "idea_version_started_at": "2026-12-01T22:10:00Z",
@@ -349719,8 +348895,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3352,
-    "live_count": 45,
+    "surfaced_total": 3353,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -349739,9 +348915,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 394,
-    "news_picked_today": 72,
-    "news_dropped_today": 322
+    "news_seen_today": 462,
+    "news_picked_today": 96,
+    "news_dropped_today": 366
   },
   "book_momentum": {
     "live_count": 8,
