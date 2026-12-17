@@ -1,0 +1,73 @@
+{
+  "idea_id": "IDEA-3efa98286858",
+  "idea_version": "IDEAV-03a12ba0cc9a952f",
+  "idea_version_started_at": "2026-12-17T13:12:32Z",
+  "ticker": "GIB",
+  "company": "CGI Inc.",
+  "exchange": "NYSE",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "Acquirers often face short-term stock pressure due to the cash outlay and integration risks associated with a €1 billion acquisition of Aubay.",
+  "why_now": "The acquisition was announced on 2026-12-17, and the market is currently digesting the deal terms.",
+  "conviction": 60,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 73,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 20,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 7,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-69bc95321d3d",
+    "EVT-719bf8d67637"
+  ],
+  "primary_source_event_id": "EVT-69bc95321d3d",
+  "source_headlines": [
+    "CGI proposes US$1.1-billion takeover of French peer Aubay",
+    "CGI Agrees to Buy French IT Services Firm Aubay in Roughly €1 Billion"
+  ],
+  "source_headline": "CGI proposes US$1.1-billion takeover of French peer Aubay",
+  "source_url": "https://www.theglobeandmail.com/business/article-cgi-proposes-us11-billion-takeover-of-french-peer-aubay/",
+  "source_name": "The Globe and Mail",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-17T12:05:32Z",
+  "prior_coverage": {
+    "has_run": false,
+    "latest_run": null,
+    "latest_decision": null,
+    "data_pool_present": false
+  },
+  "surfaced_at": "2026-12-17T13:12:32Z",
+  "updated_at": "2026-12-17T13:12:32Z",
+  "decay_at": "2026-12-19T00:05:32Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
