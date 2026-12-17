@@ -1,6 +1,104 @@
 {
-  "generated_at": "2026-12-17T14:20:53Z",
+  "generated_at": "2026-12-17T14:31:14Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261217-760",
+      "headline": "HEVOL SERVICES (06093): (1) MAJOR AND CONNECTED TRANSACTION IN RELATION TO THE DISPOSAL OF 100% EQUITY INTEREST IN THE TARGET COMPANY AND (2) NOTICE OF EXTRAORDINARY GENERAL MEETING",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121701533.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T14:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Company announced a major and connected transaction involving the disposal of 100% equity interest in a target company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company announced a major and connected transaction involving the disposal of 100% equity interest in a target company.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HEVOL SERVICES",
+          "ticker": "06093",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-761",
+      "headline": "EMPEROR INT'L (00163): (I) Very Substantial Disposal - Disposal of Entire Equity Interest in Target Companies and (II) Notice of Special General Meeting",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1217/2026121701499.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-17T14:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "Company announced a very substantial disposal of its entire equity interest in target companies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company announced a very substantial disposal of its entire equity interest in target companies.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "EMPEROR INT'L",
+          "ticker": "00163",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261217-503",
       "headline": "HF24 I SGPCS-R HF24 I B2712-R HF24 I B2810-R (84542 85000 85077): ADJUSTMENT OF CREDIT RATINGS OF THE GUARANTOR AND THE SECURITIES",
@@ -1880,104 +1978,6 @@
           "name": "KEPCO KPS",
           "ticker": null,
           "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-454",
-      "headline": "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/hill-smith-announces-acquisition-belding-tank-technologies-initial-48-mln",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T07:35:09Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Hill & Smith announced acquisition of Belding Tank Technologies for initial $48 million; M&A moves capital allocation, revenue mix, and earnings, but accretion/dilution indeterminate from headline alone.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hill & Smith announced acquisition of Belding Tank Technologies for initial $48 million; M&A moves capital allocation, revenue mix, and earnings, but accretion/dilution indeterminate from headline alone.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 78,
-      "rank_factors": {
-        "materiality": 78,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hill & Smith",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-428",
-      "headline": "Imperial Brands rejects £29bn takeover bid from Marlboro-maker",
-      "headline_en": null,
-      "url": "https://www.cityam.com/imperial-brands-rejects-29bn-takeover-bid-from-marlboro-maker/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T07:32:50Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Imperial Brands rejected a £29bn ($36bn) takeover bid from Altria.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Imperial Brands rejected a £29bn ($36bn) takeover bid from Altria.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Imperial Brands",
-          "ticker": "IMB",
-          "listing_country": "GB"
         }
       ],
       "size_bucket": "large",
@@ -348763,9 +348763,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 103691,
-    "news_picked_today": 1276,
-    "news_dropped_today": 12439
+    "news_seen_today": 105278,
+    "news_picked_today": 1307,
+    "news_dropped_today": 12696
   },
   "book_momentum": {
     "live_count": 8,
