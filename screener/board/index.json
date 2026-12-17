@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T12:25:09Z",
+  "generated_at": "2026-12-17T12:30:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261217-503",
@@ -444,6 +444,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261217-619",
+      "headline": "CGI proposes US$1.1-billion takeover of French peer Aubay",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-cgi-proposes-us11-billion-takeover-of-french-peer-aubay/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T12:05:32Z",
+      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
+      "prelim_note": "CGI proposed a $1.1 billion takeover of Aubay.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CGI proposed a $1.1 billion takeover of Aubay.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CGI",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Aubay",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1923,55 +1977,6 @@
       },
       "event_types": [
         "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Santos",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261217-281",
-      "headline": "Santos set for surge in LNG output with $21.6b Papua go-ahead",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/energy/santos-set-for-surge-in-lng-output-with-21-6b-papua-go-ahead-20261217-p61ml3?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T05:07:12Z",
-      "sweep_file": "screener/inbox/2026-12-17_sweep.json",
-      "prelim_note": "Confirmation of $21.6 billion investment for capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Confirmation of $21.6 billion investment for capacity expansion.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -348760,9 +348765,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 67909,
-    "news_picked_today": 1055,
-    "news_dropped_today": 11052
+    "news_seen_today": 68963,
+    "news_picked_today": 1075,
+    "news_dropped_today": 11152
   },
   "book_momentum": {
     "live_count": 8,
