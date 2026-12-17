@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-50f379c78b21",
-  "idea_version": "IDEAV-7a8375d4bc634f32",
-  "idea_version_started_at": "2026-12-16T03:51:28Z",
+  "idea_version": "IDEAV-466fd38013f37221",
+  "idea_version_started_at": "2026-12-17T02:02:11Z",
   "ticker": "NVDA",
   "company": "Nvidia",
   "exchange": "NASDAQ",
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "A deepening controversy involving the CEO is creating a significant governance discount and driving a massive $2.9 trillion market value contraction.",
-  "why_now": "The story is live as of December 16, 2026, with the market actively reacting to the deepening nature of the controversy.",
-  "conviction": 75,
+  "reason": "Nvidia is implicated in a State Department warning regarding industrial-scale chip smuggling, suggesting potential regulatory and operational risks.",
+  "why_now": "The warning was issued earlier in 2026 and is now being reported, indicating a potential catalyst for scrutiny.",
+  "conviction": 50,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 67,
+  "trade_score": 60,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 21,
+    "impact": 14,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,6 +30,7 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "price and market expectations",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -42,22 +43,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "room",
+  "priced_in": "unknown",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-1e2a4e339a4a"
+    "EVT-d7aaf35184de"
   ],
-  "primary_source_event_id": "EVT-1e2a4e339a4a",
+  "primary_source_event_id": "EVT-d7aaf35184de",
   "source_headlines": [
-    "Nvidia loses $2.9 trillion in market value as CEO controversy deepens"
+    "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year"
   ],
-  "source_headline": "Nvidia loses $2.9 trillion in market value as CEO controversy deepens",
-  "source_url": "https://www.thehindubusinessline.com/markets/stock-markets/nvidia-loses-29-trillion-in-market-value-as-ceo-controversy-deepens/article71820804.ece",
-  "source_name": "The Hindu BusinessLine",
-  "materiality_max": 100,
-  "newest_source_at": "2026-12-16T03:11:30Z",
+  "source_headline": "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year",
+  "source_url": "https://www.cbsnews.com/video/state-department-warned-of-industrial-scale-nvidia-chip-smuggling-earlier-this-year/",
+  "source_name": "CBS MoneyWatch",
+  "materiality_max": 87,
+  "newest_source_at": "2026-12-17T00:15:52Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -65,8 +66,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-15T15:27:47Z",
-  "updated_at": "2026-12-16T03:51:28Z",
-  "decay_at": "2026-12-17T15:11:30Z",
+  "updated_at": "2026-12-17T02:02:11Z",
+  "decay_at": "2026-12-18T12:15:52Z",
   "status": "live",
   "promoted_signal_id": null
 }
