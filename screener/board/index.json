@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:07:52Z",
+  "generated_at": "2026-12-18T17:17:39Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-690",
@@ -1002,6 +1002,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-745",
+      "headline": "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T16:27:08Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Micron acquired a stake in Wolfspeed at a 20% premium, driving a 37% stock surge.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Micron acquired a stake in Wolfspeed at a 20% premium, driving a 37% stock surge.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Wolfspeed",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Micron",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-707",
       "headline": "Beyond Meat founder Ethan Brown steps down as CEO",
       "headline_en": null,
@@ -1955,55 +2009,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-646",
-      "headline": "Man Truck & Bus Eyes $1.1 Billion Germany Investment Following Labor Deal",
-      "headline_en": null,
-      "url": "https://www.wsj.com/business/man-truck-bus-eyes-1-1-billion-germany-investment-following-labor-deal-927c5fb0?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T11:58:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Man Truck & Bus announced a $1.1 billion investment in Germany following a labor agreement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Man Truck & Bus announced a $1.1 billion investment in Germany following a labor agreement.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Man Truck & Bus",
-          "ticker": null,
-          "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350631,9 +350636,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 122440,
-    "news_picked_today": 1535,
-    "news_dropped_today": 15915
+    "news_seen_today": 122793,
+    "news_picked_today": 1565,
+    "news_dropped_today": 16053
   },
   "book_momentum": {
     "live_count": 8,
