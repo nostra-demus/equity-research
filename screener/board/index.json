@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T03:45:15Z",
+  "generated_at": "2026-12-18T03:53:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-233",
@@ -198,6 +198,56 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-252",
+      "headline": "BR Shetty faces fresh Bank of Baroda challenge over $15 billion claim",
+      "headline_en": null,
+      "url": "https://gulfnews.com/world/asia/india/br-shetty-faces-fresh-bank-of-baroda-challenge-over-15-billion-claim-1.500788058",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T03:18:22Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "BR Shetty is facing a new $15 billion legal claim from Bank of Baroda, representing a major litigation and solvency risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BR Shetty is facing a new $15 billion legal claim from Bank of Baroda, representing a major litigation and solvency risk.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "litigation_enforcement",
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BR Shetty",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -973,6 +1023,55 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-249",
+      "headline": "Black Box secures additional $140 million order from Tier-1 Hyperscaler",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/info-tech/black-box-secures-additional-140-million-order-from-tier-1-hyperscaler/article71829722.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T03:41:02Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Black Box secured a significant $140 million order, which is a material revenue event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Black Box secured a significant $140 million order, which is a material revenue event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Black Box",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1761,198 +1860,99 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261218-222",
-      "headline": "Suzano S.A. Announces 2026 CAPEX Estimate and Approves 2027 CAPEX Estimate",
+      "inbox_id": "INB-20261218-238",
+      "headline": "IM Cannabis Corp. Enters Licensing Agreement with StickIt Technologies and Acquires 51% of Space Defense Innovations",
       "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/suzano-sa-announces-2026-capex-estimate-and-approves-2027-capex-estimate",
+      "url": "https://www.nasdaq.com/articles/im-cannabis-corp-enters-licensing-agreement-stickit-technologies-and-acquires-51-space",
       "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:08:35Z",
+      "found_at": "2026-12-18T03:28:34Z",
       "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Suzano S.A. announced and approved multi-year CAPEX estimates for 2026 and 2027.",
+      "prelim_note": "IM Cannabis Corp. is acquiring a 51% stake in Space Defense Innovations and entering a licensing agreement.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "Suzano S.A. announced and approved multi-year CAPEX estimates for 2026 and 2027.",
+      "triage_reason": "IM Cannabis Corp. is acquiring a 51% stake in Space Defense Innovations and entering a licensing agreement.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 70,
+      "materiality_pre_score": 60,
       "rank_factors": {
-        "materiality": 70,
+        "materiality": 60,
         "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 0,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "single_name",
+        "scope_id": "multi_name",
         "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
+        "event_id": "mna",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "capex"
+        "mna"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "Suzano S.A.",
+          "name": "IM Cannabis Corp.",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": null
         }
       ],
-      "size_bucket": "large",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261218-139",
-      "headline": "LG, Seoul Nat'l University to jointly establish physical AI research center",
+      "inbox_id": "INB-20261218-246",
+      "headline": "Talos Energy Inc. Announces Increase in Credit Facility Borrowing Base and Commitments to $1 Billion",
       "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261218003600320",
-      "source_name": "Yonhap News Agency — All News (English)",
+      "url": "https://www.nasdaq.com/articles/talos-energy-inc-announces-increase-credit-facility-borrowing-base-and-commitments-1",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-18T01:51:48Z",
+      "found_at": "2026-12-18T03:18:27Z",
       "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "LG is establishing a new physical AI research center, indicating a strategic investment in R&D capacity.",
+      "prelim_note": "Talos Energy increased its credit facility borrowing base to $1 billion.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 89,
-      "triage_reason": "LG is establishing a new physical AI research center, indicating a strategic investment in R&D capacity.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LG Corp",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-001",
-      "headline": "AT&T pays US$59 million to settle state lawsuits over data breaches",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/att-pays-us59-million-to-settle-state-lawsuits-over-data-breaches",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "AT&T agreed to pay US$59 million to settle state lawsuits regarding data breaches.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "AT&T agreed to pay US$59 million to settle state lawsuits regarding data breaches.",
+      "triage_reason": "Talos Energy increased its credit facility borrowing base to $1 billion.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 55,
+      "materiality_pre_score": 65,
       "rank_factors": {
-        "materiality": 55,
+        "materiality": 65,
         "source_tier": 0,
         "scope": 6,
-        "event": 6,
-        "size": 2,
+        "event": 7,
+        "size": 1,
         "recency": 5,
-        "materiality_label_floor": 15,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mega"
+        "event_id": "debt_credit",
+        "size_bucket": "mid"
       },
       "event_types": [
-        "litigation_enforcement"
+        "debt_credit"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "AT&T",
+          "name": "Talos Energy Inc.",
           "ticker": null,
           "listing_country": "US"
         }
       ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-015",
-      "headline": "Cisco inferno: 10.0-rated firewall flaw already under attack",
-      "headline_en": null,
-      "url": "https://www.theregister.com/patches/2026/12/17/cisco-inferno-100-rated-firewall-flaw-already-under-attack/5317544",
-      "source_name": "The Register",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T23:32:20Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Critical CVSS 10.0 firewall vulnerability in active exploitation requires emergency patching and creates legal and reputational risk for Cisco's security franchise.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Critical CVSS 10.0 firewall vulnerability in active exploitation requires emergency patching and creates legal and reputational risk for Cisco's security franchise.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "cybersecurity",
-        "product"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cisco Systems Inc.",
-          "ticker": "CSCO",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350154,9 +350154,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1574,
-    "news_picked_today": 289,
-    "news_dropped_today": 1258
+    "news_seen_today": 1616,
+    "news_picked_today": 305,
+    "news_dropped_today": 1284
   },
   "book_momentum": {
     "live_count": 8,
