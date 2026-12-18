@@ -1,6 +1,105 @@
 {
-  "generated_at": "2026-12-18T16:28:53Z",
+  "generated_at": "2026-12-18T16:40:25Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261218-690",
+      "headline": "FCA secures court order to shut down Beauforce Corporation Limited",
+      "headline_en": null,
+      "url": "https://www.fca.org.uk/news/news-stories/fca-secures-court-order-shut-down-beauforce-corporation-limited",
+      "source_name": "UK Financial Conduct Authority (FCA) — News",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-18T16:21:11Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "The UK FCA has secured a court order to shut down Beauforce Corporation Limited for unauthorized financial activities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The UK FCA has secured a court order to shut down Beauforce Corporation Limited for unauthorized financial activities.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Beauforce Corporation Limited",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-691",
+      "headline": "SC 13E3/A - Bumble Inc. (0001830043) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1830043/000119312526502585/0001193125-26-502585-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-18T16:16:39Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Bumble Inc. filed amended SC 13E-3 indicating a going-private or take-private transaction.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Bumble Inc. filed amended SC 13E-3 indicating a going-private or take-private transaction.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bumble Inc.",
+          "ticker": "BMBL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261218-631",
       "headline": "25-NSE - MARKETAXESS HOLDINGS INC (0001278021) (Subject)",
@@ -1901,109 +2000,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-406",
-      "headline": "Sun Pharma Surpasses HUL In Market Cap As Shares Surge 5% To Record High After $11.75 Billion Organon Acquisition",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/sun-pharma-surpasses-hul-in-market-cap-as-shares-surge-5-to-record-high-after-1175-billion-organon-acquisition",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T08:21:03Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Sun Pharma shares surged 5% following a massive $11.75 billion acquisition of Organon.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Sun Pharma shares surged 5% following a massive $11.75 billion acquisition of Organon.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sun Pharma",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Organon",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-233",
-      "headline": "Hyundai Motor Group Raises Saemangeum AI Data Center Project Cost to 10 Trillion Won",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284135",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T06:56:06Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Hyundai Motor Group increased the budget for its Saemangeum AI data center project to 10 trillion won.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Hyundai Motor Group increased the budget for its Saemangeum AI data center project to 10 trillion won.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Motor Group",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -305656,76 +305652,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4ba039a627fc",
-      "idea_version": "IDEAV-2a608c498af3bc4f",
-      "idea_version_started_at": "2026-12-17T04:38:33Z",
-      "ticker": "SSNLF",
-      "company": "Samsung Electronics",
-      "exchange": "OTC Markets",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The $133 billion expansion into three 2-nanometer fabs in Texas significantly increases long-term production capacity for advanced semiconductors, positioning the company to capture higher-margin AI and high-performance computing demand.",
-      "why_now": "The investment plan was confirmed on 2026-12-17, marking a major shift in capital expenditure strategy.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b191338b236c"
-      ],
-      "primary_source_event_id": "EVT-b191338b236c",
-      "source_headlines": [
-        "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs"
-      ],
-      "source_headline": "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283977",
-      "source_name": "Business Korea — All English Articles",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T04:41:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T04:38:33Z",
-      "updated_at": "2026-12-17T04:38:33Z",
-      "decay_at": "2026-12-18T16:38:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-5e39d5394ed3",
       "idea_version": "IDEAV-7a5ec13886ce38b1",
       "idea_version_started_at": "2026-12-18T14:57:50Z",
@@ -309152,6 +309078,76 @@
       "surfaced_at": "2026-12-17T01:19:25Z",
       "updated_at": "2026-12-17T01:19:25Z",
       "decay_at": "2026-12-18T09:47:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-4ba039a627fc",
+      "idea_version": "IDEAV-2a608c498af3bc4f",
+      "idea_version_started_at": "2026-12-17T04:38:33Z",
+      "ticker": "SSNLF",
+      "company": "Samsung Electronics",
+      "exchange": "OTC Markets",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The $133 billion expansion into three 2-nanometer fabs in Texas significantly increases long-term production capacity for advanced semiconductors, positioning the company to capture higher-margin AI and high-performance computing demand.",
+      "why_now": "The investment plan was confirmed on 2026-12-17, marking a major shift in capital expenditure strategy.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b191338b236c"
+      ],
+      "primary_source_event_id": "EVT-b191338b236c",
+      "source_headlines": [
+        "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs"
+      ],
+      "source_headline": "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs",
+      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283977",
+      "source_name": "Business Korea — All English Articles",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T04:41:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T04:38:33Z",
+      "updated_at": "2026-12-17T04:38:33Z",
+      "decay_at": "2026-12-18T16:38:37Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -313369,14 +313365,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 560,
+    "total_count": 561,
     "shown_count": 500,
-    "hidden_count": 60,
+    "hidden_count": 61,
     "side_counts": {
       "long": {
-        "total_count": 292,
+        "total_count": 293,
         "shown_count": 250,
-        "hidden_count": 42
+        "hidden_count": 43
       },
       "short": {
         "total_count": 268,
@@ -313400,6 +313396,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4ba039a627fc",
+        "idea_version": "IDEAV-2a608c498af3bc4f",
+        "idea_version_started_at": "2026-12-17T04:38:33Z",
+        "ticker": "SSNLF",
+        "company": "Samsung Electronics",
+        "exchange": "OTC Markets",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The $133 billion expansion into three 2-nanometer fabs in Texas significantly increases long-term production capacity for advanced semiconductors, positioning the company to capture higher-margin AI and high-performance computing demand.",
+        "why_now": "The investment plan was confirmed on 2026-12-17, marking a major shift in capital expenditure strategy.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b191338b236c"
+        ],
+        "primary_source_event_id": "EVT-b191338b236c",
+        "source_headlines": [
+          "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs"
+        ],
+        "source_headline": "Samsung Expands Texas Chip Investment to $133 Billion, Adds Three 2-Nanometer Fabs",
+        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283977",
+        "source_name": "Business Korea — All English Articles",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T04:41:20Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T04:38:33Z",
+        "updated_at": "2026-12-17T04:38:33Z",
+        "decay_at": "2026-12-18T16:38:37Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T16:38:37Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-0e86fc174ccf",
         "idea_version": "IDEAV-ad55e43c4f69dd84",
@@ -345083,81 +345152,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-16820ffedab2",
-        "idea_version": "IDEAV-017339dd4b3f3d7f",
-        "idea_version_started_at": "2026-12-06T00:18:55Z",
-        "ticker": "BANPU",
-        "company": "Banpu Public Company Limited",
-        "exchange": "SET",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Banpu is expanding its renewable energy portfolio by acquiring the Riverina Battery Energy Storage System (BESS) from Federation Asset Management, which adds immediate operational capacity in the Australian market.",
-        "why_now": "The deal was reported on December 5, 2026, as a completed exit for the seller, marking a concrete asset transfer to Banpu.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-504279430b7e"
-        ],
-        "primary_source_event_id": "EVT-504279430b7e",
-        "source_headlines": [
-          "Federation sells Riverina BESS to Banpu, delivers double-digit return"
-        ],
-        "source_headline": "Federation sells Riverina BESS to Banpu, delivers double-digit return",
-        "source_url": "https://www.afr.com/street-talk/federation-sells-riverina-bess-to-banpu-delivers-double-digit-return-20261206-p61ic9?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 90,
-        "newest_source_at": "2026-12-05T23:57:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T00:18:55Z",
-        "updated_at": "2026-12-06T00:18:55Z",
-        "decay_at": "2026-12-07T11:57:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T00:23:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-03014f76e3f0",
         "idea_version": "IDEAV-67e398d58bfba4a8",
         "idea_version_started_at": "2026-12-05T19:52:57Z",
@@ -350611,7 +350605,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3425,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350630,9 +350624,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 120571,
-    "news_picked_today": 1441,
-    "news_dropped_today": 15385
+    "news_seen_today": 121131,
+    "news_picked_today": 1474,
+    "news_dropped_today": 15664
   },
   "book_momentum": {
     "live_count": 8,
