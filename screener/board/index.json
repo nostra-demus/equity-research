@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:54:59Z",
+  "generated_at": "2026-12-18T06:04:34Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-321",
@@ -96,6 +96,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-335",
+      "headline": "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/renesas-buy-digital-thread-solutions-firm-aras-gi-partners-225-bln-stock-drops",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T05:10:48Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Renesas acquiring Aras (digital thread/PLM software) for $2.25 billion, with stock declining on announcement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Renesas acquiring Aras (digital thread/PLM software) for $2.25 billion, with stock declining on announcement.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Renesas",
+          "ticker": "6723",
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1909,55 +1958,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-098",
-      "headline": "Court Confirms Mercer International Inc. Plan of Reorganization Accepted by More Than 99% of Voting Noteholders and Equityholders",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/court-confirms-mercer-international-inc-plan-reorganization-accepted-more-99-voting",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T00:39:43Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Mercer International Inc. received court confirmation for a reorganization plan supported by 99% of stakeholders.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Mercer International Inc. received court confirmation for a reorganization plan supported by 99% of stakeholders.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Mercer International Inc.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350387,9 +350387,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 8069,
-    "news_picked_today": 457,
-    "news_dropped_today": 3049
+    "news_seen_today": 10752,
+    "news_picked_today": 459,
+    "news_dropped_today": 3479
   },
   "book_momentum": {
     "live_count": 8,
