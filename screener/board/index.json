@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T07:25:56Z",
+  "generated_at": "2026-12-18T07:37:10Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-351",
@@ -1812,6 +1812,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-366",
+      "headline": "[JPXI]Unauthorized Access to the Payment Service of J-Quants DataCube",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/corporate/news/news-releases/0060/20261218-01.html",
+      "source_name": "Japan Exchange Group (JPX) — News Release",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-18T07:00:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Japan Exchange Group reported unauthorized access to its J-Quants DataCube payment service.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Japan Exchange Group reported unauthorized access to its J-Quants DataCube payment service.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "cybersecurity",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Japan Exchange Group",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-267",
       "headline": "EVEREST MED (01952): VOLUNTARY ANNOUNCEMENT BUSINESS UPDATES ON THE CLEARANCE OF IND APPLICATION BY U.S. FDA FOR EVM16, AN MRNA-BASED PERSONALIZED NEOANTIGEN IMMUNOTHERAPY",
       "headline_en": null,
@@ -1902,55 +1951,6 @@
           "name": "Jacobio Pharmaceuticals",
           "ticker": "01167",
           "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-165",
-      "headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006606/0001062993-26-006606-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-18T02:28:40Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Saba Capital Management filed an amended 13D, indicating a change in their significant stake in an unnamed issuer.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Saba Capital Management filed an amended 13D, indicating a change in their significant stake in an unnamed issuer.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Saba Capital Management",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "unknown",
@@ -306028,146 +306028,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-34217d5fb6a3",
-      "idea_version": "IDEAV-c182edc1249bf9bf",
-      "idea_version_started_at": "2026-12-17T00:50:00Z",
-      "ticker": "RYTM",
-      "company": "Rhythm Pharmaceuticals",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for 11 billion dollars, offering a direct cash buyout premium for shareholders.",
-      "why_now": "The acquisition agreement was announced on December 16, 2026, creating an immediate merger-arbitrage spread.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-34dbec155bf4"
-      ],
-      "primary_source_event_id": "EVT-34dbec155bf4",
-      "source_headlines": [
-        "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
-      ],
-      "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
-      "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T19:28:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-13T05:26:51Z",
-      "updated_at": "2026-12-17T00:50:00Z",
-      "decay_at": "2026-12-18T07:28:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-3830e5036df7",
-      "idea_version": "IDEAV-42d4fbf05c272f98",
-      "idea_version_started_at": "2026-12-16T20:52:00Z",
-      "ticker": "AZN",
-      "company": "AstraZeneca",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Rhythm Pharmaceuticals for $11 billion provides AstraZeneca with a specialized obesity drug pipeline, diversifying its metabolic portfolio.",
-      "why_now": "The deal was announced today, December 16, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-34dbec155bf4"
-      ],
-      "primary_source_event_id": "EVT-34dbec155bf4",
-      "source_headlines": [
-        "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
-      ],
-      "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
-      "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T19:28:03Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T20:52:00Z",
-      "updated_at": "2026-12-16T20:52:00Z",
-      "decay_at": "2026-12-18T07:28:03Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-969a2817844c",
       "idea_version": "IDEAV-e9ae6d58d8e653cc",
       "idea_version_started_at": "2026-12-18T02:08:12Z",
@@ -310389,6 +310249,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-34217d5fb6a3",
+      "idea_version": "IDEAV-c182edc1249bf9bf",
+      "idea_version_started_at": "2026-12-17T00:50:00Z",
+      "ticker": "RYTM",
+      "company": "Rhythm Pharmaceuticals",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for 11 billion dollars, offering a direct cash buyout premium for shareholders.",
+      "why_now": "The acquisition agreement was announced on December 16, 2026, creating an immediate merger-arbitrage spread.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-34dbec155bf4"
+      ],
+      "primary_source_event_id": "EVT-34dbec155bf4",
+      "source_headlines": [
+        "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
+      ],
+      "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
+      "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T19:28:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-13T05:26:51Z",
+      "updated_at": "2026-12-17T00:50:00Z",
+      "decay_at": "2026-12-18T07:28:03Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-01df123bfa03",
       "idea_version": "IDEAV-c25bdd31f6e631c1",
       "idea_version_started_at": "2026-12-16T20:52:00Z",
@@ -310453,6 +310383,76 @@
       "surfaced_at": "2026-12-16T20:52:00Z",
       "updated_at": "2026-12-16T20:52:00Z",
       "decay_at": "2026-12-18T06:25:16Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-3830e5036df7",
+      "idea_version": "IDEAV-42d4fbf05c272f98",
+      "idea_version_started_at": "2026-12-16T20:52:00Z",
+      "ticker": "AZN",
+      "company": "AstraZeneca",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Rhythm Pharmaceuticals for $11 billion provides AstraZeneca with a specialized obesity drug pipeline, diversifying its metabolic portfolio.",
+      "why_now": "The deal was announced today, December 16, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-34dbec155bf4"
+      ],
+      "primary_source_event_id": "EVT-34dbec155bf4",
+      "source_headlines": [
+        "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
+      ],
+      "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
+      "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T19:28:03Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T20:52:00Z",
+      "updated_at": "2026-12-16T20:52:00Z",
+      "decay_at": "2026-12-18T07:28:03Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -313119,14 +313119,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 544,
+    "total_count": 546,
     "shown_count": 500,
-    "hidden_count": 44,
+    "hidden_count": 46,
     "side_counts": {
       "long": {
-        "total_count": 280,
+        "total_count": 282,
         "shown_count": 250,
-        "hidden_count": 30
+        "hidden_count": 32
       },
       "short": {
         "total_count": 264,
@@ -313150,6 +313150,152 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-34217d5fb6a3",
+        "idea_version": "IDEAV-c182edc1249bf9bf",
+        "idea_version_started_at": "2026-12-17T00:50:00Z",
+        "ticker": "RYTM",
+        "company": "Rhythm Pharmaceuticals",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "AstraZeneca is acquiring Rhythm Pharmaceuticals for 11 billion dollars, offering a direct cash buyout premium for shareholders.",
+        "why_now": "The acquisition agreement was announced on December 16, 2026, creating an immediate merger-arbitrage spread.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-34dbec155bf4"
+        ],
+        "primary_source_event_id": "EVT-34dbec155bf4",
+        "source_headlines": [
+          "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
+        ],
+        "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
+        "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T19:28:03Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-13T05:26:51Z",
+        "updated_at": "2026-12-17T00:50:00Z",
+        "decay_at": "2026-12-18T07:28:03Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T07:28:03Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-3830e5036df7",
+        "idea_version": "IDEAV-42d4fbf05c272f98",
+        "idea_version_started_at": "2026-12-16T20:52:00Z",
+        "ticker": "AZN",
+        "company": "AstraZeneca",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of Rhythm Pharmaceuticals for $11 billion provides AstraZeneca with a specialized obesity drug pipeline, diversifying its metabolic portfolio.",
+        "why_now": "The deal was announced today, December 16, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-34dbec155bf4"
+        ],
+        "primary_source_event_id": "EVT-34dbec155bf4",
+        "source_headlines": [
+          "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal"
+        ],
+        "source_headline": "AstraZeneca Finds Obesity Niche With $11B Rhythm Deal",
+        "source_url": "https://www.bloomberg.com/news/videos/2026-12-16/astrazeneca-finds-obesity-niche-with-11b-rhythm-deal-video",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T19:28:03Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T20:52:00Z",
+        "updated_at": "2026-12-16T20:52:00Z",
+        "decay_at": "2026-12-18T07:28:03Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T07:28:03Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-27778dcc3626",
         "idea_version": "IDEAV-67a31c8c77503b4c",
@@ -345466,154 +345612,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-f73890e94dcd",
-        "idea_version": "IDEAV-57199c26db7e43eb",
-        "idea_version_started_at": "2026-12-05T00:43:46Z",
-        "ticker": "DXYZ",
-        "company": "Destiny Tech100 Inc.",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Saba Capital Management has filed an amended 13D indicating an active stake in Destiny Tech100, which often precedes pressure for corporate governance changes or capital allocation shifts to close the discount to net asset value.",
-        "why_now": "The 13D/A filing was processed on 2026-12-05, signaling immediate activist intent.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "governance_turnaround",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9cd1e97da559",
-          "EVT-3464fb6a066e"
-        ],
-        "primary_source_event_id": "EVT-9cd1e97da559",
-        "source_headlines": [
-          "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
-          "SCHEDULE 13D/A - Destiny Tech100 Inc. (0001843974) (Subject)"
-        ],
-        "source_headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006410/0001062993-26-006410-index.htm",
-        "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-05T00:38:33Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T00:43:46Z",
-        "updated_at": "2026-12-05T00:43:46Z",
-        "decay_at": "2026-12-06T12:38:33Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T00:43:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-2a1a6c5017ca",
-        "idea_version": "IDEAV-2c2b937342cda5cc",
-        "idea_version_started_at": "2026-12-05T00:43:46Z",
-        "ticker": "TCPC",
-        "company": "BlackRock TCP Capital Corp.",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "An amended 13D filing indicates continued activist interest in the BDC, which typically drives management to address valuation discounts or portfolio optimization.",
-        "why_now": "The filing was officially recorded on 2026-12-05.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 72,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "governance_turnaround",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-408154662753"
-        ],
-        "primary_source_event_id": "EVT-408154662753",
-        "source_headlines": [
-          "SCHEDULE 13D/A - BlackRock TCP Capital Corp. (0001370755) (Subject)"
-        ],
-        "source_headline": "SCHEDULE 13D/A - BlackRock TCP Capital Corp. (0001370755) (Subject)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1370755/000106299326006409/0001062993-26-006409-index.htm",
-        "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-        "materiality_max": 94,
-        "newest_source_at": "2026-12-05T00:33:35Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T00:43:46Z",
-        "updated_at": "2026-12-05T00:43:46Z",
-        "decay_at": "2026-12-06T12:33:35Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T00:43:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-8ce0d29dfa32",
         "idea_version": "IDEAV-58a17352734571e7",
         "idea_version_started_at": "2026-12-04T23:43:57Z",
@@ -350360,7 +350358,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3418,
-    "live_count": 71,
+    "live_count": 69,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350379,9 +350377,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 27760,
-    "news_picked_today": 500,
-    "news_dropped_today": 6222
+    "news_seen_today": 32941,
+    "news_picked_today": 503,
+    "news_dropped_today": 6291
   },
   "book_momentum": {
     "live_count": 8,
