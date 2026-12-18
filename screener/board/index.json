@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-12-18T03:32:17Z",
+  "generated_at": "2026-12-18T03:42:24Z",
   "inbox": [
     {
-      "inbox_id": "INB-20261218-205",
-      "headline": "(LEAD) Hyundai Motor Group raises investment in Saemangeum AI data center to 10 tln won",
+      "inbox_id": "INB-20261218-233",
+      "headline": "Hyundai Motor Group Raises Saemangeum AI Data Center Project Cost to 10 Trillion Won",
       "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261218002951320",
-      "source_name": "Yonhap News Agency — All News (English)",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284135",
+      "source_name": "Business Korea — All English Articles",
       "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:55:18Z",
+      "found_at": "2026-12-18T06:56:06Z",
       "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Hyundai Motor Group announced a 10 trillion won investment in an AI data center.",
+      "prelim_note": "Hyundai Motor Group increased the budget for its Saemangeum AI data center project to 10 trillion won.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "Hyundai Motor Group announced a 10 trillion won investment in an AI data center.",
+      "triage_reason": "Hyundai Motor Group increased the budget for its Saemangeum AI data center project to 10 trillion won.",
       "region": "KR",
       "relevance": "material",
-      "materiality_pre_score": 80,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 80,
+        "materiality": 75,
         "source_tier": 0,
         "scope": 6,
         "event": 6,
         "size": 2,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
@@ -46,6 +46,158 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-237",
+      "headline": "Khazna secures $1.33bn financing for UAE data centres",
+      "headline_en": null,
+      "url": "https://www.meed.com/khazna-secures-133bn-financing-for-uae-data-centres",
+      "source_name": "MEED — UAE",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T03:39:58Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Khazna Data Centers secured $1.33 billion in financing for UAE data center expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Khazna Data Centers secured $1.33 billion in financing for UAE data center expansion.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Khazna Data Centers",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-231",
+      "headline": "Black Box bags $140 million data center order; here's what happens to its full-year guidance",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/black-box-share-price-company-bags-data-center-order-what-happens-to-its-full-year-guidance-20056839.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T03:30:38Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Black Box secured a $140 million data center contract, which is a significant revenue-generating event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Black Box secured a $140 million data center contract, which is a significant revenue-generating event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Black Box",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-232",
+      "headline": "Japan’s Renesas to Buy US Software Firm Aras for $2.25 Billion",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-18/japan-s-renesas-to-buy-us-software-firm-aras-for-2-25-billion",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T03:28:14Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Renesas Electronics is acquiring Aras for $2.25 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Renesas Electronics is acquiring Aras for $2.25 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Renesas Electronics",
+          "ticker": null,
+          "listing_country": "JP"
+        },
+        {
+          "name": "Aras",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1413,6 +1565,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-230",
+      "headline": "Godrej Consumer downgraded by JPMorgan, share price target cut on three key concerns",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/godrej-consumer-products-share-price-jpmorgan-downgrades-to-neutral-cuts-target-on-three-key-concerns-explained-20056806.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T03:32:43Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "JPMorgan downgraded Godrej Consumer and cut its price target citing three key concerns.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "JPMorgan downgraded Godrej Consumer and cut its price target citing three key concerns.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "credit_rating_downgrade",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "credit_rating_downgrade"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Godrej Consumer",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-227",
       "headline": "Chinese chipmaker Rayson soars 52% in Hong Kong debut after raising US$129 million",
       "headline_en": null,
@@ -1752,208 +1953,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-142",
-      "headline": "Hyundai Mobis Proceeds With Lamp Business Spinoff Despite 1.6 Trillion Won in Appraisal Claims",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284107",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T04:43:58Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Hyundai Mobis is proceeding with a lamp business spinoff despite facing 1.6 trillion won in appraisal claims.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Hyundai Mobis is proceeding with a lamp business spinoff despite facing 1.6 trillion won in appraisal claims.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "strategic_review",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "strategic_review"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Hyundai Mobis",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-190",
-      "headline": "Cochlear’s longtime CEO to step down after tumultuous year",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/healthcare-and-fitness/dig-howitt-to-step-down-as-cochlear-ceo-after-nine-years-20261218-p61ngy?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:42:11Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The CEO of Cochlear is stepping down, representing a significant leadership change for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "The CEO of Cochlear is stepping down, representing a significant leadership change for the company.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Cochlear",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-194",
-      "headline": "SNDL Inc. Announces Settlement Agreement with AGCO to Resolve Regulatory Matters for 46 Cannabis Retail Stores",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/sndl-inc-announces-settlement-agreement-agco-resolve-regulatory-matters-46-cannabis-retail",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:38:31Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "SNDL Inc. resolved regulatory matters for 46 retail stores, reducing operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "SNDL Inc. resolved regulatory matters for 46 retail stores, reducing operational risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SNDL Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-186",
-      "headline": "Land Rover sues BYD to block rollout of Defender rival in Australia",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/transport/land-rover-sues-byd-to-block-rollout-of-defender-rival-in-australia-20261218-p61nb7?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:37:13Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Land Rover is suing BYD to block a vehicle rollout in Australia.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Land Rover is suing BYD to block a vehicle rollout in Australia.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Land Rover",
-          "ticker": null,
-          "listing_country": "GB"
-        },
-        {
-          "name": "BYD",
-          "ticker": null,
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350153,9 +350152,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1532,
-    "news_picked_today": 279,
-    "news_dropped_today": 1226
+    "news_seen_today": 1574,
+    "news_picked_today": 289,
+    "news_dropped_today": 1258
   },
   "book_momentum": {
     "live_count": 8,
