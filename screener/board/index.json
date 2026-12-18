@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:01:57Z",
+  "generated_at": "2026-12-18T17:07:52Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-690",
@@ -889,6 +889,114 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-726",
+      "headline": "Micron, Samsung make multibillion-dollar US semiconductor investments",
+      "headline_en": null,
+      "url": "https://www.manufacturingdive.com/news/micron-samsung-multibillion-dollar-us-semiconductor-investments/886203/",
+      "source_name": "Manufacturing Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T16:48:13Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Micron and Samsung announced multibillion-dollar semiconductor investments in the US.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Micron and Samsung announced multibillion-dollar semiconductor investments in the US.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Micron",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Samsung",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-727",
+      "headline": "Cannabis and alcohol company Tilray to buy Carlsberg’s Canadian unit for $100-million",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-tilray-to-buy-carlsbergs-canadian-unit-for-100-million/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T16:41:03Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Tilray is acquiring Carlsberg's Canadian unit for $100 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Tilray is acquiring Carlsberg's Canadian unit for $100 million.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tilray Brands",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Carlsberg",
+          "ticker": null,
+          "listing_country": "DK"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1893,115 +2001,6 @@
           "name": "Man Truck & Bus",
           "ticker": null,
           "listing_country": "DE"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-470",
-      "headline": "SEACOR Marine Holdings Inc. Enters into Merger Agreement with Britoil Offshore Services Pte Ltd for $9.50 Per Share in Cash",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/seacor-marine-holdings-inc-enters-merger-agreement-britoil-offshore-services-pte-ltd-950",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T11:29:14Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "SEACOR Marine Holdings entered a definitive merger agreement to acquire Britoil Offshore Services for cash.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SEACOR Marine Holdings entered a definitive merger agreement to acquire Britoil Offshore Services for cash.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SEACOR Marine Holdings Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Britoil Offshore Services Pte Ltd",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-586",
-      "headline": "Volvo Accelerates Overhaul With Sale of Plants to Geely",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-18/volvo-car-to-sell-belgium-china-plants-to-parent-geely",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T11:27:20Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Volvo is selling plants to Geely as part of a major operational overhaul and strategic restructuring.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Volvo is selling plants to Geely as part of a major operational overhaul and strategic restructuring.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Volvo",
-          "ticker": null,
-          "listing_country": "SE"
-        },
-        {
-          "name": "Geely",
-          "ticker": null,
-          "listing_country": "CN"
         }
       ],
       "size_bucket": "large",
@@ -350632,9 +350631,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 122039,
-    "news_picked_today": 1520,
-    "news_dropped_today": 15882
+    "news_seen_today": 122440,
+    "news_picked_today": 1535,
+    "news_dropped_today": 15915
   },
   "book_momentum": {
     "live_count": 8,
