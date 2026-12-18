@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-18T07:05:58Z",
+  "generated_at": "2026-12-18T07:20:09Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261218-351",
+      "headline": "[TSE]Decision on Delisting, etc.:Aitel Co.,Ltd.",
+      "headline_en": null,
+      "url": "https://www.jpx.co.jp/english/news/1021/20261218_18.html",
+      "source_name": "Japan Exchange Group (JPX) — Market News",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-18T06:15:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Aitel Co., Ltd. is facing a delisting decision from the Tokyo Stock Exchange.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aitel Co., Ltd. is facing a delisting decision from the Tokyo Stock Exchange.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aitel Co., Ltd.",
+          "ticker": null,
+          "listing_country": "JP"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261218-336",
       "headline": "PAR: Voluntary Administration Update [price-sensitive]",
@@ -1901,60 +1950,6 @@
           "name": "Downer EDI",
           "ticker": "DOW",
           "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-299",
-      "headline": "Byline Bancorp, Inc. and F.N.B.C. of la grange, Inc. Announce Definitive Merger Agreement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/byline-bancorp-inc-and-fnbc-la-grange-inc-announce-definitive-merger-agreement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T04:18:25Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Byline Bancorp and F.N.B.C. of La Grange have entered into a definitive merger agreement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Byline Bancorp and F.N.B.C. of La Grange have entered into a definitive merger agreement.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Byline Bancorp, Inc.",
-          "ticker": "BY",
-          "listing_country": "US"
-        },
-        {
-          "name": "F.N.B.C. of La Grange, Inc.",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mid",
@@ -306242,76 +306237,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-90b902d53889",
-      "idea_version": "IDEAV-eb23b99ec9a048db",
-      "idea_version_started_at": "2026-12-16T20:52:00Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "A $17 billion chip sale to Anthropic represents a massive, high-margin commercial win that validates Nvidia's dominant position in AI infrastructure.",
-      "why_now": "The deal is reported as nearing finalization as of December 16, 2026.",
-      "conviction": 80,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-3981bf9b095f"
-      ],
-      "primary_source_event_id": "EVT-3981bf9b095f",
-      "source_headlines": [
-        "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal"
-      ],
-      "source_headline": "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal",
-      "source_url": "https://www.ft.com/content/37126882-07b0-4905-be2b-3f07de47f34e?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T19:06:40Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T20:52:00Z",
-      "updated_at": "2026-12-16T20:52:00Z",
-      "decay_at": "2026-12-18T07:06:40Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-969a2817844c",
       "idea_version": "IDEAV-e9ae6d58d8e653cc",
       "idea_version_started_at": "2026-12-18T02:08:12Z",
@@ -310533,6 +310458,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-90b902d53889",
+      "idea_version": "IDEAV-eb23b99ec9a048db",
+      "idea_version_started_at": "2026-12-16T20:52:00Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "A $17 billion chip sale to Anthropic represents a massive, high-margin commercial win that validates Nvidia's dominant position in AI infrastructure.",
+      "why_now": "The deal is reported as nearing finalization as of December 16, 2026.",
+      "conviction": 80,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-3981bf9b095f"
+      ],
+      "primary_source_event_id": "EVT-3981bf9b095f",
+      "source_headlines": [
+        "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal"
+      ],
+      "source_headline": "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal",
+      "source_url": "https://www.ft.com/content/37126882-07b0-4905-be2b-3f07de47f34e?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T19:06:40Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T20:52:00Z",
+      "updated_at": "2026-12-16T20:52:00Z",
+      "decay_at": "2026-12-18T07:06:40Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-02984b43cedf",
       "idea_version": "IDEAV-e2d622d8587af350",
       "idea_version_started_at": "2026-12-16T15:15:27Z",
@@ -313123,14 +313118,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 542,
+    "total_count": 543,
     "shown_count": 500,
-    "hidden_count": 42,
+    "hidden_count": 43,
     "side_counts": {
       "long": {
-        "total_count": 278,
+        "total_count": 279,
         "shown_count": 250,
-        "hidden_count": 28
+        "hidden_count": 29
       },
       "short": {
         "total_count": 264,
@@ -313154,6 +313149,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-90b902d53889",
+        "idea_version": "IDEAV-eb23b99ec9a048db",
+        "idea_version_started_at": "2026-12-16T20:52:00Z",
+        "ticker": "NVDA",
+        "company": "Nvidia",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "A $17 billion chip sale to Anthropic represents a massive, high-margin commercial win that validates Nvidia's dominant position in AI infrastructure.",
+        "why_now": "The deal is reported as nearing finalization as of December 16, 2026.",
+        "conviction": 80,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-3981bf9b095f"
+        ],
+        "primary_source_event_id": "EVT-3981bf9b095f",
+        "source_headlines": [
+          "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal"
+        ],
+        "source_headline": "Nvidia nears $17bn chip sale to Anthropic in Wall Street financing deal",
+        "source_url": "https://www.ft.com/content/37126882-07b0-4905-be2b-3f07de47f34e?syn-25a6b1a6=1",
+        "source_name": "Financial Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T19:06:40Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T20:52:00Z",
+        "updated_at": "2026-12-16T20:52:00Z",
+        "decay_at": "2026-12-18T07:06:40Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T07:06:40Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-7c6921220f81",
         "idea_version": "IDEAV-d8805f37a2c2b024",
@@ -345765,82 +345833,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-af0a003f3df1",
-        "idea_version": "IDEAV-7e33504fc1400a0e",
-        "idea_version_started_at": "2026-12-04T21:24:20Z",
-        "ticker": "INDIGO",
-        "company": "InterGlobe Aviation",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "SpiceJet's forced suspension of operations removes a significant competitor from the Indian domestic aviation market, allowing market leader IndiGo to capture immediate market share and pricing power.",
-        "why_now": "SpiceJet has been ordered to suspend operations effective immediately as of December 4, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "pair_trade",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-42b78a82bd68",
-          "EVT-4edf51bc1d04"
-        ],
-        "primary_source_event_id": "EVT-42b78a82bd68",
-        "source_headlines": [
-          "SpiceJet to voluntarily pause scheduled operations",
-          "SpiceJet Asked To Suspend Operations For A Week Amid Deepening Liquidity Crisis; Operates Only One Scheduled Flight On Friday"
-        ],
-        "source_headline": "SpiceJet to voluntarily pause scheduled operations",
-        "source_url": "https://www.thehindubusinessline.com/news/national/spicejet-asked-to-cease-all-scheduled-operations/article71778213.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-04T16:10:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T21:24:20Z",
-        "updated_at": "2026-12-04T21:24:20Z",
-        "decay_at": "2026-12-06T04:10:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-07T20:35:45Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-6c5a1398ac84",
         "idea_version": "IDEAV-2cbf817aaac5169e",
         "idea_version_started_at": "2026-12-04T19:24:03Z",
@@ -350367,7 +350359,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3418,
-    "live_count": 73,
+    "live_count": 72,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350386,9 +350378,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 22021,
-    "news_picked_today": 479,
-    "news_dropped_today": 5739
+    "news_seen_today": 25920,
+    "news_picked_today": 487,
+    "news_dropped_today": 6115
   },
   "book_momentum": {
     "live_count": 8,
