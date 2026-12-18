@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:39:11Z",
+  "generated_at": "2026-12-18T04:47:19Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-233",
@@ -1090,6 +1090,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-304",
+      "headline": "BOJ raises rates to 1.5%; most hikes in a single year since 1989",
+      "headline_en": null,
+      "url": "https://asia.nikkei.com/economy/bank-of-japan/boj-raises-rates-to-1.5-most-hikes-in-a-single-year-since-1989",
+      "source_name": "Nikkei Asia",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T04:44:38Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "The Bank of Japan raised interest rates to 1.5%, marking a significant shift in monetary policy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The Bank of Japan raised interest rates to 1.5%, marking a significant shift in monetary policy.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-298",
       "headline": "현대모비스, 1.6조원 규모 주식 매수 결정",
       "headline_en": "Hyundai Mobis decides to buy back shares worth 1.6 trillion won",
@@ -1153,49 +1196,6 @@
       "launched_signal_id": null,
       "triage_score": 98,
       "triage_reason": "The Bank of Japan raised its key rate to 1.5%, the third hike this year and the first such move in 37 years.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-202",
-      "headline": "BOJ raises rates to 1.5%, most hikes in a single year since 1989",
-      "headline_en": null,
-      "url": "https://asia.nikkei.com/economy/bank-of-japan/boj-raises-rates-to-1.5-most-hikes-in-a-single-year-since-1989",
-      "source_name": "Nikkei Asia",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:04:38Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The Bank of Japan raised interest rates to 1.5%, representing a significant shift in monetary policy.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The Bank of Japan raised interest rates to 1.5%, representing a significant shift in monetary policy.",
       "region": "JP",
       "relevance": "material",
       "materiality_pre_score": 85,
@@ -1618,6 +1618,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-299",
+      "headline": "Byline Bancorp, Inc. and F.N.B.C. of la grange, Inc. Announce Definitive Merger Agreement",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/byline-bancorp-inc-and-fnbc-la-grange-inc-announce-definitive-merger-agreement",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T04:18:25Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Byline Bancorp and F.N.B.C. of La Grange have entered into a definitive merger agreement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Byline Bancorp and F.N.B.C. of La Grange have entered into a definitive merger agreement.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Byline Bancorp, Inc.",
+          "ticker": "BY",
+          "listing_country": "US"
+        },
+        {
+          "name": "F.N.B.C. of La Grange, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-225",
       "headline": "US markets today: Micron shares tumble 6% after sales outlook disappoints despite AI boom; what investors need to know",
       "headline_en": null,
@@ -1903,49 +1957,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-255",
-      "headline": "BOJ Raises Rates, Capping 2026 With Most Hikes Since 1989",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-18/boj-raises-rates-ending-2026-with-third-hike-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:57:30Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The Bank of Japan raised interest rates, marking the most hikes since 1989.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "The Bank of Japan raised interest rates, marking the most hikes since 1989.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350158,9 +350169,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2188,
-    "news_picked_today": 384,
-    "news_dropped_today": 1729
+    "news_seen_today": 2230,
+    "news_picked_today": 397,
+    "news_dropped_today": 1758
   },
   "book_momentum": {
     "live_count": 8,
