@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:34:29Z",
+  "generated_at": "2026-12-18T20:45:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-780",
@@ -988,6 +988,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-808",
+      "headline": "Nvidia-Skandal: USA verhängen Sanktionen gegen Dutzende Firmen",
+      "headline_en": "Nvidia scandal: USA imposes sanctions on dozens of companies",
+      "url": "https://www.handelsblatt.com/politik/international/nvidia-skandal-usa-verhaengen-sanktionen-gegen-dutzende-firmen/100279086.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T19:56:18Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "The US has imposed sanctions on dozens of companies related to Nvidia, creating significant operational and compliance risk for the semiconductor sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The US has imposed sanctions on dozens of companies related to Nvidia, creating significant operational and compliance risk for the semiconductor sector.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-796",
       "headline": "Here Group Q1 Loss Widens On Lower Revenue",
       "headline_en": null,
@@ -1943,56 +1993,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-678",
-      "headline": "Oracle Will Refund $13.3 Billion in Customer Prepayments After Canceling Contracts Over New U.S. AI Chip Export Rules",
-      "headline_en": null,
-      "url": "https://247wallst.com/investing/2026/12/18/oracle-will-refund-13-3-billion-in-customer-prepayments-after-canceling-contracts-over-new-u-s-ai-chip-export-rules/",
-      "source_name": "24/7 Wall St.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T14:57:27Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Oracle will refund $13.3 billion in customer prepayments due to contract cancellations linked to AI chip export rules.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Oracle will refund $13.3 billion in customer prepayments due to contract cancellations linked to AI chip export rules.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Oracle",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350691,9 +350691,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 128700,
-    "news_picked_today": 1835,
-    "news_dropped_today": 18688
+    "news_seen_today": 128884,
+    "news_picked_today": 1850,
+    "news_dropped_today": 18857
   },
   "book_momentum": {
     "live_count": 8,
