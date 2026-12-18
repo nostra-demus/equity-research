@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T10:11:17Z",
+  "generated_at": "2026-12-18T10:22:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-387",
@@ -1489,6 +1489,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-415",
+      "headline": "Block Agrees to $964 Million Penalty Over Anti-Money Laundering Failures",
+      "headline_en": null,
+      "url": "https://www.benzinga.com/trading-ideas/movers/26/12/64283003/block-agrees-to-964-million-penalty-over-anti-money-laundering-failures",
+      "source_name": "Benzinga",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T09:57:41Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Block agreed to a $964 million regulatory penalty for anti-money-laundering compliance failures—a quantified enforcement action affecting capital structure and credibility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Block agreed to a $964 million regulatory penalty for anti-money-laundering compliance failures—a quantified enforcement action affecting capital structure and credibility.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 76,
+      "rank_factors": {
+        "materiality": 76,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Block, Inc.",
+          "ticker": "SQ",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-179",
       "headline": "Micron beats earnings estimates, but shares slide 7%: Why stock is falling — 3 reasons investors are turning cautious",
       "headline_en": null,
@@ -1911,55 +1960,6 @@
       "companies": [
         {
           "name": "CAM",
-          "ticker": null,
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-348",
-      "headline": "MAQ: Successful completion of debt capacity to $950m",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MAQ?key=2924-03176561-2A1717837",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-18T05:53:18Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Company successfully secured a debt capacity of $950m.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Company successfully secured a debt capacity of $950m.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "MAQ",
           "ticker": null,
           "listing_country": "AU"
         }
@@ -305898,76 +305898,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-8e38ef15bf4e",
-      "idea_version": "IDEAV-97641e63c4396ca3",
-      "idea_version_started_at": "2026-12-17T01:43:01Z",
-      "ticker": "RTX",
-      "company": "RTX Corporation",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company secured a $2.7 billion contract for NATO Patriot interceptors, providing a significant, multi-year revenue tailwind for its defense segment.",
-      "why_now": "The contract award was announced on December 16, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7aa0702ec502"
-      ],
-      "primary_source_event_id": "EVT-7aa0702ec502",
-      "source_headlines": [
-        "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors"
-      ],
-      "source_headline": "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors",
-      "source_url": "https://www.defensedaily.com/rtx-and-mbda-joint-venture-win-2-7-billion-for-nato-patriot-interceptors/international/",
-      "source_name": "Defense Daily",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T22:15:31Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T01:43:01Z",
-      "updated_at": "2026-12-17T01:43:01Z",
-      "decay_at": "2026-12-18T10:15:31Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-969a2817844c",
       "idea_version": "IDEAV-e9ae6d58d8e653cc",
       "idea_version_started_at": "2026-12-18T02:08:12Z",
@@ -310118,6 +310048,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-8e38ef15bf4e",
+      "idea_version": "IDEAV-97641e63c4396ca3",
+      "idea_version_started_at": "2026-12-17T01:43:01Z",
+      "ticker": "RTX",
+      "company": "RTX Corporation",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company secured a $2.7 billion contract for NATO Patriot interceptors, providing a significant, multi-year revenue tailwind for its defense segment.",
+      "why_now": "The contract award was announced on December 16, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7aa0702ec502"
+      ],
+      "primary_source_event_id": "EVT-7aa0702ec502",
+      "source_headlines": [
+        "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors"
+      ],
+      "source_headline": "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors",
+      "source_url": "https://www.defensedaily.com/rtx-and-mbda-joint-venture-win-2-7-billion-for-nato-patriot-interceptors/international/",
+      "source_name": "Defense Daily",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T22:15:31Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T01:43:01Z",
+      "updated_at": "2026-12-17T01:43:01Z",
+      "decay_at": "2026-12-18T10:15:31Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-e6dabc8c5f11",
       "idea_version": "IDEAV-ad04fe9409ff31a4",
       "idea_version_started_at": "2026-12-17T01:19:25Z",
@@ -313130,14 +313130,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 548,
+    "total_count": 549,
     "shown_count": 500,
-    "hidden_count": 48,
+    "hidden_count": 49,
     "side_counts": {
       "long": {
-        "total_count": 283,
+        "total_count": 284,
         "shown_count": 250,
-        "hidden_count": 33
+        "hidden_count": 34
       },
       "short": {
         "total_count": 265,
@@ -313161,6 +313161,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-8e38ef15bf4e",
+        "idea_version": "IDEAV-97641e63c4396ca3",
+        "idea_version_started_at": "2026-12-17T01:43:01Z",
+        "ticker": "RTX",
+        "company": "RTX Corporation",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company secured a $2.7 billion contract for NATO Patriot interceptors, providing a significant, multi-year revenue tailwind for its defense segment.",
+        "why_now": "The contract award was announced on December 16, 2026.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7aa0702ec502"
+        ],
+        "primary_source_event_id": "EVT-7aa0702ec502",
+        "source_headlines": [
+          "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors"
+        ],
+        "source_headline": "RTX And MBDA Joint Venture Win $2.7 Billion For NATO Patriot Interceptors",
+        "source_url": "https://www.defensedaily.com/rtx-and-mbda-joint-venture-win-2-7-billion-for-nato-patriot-interceptors/international/",
+        "source_name": "Defense Daily",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T22:15:31Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T01:43:01Z",
+        "updated_at": "2026-12-17T01:43:01Z",
+        "decay_at": "2026-12-18T10:15:31Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T10:15:31Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4b7517872828",
         "idea_version": "IDEAV-fa3675cfb706fbc1",
@@ -345069,78 +345142,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c06eab7f53a2",
-        "idea_version": "IDEAV-c53f0a839fa6b35e",
-        "idea_version_started_at": "2026-12-05T02:54:16Z",
-        "ticker": "CLBT",
-        "company": "Cellebrite DI Ltd.",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A new Schedule 13D filing indicates a significant stake acquisition or activist intent by a major shareholder, which often precedes demands for capital returns or strategic changes.",
-        "why_now": "The 13D filing was made public on December 5, 2026.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 72,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9c60b2e648c0"
-        ],
-        "primary_source_event_id": "EVT-9c60b2e648c0",
-        "source_headlines": [
-          "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)"
-        ],
-        "source_headline": "SCHEDULE 13D - Cellebrite DI Ltd. (0001854587) (Subject)",
-        "source_url": "https://www.sec.gov/Archives/edgar/data/1854587/000091957426008372/0000919574-26-008372-index.htm",
-        "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-        "materiality_max": 96,
-        "newest_source_at": "2026-12-05T01:31:17Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T02:54:16Z",
-        "updated_at": "2026-12-05T02:54:16Z",
-        "decay_at": "2026-12-06T13:31:17Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T01:44:09Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-a48ac49c07e7",
         "idea_version": "IDEAV-2ee895dd4a105745",
         "idea_version_started_at": "2026-12-05T02:54:16Z",
@@ -350371,7 +350372,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3418,
-    "live_count": 67,
+    "live_count": 66,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350390,9 +350391,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 60662,
-    "news_picked_today": 681,
-    "news_dropped_today": 9321
+    "news_seen_today": 62300,
+    "news_picked_today": 688,
+    "news_dropped_today": 9506
   },
   "book_momentum": {
     "live_count": 8,
