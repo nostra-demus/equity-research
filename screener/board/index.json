@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:54:12Z",
+  "generated_at": "2026-12-18T21:03:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-780",
@@ -934,6 +934,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-813",
+      "headline": "Qualcomm To Cut Jobs Amid Lower Smartphone Chip Sales",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/qualcomm-cut-jobs-amid-lower-smartphone-chip-sales",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T20:06:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Qualcomm is cutting jobs due to declining smartphone chip sales, indicating operational headwinds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Qualcomm is cutting jobs due to declining smartphone chip sales, indicating operational headwinds.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Qualcomm",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1944,55 +1993,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-676",
-      "headline": "ICZOOM Group Inc. Reports Net Loss of $11,617,759 for Six Months Ended December 31, 2025 Following Deconsolidation of Subsidiaries",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/iczoom-group-inc-reports-net-loss-11617759-six-months-ended-december-31-2025-following",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T14:58:43Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "ICZOOM reported a net loss of $11,617,759 for the six-month period.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "ICZOOM reported a net loss of $11,617,759 for the six-month period.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 4,
-        "materiality_label_floor": 5,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "ICZOOM Group Inc.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308058,78 +308058,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-82ec6da1c95f",
-      "idea_version": "IDEAV-a115e973cdf90efc",
-      "idea_version_started_at": "2026-12-17T11:49:08Z",
-      "ticker": "POLICYBZR",
-      "company": "PB Fintech",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is committing $1 billion in capex to scale its hospital bed capacity to 1,000 units by March 2027, signaling a major pivot into capital-intensive healthcare infrastructure.",
-      "why_now": "The strategic capex plan was announced on 2026-12-17 with a clear delivery window of March 2027.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-bafc94b46e86"
-      ],
-      "primary_source_event_id": "EVT-bafc94b46e86",
-      "source_headlines": [
-        "PB Health targets 1,000 hospital beds by March 2027, plans $1 billion investment"
-      ],
-      "source_headline": "PB Health targets 1,000 hospital beds by March 2027, plans $1 billion investment",
-      "source_url": "https://www.cnbctv18.com/business/companies/pb-health-expansion-1000-beds-billion-dollar-investment-plan-pb-fintech-alpha-article-20056306.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T08:56:21Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T11:49:08Z",
-      "updated_at": "2026-12-17T11:49:08Z",
-      "decay_at": "2026-12-18T20:56:21Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e056ccb631e0",
       "idea_version": "IDEAV-a047e228352d191f",
       "idea_version_started_at": "2026-12-18T13:21:09Z",
@@ -310824,6 +310752,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-82ec6da1c95f",
+      "idea_version": "IDEAV-a115e973cdf90efc",
+      "idea_version_started_at": "2026-12-17T11:49:08Z",
+      "ticker": "POLICYBZR",
+      "company": "PB Fintech",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is committing $1 billion in capex to scale its hospital bed capacity to 1,000 units by March 2027, signaling a major pivot into capital-intensive healthcare infrastructure.",
+      "why_now": "The strategic capex plan was announced on 2026-12-17 with a clear delivery window of March 2027.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-bafc94b46e86"
+      ],
+      "primary_source_event_id": "EVT-bafc94b46e86",
+      "source_headlines": [
+        "PB Health targets 1,000 hospital beds by March 2027, plans $1 billion investment"
+      ],
+      "source_headline": "PB Health targets 1,000 hospital beds by March 2027, plans $1 billion investment",
+      "source_url": "https://www.cnbctv18.com/business/companies/pb-health-expansion-1000-beds-billion-dollar-investment-plan-pb-fintech-alpha-article-20056306.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T08:56:21Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T11:49:08Z",
+      "updated_at": "2026-12-17T11:49:08Z",
+      "decay_at": "2026-12-18T20:56:21Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0f7624a20f1c",
       "idea_version": "IDEAV-27ba42765c3fde20",
       "idea_version_started_at": "2026-12-17T10:25:07Z",
@@ -313426,14 +313426,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 500,
-    "hidden_count": 58,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
-        "total_count": 291,
+        "total_count": 292,
         "shown_count": 250,
-        "hidden_count": 41
+        "hidden_count": 42
       },
       "short": {
         "total_count": 267,
@@ -313457,6 +313457,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-82ec6da1c95f",
+        "idea_version": "IDEAV-a115e973cdf90efc",
+        "idea_version_started_at": "2026-12-17T11:49:08Z",
+        "ticker": "POLICYBZR",
+        "company": "PB Fintech",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is committing $1 billion in capex to scale its hospital bed capacity to 1,000 units by March 2027, signaling a major pivot into capital-intensive healthcare infrastructure.",
+        "why_now": "The strategic capex plan was announced on 2026-12-17 with a clear delivery window of March 2027.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-bafc94b46e86"
+        ],
+        "primary_source_event_id": "EVT-bafc94b46e86",
+        "source_headlines": [
+          "PB Health targets 1,000 hospital beds by March 2027, plans $1 billion investment"
+        ],
+        "source_headline": "PB Health targets 1,000 hospital beds by March 2027, plans $1 billion investment",
+        "source_url": "https://www.cnbctv18.com/business/companies/pb-health-expansion-1000-beds-billion-dollar-investment-plan-pb-fintech-alpha-article-20056306.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T08:56:21Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T11:49:08Z",
+        "updated_at": "2026-12-17T11:49:08Z",
+        "decay_at": "2026-12-18T20:56:21Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T20:56:21Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-43de7f372b3f",
         "idea_version": "IDEAV-329efe78de61b7e5",
@@ -344548,81 +344623,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-3495b6682569",
-        "idea_version": "IDEAV-1a1fe1bedb19026e",
-        "idea_version_started_at": "2026-12-06T04:17:44Z",
-        "ticker": "ADANIPORTS",
-        "company": "Adani Ports and Special Economic Zone",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of Karanja Terminal and the planned ₹2,000 crore investment will expand the company's port capacity and market share in the high-growth logistics sector.",
-        "why_now": "The acquisition was officially completed and announced on 2026-12-06, signaling immediate capital deployment.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-37a33610c956"
-        ],
-        "primary_source_event_id": "EVT-37a33610c956",
-        "source_headlines": [
-          "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment"
-        ],
-        "source_headline": "Adani Ports completes acquisition of Karanja Terminal for ₹682 crore, plans ₹2,000 crore investment",
-        "source_url": "https://www.cnbctv18.com/market/adani-ports-completes-acquisition-of-karanja-terminal-plans-rs-2000-crore-investment-20048984.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T04:08:54Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T04:17:44Z",
-        "updated_at": "2026-12-06T04:17:44Z",
-        "decay_at": "2026-12-07T16:08:54Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T04:22:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-279942e1dba3",
         "idea_version": "IDEAV-40376d9a2d0f1b14",
         "idea_version_started_at": "2026-12-06T04:02:28Z",
@@ -350672,7 +350672,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3430,
-    "live_count": 61,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350691,9 +350691,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 129135,
-    "news_picked_today": 1857,
-    "news_dropped_today": 18994
+    "news_seen_today": 129386,
+    "news_picked_today": 1870,
+    "news_dropped_today": 19053
   },
   "book_momentum": {
     "live_count": 8,
