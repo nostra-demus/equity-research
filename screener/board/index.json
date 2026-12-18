@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:24:32Z",
+  "generated_at": "2026-12-18T04:28:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-233",
@@ -1767,6 +1767,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-287",
+      "headline": "BOJ raises rates to 30-year high, third hike this year: Why Japan is struggling to control inflation",
+      "headline_en": null,
+      "url": "https://www.livemint.com/economy/boj-raises-rates-to-30-year-high-third-hike-this-year-why-japan-is-struggling-to-control-inflation-11797565505221.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T04:20:43Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "The Bank of Japan raised interest rates to a 30-year high, signaling a significant shift in monetary policy for the world's fourth-largest economy.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The Bank of Japan raised interest rates to a 30-year high, signaling a significant shift in monetary policy for the world's fourth-largest economy.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-276",
       "headline": "Nothing: British smartphone maker misses accounts deadline for second year running",
       "headline_en": null,
@@ -1897,60 +1940,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-122",
-      "headline": "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/nextdecade-corporation-and-totalenergies-announce-strategic-train-6-and-rg2-framework",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T01:19:55Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "NextDecade and TotalEnergies announced a framework agreement for Train 6 and RG2, signaling major project expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "NextDecade and TotalEnergies announced a framework agreement for Train 6 and RG2, signaling major project expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "NextDecade Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "TotalEnergies",
-          "ticker": null,
-          "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350012,9 +350001,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2103,
-    "news_picked_today": 356,
-    "news_dropped_today": 1672
+    "news_seen_today": 2146,
+    "news_picked_today": 372,
+    "news_dropped_today": 1699
   },
   "book_momentum": {
     "live_count": 8,
