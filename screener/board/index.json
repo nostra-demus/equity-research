@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:19:28Z",
+  "generated_at": "2026-12-18T04:23:56Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-233",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-285",
+      "headline": "National Fertilizers shares gain 12% on board nod for new ₹10,382 crore urea manufacturing unit in Punjab",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/national-fertilizers-share-price-board-approves-10382-crore-brownfield-urea-producing-unit-nangal-demand-kashmir-himachal-capacity-augmentation-20056772.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T04:09:13Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "National Fertilizers announced a major ₹10,382 crore urea manufacturing unit investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "National Fertilizers announced a major ₹10,382 crore urea manufacturing unit investment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "National Fertilizers",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1569,6 +1618,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-286",
+      "headline": "Sembcorp shares jump 2% on Micron power deal, $2.5b Senoko expansion",
+      "headline_en": null,
+      "url": "https://www.straitstimes.com/business/companies-markets/sembcorp-shares-jump-2-on-micron-power-deal-2-5b-senoko-expansion",
+      "source_name": "The Straits Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T04:10:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Sembcorp announced a $2.5 billion expansion project and a new power deal with Micron.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Sembcorp announced a $2.5 billion expansion project and a new power deal with Micron.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sembcorp",
+          "ticker": null,
+          "listing_country": "SG"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-098",
       "headline": "Court Confirms Mercer International Inc. Plan of Reorganization Accepted by More Than 99% of Voting Noteholders and Equityholders",
       "headline_en": null,
@@ -1849,104 +1948,6 @@
           "name": "TotalEnergies",
           "ticker": null,
           "listing_country": "FR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-226",
-      "headline": "Netflix secures FIFA World Cup 2030 and 2034 rights in nearly $4 billion deal",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/news/sports/netflix-secures-fifa-world-cup-2030-and-2034-rights-in-nearly-4-billion-deal/article71829710.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:19:59Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Netflix secured FIFA World Cup broadcasting rights in a deal valued at nearly $4 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Netflix secured FIFA World Cup broadcasting rights in a deal valued at nearly $4 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Netflix",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-176",
-      "headline": "Adani Group in talks with IndiGo co-founder Gangwal over airline venture, sources say",
-      "headline_en": null,
-      "url": "https://www.deccanherald.com/business/adani-group-in-talks-with-indigo-co-founder-gangwal-over-airline-venture-sources-say-4258846",
-      "source_name": "Deccan Herald",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:12:56Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Adani Group is reportedly in talks with IndiGo co-founder Rakesh Gangwal to launch a new airline venture.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Adani Group is reportedly in talks with IndiGo co-founder Rakesh Gangwal to launch a new airline venture.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Group",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -350011,9 +350012,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2048,
-    "news_picked_today": 340,
-    "news_dropped_today": 1633
+    "news_seen_today": 2103,
+    "news_picked_today": 356,
+    "news_dropped_today": 1672
   },
   "book_momentum": {
     "live_count": 8,
