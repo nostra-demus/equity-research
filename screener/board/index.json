@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T06:25:47Z",
+  "generated_at": "2026-12-18T06:41:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-336",
@@ -1571,6 +1571,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-348",
+      "headline": "MAQ: Successful completion of debt capacity to $950m",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MAQ?key=2924-03176561-2A1717837",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-18T05:53:18Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Company successfully secured a debt capacity of $950m.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Company successfully secured a debt capacity of $950m.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MAQ",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-334",
       "headline": "US set to wall off market from Chinese cars as analysts warn of pitfalls",
       "headline_en": null,
@@ -1909,55 +1958,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-225",
-      "headline": "US markets today: Micron shares tumble 6% after sales outlook disappoints despite AI boom; what investors need to know",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/us-markets-today-micron-shares-tumble-6-after-sales-outlook-disappoints-despite-ai-boom-what-investors-need-to-know-11797562041556.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:19:45Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Micron shares fell 6% following a disappointing sales outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "Micron shares fell 6% following a disappointing sales outlook.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -306102,76 +306102,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-e6dabc8c5f11",
-      "idea_version": "IDEAV-ad04fe9409ff31a4",
-      "idea_version_started_at": "2026-12-17T01:19:25Z",
-      "ticker": "PBA",
-      "company": "Pembina Pipeline Corporation",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Pembina detailed a $13 billion pipeline and infrastructure development project pipeline aimed at long-term volume and fee growth.",
-      "why_now": "Details of the $13-billion development plan were disclosed on December 16, 2026.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f1e306fe13e0"
-      ],
-      "primary_source_event_id": "EVT-f1e306fe13e0",
-      "source_headlines": [
-        "Pembina details $13-billion in development projects"
-      ],
-      "source_headline": "Pembina details $13-billion in development projects",
-      "source_url": "https://www.theglobeandmail.com/business/article-pembina-details-13-billion-in-development-projects/",
-      "source_name": "The Globe and Mail",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T18:26:08Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T01:19:25Z",
-      "updated_at": "2026-12-17T01:19:25Z",
-      "decay_at": "2026-12-18T06:26:08Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-34217d5fb6a3",
       "idea_version": "IDEAV-c182edc1249bf9bf",
       "idea_version_started_at": "2026-12-17T00:50:00Z",
@@ -308530,78 +308460,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0b64a2ce2686",
-      "idea_version": "IDEAV-7196c6ae0676d033",
-      "idea_version_started_at": "2026-12-17T00:50:00Z",
-      "ticker": "IMB",
-      "company": "Imperial Brands",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Altria and Japan Tobacco have submitted a sweetened 29 billion pound takeover bid for Imperial Brands, providing a buyout floor for the stock.",
-      "why_now": "The sweetened acquisition proposal was submitted on December 16, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b8577149b8e4"
-      ],
-      "primary_source_event_id": "EVT-b8577149b8e4",
-      "source_headlines": [
-        "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid"
-      ],
-      "source_headline": "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid",
-      "source_url": "https://www.cityam.com/marlboro-maker-altria-and-japan-tobacco-29bn-imperial-bid/",
-      "source_name": "City A.M.",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T18:25:59Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T20:19:26Z",
-      "updated_at": "2026-12-17T00:50:00Z",
-      "decay_at": "2026-12-18T06:25:59Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ce80b338414",
       "idea_version": "IDEAV-19d8532c5559d48f",
       "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -310677,6 +310535,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-e6dabc8c5f11",
+      "idea_version": "IDEAV-ad04fe9409ff31a4",
+      "idea_version_started_at": "2026-12-17T01:19:25Z",
+      "ticker": "PBA",
+      "company": "Pembina Pipeline Corporation",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Pembina detailed a $13 billion pipeline and infrastructure development project pipeline aimed at long-term volume and fee growth.",
+      "why_now": "Details of the $13-billion development plan were disclosed on December 16, 2026.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f1e306fe13e0"
+      ],
+      "primary_source_event_id": "EVT-f1e306fe13e0",
+      "source_headlines": [
+        "Pembina details $13-billion in development projects"
+      ],
+      "source_headline": "Pembina details $13-billion in development projects",
+      "source_url": "https://www.theglobeandmail.com/business/article-pembina-details-13-billion-in-development-projects/",
+      "source_name": "The Globe and Mail",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T18:26:08Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T01:19:25Z",
+      "updated_at": "2026-12-17T01:19:25Z",
+      "decay_at": "2026-12-18T06:26:08Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-01df123bfa03",
       "idea_version": "IDEAV-c25bdd31f6e631c1",
       "idea_version_started_at": "2026-12-16T20:52:00Z",
@@ -311513,6 +311441,78 @@
       "surfaced_at": "2026-12-15T02:56:57Z",
       "updated_at": "2026-12-16T15:15:27Z",
       "decay_at": "2026-12-18T00:12:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-0b64a2ce2686",
+      "idea_version": "IDEAV-7196c6ae0676d033",
+      "idea_version_started_at": "2026-12-17T00:50:00Z",
+      "ticker": "IMB",
+      "company": "Imperial Brands",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Altria and Japan Tobacco have submitted a sweetened 29 billion pound takeover bid for Imperial Brands, providing a buyout floor for the stock.",
+      "why_now": "The sweetened acquisition proposal was submitted on December 16, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b8577149b8e4"
+      ],
+      "primary_source_event_id": "EVT-b8577149b8e4",
+      "source_headlines": [
+        "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid"
+      ],
+      "source_headline": "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid",
+      "source_url": "https://www.cityam.com/marlboro-maker-altria-and-japan-tobacco-29bn-imperial-bid/",
+      "source_name": "City A.M.",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T18:25:59Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T20:19:26Z",
+      "updated_at": "2026-12-17T00:50:00Z",
+      "decay_at": "2026-12-18T06:25:59Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -313123,14 +313123,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 538,
+    "total_count": 540,
     "shown_count": 500,
-    "hidden_count": 38,
+    "hidden_count": 40,
     "side_counts": {
       "long": {
-        "total_count": 275,
+        "total_count": 277,
         "shown_count": 250,
-        "hidden_count": 25
+        "hidden_count": 27
       },
       "short": {
         "total_count": 263,
@@ -313154,6 +313154,154 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-e6dabc8c5f11",
+        "idea_version": "IDEAV-ad04fe9409ff31a4",
+        "idea_version_started_at": "2026-12-17T01:19:25Z",
+        "ticker": "PBA",
+        "company": "Pembina Pipeline Corporation",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Pembina detailed a $13 billion pipeline and infrastructure development project pipeline aimed at long-term volume and fee growth.",
+        "why_now": "Details of the $13-billion development plan were disclosed on December 16, 2026.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f1e306fe13e0"
+        ],
+        "primary_source_event_id": "EVT-f1e306fe13e0",
+        "source_headlines": [
+          "Pembina details $13-billion in development projects"
+        ],
+        "source_headline": "Pembina details $13-billion in development projects",
+        "source_url": "https://www.theglobeandmail.com/business/article-pembina-details-13-billion-in-development-projects/",
+        "source_name": "The Globe and Mail",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T18:26:08Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T01:19:25Z",
+        "updated_at": "2026-12-17T01:19:25Z",
+        "decay_at": "2026-12-18T06:26:08Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T06:26:08Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-0b64a2ce2686",
+        "idea_version": "IDEAV-7196c6ae0676d033",
+        "idea_version_started_at": "2026-12-17T00:50:00Z",
+        "ticker": "IMB",
+        "company": "Imperial Brands",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Altria and Japan Tobacco have submitted a sweetened 29 billion pound takeover bid for Imperial Brands, providing a buyout floor for the stock.",
+        "why_now": "The sweetened acquisition proposal was submitted on December 16, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b8577149b8e4"
+        ],
+        "primary_source_event_id": "EVT-b8577149b8e4",
+        "source_headlines": [
+          "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid"
+        ],
+        "source_headline": "Marlboro-maker Altria and Japan Tobacco submit sweetened £29bn Imperial bid",
+        "source_url": "https://www.cityam.com/marlboro-maker-altria-and-japan-tobacco-29bn-imperial-bid/",
+        "source_name": "City A.M.",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T18:25:59Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T20:19:26Z",
+        "updated_at": "2026-12-17T00:50:00Z",
+        "decay_at": "2026-12-18T06:25:59Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T06:25:59Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-01df123bfa03",
         "idea_version": "IDEAV-c25bdd31f6e631c1",
@@ -345693,81 +345841,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-7ae4c59b461f",
-        "idea_version": "IDEAV-a073c5884fd017ee",
-        "idea_version_started_at": "2026-12-04T17:34:24Z",
-        "ticker": "01521",
-        "company": "Frontage Holdings",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The fulfillment of a pre-condition for the privatization scheme of arrangement confirms the path to delisting at the offer price.",
-        "why_now": "The joint announcement confirming the pre-condition fulfillment was filed on December 4, 2026.",
-        "conviction": 80,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-58ca6785eb6a"
-        ],
-        "primary_source_event_id": "EVT-58ca6785eb6a",
-        "source_headlines": [
-          "FRONTAGE (01521): JOINT ANNOUNCEMENT FULFILMENT OF A PRE-CONDITION OF THE PRE-CONDITIONAL PROPOSAL FOR THE PRIVATIZATION OF FRONTAGE HOLDINGS CORPORATION BY THE OFFEROR BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT"
-        ],
-        "source_headline": "FRONTAGE (01521): JOINT ANNOUNCEMENT FULFILMENT OF A PRE-CONDITION OF THE PRE-CONDITIONAL PROPOSAL FOR THE PRIVATIZATION OF FRONTAGE HOLDINGS CORPORATION BY THE OFFEROR BY WAY OF A SCHEME OF ARRANGEMENT UNDER SECTION 86 OF THE COMPANIES ACT",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1204/2026120401858.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-04T10:48:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T17:34:24Z",
-        "updated_at": "2026-12-04T17:34:24Z",
-        "decay_at": "2026-12-05T22:48:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-07T10:48:11Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-52fef4928a87",
         "idea_version": "IDEAV-1489b8fda8674958",
         "idea_version_started_at": "2026-12-04T17:34:24Z",
@@ -345839,79 +345912,6 @@
         "feedback": null,
         "stale": true,
         "archived_at": "2026-12-07T08:32:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-898406435685",
-        "idea_version": "IDEAV-3ab0e276f557e48f",
-        "idea_version_started_at": "2026-12-04T14:54:51Z",
-        "ticker": "IDCC",
-        "company": "InterDigital",
-        "exchange": "NASDAQ",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company is increasing its share buyback authorization to $300 million and declaring a $0.75 dividend, signaling strong cash flow confidence and direct return of capital to shareholders.",
-        "why_now": "The announcement was made on 2026-12-04, providing an immediate catalyst for capital return.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-2ce76778096c"
-        ],
-        "primary_source_event_id": "EVT-2ce76778096c",
-        "source_headlines": [
-          "InterDigital Raises Share Buyback Authorization To $300 Mln; Declares $0.75 Dividend"
-        ],
-        "source_headline": "InterDigital Raises Share Buyback Authorization To $300 Mln; Declares $0.75 Dividend",
-        "source_url": "https://www.nasdaq.com/articles/interdigital-raises-share-buyback-authorization-300-mln-declares-075-dividend",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-04T05:34:04Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-04T14:54:51Z",
-        "updated_at": "2026-12-04T14:54:51Z",
-        "decay_at": "2026-12-05T17:34:04Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-07T06:10:49Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
       },
@@ -350367,7 +350367,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3418,
-    "live_count": 77,
+    "live_count": 75,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350386,9 +350386,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 15318,
-    "news_picked_today": 464,
-    "news_dropped_today": 4266
+    "news_seen_today": 18180,
+    "news_picked_today": 473,
+    "news_dropped_today": 4785
   },
   "book_momentum": {
     "live_count": 8,
