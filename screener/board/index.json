@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-18T06:04:34Z",
+  "generated_at": "2026-12-18T06:13:38Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261218-336",
+      "headline": "PAR: Voluntary Administration Update [price-sensitive]",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.PAR?key=2924-03176542-3A709368",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-18T05:33:32Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Company enters voluntary administration, a formal insolvency procedure in Australia; equity holders face potential total loss or substantial dilution.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Company enters voluntary administration, a formal insolvency procedure in Australia; equity holders face potential total loss or substantial dilution.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 82,
+      "rank_factors": {
+        "materiality": 82,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 3,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PAR",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261218-321",
       "headline": "CD1: Market Update - Sale of Remaining Assets [price-sensitive]",
@@ -1908,56 +1957,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-286",
-      "headline": "Sembcorp shares jump 2% on Micron power deal, $2.5b Senoko expansion",
-      "headline_en": null,
-      "url": "https://www.straitstimes.com/business/companies-markets/sembcorp-shares-jump-2-on-micron-power-deal-2-5b-senoko-expansion",
-      "source_name": "The Straits Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T04:10:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Sembcorp announced a $2.5 billion expansion project and a new power deal with Micron.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Sembcorp announced a $2.5 billion expansion project and a new power deal with Micron.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Sembcorp",
-          "ticker": null,
-          "listing_country": "SG"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350387,9 +350386,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 10752,
-    "news_picked_today": 459,
-    "news_dropped_today": 3479
+    "news_seen_today": 13191,
+    "news_picked_today": 460,
+    "news_dropped_today": 3790
   },
   "book_momentum": {
     "live_count": 8,
