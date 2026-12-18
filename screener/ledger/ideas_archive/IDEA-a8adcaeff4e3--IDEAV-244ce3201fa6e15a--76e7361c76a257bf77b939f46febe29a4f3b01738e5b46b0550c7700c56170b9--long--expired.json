@@ -1,25 +1,25 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-05T01:07:41Z",
+  "archived_at": "2026-12-18T18:50:47Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-28705a309ead",
-    "idea_version": "IDEAV-29c91c0eedda6725",
-    "idea_version_started_at": "2026-12-02T04:07:21Z",
-    "ticker": "VGZ",
-    "company": "Vista Gold Corp.",
-    "exchange": "NYSE MKT",
+    "idea_id": "IDEA-a8adcaeff4e3",
+    "idea_version": "IDEAV-244ce3201fa6e15a",
+    "idea_version_started_at": "2026-12-15T16:44:41Z",
+    "ticker": "COR",
+    "company": "Cencora",
+    "exchange": "NYSE",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "long",
     "pair_with": null,
-    "reason": "Vista Gold is being acquired by Artemis Gold, and the interim court order confirms the progression of the deal.",
-    "why_now": "The court order was received on 2026-12-02, providing a catalyst for the merger arbitrage spread to tighten.",
-    "conviction": 75,
+    "reason": "The $900M acquisition of EyeSouth expands Cencora's footprint in the high-margin specialty physician services market, providing a direct revenue stream from ophthalmology-focused practice management.",
+    "why_now": "The deal was officially announced as completed on 2026-12-15, allowing for immediate integration and earnings accretion.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 60,
+    "trade_score": 65,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
@@ -34,7 +34,6 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
-      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -47,31 +46,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "priced",
-    "thesis_type": "pair_trade",
+    "priced_in": "room",
+    "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-9e8f436abfcd"
+      "EVT-1766e919db6a"
     ],
-    "primary_source_event_id": "EVT-9e8f436abfcd",
+    "primary_source_event_id": "EVT-1766e919db6a",
     "source_headlines": [
-      "Vista Gold Corp. Receives Interim Court Order for Acquisition by Artemis Gold Inc."
+      "Cencora completes acquisition of EyeSouth for $900M"
     ],
-    "source_headline": "Vista Gold Corp. Receives Interim Court Order for Acquisition by Artemis Gold Inc.",
-    "source_url": "https://www.nasdaq.com/articles/vista-gold-corp-receives-interim-court-order-acquisition-artemis-gold-inc",
-    "source_name": "Nasdaq",
+    "source_headline": "Cencora completes acquisition of EyeSouth for $900M",
+    "source_url": "https://www.healthcaredive.com/news/cencora-completes-acquisition-of-eyesouth-for-900m/877365/",
+    "source_name": "Healthcare Dive",
     "materiality_max": 100,
-    "newest_source_at": "2026-12-02T00:58:27Z",
+    "newest_source_at": "2026-12-15T15:43:28Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-02T04:07:21Z",
-    "updated_at": "2026-12-02T04:07:21Z",
-    "decay_at": "2026-12-03T12:58:27Z",
+    "surfaced_at": "2026-12-15T16:44:41Z",
+    "updated_at": "2026-12-15T16:44:41Z",
+    "decay_at": "2026-12-17T03:43:28Z",
     "status": "live",
     "promoted_signal_id": null
   }

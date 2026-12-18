@@ -1,9 +1,9 @@
 {
   "idea_id": "IDEA-6eaa39d0c07c",
-  "idea_version": "IDEAV-d73a1b3086527ee2",
-  "idea_version_started_at": "2026-12-17T17:53:50Z",
+  "idea_version": "IDEAV-12832e68548fea27",
+  "idea_version_started_at": "2026-12-18T18:50:07Z",
   "ticker": "WOLF",
-  "company": "Wolfspeed, Inc.",
+  "company": "Wolfspeed",
   "exchange": "NYSE",
   "ticker_verified": true,
   "listing_verified": true,
@@ -11,25 +11,26 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "The company secured a $600 million commercial deal with Micron, providing a significant revenue catalyst and validation of its power semiconductor technology.",
-  "why_now": "The deal was announced and reported on 2026-12-17.",
-  "conviction": 75,
+  "reason": "Wolfspeed's stock surged after Micron reportedly paid a premium for a stake, indicating strong investor confidence in Wolfspeed's business prospects.",
+  "why_now": "The stock price movement occurred on December 18, 2026, following news of Micron's investment.",
+  "conviction": 65,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 74,
+  "trade_score": 65,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 21,
+    "impact": 19,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 7,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -46,19 +47,17 @@
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-f42377a3b59d",
-    "EVT-73530abd0150"
+    "EVT-525e45611143"
   ],
-  "primary_source_event_id": "EVT-f42377a3b59d",
+  "primary_source_event_id": "EVT-525e45611143",
   "source_headlines": [
-    "Wolfspeed Stock Surges On $600 Million Micron AI Deal",
-    "Wells Fargo’s Joe Quatrochi Just Downgraded Micron and Slashed Its Target to $860. The Stock Is Climbing 4% Anyway on a $600 Million Wolfspeed Deal"
+    "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake"
   ],
-  "source_headline": "Wolfspeed Stock Surges On $600 Million Micron AI Deal",
-  "source_url": "https://www.benzinga.com/trading-ideas/movers/26/12/64255144/wolfspeed-stock-surges-on-600-million-micron-ai-deal",
-  "source_name": "Benzinga",
+  "source_headline": "Wolfspeed Stock Soars 37% After Micron Pays a 20% Premium for a Stake",
+  "source_url": "https://247wallst.com/investing/2026/12/18/wolfspeed-stock-soars-37-after-micron-pays-a-20-premium-for-a-stake/",
+  "source_name": "24/7 Wall St.",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-17T16:56:29Z",
+  "newest_source_at": "2026-12-18T16:27:08Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-17T17:53:50Z",
-  "updated_at": "2026-12-17T17:53:50Z",
-  "decay_at": "2026-12-19T04:56:29Z",
+  "updated_at": "2026-12-18T18:50:07Z",
+  "decay_at": "2026-12-20T04:27:08Z",
   "status": "live",
   "promoted_signal_id": null
 }
