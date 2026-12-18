@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:43:17Z",
+  "generated_at": "2026-12-18T17:50:02Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-690",
@@ -878,6 +878,55 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-758",
+      "headline": "Hugoton Royalty Trust Announces No December Cash Distribution And Provides Operational Update",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hugoton-royalty-trust-announces-no-december-cash-distribution-and-provides-operational",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T16:58:40Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Hugoton Royalty Trust announced no cash distribution for December, representing a total dividend cut.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hugoton Royalty Trust announced no cash distribution for December, representing a total dividend cut.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "dividend_cut",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "dividend_cut"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hugoton Royalty Trust",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1954,55 +2003,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-573",
-      "headline": "Chocolate, beer and auto parts once fueled this corner of the Rust Belt. Now comes Micron’s $100 billion AI chip bet",
-      "headline_en": null,
-      "url": "https://www.cnbc.com/2026/12/18/microns-100-billion-ai-chip-bet-comes-for-new-yorks-rust-belt.html",
-      "source_name": "CNBC",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T12:46:21Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Micron's $100 billion investment in an AI chip plant is a massive capacity expansion and long-term growth commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Micron's $100 billion investment in an AI chip plant is a massive capacity expansion and long-term growth commitment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron Technology Inc",
-          "ticker": "MU",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308365,78 +308365,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-3fba593662de",
-      "idea_version": "IDEAV-1a0cae1cf88030f5",
-      "idea_version_started_at": "2026-12-17T05:53:30Z",
-      "ticker": "WELSPUNCORP",
-      "company": "Welspun Corp",
-      "exchange": "NSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing a ₹2,200 crore line pipe order for the US market provides immediate revenue visibility and strengthens the company's record-high order book.",
-      "why_now": "The order was announced on December 17, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-17374cbafaa5"
-      ],
-      "primary_source_event_id": "EVT-17374cbafaa5",
-      "source_headlines": [
-        "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record"
-      ],
-      "source_headline": "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record",
-      "source_url": "https://www.thehindubusinessline.com/markets/stock-markets/welspun-corp-wins-2200-crore-us-line-pipe-order-order-book-hits-record/article71825790.ece",
-      "source_name": "The Hindu BusinessLine",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-17T05:45:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T05:53:30Z",
-      "updated_at": "2026-12-17T05:53:30Z",
-      "decay_at": "2026-12-18T17:45:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0eea2ca831f9",
       "idea_version": "IDEAV-fd25ad5ea6e9ec46",
       "idea_version_started_at": "2026-12-18T03:18:16Z",
@@ -312423,6 +312351,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-3fba593662de",
+      "idea_version": "IDEAV-1a0cae1cf88030f5",
+      "idea_version_started_at": "2026-12-17T05:53:30Z",
+      "ticker": "WELSPUNCORP",
+      "company": "Welspun Corp",
+      "exchange": "NSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a ₹2,200 crore line pipe order for the US market provides immediate revenue visibility and strengthens the company's record-high order book.",
+      "why_now": "The order was announced on December 17, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-17374cbafaa5"
+      ],
+      "primary_source_event_id": "EVT-17374cbafaa5",
+      "source_headlines": [
+        "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record"
+      ],
+      "source_headline": "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record",
+      "source_url": "https://www.thehindubusinessline.com/markets/stock-markets/welspun-corp-wins-2200-crore-us-line-pipe-order-order-book-hits-record/article71825790.ece",
+      "source_name": "The Hindu BusinessLine",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-17T05:45:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T05:53:30Z",
+      "updated_at": "2026-12-17T05:53:30Z",
+      "decay_at": "2026-12-18T17:45:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0e86fc174ccf",
       "idea_version": "IDEAV-ad55e43c4f69dd84",
       "idea_version_started_at": "2026-12-17T04:38:33Z",
@@ -313369,14 +313369,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 558,
+    "total_count": 559,
     "shown_count": 500,
-    "hidden_count": 58,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
-        "total_count": 291,
+        "total_count": 292,
         "shown_count": 250,
-        "hidden_count": 41
+        "hidden_count": 42
       },
       "short": {
         "total_count": 267,
@@ -313400,6 +313400,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-3fba593662de",
+        "idea_version": "IDEAV-1a0cae1cf88030f5",
+        "idea_version_started_at": "2026-12-17T05:53:30Z",
+        "ticker": "WELSPUNCORP",
+        "company": "Welspun Corp",
+        "exchange": "NSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Securing a ₹2,200 crore line pipe order for the US market provides immediate revenue visibility and strengthens the company's record-high order book.",
+        "why_now": "The order was announced on December 17, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-17374cbafaa5"
+        ],
+        "primary_source_event_id": "EVT-17374cbafaa5",
+        "source_headlines": [
+          "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record"
+        ],
+        "source_headline": "Welspun Corp wins ₹2,200 crore US line pipe order; order book hits record",
+        "source_url": "https://www.thehindubusinessline.com/markets/stock-markets/welspun-corp-wins-2200-crore-us-line-pipe-order-order-book-hits-record/article71825790.ece",
+        "source_name": "The Hindu BusinessLine",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-17T05:45:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T05:53:30Z",
+        "updated_at": "2026-12-17T05:53:30Z",
+        "decay_at": "2026-12-18T17:45:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T17:45:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4ba039a627fc",
         "idea_version": "IDEAV-2a608c498af3bc4f",
@@ -345010,81 +345085,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-16820ffedab2",
-        "idea_version": "IDEAV-017339dd4b3f3d7f",
-        "idea_version_started_at": "2026-12-06T00:18:55Z",
-        "ticker": "BANPU",
-        "company": "Banpu Public Company Limited",
-        "exchange": "SET",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Banpu is expanding its renewable energy portfolio by acquiring the Riverina Battery Energy Storage System (BESS) from Federation Asset Management, which adds immediate operational capacity in the Australian market.",
-        "why_now": "The deal was reported on December 5, 2026, as a completed exit for the seller, marking a concrete asset transfer to Banpu.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-504279430b7e"
-        ],
-        "primary_source_event_id": "EVT-504279430b7e",
-        "source_headlines": [
-          "Federation sells Riverina BESS to Banpu, delivers double-digit return"
-        ],
-        "source_headline": "Federation sells Riverina BESS to Banpu, delivers double-digit return",
-        "source_url": "https://www.afr.com/street-talk/federation-sells-riverina-bess-to-banpu-delivers-double-digit-return-20261206-p61ic9?ref=rss&utm_medium=rss&utm_source=rss_feed",
-        "source_name": "Australian Financial Review",
-        "materiality_max": 90,
-        "newest_source_at": "2026-12-05T23:57:11Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T00:18:55Z",
-        "updated_at": "2026-12-06T00:18:55Z",
-        "decay_at": "2026-12-07T11:57:11Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T00:23:20Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-03014f76e3f0",
         "idea_version": "IDEAV-67e398d58bfba4a8",
         "idea_version_started_at": "2026-12-05T19:52:57Z",
@@ -350611,7 +350611,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3426,
-    "live_count": 60,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350630,9 +350630,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 123867,
-    "news_picked_today": 1629,
-    "news_dropped_today": 16301
+    "news_seen_today": 123994,
+    "news_picked_today": 1640,
+    "news_dropped_today": 16338
   },
   "book_momentum": {
     "live_count": 8,
