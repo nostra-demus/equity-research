@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-18T12:07:44Z",
+  "generated_at": "2026-12-18T12:16:36Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261218-482",
+      "headline": "FCA fines Equifax £781,000 over failures to protect consumer credit data",
+      "headline_en": null,
+      "url": "https://www.fca.org.uk/news/press-releases/fca-fines-equifax-failures-protect-consumer-credit-data",
+      "source_name": "UK Financial Conduct Authority (FCA) — News",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-18T12:11:57Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "FCA fined Equifax £781,000 for data-protection failures; regulatory enforcement action with quantified fine that alters legal and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "FCA fined Equifax £781,000 for data-protection failures; regulatory enforcement action with quantified fine that alters legal and operational risk.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 58,
+      "rank_factors": {
+        "materiality": 58,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 12,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Equifax",
+          "ticker": "EFX",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261218-456",
       "headline": "GEELY AUTO GEELY AUTO-R (00175 80175): CONNECTED TRANSACTIONS (1) INVESTMENT IN JOINT VENTURE (2) ACQUISITION OF CAPITAL ASSETS",
@@ -487,6 +536,60 @@
           "name": "CD Private Equity Fund I",
           "ticker": "CD1",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-470",
+      "headline": "SEACOR Marine Holdings Inc. Enters into Merger Agreement with Britoil Offshore Services Pte Ltd for $9.50 Per Share in Cash",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/seacor-marine-holdings-inc-enters-merger-agreement-britoil-offshore-services-pte-ltd-950",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T11:29:14Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "SEACOR Marine Holdings entered a definitive merger agreement to acquire Britoil Offshore Services for cash.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SEACOR Marine Holdings entered a definitive merger agreement to acquire Britoil Offshore Services for cash.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SEACOR Marine Holdings Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Britoil Offshore Services Pte Ltd",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "small",
@@ -1870,106 +1973,6 @@
         "earnings_revenue_margin"
       ],
       "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron Technology",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-270",
-      "headline": "LI8: Outcome Of Meeting Of Voting Secured Creditors",
-      "headline_en": null,
-      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.LI8?key=2924-03176499-2A1717807",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-18T03:58:42Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Voting meeting of secured creditors and outcome announcement signals material capital restructuring or refinancing event; direction and resolution unspecified in headline.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "Voting meeting of secured creditors and outcome announcement signals material capital restructuring or refinancing event; direction and resolution unspecified in headline.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "default_distress",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LI8",
-          "ticker": "LI8",
-          "listing_country": "AU"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-455",
-      "headline": "BOJ Hikes Rate to Highest Since 1995; Micron Disappoints | Daybreak Europe 12/18/2026",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/videos/2026-12-18/daybreak-europe-12-18-2026-video",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T09:07:40Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The Bank of Japan raised rates to the highest level since 1995, a major macro event, alongside a disappointing earnings report from Micron.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The Bank of Japan raised rates to the highest level since 1995, a major macro event, alongside a disappointing earnings report from Micron.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "macro_sector",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "macro",
       "companies": [
         {
           "name": "Micron Technology",
@@ -306545,77 +306548,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-50f379c78b21",
-      "idea_version": "IDEAV-466fd38013f37221",
-      "idea_version_started_at": "2026-12-17T02:02:11Z",
-      "ticker": "NVDA",
-      "company": "Nvidia",
-      "exchange": "NASDAQ",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Nvidia is implicated in a State Department warning regarding industrial-scale chip smuggling, suggesting potential regulatory and operational risks.",
-      "why_now": "The warning was issued earlier in 2026 and is now being reported, indicating a potential catalyst for scrutiny.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 14,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d7aaf35184de"
-      ],
-      "primary_source_event_id": "EVT-d7aaf35184de",
-      "source_headlines": [
-        "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year"
-      ],
-      "source_headline": "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year",
-      "source_url": "https://www.cbsnews.com/video/state-department-warned-of-industrial-scale-nvidia-chip-smuggling-earlier-this-year/",
-      "source_name": "CBS MoneyWatch",
-      "materiality_max": 87,
-      "newest_source_at": "2026-12-17T00:15:52Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T15:27:47Z",
-      "updated_at": "2026-12-17T02:02:11Z",
-      "decay_at": "2026-12-18T12:15:52Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-d8a199be38a2",
       "idea_version": "IDEAV-652233c93ea8f16e",
       "idea_version_started_at": "2026-12-18T06:14:35Z",
@@ -307624,78 +307556,6 @@
       "surfaced_at": "2026-12-17T02:02:11Z",
       "updated_at": "2026-12-17T02:02:11Z",
       "decay_at": "2026-12-18T12:42:29Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-2a2ac68ebcdc",
-      "idea_version": "IDEAV-2f3295fac60d7e91",
-      "idea_version_started_at": "2026-12-17T02:02:11Z",
-      "ticker": "TAA",
-      "company": "The Andersons, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The Andersons, Inc. has completed the acquisition of Harvestone Low Carbon Partners, LP, which is expected to positively impact its business.",
-      "why_now": "The acquisition was completed on December 17, 2026.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-60ea9c37cd80"
-      ],
-      "primary_source_event_id": "EVT-60ea9c37cd80",
-      "source_headlines": [
-        "The Andersons, Inc. Completes Acquisition of Harvestone Low Carbon Partners, LP for approximately $915 million"
-      ],
-      "source_headline": "The Andersons, Inc. Completes Acquisition of Harvestone Low Carbon Partners, LP for approximately $915 million",
-      "source_url": "https://www.nasdaq.com/articles/andersons-inc-completes-acquisition-harvestone-low-carbon-partners-lp-approximately-915",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T00:08:54Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T02:02:11Z",
-      "updated_at": "2026-12-17T02:02:11Z",
-      "decay_at": "2026-12-18T12:08:54Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311249,6 +311109,149 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-50f379c78b21",
+      "idea_version": "IDEAV-466fd38013f37221",
+      "idea_version_started_at": "2026-12-17T02:02:11Z",
+      "ticker": "NVDA",
+      "company": "Nvidia",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Nvidia is implicated in a State Department warning regarding industrial-scale chip smuggling, suggesting potential regulatory and operational risks.",
+      "why_now": "The warning was issued earlier in 2026 and is now being reported, indicating a potential catalyst for scrutiny.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 14,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d7aaf35184de"
+      ],
+      "primary_source_event_id": "EVT-d7aaf35184de",
+      "source_headlines": [
+        "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year"
+      ],
+      "source_headline": "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year",
+      "source_url": "https://www.cbsnews.com/video/state-department-warned-of-industrial-scale-nvidia-chip-smuggling-earlier-this-year/",
+      "source_name": "CBS MoneyWatch",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-17T00:15:52Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-15T15:27:47Z",
+      "updated_at": "2026-12-17T02:02:11Z",
+      "decay_at": "2026-12-18T12:15:52Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-2a2ac68ebcdc",
+      "idea_version": "IDEAV-2f3295fac60d7e91",
+      "idea_version_started_at": "2026-12-17T02:02:11Z",
+      "ticker": "TAA",
+      "company": "The Andersons, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The Andersons, Inc. has completed the acquisition of Harvestone Low Carbon Partners, LP, which is expected to positively impact its business.",
+      "why_now": "The acquisition was completed on December 17, 2026.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-60ea9c37cd80"
+      ],
+      "primary_source_event_id": "EVT-60ea9c37cd80",
+      "source_headlines": [
+        "The Andersons, Inc. Completes Acquisition of Harvestone Low Carbon Partners, LP for approximately $915 million"
+      ],
+      "source_headline": "The Andersons, Inc. Completes Acquisition of Harvestone Low Carbon Partners, LP for approximately $915 million",
+      "source_url": "https://www.nasdaq.com/articles/andersons-inc-completes-acquisition-harvestone-low-carbon-partners-lp-approximately-915",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T00:08:54Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T02:02:11Z",
+      "updated_at": "2026-12-17T02:02:11Z",
+      "decay_at": "2026-12-18T12:08:54Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-083270c0e35b",
       "idea_version": "IDEAV-e96895f2d3dd9057",
       "idea_version_started_at": "2026-12-17T01:43:01Z",
@@ -312921,19 +312924,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 549,
+    "total_count": 551,
     "shown_count": 500,
-    "hidden_count": 49,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 284,
+        "total_count": 285,
         "shown_count": 250,
-        "hidden_count": 34
+        "hidden_count": 35
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -312952,6 +312955,155 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-50f379c78b21",
+        "idea_version": "IDEAV-466fd38013f37221",
+        "idea_version_started_at": "2026-12-17T02:02:11Z",
+        "ticker": "NVDA",
+        "company": "Nvidia",
+        "exchange": "NASDAQ",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Nvidia is implicated in a State Department warning regarding industrial-scale chip smuggling, suggesting potential regulatory and operational risks.",
+        "why_now": "The warning was issued earlier in 2026 and is now being reported, indicating a potential catalyst for scrutiny.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 14,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d7aaf35184de"
+        ],
+        "primary_source_event_id": "EVT-d7aaf35184de",
+        "source_headlines": [
+          "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year"
+        ],
+        "source_headline": "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year",
+        "source_url": "https://www.cbsnews.com/video/state-department-warned-of-industrial-scale-nvidia-chip-smuggling-earlier-this-year/",
+        "source_name": "CBS MoneyWatch",
+        "materiality_max": 87,
+        "newest_source_at": "2026-12-17T00:15:52Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-15T15:27:47Z",
+        "updated_at": "2026-12-17T02:02:11Z",
+        "decay_at": "2026-12-18T12:15:52Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T12:15:52Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-2a2ac68ebcdc",
+        "idea_version": "IDEAV-2f3295fac60d7e91",
+        "idea_version_started_at": "2026-12-17T02:02:11Z",
+        "ticker": "TAA",
+        "company": "The Andersons, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The Andersons, Inc. has completed the acquisition of Harvestone Low Carbon Partners, LP, which is expected to positively impact its business.",
+        "why_now": "The acquisition was completed on December 17, 2026.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-60ea9c37cd80"
+        ],
+        "primary_source_event_id": "EVT-60ea9c37cd80",
+        "source_headlines": [
+          "The Andersons, Inc. Completes Acquisition of Harvestone Low Carbon Partners, LP for approximately $915 million"
+        ],
+        "source_headline": "The Andersons, Inc. Completes Acquisition of Harvestone Low Carbon Partners, LP for approximately $915 million",
+        "source_url": "https://www.nasdaq.com/articles/andersons-inc-completes-acquisition-harvestone-low-carbon-partners-lp-approximately-915",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T00:08:54Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T02:02:11Z",
+        "updated_at": "2026-12-17T02:02:11Z",
+        "decay_at": "2026-12-18T12:08:54Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T12:08:54Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-df7fd101fc49",
         "idea_version": "IDEAV-6711828670494489",
@@ -344789,81 +344941,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-febecdcab4bc",
-        "idea_version": "IDEAV-ea0e7a31d7d8a838",
-        "idea_version_started_at": "2026-12-05T08:28:34Z",
-        "ticker": "2317",
-        "company": "Hon Hai Precision Industry",
-        "exchange": "TSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "A 49% revenue increase driven by sustained demand for AI servers directly boosts gross earnings and capacity utilization for the world's largest electronics contract manufacturer.",
-        "why_now": "Reported on Dec 5, 2026, covering the latest monthly revenue print showing immediate operational acceleration.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f08b30a862a2"
-        ],
-        "primary_source_event_id": "EVT-f08b30a862a2",
-        "source_headlines": [
-          "Hon Hai Reports 49% Increase in Revenue on Sustained AI Demand"
-        ],
-        "source_headline": "Hon Hai Reports 49% Increase in Revenue on Sustained AI Demand",
-        "source_url": "https://www.bloomberg.com/news/articles/2026-12-05/hon-hai-reports-49-increase-in-revenue-on-sustained-ai-demand",
-        "source_name": "Bloomberg",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-05T08:06:08Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-05T08:28:34Z",
-        "updated_at": "2026-12-05T08:28:34Z",
-        "decay_at": "2026-12-06T20:06:08Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-08T09:35:42Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-15f90cb30136",
         "idea_version": "IDEAV-7fb66cdf2ff077f4",
         "idea_version_started_at": "2026-12-05T03:47:52Z",
@@ -350085,87 +350162,12 @@
         "archived_at": "2026-12-01T10:04:06Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-fe21bdc4da92",
-        "idea_version": "IDEAV-63069181b9b0a76d",
-        "idea_version_started_at": "2026-11-28T05:26:00Z",
-        "ticker": "LVMUY",
-        "company": "LVMH Moët Hennessy Louis Vuitton",
-        "exchange": "OTC",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Internal succession disputes within the controlling Arnault family create significant governance uncertainty and potential for strategic paralysis at the luxury conglomerate.",
-        "why_now": "The report of an active, high-stakes battle for control surfaced on 2026-11-28, creating immediate headline risk for the stock.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 14,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "governance_turnaround",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-be5bfa1fa97a"
-        ],
-        "primary_source_event_id": "EVT-be5bfa1fa97a",
-        "source_headlines": [
-          "La succession: France’s wealthiest family said to be battling over who will take over LVMH"
-        ],
-        "source_headline": "La succession: France’s wealthiest family said to be battling over who will take over LVMH",
-        "source_url": "https://www.theguardian.com/business/2026/nov/28/french-succession-bernard-arnault-lvmh",
-        "source_name": "The Guardian — World news",
-        "materiality_max": 87,
-        "newest_source_at": "2026-11-28T05:00:30Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-28T05:26:00Z",
-        "updated_at": "2026-11-28T05:26:00Z",
-        "decay_at": "2026-11-29T17:00:30Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-01T05:25:16Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3418,
-    "live_count": 63,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350184,9 +350186,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 87616,
-    "news_picked_today": 853,
-    "news_dropped_today": 11789
+    "news_seen_today": 89665,
+    "news_picked_today": 873,
+    "news_dropped_today": 11865
   },
   "book_momentum": {
     "live_count": 8,
