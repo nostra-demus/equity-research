@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T04:47:19Z",
+  "generated_at": "2026-12-18T04:57:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-233",
@@ -1820,6 +1820,61 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-307",
+      "headline": "Soluna Holdings, Inc. Completes Joint Venture Transactions with Applied Digital Corporation to Develop 50 Megawatt Data Center",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/soluna-holdings-inc-completes-joint-venture-transactions-applied-digital-corporation",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T04:28:31Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Soluna Holdings and Applied Digital are developing a 50 MW data center, representing a significant infrastructure expansion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Soluna Holdings and Applied Digital are developing a 50 MW data center, representing a significant infrastructure expansion.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna",
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Soluna Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Applied Digital Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-126",
       "headline": "TikTok fined $2 billion as EU targets features that keep users scrolling",
       "headline_en": null,
@@ -1908,55 +1963,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-276",
-      "headline": "Nothing: British smartphone maker misses accounts deadline for second year running",
-      "headline_en": null,
-      "url": "https://www.cityam.com/nothing-british-smartphone-maker-misses-accounts-deadline-for-second-year-running/",
-      "source_name": "City A.M.",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T04:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Failure to file accounts for the second consecutive year raises significant governance and going-concern risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Failure to file accounts for the second consecutive year raises significant governance and going-concern risks.",
-      "region": "GB",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nothing",
-          "ticker": null,
-          "listing_country": "GB"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350169,9 +350175,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2230,
-    "news_picked_today": 397,
-    "news_dropped_today": 1758
+    "news_seen_today": 2285,
+    "news_picked_today": 410,
+    "news_dropped_today": 1800
   },
   "book_momentum": {
     "live_count": 8,
