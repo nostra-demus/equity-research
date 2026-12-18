@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-18T01:40:02Z",
+  "generated_at": "2026-12-18T01:47:05Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261218-127",
+      "headline": "Hyundai Motor Group raises investment in Saemangeum AI data center to 10 tln won",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261218002900320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T01:35:02Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Hyundai Motor Group announced a 10 trillion won investment in an AI data center.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Hyundai Motor Group announced a 10 trillion won investment in an AI data center.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hyundai Motor Group",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261218-087",
       "headline": "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project",
@@ -1906,55 +1955,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-014",
-      "headline": "NYC passes Delivery Protection Act that would limit Amazon’s third-party deliveries",
-      "headline_en": null,
-      "url": "https://www.theverge.com/policy/1058863/new-york-city-delivery-protection-act-passed-amazon",
-      "source_name": "The Verge",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T23:52:44Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "NYC regulatory action restricting third-party marketplace deliveries constrains Amazon's logistics model in a major metro.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 77,
-      "triage_reason": "NYC regulatory action restricting third-party marketplace deliveries constrains Amazon's logistics model in a major metro.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon.com Inc.",
-          "ticker": "AMZN",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350084,9 +350084,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 800,
-    "news_picked_today": 134,
-    "news_dropped_today": 639
+    "news_seen_today": 837,
+    "news_picked_today": 138,
+    "news_dropped_today": 672
   },
   "book_momentum": {
     "live_count": 8,
