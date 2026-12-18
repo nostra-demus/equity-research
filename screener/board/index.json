@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T00:27:42Z",
+  "generated_at": "2026-12-18T00:33:43Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-033",
@@ -306149,6 +306149,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-521e020bb493",
+      "idea_version": "IDEAV-8ba1e011667b8e58",
+      "idea_version_started_at": "2026-12-18T00:28:10Z",
+      "ticker": "AMZN",
+      "company": "Amazon",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The reversal of a US$525 million patent verdict removes a significant legal liability from the balance sheet.",
+      "why_now": "The appeals court ruling was issued on 2026-12-17.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-11a5f4e779f4"
+      ],
+      "primary_source_event_id": "EVT-11a5f4e779f4",
+      "source_headlines": [
+        "US appeals court overturns US$525 million patent verdict against Amazon"
+      ],
+      "source_headline": "US appeals court overturns US$525 million patent verdict against Amazon",
+      "source_url": "https://www.straitstimes.com/business/us-appeals-court-overturns-us525-million-patent-verdict-against-amazon",
+      "source_name": "The Straits Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T23:48:00Z",
+      "prior_coverage": {
+        "has_run": true,
+        "latest_run": "analyses/AMZN_2026-07-20",
+        "latest_decision": null,
+        "data_pool_present": true
+      },
+      "surfaced_at": "2026-12-18T00:28:10Z",
+      "updated_at": "2026-12-18T00:28:10Z",
+      "decay_at": "2026-12-19T11:48:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-7c6921220f81",
       "idea_version": "IDEAV-d8805f37a2c2b024",
       "idea_version_started_at": "2026-12-16T20:52:00Z",
@@ -306283,6 +306353,147 @@
       "surfaced_at": "2026-12-17T01:43:01Z",
       "updated_at": "2026-12-17T01:43:01Z",
       "decay_at": "2026-12-18T11:20:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-e5c22cd7ba8d",
+      "idea_version": "IDEAV-1fa64a5f9bd0fe8e",
+      "idea_version_started_at": "2026-12-18T00:28:10Z",
+      "ticker": "CSCO",
+      "company": "Cisco Systems",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A critical 10.0-rated firewall vulnerability currently under active exploitation poses significant reputational and remediation cost risks.",
+      "why_now": "The vulnerability was reported as actively exploited on 2026-12-17.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 64,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 18,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b143bf29dc87"
+      ],
+      "primary_source_event_id": "EVT-b143bf29dc87",
+      "source_headlines": [
+        "Cisco inferno: 10.0-rated firewall flaw already under attack"
+      ],
+      "source_headline": "Cisco inferno: 10.0-rated firewall flaw already under attack",
+      "source_url": "https://www.theregister.com/patches/2026/12/17/cisco-inferno-100-rated-firewall-flaw-already-under-attack/5317544",
+      "source_name": "The Register",
+      "materiality_max": 89,
+      "newest_source_at": "2026-12-17T23:32:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T00:28:10Z",
+      "updated_at": "2026-12-18T00:28:10Z",
+      "decay_at": "2026-12-19T11:32:20Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
+      "idea_id": "IDEA-021cb7d43110",
+      "idea_version": "IDEAV-34263241adb1a87f",
+      "idea_version_started_at": "2026-12-18T00:28:10Z",
+      "ticker": "MU",
+      "company": "Micron Technology",
+      "exchange": "NASDAQ",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Despite a 4x revenue increase, the stock is reacting negatively to forward-looking concerns or margin compression implied by the post-earnings sell-off.",
+      "why_now": "The 9% decline occurred in extended trading on 2026-12-17.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-50c6086809cf"
+      ],
+      "primary_source_event_id": "EVT-50c6086809cf",
+      "source_headlines": [
+        "Micron Q1 revenue went up 4x, yet the stock falls 9% in extended trade - Find out why"
+      ],
+      "source_headline": "Micron Q1 revenue went up 4x, yet the stock falls 9% in extended trade - Find out why",
+      "source_url": "https://www.cnbctv18.com/market/micron-q1-fiscal-2027-results-beat-guidance-demand-outlook-disappoints-share-price-falls-20056747.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T23:52:06Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T00:28:10Z",
+      "updated_at": "2026-12-18T00:28:10Z",
+      "decay_at": "2026-12-19T11:52:06Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -311792,78 +312003,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-940771490480",
-      "idea_version": "IDEAV-60d5b208adba2ef7",
-      "idea_version_started_at": "2026-12-15T00:58:50Z",
-      "ticker": "SMART",
-      "company": "SmartNews",
-      "exchange": null,
-      "direction": "short",
-      "pair_with": null,
-      "reason": "SmartNews's Tokyo IPO priced at a significantly lower valuation, indicating a sharp decline in investor sentiment and expected future growth.",
-      "why_now": "The IPO debut and valuation cut occurred today.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b05e799c6e0f"
-      ],
-      "primary_source_event_id": "EVT-b05e799c6e0f",
-      "source_headlines": [
-        "SmartNews Drops on Tokyo Debut After Its IPO Cuts 80% Valuation"
-      ],
-      "source_headline": "SmartNews Drops on Tokyo Debut After Its IPO Cuts 80% Valuation",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-15/smartnews-drops-on-tokyo-debut-after-its-ipo-cuts-80-valuation",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-15T00:20:26Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T00:58:50Z",
-      "updated_at": "2026-12-15T00:58:50Z",
-      "decay_at": "2026-12-16T12:20:26Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b19428ab6739",
       "idea_version": "IDEAV-2c40a2974e572878",
       "idea_version_started_at": "2026-12-15T02:56:57Z",
@@ -312441,148 +312580,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-1873aca522c6",
-      "idea_version": "IDEAV-5d617035f832e753",
-      "idea_version_started_at": "2026-12-15T00:58:50Z",
-      "ticker": "E25",
-      "company": "E25",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "E25 signed a construction contract for its main Butcherbird Project, which is a key step towards revenue generation.",
-      "why_now": "The contract signing was announced today as a price-sensitive filing.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-41acffffb0eb"
-      ],
-      "primary_source_event_id": "EVT-41acffffb0eb",
-      "source_headlines": [
-        "E25: Main Butcherbird Project Construction Contract Signed [price-sensitive]"
-      ],
-      "source_headline": "E25: Main Butcherbird Project Construction Contract Signed [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.E25?key=2924-03174818-6A1360604",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-15T00:21:12Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T00:58:50Z",
-      "updated_at": "2026-12-15T00:58:50Z",
-      "decay_at": "2026-12-16T12:21:12Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-d75ab3a03107",
-      "idea_version": "IDEAV-e98cc9033e167b19",
-      "idea_version_started_at": "2026-12-15T00:58:50Z",
-      "ticker": "AVL",
-      "company": "AVL",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "AVL has been selected as the preferred proponent for the Kalgoorlie VBESS project, indicating a significant commercial win.",
-      "why_now": "The selection was announced today as a price-sensitive filing.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 15,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-cbaf25ca8472"
-      ],
-      "primary_source_event_id": "EVT-cbaf25ca8472",
-      "source_headlines": [
-        "AVL: AVL Selected as Preferred Proponent for Kalgoorlie VBESS [price-sensitive]"
-      ],
-      "source_headline": "AVL: AVL Selected as Preferred Proponent for Kalgoorlie VBESS [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.AVL?key=2924-03174816_PS-6A1360601",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 89,
-      "newest_source_at": "2026-12-15T00:16:07Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-15T00:58:50Z",
-      "updated_at": "2026-12-15T00:58:50Z",
-      "decay_at": "2026-12-16T12:16:07Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-caa8876bf8f7",
       "idea_version": "IDEAV-60cdb3f885f8f9fd",
       "idea_version_started_at": "2026-12-15T01:18:33Z",
@@ -312665,33 +312662,33 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 556,
     "shown_count": 500,
-    "hidden_count": 59,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 37
       },
       "short": {
-        "total_count": 270,
+        "total_count": 269,
         "shown_count": 250,
-        "hidden_count": 20
+        "hidden_count": 19
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2777,
-      "oldest_retained_at": "2026-11-28T12:15:56Z",
+      "evicted_count": 2780,
+      "oldest_retained_at": "2026-11-28T12:17:00Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1727,
-          "oldest_retained_at": "2026-12-02T15:20:11Z"
+          "evicted_count": 1729,
+          "oldest_retained_at": "2026-12-02T15:57:16Z"
         },
         "short": {
-          "evicted_count": 1054,
-          "oldest_retained_at": "2026-11-28T12:15:56Z"
+          "evicted_count": 1055,
+          "oldest_retained_at": "2026-11-28T12:17:00Z"
         }
       }
     },
@@ -316932,8 +316929,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-16T12:21:12Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-18T00:28:38Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317007,8 +317004,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-16T12:20:26Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-18T00:28:38Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -317081,8 +317078,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-16T12:16:07Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-18T00:28:38Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -349910,8 +349907,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3390,
-    "live_count": 53,
+    "surfaced_total": 3393,
+    "live_count": 56,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
