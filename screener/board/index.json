@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:03:43Z",
+  "generated_at": "2026-12-18T16:10:55Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-631",
@@ -741,6 +741,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-677",
+      "headline": "Aditya Birla Real Estate partners with Shipra Group to build Rs 5,300 cr housing project in Noida",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/aditya-birla-real-estate-partners-with-shipra-group-to-build-rs-5300-cr-housing-project-in-noida/articleshow/136856268.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T15:02:20Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Aditya Birla Real Estate and Shipra Group announced a Rs 5,300 crore housing project.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aditya Birla Real Estate and Shipra Group announced a Rs 5,300 crore housing project.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aditya Birla Real Estate",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "Shipra Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-668",
       "headline": "Progressive To Acquire Fetch Pet Insurance From Warburg Pincus For $1.2 Bln In Cash",
       "headline_en": null,
@@ -790,6 +844,160 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-676",
+      "headline": "ICZOOM Group Inc. Reports Net Loss of $11,617,759 for Six Months Ended December 31, 2025 Following Deconsolidation of Subsidiaries",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/iczoom-group-inc-reports-net-loss-11617759-six-months-ended-december-31-2025-following",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T14:58:43Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "ICZOOM reported a net loss of $11,617,759 for the six-month period.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "ICZOOM reported a net loss of $11,617,759 for the six-month period.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ICZOOM Group Inc.",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-678",
+      "headline": "Oracle Will Refund $13.3 Billion in Customer Prepayments After Canceling Contracts Over New U.S. AI Chip Export Rules",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/18/oracle-will-refund-13-3-billion-in-customer-prepayments-after-canceling-contracts-over-new-u-s-ai-chip-export-rules/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T14:57:27Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Oracle will refund $13.3 billion in customer prepayments due to contract cancellations linked to AI chip export rules.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Oracle will refund $13.3 billion in customer prepayments due to contract cancellations linked to AI chip export rules.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 90,
+      "rank_factors": {
+        "materiality": 90,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oracle",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-682",
+      "headline": "Punch List: Amtrak opens third phase of $6B Baltimore tunnel, Trimble sells 2 divisions for $2.2B",
+      "headline_en": null,
+      "url": "https://www.constructiondive.com/news/punch-list-amtrak-opens-phase-baltimore-tunnel-trimble-sells-businesses/886282/",
+      "source_name": "Construction Dive",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T14:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Trimble sold two divisions for $2.2 billion, and Amtrak opened a $6 billion tunnel phase.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Trimble sold two divisions for $2.2 billion, and Amtrak opened a $6 billion tunnel phase.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amtrak",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Trimble",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1787,202 +1995,6 @@
       "companies": [
         {
           "name": "Ola",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-335",
-      "headline": "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/renesas-buy-digital-thread-solutions-firm-aras-gi-partners-225-bln-stock-drops",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T05:10:48Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Renesas acquiring Aras (digital thread/PLM software) for $2.25 billion, with stock declining on announcement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Renesas acquiring Aras (digital thread/PLM software) for $2.25 billion, with stock declining on announcement.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Renesas",
-          "ticker": "6723",
-          "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-285",
-      "headline": "National Fertilizers shares gain 12% on board nod for new ₹10,382 crore urea manufacturing unit in Punjab",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/national-fertilizers-share-price-board-approves-10382-crore-brownfield-urea-producing-unit-nangal-demand-kashmir-himachal-capacity-augmentation-20056772.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T04:09:13Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "National Fertilizers announced a major ₹10,382 crore urea manufacturing unit investment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "National Fertilizers announced a major ₹10,382 crore urea manufacturing unit investment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "National Fertilizers",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-253",
-      "headline": "US stock market today: Nike stock price falls over 3% post Q2 earnings miss; shares down 45% in 2026",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/us-stock-market-today-nike-stock-price-falls-over-3-post-q2-earnings-miss-shares-down-45-in-2026-11797565135879.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:52:37Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Nike reported a Q2 earnings miss with shares down 45% in 2026.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Nike reported a Q2 earnings miss with shares down 45% in 2026.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nike",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-261",
-      "headline": "National Fertilizers shares gain 10% on board nod for new ₹10,382 crore urea manufacturing unit in Punjab",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/national-fertilizers-share-price-board-approves-10382-crore-brownfield-urea-producing-unit-nangal-demand-kashmir-himachal-capacity-augmentation-20056772.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:50:09Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "National Fertilizers board approved a new ₹10,382 crore urea manufacturing unit in Punjab.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "National Fertilizers board approved a new ₹10,382 crore urea manufacturing unit in Punjab.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "National Fertilizers",
           "ticker": null,
           "listing_country": "IN"
         }
@@ -308281,78 +308293,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0e86fc174ccf",
-      "idea_version": "IDEAV-ad55e43c4f69dd84",
-      "idea_version_started_at": "2026-12-17T04:38:33Z",
-      "ticker": "PATANJALI",
-      "company": "Patanjali Foods",
-      "exchange": "NSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company's decision to execute a ₹965 crore open market buyback at current valuations suggests management is prioritizing capital return over internal growth, often signaling limited reinvestment opportunities.",
-      "why_now": "The board approval was announced on 2026-12-17, triggering an immediate market reaction.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-4c5a47b2a3a3"
-      ],
-      "primary_source_event_id": "EVT-4c5a47b2a3a3",
-      "source_headlines": [
-        "Patanjali Foods shares slide 7% after board approves ₹965 crore open market buyback"
-      ],
-      "source_headline": "Patanjali Foods shares slide 7% after board approves ₹965 crore open market buyback",
-      "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-board-approves-buyback-965-crore-open-market-route-difference-explained-20056025.htm",
-      "source_name": "CNBC-TV18",
-      "materiality_max": 97,
-      "newest_source_at": "2026-12-17T04:05:55Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T04:38:33Z",
-      "updated_at": "2026-12-17T04:38:33Z",
-      "decay_at": "2026-12-18T16:05:55Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-0eea2ca831f9",
       "idea_version": "IDEAV-fd25ad5ea6e9ec46",
       "idea_version_started_at": "2026-12-18T03:18:16Z",
@@ -312479,6 +312419,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-0e86fc174ccf",
+      "idea_version": "IDEAV-ad55e43c4f69dd84",
+      "idea_version_started_at": "2026-12-17T04:38:33Z",
+      "ticker": "PATANJALI",
+      "company": "Patanjali Foods",
+      "exchange": "NSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company's decision to execute a ₹965 crore open market buyback at current valuations suggests management is prioritizing capital return over internal growth, often signaling limited reinvestment opportunities.",
+      "why_now": "The board approval was announced on 2026-12-17, triggering an immediate market reaction.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-4c5a47b2a3a3"
+      ],
+      "primary_source_event_id": "EVT-4c5a47b2a3a3",
+      "source_headlines": [
+        "Patanjali Foods shares slide 7% after board approves ₹965 crore open market buyback"
+      ],
+      "source_headline": "Patanjali Foods shares slide 7% after board approves ₹965 crore open market buyback",
+      "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-board-approves-buyback-965-crore-open-market-route-difference-explained-20056025.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 97,
+      "newest_source_at": "2026-12-17T04:05:55Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T04:38:33Z",
+      "updated_at": "2026-12-17T04:38:33Z",
+      "decay_at": "2026-12-18T16:05:55Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-54895abb3017",
       "idea_version": "IDEAV-364ba88f38fb2280",
       "idea_version_started_at": "2026-12-17T03:33:12Z",
@@ -313353,9 +313365,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 559,
+    "total_count": 560,
     "shown_count": 500,
-    "hidden_count": 59,
+    "hidden_count": 60,
     "side_counts": {
       "long": {
         "total_count": 292,
@@ -313363,9 +313375,9 @@
         "hidden_count": 42
       },
       "short": {
-        "total_count": 267,
+        "total_count": 268,
         "shown_count": 250,
-        "hidden_count": 17
+        "hidden_count": 18
       }
     },
     "retention": {
@@ -313384,6 +313396,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-0e86fc174ccf",
+        "idea_version": "IDEAV-ad55e43c4f69dd84",
+        "idea_version_started_at": "2026-12-17T04:38:33Z",
+        "ticker": "PATANJALI",
+        "company": "Patanjali Foods",
+        "exchange": "NSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company's decision to execute a ₹965 crore open market buyback at current valuations suggests management is prioritizing capital return over internal growth, often signaling limited reinvestment opportunities.",
+        "why_now": "The board approval was announced on 2026-12-17, triggering an immediate market reaction.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-4c5a47b2a3a3"
+        ],
+        "primary_source_event_id": "EVT-4c5a47b2a3a3",
+        "source_headlines": [
+          "Patanjali Foods shares slide 7% after board approves ₹965 crore open market buyback"
+        ],
+        "source_headline": "Patanjali Foods shares slide 7% after board approves ₹965 crore open market buyback",
+        "source_url": "https://www.cnbctv18.com/market/patanjali-foods-share-price-board-approves-buyback-965-crore-open-market-route-difference-explained-20056025.htm",
+        "source_name": "CNBC-TV18",
+        "materiality_max": 97,
+        "newest_source_at": "2026-12-17T04:05:55Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T04:38:33Z",
+        "updated_at": "2026-12-17T04:38:33Z",
+        "decay_at": "2026-12-18T16:05:55Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T16:05:55Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-45575b696a7f",
         "idea_version": "IDEAV-507d740f659c88cc",
@@ -350515,85 +350602,12 @@
         "archived_at": "2026-12-01T17:49:44Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-83a5f660606d",
-        "idea_version": "IDEAV-6a3e3f0e07b13540",
-        "idea_version_started_at": "2026-11-28T12:57:53Z",
-        "ticker": "SAP",
-        "company": "SAP SE",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The potential for 10,000 job cuts indicates significant internal restructuring and operational headwinds as the company attempts to pivot its cost structure during the 2026 AI transition.",
-        "why_now": "The news of the potential layoffs surfaced on 2026-11-28, suggesting immediate pressure on operating margins.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-35fd63393704"
-        ],
-        "primary_source_event_id": "EVT-35fd63393704",
-        "source_headlines": [
-          "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle"
-        ],
-        "source_headline": "SAP weighs 10,000 job cuts again in brutal 2026 AI tech layoff cycle",
-        "source_url": "https://www.thestreet.com/employment/sap-10000-job-cuts-ai-restructuring",
-        "source_name": "TheStreet",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-28T12:37:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-27T03:24:55Z",
-        "updated_at": "2026-11-28T12:57:53Z",
-        "decay_at": "2026-11-30T00:37:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-01T12:48:44Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3425,
-    "live_count": 59,
+    "live_count": 58,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350612,9 +350626,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 119037,
-    "news_picked_today": 1418,
-    "news_dropped_today": 15216
+    "news_seen_today": 119548,
+    "news_picked_today": 1433,
+    "news_dropped_today": 15273
   },
   "book_momentum": {
     "live_count": 8,
