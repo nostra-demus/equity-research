@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:22:38Z",
+  "generated_at": "2026-12-18T09:28:47Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-367",
@@ -1768,6 +1768,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-384",
+      "headline": "Daewoo E&C clinches 3.2 tln won LNG deal in Papua New Guinea",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261218007800320",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T05:37:59Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Daewoo E&C wins a massive 3.2 trillion won LNG contract in Papua New Guinea.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Daewoo E&C wins a massive 3.2 trillion won LNG contract in Papua New Guinea.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 3,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Daewoo E&C",
+          "ticker": null,
+          "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-334",
       "headline": "US set to wall off market from Chinese cars as analysts warn of pitfalls",
       "headline_en": null,
@@ -1905,55 +1954,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-267",
-      "headline": "EVEREST MED (01952): VOLUNTARY ANNOUNCEMENT BUSINESS UPDATES ON THE CLEARANCE OF IND APPLICATION BY U.S. FDA FOR EVM16, AN MRNA-BASED PERSONALIZED NEOANTIGEN IMMUNOTHERAPY",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800295.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-18T04:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "FDA IND clearance for personalized neoantigen immunotherapy removes clinical-trial regulatory gate and enables human trials, materially de-risking the program pathway.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "FDA IND clearance for personalized neoantigen immunotherapy removes clinical-trial regulatory gate and enables human trials, materially de-risking the program pathway.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Everest Medical",
-          "ticker": "01952",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350377,9 +350377,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 46521,
-    "news_picked_today": 596,
-    "news_dropped_today": 8718
+    "news_seen_today": 46721,
+    "news_picked_today": 617,
+    "news_dropped_today": 8769
   },
   "book_momentum": {
     "live_count": 8,
