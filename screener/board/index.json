@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:56:55Z",
+  "generated_at": "2026-12-18T19:01:35Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-780",
@@ -934,6 +934,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-788",
+      "headline": "Takeover target Imperial should seek £52 a share or walk away, investor says",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/takeover-target-imperial-should-seek-52-a-share-or-walk-away-investor-says-11797620128101.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T18:55:27Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "An investor is publicly demanding a specific takeover price of £52 per share for Imperial, signaling potential M&A activity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "An investor is publicly demanding a specific takeover price of £52 per share for Imperial, signaling potential M&A activity.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Imperial",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1961,55 +2010,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-644",
-      "headline": "Adani Group to invest over ₹50,000 crore in green energy in West Bengal",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/adani-group-to-invest-over-50000-crore-in-green-energy-in-west-bengal/article71831682.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T14:02:34Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Adani Group announced a major capital investment of over 50,000 crore rupees in green energy projects in West Bengal.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Adani Group announced a major capital investment of over 50,000 crore rupees in green energy projects in West Bengal.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Group",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350637,9 +350637,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 125086,
-    "news_picked_today": 1761,
-    "news_dropped_today": 17057
+    "news_seen_today": 125124,
+    "news_picked_today": 1768,
+    "news_dropped_today": 17088
   },
   "book_momentum": {
     "live_count": 8,
