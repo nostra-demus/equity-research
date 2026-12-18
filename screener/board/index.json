@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:42:26Z",
+  "generated_at": "2026-12-18T22:55:01Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-780",
@@ -934,6 +934,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-824",
+      "headline": "L3Harris Breaks Ground On Major Rocket Motor Facility Expansion In Virginia",
+      "headline_en": null,
+      "url": "https://www.defensedaily.com/l3harris-breaks-ground-on-major-rocket-motor-facility-expansion-in-virginia/business-financial/",
+      "source_name": "Defense Daily",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T22:26:35Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "L3Harris is expanding its rocket motor production capacity in Virginia.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "L3Harris is expanding its rocket motor production capacity in Virginia.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "L3Harris Technologies",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1931,60 +1980,6 @@
           "name": "Gran Tierra Energy",
           "ticker": null,
           "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-677",
-      "headline": "Aditya Birla Real Estate partners with Shipra Group to build Rs 5,300 cr housing project in Noida",
-      "headline_en": null,
-      "url": "https://economictimes.indiatimes.com/markets/digital-real-estate/realty-news/aditya-birla-real-estate-partners-with-shipra-group-to-build-rs-5300-cr-housing-project-in-noida/articleshow/136856268.cms",
-      "source_name": "The Economic Times",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T15:02:20Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Aditya Birla Real Estate and Shipra Group announced a Rs 5,300 crore housing project.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Aditya Birla Real Estate and Shipra Group announced a Rs 5,300 crore housing project.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aditya Birla Real Estate",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "Shipra Group",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -350757,9 +350752,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 132067,
-    "news_picked_today": 1996,
-    "news_dropped_today": 20602
+    "news_seen_today": 132228,
+    "news_picked_today": 2007,
+    "news_dropped_today": 20735
   },
   "book_momentum": {
     "live_count": 8,
