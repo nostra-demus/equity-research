@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-18T00:19:41Z",
+  "generated_at": "2026-12-18T00:27:42Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261218-033",
+      "headline": "Block agrees to $964M penalty over Cash App anti-money laundering failures",
+      "headline_en": null,
+      "url": "https://cointelegraph.com/news/block-agrees-to-964m-penalty-over-cash-app-anti-money-laundering-failures?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+      "source_name": "Cointelegraph",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T00:18:02Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Block agreed to a $964 million penalty for anti-money laundering failures.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Block agreed to a $964 million penalty for anti-money laundering failures.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Block",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261218-023",
       "headline": "NIKE, Inc. Reports Fiscal 2027 Second Quarter Revenues of $11.0 billion",
@@ -141,6 +190,60 @@
         {
           "name": "Cisco Systems Inc.",
           "ticker": "CSCO",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-039",
+      "headline": "Novo Nordisk obesity jab wins US approval as it battles to catch Eli Lilly",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/32172922-e667-4fcc-ba46-e50267fcc7f7?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-17T23:19:44Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Novo Nordisk received US approval for an obesity drug, a major product milestone that directly impacts revenue growth and competitive positioning against Eli Lilly.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Novo Nordisk received US approval for an obesity drug, a major product milestone that directly impacts revenue growth and competitive positioning against Eli Lilly.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 0,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Novo Nordisk",
+          "ticker": null,
+          "listing_country": "DK"
+        },
+        {
+          "name": "Eli Lilly",
+          "ticker": null,
           "listing_country": "US"
         }
       ],
@@ -579,6 +682,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-032",
+      "headline": "Micron Technology Q1 Earnings Call Highlights",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/micron-technology-q1-earnings-call-highlights",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T00:12:27Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Routine earnings recap for Micron Technology.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 68,
+      "triage_reason": "Routine earnings recap for Micron Technology.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Micron Technology",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-022",
       "headline": "Green Brick Partners, Inc. Enters into the Fourteenth Amendment to the Credit Agreement",
       "headline_en": null,
@@ -717,6 +869,55 @@
         {
           "name": "Kunlun Material",
           "ticker": "03917",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-036",
+      "headline": "C919 jet supplier Zhejiang Xizi paves way for IPO amid China aviation boom",
+      "headline_en": null,
+      "url": "https://www.scmp.com/business/china-business/article/3378537/c919-jet-supplier-zhejiang-xizi-paves-way-ipo-amid-china-aviation-boom",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T00:22:41Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Zhejiang Xizi is preparing for an IPO, which is a significant capital event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "Zhejiang Xizi is preparing for an IPO, which is a significant capital event for the company.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Zhejiang Xizi",
+          "ticker": null,
           "listing_country": "CN"
         }
       ],
@@ -873,6 +1074,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-037",
+      "headline": "Rep. Trahan Proposes New Guardrails for Frontier AI",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-18/rep-trahan-proposes-new-guardrails-for-frontier-ai-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T00:18:54Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Proposed new guardrails for frontier AI could increase regulatory compliance costs for the technology sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 56,
+      "triage_reason": "Proposed new guardrails for frontier AI could increase regulatory compliance costs for the technology sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-028",
       "headline": "Sen. Rounds Questions Lutnick’s Chip Control Timeline",
       "headline_en": null,
@@ -909,6 +1153,49 @@
         "regulatory"
       ],
       "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-034",
+      "headline": "Banks Facing AI-Fueled Cyberattacks Suspected From China, State Actors",
+      "headline_en": null,
+      "url": "https://www.wsj.com/finance/banking/banks-facing-ai-fueled-cyberattacks-suspected-from-china-state-actors-043d9930?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T00:16:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Reports of AI-fueled cyberattacks targeting the banking sector increase operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "Reports of AI-fueled cyberattacks targeting the banking sector increase operational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": "cybersecurity",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "cybersecurity"
+      ],
+      "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
       "dismissed": false,
@@ -1150,6 +1437,49 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-038",
+      "headline": "S. Korea's Lee visits Peruvian naval base, pledges support for joint submarine construction",
+      "headline_en": null,
+      "url": "https://en.yna.co.kr/view/AEN20261218002100315",
+      "source_name": "Yonhap News Agency — All News (English)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T00:20:33Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "South Korea pledged support for joint submarine construction with Peru, representing a potential commercial opportunity for the Korean defense sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 49,
+      "triage_reason": "South Korea pledged support for joint submarine construction with Peru, representing a potential commercial opportunity for the Korean defense sector.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -349591,7 +349921,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6196,
+    "inbox_unconsumed": 6203,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -349600,9 +349930,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 173,
-    "news_picked_today": 31,
-    "news_dropped_today": 142
+    "news_seen_today": 208,
+    "news_picked_today": 39,
+    "news_dropped_today": 169
   },
   "book_momentum": {
     "live_count": 8,
