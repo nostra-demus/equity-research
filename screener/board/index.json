@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:22:51Z",
+  "generated_at": "2026-12-18T15:26:04Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-631",
@@ -1187,6 +1187,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-662",
+      "headline": "TotalEnergies Bets on U.S. LNG Exports with Rio Grande Expansion",
+      "headline_en": null,
+      "url": "https://oilprice.com/Latest-Energy-News/World-News/TotalEnergies-Bets-on-US-LNG-Exports-with-Rio-Grande-Expansion.html",
+      "source_name": "OilPrice.com",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T12:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "TotalEnergies is making a major capital investment in US LNG export capacity.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TotalEnergies is making a major capital investment in US LNG export capacity.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TotalEnergies",
+          "ticker": null,
+          "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-651",
       "headline": "Otter Tail Corporation Announces Five-Year Capital Investment Plan Totaling $2.4 Billion",
       "headline_en": null,
@@ -1934,55 +1983,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-231",
-      "headline": "Black Box bags $140 million data center order; here's what happens to its full-year guidance",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/black-box-share-price-company-bags-data-center-order-what-happens-to-its-full-year-guidance-20056839.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:30:38Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Black Box secured a $140 million data center contract, which is a significant revenue-generating event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Black Box secured a $140 million data center contract, which is a significant revenue-generating event.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Black Box",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350608,9 +350608,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 117499,
-    "news_picked_today": 1302,
-    "news_dropped_today": 14652
+    "news_seen_today": 117939,
+    "news_picked_today": 1324,
+    "news_dropped_today": 14702
   },
   "book_momentum": {
     "live_count": 8,
