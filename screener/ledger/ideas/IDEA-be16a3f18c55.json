@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-be16a3f18c55",
-  "idea_version": "IDEAV-2bc64031ebe7883b",
-  "idea_version_started_at": "2026-12-17T10:25:07Z",
+  "idea_version": "IDEAV-9ac9f7d61cefe37d",
+  "idea_version_started_at": "2026-12-18T01:47:33Z",
   "ticker": "XOM",
   "company": "ExxonMobil",
   "exchange": "NYSE",
@@ -11,25 +11,26 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "long",
   "pair_with": null,
-  "reason": "ExxonMobil and partners have reached a Final Investment Decision on the $13.85 billion Papua LNG project, securing long-term supply capacity for the high-demand Asian energy market.",
-  "why_now": "The Final Investment Decision (FID) was confirmed on December 17, 2024, transitioning the project from speculative to active capital execution.",
-  "conviction": 65,
+  "reason": "The final investment decision on the $13.85 billion Papua LNG project secures a significant long-term production growth asset for the company.",
+  "why_now": "The project reached its final investment decision on December 18, 2026.",
+  "conviction": 75,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 73,
+  "trade_score": 67,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 20,
+    "impact": 21,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
-    "corroboration": 7,
+    "corroboration": 0,
     "learning_adjustment": 0
   },
   "trade_readiness": "needs_data",
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
+    "independent confirmation",
     "live price, liquidity, and consensus"
   ],
   "learning": {
@@ -42,23 +43,21 @@
     "evidenceIds": []
   },
   "priced_in": "room",
-  "thesis_type": "commodity_conditional",
+  "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-17fe1f5fe463",
-    "EVT-af68537ec1da"
+    "EVT-f6408bd4bdbc"
   ],
-  "primary_source_event_id": "EVT-17fe1f5fe463",
+  "primary_source_event_id": "EVT-f6408bd4bdbc",
   "source_headlines": [
-    "Santos, JV Partners Take Final Investment Decision on $13.85 Billion Papua LNG Project",
-    "ExxonMobil invests $14.5 billion in Papua New Guinea as the country eyes Asian energy market"
+    "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project"
   ],
-  "source_headline": "Santos, JV Partners Take Final Investment Decision on $13.85 Billion Papua LNG Project",
+  "source_headline": "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project",
   "source_url": "https://www.wsj.com/business/energy-oil/santos-jv-partners-take-final-investment-decision-on-13-85-billion-papua-lng-project-74a9eedb?mod=rss_markets_main",
   "source_name": "The Wall Street Journal",
   "materiality_max": 100,
-  "newest_source_at": "2026-12-17T08:01:06Z",
+  "newest_source_at": "2026-12-18T00:51:00Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-17T10:25:07Z",
-  "updated_at": "2026-12-17T10:25:07Z",
-  "decay_at": "2026-12-18T20:01:06Z",
+  "updated_at": "2026-12-18T01:47:33Z",
+  "decay_at": "2026-12-19T12:51:00Z",
   "status": "live",
   "promoted_signal_id": null
 }
