@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:20:42Z",
+  "generated_at": "2026-12-18T11:24:37Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-418",
@@ -436,6 +436,55 @@
           "name": "CD Private Equity Fund I",
           "ticker": "CD1",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-425",
+      "headline": "Filatex India sees textile demand rising after India-EU trade deal; guides 15% volume growth",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/filatex-india-textile-demand-rising-india-eu-trade-deal-fta-15-percent-volume-growth-yarn-polyester-manufacturer-garment-exports-alpha-article-20057029.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T09:46:37Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Filatex India guides for 15% volume growth citing trade deal tailwinds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Filatex India guides for 15% volume growth citing trade deal tailwinds.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "guidance_change",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "guidance_change"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Filatex India",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "small",
@@ -1914,55 +1963,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-421",
-      "headline": "EDGE MEDICAL-B (02675): PROPOSED CHANGE OF AUDITOR",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801060.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-18T10:04:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Edge Medical-B proposed a change of auditor, which can be a governance red flag.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Edge Medical-B proposed a change of auditor, which can be a governance red flag.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "accounting_restatement",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Edge Medical-B",
-          "ticker": "02675",
-          "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350390,9 +350390,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 73643,
-    "news_picked_today": 750,
-    "news_dropped_today": 11388
+    "news_seen_today": 74004,
+    "news_picked_today": 758,
+    "news_dropped_today": 11404
   },
   "book_momentum": {
     "live_count": 8,
