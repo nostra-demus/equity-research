@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:26:58Z",
+  "generated_at": "2026-12-18T11:35:27Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-418",
@@ -1833,6 +1833,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-455",
+      "headline": "BOJ Hikes Rate to Highest Since 1995; Micron Disappoints | Daybreak Europe 12/18/2026",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-18/daybreak-europe-12-18-2026-video",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T09:07:40Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "The Bank of Japan raised rates to the highest level since 1995, a major macro event, alongside a disappointing earnings report from Micron.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "The Bank of Japan raised rates to the highest level since 1995, a major macro event, alongside a disappointing earnings report from Micron.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "macro_sector",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [
+        {
+          "name": "Micron Technology",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-304",
       "headline": "BOJ raises rates to 1.5%; most hikes in a single year since 1989",
       "headline_en": null,
@@ -1920,49 +1970,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-211",
-      "headline": "BOJ raises key rate to 1.5% in 3rd hike of year, 1st such move in 37 yrs",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261218/p2g/00m/0bu/030000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:06:59Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The Bank of Japan raised its key rate to 1.5%, the third hike this year and the first such move in 37 years.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 98,
-      "triage_reason": "The Bank of Japan raised its key rate to 1.5%, the third hike this year and the first such move in 37 years.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350390,9 +350397,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 74654,
-    "news_picked_today": 766,
-    "news_dropped_today": 11420
+    "news_seen_today": 76558,
+    "news_picked_today": 797,
+    "news_dropped_today": 11509
   },
   "book_momentum": {
     "live_count": 8,
