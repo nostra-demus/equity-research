@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:22:23Z",
+  "generated_at": "2026-12-18T12:34:22Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-482",
@@ -1838,6 +1838,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-483",
+      "headline": "LVGEM CHINA (00095): INSIDE INFORMATION - FORCED SALE OF MORTGAGED PROPERTY",
+      "headline_en": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121801439.pdf",
+      "source_name": "HKEXnews (HK Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-18T11:26:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Lvgem China announced a forced sale of mortgaged property, indicating potential liquidity stress.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "Lvgem China announced a forced sale of mortgaged property, indicating potential liquidity stress.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "LVGEM CHINA",
+          "ticker": "00095",
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-412",
       "headline": "MYX: ACCC decision on sale of International segment to Evaris",
       "headline_en": null,
@@ -1932,55 +1981,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-179",
-      "headline": "Micron beats earnings estimates, but shares slide 7%: Why stock is falling — 3 reasons investors are turning cautious",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/micron-beats-earnings-estimates-but-shares-slide-7-why-stock-is-falling-3-reasons-investors-are-turning-cautious-11797560333489.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:32:05Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Micron shares fell 7% despite beating earnings estimates, indicating market concern over guidance or future outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "Micron shares fell 7% despite beating earnings estimates, indicating market concern over guidance or future outlook.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron Technology",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350186,9 +350186,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 91618,
-    "news_picked_today": 887,
-    "news_dropped_today": 11971
+    "news_seen_today": 95260,
+    "news_picked_today": 893,
+    "news_dropped_today": 12253
   },
   "book_momentum": {
     "live_count": 8,
