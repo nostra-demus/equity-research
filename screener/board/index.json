@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T03:53:29Z",
+  "generated_at": "2026-12-18T04:06:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-233",
@@ -43,6 +43,55 @@
           "name": "Hyundai Motor Group",
           "ticker": null,
           "listing_country": "KR"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-253",
+      "headline": "US stock market today: Nike stock price falls over 3% post Q2 earnings miss; shares down 45% in 2026",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/us-stock-market-today-nike-stock-price-falls-over-3-post-q2-earnings-miss-shares-down-45-in-2026-11797565135879.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T03:52:37Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Nike reported a Q2 earnings miss with shares down 45% in 2026.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Nike reported a Q2 earnings miss with shares down 45% in 2026.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nike",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -1372,31 +1421,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261218-228",
-      "headline": "Notenbanken: Bank of Japan hebt Leitzins auf höchsten Stand seit 1995",
-      "headline_en": "Central Banks: Bank of Japan raises key interest rate to highest level since 1995",
-      "url": "https://www.handelsblatt.com/finanzen/geldpolitik/notenbanken-bank-of-japan-hebt-leitzins-auf-hoechsten-stand-seit-1995/100278810.html",
-      "source_name": "Handelsblatt",
+      "inbox_id": "INB-20261218-255",
+      "headline": "BOJ Raises Rates, Capping 2026 With Most Hikes Since 1989",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/videos/2026-12-18/boj-raises-rates-ending-2026-with-third-hike-video",
+      "source_name": "Bloomberg",
       "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:12:08Z",
+      "found_at": "2026-12-18T03:57:30Z",
       "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The Bank of Japan raised its benchmark interest rate to the highest level since 1995.",
+      "prelim_note": "The Bank of Japan raised interest rates, marking the most hikes since 1989.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 92,
-      "triage_reason": "The Bank of Japan raised its benchmark interest rate to the highest level since 1995.",
+      "triage_reason": "The Bank of Japan raised interest rates, marking the most hikes since 1989.",
       "region": "JP",
       "relevance": "material",
-      "materiality_pre_score": 80,
+      "materiality_pre_score": 85,
       "rank_factors": {
-        "materiality": 80,
+        "materiality": 85,
         "source_tier": 0,
         "scope": 2,
         "event": 0,
         "size": 0,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "policy",
@@ -1415,20 +1464,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261218-163",
-      "headline": "BOJ Live News: Japan Set for Most Interest Rate Hikes Since 1989",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/live-blog/2026-12-18/bank-of-japan-monetary-policy-decision",
-      "source_name": "Bloomberg",
+      "inbox_id": "INB-20261218-228",
+      "headline": "Notenbanken: Bank of Japan hebt Leitzins auf höchsten Stand seit 1995",
+      "headline_en": "Central Banks: Bank of Japan raises key interest rate to highest level since 1995",
+      "url": "https://www.handelsblatt.com/finanzen/geldpolitik/notenbanken-bank-of-japan-hebt-leitzins-auf-hoechsten-stand-seit-1995/100278810.html",
+      "source_name": "Handelsblatt",
       "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:17:19Z",
+      "found_at": "2026-12-18T03:12:08Z",
       "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The Bank of Japan is signaling a significant shift in monetary policy, which impacts global capital flows.",
+      "prelim_note": "The Bank of Japan raised its benchmark interest rate to the highest level since 1995.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 92,
-      "triage_reason": "The Bank of Japan is signaling a significant shift in monetary policy, which impacts global capital flows.",
+      "triage_reason": "The Bank of Japan raised its benchmark interest rate to the highest level since 1995.",
       "region": "JP",
       "relevance": "material",
       "materiality_pre_score": 80,
@@ -1904,55 +1953,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-246",
-      "headline": "Talos Energy Inc. Announces Increase in Credit Facility Borrowing Base and Commitments to $1 Billion",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/talos-energy-inc-announces-increase-credit-facility-borrowing-base-and-commitments-1",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:18:27Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Talos Energy increased its credit facility borrowing base to $1 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Talos Energy increased its credit facility borrowing base to $1 billion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Talos Energy Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350154,9 +350154,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1616,
-    "news_picked_today": 305,
-    "news_dropped_today": 1284
+    "news_seen_today": 1951,
+    "news_picked_today": 316,
+    "news_dropped_today": 1561
   },
   "book_momentum": {
     "live_count": 8,
