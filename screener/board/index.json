@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T19:28:57Z",
+  "generated_at": "2026-12-18T19:37:40Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-780",
@@ -934,6 +934,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-796",
+      "headline": "Here Group Q1 Loss Widens On Lower Revenue",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/here-group-q1-loss-widens-lower-revenue",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T19:17:38Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Here Group reported a widened Q1 loss on lower revenue, indicating deteriorating financial performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Here Group reported a widened Q1 loss on lower revenue, indicating deteriorating financial performance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Here Group",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1944,61 +1993,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-682",
-      "headline": "Punch List: Amtrak opens third phase of $6B Baltimore tunnel, Trimble sells 2 divisions for $2.2B",
-      "headline_en": null,
-      "url": "https://www.constructiondive.com/news/punch-list-amtrak-opens-phase-baltimore-tunnel-trimble-sells-businesses/886282/",
-      "source_name": "Construction Dive",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T14:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Trimble sold two divisions for $2.2 billion, and Amtrak opened a $6 billion tunnel phase.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Trimble sold two divisions for $2.2 billion, and Amtrak opened a $6 billion tunnel phase.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex",
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amtrak",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Trimble",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -308066,151 +308060,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-0f7624a20f1c",
-      "idea_version": "IDEAV-27ba42765c3fde20",
-      "idea_version_started_at": "2026-12-17T10:25:07Z",
-      "ticker": "HILS",
-      "company": "Hill & Smith",
-      "exchange": "LSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The acquisition of Belding Tank Technologies for $48 million expands the company's footprint in the US infrastructure and industrial tank markets.",
-      "why_now": "The acquisition was announced on December 17, 2024, providing an immediate inorganic growth catalyst.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-be2f0cffe1dc"
-      ],
-      "primary_source_event_id": "EVT-be2f0cffe1dc",
-      "source_headlines": [
-        "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln"
-      ],
-      "source_headline": "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln",
-      "source_url": "https://www.nasdaq.com/articles/hill-smith-announces-acquisition-belding-tank-technologies-initial-48-mln",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T07:35:09Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T10:25:07Z",
-      "updated_at": "2026-12-17T10:25:07Z",
-      "decay_at": "2026-12-18T19:35:09Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-43de7f372b3f",
-      "idea_version": "IDEAV-329efe78de61b7e5",
-      "idea_version_started_at": "2026-12-17T10:25:07Z",
-      "ticker": "052690",
-      "company": "KEPCO KPS",
-      "exchange": "KRX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company is participating in a massive 7 trillion KRW Southwest offshore wind power project, significantly expanding its renewable energy services backlog.",
-      "why_now": "Project participation was confirmed on December 17, 2024, marking a major scale-up in the company's green energy portfolio.",
-      "conviction": 55,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "price and market expectations",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "unknown",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b9e4433b00ae"
-      ],
-      "primary_source_event_id": "EVT-b9e4433b00ae",
-      "source_headlines": [
-        "KEPCO KPS to participate in a 7 trillion KRW Southwest offshore wind power project"
-      ],
-      "source_headline": "한전KPS, 7조원대 서남권 해상풍력 사업 참여",
-      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284041",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T07:37:20Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T10:25:07Z",
-      "updated_at": "2026-12-17T10:25:07Z",
-      "decay_at": "2026-12-18T19:37:20Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e056ccb631e0",
       "idea_version": "IDEAV-a047e228352d191f",
       "idea_version_started_at": "2026-12-18T13:21:09Z",
@@ -310976,6 +310825,151 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-0f7624a20f1c",
+      "idea_version": "IDEAV-27ba42765c3fde20",
+      "idea_version_started_at": "2026-12-17T10:25:07Z",
+      "ticker": "HILS",
+      "company": "Hill & Smith",
+      "exchange": "LSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The acquisition of Belding Tank Technologies for $48 million expands the company's footprint in the US infrastructure and industrial tank markets.",
+      "why_now": "The acquisition was announced on December 17, 2024, providing an immediate inorganic growth catalyst.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-be2f0cffe1dc"
+      ],
+      "primary_source_event_id": "EVT-be2f0cffe1dc",
+      "source_headlines": [
+        "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln"
+      ],
+      "source_headline": "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln",
+      "source_url": "https://www.nasdaq.com/articles/hill-smith-announces-acquisition-belding-tank-technologies-initial-48-mln",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T07:35:09Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T10:25:07Z",
+      "updated_at": "2026-12-17T10:25:07Z",
+      "decay_at": "2026-12-18T19:35:09Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-43de7f372b3f",
+      "idea_version": "IDEAV-329efe78de61b7e5",
+      "idea_version_started_at": "2026-12-17T10:25:07Z",
+      "ticker": "052690",
+      "company": "KEPCO KPS",
+      "exchange": "KRX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company is participating in a massive 7 trillion KRW Southwest offshore wind power project, significantly expanding its renewable energy services backlog.",
+      "why_now": "Project participation was confirmed on December 17, 2024, marking a major scale-up in the company's green energy portfolio.",
+      "conviction": 55,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b9e4433b00ae"
+      ],
+      "primary_source_event_id": "EVT-b9e4433b00ae",
+      "source_headlines": [
+        "KEPCO KPS to participate in a 7 trillion KRW Southwest offshore wind power project"
+      ],
+      "source_headline": "한전KPS, 7조원대 서남권 해상풍력 사업 참여",
+      "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284041",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T07:37:20Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T10:25:07Z",
+      "updated_at": "2026-12-17T10:25:07Z",
+      "decay_at": "2026-12-18T19:37:20Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-b19df79a9ea4",
       "idea_version": "IDEAV-33a2a3cc813aad05",
       "idea_version_started_at": "2026-12-17T10:04:24Z",
@@ -313433,14 +313427,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 557,
+    "total_count": 559,
     "shown_count": 500,
-    "hidden_count": 57,
+    "hidden_count": 59,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 291,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 41
       },
       "short": {
         "total_count": 268,
@@ -313464,6 +313458,157 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-43de7f372b3f",
+        "idea_version": "IDEAV-329efe78de61b7e5",
+        "idea_version_started_at": "2026-12-17T10:25:07Z",
+        "ticker": "052690",
+        "company": "KEPCO KPS",
+        "exchange": "KRX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company is participating in a massive 7 trillion KRW Southwest offshore wind power project, significantly expanding its renewable energy services backlog.",
+        "why_now": "Project participation was confirmed on December 17, 2024, marking a major scale-up in the company's green energy portfolio.",
+        "conviction": 55,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "price and market expectations",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "unknown",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b9e4433b00ae"
+        ],
+        "primary_source_event_id": "EVT-b9e4433b00ae",
+        "source_headlines": [
+          "KEPCO KPS to participate in a 7 trillion KRW Southwest offshore wind power project"
+        ],
+        "source_headline": "한전KPS, 7조원대 서남권 해상풍력 사업 참여",
+        "source_url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284041",
+        "source_name": "Business Korea — All Articles (CDN)",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T07:37:20Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T10:25:07Z",
+        "updated_at": "2026-12-17T10:25:07Z",
+        "decay_at": "2026-12-18T19:37:20Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T19:37:20Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-0f7624a20f1c",
+        "idea_version": "IDEAV-27ba42765c3fde20",
+        "idea_version_started_at": "2026-12-17T10:25:07Z",
+        "ticker": "HILS",
+        "company": "Hill & Smith",
+        "exchange": "LSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The acquisition of Belding Tank Technologies for $48 million expands the company's footprint in the US infrastructure and industrial tank markets.",
+        "why_now": "The acquisition was announced on December 17, 2024, providing an immediate inorganic growth catalyst.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-be2f0cffe1dc"
+        ],
+        "primary_source_event_id": "EVT-be2f0cffe1dc",
+        "source_headlines": [
+          "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln"
+        ],
+        "source_headline": "Hill & Smith Announces Acquisition Of Belding Tank Technologies For Initial $48 Mln",
+        "source_url": "https://www.nasdaq.com/articles/hill-smith-announces-acquisition-belding-tank-technologies-initial-48-mln",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T07:35:09Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T10:25:07Z",
+        "updated_at": "2026-12-17T10:25:07Z",
+        "decay_at": "2026-12-18T19:35:09Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T19:35:09Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b19df79a9ea4",
         "idea_version": "IDEAV-33a2a3cc813aad05",
@@ -344703,154 +344848,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-be16a3f18c55",
-        "idea_version": "IDEAV-1760589f2722e6ed",
-        "idea_version_started_at": "2026-12-06T03:23:44Z",
-        "ticker": "XOM",
-        "company": "Exxon Mobil",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Explosions involving five oil tankers near the Strait of Hormuz threaten global supply chains, likely driving a short-term spike in crude oil prices and benefiting integrated energy producers.",
-        "why_now": "The incident occurred on 2026-12-06, creating immediate supply disruption fears.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "commodity_conditional",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-9ccf037090d1"
-        ],
-        "primary_source_event_id": "EVT-9ccf037090d1",
-        "source_headlines": [
-          "5 Oil Tankers Explode, Catch Fire Near Strait Of Hormuz Amid Iran-US Tensions, Says IRGC"
-        ],
-        "source_headline": "5 Oil Tankers Explode, Catch Fire Near Strait Of Hormuz Amid Iran-US Tensions, Says IRGC",
-        "source_url": "https://www.freepressjournal.in/world/5-oil-tankers-explode-catch-fire-near-strait-of-hormuz-amid-iran-us-tensions-says-irgc",
-        "source_name": "Free Press Journal",
-        "materiality_max": 68,
-        "newest_source_at": "2026-12-06T02:29:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T00:37:10Z",
-        "updated_at": "2026-12-06T03:23:44Z",
-        "decay_at": "2026-12-07T14:29:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T03:05:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-9f47945c8197",
-        "idea_version": "IDEAV-bda512d0008fa686",
-        "idea_version_started_at": "2026-12-06T03:23:44Z",
-        "ticker": "LMT",
-        "company": "Lockheed Martin",
-        "exchange": "NYSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The Pentagon's identified $45 billion munitions shortfall necessitates increased procurement budgets, directly benefiting major defense contractors like Lockheed Martin.",
-        "why_now": "The official assessment of the funding gap was released on 2026-12-06, signaling an immediate shift in procurement priorities.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 67,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 21,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "sector_cycle",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-ae73d55858ce"
-        ],
-        "primary_source_event_id": "EVT-ae73d55858ce",
-        "source_headlines": [
-          "Pentagon Official Puts $45 Billion Price Tag On Munitions Gap"
-        ],
-        "source_headline": "Pentagon Official Puts $45 Billion Price Tag On Munitions Gap",
-        "source_url": "https://www.ndtvprofit.com/economy/pentagon-official-puts-45-billion-price-tag-on-munitions-gap-12423752#publisher=newsstand",
-        "source_name": "NDTV Profit",
-        "materiality_max": 70,
-        "newest_source_at": "2026-12-06T02:27:17Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T03:23:44Z",
-        "updated_at": "2026-12-06T03:23:44Z",
-        "decay_at": "2026-12-07T14:27:17Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T03:05:48Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-a6e1554fcac7",
         "idea_version": "IDEAV-003484bad7abe5dd",
         "idea_version_started_at": "2026-12-06T02:32:23Z",
@@ -350677,7 +350674,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3430,
-    "live_count": 62,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350696,9 +350693,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 125274,
-    "news_picked_today": 1797,
-    "news_dropped_today": 17209
+    "news_seen_today": 125360,
+    "news_picked_today": 1809,
+    "news_dropped_today": 17283
   },
   "book_momentum": {
     "live_count": 8,
