@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T22:57:00Z",
+  "generated_at": "2026-12-18T23:07:13Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-780",
@@ -931,6 +931,55 @@
           "name": "CD Private Equity Fund I",
           "ticker": "CD1",
           "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-825",
+      "headline": "BX Liquidation, Inc. Announces Chapter 11 Plan Effectiveness on December 17, 2026",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bx-liquidation-inc-announces-chapter-11-plan-effectiveness-december-17-2026",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T22:28:57Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "BX Liquidation, Inc. has reached the effectiveness stage of its Chapter 11 bankruptcy plan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BX Liquidation, Inc. has reached the effectiveness stage of its Chapter 11 bankruptcy plan.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BX Liquidation, Inc.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "small",
@@ -1929,60 +1978,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-685",
-      "headline": "Maurel & Prom Seals $1.3B Acquisition of Gran Tierra Assets",
-      "headline_en": null,
-      "url": "https://www.rigzone.com/news/maurel_prom_seals_13b_acquisition_of_gran_tierra_assets-18-dec-2026-185356-article/?rss=true",
-      "source_name": "Rigzone",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T15:53:26Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Maurel & Prom is acquiring Gran Tierra assets for $1.3 billion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Maurel & Prom is acquiring Gran Tierra assets for $1.3 billion.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Maurel & Prom",
-          "ticker": null,
-          "listing_country": "FR"
-        },
-        {
-          "name": "Gran Tierra Energy",
-          "ticker": null,
-          "listing_country": "CA"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350752,9 +350747,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 132245,
-    "news_picked_today": 2012,
-    "news_dropped_today": 20747
+    "news_seen_today": 132353,
+    "news_picked_today": 2026,
+    "news_dropped_today": 20841
   },
   "book_momentum": {
     "live_count": 8,
