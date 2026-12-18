@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T09:53:14Z",
+  "generated_at": "2026-12-18T10:02:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-387",
@@ -1439,6 +1439,56 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-412",
+      "headline": "MYX: ACCC decision on sale of International segment to Evaris",
+      "headline_en": null,
+      "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.MYX?key=2924-03176733-3A709398",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-18T09:21:58Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "ACCC regulatory decision on MYX's sale of International segment to Evaris; regulatory approval/rejection of a named transaction directly alters revenue, capital structure, and operational scope.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "ACCC regulatory decision on MYX's sale of International segment to Evaris; regulatory approval/rejection of a named transaction directly alters revenue, capital structure, and operational scope.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 72,
+      "rank_factors": {
+        "materiality": 72,
+        "source_tier": 8,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "MYX",
+          "ticker": null,
+          "listing_country": "AU"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-179",
       "headline": "Micron beats earnings estimates, but shares slide 7%: Why stock is falling — 3 reasons investors are turning cautious",
       "headline_en": null,
@@ -1915,55 +1965,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-384",
-      "headline": "Daewoo E&C clinches 3.2 tln won LNG deal in Papua New Guinea",
-      "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261218007800320",
-      "source_name": "Yonhap News Agency — All News (English)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T05:37:59Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Daewoo E&C wins a massive 3.2 trillion won LNG contract in Papua New Guinea.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Daewoo E&C wins a massive 3.2 trillion won LNG contract in Papua New Guinea.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 3,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Daewoo E&C",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -307901,78 +307902,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4b7517872828",
-      "idea_version": "IDEAV-fa3675cfb706fbc1",
-      "idea_version_started_at": "2026-12-17T01:19:25Z",
-      "ticker": "LEN",
-      "company": "Lennar Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Lennar missed Q4 earnings estimates while management cited a material deterioration in broader housing market demand, signaling margin pressure.",
-      "why_now": "Q4 earnings were reported with severe housing market commentary on December 16, 2026.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7fb2b83cc9fa"
-      ],
-      "primary_source_event_id": "EVT-7fb2b83cc9fa",
-      "source_headlines": [
-        "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'"
-      ],
-      "source_headline": "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'",
-      "source_url": "https://www.benzinga.com/markets/earnings/26/12/64233345/len-earnings-q4-fy2026",
-      "source_name": "Benzinga",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T22:00:53Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T01:19:25Z",
-      "updated_at": "2026-12-17T01:19:25Z",
-      "decay_at": "2026-12-18T10:00:53Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-7ce80b338414",
       "idea_version": "IDEAV-19d8532c5559d48f",
       "idea_version_started_at": "2026-12-17T03:57:24Z",
@@ -311453,6 +311382,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4b7517872828",
+      "idea_version": "IDEAV-fa3675cfb706fbc1",
+      "idea_version_started_at": "2026-12-17T01:19:25Z",
+      "ticker": "LEN",
+      "company": "Lennar Corporation",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "Lennar missed Q4 earnings estimates while management cited a material deterioration in broader housing market demand, signaling margin pressure.",
+      "why_now": "Q4 earnings were reported with severe housing market commentary on December 16, 2026.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7fb2b83cc9fa"
+      ],
+      "primary_source_event_id": "EVT-7fb2b83cc9fa",
+      "source_headlines": [
+        "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'"
+      ],
+      "source_headline": "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'",
+      "source_url": "https://www.benzinga.com/markets/earnings/26/12/64233345/len-earnings-q4-fy2026",
+      "source_name": "Benzinga",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-16T22:00:53Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T01:19:25Z",
+      "updated_at": "2026-12-17T01:19:25Z",
+      "decay_at": "2026-12-18T10:00:53Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-0b64a2ce2686",
       "idea_version": "IDEAV-7196c6ae0676d033",
       "idea_version_started_at": "2026-12-17T00:50:00Z",
@@ -313129,9 +313130,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 547,
+    "total_count": 548,
     "shown_count": 500,
-    "hidden_count": 47,
+    "hidden_count": 48,
     "side_counts": {
       "long": {
         "total_count": 283,
@@ -313139,9 +313140,9 @@
         "hidden_count": 33
       },
       "short": {
-        "total_count": 264,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 15
       }
     },
     "retention": {
@@ -313160,6 +313161,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4b7517872828",
+        "idea_version": "IDEAV-fa3675cfb706fbc1",
+        "idea_version_started_at": "2026-12-17T01:19:25Z",
+        "ticker": "LEN",
+        "company": "Lennar Corporation",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Lennar missed Q4 earnings estimates while management cited a material deterioration in broader housing market demand, signaling margin pressure.",
+        "why_now": "Q4 earnings were reported with severe housing market commentary on December 16, 2026.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7fb2b83cc9fa"
+        ],
+        "primary_source_event_id": "EVT-7fb2b83cc9fa",
+        "source_headlines": [
+          "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'"
+        ],
+        "source_headline": "Homebuilder Lennar Misses Q4 Estimates: CEO Says Housing Market 'Continued to Materially Deteriorate'",
+        "source_url": "https://www.benzinga.com/markets/earnings/26/12/64233345/len-earnings-q4-fy2026",
+        "source_name": "Benzinga",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T22:00:53Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T01:19:25Z",
+        "updated_at": "2026-12-17T01:19:25Z",
+        "decay_at": "2026-12-18T10:00:53Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-18T10:00:53Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-59066f739637",
         "idea_version": "IDEAV-7e1e37663e848c73",
@@ -350290,85 +350366,12 @@
         "archived_at": "2026-12-01T04:50:19Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-4f3a3561403d",
-        "idea_version": "IDEAV-b8a4f609b8b7b29d",
-        "idea_version_started_at": "2026-11-28T03:54:38Z",
-        "ticker": "MBGYY",
-        "company": "Mercedes-Benz",
-        "exchange": "OTC Markets",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Volkswagen's legal action involving a $1.2 billion tax dispute in India creates significant regulatory and financial uncertainty for German automakers operating in the region.",
-        "why_now": "The news of the litigation expansion broke on 2026-11-28.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-c8f7a30682be"
-        ],
-        "primary_source_event_id": "EVT-c8f7a30682be",
-        "source_headlines": [
-          "Volkswagen drags rivals Mercedes, BMW into $1.2 billion India tax fight"
-        ],
-        "source_headline": "Volkswagen drags rivals Mercedes, BMW into $1.2 billion India tax fight",
-        "source_url": "https://www.cnbctv18.com/business/volkswagen-drags-rivals-mercedes-bmw-into-usd-1-2-billion-india-tax-fight-2-20043477.htm",
-        "source_name": "CNBC-TV18",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-28T03:32:15Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-28T03:54:38Z",
-        "updated_at": "2026-11-28T03:54:38Z",
-        "decay_at": "2026-11-29T15:32:15Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-01T04:08:45Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3418,
-    "live_count": 68,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350387,9 +350390,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 57162,
-    "news_picked_today": 658,
-    "news_dropped_today": 9056
+    "news_seen_today": 58880,
+    "news_picked_today": 669,
+    "news_dropped_today": 9189
   },
   "book_momentum": {
     "live_count": 8,
