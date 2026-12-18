@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:44:23Z",
+  "generated_at": "2026-12-18T14:56:17Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-631",
@@ -1133,6 +1133,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-651",
+      "headline": "Otter Tail Corporation Announces Five-Year Capital Investment Plan Totaling $2.4 Billion",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/otter-tail-corporation-announces-five-year-capital-investment-plan-totaling-24-billion",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T12:08:36Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Otter Tail Corporation announced a $2.4 billion five-year capital investment plan.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Otter Tail Corporation announced a $2.4 billion five-year capital investment plan.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Otter Tail Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-646",
+      "headline": "Man Truck & Bus Eyes $1.1 Billion Germany Investment Following Labor Deal",
+      "headline_en": null,
+      "url": "https://www.wsj.com/business/man-truck-bus-eyes-1-1-billion-germany-investment-following-labor-deal-927c5fb0?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T11:58:00Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Man Truck & Bus announced a $1.1 billion investment in Germany following a labor agreement.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Man Truck & Bus announced a $1.1 billion investment in Germany following a labor agreement.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Man Truck & Bus",
+          "ticker": null,
+          "listing_country": "DE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-470",
       "headline": "SEACOR Marine Holdings Inc. Enters into Merger Agreement with Britoil Offshore Services Pte Ltd for $9.50 Per Share in Cash",
       "headline_en": null,
@@ -1885,106 +1983,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-252",
-      "headline": "BR Shetty faces fresh Bank of Baroda challenge over $15 billion claim",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/asia/india/br-shetty-faces-fresh-bank-of-baroda-challenge-over-15-billion-claim-1.500788058",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T03:18:22Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "BR Shetty is facing a new $15 billion legal claim from Bank of Baroda, representing a major litigation and solvency risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "BR Shetty is facing a new $15 billion legal claim from Bank of Baroda, representing a major litigation and solvency risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "litigation_enforcement",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BR Shetty",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-201",
-      "headline": "SpiceJet crisis: Lenders ask for fresh equity before extending credit, says report",
-      "headline_en": null,
-      "url": "https://www.businesstoday.in/latest/corporate/story/spicejet-crisis-lenders-ask-for-fresh-equity-before-extending-credit-says-report-574155-2026-12-18?utm_source=rssfeed",
-      "source_name": "Business Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:46:30Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "SpiceJet is facing a liquidity crisis where lenders are conditioning credit extensions on fresh equity infusion, signaling significant financial distress.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "SpiceJet is facing a liquidity crisis where lenders are conditioning credit extensions on fresh equity infusion, signaling significant financial distress.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "debt_credit",
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SpiceJet",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350543,9 +350541,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 114635,
-    "news_picked_today": 1208,
-    "news_dropped_today": 14266
+    "news_seen_today": 115555,
+    "news_picked_today": 1240,
+    "news_dropped_today": 14378
   },
   "book_momentum": {
     "live_count": 8,
