@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T17:17:39Z",
+  "generated_at": "2026-12-18T17:26:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-690",
@@ -1415,6 +1415,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-751",
+      "headline": "Google To Pay $1 Billion After FTC Alleges Gemini Was Enabled For Kids Without Consent",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/world/google-to-pay-1-billion-after-ftc-alleges-gemini-was-enabled-for-kids-without-consent-12483716#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T14:53:14Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Google faces a $1 billion payment following FTC allegations regarding Gemini's safety for children.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Google faces a $1 billion payment following FTC allegations regarding Gemini's safety for children.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Google",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-682",
       "headline": "Punch List: Amtrak opens third phase of $6B Baltimore tunnel, Trimble sells 2 divisions for $2.2B",
       "headline_en": null,
@@ -1960,55 +2009,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-651",
-      "headline": "Otter Tail Corporation Announces Five-Year Capital Investment Plan Totaling $2.4 Billion",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/otter-tail-corporation-announces-five-year-capital-investment-plan-totaling-24-billion",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T12:08:36Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Otter Tail Corporation announced a $2.4 billion five-year capital investment plan.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Otter Tail Corporation announced a $2.4 billion five-year capital investment plan.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Otter Tail Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350636,9 +350636,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 122793,
-    "news_picked_today": 1565,
-    "news_dropped_today": 16053
+    "news_seen_today": 123150,
+    "news_picked_today": 1588,
+    "news_dropped_today": 16150
   },
   "book_momentum": {
     "live_count": 8,
