@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T02:18:07Z",
+  "generated_at": "2026-12-18T02:32:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-154",
@@ -591,6 +591,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-165",
+      "headline": "SCHEDULE 13D/A - Saba Capital Management, L.P. (0001510281) (Filed by)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1510281/000106299326006606/0001062993-26-006606-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-18T02:28:40Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Saba Capital Management filed an amended 13D, indicating a change in their significant stake in an unnamed issuer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Saba Capital Management filed an amended 13D, indicating a change in their significant stake in an unnamed issuer.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Saba Capital Management",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-042",
       "headline": "DOW: Downer secures NZ$520 million in road contracts",
       "headline_en": null,
@@ -739,6 +788,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-163",
+      "headline": "BOJ Live News: Japan Set for Most Interest Rate Hikes Since 1989",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/live-blog/2026-12-18/bank-of-japan-monetary-policy-decision",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T02:17:19Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "The Bank of Japan is signaling a significant shift in monetary policy, which impacts global capital flows.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The Bank of Japan is signaling a significant shift in monetary policy, which impacts global capital flows.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-122",
       "headline": "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement",
       "headline_en": null,
@@ -785,6 +877,55 @@
           "name": "TotalEnergies",
           "ticker": null,
           "listing_country": "FR"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-176",
+      "headline": "Adani Group in talks with IndiGo co-founder Gangwal over airline venture, sources say",
+      "headline_en": null,
+      "url": "https://www.deccanherald.com/business/adani-group-in-talks-with-indigo-co-founder-gangwal-over-airline-venture-sources-say-4258846",
+      "source_name": "Deccan Herald",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T02:12:56Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Adani Group is reportedly in talks with IndiGo co-founder Rakesh Gangwal to launch a new airline venture.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Adani Group is reportedly in talks with IndiGo co-founder Rakesh Gangwal to launch a new airline venture.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Group",
+          "ticker": null,
+          "listing_country": "IN"
         }
       ],
       "size_bucket": "large",
@@ -1142,20 +1283,20 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261218-156",
-      "headline": "Samsung C&T wins 1.9 tln-won power plant deal in Singapore",
+      "inbox_id": "INB-20261218-178",
+      "headline": "Samsung C&T wins 1.9 tr-won power plant deal in Singapore",
       "headline_en": null,
-      "url": "https://en.yna.co.kr/view/AEN20261218004600320",
-      "source_name": "Yonhap News Agency — All News (English)",
+      "url": "https://www.koreaherald.com/article/10973830",
+      "source_name": "The Korea Herald — Business",
       "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:08:56Z",
+      "found_at": "2026-12-18T02:19:05Z",
       "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Samsung C&T secured a 1.9 trillion won power plant contract.",
+      "prelim_note": "Samsung C&T secured a 1.9 trillion won power plant construction contract in Singapore.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 88,
-      "triage_reason": "Samsung C&T secured a 1.9 trillion won power plant contract.",
+      "triage_reason": "Samsung C&T secured a 1.9 trillion won power plant construction contract in Singapore.",
       "region": "KR",
       "relevance": "material",
       "materiality_pre_score": 75,
@@ -1343,6 +1484,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-161",
+      "headline": "'Grok led him into gambling debt, suicide': Why Elon Musk and SpaceX face 'wrongful death' lawsuit",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/grok-led-him-into-gambling-debt-suicide-why-elon-musk-and-spacex-face-wrongful-death-lawsuit-11797559723129.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T02:16:50Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Wrongful death lawsuit involving high-profile management and potential reputational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Wrongful death lawsuit involving high-profile management and potential reputational risk.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1629,6 +1819,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261218-174",
+      "headline": "Transnet lifts ‘force majeure’ at ports and opens up new opportunities for the private sector",
+      "headline_en": null,
+      "url": "https://www.moneyweb.co.za/news/economy/transnet-lifts-force-majeure-at-ports-and-opens-up-new-opportunities-for-the-private-sector/",
+      "source_name": "South Africa JSE / SENS — via Sharenet or Moneyweb (Africa completeness)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T02:02:14Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Transnet lifting force majeure at ports is a major operational improvement for South African logistics and trade.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Transnet lifting force majeure at ports is a major operational improvement for South African logistics and trade.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Transnet",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261218-115",
       "headline": "Hong Kong insurer Blue Cross halts online, app services after detecting cyberattack",
       "headline_en": null,
@@ -1719,245 +1958,6 @@
           "name": "Toyota Motor",
           "ticker": null,
           "listing_country": "JP"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-020",
-      "headline": "State Department takes systems offline over potential data breach: Report",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/technology/6289554-state-department-systems-offline-potential-breach/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T00:01:21Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The US State Department taking systems offline due to a potential data breach indicates significant operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The US State Department taking systems offline due to a potential data breach indicates significant operational risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "cybersecurity",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "cybersecurity"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-021",
-      "headline": "Algorhythm Holdings, Inc. Reports Departure of Chief Executive Officer and Chief Technology Officer of SemiCab Holdings",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/algorhythm-holdings-inc-reports-departure-chief-executive-officer-and-chief-technology",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-17T23:58:51Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "The departure of the CEO and CTO of a subsidiary is a material management change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "The departure of the CEO and CTO of a subsidiary is a material management change.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Algorhythm Holdings, Inc.",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-046",
-      "headline": "BIS turns up the heat on powerbank makers, Ambrane loses licence",
-      "headline_en": null,
-      "url": "https://www.livemint.com/industry/manufacturing/ambrane-india-powerbank-fire-safety-hazard-flights-11797496053465.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T00:30:46Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Ambrane lost its license due to BIS regulatory action, which will halt its operations in the powerbank segment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Ambrane lost its license due to BIS regulatory action, which will halt its operations in the powerbank segment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ambrane",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-145",
-      "headline": "HD Hyundai Heavy Industries Advances Peru Submarine Plan, Expanding Maritime Defense Business",
-      "headline_en": null,
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284115",
-      "source_name": "Business Korea — All English Articles",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T05:24:11Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "HD Hyundai Heavy Industries is expanding its maritime defense business through a new submarine plan in Peru.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "HD Hyundai Heavy Industries is expanding its maritime defense business through a new submarine plan in Peru.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "HD Hyundai Heavy Industries",
-          "ticker": null,
-          "listing_country": "KR"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-117",
-      "headline": "FIFA announces Netflix wins U.S. broadcast rights to the 2030 and 2034 men's World Cups",
-      "headline_en": null,
-      "url": "https://japantoday.com/category/sports/fifa-announces-netflix-wins-us-broadcast-rights-to-the-2030-and-2034-men%27s-world-cups",
-      "source_name": "Japan Today",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T01:15:24Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Netflix has secured U.S. broadcast rights for the 2030 and 2034 men's World Cups, a significant content acquisition.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "Netflix has secured U.S. broadcast rights for the 2030 and 2034 men's World Cups, a significant content acquisition.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Netflix",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -350016,9 +350016,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1023,
-    "news_picked_today": 177,
-    "news_dropped_today": 819
+    "news_seen_today": 1141,
+    "news_picked_today": 199,
+    "news_dropped_today": 915
   },
   "book_momentum": {
     "live_count": 8,
