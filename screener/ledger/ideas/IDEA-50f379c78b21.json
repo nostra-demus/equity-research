@@ -1,7 +1,7 @@
 {
   "idea_id": "IDEA-50f379c78b21",
-  "idea_version": "IDEAV-466fd38013f37221",
-  "idea_version_started_at": "2026-12-17T02:02:11Z",
+  "idea_version": "IDEAV-b549a54d7852de58",
+  "idea_version_started_at": "2026-12-18T20:33:17Z",
   "ticker": "NVDA",
   "company": "Nvidia",
   "exchange": "NASDAQ",
@@ -11,15 +11,15 @@
   "listing_verification_source": "yahoo_symbol_directory",
   "direction": "short",
   "pair_with": null,
-  "reason": "Nvidia is implicated in a State Department warning regarding industrial-scale chip smuggling, suggesting potential regulatory and operational risks.",
-  "why_now": "The warning was issued earlier in 2026 and is now being reported, indicating a potential catalyst for scrutiny.",
-  "conviction": 50,
+  "reason": "The sudden resignation of CEO Jensen Huang creates significant leadership uncertainty and potential strategic instability for the company's core AI hardware business.",
+  "why_now": "The resignation was announced today, December 18, 2026, and is compounded by immediate congressional scrutiny regarding administration communications.",
+  "conviction": 85,
   "conviction_basis": "pre_edge_proxy",
-  "trade_score": 60,
+  "trade_score": 66,
   "trade_score_basis": "event_driven_v3",
   "trade_score_breakdown": {
     "evidence": 14,
-    "impact": 14,
+    "impact": 20,
     "specificity": 15,
     "timing": 10,
     "expression": 7,
@@ -30,7 +30,6 @@
   "missing_checks": [
     "live liquidity",
     "dated catalyst",
-    "price and market expectations",
     "independent confirmation",
     "live price, liquidity, and consensus"
   ],
@@ -43,22 +42,22 @@
     "basis": "not_enough_outcomes",
     "evidenceIds": []
   },
-  "priced_in": "unknown",
+  "priced_in": "room",
   "thesis_type": "company_specific",
   "origin_type": "wire",
   "source_themes": [],
   "source_event_ids": [
-    "EVT-d7aaf35184de"
+    "EVT-47de66eb88d4"
   ],
-  "primary_source_event_id": "EVT-d7aaf35184de",
+  "primary_source_event_id": "EVT-47de66eb88d4",
   "source_headlines": [
-    "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year"
+    "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned"
   ],
-  "source_headline": "State Department warned of \"industrial scale\" Nvidia chip smuggling earlier this year",
-  "source_url": "https://www.cbsnews.com/video/state-department-warned-of-industrial-scale-nvidia-chip-smuggling-earlier-this-year/",
-  "source_name": "CBS MoneyWatch",
-  "materiality_max": 87,
-  "newest_source_at": "2026-12-17T00:15:52Z",
+  "source_headline": "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned",
+  "source_url": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement",
+  "source_name": "Tom's Hardware",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-18T20:02:02Z",
   "prior_coverage": {
     "has_run": false,
     "latest_run": null,
@@ -66,8 +65,8 @@
     "data_pool_present": false
   },
   "surfaced_at": "2026-12-15T15:27:47Z",
-  "updated_at": "2026-12-17T02:02:11Z",
-  "decay_at": "2026-12-18T12:15:52Z",
+  "updated_at": "2026-12-18T20:33:17Z",
+  "decay_at": "2026-12-20T08:02:02Z",
   "status": "live",
   "promoted_signal_id": null
 }
