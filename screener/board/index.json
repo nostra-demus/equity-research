@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T18:05:45Z",
+  "generated_at": "2026-12-18T18:11:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-690",
@@ -884,6 +884,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-779",
+      "headline": "Progress Software Stock Crashes 18% After Hours on a Revenue Miss",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/18/progress-software-stock-crashes-18-after-hours-on-a-revenue-miss/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T17:13:30Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Progress Software reported an 18% stock decline following a revenue miss.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Progress Software reported an 18% stock decline following a revenue miss.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Progress Software",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1959,55 +2008,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-608",
-      "headline": "IN8bio, Inc. Received Notice of Delisting or Failure to Satisfy a Continued Listing Rule or Standard from Nasdaq",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/in8bio-inc-received-notice-delisting-or-failure-satisfy-continued-listing-rule-or-standard",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T13:29:12Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "IN8bio received Nasdaq delisting notice for failure to meet continued-listing standards; going-concern and survival risk triggered.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "IN8bio received Nasdaq delisting notice for failure to meet continued-listing standards; going-concern and survival risk triggered.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "IN8bio, Inc.",
-          "ticker": "INAB",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350637,9 +350637,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 124390,
-    "news_picked_today": 1675,
-    "news_dropped_today": 16574
+    "news_seen_today": 124515,
+    "news_picked_today": 1695,
+    "news_dropped_today": 16626
   },
   "book_momentum": {
     "live_count": 8,
