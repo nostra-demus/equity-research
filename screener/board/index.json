@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:11:45Z",
+  "generated_at": "2026-12-18T16:16:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-631",
@@ -736,6 +736,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-685",
+      "headline": "Maurel & Prom Seals $1.3B Acquisition of Gran Tierra Assets",
+      "headline_en": null,
+      "url": "https://www.rigzone.com/news/maurel_prom_seals_13b_acquisition_of_gran_tierra_assets-18-dec-2026-185356-article/?rss=true",
+      "source_name": "Rigzone",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T15:53:26Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Maurel & Prom is acquiring Gran Tierra assets for $1.3 billion.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Maurel & Prom is acquiring Gran Tierra assets for $1.3 billion.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Maurel & Prom",
+          "ticker": null,
+          "listing_country": "FR"
+        },
+        {
+          "name": "Gran Tierra Energy",
+          "ticker": null,
+          "listing_country": "CA"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1950,56 +2004,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-340",
-      "headline": "Ola’s Parent Company Defaults On $66 Million Loan, Moody’s Downgrades It To Lowest Credit Rating",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/tech/olas-parent-company-defaults-on-66-million-loan-moodys-downgrades-it-to-lowest-credit-rating",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T05:26:03Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Ola's parent company defaulted on a $66 million loan and received a credit rating downgrade.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Ola's parent company defaulted on a $66 million loan and received a credit rating downgrade.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 90,
-      "rank_factors": {
-        "materiality": 90,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress",
-        "credit_rating_downgrade"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ola",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350626,9 +350630,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 119548,
-    "news_picked_today": 1433,
-    "news_dropped_today": 15273
+    "news_seen_today": 119987,
+    "news_picked_today": 1438,
+    "news_dropped_today": 15364
   },
   "book_momentum": {
     "live_count": 8,
