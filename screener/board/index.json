@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-18T08:05:17Z",
+  "generated_at": "2026-12-18T08:14:26Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261218-367",
+      "headline": "Suspension of trading in Debt Scrips of Leasex Valerian Jan 25",
+      "headline_en": null,
+      "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261218-3/20261218-3.pdf",
+      "source_name": "BSE India — Notices (RSS)",
+      "input_nature": "exchange_announcement",
+      "found_at": "2026-12-18T07:46:16Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "The suspension of trading in debt scrips indicates a potential liquidity or default event for the issuer.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "The suspension of trading in debt scrips indicates a potential liquidity or default event for the issuer.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "default_distress",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Leasex Valerian",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261218-351",
       "headline": "[TSE]Decision on Delisting, etc.:Aitel Co.,Ltd.",
@@ -1901,55 +1950,6 @@
         {
           "name": "Everest Medical",
           "ticker": "01952",
-          "listing_country": "HK"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-266",
-      "headline": "JACOBIO-B (01167): VOLUNTARY ANNOUNCEMENT JACOBIO RECEIVED INVESTIGATIONAL NEW DRUG (IND) APPROVAL FROM THE U.S. FDA FOR JAB-BX467, A HER2-STING IMMUNOSTIMULATORY ANTIBODY-DRUG CONJUGATE (IADC)",
-      "headline_en": null,
-      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1218/2026121800291.pdf",
-      "source_name": "HKEXnews (HK Exchange Filing)",
-      "input_nature": "exchange_announcement",
-      "found_at": "2026-12-18T04:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "FDA Investigational New Drug approval for JAB-BX467, a HER2-STING ADC, enables Jacobio to initiate clinical development and de-risks a key regulatory gate for this program.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "FDA Investigational New Drug approval for JAB-BX467, a HER2-STING ADC, enables Jacobio to initiate clinical development and de-risks a key regulatory gate for this program.",
-      "region": "CN",
-      "relevance": "material",
-      "materiality_pre_score": 72,
-      "rank_factors": {
-        "materiality": 72,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jacobio Pharmaceuticals",
-          "ticker": "01167",
           "listing_country": "HK"
         }
       ],
@@ -350377,9 +350377,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 39801,
-    "news_picked_today": 530,
-    "news_dropped_today": 6744
+    "news_seen_today": 41977,
+    "news_picked_today": 532,
+    "news_dropped_today": 7870
   },
   "book_momentum": {
     "live_count": 8,
