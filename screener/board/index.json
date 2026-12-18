@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:40:23Z",
+  "generated_at": "2026-12-18T14:44:23Z",
   "inbox": [
     {
       "inbox_id": "INB-20261218-631",
@@ -736,6 +736,55 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261218-644",
+      "headline": "Adani Group to invest over ₹50,000 crore in green energy in West Bengal",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/adani-group-to-invest-over-50000-crore-in-green-energy-in-west-bengal/article71831682.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T14:02:34Z",
+      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
+      "prelim_note": "Adani Group announced a major capital investment of over 50,000 crore rupees in green energy projects in West Bengal.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Adani Group announced a major capital investment of over 50,000 crore rupees in green energy projects in West Bengal.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Adani Group",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1936,56 +1985,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261218-197",
-      "headline": "Novo Nordisk gets US FDA approval for next-gen obesity drug",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/novo-nordisk-gets-us-fda-approval-for-next-gen-obesity-drug/article71829639.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T02:40:48Z",
-      "sweep_file": "screener/inbox/2026-12-18_sweep.json",
-      "prelim_note": "Novo Nordisk received FDA approval for a next-gen obesity drug, a major revenue driver.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Novo Nordisk received FDA approval for a next-gen obesity drug, a major revenue driver.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "product",
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Novo Nordisk",
-          "ticker": null,
-          "listing_country": "DK"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -350544,9 +350543,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 113425,
-    "news_picked_today": 1191,
-    "news_dropped_today": 14235
+    "news_seen_today": 114635,
+    "news_picked_today": 1208,
+    "news_dropped_today": 14266
   },
   "book_momentum": {
     "live_count": 8,
