@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T04:47:53Z",
+  "generated_at": "2026-12-19T04:52:58Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-147",
@@ -101,6 +101,60 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-158",
+      "headline": "Microsoft & Amazon Reaffirm $68.5 Billion Bet On India, AI & Data Centres Fuel Tech Ambitions",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/microsoft-amazon-reaffirm-685-billion-bet-on-india-ai-data-centres-fuel-tech-ambitions",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T04:10:16Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Microsoft and Amazon have reaffirmed a $68.5 billion investment commitment in India for AI and data center infrastructure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Microsoft and Amazon have reaffirmed a $68.5 billion investment commitment in India for AI and data center infrastructure.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Microsoft",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Amazon",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1901,55 +1955,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-145",
-      "headline": "Nazara Founder Nitish Mittersain Exits From Board After 27-Year-Long Stint",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/nazara-founder-nitish-mittersain-exits-from-board-after-27-year-long-stint-12485609#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:18:18Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "The founder of Nazara Technologies is stepping down from the board after 27 years, representing a significant leadership change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "The founder of Nazara Technologies is stepping down from the board after 27 years, representing a significant leadership change.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nazara Technologies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352614,9 +352619,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 836,
-    "news_picked_today": 179,
-    "news_dropped_today": 657
+    "news_seen_today": 849,
+    "news_picked_today": 183,
+    "news_dropped_today": 666
   },
   "book_momentum": {
     "live_count": 8,
