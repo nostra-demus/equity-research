@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-19T05:38:31Z",
+  "generated_at": "2026-12-19T05:46:25Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-171",
+      "headline": "Macquarie hands KCom to lenders after £500mn writedown",
+      "headline_en": null,
+      "url": "https://www.ft.com/content/7fa8c515-d920-45e4-8193-ab18a03a0abd",
+      "source_name": "Financial Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T05:00:40Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Macquarie is handing over KCom to lenders following a £500mn writedown, indicating a debt-distress event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Macquarie is handing over KCom to lenders following a £500mn writedown, indicating a debt-distress event.",
+      "region": "GB",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress",
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "KCom",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-147",
       "headline": "Kotak Mahindra Bank gets RBI nod for up to 9.99% IndusInd Bank stake acquisition",
@@ -543,6 +593,56 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-169",
+      "headline": "Aurobindo arm buys 70% stake in US supplements company, expects ₹2.8 earnings per share boost",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/market/aurobindo-arm-buys-70-stake-in-us-supplements-company-expects-%25e2%2582%25b92-8-earnings-per-share-boost-20057434.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T05:32:32Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Aurobindo Pharma's subsidiary is acquiring a 70% stake in a US company, with an expected EPS accretion of ₹2.8.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Aurobindo Pharma's subsidiary is acquiring a 70% stake in a US company, with an expected EPS accretion of ₹2.8.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aurobindo Pharma",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1862,104 +1962,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-134",
-      "headline": "Neel Nanda Quits DeepMind, Warns Of 'AI Chernobyl' Moment",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/neel-nanda-quits-deepmind-warns-of-ai-chernobyl-moment-12485659#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:14:29Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A key researcher has departed DeepMind with public warnings regarding AI safety.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "A key researcher has departed DeepMind with public warnings regarding AI safety.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 2,
-        "recency": 4,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "DeepMind",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-105",
-      "headline": "LSI Industries Targets $1.4 Billion in Sales by 2032 With New Growth Plan",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/lsi-industries-targets-14-billion-sales-2032-new-growth-plan",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:12:12Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "LSI Industries set a long-term revenue target of $1.4 billion by 2032.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "LSI Industries set a long-term revenue target of $1.4 billion by 2032.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "guidance_change",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "guidance_change"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "LSI Industries",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352621,9 +352623,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 941,
-    "news_picked_today": 206,
-    "news_dropped_today": 735
+    "news_seen_today": 967,
+    "news_picked_today": 210,
+    "news_dropped_today": 757
   },
   "book_momentum": {
     "live_count": 8,
