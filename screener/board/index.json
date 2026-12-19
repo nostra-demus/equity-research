@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-19T19:02:19Z",
+  "generated_at": "2026-12-19T19:19:21Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-344",
+      "headline": "Anglo American copper mine in Chile ordered to suspend operations after spill",
+      "headline_en": null,
+      "url": "https://www.bbc.co.uk/news/articles/cm8686eyen6vo?at_medium=RSS&at_campaign=rss",
+      "source_name": "BBC News — World",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T19:07:20Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Anglo American was ordered to suspend operations at a copper mine in Chile due to a spill, which will impact production output.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Anglo American was ordered to suspend operations at a copper mine in Chile due to a spill, which will impact production output.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 2,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anglo American",
+          "ticker": null,
+          "listing_country": "GB"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-343",
       "headline": "Anglo Ordered to Shut Chile Mine for 10 Days After New Spill",
@@ -1931,49 +1980,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-286",
-      "headline": "Israel 'ready' to renew Gaza land invasion: report",
-      "headline_en": null,
-      "url": "https://www.newarab.com/news/israel-ready-renew-gaza-land-invasion-report",
-      "source_name": "The New Arab",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T12:54:21Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "The potential escalation of military conflict in the Middle East poses a significant risk to regional stability and global energy markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 99,
-      "triage_reason": "The potential escalation of military conflict in the Middle East poses a significant risk to regional stability and global energy markets.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 9,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "geopolitical",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352554,9 +352560,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3527,
-    "news_picked_today": 649,
-    "news_dropped_today": 2878
+    "news_seen_today": 3551,
+    "news_picked_today": 651,
+    "news_dropped_today": 2900
   },
   "book_momentum": {
     "live_count": 8,
