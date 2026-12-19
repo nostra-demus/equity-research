@@ -1,6 +1,61 @@
 {
-  "generated_at": "2026-12-19T04:31:13Z",
+  "generated_at": "2026-12-19T04:37:41Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-147",
+      "headline": "Kotak Mahindra Bank gets RBI nod for up to 9.99% IndusInd Bank stake acquisition",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/money-and-banking/kotak-mahindra-bank-gets-rbi-nod-for-up-to-999-indusind-bank-stake-acquisition/article71834024.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T04:23:56Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Kotak Mahindra Bank received regulatory approval to acquire a stake of up to 9.99% in IndusInd Bank.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Kotak Mahindra Bank received regulatory approval to acquire a stake of up to 9.99% in IndusInd Bank.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna",
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Kotak Mahindra Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        },
+        {
+          "name": "IndusInd Bank",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-112",
       "headline": "Fire breaks out in transformer at Saudi power distribution station hit by projectile",
@@ -777,6 +832,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-148",
+      "headline": "Yen lower after BOJ delivers expected hike, dollar on best run since 2023",
+      "headline_en": null,
+      "url": "https://economictimes.indiatimes.com/markets/forex/forex-news/yen-lower-after-boj-delivers-expected-hike-dollar-on-best-run-since-2023/articleshow/136868516.cms",
+      "source_name": "The Economic Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T04:19:31Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The Bank of Japan delivered an interest rate hike, impacting currency markets and global carry trade dynamics.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The Bank of Japan delivered an interest rate hike, impacting currency markets and global carry trade dynamics.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-124",
       "headline": "Nvidia-Skandal: Trump will Kabinettsstreit um Nvidia-Chips geschlichtet haben",
       "headline_en": "Nvidia scandal: Trump wants to have settled cabinet dispute over Nvidia chips",
@@ -870,6 +968,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-150",
+      "headline": "Metrics to restrict fund redemptions until April 2028",
+      "headline_en": null,
+      "url": "https://www.afr.com/companies/financial-services/metrics-imposes-new-fund-redemption-terms-until-april-2028-20261219-p61npm?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T04:14:40Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Metrics Credit Partners is restricting fund redemptions until 2028, signaling liquidity constraints.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Metrics Credit Partners is restricting fund redemptions until 2028, signaling liquidity constraints.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "default_distress"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Metrics Credit Partners",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1807,153 +1954,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-137",
-      "headline": "Healthcare Triangle, Inc. Reports Departure of Chief Operating Officer and Board Executive Director Sujatha Ramesh",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/healthcare-triangle-inc-reports-departure-chief-operating-officer-and-board-executive",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:58:47Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Healthcare Triangle, Inc. announced the departure of its COO and a board member.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Healthcare Triangle, Inc. announced the departure of its COO and a board member.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Healthcare Triangle, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-132",
-      "headline": "CSP Inc. Reports Fiscal 2026 Fourth Quarter and Full-Year Results",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/csp-inc-reports-fiscal-2026-fourth-quarter-and-full-year-results",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:48:42Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "CSP Inc. released its fiscal 2026 full-year financial results.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "CSP Inc. released its fiscal 2026 full-year financial results.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "earnings_revenue_margin",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CSP Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-093",
-      "headline": "Newly formed Skydance planning to delay salary hikes, bonuses till March; may begin layoffs in February: Report",
-      "headline_en": null,
-      "url": "https://www.livemint.com/companies/news/newly-formed-skydance-planning-to-delay-salary-hikes-bonuses-till-march-may-begin-layoffs-in-february-report-11797647459256.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T02:40:54Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Skydance is planning to delay salary hikes and bonuses, with potential layoffs in February.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Skydance is planning to delay salary hikes and bonuses, with potential layoffs in February.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "restructuring_layoffs"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Skydance",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352618,9 +352618,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 801,
-    "news_picked_today": 163,
-    "news_dropped_today": 638
+    "news_seen_today": 821,
+    "news_picked_today": 171,
+    "news_dropped_today": 650
   },
   "book_momentum": {
     "live_count": 8,
