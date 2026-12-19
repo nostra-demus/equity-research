@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:08:21Z",
+  "generated_at": "2026-12-19T13:20:26Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-255",
@@ -1189,6 +1189,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-286",
+      "headline": "Israel 'ready' to renew Gaza land invasion: report",
+      "headline_en": null,
+      "url": "https://www.newarab.com/news/israel-ready-renew-gaza-land-invasion-report",
+      "source_name": "The New Arab",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T12:54:21Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The potential escalation of military conflict in the Middle East poses a significant risk to regional stability and global energy markets.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 99,
+      "triage_reason": "The potential escalation of military conflict in the Middle East poses a significant risk to regional stability and global energy markets.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 9,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "geopolitical",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-063",
       "headline": "Two Palestinians killed in Israeli airstrike on Gaza's Maghazi refugee camp",
       "headline_en": null,
@@ -1899,55 +1942,6 @@
       "companies": [
         {
           "name": "Pro Dex Inc",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-005",
-      "headline": "SCHEDULE 13D/A - Butterfly Network, Inc. (0001804176) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1804176/000110465926139241/0001104659-26-139241-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-19T00:08:49Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A 13D/A filing indicates a change in ownership or intent for Butterfly Network, Inc.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "A 13D/A filing indicates a change in ownership or intent for Butterfly Network, Inc.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Butterfly Network, Inc.",
           "ticker": null,
           "listing_country": "US"
         }
@@ -307370,76 +307364,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-969a2817844c",
-      "idea_version": "IDEAV-e9ae6d58d8e653cc",
-      "idea_version_started_at": "2026-12-18T02:08:12Z",
-      "ticker": "NEXT",
-      "company": "NextDecade Corporation",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "NextDecade secured a strategic framework agreement with TotalEnergies for Train 6 and RG2, directly expanding its LNG project development pipeline and future revenue capacity.",
-      "why_now": "Announced on December 18, 2026, providing an immediate commercial catalyst for project advancement.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-feee5d2c49da"
-      ],
-      "primary_source_event_id": "EVT-feee5d2c49da",
-      "source_headlines": [
-        "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement"
-      ],
-      "source_headline": "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement",
-      "source_url": "https://www.nasdaq.com/articles/nextdecade-corporation-and-totalenergies-announce-strategic-train-6-and-rg2-framework",
-      "source_name": "Nasdaq",
-      "materiality_max": 92,
-      "newest_source_at": "2026-12-18T01:19:55Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T02:08:12Z",
-      "updated_at": "2026-12-18T02:08:12Z",
-      "decay_at": "2026-12-19T13:19:55Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4f697bc71840",
       "idea_version": "IDEAV-11e3bfaca82e5d1e",
       "idea_version_started_at": "2026-12-19T04:13:26Z",
@@ -312623,6 +312547,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-969a2817844c",
+      "idea_version": "IDEAV-e9ae6d58d8e653cc",
+      "idea_version_started_at": "2026-12-18T02:08:12Z",
+      "ticker": "NEXT",
+      "company": "NextDecade Corporation",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "NextDecade secured a strategic framework agreement with TotalEnergies for Train 6 and RG2, directly expanding its LNG project development pipeline and future revenue capacity.",
+      "why_now": "Announced on December 18, 2026, providing an immediate commercial catalyst for project advancement.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-feee5d2c49da"
+      ],
+      "primary_source_event_id": "EVT-feee5d2c49da",
+      "source_headlines": [
+        "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement"
+      ],
+      "source_headline": "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement",
+      "source_url": "https://www.nasdaq.com/articles/nextdecade-corporation-and-totalenergies-announce-strategic-train-6-and-rg2-framework",
+      "source_name": "Nasdaq",
+      "materiality_max": 92,
+      "newest_source_at": "2026-12-18T01:19:55Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T02:08:12Z",
+      "updated_at": "2026-12-18T02:08:12Z",
+      "decay_at": "2026-12-19T13:19:55Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-521e020bb493",
       "idea_version": "IDEAV-8ba1e011667b8e58",
       "idea_version_started_at": "2026-12-18T00:28:10Z",
@@ -315140,14 +315134,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 499,
-    "hidden_count": 57,
+    "hidden_count": 58,
     "side_counts": {
       "long": {
-        "total_count": 293,
+        "total_count": 294,
         "shown_count": 250,
-        "hidden_count": 43
+        "hidden_count": 44
       },
       "short": {
         "total_count": 264,
@@ -315171,6 +315165,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-969a2817844c",
+        "idea_version": "IDEAV-e9ae6d58d8e653cc",
+        "idea_version_started_at": "2026-12-18T02:08:12Z",
+        "ticker": "NEXT",
+        "company": "NextDecade Corporation",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "NextDecade secured a strategic framework agreement with TotalEnergies for Train 6 and RG2, directly expanding its LNG project development pipeline and future revenue capacity.",
+        "why_now": "Announced on December 18, 2026, providing an immediate commercial catalyst for project advancement.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-feee5d2c49da"
+        ],
+        "primary_source_event_id": "EVT-feee5d2c49da",
+        "source_headlines": [
+          "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement"
+        ],
+        "source_headline": "NextDecade Corporation and TotalEnergies Announce Strategic Train 6 and RG2 Framework Agreement",
+        "source_url": "https://www.nasdaq.com/articles/nextdecade-corporation-and-totalenergies-announce-strategic-train-6-and-rg2-framework",
+        "source_name": "Nasdaq",
+        "materiality_max": 92,
+        "newest_source_at": "2026-12-18T01:19:55Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T02:08:12Z",
+        "updated_at": "2026-12-18T02:08:12Z",
+        "decay_at": "2026-12-19T13:19:55Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T13:19:55Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-be16a3f18c55",
         "idea_version": "IDEAV-9ac9f7d61cefe37d",
@@ -346386,80 +346453,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-b3748f9d4d3a",
-        "idea_version": "IDEAV-b7a78ee49dfd5b6f",
-        "idea_version_started_at": "2026-12-06T23:02:21Z",
-        "ticker": "ODY",
-        "company": "New Murchison Gold",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of the Tuckanarra Gold Project expands the company's resource base and development pipeline in a known gold-producing region.",
-        "why_now": "The acquisition was announced as a price-sensitive event on 2026-12-06.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-f47624b7b64e"
-        ],
-        "primary_source_event_id": "EVT-f47624b7b64e",
-        "source_headlines": [
-          "ODY: New Murchison Gold to Acquire Tuckanarra Gold Project [price-sensitive]"
-        ],
-        "source_headline": "ODY: New Murchison Gold to Acquire Tuckanarra Gold Project [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.ODY?key=2924-03171534-6A1359180",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T22:42:40Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T23:02:21Z",
-        "updated_at": "2026-12-06T23:02:21Z",
-        "decay_at": "2026-12-08T10:42:40Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T23:42:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-db6e2344da7e",
         "idea_version": "IDEAV-95628035724e1e15",
         "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -352295,7 +352288,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3451,
-    "live_count": 60,
+    "live_count": 59,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352314,9 +352307,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2600,
-    "news_picked_today": 468,
-    "news_dropped_today": 2132
+    "news_seen_today": 2676,
+    "news_picked_today": 490,
+    "news_dropped_today": 2186
   },
   "book_momentum": {
     "live_count": 8,
