@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:27:28Z",
+  "generated_at": "2026-12-19T13:35:12Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-287",
@@ -1854,6 +1854,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-288",
+      "headline": "Rezolute Drug Meets Phase 3 Goal, Ending IV Glucose Use in 14 of 16 Patients",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/rezolute-drug-meets-phase-3-goal-ending-iv-glucose-use-14-16-patients",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T13:12:03Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Rezolute's drug met its primary Phase 3 endpoint, which is a significant clinical milestone for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "Rezolute's drug met its primary Phase 3 endpoint, which is a significant clinical milestone for the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Rezolute",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-178",
       "headline": "Battery Smart Sets ₹1,650 Crore IPO In Motion, Accelerates Ambitions In India’s Growing EV Market",
       "headline_en": null,
@@ -1898,55 +1947,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-017",
-      "headline": "BW LPG Limited announces acquisition of Gas Gabriela",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bw-lpg-limited-announces-acquisition-gas-gabriela",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:29:25Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "BW LPG Limited is acquiring Gas Gabriela, representing a direct expansion of its asset base.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 95,
-      "triage_reason": "BW LPG Limited is acquiring Gas Gabriela, representing a direct expansion of its asset base.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BW LPG Limited",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352378,9 +352378,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2695,
-    "news_picked_today": 492,
-    "news_dropped_today": 2203
+    "news_seen_today": 2715,
+    "news_picked_today": 496,
+    "news_dropped_today": 2219
   },
   "book_momentum": {
     "live_count": 8,
