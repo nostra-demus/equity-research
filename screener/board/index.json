@@ -1,6 +1,56 @@
 {
-  "generated_at": "2026-12-19T20:57:44Z",
+  "generated_at": "2026-12-19T21:03:24Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-349",
+      "headline": "The mystery firm behind a record $9.7b heist at Binance",
+      "headline_en": null,
+      "url": "https://www.afr.com/markets/currencies/the-mystery-firm-behind-a-record-9-7b-heist-at-binance-20261220-p61nqz?ref=rss&utm_medium=rss&utm_source=rss_feed",
+      "source_name": "Australian Financial Review",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T20:59:03Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "A record $9.7 billion heist involving a major crypto exchange represents a significant operational and security risk event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "A record $9.7 billion heist involving a major crypto exchange represents a significant operational and security risk event.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Binance",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-348",
       "headline": "Netflix Just Made a $4 Billion Bet. Here's Why It Could Pay Off Big Time",
@@ -1931,55 +1981,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-052",
-      "headline": "Funding Through 2027: CoreWeave’s $3 Billion Deal",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/funding-through-2027-coreweaves-3-billion-deal",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:50:02Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "CoreWeave secured a $3 billion funding deal, extending its financial runway through 2027.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "CoreWeave secured a $3 billion funding deal, extending its financial runway through 2027.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 80,
-      "rank_factors": {
-        "materiality": 80,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "debt_credit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "CoreWeave",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352282,9 +352283,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3737,
-    "news_picked_today": 674,
-    "news_dropped_today": 3063
+    "news_seen_today": 3740,
+    "news_picked_today": 675,
+    "news_dropped_today": 3065
   },
   "book_momentum": {
     "live_count": 8,
