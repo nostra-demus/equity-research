@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T01:47:32Z",
+  "generated_at": "2026-12-19T01:57:57Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-054",
@@ -379,6 +379,55 @@
       "companies": [
         {
           "name": "Apple",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-067",
+      "headline": "Anthropic shares jump 12%, market cap tops $2 trillion ahead of Nasdaq 100 inclusion: Why analysts see more upside ahead",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/anthropic-shares-jump-12-market-cap-tops-2-trillion-ahead-of-nasdaq-100-inclusion-why-analysts-see-more-upside-ahead-11797643464565.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:43:14Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Anthropic's inclusion in the Nasdaq 100 index is a significant liquidity and institutional-demand event for the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Anthropic's inclusion in the Nasdaq 100 index is a significant liquidity and institutional-demand event for the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "index_rebalance",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "index_rebalance"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anthropic",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1193,6 +1242,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-065",
+      "headline": "Nvidia board consulted US national security officials before reinstating Jensen Huang as CEO",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/nvidia-board-consulted-us-national-security-officials-reinstating-jensen-huang-ceo",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:53:11Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Nvidia's board consulted with US national security officials regarding the reinstatement of its CEO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "Nvidia's board consulted with US national security officials regarding the reinstatement of its CEO.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-036",
       "headline": "CVR Energy, Inc. Reports Resignation of Melissa M. Buhrig Effective December 28, 2026",
       "headline_en": null,
@@ -1579,6 +1677,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-066",
+      "headline": "Nvidia board offers Congress new details on why Huang was rehired",
+      "headline_en": null,
+      "url": "https://www.cbsnews.com/news/nvidia-board-jensen-huang-rehired-talks-trump-administration/",
+      "source_name": "CBS MoneyWatch",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:42:28Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Nvidia provided additional details to Congress regarding the rehiring of its CEO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 62,
+      "triage_reason": "Nvidia provided additional details to Congress regarding the rehiring of its CEO.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-031",
       "headline": "Yen slips as BOJ’s Ueda struggles to ‘out-hawk’ Fed",
       "headline_en": null,
@@ -1752,147 +1899,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-009",
-      "headline": "Core Natural Resources, Inc. Announces Separation Agreement for Chief Operating Officer George J. Schuller Jr.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/core-natural-resources-inc-announces-separation-agreement-chief-operating-officer-george-j",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T23:59:53Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Core Natural Resources, Inc. announced the departure of its COO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 61,
-      "triage_reason": "Core Natural Resources, Inc. announced the departure of its COO.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 45,
-      "rank_factors": {
-        "materiality": 45,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 5,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "executive_exit",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "executive_exit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Core Natural Resources, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-046",
-      "headline": "Congress hits crunch time on chip bills",
-      "headline_en": null,
-      "url": "https://thehill.com/newsletters/technology/6292199-senate-makes-last-ditch-effort-on-chip-bills/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-18T23:19:11Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "US Congress is approaching a deadline for chip-related legislation, which could impact the semiconductor industry's regulatory and subsidy environment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 60,
-      "triage_reason": "US Congress is approaching a deadline for chip-related legislation, which could impact the semiconductor industry's regulatory and subsidy environment.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "sector",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-041",
-      "headline": "Grandstand Limited Receives Nasdaq Minimum Bid Price Notice with June 15, 2027 Compliance Deadline",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/grandstand-limited-receives-nasdaq-minimum-bid-price-notice-june-15-2027-compliance",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:48:49Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Receipt of a Nasdaq minimum bid price notice indicates potential delisting risk if compliance is not met.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 59,
-      "triage_reason": "Receipt of a Nasdaq minimum bid price notice indicates potential delisting risk if compliance is not met.",
-      "region": "US",
-      "relevance": "relevant_non_material",
-      "materiality_pre_score": 40,
-      "rank_factors": {
-        "materiality": 40,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Grandstand Limited",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352857,9 +352863,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 422,
-    "news_picked_today": 63,
-    "news_dropped_today": 359
+    "news_seen_today": 450,
+    "news_picked_today": 67,
+    "news_dropped_today": 383
   },
   "book_momentum": {
     "live_count": 8,
