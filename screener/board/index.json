@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T14:36:58Z",
+  "generated_at": "2026-12-19T14:40:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-299",
@@ -97,6 +97,55 @@
           "name": "Emirates Islamic Bank",
           "ticker": null,
           "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-302",
+      "headline": "Newly uninsured patients cost HCA about $400 million last quarter. Next quarter, you pay America’s late-care tax",
+      "headline_en": null,
+      "url": "https://fortune.com/2026/12/19/mobile-health-clinics-rural-health-transformation-late-care-tax/",
+      "source_name": "Fortune",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T13:30:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "HCA Healthcare reported a $400 million cost impact from uninsured patients, directly affecting margins and financial performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "HCA Healthcare reported a $400 million cost impact from uninsured patients, directly affecting margins and financial performance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "HCA Healthcare",
+          "ticker": "HCA",
+          "listing_country": "US"
         }
       ],
       "size_bucket": "large",
@@ -1902,50 +1951,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-125",
-      "headline": "Middle East war: US tightens sanctions on Iran as Houthis target Saudi energy facilities",
-      "headline_en": null,
-      "url": "https://gulfnews.com/world/mena/middle-east-war-us-tightens-sanctions-on-iran-as-houthis-target-saudi-energy-facilities-1.500789300",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:37:20Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Escalation of geopolitical conflict and sanctions targeting energy infrastructure in the Middle East poses a significant supply risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Escalation of geopolitical conflict and sanctions targeting energy infrastructure in the Middle East poses a significant supply risk.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352449,9 +352454,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2935,
-    "news_picked_today": 530,
-    "news_dropped_today": 2405
+    "news_seen_today": 2939,
+    "news_picked_today": 533,
+    "news_dropped_today": 2406
   },
   "book_momentum": {
     "live_count": 8,
