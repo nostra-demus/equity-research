@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-19T00:23:37Z",
+  "generated_at": "2026-12-19T00:46:50Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-025",
+      "headline": "Funding Through 2027: CoreWeave’s $3 Billion Deal",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/18/funding-through-2027-coreweaves-3-billion-deal/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:30:02Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "CoreWeave secured a $3 billion funding deal to support operations through 2027.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "CoreWeave secured a $3 billion funding deal to support operations through 2027.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CoreWeave",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-011",
       "headline": "CD&R’s Cornerstone, Lenders Reach Deal to Cut $4.5 Billion Debt",
@@ -46,6 +95,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-017",
+      "headline": "BW LPG Limited announces acquisition of Gas Gabriela",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/bw-lpg-limited-announces-acquisition-gas-gabriela",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:29:25Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "BW LPG Limited is acquiring Gas Gabriela, representing a direct expansion of its asset base.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 95,
+      "triage_reason": "BW LPG Limited is acquiring Gas Gabriela, representing a direct expansion of its asset base.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "BW LPG Limited",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -278,6 +376,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-021",
+      "headline": "PowerCompute (Nasdaq: PWCM) Announces 1-for-6 Reverse Stock Split Effective December 21, 2026",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/powercompute-nasdaq-pwcm-announces-1-6-reverse-stock-split-effective-december-21-2026",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:29:24Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "PowerCompute announced a 1-for-6 reverse stock split, often a sign of distress or compliance issues to maintain listing requirements.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "PowerCompute announced a 1-for-6 reverse stock split, often a sign of distress or compliance issues to maintain listing requirements.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "PowerCompute",
+          "ticker": "PWCM",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-008",
       "headline": "Oblong, Inc. Stockholders Approve Reverse Split and Elect Directors at 2026 Annual Meeting",
       "headline_en": null,
@@ -327,6 +474,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-024",
+      "headline": "BOJ faces tough road ahead navigating hawkish Fed and weak yen",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/19/economy/boj-ueda-japanese-economy-focus/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:21:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The Bank of Japan faces significant monetary policy challenges due to Fed policy and currency weakness.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 77,
+      "triage_reason": "The Bank of Japan faces significant monetary policy challenges due to Fed policy and currency weakness.",
+      "region": "JP",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-012",
       "headline": "Yemen's Houthis say they targeted energy facilities across Saudi",
       "headline_en": null,
@@ -365,6 +555,104 @@
       "issuer_linkage": "sector",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-018",
+      "headline": "Federal aid grants unfair advantage to competing airlines, WestJet CEO asserts",
+      "headline_en": null,
+      "url": "https://www.theglobeandmail.com/business/article-westjet-alexis-von-hoensbroech-federal-aid-porter-transat/",
+      "source_name": "The Globe and Mail",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:37:13Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "WestJet CEO is publicly challenging federal aid to competitors, which may influence future regulatory or competitive dynamics in the airline sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "WestJet CEO is publicly challenging federal aid to competitors, which may influence future regulatory or competitive dynamics in the airline sector.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "WestJet",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-022",
+      "headline": "Hoth Therapeutics, Inc. Shareholders Approve Reverse Stock Split Authority and Increase Authorized Shares to 100,000,000",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/hoth-therapeutics-inc-shareholders-approve-reverse-stock-split-authority-and-increase",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:29:23Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Hoth Therapeutics shareholders approved a reverse stock split and an increase in authorized shares, indicating potential future dilution.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 65,
+      "triage_reason": "Hoth Therapeutics shareholders approved a reverse stock split and an increase in authorized shares, indicating potential future dilution.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hoth Therapeutics",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -517,6 +805,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-016",
+      "headline": "Mangione sentenced to 35 years in killing of UnitedHealthcare CEO",
+      "headline_en": null,
+      "url": "https://www.aljazeera.com/video/newsfeed/2026/12/19/mangione-sentenced-to-35-years-in-killing-of-unitedhealthcare-ceo?traffic_source=rss",
+      "source_name": "Al Jazeera — All news",
+      "input_nature": "geopolitical_event",
+      "found_at": "2026-12-19T00:22:17Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The sentencing of the individual who killed the UnitedHealthcare CEO is a legal conclusion to a high-profile event but does not impact the company's current operations or financial outlook.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 57,
+      "triage_reason": "The sentencing of the individual who killed the UnitedHealthcare CEO is a legal conclusion to a high-profile event but does not impact the company's current operations or financial outlook.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UnitedHealth Group",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-004",
       "headline": "(Yonhap Interview) BOK deputy governor says relocation could undermine central bank credibility",
       "headline_en": null,
@@ -609,6 +946,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-023",
+      "headline": "Soziale Medien: Abgeordnete – EU soll gegen Wahlmanipulation auf TikTok vorgehen",
+      "headline_en": "Social Media: Lawmakers – EU should take action against election manipulation on TikTok",
+      "url": "https://www.handelsblatt.com/politik/international/soziale-medien-abgeordnete-eu-soll-gegen-wahlmanipulation-auf-tiktok-vorgehen/100279099.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:15:54Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "EU lawmakers are calling for action against TikTok regarding election manipulation, representing potential regulatory risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 51,
+      "triage_reason": "EU lawmakers are calling for action against TikTok regarding election manipulation, representing potential regulatory risk.",
+      "region": "GLOBAL",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [
+        {
+          "name": "TikTok",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-013",
       "headline": "Japan’s Defense Budget Increased 54% as It Ponders Nuclear Submarines",
       "headline_en": null,
@@ -647,6 +1033,104 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-019",
+      "headline": "Hansa Biopharma announce successful EMA validation of application for full marketing authorization of Idefirix in Europe",
+      "headline_en": null,
+      "url": "https://www.prnewswire.com/news-releases/hansa-biopharma-announce-successful-ema-validation-of-application-for-full-marketing-authorization-of-idefirix-in-europe-302972106.html",
+      "source_name": "PR Newswire — All News Releases",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-19T00:41:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Hansa Biopharma received EMA validation for its marketing authorization application for Idefirix, a key regulatory milestone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Hansa Biopharma received EMA validation for its marketing authorization application for Idefirix, a key regulatory milestone.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hansa Biopharma",
+          "ticker": null,
+          "listing_country": "SE"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-020",
+      "headline": "Hansa Biopharma meddelar att EMA har validerat ansökan om fullt marknadsgodkännande för Idefirix i Europa",
+      "headline_en": "Hansa Biopharma announces that the EMA has validated the application for full marketing authorization for Idefirix in Europe",
+      "url": "https://news.cision.com/se/hansa-biopharma-ab/r/hansa-biopharma-meddelar-att-ema-har-validerat-ansokan-om-fullt-marknadsgodkannande-for-idefirix-i-e,c4439143",
+      "source_name": "Cision — Sweden Regulatory & Company News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-19T00:20:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Hansa Biopharma received EMA validation for its marketing authorization application for Idefirix, a key regulatory milestone.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 48,
+      "triage_reason": "Hansa Biopharma received EMA validation for its marketing authorization application for Idefirix, a key regulatory milestone.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": -36,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "company",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Hansa Biopharma",
+          "ticker": null,
+          "listing_country": "SE"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -351361,7 +351845,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6222,
+    "inbox_unconsumed": 6232,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -351370,9 +351854,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 95,
-    "news_picked_today": 15,
-    "news_dropped_today": 80
+    "news_seen_today": 163,
+    "news_picked_today": 25,
+    "news_dropped_today": 138
   },
   "book_momentum": {
     "live_count": 8,
