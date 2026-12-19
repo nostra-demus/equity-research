@@ -1,0 +1,72 @@
+{
+  "idea_id": "IDEA-0ac5d784c64f",
+  "idea_version": "IDEAV-dae70e9315e1c029",
+  "idea_version_started_at": "2026-12-19T15:41:46Z",
+  "ticker": "TSLA",
+  "company": "Tesla",
+  "exchange": "NASDAQ",
+  "ticker_verified": true,
+  "listing_verified": true,
+  "liquidity_verified": false,
+  "listing_verification_source": "yahoo_symbol_directory",
+  "direction": "short",
+  "pair_with": null,
+  "reason": "The 167% cost overrun to $8 billion for the Terafab chip facility significantly pressures free cash flow and raises concerns regarding capital allocation efficiency.",
+  "why_now": "The cost escalation was reported on 2026-12-19, indicating immediate negative impact on capital expenditure projections.",
+  "conviction": 75,
+  "conviction_basis": "pre_edge_proxy",
+  "trade_score": 66,
+  "trade_score_basis": "event_driven_v3",
+  "trade_score_breakdown": {
+    "evidence": 14,
+    "impact": 20,
+    "specificity": 15,
+    "timing": 10,
+    "expression": 7,
+    "corroboration": 0,
+    "learning_adjustment": 0
+  },
+  "trade_readiness": "needs_data",
+  "missing_checks": [
+    "live liquidity",
+    "dated catalyst",
+    "independent confirmation",
+    "live price, liquidity, and consensus"
+  ],
+  "learning": {
+    "resolved": 0,
+    "positive": 0,
+    "negative": 0,
+    "neutral": 0,
+    "adjustment": 0,
+    "basis": "not_enough_outcomes",
+    "evidenceIds": []
+  },
+  "priced_in": "room",
+  "thesis_type": "company_specific",
+  "origin_type": "wire",
+  "source_themes": [],
+  "source_event_ids": [
+    "EVT-739e5b4ac061"
+  ],
+  "primary_source_event_id": "EVT-739e5b4ac061",
+  "source_headlines": [
+    "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months"
+  ],
+  "source_headline": "Tesla’s R&D Terafab chip fab cost jumps 167% to $8 billion in under eight months",
+  "source_url": "https://www.tomshardware.com/tech-industry/semiconductors/teslas-r-and-d-terafab-chip-fab-cost-jumps-167-percent-to-usd8-billion-in-under-eight-months-massive-2-million-square-foot-fab-is-larger-than-americas-largest-chip-research-complex",
+  "source_name": "Tom's Hardware",
+  "materiality_max": 100,
+  "newest_source_at": "2026-12-19T15:20:00Z",
+  "prior_coverage": {
+    "has_run": true,
+    "latest_run": "analyses/TSLA_2026-07-25",
+    "latest_decision": "Short Candidate",
+    "data_pool_present": true
+  },
+  "surfaced_at": "2026-12-19T15:41:46Z",
+  "updated_at": "2026-12-19T15:41:46Z",
+  "decay_at": "2026-12-21T03:20:00Z",
+  "status": "live",
+  "promoted_signal_id": null
+}
