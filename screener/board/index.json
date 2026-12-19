@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T06:52:13Z",
+  "generated_at": "2026-12-19T07:06:42Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-171",
@@ -643,6 +643,49 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-181",
+      "headline": "FPJ Quick Take At 12 PM: Devendra Fadnavis Calls For Unity At World Hindu Congress, US Sanctions 2 Indian Firms; Your Daily Afternoon Guide To News Headlines",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/india/fpj-quick-take-at-12-pm-devendra-fadnavis-calls-for-unity-at-world-hindu-congress-us-sanctions-2-indian-firms-19-december-2026",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T06:31:51Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The US has imposed sanctions on two Indian firms, representing a significant regulatory and operational risk event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "The US has imposed sanctions on two Indian firms, representing a significant regulatory and operational risk event.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1908,61 +1951,6 @@
       "issuer_linkage": "primary",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-030",
-      "headline": "Amazon Plans to Back Vistra Nuclear Project in Pennsylvania",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-19/amazon-plans-to-back-vistra-nuclear-project-in-pennsylvania",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:34:52Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Amazon is investing in nuclear power capacity to support its data center operations, signaling a strategic shift in energy procurement.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Amazon is investing in nuclear power capacity to support its data center operations, signaling a strategic shift in energy procurement.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex",
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amazon",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Vistra",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352626,9 +352614,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1191,
-    "news_picked_today": 235,
-    "news_dropped_today": 956
+    "news_seen_today": 1210,
+    "news_picked_today": 241,
+    "news_dropped_today": 969
   },
   "book_momentum": {
     "live_count": 8,
