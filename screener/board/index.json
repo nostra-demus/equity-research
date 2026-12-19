@@ -1,6 +1,105 @@
 {
-  "generated_at": "2026-12-19T09:03:46Z",
+  "generated_at": "2026-12-19T09:19:37Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-231",
+      "headline": "Aurobindo Pharma Acquires 70% Stake In US Wellness Firm, $165 Million Deal To Boost Consumer Health Business",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/aurobindo-pharma-acquires-70-stake-in-us-wellness-firm-165-million-deal-to-boost-consumer-health-business",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T09:11:25Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Aurobindo Pharma is acquiring a 70% stake in a US wellness firm for $165 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Aurobindo Pharma is acquiring a 70% stake in a US wellness firm for $165 million.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aurobindo Pharma",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-234",
+      "headline": "Running on fumes: SpiceJet advises cabin crew to take other jobs as airline awaits liftoff power",
+      "headline_en": null,
+      "url": "https://www.businesstoday.in/india/story/running-on-fumes-spicejet-advises-cabin-crew-to-take-other-jobs-as-airline-awaits-liftoff-power-574512-2026-12-19?utm_source=rssfeed",
+      "source_name": "Business Today",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T09:00:54Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "SpiceJet has advised cabin crew to seek other employment, signaling severe operational distress and potential insolvency risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpiceJet has advised cabin crew to seek other employment, signaling severe operational distress and potential insolvency risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "default_distress",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "default_distress",
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpiceJet",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-209",
       "headline": "Trump administration notifies Congress of more than $6 billion in arms sales to Israel",
@@ -1521,6 +1620,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-228",
+      "headline": "Micron shares crash 6% after Q1 results but US stock market rally extends to 3rd day: How Nvidia, AMD performed?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/micron-shares-crash-6-after-q1-results-but-us-stock-market-rally-extends-to-3rd-day-how-nvidia-amd-performed-11797668605959.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T09:14:39Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Micron shares fell 6% following Q1 results, indicating a negative market reaction to their financial performance.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "Micron shares fell 6% following Q1 results, indicating a negative market reaction to their financial performance.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Micron Technology",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-187",
       "headline": "ECB raises rates to 2.75%, signals another increase in March if inflation fears mount: What could trigger another hike?",
       "headline_en": null,
@@ -1800,153 +1948,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-067",
-      "headline": "Anthropic shares jump 12%, market cap tops $2 trillion ahead of Nasdaq 100 inclusion: Why analysts see more upside ahead",
-      "headline_en": null,
-      "url": "https://www.livemint.com/market/stock-market-news/anthropic-shares-jump-12-market-cap-tops-2-trillion-ahead-of-nasdaq-100-inclusion-why-analysts-see-more-upside-ahead-11797643464565.html",
-      "source_name": "Mint",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:43:14Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Anthropic's inclusion in the Nasdaq 100 index is a significant liquidity and institutional-demand event for the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Anthropic's inclusion in the Nasdaq 100 index is a significant liquidity and institutional-demand event for the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "index_rebalance",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "index_rebalance"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anthropic",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-166",
-      "headline": "Aurobindo Pharma buys 70% stake in US-based Lightning Intermediate for $115 mn",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/aurobindo-pharma-buys-70-stake-in-us-based-lightning-intermediate-for-115-mn/article71834124.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T05:18:25Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Aurobindo Pharma is acquiring a 70% stake in a US-based firm for $115 million.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Aurobindo Pharma is acquiring a 70% stake in a US-based firm for $115 million.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aurobindo Pharma",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-150",
-      "headline": "Metrics to restrict fund redemptions until April 2028",
-      "headline_en": null,
-      "url": "https://www.afr.com/companies/financial-services/metrics-imposes-new-fund-redemption-terms-until-april-2028-20261219-p61npm?ref=rss&utm_medium=rss&utm_source=rss_feed",
-      "source_name": "Australian Financial Review",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T04:14:40Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Metrics Credit Partners is restricting fund redemptions until 2028, signaling liquidity constraints.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 91,
-      "triage_reason": "Metrics Credit Partners is restricting fund redemptions until 2028, signaling liquidity constraints.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 9,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "default_distress",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "default_distress"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Metrics Credit Partners",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -310198,79 +310199,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-65b6b76d0ad6",
-      "idea_version": "IDEAV-5fd407d09b17da40",
-      "idea_version_started_at": "2026-12-17T23:49:37Z",
-      "ticker": "SQ",
-      "company": "Block",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A near-$1 billion cash penalty directly reduces capital reserves and impacts current-quarter earnings following the resolution of a US money laundering investigation.",
-      "why_now": "Settlement announced on December 17, 2026, forcing immediate cash outlay.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-571f49e858ad"
-      ],
-      "primary_source_event_id": "EVT-571f49e858ad",
-      "source_headlines": [
-        "Cash App owner Block pays nearly $1bn to settle US money laundering probe"
-      ],
-      "source_headline": "Cash App owner Block pays nearly $1bn to settle US money laundering probe",
-      "source_url": "https://www.ft.com/content/74f7270a-95e7-4d3d-ab95-21d0ec741f4c?syn-25a6b1a6=1",
-      "source_name": "Financial Times",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T21:08:37Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T23:49:37Z",
-      "updated_at": "2026-12-17T23:49:37Z",
-      "decay_at": "2026-12-19T09:08:37Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e056ccb631e0",
       "idea_version": "IDEAV-a047e228352d191f",
       "idea_version_started_at": "2026-12-18T13:21:09Z",
@@ -313399,6 +313327,79 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-65b6b76d0ad6",
+      "idea_version": "IDEAV-5fd407d09b17da40",
+      "idea_version_started_at": "2026-12-17T23:49:37Z",
+      "ticker": "SQ",
+      "company": "Block",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A near-$1 billion cash penalty directly reduces capital reserves and impacts current-quarter earnings following the resolution of a US money laundering investigation.",
+      "why_now": "Settlement announced on December 17, 2026, forcing immediate cash outlay.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-571f49e858ad"
+      ],
+      "primary_source_event_id": "EVT-571f49e858ad",
+      "source_headlines": [
+        "Cash App owner Block pays nearly $1bn to settle US money laundering probe"
+      ],
+      "source_headline": "Cash App owner Block pays nearly $1bn to settle US money laundering probe",
+      "source_url": "https://www.ft.com/content/74f7270a-95e7-4d3d-ab95-21d0ec741f4c?syn-25a6b1a6=1",
+      "source_name": "Financial Times",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T21:08:37Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T23:49:37Z",
+      "updated_at": "2026-12-17T23:49:37Z",
+      "decay_at": "2026-12-19T09:08:37Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-69be6242b6c3",
       "idea_version": "IDEAV-71ed1451ae6147da",
       "idea_version_started_at": "2026-12-17T14:18:52Z",
@@ -315426,9 +315427,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 551,
+    "total_count": 552,
     "shown_count": 500,
-    "hidden_count": 51,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
         "total_count": 287,
@@ -315436,9 +315437,9 @@
         "hidden_count": 37
       },
       "short": {
-        "total_count": 264,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 15
       }
     },
     "retention": {
@@ -315457,6 +315458,82 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-65b6b76d0ad6",
+        "idea_version": "IDEAV-5fd407d09b17da40",
+        "idea_version_started_at": "2026-12-17T23:49:37Z",
+        "ticker": "SQ",
+        "company": "Block",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A near-$1 billion cash penalty directly reduces capital reserves and impacts current-quarter earnings following the resolution of a US money laundering investigation.",
+        "why_now": "Settlement announced on December 17, 2026, forcing immediate cash outlay.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-571f49e858ad"
+        ],
+        "primary_source_event_id": "EVT-571f49e858ad",
+        "source_headlines": [
+          "Cash App owner Block pays nearly $1bn to settle US money laundering probe"
+        ],
+        "source_headline": "Cash App owner Block pays nearly $1bn to settle US money laundering probe",
+        "source_url": "https://www.ft.com/content/74f7270a-95e7-4d3d-ab95-21d0ec741f4c?syn-25a6b1a6=1",
+        "source_name": "Financial Times",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T21:08:37Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T23:49:37Z",
+        "updated_at": "2026-12-17T23:49:37Z",
+        "decay_at": "2026-12-19T09:08:37Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T09:08:37Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-4b467da5d4b8",
         "idea_version": "IDEAV-4f2a83d3b9fd7c25",
@@ -352584,86 +352661,12 @@
         "archived_at": "2026-12-02T05:07:48Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-50f379c78b21",
-        "idea_version": "IDEAV-8f51c2f13fab61a0",
-        "idea_version_started_at": "2026-11-29T02:46:49Z",
-        "ticker": "NVDA",
-        "company": "Nvidia",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The report linking Nvidia's Blackwell technology to a Chinese site under scrutiny by regulators creates significant geopolitical and export-control risk for the company's revenue.",
-        "why_now": "The news broke on 2026-11-29, creating immediate regulatory overhang for the stock.",
-        "conviction": 65,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 73,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 20,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 7,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-5cca705317a3",
-          "EVT-78853846ff46"
-        ],
-        "primary_source_event_id": "EVT-78853846ff46",
-        "source_headlines": [
-          "US regulators shut Indiana-based United Fidelity Bank, marking biggest failure in 2 years: Here's all you need to know",
-          "Federal regulators close United Fidelity in biggest U.S. bank closure since 2024"
-        ],
-        "source_headline": "US regulators shut Indiana-based United Fidelity Bank, marking biggest failure in 2 years: Here's all you need to know",
-        "source_url": "https://www.livemint.com/companies/news/us-regulators-shut-indiana-based-united-fidelity-bank-marking-biggest-failure-in-2-years-heres-all-you-need-to-know-11795918957098.html",
-        "source_name": "Mint",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-29T02:30:45Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T02:46:49Z",
-        "updated_at": "2026-11-29T02:46:49Z",
-        "decay_at": "2026-11-30T14:30:45Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-02T04:07:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3448,
-    "live_count": 69,
+    "live_count": 68,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352682,9 +352685,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1701,
-    "news_picked_today": 330,
-    "news_dropped_today": 1371
+    "news_seen_today": 1784,
+    "news_picked_today": 340,
+    "news_dropped_today": 1444
   },
   "book_momentum": {
     "live_count": 8,
