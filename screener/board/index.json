@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:55:28Z",
+  "generated_at": "2026-12-19T13:06:21Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-255",
@@ -1281,6 +1281,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-265",
+      "headline": "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/shalimar-paints-seals-4054-crore-infra-market-deal-kamath-brothers-ashish-kacholia-other-marquee-investors-hold-1546-crore-stake",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T12:23:38Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Shalimar Paints secured a major infrastructure deal worth 4054 crore rupees.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Shalimar Paints secured a major infrastructure deal worth 4054 crore rupees.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Shalimar Paints",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-248",
       "headline": "Patanjali Foods buyback shock: ₹965-crore share repurchase put on hold - What went wrong? Stock down 42% in 2026 YTD",
       "headline_en": null,
@@ -1904,55 +1953,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-242",
-      "headline": "앰코코리아 송도 테스트동 준공, 인천 AI 반도체산업 도약",
-      "headline_en": "Amkor Korea completes Songdo test building, Incheon AI semiconductor industry leaps forward",
-      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284112",
-      "source_name": "Business Korea — All Articles (CDN)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T09:45:33Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Amkor Technology completed a new semiconductor testing facility in Songdo, South Korea, representing a significant capacity expansion for its AI chip operations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Amkor Technology completed a new semiconductor testing facility in Songdo, South Korea, representing a significant capacity expansion for its AI chip operations.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Amkor Technology",
-          "ticker": "AMKR",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352314,9 +352314,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2556,
-    "news_picked_today": 462,
-    "news_dropped_today": 2094
+    "news_seen_today": 2600,
+    "news_picked_today": 468,
+    "news_dropped_today": 2132
   },
   "book_momentum": {
     "live_count": 8,
