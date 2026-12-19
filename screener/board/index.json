@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-19T10:02:58Z",
+  "generated_at": "2026-12-19T10:10:11Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-238",
+      "headline": "Tamil Nadu VAT Dispute: BPCL faces ₹3,306 crore penalty",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/news/tamil-nadu-vat-dispute-bpcl-faces-3306-crore-penalty/article71834705.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T10:00:47Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "BPCL faces a significant tax penalty of ₹3,306 crore in a VAT dispute.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "BPCL faces a significant tax penalty of ₹3,306 crore in a VAT dispute.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Bharat Petroleum Corporation Ltd",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-235",
       "headline": "Aurobindo Pharma's US arm acquires 70% stake in supplements firm Lightning Intermediate for $115.5 million — All we know",
@@ -1522,6 +1571,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-242",
+      "headline": "앰코코리아 송도 테스트동 준공, 인천 AI 반도체산업 도약",
+      "headline_en": "Amkor Korea completes Songdo test building, Incheon AI semiconductor industry leaps forward",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=284112",
+      "source_name": "Business Korea — All Articles (CDN)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T09:45:33Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Amkor Technology completed a new semiconductor testing facility in Songdo, South Korea, representing a significant capacity expansion for its AI chip operations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "Amkor Technology completed a new semiconductor testing facility in Songdo, South Korea, representing a significant capacity expansion for its AI chip operations.",
+      "region": "KR",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Amkor Technology",
+          "ticker": "AMKR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-127",
       "headline": "Micron's $100 billion chip plant brings hope and worry to a fading corner of upstate New York: Report",
       "headline_en": null,
@@ -1854,106 +1952,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-188",
-      "headline": "Two Indian companies, their three officials target of US’ Iran-related sanctions",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/companies/two-indian-companies-their-three-officials-target-of-us-iran-related-sanctions/article71834150.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T07:27:52Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Two Indian companies and their officials were sanctioned by the US for Iran-related activities, creating significant legal and operational risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Two Indian companies and their officials were sanctioned by the US for Iran-related activities, creating significant legal and operational risk.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Unknown Indian Companies",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-185",
-      "headline": "Nike To Freeze Hiring, Cut Back On Travel In Effort To Offset Weak Sales",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/business/nike-to-freeze-hiring-cut-back-on-travel-in-effort-to-offset-weak-sales-12486295#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T06:56:22Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Nike is implementing cost-cutting measures including a hiring freeze and travel reductions in response to weak sales.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 92,
-      "triage_reason": "Nike is implementing cost-cutting measures including a hiring freeze and travel reductions in response to weak sales.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "restructuring_layoffs",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "restructuring_layoffs",
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nike",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352476,9 +352474,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1966,
-    "news_picked_today": 366,
-    "news_dropped_today": 1600
+    "news_seen_today": 1994,
+    "news_picked_today": 372,
+    "news_dropped_today": 1622
   },
   "book_momentum": {
     "live_count": 8,
