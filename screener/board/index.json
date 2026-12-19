@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T10:48:54Z",
+  "generated_at": "2026-12-19T10:50:41Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-238",
@@ -308355,6 +308355,77 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-28c399e1088a",
+      "idea_version": "IDEAV-f89a31477ffba3f9",
+      "idea_version_started_at": "2026-12-19T10:49:38Z",
+      "ticker": "RCAT",
+      "company": "Red Cat Holdings",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Red Cat Holdings is acquiring a majority stake in Steyr Motors, expanding its presence in the defense sector.",
+      "why_now": "The announcement of the majority stake acquisition is a recent M&A event.",
+      "conviction": 50,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 65,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "price and market expectations",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "unknown",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-8d8289d6645d"
+      ],
+      "primary_source_event_id": "EVT-8d8289d6645d",
+      "source_headlines": [
+        "Defense boom: US drone maker Red Cat secures majority stake in Austria's Steyr Motors"
+      ],
+      "source_headline": "Rüstungsboom: US-Drohnenbauer Red Cat sichert sich Mehrheit an Steyr Motors aus Österreich",
+      "source_url": "https://www.handelsblatt.com/unternehmen/industrie/uebernahme-us-drohnenbauer-red-cat-sichert-sich-mehrheit-an-steyr-motors/100279137.html",
+      "source_name": "Handelsblatt",
+      "materiality_max": 93,
+      "newest_source_at": "2026-12-19T10:16:31Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T10:49:38Z",
+      "updated_at": "2026-12-19T10:49:38Z",
+      "decay_at": "2026-12-20T22:16:31Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-47ec7c967504",
       "idea_version": "IDEAV-b9e9704bb7b34c22",
       "idea_version_started_at": "2026-12-18T05:18:49Z",
@@ -352522,8 +352593,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3450,
-    "live_count": 66,
+    "surfaced_total": 3451,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352542,9 +352613,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2090,
-    "news_picked_today": 389,
-    "news_dropped_today": 1701
+    "news_seen_today": 2132,
+    "news_picked_today": 393,
+    "news_dropped_today": 1739
   },
   "book_momentum": {
     "live_count": 8,
