@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T02:48:47Z",
+  "generated_at": "2026-12-19T03:12:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-079",
@@ -586,6 +586,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-090",
+      "headline": "ICON Public Limited Company Reports $2.15 Billion Notes Issuance and New $500.0 Million Credit Facility",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/icon-public-limited-company-reports-215-billion-notes-issuance-and-new-5000-million-credit",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T02:38:35Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "ICON PLC issued $2.15 billion in notes and secured a $500 million credit facility.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 90,
+      "triage_reason": "ICON PLC issued $2.15 billion in notes and secured a $500 million credit facility.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "ICON Public Limited Company",
+          "ticker": null,
+          "listing_country": "IE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-073",
       "headline": "Blackstone Mortgage Trust Foreclosing on Debt of NYC’s Terminal Warehouse",
       "headline_en": null,
@@ -832,6 +881,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-096",
+      "headline": "Trump labels Taiwan-made chips as ‘made in China’",
+      "headline_en": null,
+      "url": "https://www.japantimes.co.jp/business/2026/12/19/tech/trump-labels-taiwan-chips-china/",
+      "source_name": "The Japan Times",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T02:37:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Labeling Taiwan-made chips as 'made in China' creates significant trade and regulatory risk for the semiconductor industry.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Labeling Taiwan-made chips as 'made in China' creates significant trade and regulatory risk for the semiconductor industry.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-085",
       "headline": "BellRing Brands, Inc. Announces the Passing of Chairman Robert V. Vitale",
       "headline_en": null,
@@ -930,6 +1028,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-093",
+      "headline": "Newly formed Skydance planning to delay salary hikes, bonuses till March; may begin layoffs in February: Report",
+      "headline_en": null,
+      "url": "https://www.livemint.com/companies/news/newly-formed-skydance-planning-to-delay-salary-hikes-bonuses-till-march-may-begin-layoffs-in-february-report-11797647459256.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T02:40:54Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Skydance is planning to delay salary hikes and bonuses, with potential layoffs in February.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Skydance is planning to delay salary hikes and bonuses, with potential layoffs in February.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "restructuring_layoffs",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "restructuring_layoffs"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Skydance",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-038",
       "headline": "Commerce Department blacklists dozens of foreign firms, including Megaspeed unit",
       "headline_en": null,
@@ -1023,6 +1170,55 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-091",
+      "headline": "Telomir Pharmaceuticals, Inc. Received Nasdaq Notice Regarding Minimum Bid Price Requirement",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/telomir-pharmaceuticals-inc-received-nasdaq-notice-regarding-minimum-bid-price-requirement",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T02:38:34Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Telomir Pharmaceuticals received a Nasdaq non-compliance notice regarding minimum bid price.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 84,
+      "triage_reason": "Telomir Pharmaceuticals received a Nasdaq non-compliance notice regarding minimum bid price.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Telomir Pharmaceuticals, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1219,6 +1415,55 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-087",
+      "headline": "Patanjali Foods Hits Pause On Share Buyback After Sharp Fall In Stock Price",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/markets/patanjali-foods-to-revisit-buyback-terms-after-sharp-fall-in-share-price-12485589#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T02:39:58Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Patanjali Foods has paused its share buyback program following a decline in its stock price.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 82,
+      "triage_reason": "Patanjali Foods has paused its share buyback program following a decline in its stock price.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Patanjali Foods",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1685,245 +1930,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-084",
-      "headline": "SCHEDULE 13D - Liminatus Pharma, Inc. (0001971387) (Subject)",
-      "headline_en": null,
-      "url": "https://www.sec.gov/Archives/edgar/data/1971387/000110465926139284/0001104659-26-139284-index.htm",
-      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
-      "input_nature": "regulatory_filing",
-      "found_at": "2026-12-19T02:31:38Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest in the company.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 75,
-      "triage_reason": "A Schedule 13D filing indicates a significant ownership stake or potential activist interest in the company.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 8,
-        "scope": 6,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "primary_filing",
-        "event_id": "ownership_activist",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "ownership_activist"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Liminatus Pharma, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-075",
-      "headline": "Tesla Falters in California DMV Fight Over Autopilot Marketing",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-19/tesla-falters-in-california-dmv-fight-over-autopilot-marketing",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:13:03Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Tesla faces ongoing regulatory pressure from the California DMV regarding its Autopilot marketing claims, posing potential legal and operational risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 72,
-      "triage_reason": "Tesla faces ongoing regulatory pressure from the California DMV regarding its Autopilot marketing claims, posing potential legal and operational risks.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Tesla",
-          "ticker": "TSLA",
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-026",
-      "headline": "Wall Street raises alarm over Disney's $400 million Marvel bet",
-      "headline_en": null,
-      "url": "https://www.thestreet.com/entertainment/wall-street-raises-alarm-over-disneys-400-million-marvel-bet",
-      "source_name": "TheStreet",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:47:00Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Analysts are expressing concern over a $400 million investment in a specific Marvel project, potentially impacting future content profitability expectations.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 69,
-      "triage_reason": "Analysts are expressing concern over a $400 million investment in a specific Marvel project, potentially impacting future content profitability expectations.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Walt Disney Co",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-029",
-      "headline": "Oil set for weekly gain on Middle East tanker attacks",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/companies-markets/energy-commodities/oil-set-weekly-gain-middle-east-tanker-attacks",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:47:14Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Middle East tanker attacks represent a supply shock risk to global oil markets, driving prices higher.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 68,
-      "triage_reason": "Middle East tanker attacks represent a supply shock risk to global oil markets, driving prices higher.",
-      "region": "GLOBAL",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -22,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "commodity",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-065",
-      "headline": "Nvidia board consulted US national security officials before reinstating Jensen Huang as CEO",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/nvidia-board-consulted-us-national-security-officials-reinstating-jensen-huang-ceo",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:53:11Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Nvidia's board consulted with US national security officials regarding the reinstatement of its CEO.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 67,
-      "triage_reason": "Nvidia's board consulted with US national security officials regarding the reinstatement of its CEO.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -307836,76 +307842,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-a2af7914e260",
-      "idea_version": "IDEAV-f25eca22e381b6e7",
-      "idea_version_started_at": "2026-12-17T19:17:16Z",
-      "ticker": "ACN",
-      "company": "Accenture",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The company reported Q1 revenue growth of 4% to $19.44 billion and strong new bookings of $21.5 billion, indicating sustained demand for IT services.",
-      "why_now": "The earnings results were released on 2026-12-17, providing a fresh catalyst for valuation adjustment.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 66,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 20,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-d220a061b100"
-      ],
-      "primary_source_event_id": "EVT-d220a061b100",
-      "source_headlines": [
-        "Accenture Q1 revenue grows 4% to $19.44 bn; new bookings at $21.5 bn"
-      ],
-      "source_headline": "Accenture Q1 revenue grows 4% to $19.44 bn; new bookings at $21.5 bn",
-      "source_url": "https://www.deccanherald.com/business/accenture-q1-revenue-grows-4-to-1944-bn-new-bookings-at-215-bn-4258350",
-      "source_name": "Deccan Herald",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T14:51:45Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T13:12:32Z",
-      "updated_at": "2026-12-17T19:17:16Z",
-      "decay_at": "2026-12-19T02:51:45Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-969a2817844c",
       "idea_version": "IDEAV-e9ae6d58d8e653cc",
       "idea_version_started_at": "2026-12-18T02:08:12Z",
@@ -311611,6 +311547,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-a2af7914e260",
+      "idea_version": "IDEAV-f25eca22e381b6e7",
+      "idea_version_started_at": "2026-12-17T19:17:16Z",
+      "ticker": "ACN",
+      "company": "Accenture",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The company reported Q1 revenue growth of 4% to $19.44 billion and strong new bookings of $21.5 billion, indicating sustained demand for IT services.",
+      "why_now": "The earnings results were released on 2026-12-17, providing a fresh catalyst for valuation adjustment.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 66,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 20,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-d220a061b100"
+      ],
+      "primary_source_event_id": "EVT-d220a061b100",
+      "source_headlines": [
+        "Accenture Q1 revenue grows 4% to $19.44 bn; new bookings at $21.5 bn"
+      ],
+      "source_headline": "Accenture Q1 revenue grows 4% to $19.44 bn; new bookings at $21.5 bn",
+      "source_url": "https://www.deccanherald.com/business/accenture-q1-revenue-grows-4-to-1944-bn-new-bookings-at-215-bn-4258350",
+      "source_name": "Deccan Herald",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T14:51:45Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T13:12:32Z",
+      "updated_at": "2026-12-17T19:17:16Z",
+      "decay_at": "2026-12-19T02:51:45Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-3efa98286858",
       "idea_version": "IDEAV-d77304b78a00927c",
       "idea_version_started_at": "2026-12-17T14:18:52Z",
@@ -315263,14 +315269,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 500,
-    "hidden_count": 55,
+    "hidden_count": 56,
     "side_counts": {
       "long": {
-        "total_count": 291,
+        "total_count": 292,
         "shown_count": 250,
-        "hidden_count": 41
+        "hidden_count": 42
       },
       "short": {
         "total_count": 264,
@@ -315294,6 +315300,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-a2af7914e260",
+        "idea_version": "IDEAV-f25eca22e381b6e7",
+        "idea_version_started_at": "2026-12-17T19:17:16Z",
+        "ticker": "ACN",
+        "company": "Accenture",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The company reported Q1 revenue growth of 4% to $19.44 billion and strong new bookings of $21.5 billion, indicating sustained demand for IT services.",
+        "why_now": "The earnings results were released on 2026-12-17, providing a fresh catalyst for valuation adjustment.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 66,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 20,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-d220a061b100"
+        ],
+        "primary_source_event_id": "EVT-d220a061b100",
+        "source_headlines": [
+          "Accenture Q1 revenue grows 4% to $19.44 bn; new bookings at $21.5 bn"
+        ],
+        "source_headline": "Accenture Q1 revenue grows 4% to $19.44 bn; new bookings at $21.5 bn",
+        "source_url": "https://www.deccanherald.com/business/accenture-q1-revenue-grows-4-to-1944-bn-new-bookings-at-215-bn-4258350",
+        "source_name": "Deccan Herald",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T14:51:45Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T13:12:32Z",
+        "updated_at": "2026-12-17T19:17:16Z",
+        "decay_at": "2026-12-19T02:51:45Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T02:51:45Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-2e2903be6991",
         "idea_version": "IDEAV-88f8033f45582880",
@@ -346457,81 +346536,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-c5bcca8340cd",
-        "idea_version": "IDEAV-c1c7c99265b889af",
-        "idea_version_started_at": "2026-12-06T08:12:48Z",
-        "ticker": "MBG",
-        "company": "Mercedes-Benz Group AG",
-        "exchange": "Xetra",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Reaching a labor agreement that eliminates German site closures removes a major structural cost and operational overhang for the automaker.",
-        "why_now": "Announced on December 6, 2026, finalizing the labor deal.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-01e3846bf1c9"
-        ],
-        "primary_source_event_id": "EVT-01e3846bf1c9",
-        "source_headlines": [
-          "Mercedes reaches labour deal, taking German site closures off the table"
-        ],
-        "source_headline": "Mercedes reaches labour deal, taking German site closures off the table",
-        "source_url": "https://www.businesstimes.com.sg/companies-markets/transport-logistics/mercedes-reaches-labour-deal-taking-german-site-closures-table",
-        "source_name": "The Business Times (Singapore)",
-        "materiality_max": 92,
-        "newest_source_at": "2026-12-06T08:01:50Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T08:12:48Z",
-        "updated_at": "2026-12-06T08:12:48Z",
-        "decay_at": "2026-12-07T20:01:50Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T11:53:04Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-14e8a146693a",
         "idea_version": "IDEAV-42b56ac02dc7da99",
         "idea_version_started_at": "2026-12-06T05:17:33Z",
@@ -352511,7 +352515,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3437,
-    "live_count": 63,
+    "live_count": 62,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
