@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T04:14:56Z",
+  "generated_at": "2026-12-19T04:28:33Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-112",
@@ -973,6 +973,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-131",
+      "headline": "Data Storage Corporation Signs Definitive Agreement to Acquire Nodeware®, An AI-Driven Cybersecurity",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/data-storage-corporation-signs-definitive-agreement-acquire-nodewarer-ai-driven",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:48:43Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Data Storage Corporation is acquiring Nodeware to expand its cybersecurity capabilities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Data Storage Corporation is acquiring Nodeware to expand its cybersecurity capabilities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Data Storage Corporation",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-069",
       "headline": "TIM S.A. Announces Change of Independent Auditors",
       "headline_en": null,
@@ -1170,6 +1219,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-138",
+      "headline": "CTT Pharmaceutical Holdings, Inc. Enters into $2,500,000 Any Market Purchase Agreement and $312,500 Convertible Note with Alumni Capital LP",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/ctt-pharmaceutical-holdings-inc-enters-2500000-any-market-purchase-agreement-and-312500",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:58:46Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "CTT Pharmaceutical is raising $2.8 million through a purchase agreement and convertible note.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "CTT Pharmaceutical is raising $2.8 million through a purchase agreement and convertible note.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CTT Pharmaceutical Holdings, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-117",
       "headline": "Luigi Mangione Sentenced To Over 35 Years In Prison For Killing UnitedHealthcare CEO Brian Thompson",
       "headline_en": null,
@@ -1260,6 +1358,55 @@
           "name": "Nike",
           "ticker": null,
           "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-134",
+      "headline": "Neel Nanda Quits DeepMind, Warns Of 'AI Chernobyl' Moment",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/neel-nanda-quits-deepmind-warns-of-ai-chernobyl-moment-12485659#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:14:29Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "A key researcher has departed DeepMind with public warnings regarding AI safety.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "A key researcher has departed DeepMind with public warnings regarding AI safety.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "secondary",
+      "companies": [
+        {
+          "name": "DeepMind",
+          "ticker": null,
+          "listing_country": null
         }
       ],
       "size_bucket": "mega",
@@ -1464,6 +1611,104 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-129",
+      "headline": "FG Nexus Inc. Subsidiaries Secure $1,400,000, $2,275,000, and $2,987,000 Loans and Close Property Acquisitions",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/fg-nexus-inc-subsidiaries-secure-1400000-2275000-and-2987000-loans-and-close-property",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T04:08:29Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "FG Nexus Inc. subsidiaries secured loans totaling $6.66 million for property acquisitions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "FG Nexus Inc. subsidiaries secured loans totaling $6.66 million for property acquisitions.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "FG Nexus Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-145",
+      "headline": "Nazara Founder Nitish Mittersain Exits From Board After 27-Year-Long Stint",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/nazara-founder-nitish-mittersain-exits-from-board-after-27-year-long-stint-12485609#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:18:18Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The founder of Nazara Technologies is stepping down from the board after 27 years, representing a significant leadership change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "The founder of Nazara Technologies is stepping down from the board after 27 years, representing a significant leadership change.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 4,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nazara Technologies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-115",
       "headline": "Nvidia board consulted US national security officials before reinstating Jensen Huang as CEO",
       "headline_en": null,
@@ -1513,6 +1758,158 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-136",
+      "headline": "Tonix Pharmaceuticals Holding Corp. Receives Notice of Amended ANDA from Dr. Reddy's for TONMYA",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/tonix-pharmaceuticals-holding-corp-receives-notice-amended-anda-dr-reddys-tonmya",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T04:08:26Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Tonix Pharmaceuticals received an amended ANDA notice from Dr. Reddy's, signaling potential patent litigation or competition.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Tonix Pharmaceuticals received an amended ANDA notice from Dr. Reddy's, signaling potential patent litigation or competition.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Tonix Pharmaceuticals Holding Corp.",
+          "ticker": null,
+          "listing_country": "US"
+        },
+        {
+          "name": "Dr. Reddy's Laboratories",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-137",
+      "headline": "Healthcare Triangle, Inc. Reports Departure of Chief Operating Officer and Board Executive Director Sujatha Ramesh",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/healthcare-triangle-inc-reports-departure-chief-operating-officer-and-board-executive",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:58:47Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Healthcare Triangle, Inc. announced the departure of its COO and a board member.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Healthcare Triangle, Inc. announced the departure of its COO and a board member.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Healthcare Triangle, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-132",
+      "headline": "CSP Inc. Reports Fiscal 2026 Fourth Quarter and Full-Year Results",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/csp-inc-reports-fiscal-2026-fourth-quarter-and-full-year-results",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:48:42Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "CSP Inc. released its fiscal 2026 full-year financial results.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "CSP Inc. released its fiscal 2026 full-year financial results.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "earnings_revenue_margin",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "earnings_revenue_margin"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CSP Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-093",
       "headline": "Newly formed Skydance planning to delay salary hikes, bonuses till March; may begin layoffs in February: Report",
       "headline_en": null,
@@ -1557,386 +1954,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-038",
-      "headline": "Commerce Department blacklists dozens of foreign firms, including Megaspeed unit",
-      "headline_en": null,
-      "url": "https://thehill.com/policy/technology/6292331-commerce-department-megaspeed-indonesia-blacklist-lutnick/",
-      "source_name": "The Hill — Business News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:07:31Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Commerce Department blacklisting dozens of foreign firms creates significant operational and supply chain risk for affected entities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Commerce Department blacklisting dozens of foreign firms creates significant operational and supply chain risk for affected entities.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Megaspeed",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-051",
-      "headline": "Anthropic Joins the Nasdaq-100 on Dec. 21. Here's the Price I'd Pay.",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/anthropic-joins-nasdaq-100-dec-21-heres-price-id-pay",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:52:02Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Anthropic is joining the Nasdaq-100 index, which will trigger mechanical buying from index-tracking funds.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 85,
-      "triage_reason": "Anthropic is joining the Nasdaq-100 index, which will trigger mechanical buying from index-tracking funds.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "index_rebalance",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "index_rebalance"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Anthropic",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-091",
-      "headline": "Telomir Pharmaceuticals, Inc. Received Nasdaq Notice Regarding Minimum Bid Price Requirement",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/telomir-pharmaceuticals-inc-received-nasdaq-notice-regarding-minimum-bid-price-requirement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T02:38:34Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Telomir Pharmaceuticals received a Nasdaq non-compliance notice regarding minimum bid price.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Telomir Pharmaceuticals received a Nasdaq non-compliance notice regarding minimum bid price.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Telomir Pharmaceuticals, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-057",
-      "headline": "D-Market Elektronik Hizmetler ve Ticaret A.S. Announces Intent to Delist ADSs from NASDAQ and Deregister with SEC",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/d-market-elektronik-hizmetler-ve-ticaret-announces-intent-delist-adss-nasdaq-and",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:29:45Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "D-Market is delisting from Nasdaq and deregistering with the SEC, a major change in capital structure and liquidity.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "D-Market is delisting from Nasdaq and deregistering with the SEC, a major change in capital structure and liquidity.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "D-Market Elektronik Hizmetler ve Ticaret A.S.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-058",
-      "headline": "Token Cat Limited Receives Nasdaq Minimum Bid Price Deficiency Notice",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/token-cat-limited-receives-nasdaq-minimum-bid-price-deficiency-notice",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:20:52Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Receipt of a Nasdaq minimum bid price deficiency notice indicates potential delisting risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 84,
-      "triage_reason": "Receipt of a Nasdaq minimum bid price deficiency notice indicates potential delisting risk.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Token Cat Limited",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-128",
-      "headline": "BL Explainer: Chinakuri No.3 mine blast",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/blexplainer/bl-explainer-chinakuri-no3-mine-blast/article71832969.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:59:46Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A mine blast at Chinakuri No.3 represents a significant operational disruption and safety incident.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A mine blast at Chinakuri No.3 represents a significant operational disruption and safety incident.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-101",
-      "headline": "₹305 Crore Education Department Scam Surfaces In Madhya Pradesh, Funds Meant For Teachers Allegedly Diverted To Relatives’ Bank Accounts",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/bhopal/305-crore-education-department-scam-surfaces-in-madhya-pradesh-funds-meant-for-teachers-allegedly-diverted-to-relatives-bank-accounts",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A ₹305 crore scam involving the diversion of government education funds indicates significant corruption and potential regulatory fallout in the region.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "A ₹305 crore scam involving the diversion of government education funds indicates significant corruption and potential regulatory fallout in the region.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-114",
-      "headline": "VietJet to Take Delivery of 14 New Aircraft After Legal Dispute",
-      "headline_en": null,
-      "url": "https://www.bloomberg.com/news/articles/2026-12-19/vietjet-to-take-delivery-of-14-new-aircraft-after-legal-dispute",
-      "source_name": "Bloomberg",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T02:11:55Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "VietJet resolving a legal dispute to take delivery of 14 new aircraft improves its operational capacity and fleet expansion outlook.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 83,
-      "triage_reason": "VietJet resolving a legal dispute to take delivery of 14 new aircraft improves its operational capacity and fleet expansion outlook.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 1,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "VietJet Aviation",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -309252,77 +309269,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-996ced4a593f",
-      "idea_version": "IDEAV-513c2b9904403a19",
-      "idea_version_started_at": "2026-12-17T17:53:50Z",
-      "ticker": "RKLB",
-      "company": "Rocket Lab USA, Inc.",
-      "exchange": "NASDAQ",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Rocket Lab is acquiring Iridium Communications in a cash-and-stock deal, allowing for a merger arbitrage play where the acquirer expands its satellite constellation capabilities.",
-      "why_now": "The acquisition was announced on 2026-12-17.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 60,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "priced-in risk",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "priced",
-      "thesis_type": "pair_trade",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-b5695eac426a"
-      ],
-      "primary_source_event_id": "EVT-b5695eac426a",
-      "source_headlines": [
-        "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share"
-      ],
-      "source_headline": "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share",
-      "source_url": "https://www.nasdaq.com/articles/rocket-lab-completes-acquisition-iridium-communications-inc-2700-cash-and-04000-shares",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T16:28:28Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T03:09:22Z",
-      "updated_at": "2026-12-17T17:53:50Z",
-      "decay_at": "2026-12-19T04:28:28Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-4806b2fa02eb",
       "idea_version": "IDEAV-12d47d8557175dba",
       "idea_version_started_at": "2026-12-18T18:50:07Z",
@@ -312814,6 +312760,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-996ced4a593f",
+      "idea_version": "IDEAV-513c2b9904403a19",
+      "idea_version_started_at": "2026-12-17T17:53:50Z",
+      "ticker": "RKLB",
+      "company": "Rocket Lab USA, Inc.",
+      "exchange": "NASDAQ",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Rocket Lab is acquiring Iridium Communications in a cash-and-stock deal, allowing for a merger arbitrage play where the acquirer expands its satellite constellation capabilities.",
+      "why_now": "The acquisition was announced on 2026-12-17.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 60,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "priced-in risk",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "priced",
+      "thesis_type": "pair_trade",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-b5695eac426a"
+      ],
+      "primary_source_event_id": "EVT-b5695eac426a",
+      "source_headlines": [
+        "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share"
+      ],
+      "source_headline": "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share",
+      "source_url": "https://www.nasdaq.com/articles/rocket-lab-completes-acquisition-iridium-communications-inc-2700-cash-and-04000-shares",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T16:28:28Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T03:09:22Z",
+      "updated_at": "2026-12-17T17:53:50Z",
+      "decay_at": "2026-12-19T04:28:28Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-2e2903be6991",
       "idea_version": "IDEAV-88f8033f45582880",
       "idea_version_started_at": "2026-12-17T15:29:49Z",
@@ -315270,14 +315287,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 554,
+    "total_count": 555,
     "shown_count": 500,
-    "hidden_count": 54,
+    "hidden_count": 55,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 290,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 40
       },
       "short": {
         "total_count": 265,
@@ -315301,6 +315318,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-996ced4a593f",
+        "idea_version": "IDEAV-513c2b9904403a19",
+        "idea_version_started_at": "2026-12-17T17:53:50Z",
+        "ticker": "RKLB",
+        "company": "Rocket Lab USA, Inc.",
+        "exchange": "NASDAQ",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Rocket Lab is acquiring Iridium Communications in a cash-and-stock deal, allowing for a merger arbitrage play where the acquirer expands its satellite constellation capabilities.",
+        "why_now": "The acquisition was announced on 2026-12-17.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 60,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "priced-in risk",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "priced",
+        "thesis_type": "pair_trade",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-b5695eac426a"
+        ],
+        "primary_source_event_id": "EVT-b5695eac426a",
+        "source_headlines": [
+          "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share"
+        ],
+        "source_headline": "Rocket Lab Completes Acquisition of Iridium Communications Inc. for $27.00 in Cash and 0.4000 Shares Per Share",
+        "source_url": "https://www.nasdaq.com/articles/rocket-lab-completes-acquisition-iridium-communications-inc-2700-cash-and-04000-shares",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T16:28:28Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T03:09:22Z",
+        "updated_at": "2026-12-17T17:53:50Z",
+        "decay_at": "2026-12-19T04:28:28Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T04:28:28Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-b6714dc07906",
         "idea_version": "IDEAV-789484796b2764d7",
@@ -346535,81 +346626,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-92da7ee83cd5",
-        "idea_version": "IDEAV-c15abbdd96f7e737",
-        "idea_version_started_at": "2026-12-06T09:02:33Z",
-        "ticker": "SASCO",
-        "company": "Saudi Automotive Services Co.",
-        "exchange": "TSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company signed an MoU to sell real estate assets for SAR 305 million, which will significantly improve liquidity and potentially fund further expansion or debt reduction.",
-        "why_now": "The MoU was announced on December 6, 2026, providing a near-term cash-infusion catalyst.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-a55f8927192f"
-        ],
-        "primary_source_event_id": "EVT-a55f8927192f",
-        "source_headlines": [
-          "‎SASCO inks MoU to sell real estate for SAR305M"
-        ],
-        "source_headline": "‎SASCO inks MoU to sell real estate for SAR305M",
-        "source_url": "https://www.argaam.com/en/article/articledetail/id/1958930",
-        "source_name": "Argaam — Main News (English)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T08:56:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T09:02:33Z",
-        "updated_at": "2026-12-06T09:02:33Z",
-        "decay_at": "2026-12-07T20:56:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T11:53:04Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-14e8a146693a",
         "idea_version": "IDEAV-42b56ac02dc7da99",
         "idea_version_started_at": "2026-12-06T05:17:33Z",
@@ -352513,7 +352529,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3440,
-    "live_count": 64,
+    "live_count": 63,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352532,9 +352548,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 748,
-    "news_picked_today": 145,
-    "news_dropped_today": 603
+    "news_seen_today": 801,
+    "news_picked_today": 163,
+    "news_dropped_today": 638
   },
   "book_momentum": {
     "live_count": 8,
