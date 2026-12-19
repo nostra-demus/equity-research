@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:35:51Z",
+  "generated_at": "2026-12-19T05:38:31Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-147",
@@ -312840,76 +312840,6 @@
       "stale": true
     },
     {
-      "idea_id": "IDEA-fc6033f71a3b",
-      "idea_version": "IDEAV-6ecd5c5e11339b26",
-      "idea_version_started_at": "2026-12-16T05:37:11Z",
-      "ticker": "MPC",
-      "company": "Marathon Petroleum Corporation",
-      "exchange": "NYSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "Marathon Petroleum has sold its St. Paul Park and Mandan refineries and related marketing business, reducing its asset base.",
-      "why_now": "The divestiture has been completed, representing a current reduction in the company's assets.",
-      "conviction": 50,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 65,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-912967a73ba4"
-      ],
-      "primary_source_event_id": "EVT-912967a73ba4",
-      "source_headlines": [
-        "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum"
-      ],
-      "source_headline": "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum",
-      "source_url": "https://www.nasdaq.com/articles/cvr-energy-inc-completes-acquisition-st-paul-park-and-mandan-refineries-and-related",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T04:58:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T05:37:11Z",
-      "updated_at": "2026-12-16T05:37:11Z",
-      "decay_at": "2026-12-17T16:58:27Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
       "idea_id": "IDEA-b1db4cfd6b4d",
       "idea_version": "IDEAV-006d1821b3c0f7d5",
       "idea_version_started_at": "2026-12-17T01:43:01Z",
@@ -315435,9 +315365,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 554,
     "shown_count": 500,
-    "hidden_count": 55,
+    "hidden_count": 54,
     "side_counts": {
       "long": {
         "total_count": 290,
@@ -315445,23 +315375,23 @@
         "hidden_count": 40
       },
       "short": {
-        "total_count": 265,
+        "total_count": 264,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 14
       }
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2822,
-      "oldest_retained_at": "2026-11-29T06:38:47Z",
+      "evicted_count": 2823,
+      "oldest_retained_at": "2026-11-29T10:20:17Z",
       "side_counts": {
         "long": {
           "evicted_count": 1758,
           "oldest_retained_at": "2026-12-04T10:30:04Z"
         },
         "short": {
-          "evicted_count": 1068,
-          "oldest_retained_at": "2026-11-29T06:38:47Z"
+          "evicted_count": 1069,
+          "oldest_retained_at": "2026-11-29T10:20:17Z"
         }
       }
     },
@@ -319402,6 +319332,79 @@
         "audit_only": true
       },
       {
+        "idea_id": "IDEA-fc6033f71a3b",
+        "idea_version": "IDEAV-6ecd5c5e11339b26",
+        "idea_version_started_at": "2026-12-16T05:37:11Z",
+        "ticker": "MPC",
+        "company": "Marathon Petroleum Corporation",
+        "exchange": "NYSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "Marathon Petroleum has sold its St. Paul Park and Mandan refineries and related marketing business, reducing its asset base.",
+        "why_now": "The divestiture has been completed, representing a current reduction in the company's assets.",
+        "conviction": 50,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 65,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-912967a73ba4"
+        ],
+        "primary_source_event_id": "EVT-912967a73ba4",
+        "source_headlines": [
+          "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum"
+        ],
+        "source_headline": "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum",
+        "source_url": "https://www.nasdaq.com/articles/cvr-energy-inc-completes-acquisition-st-paul-park-and-mandan-refineries-and-related",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-16T04:58:27Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T05:37:11Z",
+        "updated_at": "2026-12-16T05:37:11Z",
+        "decay_at": "2026-12-17T16:58:27Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T05:36:34Z",
+        "archive_reason": "expired_pruned",
+        "audit_only": true
+      },
+      {
         "idea_id": "IDEA-118885b06957",
         "idea_version": "IDEAV-6b68d6cadf95a331",
         "idea_version_started_at": "2026-12-16T05:37:11Z",
@@ -319474,79 +319477,6 @@
         "stale": true,
         "archived_at": "2026-12-19T05:08:59Z",
         "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-fc6033f71a3b",
-        "idea_version": "IDEAV-6ecd5c5e11339b26",
-        "idea_version_started_at": "2026-12-16T05:37:11Z",
-        "ticker": "MPC",
-        "company": "Marathon Petroleum Corporation",
-        "exchange": "NYSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Marathon Petroleum has sold its St. Paul Park and Mandan refineries and related marketing business, reducing its asset base.",
-        "why_now": "The divestiture has been completed, representing a current reduction in the company's assets.",
-        "conviction": 50,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-912967a73ba4"
-        ],
-        "primary_source_event_id": "EVT-912967a73ba4",
-        "source_headlines": [
-          "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum"
-        ],
-        "source_headline": "CVR Energy, Inc. Completes Acquisition of St. Paul Park and Mandan Refineries and Related Marketing Business from Marathon Petroleum",
-        "source_url": "https://www.nasdaq.com/articles/cvr-energy-inc-completes-acquisition-st-paul-park-and-mandan-refineries-and-related",
-        "source_name": "Nasdaq",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-16T04:58:27Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-16T05:37:11Z",
-        "updated_at": "2026-12-16T05:37:11Z",
-        "decay_at": "2026-12-17T16:58:27Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-17T16:58:27Z",
-        "archive_reason": "expired",
         "audit_only": true
       },
       {
@@ -352691,9 +352621,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 916,
-    "news_picked_today": 204,
-    "news_dropped_today": 712
+    "news_seen_today": 941,
+    "news_picked_today": 206,
+    "news_dropped_today": 735
   },
   "book_momentum": {
     "live_count": 8,
