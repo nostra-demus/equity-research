@@ -1,6 +1,60 @@
 {
-  "generated_at": "2026-12-19T17:09:35Z",
+  "generated_at": "2026-12-19T17:19:36Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-333",
+      "headline": "Dubai Islamic Bank PJSC shareholders approve proposed acquisition of Emirates Islamic Bank at General Assembly Meeting",
+      "headline_en": null,
+      "url": "https://gulfnews.com/business/banking/dubai-islamic-bank-pjsc-shareholders-approve-proposed-acquisition-of-emirates-islamic-bank-at-general-assembly-meeting-1.500789951",
+      "source_name": "Gulf News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T16:56:53Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Dubai Islamic Bank shareholders approved the acquisition of Emirates Islamic Bank, a significant consolidation within the UAE banking sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Dubai Islamic Bank shareholders approved the acquisition of Emirates Islamic Bank, a significant consolidation within the UAE banking sector.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dubai Islamic Bank PJSC",
+          "ticker": null,
+          "listing_country": "AE"
+        },
+        {
+          "name": "Emirates Islamic Bank",
+          "ticker": null,
+          "listing_country": "AE"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-324",
       "headline": "TSMC makes another massive US investment with $22.6 billion move",
@@ -86,6 +140,56 @@
       "event_types": [
         "capex",
         "commercial"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "IndiGo",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-335",
+      "headline": "IndiGo Moves Ahead On A Record 1,000-Plus Engine Plan With CFM, Will Get Its Own MRO Facility",
+      "headline_en": null,
+      "url": "https://www.ndtvprofit.com/business/indigo-moves-ahead-on-a-record-1-000-plus-engine-plan-with-cfm-will-get-its-own-mro-facility-12488262#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T16:21:32Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "IndiGo announced a major expansion plan involving over 1,000 engines and the establishment of an internal MRO facility, representing significant capital investment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "IndiGo announced a major expansion plan involving over 1,000 engines and the establishment of an internal MRO facility, representing significant capital investment.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capex",
+        "operations"
       ],
       "issuer_linkage": "primary",
       "companies": [
@@ -395,60 +499,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-294",
-      "headline": "Dubai Islamic Bank shareholders approve proposed acquisition of Emirates Islamic Bank",
-      "headline_en": null,
-      "url": "https://gulfnews.com/business/banking/dubai-islamic-bank-shareholders-approve-proposed-acquisition-of-emirates-islamic-bank-1.500789793",
-      "source_name": "Gulf News",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T13:34:27Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Dubai Islamic Bank shareholders approved the acquisition of Emirates Islamic Bank.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 100,
-      "triage_reason": "Dubai Islamic Bank shareholders approved the acquisition of Emirates Islamic Bank.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 85,
-      "rank_factors": {
-        "materiality": 85,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dubai Islamic Bank",
-          "ticker": null,
-          "listing_country": "AE"
-        },
-        {
-          "name": "Emirates Islamic Bank",
-          "ticker": null,
-          "listing_country": "AE"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1825,6 +1875,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-332",
+      "headline": "Retirees Who Own Allstate Have Watched the Dividend Triple in 10 Years. Now It’s Buying Back $5 Billion of Stock",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/19/retirees-who-own-allstate-have-watched-the-dividend-triple-in-10-years-now-its-buying-back-5-billion-of-stock/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T17:07:54Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Allstate announced a $5 billion stock buyback program.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 98,
+      "triage_reason": "Allstate announced a $5 billion stock buyback program.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Allstate",
+          "ticker": "ALL",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-252",
       "headline": "Ilsky Refinery in Southern Russia May Be on Fire, NASA Data Show",
       "headline_en": null,
@@ -1869,98 +1968,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-293",
-      "headline": "Houthi attack on Jazan power station draws widespread condemnation",
-      "headline_en": null,
-      "url": "https://saudigazette.com.sa/article/667076/saudi-arabia/houthi-attack-on-jazan-power-station-draws-widespread-condemnation",
-      "source_name": "Saudi Gazette — Saudi Arabia / general",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T12:42:59Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A Houthi attack on a power station in Jazan constitutes a direct military-related threat to critical energy infrastructure.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "A Houthi attack on a power station in Jazan constitutes a direct military-related threat to critical energy infrastructure.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 2,
-        "size": 0,
-        "recency": 4,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "operations",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "operations"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-265",
-      "headline": "Shalimar Paints Seals ₹4,054 Crore Infra Market Deal, Kamath Brothers, Ashish Kacholia & Other Marquee Investors Hold ₹1,546 Crore Stake",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/shalimar-paints-seals-4054-crore-infra-market-deal-kamath-brothers-ashish-kacholia-other-marquee-investors-hold-1546-crore-stake",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T12:23:38Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Shalimar Paints secured a major infrastructure deal worth 4054 crore rupees.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Shalimar Paints secured a major infrastructure deal worth 4054 crore rupees.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "commercial"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Shalimar Paints",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "mid",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -309637,78 +309644,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-d8a199be38a2",
-      "idea_version": "IDEAV-652233c93ea8f16e",
-      "idea_version_started_at": "2026-12-18T06:14:35Z",
-      "ticker": "6723",
-      "company": "Renesas Electronics",
-      "exchange": "TSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The market is reacting negatively to the $2.25 billion acquisition of Aras, signaling concerns over capital allocation and potential dilution or overpayment for the asset.",
-      "why_now": "The stock is currently reacting to the acquisition announcement made on 2026-12-18.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 19,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-32f3f30fb982"
-      ],
-      "primary_source_event_id": "EVT-32f3f30fb982",
-      "source_headlines": [
-        "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops"
-      ],
-      "source_headline": "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops",
-      "source_url": "https://www.nasdaq.com/articles/renesas-buy-digital-thread-solutions-firm-aras-gi-partners-225-bln-stock-drops",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T05:10:48Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T06:14:35Z",
-      "updated_at": "2026-12-18T06:14:35Z",
-      "decay_at": "2026-12-19T17:10:48Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e056ccb631e0",
       "idea_version": "IDEAV-a047e228352d191f",
       "idea_version_started_at": "2026-12-18T13:21:09Z",
@@ -310134,77 +310069,6 @@
       "surfaced_at": "2026-12-19T00:47:52Z",
       "updated_at": "2026-12-19T00:47:52Z",
       "decay_at": "2026-12-20T12:29:25Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
-      "idea_id": "IDEA-72ad121d8b3a",
-      "idea_version": "IDEAV-d67942501675ca8e",
-      "idea_version_started_at": "2026-12-18T05:53:43Z",
-      "ticker": "SDF",
-      "company": "Steadfast Group Limited",
-      "exchange": "ASX",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Regulatory approvals remove a barrier, allowing Steadfast to proceed with its business and improve revenue and margins.",
-      "why_now": "The approval was received on 2026-12-18, a fresh catalyst that could immediately impact the stock.",
-      "conviction": 70,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 25,
-        "impact": 16,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-ab65fff9bc05"
-      ],
-      "primary_source_event_id": "EVT-ab65fff9bc05",
-      "source_headlines": [
-        "SDF: Receipt of Regulatory Approvals [price-sensitive]"
-      ],
-      "source_headline": "SDF: Receipt of Regulatory Approvals [price-sensitive]",
-      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SDF?key=2924-03176530-2A1717824",
-      "source_name": "ASX (Australia Exchange Filing)",
-      "materiality_max": 94,
-      "newest_source_at": "2026-12-18T05:17:02Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-18T05:53:43Z",
-      "updated_at": "2026-12-18T05:53:43Z",
-      "decay_at": "2026-12-19T17:17:02Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -312537,6 +312401,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-d8a199be38a2",
+      "idea_version": "IDEAV-652233c93ea8f16e",
+      "idea_version_started_at": "2026-12-18T06:14:35Z",
+      "ticker": "6723",
+      "company": "Renesas Electronics",
+      "exchange": "TSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The market is reacting negatively to the $2.25 billion acquisition of Aras, signaling concerns over capital allocation and potential dilution or overpayment for the asset.",
+      "why_now": "The stock is currently reacting to the acquisition announcement made on 2026-12-18.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 19,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-32f3f30fb982"
+      ],
+      "primary_source_event_id": "EVT-32f3f30fb982",
+      "source_headlines": [
+        "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops"
+      ],
+      "source_headline": "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops",
+      "source_url": "https://www.nasdaq.com/articles/renesas-buy-digital-thread-solutions-firm-aras-gi-partners-225-bln-stock-drops",
+      "source_name": "Nasdaq",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T05:10:48Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T06:14:35Z",
+      "updated_at": "2026-12-18T06:14:35Z",
+      "decay_at": "2026-12-19T17:10:48Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-5f06c87e55ef",
       "idea_version": "IDEAV-0bff94e05c7819a0",
       "idea_version_started_at": "2026-12-18T04:58:06Z",
@@ -314770,6 +314706,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-72ad121d8b3a",
+      "idea_version": "IDEAV-d67942501675ca8e",
+      "idea_version_started_at": "2026-12-18T05:53:43Z",
+      "ticker": "SDF",
+      "company": "Steadfast Group Limited",
+      "exchange": "ASX",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Regulatory approvals remove a barrier, allowing Steadfast to proceed with its business and improve revenue and margins.",
+      "why_now": "The approval was received on 2026-12-18, a fresh catalyst that could immediately impact the stock.",
+      "conviction": 70,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 25,
+        "impact": 16,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-ab65fff9bc05"
+      ],
+      "primary_source_event_id": "EVT-ab65fff9bc05",
+      "source_headlines": [
+        "SDF: Receipt of Regulatory Approvals [price-sensitive]"
+      ],
+      "source_headline": "SDF: Receipt of Regulatory Approvals [price-sensitive]",
+      "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SDF?key=2924-03176530-2A1717824",
+      "source_name": "ASX (Australia Exchange Filing)",
+      "materiality_max": 94,
+      "newest_source_at": "2026-12-18T05:17:02Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-18T05:53:43Z",
+      "updated_at": "2026-12-18T05:53:43Z",
+      "decay_at": "2026-12-19T17:17:02Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-8deb3fd0ba77",
       "idea_version": "IDEAV-de067bc314ab2e81",
       "idea_version_started_at": "2026-12-18T04:58:06Z",
@@ -315502,19 +315509,19 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 572,
+    "total_count": 574,
     "shown_count": 499,
-    "hidden_count": 73,
+    "hidden_count": 75,
     "side_counts": {
       "long": {
-        "total_count": 308,
+        "total_count": 309,
         "shown_count": 250,
-        "hidden_count": 58
+        "hidden_count": 59
       },
       "short": {
-        "total_count": 265,
+        "total_count": 266,
         "shown_count": 250,
-        "hidden_count": 15
+        "hidden_count": 16
       }
     },
     "retention": {
@@ -315533,6 +315540,155 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-72ad121d8b3a",
+        "idea_version": "IDEAV-d67942501675ca8e",
+        "idea_version_started_at": "2026-12-18T05:53:43Z",
+        "ticker": "SDF",
+        "company": "Steadfast Group Limited",
+        "exchange": "ASX",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Regulatory approvals remove a barrier, allowing Steadfast to proceed with its business and improve revenue and margins.",
+        "why_now": "The approval was received on 2026-12-18, a fresh catalyst that could immediately impact the stock.",
+        "conviction": 70,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 25,
+          "impact": 16,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-ab65fff9bc05"
+        ],
+        "primary_source_event_id": "EVT-ab65fff9bc05",
+        "source_headlines": [
+          "SDF: Receipt of Regulatory Approvals [price-sensitive]"
+        ],
+        "source_headline": "SDF: Receipt of Regulatory Approvals [price-sensitive]",
+        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.SDF?key=2924-03176530-2A1717824",
+        "source_name": "ASX (Australia Exchange Filing)",
+        "materiality_max": 94,
+        "newest_source_at": "2026-12-18T05:17:02Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T05:53:43Z",
+        "updated_at": "2026-12-18T05:53:43Z",
+        "decay_at": "2026-12-19T17:17:02Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T17:17:02Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
+      {
+        "idea_id": "IDEA-d8a199be38a2",
+        "idea_version": "IDEAV-652233c93ea8f16e",
+        "idea_version_started_at": "2026-12-18T06:14:35Z",
+        "ticker": "6723",
+        "company": "Renesas Electronics",
+        "exchange": "TSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The market is reacting negatively to the $2.25 billion acquisition of Aras, signaling concerns over capital allocation and potential dilution or overpayment for the asset.",
+        "why_now": "The stock is currently reacting to the acquisition announcement made on 2026-12-18.",
+        "conviction": 65,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 19,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-32f3f30fb982"
+        ],
+        "primary_source_event_id": "EVT-32f3f30fb982",
+        "source_headlines": [
+          "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops"
+        ],
+        "source_headline": "Renesas To Buy Digital Thread Solutions Firm Aras From GI Partners For $2.25 Bln; Stock Drops",
+        "source_url": "https://www.nasdaq.com/articles/renesas-buy-digital-thread-solutions-firm-aras-gi-partners-225-bln-stock-drops",
+        "source_name": "Nasdaq",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T05:10:48Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-18T06:14:35Z",
+        "updated_at": "2026-12-18T06:14:35Z",
+        "decay_at": "2026-12-19T17:10:48Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T17:10:48Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-47ec7c967504",
         "idea_version": "IDEAV-b9e9704bb7b34c22",
@@ -345106,81 +345262,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-3979fcdfe648",
-        "idea_version": "IDEAV-567953dd3e0f58a3",
-        "idea_version_started_at": "2026-12-08T01:44:00Z",
-        "ticker": "CHEMPLAST",
-        "company": "Chemplast Sanmar",
-        "exchange": "NSE",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "Exiting the volatile commodity chemicals business in favor of higher-margin segments should improve the company's overall return on capital and reduce earnings cyclicality.",
-        "why_now": "The strategic restructuring plan was announced on December 8, 2026.",
-        "conviction": 70,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d75ad81d9163"
-        ],
-        "primary_source_event_id": "EVT-d75ad81d9163",
-        "source_headlines": [
-          "Chemplast to exit commodity chemicals in 1,600 crore rejig"
-        ],
-        "source_headline": "Chemplast to exit commodity chemicals in 1,600 crore rejig",
-        "source_url": "https://timesofindia.indiatimes.com/business/india-business/chemplast-to-exit-commodity-chemicals-in-1600-crore-rejig/articleshow/136545330.cms",
-        "source_name": "The Times of India (Business)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-08T01:31:41Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-08T01:44:00Z",
-        "updated_at": "2026-12-08T01:44:00Z",
-        "decay_at": "2026-12-09T13:31:41Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-11T01:33:26Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-61e111acfe07",
         "idea_version": "IDEAV-52849e478820c527",
         "idea_version_started_at": "2026-12-08T00:08:53Z",
@@ -352585,86 +352666,12 @@
         "archived_at": "2026-12-02T11:59:41Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-16626ed83c04",
-        "idea_version": "IDEAV-e58ecaa813f6dce4",
-        "idea_version_started_at": "2026-11-29T10:27:18Z",
-        "ticker": "02175",
-        "company": "Trillion Holdings",
-        "exchange": null,
-        "direction": "short",
-        "pair_with": null,
-        "reason": "Trillion Holdings issued a profit warning, indicating a likely decrease in its financial performance.",
-        "why_now": "The company filed an official 'Inside Information - Profit Warning' with the HKEXnews on November 29, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 21,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-08f8773bc7d4"
-        ],
-        "primary_source_event_id": "EVT-08f8773bc7d4",
-        "source_headlines": [
-          "TRILLION HLDG (02175): INSIDE INFORMATION - PROFIT WARNING"
-        ],
-        "source_headline": "TRILLION HLDG (02175): INSIDE INFORMATION - PROFIT WARNING",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1129/2026112900015.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-11-29T10:15:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-29T10:27:18Z",
-        "updated_at": "2026-11-29T10:27:18Z",
-        "decay_at": "2026-11-30T22:15:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-02T11:59:41Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3459,
-    "live_count": 49,
+    "live_count": 47,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352683,9 +352690,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3335,
-    "news_picked_today": 613,
-    "news_dropped_today": 2722
+    "news_seen_today": 3361,
+    "news_picked_today": 619,
+    "news_dropped_today": 2742
   },
   "book_momentum": {
     "live_count": 8,
