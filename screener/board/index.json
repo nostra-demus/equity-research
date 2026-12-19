@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T01:04:18Z",
+  "generated_at": "2026-12-19T01:17:44Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-025",
@@ -297,6 +297,104 @@
         }
       ],
       "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-043",
+      "headline": "Trump says Bessent, Lutnick ‘straightened out’ dispute over Nvidia chip export curbs on China",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/trump-says-bessent-lutnick-straightened-out-dispute-over-nvidia-chip-export-curbs-china",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:12:48Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Reports indicate a resolution to internal disputes regarding Nvidia's chip export restrictions to China, potentially easing regulatory uncertainty.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Reports indicate a resolution to internal disputes regarding Nvidia's chip export restrictions to China, potentially easing regulatory uncertainty.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-038",
+      "headline": "Commerce Department blacklists dozens of foreign firms, including Megaspeed unit",
+      "headline_en": null,
+      "url": "https://thehill.com/policy/technology/6292331-commerce-department-megaspeed-indonesia-blacklist-lutnick/",
+      "source_name": "The Hill — Business News",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:07:31Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Commerce Department blacklisting dozens of foreign firms creates significant operational and supply chain risk for affected entities.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Commerce Department blacklisting dozens of foreign firms creates significant operational and supply chain risk for affected entities.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 70,
+      "rank_factors": {
+        "materiality": 70,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -713,6 +811,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-036",
+      "headline": "CVR Energy, Inc. Reports Resignation of Melissa M. Buhrig Effective December 28, 2026",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/cvr-energy-inc-reports-resignation-melissa-m-buhrig-effective-december-28-2026",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:59:23Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Melissa M. Buhrig is resigning as an officer of CVR Energy, Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 67,
+      "triage_reason": "Melissa M. Buhrig is resigning as an officer of CVR Energy, Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "CVR Energy, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-012",
       "headline": "Yemen's Houthis say they targeted energy facilities across Saudi",
       "headline_en": null,
@@ -995,6 +1142,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-037",
+      "headline": "Foreign assets and Black Money Act: ITAT rejects automatic penalties, stresses proof of ownership and financial interest",
+      "headline_en": null,
+      "url": "https://www.livemint.com/money/personal-finance/foreign-assets-and-black-money-act-itat-rejects-automatic-penalties-stresses-proof-of-ownership-and-financial-interest-11797608164520.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:03:11Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The ITAT ruled that automatic penalties under the Black Money Act are not applicable without proof of ownership and financial interest.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "The ITAT ruled that automatic penalties under the Black Money Act are not applicable without proof of ownership and financial interest.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-003",
       "headline": "China’s C919 jet expands network outside mainland China with Macau flights",
       "headline_en": null,
@@ -1088,6 +1278,98 @@
         }
       ],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-046",
+      "headline": "Congress hits crunch time on chip bills",
+      "headline_en": null,
+      "url": "https://thehill.com/newsletters/technology/6292199-senate-makes-last-ditch-effort-on-chip-bills/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T23:19:11Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "US Congress is approaching a deadline for chip-related legislation, which could impact the semiconductor industry's regulatory and subsidy environment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 60,
+      "triage_reason": "US Congress is approaching a deadline for chip-related legislation, which could impact the semiconductor industry's regulatory and subsidy environment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 4,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-041",
+      "headline": "Grandstand Limited Receives Nasdaq Minimum Bid Price Notice with June 15, 2027 Compliance Deadline",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/grandstand-limited-receives-nasdaq-minimum-bid-price-notice-june-15-2027-compliance",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:48:49Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Receipt of a Nasdaq minimum bid price notice indicates potential delisting risk if compliance is not met.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 59,
+      "triage_reason": "Receipt of a Nasdaq minimum bid price notice indicates potential delisting risk if compliance is not met.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 40,
+      "rank_factors": {
+        "materiality": 40,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Grandstand Limited",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1235,61 +1517,6 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-034",
-      "headline": "OTTAWA BANCORP, INC. DECLARES SPECIAL DIVIDEND IN CONNECTION WITH PROPOSED MERGER WITH PONTIAC BANCORP, INC.",
-      "headline_en": null,
-      "url": "https://www.globenewswire.com/news-release/2026/12/19/3424761/0/en/ottawa-bancorp-inc-declares-special-dividend-in-connection-with-proposed-merger-with-pontiac-bancorp-inc.html",
-      "source_name": "GlobeNewswire — Mergers & Acquisitions",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-19T00:58:00Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Ottawa Bancorp announced a special dividend in connection with its proposed merger with Pontiac Bancorp.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 57,
-      "triage_reason": "Ottawa Bancorp announced a special dividend in connection with its proposed merger with Pontiac Bancorp.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna",
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Ottawa Bancorp, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        },
-        {
-          "name": "Pontiac Bancorp, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1534,74 +1761,31 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261219-032",
-      "headline": "Eisenkot says Israel won't leave Gaza for 'foreseeable future'",
+      "inbox_id": "INB-20261219-045",
+      "headline": "Iran says US continues to arm insurgents, 500 weapons seized",
       "headline_en": null,
-      "url": "https://japantoday.com/category/world/eisenkot-says-israel-won%27t-leave-gaza-for-%27foreseeable-future%27",
-      "source_name": "Japan Today",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iran-says-us-continues-arm-insurgents-500-weapons-seized",
+      "source_name": "Middle East Eye",
       "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:47:07Z",
+      "found_at": "2026-12-19T01:09:10Z",
       "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Continued military presence in Gaza indicates a prolonged geopolitical conflict with regional stability implications.",
+      "prelim_note": "Escalating geopolitical tensions between Iran and the US regarding arms shipments, posing risks to regional stability.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 47,
-      "triage_reason": "Continued military presence in Gaza indicates a prolonged geopolitical conflict with regional stability implications.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 70,
-      "rank_factors": {
-        "materiality": 70,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-014",
-      "headline": "Iran war live: Tehran accuses US of arming dissidents, seizes weapons",
-      "headline_en": null,
-      "url": "https://www.aljazeera.com/news/liveblog/2026/12/19/iran-war-live-tehran-accuses-us-of-arming-dissidents-seizes-weapons?traffic_source=rss",
-      "source_name": "Al Jazeera — All news",
-      "input_nature": "geopolitical_event",
-      "found_at": "2026-12-19T00:00:00Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Escalating tensions between Iran and the US, including weapon seizures, represent a significant geopolitical risk to global markets.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Escalating tensions between Iran and the US, including weapon seizures, represent a significant geopolitical risk to global markets.",
+      "triage_reason": "Escalating geopolitical tensions between Iran and the US regarding arms shipments, posing risks to regional stability.",
       "region": "GLOBAL",
       "relevance": "material",
-      "materiality_pre_score": 80,
+      "materiality_pre_score": 75,
       "rank_factors": {
-        "materiality": 80,
+        "materiality": 75,
         "source_tier": 0,
         "scope": -43,
         "event": 0,
         "size": 0,
         "recency": 5,
-        "materiality_label_floor": 5,
+        "materiality_label_floor": 10,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "macro",
@@ -1620,50 +1804,99 @@
       "dismissed_by": ""
     },
     {
-      "inbox_id": "INB-20261219-035",
-      "headline": "High Arctic Announces Receipt of Final Order for Arrangement",
+      "inbox_id": "INB-20261219-044",
+      "headline": "Why Ryman Hospitality Properties Stock Slumped Today",
       "headline_en": null,
-      "url": "https://www.globenewswire.com/news-release/2026/12/19/3424760/0/en/high-arctic-announces-receipt-of-final-order-for-arrangement.html",
-      "source_name": "GlobeNewswire — News about Public Companies",
-      "input_nature": "company_press_release",
-      "found_at": "2026-12-19T00:57:00Z",
+      "url": "https://www.fool.com/investing/2026/12/18/why-ryman-hospitality-properties-stock-slumped-today/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:05:07Z",
       "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "High Arctic Energy Services received a final court order for its previously announced arrangement/merger.",
+      "prelim_note": "Routine market commentary explaining a stock price decline for Ryman Hospitality Properties.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
-      "triage_score": 42,
-      "triage_reason": "High Arctic Energy Services received a final court order for its previously announced arrangement/merger.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 60,
+      "triage_score": 47,
+      "triage_reason": "Routine market commentary explaining a stock price decline for Ryman Hospitality Properties.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 35,
       "rank_factors": {
-        "materiality": 60,
-        "source_tier": -36,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
+        "materiality": 35,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 1,
         "recency": 5,
         "materiality_label_floor": 0,
         "quantified": 0,
         "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "company",
-        "event_id": "mna",
-        "size_bucket": "small"
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "mid"
       },
       "event_types": [
-        "mna"
+        "macro_sector"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
-          "name": "High Arctic Energy Services",
+          "name": "Ryman Hospitality Properties",
           "ticker": null,
-          "listing_country": "CA"
+          "listing_country": "US"
         }
       ],
-      "size_bucket": "small",
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-042",
+      "headline": "Whirlpool Corporation Announces Appointment of Vice President and Interim Corporate Controller",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/whirlpool-corporation-announces-appointment-vice-president-and-interim-corporate",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:48:48Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Routine appointment of a new Vice President and interim controller.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 47,
+      "triage_reason": "Routine appointment of a new Vice President and interim controller.",
+      "region": "US",
+      "relevance": "relevant_non_material",
+      "materiality_pre_score": 30,
+      "rank_factors": {
+        "materiality": 30,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Whirlpool Corporation",
+          "ticker": "WHR",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352619,7 +352852,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6242,
+    "inbox_unconsumed": 6247,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
@@ -352628,9 +352861,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 257,
-    "news_picked_today": 35,
-    "news_dropped_today": 222
+    "news_seen_today": 320,
+    "news_picked_today": 46,
+    "news_dropped_today": 274
   },
   "book_momentum": {
     "live_count": 8,
