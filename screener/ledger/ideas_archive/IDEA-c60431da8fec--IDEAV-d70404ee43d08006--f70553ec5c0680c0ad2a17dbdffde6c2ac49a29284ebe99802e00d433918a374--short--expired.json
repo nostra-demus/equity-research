@@ -1,29 +1,29 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-11-30T10:21:34Z",
+  "archived_at": "2026-12-19T01:03:27Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-1820b9b947cf",
-    "idea_version": "IDEAV-eec8c58793c7a0c7",
-    "idea_version_started_at": "2026-11-27T15:34:45Z",
-    "ticker": "RHM",
-    "company": "Rheinmetall",
-    "exchange": "XETRA",
+    "idea_id": "IDEA-c60431da8fec",
+    "idea_version": "IDEAV-d70404ee43d08006",
+    "idea_version_started_at": "2026-12-16T02:32:06Z",
+    "ticker": "2914",
+    "company": "Japan Tobacco",
+    "exchange": "TSE",
     "ticker_verified": false,
     "listing_verified": false,
     "liquidity_verified": false,
     "listing_verification_source": null,
     "direction": "short",
     "pair_with": null,
-    "reason": "The company slashed its midterm forecasts due to order setbacks, indicating a deterioration in the growth outlook for its defense business.",
-    "why_now": "The guidance cut was announced today, November 27, 2026, creating an immediate downward revision to valuation multiples.",
-    "conviction": 80,
+    "reason": "Imperial Brands rejected Japan Tobacco's initial takeover bid, stymieing its international M&A expansion strategy and leaving capital deployment plans uncertain.",
+    "why_now": "News of the rejection broke on December 16, 2026, putting immediate downward pressure on the stock.",
+    "conviction": 65,
     "conviction_basis": "pre_edge_proxy",
     "trade_score": 45,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
-      "impact": 21,
+      "impact": 19,
       "specificity": 7,
       "timing": 10,
       "expression": 0,
@@ -36,6 +36,7 @@
       "verified listing",
       "live liquidity",
       "dated catalyst",
+      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -48,31 +49,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "room",
+    "priced_in": "priced",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-321b5e3660a6"
+      "EVT-9fa6c3dcc7ed"
     ],
-    "primary_source_event_id": "EVT-321b5e3660a6",
+    "primary_source_event_id": "EVT-9fa6c3dcc7ed",
     "source_headlines": [
-      "Arms Maker Rheinmetall Slashes Midterm Forecasts After Order Setbacks"
+      "Japan Tobacco Shares Fall After Imperial Rejects Initial Bid"
     ],
-    "source_headline": "Arms Maker Rheinmetall Slashes Midterm Forecasts After Order Setbacks",
-    "source_url": "https://www.wsj.com/business/earnings/arms-maker-rheinmetall-slashes-midterm-forecasts-after-order-setbacks-6f24dfad?mod=pls_whats_news_us_business_f",
-    "source_name": "The Wall Street Journal",
-    "materiality_max": 100,
-    "newest_source_at": "2026-11-27T09:42:00Z",
+    "source_headline": "Japan Tobacco Shares Fall After Imperial Rejects Initial Bid",
+    "source_url": "https://www.bloomberg.com/news/articles/2026-12-16/japan-tobacco-shares-fall-after-imperial-rejects-initial-bid",
+    "source_name": "Bloomberg",
+    "materiality_max": 96,
+    "newest_source_at": "2026-12-16T00:50:24Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-11-27T15:34:45Z",
-    "updated_at": "2026-11-27T15:34:45Z",
-    "decay_at": "2026-11-28T21:42:00Z",
+    "surfaced_at": "2026-12-16T02:32:06Z",
+    "updated_at": "2026-12-16T02:32:06Z",
+    "decay_at": "2026-12-17T12:50:24Z",
     "status": "live",
     "promoted_signal_id": null
   }
