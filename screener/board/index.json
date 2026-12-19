@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-19T14:50:40Z",
+  "generated_at": "2026-12-19T15:00:41Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-303",
+      "headline": "Fervo Energy Surges on a $4.8 Billion Loan Commitment With Major Hurdles Ahead",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/fervo-energy-surges-48-billion-loan-commitment-major-hurdles-ahead",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T14:25:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Fervo Energy secured a $4.8 billion loan commitment for energy infrastructure development.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Fervo Energy secured a $4.8 billion loan commitment for energy infrastructure development.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Fervo Energy",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-299",
       "headline": "Anglo Faces Copper-Mine Shutdown After Fresh Spill in Chile",
@@ -1901,56 +1950,6 @@
         }
       ],
       "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-169",
-      "headline": "Aurobindo arm buys 70% stake in US supplements company, expects ₹2.8 earnings per share boost",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/market/aurobindo-arm-buys-70-stake-in-us-supplements-company-expects-%25e2%2582%25b92-8-earnings-per-share-boost-20057434.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T05:32:32Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Aurobindo Pharma's subsidiary is acquiring a 70% stake in a US company, with an expected EPS accretion of ₹2.8.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 96,
-      "triage_reason": "Aurobindo Pharma's subsidiary is acquiring a 70% stake in a US company, with an expected EPS accretion of ₹2.8.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna",
-        "earnings_revenue_margin"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aurobindo Pharma",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352597,9 +352596,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2961,
-    "news_picked_today": 535,
-    "news_dropped_today": 2426
+    "news_seen_today": 2977,
+    "news_picked_today": 536,
+    "news_dropped_today": 2441
   },
   "book_momentum": {
     "live_count": 8,
