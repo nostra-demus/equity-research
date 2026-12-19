@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T04:52:58Z",
+  "generated_at": "2026-12-19T05:08:15Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-147",
@@ -1519,6 +1519,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-159",
+      "headline": "Vedanta Aluminium shares down 33% in 2026: Can FTSE inclusion trigger $320 million buying for Anil Agarwal-led stock?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/stock-market-news/vedanta-aluminium-shares-down-33-in-2026-can-ftse-inclusion-trigger-320-million-buying-for-anil-agarwal-led-stock-11797655039190.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T05:03:28Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Potential FTSE index inclusion could trigger $320 million in passive inflows for Vedanta Aluminium.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Potential FTSE index inclusion could trigger $320 million in passive inflows for Vedanta Aluminium.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "index_rebalance",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "index_rebalance"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Vedanta Aluminium",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-138",
       "headline": "CTT Pharmaceutical Holdings, Inc. Enters into $2,500,000 Any Market Purchase Agreement and $312,500 Convertible Note with Alumni Capital LP",
       "headline_en": null,
@@ -1906,55 +1955,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-129",
-      "headline": "FG Nexus Inc. Subsidiaries Secure $1,400,000, $2,275,000, and $2,987,000 Loans and Close Property Acquisitions",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/fg-nexus-inc-subsidiaries-secure-1400000-2275000-and-2987000-loans-and-close-property",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T04:08:29Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "FG Nexus Inc. subsidiaries secured loans totaling $6.66 million for property acquisitions.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 86,
-      "triage_reason": "FG Nexus Inc. subsidiaries secured loans totaling $6.66 million for property acquisitions.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "FG Nexus Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352619,9 +352619,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 849,
-    "news_picked_today": 183,
-    "news_dropped_today": 666
+    "news_seen_today": 869,
+    "news_picked_today": 190,
+    "news_dropped_today": 679
   },
   "book_momentum": {
     "live_count": 8,
