@@ -1,6 +1,325 @@
 {
-  "generated_at": "2026-12-19T00:08:00Z",
+  "generated_at": "2026-12-19T00:16:41Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-011",
+      "headline": "CD&R’s Cornerstone, Lenders Reach Deal to Cut $4.5 Billion Debt",
+      "headline_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-18/cd-r-s-cornerstone-lenders-reach-deal-to-cut-4-5-billion-debt",
+      "source_name": "Bloomberg",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T23:54:14Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Cornerstone reached a deal to restructure $4.5 billion in debt, significantly reducing default risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Cornerstone reached a deal to restructure $4.5 billion in debt, significantly reducing default risk.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Cornerstone",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-005",
+      "headline": "SCHEDULE 13D/A - Butterfly Network, Inc. (0001804176) (Subject)",
+      "headline_en": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1804176/000110465926139241/0001104659-26-139241-index.htm",
+      "source_name": "SEC EDGAR — All Latest Filings (every form, getcurrent)",
+      "input_nature": "regulatory_filing",
+      "found_at": "2026-12-19T00:08:49Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "A 13D/A filing indicates a change in ownership or intent for Butterfly Network, Inc.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 94,
+      "triage_reason": "A 13D/A filing indicates a change in ownership or intent for Butterfly Network, Inc.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 8,
+        "scope": 6,
+        "event": 6,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "primary_filing",
+        "event_id": "ownership_activist",
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "ownership_activist"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Butterfly Network, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-006",
+      "headline": "Judge orders DOE to restore green funds to blue states",
+      "headline_en": null,
+      "url": "https://thehill.com/newsletters/energy-environment/6292309-judge-orders-doe-to-restore-green-funds-to-blue-states/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:09:17Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "A court order regarding DOE green funds impacts state-level energy policy and funding allocation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "A court order regarding DOE green funds impacts state-level energy policy and funding allocation.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 55,
+      "rank_factors": {
+        "materiality": 55,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 15,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-010",
+      "headline": "Wall Street Regulator Scraps Equities Trade-Through Rule",
+      "headline_en": null,
+      "url": "https://www.livemint.com/market/wall-street-regulator-scraps-equities-trade-through-rule-11797638701533.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:05:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The removal of the equities trade-through rule represents a significant change in market structure regulation.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The removal of the equities trade-through rule represents a significant change in market structure regulation.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-007",
+      "headline": "DEA judge rejects recommendation to reclassify marijuana to Schedule 3",
+      "headline_en": null,
+      "url": "https://thehill.com/policy/healthcare/6292150-dea-judge-rejects-marijuana-rescheduling/",
+      "source_name": "The Hill — Homenews",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T23:42:51Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The DEA judge's rejection of marijuana reclassification maintains current regulatory hurdles for the cannabis sector.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 81,
+      "triage_reason": "The DEA judge's rejection of marijuana reclassification maintains current regulatory hurdles for the cannabis sector.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-008",
+      "headline": "Oblong, Inc. Stockholders Approve Reverse Split and Elect Directors at 2026 Annual Meeting",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/oblong-inc-stockholders-approve-reverse-split-and-elect-directors-2026-annual-meeting",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:00:10Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Oblong, Inc. shareholders approved a reverse stock split, a significant capital structure change.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 80,
+      "triage_reason": "Oblong, Inc. shareholders approved a reverse stock split, a significant capital structure change.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 50,
+      "rank_factors": {
+        "materiality": 50,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": -1,
+        "recency": 5,
+        "materiality_label_floor": 20,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "small"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Oblong, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-012",
+      "headline": "Yemen's Houthis say they targeted energy facilities across Saudi",
+      "headline_en": null,
+      "url": "https://www.newarab.com/news/yemens-houthis-say-they-targeted-energy-facilities-across-saudi",
+      "source_name": "The New Arab",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:04:19Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Houthi attacks on Saudi energy facilities represent a geopolitical escalation and a potential supply shock.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 66,
+      "triage_reason": "Houthi attacks on Saudi energy facilities represent a geopolitical escalation and a potential supply shock.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": -26,
+        "event": 2,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "sector",
+        "source_tier_id": "news",
+        "event_id": "operations",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "operations"
+      ],
+      "issuer_linkage": "sector",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-001",
       "headline": "American Airlines to cut mileage earnings by 40% for some flyers",
@@ -92,6 +411,55 @@
           "name": "Commercial Aircraft Corporation of China",
           "ticker": null,
           "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-009",
+      "headline": "Core Natural Resources, Inc. Announces Separation Agreement for Chief Operating Officer George J. Schuller Jr.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/core-natural-resources-inc-announces-separation-agreement-chief-operating-officer-george-j",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-18T23:59:53Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Core Natural Resources, Inc. announced the departure of its COO.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 61,
+      "triage_reason": "Core Natural Resources, Inc. announced the departure of its COO.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 45,
+      "rank_factors": {
+        "materiality": 45,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 5,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "executive_exit",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "executive_exit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Core Natural Resources, Inc.",
+          "ticker": null,
+          "listing_country": "US"
         }
       ],
       "size_bucket": "unknown",
@@ -308018,78 +308386,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-69be6242b6c3",
-      "idea_version": "IDEAV-71ed1451ae6147da",
-      "idea_version_started_at": "2026-12-17T14:18:52Z",
-      "ticker": "OLAELEC",
-      "company": "Ola Electric Mobility",
-      "exchange": "BSE",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "A formal default declaration by Moody's indicates a critical liquidity crisis and potential insolvency risk for the company.",
-      "why_now": "The rating action and default announcement occurred today, December 17, 2026.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 45,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 7,
-        "timing": 10,
-        "expression": 0,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "watch_only",
-      "missing_checks": [
-        "verified listed ticker",
-        "verified listing",
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-1fea28405169"
-      ],
-      "primary_source_event_id": "EVT-1fea28405169",
-      "source_headlines": [
-        "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower"
-      ],
-      "source_headline": "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower",
-      "source_url": "https://www.ndtvprofit.com/business/moodys-says-ola-has-defaulted-the-rating-cant-go-any-lower-12478010#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T12:13:13Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T14:18:52Z",
-      "updated_at": "2026-12-17T14:18:52Z",
-      "decay_at": "2026-12-19T00:13:13Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-e056ccb631e0",
       "idea_version": "IDEAV-a047e228352d191f",
       "idea_version_started_at": "2026-12-18T13:21:09Z",
@@ -310924,6 +311220,78 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-69be6242b6c3",
+      "idea_version": "IDEAV-71ed1451ae6147da",
+      "idea_version_started_at": "2026-12-17T14:18:52Z",
+      "ticker": "OLAELEC",
+      "company": "Ola Electric Mobility",
+      "exchange": "BSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "A formal default declaration by Moody's indicates a critical liquidity crisis and potential insolvency risk for the company.",
+      "why_now": "The rating action and default announcement occurred today, December 17, 2026.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 45,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 7,
+        "timing": 10,
+        "expression": 0,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "watch_only",
+      "missing_checks": [
+        "verified listed ticker",
+        "verified listing",
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-1fea28405169"
+      ],
+      "primary_source_event_id": "EVT-1fea28405169",
+      "source_headlines": [
+        "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower"
+      ],
+      "source_headline": "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower",
+      "source_url": "https://www.ndtvprofit.com/business/moodys-says-ola-has-defaulted-the-rating-cant-go-any-lower-12478010#publisher=newsstand",
+      "source_name": "NDTV Profit",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T12:13:13Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T14:18:52Z",
+      "updated_at": "2026-12-17T14:18:52Z",
+      "decay_at": "2026-12-19T00:13:13Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-75683ed48382",
       "idea_version": "IDEAV-1b814f9161b573de",
       "idea_version_started_at": "2026-12-17T11:49:08Z",
@@ -313671,9 +314039,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 562,
+    "total_count": 563,
     "shown_count": 500,
-    "hidden_count": 62,
+    "hidden_count": 63,
     "side_counts": {
       "long": {
         "total_count": 293,
@@ -313681,9 +314049,9 @@
         "hidden_count": 43
       },
       "short": {
-        "total_count": 269,
+        "total_count": 270,
         "shown_count": 250,
-        "hidden_count": 19
+        "hidden_count": 20
       }
     },
     "retention": {
@@ -313702,6 +314070,81 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-69be6242b6c3",
+        "idea_version": "IDEAV-71ed1451ae6147da",
+        "idea_version_started_at": "2026-12-17T14:18:52Z",
+        "ticker": "OLAELEC",
+        "company": "Ola Electric Mobility",
+        "exchange": "BSE",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "A formal default declaration by Moody's indicates a critical liquidity crisis and potential insolvency risk for the company.",
+        "why_now": "The rating action and default announcement occurred today, December 17, 2026.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 45,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 7,
+          "timing": 10,
+          "expression": 0,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "watch_only",
+        "missing_checks": [
+          "verified listed ticker",
+          "verified listing",
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-1fea28405169"
+        ],
+        "primary_source_event_id": "EVT-1fea28405169",
+        "source_headlines": [
+          "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower"
+        ],
+        "source_headline": "Moody's Says Ola Has Defaulted. The Rating Can't Go Any Lower",
+        "source_url": "https://www.ndtvprofit.com/business/moodys-says-ola-has-defaulted-the-rating-cant-go-any-lower-12478010#publisher=newsstand",
+        "source_name": "NDTV Profit",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T12:13:13Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T14:18:52Z",
+        "updated_at": "2026-12-17T14:18:52Z",
+        "decay_at": "2026-12-19T00:13:13Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T00:13:13Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-3efa98286858",
         "idea_version": "IDEAV-d77304b78a00927c",
@@ -350838,85 +351281,12 @@
         "archived_at": "2026-12-01T17:49:44Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-3bb4c249dc6a",
-        "idea_version": "IDEAV-01f56bfff0f5d0fd",
-        "idea_version_started_at": "2026-11-28T14:22:27Z",
-        "ticker": "GOOGL",
-        "company": "Alphabet Inc.",
-        "exchange": "NASDAQ",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The halt of a major data center project in Belgium disrupts infrastructure expansion plans and increases operational costs due to project delays.",
-        "why_now": "The construction halt was ordered and reported on 2026-11-28.",
-        "conviction": 55,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 65,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 19,
-          "specificity": 15,
-          "timing": 10,
-          "expression": 7,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "needs_data",
-        "missing_checks": [
-          "live liquidity",
-          "dated catalyst",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-b068a6589385"
-        ],
-        "primary_source_event_id": "EVT-b068a6589385",
-        "source_headlines": [
-          "Google halts construction of Belgian data centre on authorities' order"
-        ],
-        "source_headline": "Google halts construction of Belgian data centre on authorities' order",
-        "source_url": "https://www.khaleejtimes.com/business/tech/google-halts-construction-belgian-data-centre",
-        "source_name": "Khaleej Times — Business",
-        "materiality_max": 92,
-        "newest_source_at": "2026-11-28T14:14:05Z",
-        "prior_coverage": {
-          "has_run": true,
-          "latest_run": "analyses/GOOGL_2026-11-03",
-          "latest_decision": "Watchlist",
-          "data_pool_present": true
-        },
-        "surfaced_at": "2026-11-28T14:22:27Z",
-        "updated_at": "2026-11-28T14:22:27Z",
-        "decay_at": "2026-11-30T02:14:05Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-01T17:49:44Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3431,
-    "live_count": 58,
+    "live_count": 57,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -350926,7 +351296,7 @@
     "resolved": 0
   },
   "counts": {
-    "inbox_unconsumed": 6211,
+    "inbox_unconsumed": 6219,
     "signals_total": 15,
     "hidden": 0,
     "parked": 3,
