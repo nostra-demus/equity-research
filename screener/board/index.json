@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-19T07:30:58Z",
+  "generated_at": "2026-12-19T07:40:36Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-196",
+      "headline": "SpaceX's $32 Billion in New Debt Comes With a Costly Surprise",
+      "headline_en": null,
+      "url": "https://www.fool.com/investing/2026/12/19/spacex-32-billion-in-new-debt-comes-with-a-costly-surprise/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T07:30:02Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "SpaceX has taken on $32 billion in new debt with terms described as having a costly surprise, impacting the company's capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpaceX has taken on $32 billion in new debt with terms described as having a costly surprise, impacting the company's capital structure.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "debt_credit",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "debt_credit"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SpaceX",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-186",
       "headline": "US Blacklists Megaspeed's Indonesia Affiliate In Crackdown",
@@ -698,6 +747,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-195",
+      "headline": "HK$3.3 billion return partly why SHKP-led team won transit system deal: official",
+      "headline_en": null,
+      "url": "https://www.scmp.com/news/hong-kong/transport/article/3378702/hk33-billion-return-partly-why-shkp-led-team-won-transit-system-deal-official",
+      "source_name": "South China Morning Post",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T07:34:07Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Sun Hung Kai Properties led a consortium to win a transit system deal involving a HK$3.3 billion return, indicating significant project revenue.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Sun Hung Kai Properties led a consortium to win a transit system deal involving a HK$3.3 billion return, indicating significant project revenue.",
+      "region": "CN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Sun Hung Kai Properties",
+          "ticker": null,
+          "listing_country": "CN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-181",
       "headline": "FPJ Quick Take At 12 PM: Devendra Fadnavis Calls For Unity At World Hindu Congress, US Sanctions 2 Indian Firms; Your Daily Afternoon Guide To News Headlines",
       "headline_en": null,
@@ -1227,6 +1325,49 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-187",
+      "headline": "ECB raises rates to 2.75%, signals another increase in March if inflation fears mount: What could trigger another hike?",
+      "headline_en": null,
+      "url": "https://www.livemint.com/economy/ecb-raises-rates-to-2-75-signals-another-increase-in-march-if-inflation-fears-mount-what-could-trigger-another-hike-11797659377943.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T07:29:40Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The ECB raised interest rates to 2.75% and signaled further tightening, impacting global monetary conditions.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 93,
+      "triage_reason": "The ECB raised interest rates to 2.75% and signaled further tightening, impacting global monetary conditions.",
+      "region": "GLOBAL",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 2,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "policy",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "macro_sector"
+      ],
+      "issuer_linkage": "macro",
+      "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-080",
       "headline": "byNordic Acquisition Corporation Enters Agreement for Note Assignments, Terminates Administrative Support Agreement and Secures Up to $600,000 in Additional Financing",
       "headline_en": null,
@@ -1271,6 +1412,56 @@
         }
       ],
       "size_bucket": "small",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-188",
+      "headline": "Two Indian companies, their three officials target of US’ Iran-related sanctions",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/two-indian-companies-their-three-officials-target-of-us-iran-related-sanctions/article71834150.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T07:27:52Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Two Indian companies and their officials were sanctioned by the US for Iran-related activities, creating significant legal and operational risk.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "Two Indian companies and their officials were sanctioned by the US for Iran-related activities, creating significant legal and operational risk.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "litigation_enforcement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "regulatory",
+        "litigation_enforcement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Unknown Indian Companies",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1757,207 +1948,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-168",
-      "headline": "Saudi Arabia attracts Hilton, Minor Hotels and Accor to ambitious Abha tourism development",
-      "headline_en": null,
-      "url": "https://www.arabianbusiness.com/business/saudi-arabia-attracts-hilton-minor-hotels-and-accor-to-ambitious-abha-tourism-development",
-      "source_name": "Arabian Business",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T05:25:11Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Saudi Arabia is attracting major international hotel chains for a new tourism development in Abha.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Saudi Arabia is attracting major international hotel chains for a new tourism development in Abha.",
-      "region": "OTHER",
-      "relevance": "material",
-      "materiality_pre_score": 50,
-      "rank_factors": {
-        "materiality": 50,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 20,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "secondary",
-      "companies": [
-        {
-          "name": "Hilton",
-          "ticker": null,
-          "listing_country": null
-        },
-        {
-          "name": "Accor",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-160",
-      "headline": "SOAR AI, Inc. Dismisses Independent Auditor and Re-Engages Elliott Davis",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/soar-ai-inc-dismisses-independent-auditor-and-re-engages-elliott-davis",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T04:58:36Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Dismissal of an independent auditor is a significant governance and accounting red flag.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Dismissal of an independent auditor is a significant governance and accounting red flag.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "SOAR AI, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-131",
-      "headline": "Data Storage Corporation Signs Definitive Agreement to Acquire Nodeware®, An AI-Driven Cybersecurity",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/data-storage-corporation-signs-definitive-agreement-acquire-nodewarer-ai-driven",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:48:43Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Data Storage Corporation is acquiring Nodeware to expand its cybersecurity capabilities.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "Data Storage Corporation is acquiring Nodeware to expand its cybersecurity capabilities.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Data Storage Corporation",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-069",
-      "headline": "TIM S.A. Announces Change of Independent Auditors",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/tim-sa-announces-change-independent-auditors",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:48:37Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A change of independent auditors can signal potential accounting or governance risks.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 88,
-      "triage_reason": "A change of independent auditors can signal potential accounting or governance risks.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 7,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "accounting_restatement",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "accounting_restatement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "TIM S.A.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -306959,77 +306949,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-4b467da5d4b8",
-      "idea_version": "IDEAV-4f2a83d3b9fd7c25",
-      "idea_version_started_at": "2026-12-17T23:49:37Z",
-      "ticker": "TSM",
-      "company": "Taiwan Semiconductor Manufacturing Company",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "Securing a location for a massive $22.6 billion manufacturing expansion supports long-term capacity growth and geopolitical diversification of production.",
-      "why_now": "Announcement made on December 17, 2026, locking in the Texas county project location.",
-      "conviction": 60,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 74,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 7,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-dbc82a29b392",
-        "EVT-5a44391d84d1"
-      ],
-      "primary_source_event_id": "EVT-dbc82a29b392",
-      "source_headlines": [
-        "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
-        "Taiwan Semi Locks in on Texas County For $22.6 Billion Project"
-      ],
-      "source_headline": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
-      "source_url": "https://www.fool.com/investing/2026/12/17/taiwan-semi-locks-in-on-texas-county-for-226-billion-project/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T19:34:19Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T03:09:22Z",
-      "updated_at": "2026-12-17T23:49:37Z",
-      "decay_at": "2026-12-19T07:34:19Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-816f5b1c9fca",
       "idea_version": "IDEAV-93a2be60ff573f36",
       "idea_version_started_at": "2026-12-18T13:21:09Z",
@@ -311792,6 +311711,77 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-4b467da5d4b8",
+      "idea_version": "IDEAV-4f2a83d3b9fd7c25",
+      "idea_version_started_at": "2026-12-17T23:49:37Z",
+      "ticker": "TSM",
+      "company": "Taiwan Semiconductor Manufacturing Company",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "Securing a location for a massive $22.6 billion manufacturing expansion supports long-term capacity growth and geopolitical diversification of production.",
+      "why_now": "Announcement made on December 17, 2026, locking in the Texas county project location.",
+      "conviction": 60,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 74,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 7,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-dbc82a29b392",
+        "EVT-5a44391d84d1"
+      ],
+      "primary_source_event_id": "EVT-dbc82a29b392",
+      "source_headlines": [
+        "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+        "Taiwan Semi Locks in on Texas County For $22.6 Billion Project"
+      ],
+      "source_headline": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+      "source_url": "https://www.fool.com/investing/2026/12/17/taiwan-semi-locks-in-on-texas-county-for-226-billion-project/?source=iedfolrf0000001",
+      "source_name": "The Motley Fool",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T19:34:19Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-16T03:09:22Z",
+      "updated_at": "2026-12-17T23:49:37Z",
+      "decay_at": "2026-12-19T07:34:19Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-dd573a10e780",
       "idea_version": "IDEAV-e9992006a30225d6",
       "idea_version_started_at": "2026-12-17T19:17:16Z",
@@ -315295,14 +315285,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 550,
+    "total_count": 551,
     "shown_count": 500,
-    "hidden_count": 50,
+    "hidden_count": 51,
     "side_counts": {
       "long": {
-        "total_count": 286,
+        "total_count": 287,
         "shown_count": 250,
-        "hidden_count": 36
+        "hidden_count": 37
       },
       "short": {
         "total_count": 264,
@@ -315326,6 +315316,80 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-4b467da5d4b8",
+        "idea_version": "IDEAV-4f2a83d3b9fd7c25",
+        "idea_version_started_at": "2026-12-17T23:49:37Z",
+        "ticker": "TSM",
+        "company": "Taiwan Semiconductor Manufacturing Company",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "Securing a location for a massive $22.6 billion manufacturing expansion supports long-term capacity growth and geopolitical diversification of production.",
+        "why_now": "Announcement made on December 17, 2026, locking in the Texas county project location.",
+        "conviction": 60,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 74,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 7,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-dbc82a29b392",
+          "EVT-5a44391d84d1"
+        ],
+        "primary_source_event_id": "EVT-dbc82a29b392",
+        "source_headlines": [
+          "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+          "Taiwan Semi Locks in on Texas County For $22.6 Billion Project"
+        ],
+        "source_headline": "Taiwan Semi Locks in on Texas County For $22.6 Billion Project",
+        "source_url": "https://www.fool.com/investing/2026/12/17/taiwan-semi-locks-in-on-texas-county-for-226-billion-project/?source=iedfolrf0000001",
+        "source_name": "The Motley Fool",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T19:34:19Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-16T03:09:22Z",
+        "updated_at": "2026-12-17T23:49:37Z",
+        "decay_at": "2026-12-19T07:34:19Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T07:34:19Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-dd573a10e780",
         "idea_version": "IDEAV-e9992006a30225d6",
@@ -346555,80 +346619,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-94fa24a94275",
-        "idea_version": "IDEAV-4e8ffa182eab6d2d",
-        "idea_version_started_at": "2026-12-06T11:37:36Z",
-        "ticker": "02493",
-        "company": "Mabwell (Shanghai) Bioscience",
-        "exchange": "HKEX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The company met primary endpoints in two Phase III clinical trials for its 9MW2821 drug, significantly de-risking its core pipeline asset.",
-        "why_now": "Clinical data was presented at the 2026 ESMO Asia conference on December 6, 2026.",
-        "conviction": 75,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 19,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-07d4dc969ffe"
-        ],
-        "primary_source_event_id": "EVT-07d4dc969ffe",
-        "source_headlines": [
-          "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821"
-        ],
-        "source_headline": "MABWELL-B (02493): VOLUNTARY ANNOUNCEMENT REGARDING THE ORAL PRESENTATION OF CLINICAL DATA ON 9MW2821 AT THE 2026 EUROPEAN SOCIETY FOR MEDICAL ONCOLOGY ASIA (ESMO ASIA) AND THE PRIMARY ENDPOINTS MET IN INTERIM ANALYSES OF TWO PHASE III CLINICAL TRIALS OF 9MW2821",
-        "source_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1206/2026120600037.pdf",
-        "source_name": "HKEXnews (HK Exchange Filing)",
-        "materiality_max": 95,
-        "newest_source_at": "2026-12-06T10:44:00Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T11:37:36Z",
-        "updated_at": "2026-12-06T11:37:36Z",
-        "decay_at": "2026-12-07T22:44:00Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T11:53:04Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-14e8a146693a",
         "idea_version": "IDEAV-42b56ac02dc7da99",
         "idea_version_started_at": "2026-12-06T05:17:33Z",
@@ -352532,7 +352522,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3446,
-    "live_count": 68,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352551,9 +352541,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1269,
-    "news_picked_today": 253,
-    "news_dropped_today": 1016
+    "news_seen_today": 1304,
+    "news_picked_today": 264,
+    "news_dropped_today": 1040
   },
   "book_momentum": {
     "live_count": 8,
