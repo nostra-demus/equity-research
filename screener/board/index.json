@@ -1,6 +1,55 @@
 {
-  "generated_at": "2026-12-19T16:37:36Z",
+  "generated_at": "2026-12-19T16:51:18Z",
   "inbox": [
+    {
+      "inbox_id": "INB-20261219-324",
+      "headline": "TSMC makes another massive US investment with $22.6 billion move",
+      "headline_en": null,
+      "url": "https://www.thestreet.com/investing/stocks/tsmc-taiwan-semiconductor-manufacturing",
+      "source_name": "TheStreet",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T16:47:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "TSMC announced a major $22.6 billion capital investment in the United States.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "TSMC announced a major $22.6 billion capital investment in the United States.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 6,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "TSMC",
+          "ticker": null,
+          "listing_country": "TW"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
     {
       "inbox_id": "INB-20261219-320",
       "headline": "IndiGo board clears agreements for purchase of over 1,000 CFM engines, Bengaluru MRO facility",
@@ -1912,55 +1961,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-236",
-      "headline": "APSEZ wins NCLT approval for ₹85 crore Tuticorin Coal Terminal acquisition",
-      "headline_en": null,
-      "url": "https://www.thehindubusinessline.com/economy/logistics/apsez-wins-nclt-approval-for-85-crore-tuticorin-coal-terminal-acquisition/article71834635.ece",
-      "source_name": "The Hindu BusinessLine",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T09:44:28Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Adani Ports and Special Economic Zone received NCLT approval to acquire Tuticorin Coal Terminal for ₹85 crore.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 97,
-      "triage_reason": "Adani Ports and Special Economic Zone received NCLT approval to acquire Tuticorin Coal Terminal for ₹85 crore.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 6,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "mna"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Adani Ports and Special Economic Zone",
-          "ticker": "APSEZ",
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352683,9 +352683,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 3253,
-    "news_picked_today": 591,
-    "news_dropped_today": 2662
+    "news_seen_today": 3291,
+    "news_picked_today": 603,
+    "news_dropped_today": 2688
   },
   "book_momentum": {
     "live_count": 8,
