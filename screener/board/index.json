@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:42:49Z",
+  "generated_at": "2026-12-19T03:57:54Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-112",
@@ -684,6 +684,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-124",
+      "headline": "Nvidia-Skandal: Trump will Kabinettsstreit um Nvidia-Chips geschlichtet haben",
+      "headline_en": "Nvidia scandal: Trump wants to have settled cabinet dispute over Nvidia chips",
+      "url": "https://www.handelsblatt.com/politik/international/nvidia-skandal-trump-will-kabinettsstreit-um-nvidia-chips-geschlichtet-haben/100279112.html",
+      "source_name": "Handelsblatt",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:52:45Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "The US administration is reportedly mediating an internal cabinet dispute regarding Nvidia's chip export policies.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 92,
+      "triage_reason": "The US administration is reportedly mediating an internal cabinet dispute regarding Nvidia's chip export policies.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "regulatory"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": "NVDA",
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-067",
       "headline": "Anthropic shares jump 12%, market cap tops $2 trillion ahead of Nasdaq 100 inclusion: Why analysts see more upside ahead",
       "headline_en": null,
@@ -1018,6 +1067,55 @@
         },
         {
           "name": "Vistra",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-117",
+      "headline": "Luigi Mangione Sentenced To Over 35 Years In Prison For Killing UnitedHealthcare CEO Brian Thompson",
+      "headline_en": null,
+      "url": "https://www.freepressjournal.in/business/luigi-mangione-sentenced-to-over-35-years-in-prison-for-killing-unitedhealthcare-ceo-brian-thompson",
+      "source_name": "Free Press Journal",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T03:27:26Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Sentencing of the perpetrator in the high-profile murder of the UnitedHealthcare CEO concludes a significant corporate security event.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 87,
+      "triage_reason": "Sentencing of the perpetrator in the high-profile murder of the UnitedHealthcare CEO concludes a significant corporate security event.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "UnitedHealth Group",
           "ticker": null,
           "listing_country": "US"
         }
@@ -1847,110 +1945,6 @@
           "name": "JAC Motors",
           "ticker": null,
           "listing_country": "CN"
-        }
-      ],
-      "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-098",
-      "headline": "US Sanctions 2 Indian Firms, Aacen Shipping And U M Khona, Along With Executives For Facilitating Iranian Oil And Petrochemical Trade",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/world/us-sanctions-2-indian-firms-aacen-shipping-and-u-m-khona-along-with-executives-for-facilitating-iranian-oil-and-petrochemical-trade",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T02:52:59Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "The US has imposed sanctions on two Indian firms for facilitating trade with Iran, creating significant legal and operational risk for the entities involved.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "The US has imposed sanctions on two Indian firms for facilitating trade with Iran, creating significant legal and operational risk for the entities involved.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 6,
-        "size": -1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "litigation_enforcement",
-        "size_bucket": "small"
-      },
-      "event_types": [
-        "regulatory",
-        "litigation_enforcement"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Aacen Shipping",
-          "ticker": null,
-          "listing_country": "IN"
-        },
-        {
-          "name": "U M Khona",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-087",
-      "headline": "Patanjali Foods Hits Pause On Share Buyback After Sharp Fall In Stock Price",
-      "headline_en": null,
-      "url": "https://www.ndtvprofit.com/markets/patanjali-foods-to-revisit-buyback-terms-after-sharp-fall-in-share-price-12485589#publisher=newsstand",
-      "source_name": "NDTV Profit",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T02:39:58Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Patanjali Foods has paused its share buyback program following a decline in its stock price.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 82,
-      "triage_reason": "Patanjali Foods has paused its share buyback program following a decline in its stock price.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 0,
-        "size": 1,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "mid"
-      },
-      "event_types": [
-        "capital_actions"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Patanjali Foods",
-          "ticker": null,
-          "listing_country": "IN"
         }
       ],
       "size_bucket": "mid",
@@ -352555,9 +352549,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 685,
-    "news_picked_today": 124,
-    "news_dropped_today": 561
+    "news_seen_today": 716,
+    "news_picked_today": 135,
+    "news_dropped_today": 581
   },
   "book_momentum": {
     "live_count": 8,
