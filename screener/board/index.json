@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T06:15:14Z",
+  "generated_at": "2026-12-19T06:16:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-171",
@@ -308784,6 +308784,76 @@
       "stale": false
     },
     {
+      "idea_id": "IDEA-ee12307d85cf",
+      "idea_version": "IDEAV-95ec8c9a4fc08403",
+      "idea_version_started_at": "2026-12-19T06:15:43Z",
+      "ticker": "RDY",
+      "company": "Dr. Reddy's Laboratories",
+      "exchange": "NYSE",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The USFDA delay for a key arthritis drug postpones expected revenue streams and increases R&D overhead, negatively impacting near-term margins.",
+      "why_now": "The regulatory setback was reported on 2026-12-19, creating an immediate overhang on the stock price.",
+      "conviction": 65,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 62,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 16,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-96d9c9440b44"
+      ],
+      "primary_source_event_id": "EVT-96d9c9440b44",
+      "source_headlines": [
+        "Dr Reddy's proposed arthritis drug faces USFDA approval delay"
+      ],
+      "source_headline": "Dr Reddy's proposed arthritis drug faces USFDA approval delay",
+      "source_url": "https://www.cnbctv18.com/business/companies/dr-reddys-share-price-usfda-approval-delay-for-arthritis-drug-abatacept-biosimilar-drl-ab-20057433.htm",
+      "source_name": "CNBC-TV18",
+      "materiality_max": 87,
+      "newest_source_at": "2026-12-19T05:59:47Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-19T06:15:43Z",
+      "updated_at": "2026-12-19T06:15:43Z",
+      "decay_at": "2026-12-20T17:59:47Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": false
+    },
+    {
       "idea_id": "IDEA-90b902d53889",
       "idea_version": "IDEAV-926d40de122753f7",
       "idea_version_started_at": "2026-12-19T01:58:21Z",
@@ -311928,76 +311998,6 @@
       "surfaced_at": "2026-12-17T00:50:00Z",
       "updated_at": "2026-12-17T00:50:00Z",
       "decay_at": "2026-12-18T07:25:01Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": true
-    },
-    {
-      "idea_id": "IDEA-4c3197aa39ce",
-      "idea_version": "IDEAV-2f9ef24327d7e6a7",
-      "idea_version_started_at": "2026-12-16T06:57:20Z",
-      "ticker": "CVI",
-      "company": "CVR Energy",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The completion of a $4,844 million refinery acquisition significantly expands the company's refining capacity and asset base.",
-      "why_now": "The acquisition was announced as completed on December 16th, 2026.",
-      "conviction": 65,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-59cc30ffd61b"
-      ],
-      "primary_source_event_id": "EVT-59cc30ffd61b",
-      "source_headlines": [
-        "Icahn Enterprises L.P. Announces Resignation of Brett Icahn and CVR Energy's Completion of $4,844 Million Refinery Acquisition"
-      ],
-      "source_headline": "Icahn Enterprises L.P. Announces Resignation of Brett Icahn and CVR Energy's Completion of $4,844 Million Refinery Acquisition",
-      "source_url": "https://www.nasdaq.com/articles/icahn-enterprises-lp-announces-resignation-brett-icahn-and-cvr-energys-completion-4844",
-      "source_name": "Nasdaq",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-16T05:58:27Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-16T06:57:20Z",
-      "updated_at": "2026-12-16T06:57:20Z",
-      "decay_at": "2026-12-17T17:58:27Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -315369,14 +315369,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 553,
+    "total_count": 552,
     "shown_count": 500,
-    "hidden_count": 53,
+    "hidden_count": 52,
     "side_counts": {
       "long": {
-        "total_count": 289,
+        "total_count": 288,
         "shown_count": 250,
-        "hidden_count": 39
+        "hidden_count": 38
       },
       "short": {
         "total_count": 264,
@@ -315386,12 +315386,12 @@
     },
     "retention": {
       "truncated": true,
-      "evicted_count": 2824,
+      "evicted_count": 2825,
       "oldest_retained_at": "2026-11-29T10:20:17Z",
       "side_counts": {
         "long": {
-          "evicted_count": 1759,
-          "oldest_retained_at": "2026-12-04T13:18:33Z"
+          "evicted_count": 1760,
+          "oldest_retained_at": "2026-12-04T14:27:48Z"
         },
         "short": {
           "evicted_count": 1069,
@@ -319331,8 +319331,8 @@
         "promoted_signal_id": null,
         "feedback": null,
         "stale": true,
-        "archived_at": "2026-12-17T17:58:27Z",
-        "archive_reason": "expired",
+        "archived_at": "2026-12-19T06:15:58Z",
+        "archive_reason": "expired_pruned",
         "audit_only": true
       },
       {
@@ -352605,8 +352605,8 @@
     ]
   },
   "ideas_scorecard": {
-    "surfaced_total": 3444,
-    "live_count": 66,
+    "surfaced_total": 3445,
+    "live_count": 67,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
