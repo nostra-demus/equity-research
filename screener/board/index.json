@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T03:33:26Z",
+  "generated_at": "2026-12-19T03:42:49Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-112",
@@ -1273,6 +1273,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-115",
+      "headline": "Nvidia board consulted US national security officials before reinstating Jensen Huang as CEO",
+      "headline_en": null,
+      "url": "https://www.businesstimes.com.sg/international/global/nvidia-board-consulted-us-national-security-officials-reinstating-jensen-huang-ceo",
+      "source_name": "The Business Times (Singapore)",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T01:53:11Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Nvidia's board consulted with US national security officials regarding the CEO's status, highlighting significant regulatory and geopolitical oversight of the company.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 86,
+      "triage_reason": "Nvidia's board consulted with US national security officials regarding the CEO's status, highlighting significant regulatory and geopolitical oversight of the company.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 4,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "management",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "management"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Nvidia",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-093",
       "headline": "Newly formed Skydance planning to delay salary hikes, bonuses till March; may begin layoffs in February: Report",
       "headline_en": null,
@@ -1905,49 +1954,6 @@
         }
       ],
       "size_bucket": "mid",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-006",
-      "headline": "Judge orders DOE to restore green funds to blue states",
-      "headline_en": null,
-      "url": "https://thehill.com/newsletters/energy-environment/6292309-judge-orders-doe-to-restore-green-funds-to-blue-states/",
-      "source_name": "The Hill — Homenews",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:09:17Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A court order regarding DOE green funds impacts state-level energy policy and funding allocation.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 81,
-      "triage_reason": "A court order regarding DOE green funds impacts state-level energy policy and funding allocation.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 55,
-      "rank_factors": {
-        "materiality": 55,
-        "source_tier": 0,
-        "scope": 2,
-        "event": 4,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 15,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "policy",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -307580,76 +307586,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-b6714dc07906",
-      "idea_version": "IDEAV-789484796b2764d7",
-      "idea_version_started_at": "2026-12-17T17:53:50Z",
-      "ticker": "TRZ.TO",
-      "company": "Transat A.T. Inc.",
-      "exchange": "Toronto",
-      "direction": "short",
-      "pair_with": null,
-      "reason": "The company has formally engaged advisers to address severe liquidity concerns and potential insolvency, signaling a high risk of equity wipeout.",
-      "why_now": "The company issued a public warning regarding its ability to survive on 2026-12-17.",
-      "conviction": 85,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "balance_sheet_survival",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-7320750eb92a"
-      ],
-      "primary_source_event_id": "EVT-7320750eb92a",
-      "source_headlines": [
-        "Transat (TRZ CN) Hires Advisers as It Warns on Its Ability to Survive"
-      ],
-      "source_headline": "Transat (TRZ CN) Hires Advisers as It Warns on Its Ability to Survive",
-      "source_url": "https://www.bloomberg.com/news/articles/2026-12-17/canada-s-transat-hires-advisers-as-it-warns-on-its-ability-to-survive",
-      "source_name": "Bloomberg",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-17T15:39:17Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T17:53:50Z",
-      "updated_at": "2026-12-17T17:53:50Z",
-      "decay_at": "2026-12-19T03:39:17Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-50f379c78b21",
       "idea_version": "IDEAV-b549a54d7852de58",
       "idea_version_started_at": "2026-12-18T20:33:17Z",
@@ -311349,6 +311285,76 @@
       "surfaced_at": "2026-12-17T01:19:25Z",
       "updated_at": "2026-12-17T01:19:25Z",
       "decay_at": "2026-12-18T09:47:50Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
+      "idea_id": "IDEA-b6714dc07906",
+      "idea_version": "IDEAV-789484796b2764d7",
+      "idea_version_started_at": "2026-12-17T17:53:50Z",
+      "ticker": "TRZ.TO",
+      "company": "Transat A.T. Inc.",
+      "exchange": "Toronto",
+      "direction": "short",
+      "pair_with": null,
+      "reason": "The company has formally engaged advisers to address severe liquidity concerns and potential insolvency, signaling a high risk of equity wipeout.",
+      "why_now": "The company issued a public warning regarding its ability to survive on 2026-12-17.",
+      "conviction": 85,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "balance_sheet_survival",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-7320750eb92a"
+      ],
+      "primary_source_event_id": "EVT-7320750eb92a",
+      "source_headlines": [
+        "Transat (TRZ CN) Hires Advisers as It Warns on Its Ability to Survive"
+      ],
+      "source_headline": "Transat (TRZ CN) Hires Advisers as It Warns on Its Ability to Survive",
+      "source_url": "https://www.bloomberg.com/news/articles/2026-12-17/canada-s-transat-hires-advisers-as-it-warns-on-its-ability-to-survive",
+      "source_name": "Bloomberg",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-17T15:39:17Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T17:53:50Z",
+      "updated_at": "2026-12-17T17:53:50Z",
+      "decay_at": "2026-12-19T03:39:17Z",
       "status": "live",
       "promoted_signal_id": null,
       "feedback": null,
@@ -315287,9 +315293,9 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 556,
+    "total_count": 557,
     "shown_count": 500,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
         "total_count": 292,
@@ -315297,9 +315303,9 @@
         "hidden_count": 42
       },
       "short": {
-        "total_count": 264,
+        "total_count": 265,
         "shown_count": 250,
-        "hidden_count": 14
+        "hidden_count": 15
       }
     },
     "retention": {
@@ -315318,6 +315324,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-b6714dc07906",
+        "idea_version": "IDEAV-789484796b2764d7",
+        "idea_version_started_at": "2026-12-17T17:53:50Z",
+        "ticker": "TRZ.TO",
+        "company": "Transat A.T. Inc.",
+        "exchange": "Toronto",
+        "direction": "short",
+        "pair_with": null,
+        "reason": "The company has formally engaged advisers to address severe liquidity concerns and potential insolvency, signaling a high risk of equity wipeout.",
+        "why_now": "The company issued a public warning regarding its ability to survive on 2026-12-17.",
+        "conviction": 85,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "balance_sheet_survival",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-7320750eb92a"
+        ],
+        "primary_source_event_id": "EVT-7320750eb92a",
+        "source_headlines": [
+          "Transat (TRZ CN) Hires Advisers as It Warns on Its Ability to Survive"
+        ],
+        "source_headline": "Transat (TRZ CN) Hires Advisers as It Warns on Its Ability to Survive",
+        "source_url": "https://www.bloomberg.com/news/articles/2026-12-17/canada-s-transat-hires-advisers-as-it-warns-on-its-ability-to-survive",
+        "source_name": "Bloomberg",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-17T15:39:17Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T17:53:50Z",
+        "updated_at": "2026-12-17T17:53:50Z",
+        "decay_at": "2026-12-19T03:39:17Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T03:39:17Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-a2af7914e260",
         "idea_version": "IDEAV-f25eca22e381b6e7",
@@ -352452,88 +352531,12 @@
         "archived_at": "2026-12-02T04:07:32Z",
         "archive_reason": "expired_pruned",
         "audit_only": true
-      },
-      {
-        "idea_id": "IDEA-a442422af093",
-        "idea_version": "IDEAV-dca9013ed062f69d",
-        "idea_version_started_at": "2026-11-28T16:10:58Z",
-        "ticker": "NLCINDIA",
-        "company": "NLC India",
-        "exchange": "NSE",
-        "direction": "short",
-        "pair_with": null,
-        "reason": "The ₹10.5 lakh fine for non-compliance with board composition regulations highlights governance weaknesses that may invite further regulatory scrutiny.",
-        "why_now": "The fine was imposed and reported on 2026-11-28, creating immediate negative sentiment regarding management oversight.",
-        "conviction": 45,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 44,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 14,
-          "impact": 13,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "priced-in risk",
-          "independent confirmation",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "priced",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-d6efd0b8a8a4"
-        ],
-        "primary_source_event_id": "EVT-d6efd0b8a8a4",
-        "source_headlines": [
-          "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations"
-        ],
-        "source_headline": "₹10.5 lakh fine imposed on NLC by stock exchanges for non compliance with board composition regulations",
-        "source_url": "https://www.thehindubusinessline.com/news/105-lakh-fine-imposed-on-nlc-by-stock-exchanges-for-non-compliance-with-board-composition-regulations/article71755003.ece",
-        "source_name": "The Hindu BusinessLine",
-        "materiality_max": 94,
-        "newest_source_at": "2026-11-28T16:05:07Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-11-28T16:10:58Z",
-        "updated_at": "2026-11-28T16:10:58Z",
-        "decay_at": "2026-11-30T04:05:07Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-01T17:49:44Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
       }
     ]
   },
   "ideas_scorecard": {
     "surfaced_total": 3437,
-    "live_count": 62,
+    "live_count": 61,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352552,9 +352555,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 676,
-    "news_picked_today": 122,
-    "news_dropped_today": 554
+    "news_seen_today": 685,
+    "news_picked_today": 124,
+    "news_dropped_today": 561
   },
   "book_momentum": {
     "live_count": 8,
