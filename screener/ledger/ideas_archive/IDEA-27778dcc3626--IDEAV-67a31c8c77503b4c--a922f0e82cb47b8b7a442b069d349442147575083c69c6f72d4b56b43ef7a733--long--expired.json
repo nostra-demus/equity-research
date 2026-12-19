@@ -1,25 +1,25 @@
 {
   "schema_version": "idea-archive/v1",
-  "archived_at": "2026-12-07T20:35:45Z",
+  "archived_at": "2026-12-19T19:50:03Z",
   "archive_reason": "expired_pruned",
   "snapshot": {
-    "idea_id": "IDEA-d73c8f4b589d",
-    "idea_version": "IDEAV-a5c8a6fa5ba0da50",
-    "idea_version_started_at": "2026-12-04T19:24:03Z",
-    "ticker": "PD",
-    "company": "PagerDuty",
-    "exchange": "NYSE",
+    "idea_id": "IDEA-27778dcc3626",
+    "idea_version": "IDEAV-67a31c8c77503b4c",
+    "idea_version_started_at": "2026-12-17T00:50:00Z",
+    "ticker": "IRDM",
+    "company": "Iridium Communications",
+    "exchange": "NASDAQ",
     "ticker_verified": true,
     "listing_verified": true,
     "liquidity_verified": false,
     "listing_verification_source": "yahoo_symbol_directory",
     "direction": "long",
     "pair_with": null,
-    "reason": "The company raised its profit forecast, signaling better-than-expected margin expansion and operational efficiency in the current quarter.",
-    "why_now": "The guidance update was released on 2026-12-04, causing an immediate 12% jump in after-hours trading.",
+    "reason": "Rocket Lab's 8 billion dollar acquisition of Iridium Communications has received FCC approval, removing a major regulatory hurdle for the deal completion.",
+    "why_now": "FCC approval was announced on December 16, 2026, advancing the pending transaction toward closing.",
     "conviction": 75,
     "conviction_basis": "pre_edge_proxy",
-    "trade_score": 60,
+    "trade_score": 67,
     "trade_score_basis": "event_driven_v3",
     "trade_score_breakdown": {
       "evidence": 14,
@@ -34,7 +34,6 @@
     "missing_checks": [
       "live liquidity",
       "dated catalyst",
-      "priced-in risk",
       "independent confirmation",
       "live price, liquidity, and consensus"
     ],
@@ -47,31 +46,31 @@
       "basis": "not_enough_outcomes",
       "evidenceIds": []
     },
-    "priced_in": "priced",
+    "priced_in": "room",
     "thesis_type": "company_specific",
     "origin_type": "wire",
     "source_themes": [],
     "source_event_ids": [
-      "EVT-f1ef548a5395"
+      "EVT-b8ec15938257"
     ],
-    "primary_source_event_id": "EVT-f1ef548a5395",
+    "primary_source_event_id": "EVT-b8ec15938257",
     "source_headlines": [
-      "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast"
+      "Investor Alert: Rocket Lab's $8 Billion Acquisition of Iridium Communications Just Received FCC Approval"
     ],
-    "source_headline": "PagerDuty Stock Jumps 12% After Hours on a Raised Profit Forecast",
-    "source_url": "https://247wallst.com/investing/2026/12/04/pagerduty-stock-jumps-12-after-hours-on-a-raised-profit-forecast/",
-    "source_name": "24/7 Wall St.",
+    "source_headline": "Investor Alert: Rocket Lab's $8 Billion Acquisition of Iridium Communications Just Received FCC Approval",
+    "source_url": "https://www.nasdaq.com/articles/investor-alert-rocket-labs-8-billion-acquisition-iridium-communications-just-received-fcc",
+    "source_name": "Nasdaq",
     "materiality_max": 100,
-    "newest_source_at": "2026-12-04T12:02:46Z",
+    "newest_source_at": "2026-12-16T19:25:01Z",
     "prior_coverage": {
       "has_run": false,
       "latest_run": null,
       "latest_decision": null,
       "data_pool_present": false
     },
-    "surfaced_at": "2026-12-04T19:24:03Z",
-    "updated_at": "2026-12-04T19:24:03Z",
-    "decay_at": "2026-12-06T00:02:46Z",
+    "surfaced_at": "2026-12-17T00:50:00Z",
+    "updated_at": "2026-12-17T00:50:00Z",
+    "decay_at": "2026-12-18T07:25:01Z",
     "status": "live",
     "promoted_signal_id": null
   }
