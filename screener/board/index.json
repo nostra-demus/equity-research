@@ -1,21 +1,119 @@
 {
-  "generated_at": "2026-12-19T08:21:51Z",
+  "generated_at": "2026-12-19T08:28:33Z",
   "inbox": [
     {
-      "inbox_id": "INB-20261219-196",
-      "headline": "SpaceX's $32 Billion in New Debt Comes With a Costly Surprise",
+      "inbox_id": "INB-20261219-209",
+      "headline": "Trump administration notifies Congress of more than $6 billion in arms sales to Israel",
       "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/19/spacex-32-billion-in-new-debt-comes-with-a-costly-surprise/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "url": "https://www.thenationalnews.com/news/us/2026/12/19/trump-administration-notifies-congress-of-more-than-6-billion-in-arms-sales-to-israel/",
+      "source_name": "The National — All News",
       "input_nature": "news_headline",
-      "found_at": "2026-12-19T07:30:02Z",
+      "found_at": "2026-12-19T08:17:46Z",
       "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "SpaceX has taken on $32 billion in new debt with terms described as having a costly surprise, impacting the company's capital structure.",
+      "prelim_note": "The US government notified Congress of a $6 billion arms sale to Israel, representing a major defense-related transaction.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "SpaceX has taken on $32 billion in new debt with terms described as having a costly surprise, impacting the company's capital structure.",
+      "triage_reason": "The US government notified Congress of a $6 billion arms sale to Israel, representing a major defense-related transaction.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Israel Government",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-203",
+      "headline": "Central Noida set for realty boost; Birla Estates unveils ₹5,300 cr housing project with 3, 4 BHK flats — Details here",
+      "headline_en": null,
+      "url": "https://www.livemint.com/industry/real-estate/central-noida-set-for-realty-boost-birla-estates-unveils-rs-5-300-cr-premium-housing-project-with-3-4-bhk-flats-11797666443187.html",
+      "source_name": "Mint",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T08:16:57Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Birla Estates is launching a major housing project in Noida with a capital investment of ₹5,300 crore.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Birla Estates is launching a major housing project in Noida with a capital investment of ₹5,300 crore.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 6,
+        "size": 1,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "capex",
+        "size_bucket": "mid"
+      },
+      "event_types": [
+        "capex"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Birla Estates",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-202",
+      "headline": "SpaceX's $32 Billion in New Debt Comes With a Costly Surprise",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/spacexs-32-billion-new-debt-comes-costly-surprise",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T07:50:02Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "SpaceX is taking on $32 billion in new debt with unfavorable terms, impacting its capital structure.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "SpaceX is taking on $32 billion in new debt with unfavorable terms, impacting its capital structure.",
       "region": "US",
       "relevance": "material",
       "materiality_pre_score": 80,
@@ -1849,105 +1947,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-179",
-      "headline": "Jindal Steel arm signs Shareholders' Agreement for ₹320 crore PM-SETU Kurukshetra ITI Cluster.",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/corporate-gallery/jindal-steel-arm-signs-shareholders-agreement-for-320-crore-pm-setu-kurukshetra-iti-cluster",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T05:58:40Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A Jindal Steel subsidiary signed an agreement for a ₹320 crore ITI cluster project, representing a specific capital expenditure commitment.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "A Jindal Steel subsidiary signed an agreement for a ₹320 crore ITI cluster project, representing a specific capital expenditure commitment.",
-      "region": "IN",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Jindal Steel",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-151",
-      "headline": "Playboy, Inc. Completes Miami Beach Property Acquisition and Enters into Credit Agreement Amendment",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/playboy-inc-completes-miami-beach-property-acquisition-and-enters-credit-agreement",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T04:28:33Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Playboy, Inc. completed a property acquisition and modified its credit agreement, impacting its capital structure and asset base.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 89,
-      "triage_reason": "Playboy, Inc. completed a property acquisition and modified its credit agreement, impacting its capital structure and asset base.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 5,
-        "event": 9,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "multi_name",
-        "source_tier_id": "news",
-        "event_id": "mna",
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "mna",
-        "debt_credit"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Playboy, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352611,9 +352610,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1471,
-    "news_picked_today": 284,
-    "news_dropped_today": 1187
+    "news_seen_today": 1488,
+    "news_picked_today": 292,
+    "news_dropped_today": 1196
   },
   "book_momentum": {
     "live_count": 8,
