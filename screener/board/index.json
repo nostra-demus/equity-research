@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T12:46:40Z",
+  "generated_at": "2026-12-19T12:55:28Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-255",
@@ -46,6 +46,55 @@
         }
       ],
       "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-259",
+      "headline": "Progressive, the Car Insurer Behind Flo, Is Paying $1.2 Billion for a Pet Insurer",
+      "headline_en": null,
+      "url": "https://247wallst.com/investing/2026/12/19/progressive-the-car-insurer-behind-flo-is-paying-1-2-billion-for-a-pet-insurer/",
+      "source_name": "24/7 Wall St.",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T12:32:35Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Progressive is acquiring a pet insurer for $1.2 billion, representing a significant capital deployment.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 100,
+      "triage_reason": "Progressive is acquiring a pet insurer for $1.2 billion, representing a significant capital deployment.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 85,
+      "rank_factors": {
+        "materiality": 85,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "mega"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Progressive",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1904,55 +1953,6 @@
         }
       ],
       "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-127",
-      "headline": "Micron's $100 billion chip plant brings hope and worry to a fading corner of upstate New York: Report",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/technology/microns-100-billion-chip-plant-brings-hope-and-worry-to-a-fading-corner-of-upstate-new-york-report-20057391.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:55:07Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Micron is investing $100 billion in a new chip plant, representing a major capacity expansion.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 94,
-      "triage_reason": "Micron is investing $100 billion in a new chip plant, representing a major capacity expansion.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 6,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 0,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "capex"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Micron Technology",
-          "ticker": null,
-          "listing_country": null
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -307160,76 +307160,6 @@
       "stale": false
     },
     {
-      "idea_id": "IDEA-be16a3f18c55",
-      "idea_version": "IDEAV-9ac9f7d61cefe37d",
-      "idea_version_started_at": "2026-12-18T01:47:33Z",
-      "ticker": "XOM",
-      "company": "ExxonMobil",
-      "exchange": "NYSE",
-      "direction": "long",
-      "pair_with": null,
-      "reason": "The final investment decision on the $13.85 billion Papua LNG project secures a significant long-term production growth asset for the company.",
-      "why_now": "The project reached its final investment decision on December 18, 2026.",
-      "conviction": 75,
-      "conviction_basis": "pre_edge_proxy",
-      "trade_score": 67,
-      "trade_score_basis": "event_driven_v3",
-      "trade_score_breakdown": {
-        "evidence": 14,
-        "impact": 21,
-        "specificity": 15,
-        "timing": 10,
-        "expression": 7,
-        "corroboration": 0,
-        "learning_adjustment": 0
-      },
-      "trade_readiness": "needs_data",
-      "missing_checks": [
-        "live liquidity",
-        "dated catalyst",
-        "independent confirmation",
-        "live price, liquidity, and consensus"
-      ],
-      "learning": {
-        "resolved": 0,
-        "positive": 0,
-        "negative": 0,
-        "neutral": 0,
-        "adjustment": 0,
-        "basis": "not_enough_outcomes",
-        "evidenceIds": []
-      },
-      "priced_in": "room",
-      "thesis_type": "company_specific",
-      "origin_type": "wire",
-      "source_themes": [],
-      "source_event_ids": [
-        "EVT-f6408bd4bdbc"
-      ],
-      "primary_source_event_id": "EVT-f6408bd4bdbc",
-      "source_headlines": [
-        "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project"
-      ],
-      "source_headline": "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project",
-      "source_url": "https://www.wsj.com/business/energy-oil/santos-jv-partners-take-final-investment-decision-on-13-85-billion-papua-lng-project-74a9eedb?mod=rss_markets_main",
-      "source_name": "The Wall Street Journal",
-      "materiality_max": 100,
-      "newest_source_at": "2026-12-18T00:51:00Z",
-      "prior_coverage": {
-        "has_run": false,
-        "latest_run": null,
-        "latest_decision": null,
-        "data_pool_present": false
-      },
-      "surfaced_at": "2026-12-17T10:25:07Z",
-      "updated_at": "2026-12-18T01:47:33Z",
-      "decay_at": "2026-12-19T12:51:00Z",
-      "status": "live",
-      "promoted_signal_id": null,
-      "feedback": null,
-      "stale": false
-    },
-    {
       "idea_id": "IDEA-1ce33e97dd06",
       "idea_version": "IDEAV-edaf70f7804b659c",
       "idea_version_started_at": "2026-12-19T11:46:49Z",
@@ -311503,6 +311433,76 @@
       "stale": true
     },
     {
+      "idea_id": "IDEA-be16a3f18c55",
+      "idea_version": "IDEAV-9ac9f7d61cefe37d",
+      "idea_version_started_at": "2026-12-18T01:47:33Z",
+      "ticker": "XOM",
+      "company": "ExxonMobil",
+      "exchange": "NYSE",
+      "direction": "long",
+      "pair_with": null,
+      "reason": "The final investment decision on the $13.85 billion Papua LNG project secures a significant long-term production growth asset for the company.",
+      "why_now": "The project reached its final investment decision on December 18, 2026.",
+      "conviction": 75,
+      "conviction_basis": "pre_edge_proxy",
+      "trade_score": 67,
+      "trade_score_basis": "event_driven_v3",
+      "trade_score_breakdown": {
+        "evidence": 14,
+        "impact": 21,
+        "specificity": 15,
+        "timing": 10,
+        "expression": 7,
+        "corroboration": 0,
+        "learning_adjustment": 0
+      },
+      "trade_readiness": "needs_data",
+      "missing_checks": [
+        "live liquidity",
+        "dated catalyst",
+        "independent confirmation",
+        "live price, liquidity, and consensus"
+      ],
+      "learning": {
+        "resolved": 0,
+        "positive": 0,
+        "negative": 0,
+        "neutral": 0,
+        "adjustment": 0,
+        "basis": "not_enough_outcomes",
+        "evidenceIds": []
+      },
+      "priced_in": "room",
+      "thesis_type": "company_specific",
+      "origin_type": "wire",
+      "source_themes": [],
+      "source_event_ids": [
+        "EVT-f6408bd4bdbc"
+      ],
+      "primary_source_event_id": "EVT-f6408bd4bdbc",
+      "source_headlines": [
+        "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project"
+      ],
+      "source_headline": "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project",
+      "source_url": "https://www.wsj.com/business/energy-oil/santos-jv-partners-take-final-investment-decision-on-13-85-billion-papua-lng-project-74a9eedb?mod=rss_markets_main",
+      "source_name": "The Wall Street Journal",
+      "materiality_max": 100,
+      "newest_source_at": "2026-12-18T00:51:00Z",
+      "prior_coverage": {
+        "has_run": false,
+        "latest_run": null,
+        "latest_decision": null,
+        "data_pool_present": false
+      },
+      "surfaced_at": "2026-12-17T10:25:07Z",
+      "updated_at": "2026-12-18T01:47:33Z",
+      "decay_at": "2026-12-19T12:51:00Z",
+      "status": "live",
+      "promoted_signal_id": null,
+      "feedback": null,
+      "stale": true
+    },
+    {
       "idea_id": "IDEA-ab211b817901",
       "idea_version": "IDEAV-975299d9d7ed481b",
       "idea_version_started_at": "2026-12-18T01:09:28Z",
@@ -315140,14 +315140,14 @@
       "invalid_count": 0,
       "error": null
     },
-    "total_count": 555,
+    "total_count": 556,
     "shown_count": 499,
-    "hidden_count": 56,
+    "hidden_count": 57,
     "side_counts": {
       "long": {
-        "total_count": 292,
+        "total_count": 293,
         "shown_count": 250,
-        "hidden_count": 42
+        "hidden_count": 43
       },
       "short": {
         "total_count": 264,
@@ -315171,6 +315171,79 @@
       }
     },
     "rows": [
+      {
+        "idea_id": "IDEA-be16a3f18c55",
+        "idea_version": "IDEAV-9ac9f7d61cefe37d",
+        "idea_version_started_at": "2026-12-18T01:47:33Z",
+        "ticker": "XOM",
+        "company": "ExxonMobil",
+        "exchange": "NYSE",
+        "direction": "long",
+        "pair_with": null,
+        "reason": "The final investment decision on the $13.85 billion Papua LNG project secures a significant long-term production growth asset for the company.",
+        "why_now": "The project reached its final investment decision on December 18, 2026.",
+        "conviction": 75,
+        "conviction_basis": "pre_edge_proxy",
+        "trade_score": 67,
+        "trade_score_basis": "event_driven_v3",
+        "trade_score_breakdown": {
+          "evidence": 14,
+          "impact": 21,
+          "specificity": 15,
+          "timing": 10,
+          "expression": 7,
+          "corroboration": 0,
+          "learning_adjustment": 0
+        },
+        "trade_readiness": "needs_data",
+        "missing_checks": [
+          "live liquidity",
+          "dated catalyst",
+          "independent confirmation",
+          "live price, liquidity, and consensus"
+        ],
+        "learning": {
+          "resolved": 0,
+          "positive": 0,
+          "negative": 0,
+          "neutral": 0,
+          "adjustment": 0,
+          "basis": "not_enough_outcomes",
+          "evidenceIds": []
+        },
+        "priced_in": "room",
+        "thesis_type": "company_specific",
+        "origin_type": "wire",
+        "source_themes": [],
+        "source_event_ids": [
+          "EVT-f6408bd4bdbc"
+        ],
+        "primary_source_event_id": "EVT-f6408bd4bdbc",
+        "source_headlines": [
+          "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project"
+        ],
+        "source_headline": "ExxonMobil, Partners Reach Final Investment Decision on $13.85 Billion Papua LNG Project",
+        "source_url": "https://www.wsj.com/business/energy-oil/santos-jv-partners-take-final-investment-decision-on-13-85-billion-papua-lng-project-74a9eedb?mod=rss_markets_main",
+        "source_name": "The Wall Street Journal",
+        "materiality_max": 100,
+        "newest_source_at": "2026-12-18T00:51:00Z",
+        "prior_coverage": {
+          "has_run": false,
+          "latest_run": null,
+          "latest_decision": null,
+          "data_pool_present": false
+        },
+        "surfaced_at": "2026-12-17T10:25:07Z",
+        "updated_at": "2026-12-18T01:47:33Z",
+        "decay_at": "2026-12-19T12:51:00Z",
+        "status": "expired",
+        "promoted_signal_id": null,
+        "feedback": null,
+        "stale": true,
+        "archived_at": "2026-12-19T12:51:00Z",
+        "archive_reason": "expired",
+        "audit_only": true
+      },
       {
         "idea_id": "IDEA-f244c37bf5eb",
         "idea_version": "IDEAV-8a4dea1708346935",
@@ -346387,80 +346460,6 @@
         "audit_only": true
       },
       {
-        "idea_id": "IDEA-cc24cb0317c0",
-        "idea_version": "IDEAV-c8fe11b1be91898b",
-        "idea_version_started_at": "2026-12-06T22:42:44Z",
-        "ticker": "NMG",
-        "company": "Nova Magnesium",
-        "exchange": "ASX",
-        "direction": "long",
-        "pair_with": null,
-        "reason": "The acquisition of 100% of the Tuckanarra Gold Project significantly expands the company's resource inventory and project pipeline in a proven gold district.",
-        "why_now": "The binding agreement to acquire the project was announced as price-sensitive on December 6, 2026.",
-        "conviction": 60,
-        "conviction_basis": "pre_edge_proxy",
-        "trade_score": 45,
-        "trade_score_basis": "event_driven_v3",
-        "trade_score_breakdown": {
-          "evidence": 25,
-          "impact": 15,
-          "specificity": 7,
-          "timing": 10,
-          "expression": 0,
-          "corroboration": 0,
-          "learning_adjustment": 0
-        },
-        "trade_readiness": "watch_only",
-        "missing_checks": [
-          "verified listed ticker",
-          "verified listing",
-          "live liquidity",
-          "dated catalyst",
-          "live price, liquidity, and consensus"
-        ],
-        "learning": {
-          "resolved": 0,
-          "positive": 0,
-          "negative": 0,
-          "neutral": 0,
-          "adjustment": 0,
-          "basis": "not_enough_outcomes",
-          "evidenceIds": []
-        },
-        "priced_in": "room",
-        "thesis_type": "company_specific",
-        "origin_type": "wire",
-        "source_themes": [],
-        "source_event_ids": [
-          "EVT-462893f3cd7d"
-        ],
-        "primary_source_event_id": "EVT-462893f3cd7d",
-        "source_headlines": [
-          "NMG: NMG to Acquire 100% of the Tuckanarra Gold Project [price-sensitive]"
-        ],
-        "source_headline": "NMG: NMG to Acquire 100% of the Tuckanarra Gold Project [price-sensitive]",
-        "source_url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.NMG?key=2924-03171520-6A1359171",
-        "source_name": "ASX (Australia Exchange Filing)",
-        "materiality_max": 100,
-        "newest_source_at": "2026-12-06T22:34:35Z",
-        "prior_coverage": {
-          "has_run": false,
-          "latest_run": null,
-          "latest_decision": null,
-          "data_pool_present": false
-        },
-        "surfaced_at": "2026-12-06T22:42:44Z",
-        "updated_at": "2026-12-06T22:42:44Z",
-        "decay_at": "2026-12-08T10:34:35Z",
-        "status": "expired",
-        "promoted_signal_id": null,
-        "feedback": null,
-        "stale": true,
-        "archived_at": "2026-12-09T23:42:32Z",
-        "archive_reason": "expired_pruned",
-        "audit_only": true
-      },
-      {
         "idea_id": "IDEA-db6e2344da7e",
         "idea_version": "IDEAV-95628035724e1e15",
         "idea_version_started_at": "2026-12-06T16:33:58Z",
@@ -352296,7 +352295,7 @@
   },
   "ideas_scorecard": {
     "surfaced_total": 3451,
-    "live_count": 61,
+    "live_count": 60,
     "promoted_total": 0,
     "machine_confirmed": 0,
     "machine_passed": 0,
@@ -352315,9 +352314,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 2523,
-    "news_picked_today": 456,
-    "news_dropped_today": 2067
+    "news_seen_today": 2556,
+    "news_picked_today": 462,
+    "news_dropped_today": 2094
   },
   "book_momentum": {
     "live_count": 8,
