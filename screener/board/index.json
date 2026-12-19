@@ -1,51 +1,51 @@
 {
-  "generated_at": "2026-12-19T01:28:37Z",
+  "generated_at": "2026-12-19T01:32:21Z",
   "inbox": [
     {
-      "inbox_id": "INB-20261219-025",
+      "inbox_id": "INB-20261219-052",
       "headline": "Funding Through 2027: CoreWeave’s $3 Billion Deal",
       "headline_en": null,
-      "url": "https://www.fool.com/investing/2026/12/18/funding-through-2027-coreweaves-3-billion-deal/?source=iedfolrf0000001",
-      "source_name": "The Motley Fool",
+      "url": "https://www.nasdaq.com/articles/funding-through-2027-coreweaves-3-billion-deal",
+      "source_name": "Nasdaq",
       "input_nature": "news_headline",
-      "found_at": "2026-12-19T00:30:02Z",
+      "found_at": "2026-12-19T00:50:02Z",
       "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "CoreWeave secured a $3 billion funding deal to support operations through 2027.",
+      "prelim_note": "CoreWeave secured a $3 billion funding deal, extending its financial runway through 2027.",
       "dedup_status": "new",
       "consumed": false,
       "launched_signal_id": null,
       "triage_score": 100,
-      "triage_reason": "CoreWeave secured a $3 billion funding deal to support operations through 2027.",
+      "triage_reason": "CoreWeave secured a $3 billion funding deal, extending its financial runway through 2027.",
       "region": "US",
       "relevance": "material",
-      "materiality_pre_score": 75,
+      "materiality_pre_score": 80,
       "rank_factors": {
-        "materiality": 75,
+        "materiality": 80,
         "source_tier": 0,
         "scope": 6,
-        "event": 6,
-        "size": 1,
+        "event": 7,
+        "size": 0,
         "recency": 5,
-        "materiality_label_floor": 10,
+        "materiality_label_floor": 5,
         "quantified": 0,
         "boost_weight": 1,
         "scope_id": "single_name",
         "source_tier_id": "news",
-        "event_id": "capex",
-        "size_bucket": "mid"
+        "event_id": "debt_credit",
+        "size_bucket": "unknown"
       },
       "event_types": [
-        "capex"
+        "debt_credit"
       ],
       "issuer_linkage": "primary",
       "companies": [
         {
           "name": "CoreWeave",
           "ticker": null,
-          "listing_country": "US"
+          "listing_country": null
         }
       ],
-      "size_bucket": "mid",
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -390,6 +390,55 @@
       "companies": [
         {
           "name": "Megaspeed",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-051",
+      "headline": "Anthropic Joins the Nasdaq-100 on Dec. 21. Here's the Price I'd Pay.",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/anthropic-joins-nasdaq-100-dec-21-heres-price-id-pay",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T00:52:02Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Anthropic is joining the Nasdaq-100 index, which will trigger mechanical buying from index-tracking funds.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 85,
+      "triage_reason": "Anthropic is joining the Nasdaq-100 index, which will trigger mechanical buying from index-tracking funds.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "index_rebalance",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "index_rebalance"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Anthropic",
           "ticker": null,
           "listing_country": null
         }
@@ -1620,6 +1669,60 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-050",
+      "headline": "Consertus تستحوذ على Cracknell، شركة هندسة المناظر الطبيعية والتصميم التي نفّذت أكثر من 2,000 مشروع في أنحاء الشرق الأوسط",
+      "headline_en": "Consertus acquires Cracknell, a landscape architecture and design firm that has executed over 2,000 projects across the Middle East",
+      "url": "http://www.businesswire.com/news/home/20261218936222/ar/?feedref=JjAwJuNHiystnCoBq_hl-Rc4vIAVcHHkbDcwJimU8QtrtlakeQ9hNboBqTAWIjTge3KWq9s9jif-UkBjBsFRyYAbRTSLTc1mgvhPlnaBA55M-oupQnbXnhKsYk8RmHF_kAy2gZikaX3QWV6xOvgFlA==",
+      "source_name": "Business Wire — Merger/Acquisition News",
+      "input_nature": "company_press_release",
+      "found_at": "2026-12-19T01:22:00Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Consertus has acquired Cracknell, a landscape architecture and design firm with a significant regional footprint.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 53,
+      "triage_reason": "Consertus has acquired Cracknell, a landscape architecture and design firm with a significant regional footprint.",
+      "region": "OTHER",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": -36,
+        "scope": 5,
+        "event": 9,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "company",
+        "event_id": "mna",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Consertus",
+          "ticker": null,
+          "listing_country": null
+        },
+        {
+          "name": "Cracknell",
+          "ticker": null,
+          "listing_country": null
+        }
+      ],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-023",
       "headline": "Soziale Medien: Abgeordnete – EU soll gegen Wahlmanipulation auf TikTok vorgehen",
       "headline_en": "Social Media: Lawmakers – EU should take action against election manipulation on TikTok",
@@ -1805,92 +1908,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-047",
-      "headline": "M7.4 quake hits off eastern Hokkaido, agency warns of major temblor risk",
-      "headline_en": null,
-      "url": "https://mainichi.jp/english/articles/20261218/p2g/00m/0na/048000c",
-      "source_name": "The Mainichi",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:20:26Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "A M7.4 earthquake is a significant natural disaster event with potential for regional economic disruption and infrastructure damage in Hokkaido.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "A M7.4 earthquake is a significant natural disaster event with potential for regional economic disruption and infrastructure damage in Hokkaido.",
-      "region": "JP",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-049",
-      "headline": "Trump tells South Korean president US troops will be pulled unless trade deficit reduced",
-      "headline_en": null,
-      "url": "https://www.theguardian.com/world/2026/dec/19/trump-tells-south-korean-president-us-troops-will-be-pulled-unless-trade-deficit-reduced",
-      "source_name": "The Guardian — World news",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:17:07Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Geopolitical threat to withdraw US troops from South Korea unless trade terms are met creates significant regional security and economic risk.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 47,
-      "triage_reason": "Geopolitical threat to withdraw US troops from South Korea unless trade terms are met creates significant regional security and economic risk.",
-      "region": "KR",
-      "relevance": "material",
-      "materiality_pre_score": 75,
-      "rank_factors": {
-        "materiality": 75,
-        "source_tier": 0,
-        "scope": -43,
-        "event": 0,
-        "size": 0,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "macro",
-        "source_tier_id": "news",
-        "event_id": null,
-        "size_bucket": "unknown"
-      },
-      "event_types": [
-        "macro_sector"
-      ],
-      "issuer_linkage": "macro",
-      "companies": [],
-      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352855,9 +352872,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 370,
-    "news_picked_today": 49,
-    "news_dropped_today": 321
+    "news_seen_today": 379,
+    "news_picked_today": 52,
+    "news_dropped_today": 327
   },
   "book_momentum": {
     "live_count": 8,
