@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T06:05:39Z",
+  "generated_at": "2026-12-19T06:15:14Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-171",
@@ -592,6 +592,55 @@
       ],
       "issuer_linkage": "macro",
       "companies": [],
+      "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-173",
+      "headline": "Battery Smart files draft papers for ₹1,650-cr IPO",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/markets/battery-smart-files-draft-papers-for-1650-cr-ipo/article71834217.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T06:09:01Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Battery Smart has filed draft papers for an IPO valued at 1650 crore rupees.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 96,
+      "triage_reason": "Battery Smart has filed draft papers for an IPO valued at 1650 crore rupees.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 75,
+      "rank_factors": {
+        "materiality": 75,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 0,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": null,
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "capital_actions"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Battery Smart",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
       "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
@@ -1913,55 +1962,6 @@
         }
       ],
       "size_bucket": "small",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-117",
-      "headline": "Luigi Mangione Sentenced To Over 35 Years In Prison For Killing UnitedHealthcare CEO Brian Thompson",
-      "headline_en": null,
-      "url": "https://www.freepressjournal.in/business/luigi-mangione-sentenced-to-over-35-years-in-prison-for-killing-unitedhealthcare-ceo-brian-thompson",
-      "source_name": "Free Press Journal",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T03:27:26Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Sentencing of the perpetrator in the high-profile murder of the UnitedHealthcare CEO concludes a significant corporate security event.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Sentencing of the perpetrator in the high-profile murder of the UnitedHealthcare CEO concludes a significant corporate security event.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 60,
-      "rank_factors": {
-        "materiality": 60,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 10,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "UnitedHealth Group",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "mega",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352625,9 +352625,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1041,
-    "news_picked_today": 216,
-    "news_dropped_today": 825
+    "news_seen_today": 1064,
+    "news_picked_today": 219,
+    "news_dropped_today": 845
   },
   "book_momentum": {
     "live_count": 8,
