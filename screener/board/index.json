@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T06:16:51Z",
+  "generated_at": "2026-12-19T06:20:38Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-171",
@@ -593,6 +593,56 @@
       "issuer_linkage": "macro",
       "companies": [],
       "size_bucket": "unknown",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-174",
+      "headline": "Dr Reddy's proposed arthritis drug fails to secure USFDA approval",
+      "headline_en": null,
+      "url": "https://www.cnbctv18.com/business/companies/dr-reddys-share-price-usfda-approval-delay-for-arthritis-drug-abatacept-biosimilar-drl-ab-20057433.htm",
+      "source_name": "CNBC-TV18",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T06:14:52Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Dr. Reddy's failed to secure USFDA approval for a proposed arthritis drug, impacting its product pipeline and growth expectations.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 97,
+      "triage_reason": "Dr. Reddy's failed to secure USFDA approval for a proposed arthritis drug, impacting its product pipeline and growth expectations.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 80,
+      "rank_factors": {
+        "materiality": 80,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 4,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 0,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "regulatory",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "regulatory",
+        "product"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Dr. Reddy's Laboratories",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1815,55 +1865,6 @@
         }
       ],
       "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-172",
-      "headline": "Dr Reddy's proposed arthritis drug faces USFDA approval delay",
-      "headline_en": null,
-      "url": "https://www.cnbctv18.com/business/companies/dr-reddys-share-price-usfda-approval-delay-for-arthritis-drug-abatacept-biosimilar-drl-ab-20057433.htm",
-      "source_name": "CNBC-TV18",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T05:59:47Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "The USFDA has delayed approval for Dr Reddy's proposed arthritis drug, impacting the company's product pipeline and potential revenue.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The USFDA has delayed approval for Dr Reddy's proposed arthritis drug, impacting the company's product pipeline and potential revenue.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Dr. Reddy's Laboratories",
-          "ticker": null,
-          "listing_country": "IN"
-        }
-      ],
-      "size_bucket": "large",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -352625,9 +352626,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 1064,
-    "news_picked_today": 219,
-    "news_dropped_today": 845
+    "news_seen_today": 1082,
+    "news_picked_today": 222,
+    "news_dropped_today": 860
   },
   "book_momentum": {
     "live_count": 8,
