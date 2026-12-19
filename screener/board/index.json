@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T05:17:50Z",
+  "generated_at": "2026-12-19T05:25:59Z",
   "inbox": [
     {
       "inbox_id": "INB-20261219-147",
@@ -1076,6 +1076,55 @@
       "dismissed_by": ""
     },
     {
+      "inbox_id": "INB-20261219-166",
+      "headline": "Aurobindo Pharma buys 70% stake in US-based Lightning Intermediate for $115 mn",
+      "headline_en": null,
+      "url": "https://www.thehindubusinessline.com/companies/aurobindo-pharma-buys-70-stake-in-us-based-lightning-intermediate-for-115-mn/article71834124.ece",
+      "source_name": "The Hindu BusinessLine",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T05:18:25Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Aurobindo Pharma is acquiring a 70% stake in a US-based firm for $115 million.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 91,
+      "triage_reason": "Aurobindo Pharma is acquiring a 70% stake in a US-based firm for $115 million.",
+      "region": "IN",
+      "relevance": "material",
+      "materiality_pre_score": 60,
+      "rank_factors": {
+        "materiality": 60,
+        "source_tier": 0,
+        "scope": 5,
+        "event": 9,
+        "size": 2,
+        "recency": 5,
+        "materiality_label_floor": 10,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "multi_name",
+        "source_tier_id": "news",
+        "event_id": "mna",
+        "size_bucket": "large"
+      },
+      "event_types": [
+        "mna"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "Aurobindo Pharma",
+          "ticker": null,
+          "listing_country": "IN"
+        }
+      ],
+      "size_bucket": "large",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
       "inbox_id": "INB-20261219-150",
       "headline": "Metrics to restrict fund redemptions until April 2028",
       "headline_en": null,
@@ -1268,6 +1317,55 @@
         }
       ],
       "size_bucket": "mid",
+      "dismissed": false,
+      "dismissed_at": "",
+      "dismissed_by": ""
+    },
+    {
+      "inbox_id": "INB-20261219-160",
+      "headline": "SOAR AI, Inc. Dismisses Independent Auditor and Re-Engages Elliott Davis",
+      "headline_en": null,
+      "url": "https://www.nasdaq.com/articles/soar-ai-inc-dismisses-independent-auditor-and-re-engages-elliott-davis",
+      "source_name": "Nasdaq",
+      "input_nature": "news_headline",
+      "found_at": "2026-12-19T04:58:36Z",
+      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
+      "prelim_note": "Dismissal of an independent auditor is a significant governance and accounting red flag.",
+      "dedup_status": "new",
+      "consumed": false,
+      "launched_signal_id": null,
+      "triage_score": 88,
+      "triage_reason": "Dismissal of an independent auditor is a significant governance and accounting red flag.",
+      "region": "US",
+      "relevance": "material",
+      "materiality_pre_score": 65,
+      "rank_factors": {
+        "materiality": 65,
+        "source_tier": 0,
+        "scope": 6,
+        "event": 7,
+        "size": 0,
+        "recency": 5,
+        "materiality_label_floor": 5,
+        "quantified": 0,
+        "boost_weight": 1,
+        "scope_id": "single_name",
+        "source_tier_id": "news",
+        "event_id": "accounting_restatement",
+        "size_bucket": "unknown"
+      },
+      "event_types": [
+        "accounting_restatement"
+      ],
+      "issuer_linkage": "primary",
+      "companies": [
+        {
+          "name": "SOAR AI, Inc.",
+          "ticker": null,
+          "listing_country": "US"
+        }
+      ],
+      "size_bucket": "unknown",
       "dismissed": false,
       "dismissed_at": "",
       "dismissed_by": ""
@@ -1854,104 +1952,6 @@
           "name": "TSMC",
           "ticker": null,
           "listing_country": "TW"
-        }
-      ],
-      "size_bucket": "mega",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-085",
-      "headline": "BellRing Brands, Inc. Announces the Passing of Chairman Robert V. Vitale",
-      "headline_en": null,
-      "url": "https://www.nasdaq.com/articles/bellring-brands-inc-announces-passing-chairman-robert-v-vitale",
-      "source_name": "Nasdaq",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T02:08:47Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "The company announced the passing of its Chairman, which is a significant leadership change.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "The company announced the passing of its Chairman, which is a significant leadership change.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "management",
-        "size_bucket": "large"
-      },
-      "event_types": [
-        "management"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "BellRing Brands, Inc.",
-          "ticker": null,
-          "listing_country": "US"
-        }
-      ],
-      "size_bucket": "large",
-      "dismissed": false,
-      "dismissed_at": "",
-      "dismissed_by": ""
-    },
-    {
-      "inbox_id": "INB-20261219-043",
-      "headline": "Trump says Bessent, Lutnick ‘straightened out’ dispute over Nvidia chip export curbs on China",
-      "headline_en": null,
-      "url": "https://www.businesstimes.com.sg/international/trump-says-bessent-lutnick-straightened-out-dispute-over-nvidia-chip-export-curbs-china",
-      "source_name": "The Business Times (Singapore)",
-      "input_nature": "news_headline",
-      "found_at": "2026-12-19T01:12:48Z",
-      "sweep_file": "screener/inbox/2026-12-19_sweep.json",
-      "prelim_note": "Reports indicate a resolution to internal disputes regarding Nvidia's chip export restrictions to China, potentially easing regulatory uncertainty.",
-      "dedup_status": "new",
-      "consumed": false,
-      "launched_signal_id": null,
-      "triage_score": 87,
-      "triage_reason": "Reports indicate a resolution to internal disputes regarding Nvidia's chip export restrictions to China, potentially easing regulatory uncertainty.",
-      "region": "US",
-      "relevance": "material",
-      "materiality_pre_score": 65,
-      "rank_factors": {
-        "materiality": 65,
-        "source_tier": 0,
-        "scope": 6,
-        "event": 4,
-        "size": 2,
-        "recency": 5,
-        "materiality_label_floor": 5,
-        "quantified": 0,
-        "boost_weight": 1,
-        "scope_id": "single_name",
-        "source_tier_id": "news",
-        "event_id": "regulatory",
-        "size_bucket": "mega"
-      },
-      "event_types": [
-        "regulatory"
-      ],
-      "issuer_linkage": "primary",
-      "companies": [
-        {
-          "name": "Nvidia",
-          "ticker": null,
-          "listing_country": "US"
         }
       ],
       "size_bucket": "mega",
@@ -352686,9 +352686,9 @@
     "provisional": 6,
     "full_machine": 0,
     "handed_off": 0,
-    "news_seen_today": 893,
-    "news_picked_today": 196,
-    "news_dropped_today": 697
+    "news_seen_today": 916,
+    "news_picked_today": 204,
+    "news_dropped_today": 712
   },
   "book_momentum": {
     "live_count": 8,
